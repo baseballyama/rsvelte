@@ -1,17 +1,18 @@
-use super::matches;
+use super::matched;
 
 #[test]
-fn a_pattern_takes_what_its_star_stands_for() {
+fn a_pattern_gives_what_its_star_stands_for() {
     for (pattern, specifier, expected) in [
-        ("~/*", "~/C.svelte", true),
-        ("*", "dep/C.svelte", true),
-        ("a*a", "a", false),
-        ("~", "~", true),
-        ("~", "~/C.svelte", false),
-        ("*.svelte", "C.js", false),
+        ("~/*", "~/C.svelte", Some((2, "C.svelte"))),
+        ("*", "dep/C.svelte", Some((0, "dep/C.svelte"))),
+        ("~/*.svelte", "~/C.svelte", Some((2, "C"))),
+        ("a*a", "a", None),
+        ("~", "~", Some((usize::MAX, ""))),
+        ("~", "~/C.svelte", None),
+        ("*.svelte", "C.js", None),
     ] {
         assert_eq!(
-            matches(pattern, specifier),
+            matched(pattern, specifier),
             expected,
             "{pattern} {specifier}"
         );

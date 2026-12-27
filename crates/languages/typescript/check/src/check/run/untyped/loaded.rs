@@ -12,7 +12,7 @@ use serde::Deserialize;
 use serde::de::IgnoredAny;
 
 use super::super::mapped::normalized;
-use super::relative;
+use super::{is_relative, relative};
 use crate::Import;
 use crate::check::CheckRequest;
 
@@ -30,7 +30,6 @@ pub(in crate::check::run) fn drop_imported(
     mut loaded: Vec<PathBuf>,
     external: &mut HashSet<PathBuf>,
 ) -> Result<(), String> {
-    let installed = |path: &Path| path.components().any(|c| c.as_os_str() == "node_modules");
     if external.iter().all(|path| installed(path)) {
         return Ok(());
     }
@@ -56,15 +55,10 @@ pub(in crate::check::run) fn drop_imported(
             .filter_map(|(import, _)| relative(&file, import))
             .collect();
         if let Some((session, project)) = &mut resolver {
-            let mut named = |import: &Import| {
-                let specifier = import.specifier.as_str();
-                specifier.starts_with('#')
-                    || (project.paths.iter()).any(|(pattern, _)| matches(pattern, specifier))
-                    || req.env.reader(Path::new(specifier)).is_some()
-                        && packages.names_itself(&file, specifier)
-            };
-            let positions: Vec<u32> = (imports.iter())
-                .filter(|(import, _)| relative(&file, import).is_none() && named(import))
+            let bare = || (imports.iter()).filter(|(import, _)| !is_relative(&import.specifier));
+            modules.extend(bare().filter_map(|(import, _)| mapped(project, &import.specifier)));
+            let positions: Vec<u32> = bare()
+                .filter(|(import, _)| packages.maps(req, &file, &import.specifier))
                 .filter_map(|(_, position)| *position)
                 .collect();
             if !positions.is_empty() {
@@ -81,45 +75,85 @@ pub(in crate::check::run) fn drop_imported(
     Ok(())
 }
 
-/// Whether a `pattern` of `compilerOptions.paths` takes `specifier`.
-fn matches(pattern: &str, specifier: &str) -> bool {
-    pattern
-        .split_once('*')
-        .map_or(pattern == specifier, |(start, end)| {
-            specifier.len() >= start.len() + end.len()
-                && specifier.starts_with(start)
-                && specifier.ends_with(end)
+/// The file outside `node_modules` that `compilerOptions.paths` of `project` gives `specifier`: the
+/// first of the targets of its longest pattern that is one.
+fn mapped(project: &Project, specifier: &str) -> Option<PathBuf> {
+    let (_, targets, star) = (project.paths.iter())
+        .filter_map(|(pattern, targets)| {
+            let (length, star) = matched(pattern, specifier)?;
+            Some((length, targets, star))
         })
+        .max_by_key(|&(length, ..)| length)?;
+    (targets.iter())
+        .map(|target| normalized(Path::new(&target.to_string_lossy().replacen('*', star, 1))))
+        .find(|target| target.is_file())
+        .filter(|target| !installed(target))
 }
 
-/// The names by which the files of each directory import their own package.
-#[derive(Default)]
-struct Packages(HashMap<PathBuf, Option<String>>);
+/// What the star of `pattern` stands for in `specifier`, and how much of the pattern comes before
+/// it, which orders the patterns that match.
+fn matched<'s>(pattern: &str, specifier: &'s str) -> Option<(usize, &'s str)> {
+    let Some((start, end)) = pattern.split_once('*') else {
+        return (pattern == specifier).then_some((usize::MAX, ""));
+    };
+    let star = specifier.strip_prefix(start)?.strip_suffix(end)?;
+    Some((start.len(), star))
+}
 
-#[derive(Deserialize)]
+/// What the `package.json` of each directory's files maps.
+#[derive(Default)]
+struct Packages(HashMap<PathBuf, Package>);
+
+#[derive(Default, Deserialize)]
 struct Package {
     name: Option<String>,
     exports: Option<IgnoredAny>,
+    /// Whether its text names a component, which an entry without the extension can then reach.
+    #[serde(skip)]
+    names_component: bool,
 }
 
 impl Packages {
-    /// Whether `specifier` in `file` names the file's own package, which it can where the package
-    /// has `exports`.
-    fn names_itself(&mut self, file: &Path, specifier: &str) -> bool {
+    /// Whether the package of `file` may map `specifier` to a component: by its `imports`, or by
+    /// its `exports` where the specifier names the package itself.
+    fn maps(&mut self, req: &CheckRequest<'_>, file: &Path, specifier: &str) -> bool {
         let Some(directory) = file.parent() else {
             return false;
         };
-        let name = (self.0.entry(directory.to_owned())).or_insert_with(|| {
-            let text = (directory.ancestors())
-                .find_map(|above| std::fs::read(above.join("package.json")).ok())?;
-            let package: Package = serde_json::from_slice(&text).ok()?;
-            package.exports.and(package.name)
-        });
-        (name
-            .as_deref()
-            .and_then(|name| specifier.strip_prefix(name)))
-        .is_some_and(|rest| rest.starts_with('/'))
+        if !self.0.contains_key(directory) {
+            let package = Package::above(req, directory).unwrap_or_default();
+            self.0.insert(directory.to_owned(), package);
+        }
+        let package = &self.0[directory];
+        let own = || {
+            let name = package
+                .name
+                .as_deref()
+                .filter(|_| package.exports.is_some());
+            (name.and_then(|name| specifier.strip_prefix(name)))
+                .is_some_and(|rest| rest.is_empty() || rest.starts_with('/'))
+        };
+        (package.names_component || req.env.reader(Path::new(specifier)).is_some())
+            && (specifier.starts_with('#') || own())
     }
+}
+
+impl Package {
+    /// The nearest one at or above `directory`; none where its text does not parse.
+    fn above(req: &CheckRequest<'_>, directory: &Path) -> Option<Self> {
+        let text = (directory.ancestors())
+            .find_map(|above| std::fs::read_to_string(above.join("package.json")).ok())?;
+        let package: Self = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
+        let names_component = (req.env.readers.iter()).any(|it| text.contains(it.extension));
+        Some(Self {
+            names_component,
+            ..package
+        })
+    }
+}
+
+fn installed(path: &Path) -> bool {
+    path.components().any(|c| c.as_os_str() == "node_modules")
 }
 
 /// The modules the file at `path`, which is no document, names, and where the checker reads each,
