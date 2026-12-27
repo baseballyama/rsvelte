@@ -24,6 +24,7 @@ use tower_lsp_server::jsonrpc::ErrorCode;
 mod convert;
 mod emmet;
 mod folders;
+mod outline;
 mod plugins;
 mod router;
 mod rpc;
@@ -106,9 +107,10 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 methods: typescript::METHODS,
                 capabilities: typescript::CAPABILITIES,
                 documents: Box::new(move |method, uri| {
-                    // The plugin settings are about components alone.
-                    (typescript::components(uri) && plugins.borrow().checker_answers(method))
-                        || typescript::scripts(uri)
+                    // The plugin settings are about components, and the whole workspace.
+                    uri.is_some_and(typescript::scripts)
+                        || (uri.is_none_or(typescript::components)
+                            && plugins.borrow().checker_answers(method))
                 }),
             };
             servers.push(served("TypeScript", answers, |input, output| {

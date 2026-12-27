@@ -1,5 +1,18 @@
 # rsvelte
 
+## 0.13.0
+
+### Minor Changes
+
+- c504c6a: `rsvelte lsp` now expands Emmet abbreviations such as `ul>li*3` in a component's markup, and follows the editor's `emmet.*` settings. `svelte.plugin.html.completions.emmet` turns it off.
+- 2397520: `rsvelte lsp` expands Emmet abbreviations such as `m10` in a component's style sheet. It also completes a half-typed style sheet, such as `p { col`, which got no completions before.
+- 1719f38: `rsvelte lsp` lists the functions, variables and types of a component's scripts in the outline, and finds them among the symbols of the workspace. `svelte.plugin.typescript.documentSymbols.enable` and `svelte.plugin.typescript.workspaceSymbols.enable` turn this off.
+- a9045e8: The Visual Studio Code extension shows components in TypeScript and JavaScript files: the types of their props, and definitions, references, renames and completions that reach Svelte files. A type error that VS Code's own TypeScript reports too shows once. This needs the new `@rsvelte/cli`, whose `rsvelte lsp` offers these answers to an editor that sets the initialization option `typescriptFiles` to `components`.
+
+### Patch Changes
+
+- 07954fd: `rsvelte lsp` shows the types of `{#each}` items, event parameters and component props. It showed `any` for them, because the checker did not read the declarations `rsvelte typecheck` adds. Going to the definition of a component opens its file. Completion and hover name a component `Button`, not `Button__SvelteComponent_`.
+
 ## 0.9.0
 
 ### Minor Changes

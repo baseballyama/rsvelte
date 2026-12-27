@@ -246,8 +246,7 @@ impl<'a> Shares<'a> {
         }
         if let Some((req, paths, javascript)) = self.resolve {
             for file in share {
-                let typed = !javascript.contains(&paths[file]);
-                let resolved = untyped::modules(req, session, project, paths, file, typed)?;
+                let resolved = untyped::modules(req, session, project, paths, file, javascript)?;
                 if !resolved.is_empty() {
                     modules.push((file, resolved));
                 }

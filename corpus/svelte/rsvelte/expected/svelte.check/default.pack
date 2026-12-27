@@ -7722,6 +7722,9 @@
 === 3 pattern/class-member-name.svelte	json
 []
 
+=== 3 pattern/component-pure-mark-as-comment.svelte	json
+[]
+
 === 3 pattern/const-read-by-a-snippet-in-component-content.svelte	json
 []
 

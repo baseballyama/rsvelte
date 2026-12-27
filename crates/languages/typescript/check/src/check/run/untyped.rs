@@ -51,18 +51,23 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
         .filter_map(|import| {
             // Inside the string literal, which the projection copies.
             let inside = projection.generated(import.at.start_offset + 1)?;
-            let at = if mapped {
-                Span::new(
-                    import.at.start_offset.checked_sub(bom)?,
-                    import.at.end_offset - bom,
-                )
-            } else {
-                Span::new(inside - 1, inside - 1 + import.at.len())
+            let own = |span: Span, generated: u32| {
+                if mapped {
+                    let start = span.start_offset.checked_sub(bom)?;
+                    Some(Span::new(start, span.end_offset - bom))
+                } else {
+                    Some(Span::new(generated, generated + span.len()))
+                }
             };
+            let silenced = import
+                .silenced
+                .and_then(|span| own(span, projection.generated(span.start_offset)?));
+            let at = own(import.at, inside - 1)?;
             Some((
                 inside,
                 Import {
                     at,
+                    silenced,
                     ..import.clone()
                 },
             ))
@@ -83,7 +88,7 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
         .collect()
 }
 
-/// An import of a typed document that reads an untyped JavaScript document.
+/// An import of a checked document that reads an untyped JavaScript document.
 pub(super) struct UntypedImport<'a> {
     /// The importing document.
     pub file: usize,
@@ -93,6 +98,11 @@ pub(super) struct UntypedImport<'a> {
 }
 
 impl UntypedImport<'_> {
+    /// Whether a comment of the document silences what TypeScript reports for the import.
+    pub(super) fn silenced(&self, req: &CheckRequest<'_>) -> bool {
+        self.import.silenced.is_some() || directive(req.files[self.file]) == Some(false)
+    }
+
     /// The TS7016 TypeScript reports for the import.
     pub(super) fn finding(&self) -> TypeScriptDiagnostic {
         TypeScriptDiagnostic {
@@ -112,18 +122,21 @@ impl UntypedImport<'_> {
 }
 
 /// The modules each import of document `file` reads, as the checker resolves them, in the order of
-/// [`CheckRequest::imports`]; empty unless the document is `typed`, since only those imports can
-/// be untyped.
+/// [`CheckRequest::imports`]; empty for one of the `javascript` documents whose errors TypeScript
+/// does not report.
 pub(super) fn modules(
     req: &CheckRequest<'_>,
     session: &mut Session,
     project: &Project,
     paths: &[PathBuf],
     file: usize,
-    typed: bool,
+    javascript: &HashSet<PathBuf>,
 ) -> Result<Vec<Option<PathBuf>>, String> {
     let imports = &req.imports[file];
-    if imports.is_empty() || !typed {
+    if imports.is_empty()
+        || javascript.contains(&paths[file])
+            && !directive(req.files[file]).unwrap_or(project.check_javascript)
+    {
         return Ok(Vec::new());
     }
     let positions: Vec<u32> = imports.iter().map(|i| i.position).collect();
@@ -132,6 +145,21 @@ pub(super) fn modules(
     Ok((modules.into_iter().zip(imports))
         .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
         .collect())
+}
+
+/// Whether the comments a projection starts with turn its errors on or off. A component's directive
+/// is the projection's first line.
+fn directive(text: &str) -> Option<bool> {
+    (text.lines().map(str::trim))
+        .take_while(|line| line.is_empty() || line.starts_with("//"))
+        .filter_map(
+            |line| match line.trim_start_matches('/').split_whitespace().next() {
+                Some("@ts-check") => Some(true),
+                Some("@ts-nocheck") => Some(false),
+                _ => None,
+            },
+        )
+        .last()
 }
 
 /// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
@@ -163,10 +191,11 @@ pub(super) fn beyond_depth(
             continue;
         }
         if let Entry::Vacant(slot) = read.entry(file) {
-            let imported = (modules(req, session, project, paths, file, true)?.into_iter())
-                .flatten()
-                .filter_map(|module| index.get(normalized(&module).as_path()).copied())
-                .collect();
+            let imported = (modules(req, session, project, paths, file, &HashSet::new())?
+                .into_iter())
+            .flatten()
+            .filter_map(|module| index.get(normalized(&module).as_path()).copied())
+            .collect();
             slot.insert(imported);
         }
         for &next in &read[&file] {
@@ -198,7 +227,7 @@ fn relative(importer: &Path, import: &Import) -> Option<PathBuf> {
     relative.then_some(normalized(&importer.parent()?.join(specifier)))
 }
 
-/// Each import of a typed document that `modules` resolves to one of `untyped_documents`.
+/// Each import of a checked document that `modules` resolves to one of `untyped_documents`.
 pub(super) fn imports<'a>(
     req: &'a CheckRequest<'_>,
     modules: &[(usize, Vec<Option<PathBuf>>)],
@@ -251,6 +280,8 @@ fn searched(specifier: &str, module: &Path) -> bool {
     !relative || module.components().any(|c| c.as_os_str() == "node_modules")
 }
 
+/// `Unused '@ts-expect-error' directive.`
+const UNUSED_DIRECTIVE: u32 = 2578;
 /// `Value refers to a value, but is being used as a type here.`
 const VALUE_AS_TYPE: u32 = 2749;
 /// `File '{0}' is not a module.`
@@ -267,7 +298,7 @@ const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
 /// than the component or be no module.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
-    untyped: &[UntypedImport<'_>],
+    (untyped, reported): (&[UntypedImport<'_>], bool),
     req: &CheckRequest<'_>,
 ) -> bool {
     let Some(span) = found.span else {
@@ -278,6 +309,10 @@ pub(super) fn hides(
     match found.code {
         VALUE_AS_TYPE => {
             untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
+        }
+        // The directive silences a TS7016 the checker does not know of.
+        UNUSED_DIRECTIVE => {
+            reported && untyped.any(|untyped| untyped.import.silenced == Some(span))
         }
         NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
         code if NOT_EXPORTED.contains(&code) => {

@@ -251,7 +251,7 @@ fn hovers() -> Answers {
     Answers::Features {
         methods: &["textDocument/hover"],
         capabilities: &["hoverProvider"],
-        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
+        documents: Box::new(|_, uri| uri.is_none_or(|uri| uri.ends_with(".svelte"))),
     }
 }
 
@@ -370,7 +370,7 @@ async fn a_later_server_answers_on_a_document_the_first_feature_server_does_not_
     let scripts = Answers::Features {
         methods: &["textDocument/hover"],
         capabilities: &["hoverProvider"],
-        documents: Box::new(|_, uri| uri == "file:///a/main.ts"),
+        documents: Box::new(|_, uri| uri == Some("file:///a/main.ts")),
     };
     let (mut editor, mut servers, _routing) = routed_with(vec![Answers::Rest, hovers(), scripts]);
     editor
@@ -394,7 +394,7 @@ fn completions() -> Answers {
     Answers::Features {
         methods: &["textDocument/completion"],
         capabilities: &["completionProvider"],
-        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
+        documents: Box::new(|_, uri| uri.is_none_or(|uri| uri.ends_with(".svelte"))),
     }
 }
 

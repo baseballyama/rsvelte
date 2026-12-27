@@ -9,12 +9,18 @@ use rsvelte_typescript_tree::node_span;
 
 use crate::Import;
 
+mod silenced;
+
 /// Each module specifier `program` imports, re-exports from or loads with `import()`, in a type
 /// too, by its string literal, with the names a static import binds.
+/// `source` is the text `program` was read from.
 #[must_use]
-pub fn imports(program: &Program<'_>) -> Vec<Import> {
+pub fn imports(program: &Program<'_>, source: &str) -> Vec<Import> {
     let mut found = Specifiers(Vec::new());
     found.visit_program(program);
+    for import in &mut found.0 {
+        import.silenced = silenced::by(&program.comments, source, import.at.start_offset);
+    }
     found.0
 }
 
@@ -29,6 +35,7 @@ impl Specifiers {
                 specifier: specifier.to_owned(),
                 names,
                 imported,
+                silenced: None,
             });
         }
     }

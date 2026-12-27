@@ -160,8 +160,7 @@ fn resolved(
         if !held(path) {
             return Ok(None);
         }
-        let typed = !javascript.contains(path);
-        let read = untyped::modules(req, session, project, paths, file, typed)?;
+        let read = untyped::modules(req, session, project, paths, file, javascript)?;
         if !read.is_empty() {
             modules.push((file, read));
         }
