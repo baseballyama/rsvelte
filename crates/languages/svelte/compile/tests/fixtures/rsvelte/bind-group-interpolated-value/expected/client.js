@@ -40,7 +40,7 @@ export default function Bind_group_interpolated_value($$anchor, $$props) {
 		$.bind_group(binding_group, [], input_4, () => {
 			`${$.get(item) ?? ""}-${i}-${$$props.p ?? ""}`;
 			return $.get(group);
-		}, ($$value) => $.set(group, $$value));
+		}, ($$value) => $.set(group, input_4.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 		$.append($$anchor, input_4);
 	});
 	var input_5 = $.sibling(node, 2);
@@ -72,31 +72,31 @@ export default function Bind_group_interpolated_value($$anchor, $$props) {
 	$.bind_group(binding_group, [], input, () => {
 		`${$$props.p ?? ""}-${$$props.q ?? ""}`;
 		return $.get(group);
-	}, ($$value) => $.set(group, $$value));
+	}, ($$value) => $.set(group, input.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 	$.bind_group(binding_group_1, [], input_1, () => {
 		`x${$$props.p ?? ""}`;
 		return $.get(one);
-	}, ($$value) => $.set(one, $$value));
+	}, ($$value) => $.set(one, input_1.type === "checkbox" ? $.proxy_selection($.get(one), $$value) : $$value));
 	$.bind_group(binding_group_1, [], input_2, () => {
 		`${f($$props.p) ?? ""}${$$props.q ?? ""}`;
 		return $.get(one);
-	}, ($$value) => $.set(one, $$value));
+	}, ($$value) => $.set(one, input_2.type === "checkbox" ? $.proxy_selection($.get(one), $$value) : $$value));
 	$.bind_checked(input_3, () => $.get(checked), ($$value) => $.set(checked, $$value));
 	$.bind_group(binding_group, [], input_5, () => {
 		("aq");
 		return $.get(group);
-	}, ($$value) => $.set(group, $$value));
+	}, ($$value) => $.set(group, input_5.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 	$.bind_group(binding_group, [], input_6, () => {
 		("it's q");
 		return $.get(group);
-	}, ($$value) => $.set(group, $$value));
+	}, ($$value) => $.set(group, input_6.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 	$.bind_group(binding_group, [], input_7, () => {
 		("say \"q\" \\ back");
 		return $.get(group);
-	}, ($$value) => $.set(group, $$value));
+	}, ($$value) => $.set(group, input_7.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 	$.bind_group(binding_group, [], input_8, () => {
 		("lit");
 		return $.get(group);
-	}, ($$value) => $.set(group, $$value));
+	}, ($$value) => $.set(group, input_8.type === "checkbox" ? $.proxy_selection($.get(group), $$value) : $$value));
 	$.append($$anchor, fragment);
 }

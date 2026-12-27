@@ -5,7 +5,8 @@
 use std::collections::HashMap;
 use std::fmt::Write as _;
 
-use messages::{cancellation, cancelled, document_of, is_complete, joined, lend};
+pub(super) use messages::document_of;
+use messages::{cancellation, cancelled, is_complete, joined, lend};
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
@@ -23,8 +24,8 @@ pub(super) struct Server {
     pub(super) output: Box<dyn AsyncRead + Send + Unpin>,
 }
 
-/// Whether a server answers a method on the document of a URI, asked at each request.
-type Accepts = dyn Fn(&str, &str) -> bool + Send;
+/// Whether a server answers a method on the document of a URI, or on none, asked at each request.
+type Accepts = dyn Fn(&str, Option<&str>) -> bool + Send;
 
 /// Which of the editor's requests a server answers.
 pub(super) enum Answers {
@@ -32,10 +33,10 @@ pub(super) enum Answers {
     Rest,
     /// Only the requests that every server answers.
     Nothing,
-    /// The requests of `methods`, on a document whose URI `documents` accepts with the method, or
-    /// on none. The router answers one on a document that no server accepts with no result, and
-    /// lends the editor the `capabilities` of the server's answer to `initialize`. Where the
-    /// server has no answer, a later server that answers the method does.
+    /// The requests of `methods` that `documents` accepts by the method and the URI of the
+    /// document, or without one. The router answers one on a document that no server accepts with
+    /// no result, and lends the editor the `capabilities` of the server's answer to `initialize`.
+    /// Where the server has no answer, a later server that answers the method does.
     Features {
         methods: &'static [&'static str],
         capabilities: &'static [&'static str],
@@ -133,6 +134,11 @@ const JOINED: &[Joined] = &[
         with_first: true,
         shape: Shape::Array,
     },
+    Joined {
+        method: "textDocument/documentSymbol",
+        with_first: false,
+        shape: Shape::Outline,
+    },
 ];
 
 /// A request whose answers the router joins.
@@ -149,6 +155,8 @@ pub(super) enum Shape {
     /// A completion list, incomplete where one of the answers is.
     CompletionList,
     Array,
+    /// Symbols, each in the one whose range holds it, where they nest.
+    Outline,
 }
 
 /// The `data` of a completion item that needs no resolve, which the router answers itself.
@@ -324,7 +332,7 @@ impl Router {
                 && methods.contains(&method)
             {
                 is_feature = true;
-                if (document.as_deref()).is_none_or(|uri| documents(method, uri)) {
+                if documents(method, document.as_deref()) {
                     return Some(server);
                 }
             }
@@ -341,7 +349,7 @@ impl Router {
                 self.servers[*server].is_some()
                     && matches!(answers, Answers::Features { methods, documents, .. }
                         if methods.contains(&method)
-                            && document.as_deref().is_none_or(|uri| documents(method, uri)))
+                            && documents(method, document.as_deref()))
             })
             .map(|(server, _)| server)
             .collect()

@@ -1,12 +1,11 @@
 //! Facts about CSS property names: the known ones, vendor prefixes and shorthands.
 
-/// Every property `known-css-properties` lists, sorted.
-static KNOWN: &[&str] = &include!("vendor/known_properties.rs");
+use crate::vendor::known_properties::{KNOWN, STRINGS};
 
 /// Whether `known-css-properties` lists `name`.
 #[must_use]
 pub fn is_known(name: &str) -> bool {
-    KNOWN.binary_search(&name).is_ok()
+    STRINGS.search(KNOWN, name, |&text| text).is_ok()
 }
 
 /// The vendor prefix of `name` (`-webkit-` in `-webkit-transform`), or `""`.

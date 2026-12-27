@@ -205,7 +205,13 @@ impl Tsc {
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
         let unloaded = unloaded(&paths, &files, &untyped_documents, &own.selected.reached);
-        let diagnostics = self.findings(req, checked, &path_index(&paths), &unloaded, &untyped)?;
+        let diagnostics = self.findings(
+            req,
+            checked,
+            &path_index(&paths),
+            &unloaded,
+            (&untyped, own.reports_untyped),
+        )?;
         Ok(Report {
             diagnostics,
             unloaded,
@@ -278,15 +284,16 @@ impl Tsc {
         Ok((session, Left { open, check: None }, own))
     }
 
-    /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import, but none in a document TypeScript does not load.
+    /// The errors of `checked`, at the lines of the documents `index` names, with what
+    /// TypeScript says of each `untyped` import where TS7016 is `reported`, but none in a document
+    /// TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
         checked: Checked,
         index: &HashMap<&Path, usize>,
         unloaded: &[bool],
-        untyped: &[UntypedImport<'_>],
+        (untyped, reported): (&[UntypedImport<'_>], bool),
     ) -> Result<Vec<TypeScriptDiagnostic>, String> {
         let [program, syntactic, semantic] = checked.found;
         let lines: Vec<LineIndex> = (0..req.files.len())
@@ -305,9 +312,9 @@ impl Tsc {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
             .filter(|found| {
-                !found
-                    .as_ref()
-                    .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
+                !found.as_ref().is_ok_and(|found| {
+                    unloaded[found.file] || untyped::hides(found, (untyped, reported), req)
+                })
             })
             .map(|found| {
                 found.map(|found| TypeScriptDiagnostic {
@@ -315,7 +322,12 @@ impl Tsc {
                     ..found
                 })
             })
-            .chain(untyped.iter().map(|import| Ok(import.finding())))
+            .chain(
+                untyped
+                    .iter()
+                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
+                    .filter_map(|import| import.finding(reported).map(Ok)),
+            )
             .collect()
     }
 

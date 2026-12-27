@@ -1,7 +1,7 @@
 {
 	"name": "rsvelte",
 	"displayName": "rsvelte Language Tools",
-	"version": "0.9.0",
+	"version": "0.13.0",
 	"private": true,
 	"description": "Lint, fix, format and type check Svelte 5, TypeScript and JavaScript files with the rsvelte a project installs",
 	"categories": [
@@ -203,7 +203,7 @@
 					],
 					"default": "on",
 					"scope": "resource",
-					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints, code lenses and the colors of names in Svelte components, from the type checker that rsvelte typecheck runs."
+					"description": "Offer TypeScript's hover, completion, definitions, references, renames, calls, inlay hints, code lenses and the colors of names in Svelte components, and what TypeScript and JavaScript files use of a component, from the type checker that rsvelte typecheck runs."
 				},
 				"svelte.plugin.typescript.enable": {
 					"type": "boolean",
@@ -246,6 +246,18 @@
 					"default": true,
 					"scope": "resource",
 					"description": "Color the names in components by what TypeScript knows of them."
+				},
+				"svelte.plugin.typescript.documentSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "List the names that a component's scripts declare in the outline."
+				},
+				"svelte.plugin.typescript.workspaceSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Find the names that components declare among the symbols of the workspace."
 				},
 				"svelte.plugin.css.enable": {
 					"type": "boolean",

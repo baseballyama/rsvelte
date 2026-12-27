@@ -1,6 +1,7 @@
 // rsvelte/compiler returns what svelte/compiler returns. RSVELTE_BINDING names the built addon;
 // crates/hosts/node's test builds it and runs this file.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 
 import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
@@ -293,4 +294,37 @@ test('the loose parser reads a component being typed as the official one does', 
 		structuredClone(rsvelte.parse(source, { modern: true, loose: true })),
 		structuredClone(official.parse(source, { modern: true, loose: true })),
 	);
+});
+
+test('the official compiler loads only for what this one does not reimplement', () => {
+	const script = `
+		import { registerHooks } from 'node:module';
+		const loaded = [];
+		registerHooks({
+			load(url, context, next) {
+				if (/svelte\\/(src\\/)?compiler\\/index\\.js$/.test(url)) loaded.push(url);
+				return next(url, context);
+			},
+		});
+		const { compile, parseCss } = await import('@rsvelte/rsvelte/compiler');
+		compile('<p>a</p>', { filename: 'App.svelte' });
+		const before = loaded.length;
+		parseCss('p { color: red }');
+		console.log(JSON.stringify([before, loaded.length]));`;
+	const run = spawnSync(process.execPath, ['--input-type=module', '--eval', script], {
+		cwd: import.meta.dirname,
+		encoding: 'utf8',
+	});
+	assert.deepEqual(JSON.parse(run.stdout || 'null'), [0, 1], run.stderr);
+});
+
+test('what this compiler does not reimplement is the official one', async () => {
+	const css = 'p { color: red }';
+	assert.deepEqual(rsvelte.parseCss(css), official.parseCss(css));
+	const tree = official.parse(COMPONENT, { modern: true });
+	assert.equal(rsvelte.print(tree).code, official.print(tree).code);
+	assert.deepEqual(rsvelte.migrate('<slot />'), official.migrate('<slot />'));
+	const { code } = await rsvelte.preprocess('<p>a</p>', { markup: () => ({ code: '<b>a</b>' }) });
+	assert.equal(code, '<b>a</b>');
+	assert.throws(() => rsvelte.walk(), /no longer exports/);
 });

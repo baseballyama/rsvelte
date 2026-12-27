@@ -1,5 +1,36 @@
 # @rsvelte/cli
 
+## 0.13.0
+
+### Minor Changes
+
+- c504c6a: `rsvelte lsp` now expands Emmet abbreviations such as `ul>li*3` in a component's markup, and follows the editor's `emmet.*` settings. `svelte.plugin.html.completions.emmet` turns it off.
+- 2397520: `rsvelte lsp` expands Emmet abbreviations such as `m10` in a component's style sheet. It also completes a half-typed style sheet, such as `p { col`, which got no completions before.
+- 9989aed: `rsvelte lsp --typescript-files` reads SvelteKit's route and hooks files with the types `rsvelte typecheck` gives their exports. The event of an untyped `load` then has a type in hover and completion.
+- 89a9122: `rsvelte lsp --typescript-files` offers TypeScript's features in TypeScript and JavaScript files too, where an imported component has the types of its props. Use it in an editor that runs no other TypeScript server.
+- 1719f38: `rsvelte lsp` lists the functions, variables and types of a component's scripts in the outline, and finds them among the symbols of the workspace. `svelte.plugin.typescript.documentSymbols.enable` and `svelte.plugin.typescript.workspaceSymbols.enable` turn this off.
+- 10a47a6: On macOS and Linux, the `rsvelte` command starts without Node after its first run in a project, about 50 ms sooner. The first run changes the command in `node_modules` to start the native program. The package still has no install script, which npm 12 and pnpm block by default. On Windows, with Yarn 2 or later, and where nothing can write to `node_modules`, Node starts the program as before.
+- a9045e8: The Visual Studio Code extension shows components in TypeScript and JavaScript files: the types of their props, and definitions, references, renames and completions that reach Svelte files. A type error that VS Code's own TypeScript reports too shows once. This needs the new `@rsvelte/cli`, whose `rsvelte lsp` offers these answers to an editor that sets the initialization option `typescriptFiles` to `components`.
+
+### Patch Changes
+
+- 1cc9f54: `compile` accepts the class modifier orders svelte accepts, such as `abstract protected`. `compileModule` accepts TypeScript modifiers in any order, since erasing the types removes them.
+- e431237: `compile` places parentheses where svelte does, by svelte's precedence rules and not by the source. It wraps a function, class or object expression that it calls or reads from, such as `new (function () {})()` and `({}).x`. It wraps a unary or update expression after `await`, as in `await (-x)`, and it wraps every comma sequence. It drops the parentheses the source puts around a function where svelte drops them, so `(function () {})()` keeps one pair and `f((() => 1))` prints `f(() => 1)`.
+- 1ceb229: `compile` no longer reports `const_tag_invalid_reference` for a snippet inside an element or a block in a component's content. Such a snippet stays in the content and reads its `{const}` and `{@const}` declarations, as in svelte's output. The error is now raised for every snippet inside a snippet that sits directly in the component, such as one in another component or in a boundary. There, too, svelte's output throws.
+- c07e5fa: `compile` erases a `declare accessor` member from a `.svelte.ts` module, as TypeScript's emit does, and no longer reports a parse error for it.
+- 1296ce6: `compileModule` compiles a `.svelte.ts` module with `import type A = B.C`, which TypeScript's emit removes.
+- 31da6d0: With `hmr: true`, `compile` for the server writes the `<!---->` after a component that stands alone in its block, as svelte does. Without it, the development server logged a `hydration_mismatch` warning.
+- 07954fd: `rsvelte lsp` shows the types of `{#each}` items, event parameters and component props. It showed `any` for them, because the checker did not read the declarations `rsvelte typecheck` adds. Going to the definition of a component opens its file. Completion and hover name a component `Button`, not `Button__SvelteComponent_`.
+- 51d2c29: Every `rsvelte` command starts faster. The built-in tables of HTML, CSS, accessibility and global names no longer hold addresses that the system must fix up each time the program loads.
+- a614865: `compile` writes a `<select>` as svelte 5.63 does. The client template holds `multiple` when the element has a spread or a dynamic `multiple`, which `$.set_multiple` then applies. A `bind:value` on a `<select>` and a `bind:group` keep the selected values in state through `$.proxy_selection`. On the server, the hydration marker at the end of an `<optgroup>` or `<select>` with rich content is `<!---->`. A checkbox with `bind:group` also renders there when the bound value is `undefined`.
+- 3d78461: `typecheck` reports TS7016 in a JavaScript component that TypeScript checks because of `checkJs` or `@ts-check`.
+- c2c7460: `typecheck` reports TS7016 where a type names an untyped component with `import("…")`, as svelte-check does.
+- 85b6c7a: `typecheck` finds a component of a package that a script imports when the project has no component of its own. It reported TS2307 for the import.
+- 342c365: `typecheck` reads a component by the declaration beside it, such as `C.svelte.d.ts`, as svelte-check does. Wrong, missing and unknown props of a packaged JavaScript component such as `svelte-fa`'s are now reported.
+- 95271fa: `typecheck` reads a package's JavaScript component as `any` where `noImplicitAny` is off, as TypeScript does.
+- ec09e75: `typecheck` reads an import of an untyped JavaScript component as `any` where it kept a type: a component with `export let`, and a component of a package with `allowJs`. Uses of the import no longer give errors beside its TS7016.
+- bd277bf: A `.svelte.ts` module now drops the comments that TypeScript's emit leaves out. These are the comments in and before erased types, and some comments next to the brackets of bodies, classes, literals and argument lists.
+
 ## 0.12.0
 
 ### Minor Changes

@@ -51,6 +51,6 @@ fn documents_an_element_as_the_language_service_does() {
 
 #[test]
 fn leaves_out_the_global_attributes_of_svelte_options() {
-    assert!(attributes("svelte:options").all(|a| a.entry.name != "class"));
-    assert!(attributes("div").any(|a| a.entry.name == "class"));
+    assert!(attributes("svelte:options").all(|a| a.entry.name() != "class"));
+    assert!(attributes("div").any(|a| a.entry.name() == "class"));
 }

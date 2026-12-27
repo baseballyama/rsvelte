@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 import { parse } from '@vue/compiler-sfc';
 
+import { Packed } from './packed.ts';
+
 const version = (installed: string): string =>
 	JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')).version;
 
@@ -52,14 +54,21 @@ export async function main(): Promise<void> {
 		left < right ? -1 : left > right ? 1 : 0,
 	);
 	mkdirSync(directory, { recursive: true });
+	const packed = new Packed();
+	const lines = names
+		.map((name) => {
+			const row = rows.get(name)!;
+			return `    (${packed.text(name)}, ${number(row.codes[0]!)}, ${number(row.codes[1] ?? 0)}, ${row.legacy}),\n`;
+		})
+		.join('');
 	writeFileSync(
 		path.join(directory, 'entities.rs'),
-		`// svelte ${version(svelte)}, @vue/compiler-sfc ${version(vue)}\n[\n${names
-			.map((name) => {
-				const row = rows.get(name)!;
-				return `    ("${name}", ${number(row.codes[0]!)}, ${number(row.codes[1] ?? 0)}, ${row.legacy}),`;
-			})
-			.join('\n')}\n]\n`,
+		[
+			`// svelte ${version(svelte)}, @vue/compiler-sfc ${version(vue)}\n`,
+			'use rsvelte_kernel::source::packed::{Strings, Text};\n',
+			`pub(crate) static NAMED: &[(Text, u32, u32, bool)] = &[\n${lines}];\n`,
+			packed.strings('pub(crate)'),
+		].join('\n'),
 	);
 	copyFileSync(path.join(svelte, 'LICENSE.md'), path.join(directory, 'LICENSE.svelte.md'));
 	writeFileSync(

@@ -1,4 +1,4 @@
-# svelte.compile.comments/client: 31858 match
+# svelte.compile.comments/client: 31863 match
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
@@ -4436,8 +4436,6 @@ svelte/svelte/packages/svelte/tests/validator/samples/window-binding-invalid-dim
 svelte/svelte/packages/svelte/tests/validator/samples/window-binding-invalid-innerwidth/input.svelte	official-rejected
 svelte/svelte/packages/svelte/tests/validator/samples/window-binding-invalid/input.svelte	official-rejected
 svelte/sveltekit/packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	official-rejected
-svelte/sveltepress/packages/theme-blog/src/components/SearchModal.svelte	mismatch
-svelte/sveltepress/packages/theme-default/src/components/Navbar.svelte	mismatch
 svelte/syntaxfm-website/src/lib/ComponentWindow.svelte	official-rejected
 svelte/syntaxfm-website/src/lib/Icon.svelte	skipped
 svelte/syntaxfm-website/src/lib/Loading.svelte	skipped

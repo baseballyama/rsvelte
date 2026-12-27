@@ -1,4 +1,12 @@
-use super::{is_known, longhands, names_keyframes, vendor_prefix, without_browser_prefix};
+use super::{
+    KNOWN, STRINGS, is_known, longhands, names_keyframes, vendor_prefix, without_browser_prefix,
+};
+
+#[test]
+fn known_properties_are_sorted_and_unique_for_binary_search() {
+    let names: Vec<&str> = STRINGS.iter(KNOWN).collect();
+    assert!(names.windows(2).all(|pair| pair[0] < pair[1]));
+}
 
 #[test]
 fn known_properties_come_from_the_vendored_list() {

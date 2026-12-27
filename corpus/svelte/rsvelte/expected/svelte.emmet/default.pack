@@ -6479,6 +6479,9 @@ https://svelte.dev/e/attribute_duplicate
 === 8 pattern/class-member-name.svelte	emmet.txt
 0 words
 
+=== 8 pattern/component-pure-mark-as-comment.svelte	emmet.txt
+0 words
+
 === 8 pattern/const-read-by-a-snippet-in-component-content.svelte	emmet.txt
 0 words
 
@@ -9050,6 +9053,12 @@ https://svelte.dev/e/js_parse_error
 https://svelte.dev/e/js_parse_error
 
 === 8 pattern/select-dynamic-multiple-size-binding.svelte	emmet.txt
+0 words
+
+=== 8 pattern/select-multiple-selection.svelte	emmet.txt
+0 words
+
+=== 8 pattern/select-spread-multiple.svelte	emmet.txt
 0 words
 
 === 8 pattern/self-closing-block-in-a-string.svelte	emmet.txt

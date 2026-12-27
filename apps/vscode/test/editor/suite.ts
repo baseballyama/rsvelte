@@ -36,6 +36,57 @@ async function apply(
 	assert.ok(await vscode.workspace.applyEdit(edit));
 }
 
+/** What a script shows of a component, beside VS Code's own TypeScript, which reads none. */
+async function inScripts(): Promise<void> {
+	const main = await open('src/main.ts');
+	const at = (text: string) => main.positionAt(main.getText().indexOf(text) + 1);
+	const hovers = async (text: string) => {
+		const found = await vscode.commands.executeCommand<vscode.Hover[]>(
+			'vscode.executeHoverProvider',
+			main.uri,
+			at(text),
+		);
+		return found.flatMap((hover) =>
+			hover.contents.map((content) => (typeof content === 'string' ? content : content.value)),
+		);
+	};
+	await until("the component's props", async () =>
+		(await hovers('Button')).some((text) => text.includes('Component<$$ComponentProps'))
+			? true
+			: undefined,
+	);
+	const plain = await until("the hover of VS Code's TypeScript", async () => {
+		const texts = (await hovers('title')).filter((text) => text.includes('title'));
+		return texts.length > 0 ? texts : undefined;
+	});
+	assert.equal(plain.length, 1, plain.join('\n'));
+	// Both type checks find the missing name, and only rsvelte's the wrong prop.
+	const errors = () =>
+		vscode.languages
+			.getDiagnostics(main.uri)
+			.filter((d) => d.source === 'ts')
+			.map((d) => String(typeof d.code === 'object' ? d.code.value : d.code))
+			.toSorted();
+	await until('each type error once', () =>
+		errors().join() === '2304,2322' ? true : undefined,
+	).catch(() => assert.deepEqual(errors(), ['2304', '2322']));
+
+	const names = await open('src/names.ts');
+	const edit = await vscode.commands.executeCommand<vscode.WorkspaceEdit>(
+		'vscode.executeDocumentRenameProvider',
+		names.uri,
+		names.positionAt(names.getText().indexOf('title')),
+		'heading',
+	);
+	assert.deepEqual(
+		edit
+			.entries()
+			.map(([uri]) => uri.path.split('/').at(-1))
+			.toSorted(),
+		['Button.svelte', 'main.ts', 'names.ts'],
+	);
+}
+
 export async function run(): Promise<void> {
 	const lint = await open('src/Lint.svelte');
 	assert.equal(lint.languageId, 'svelte');
@@ -115,6 +166,25 @@ export async function run(): Promise<void> {
 		hovered.join('\n'),
 	);
 
+	// The outline holds the names of the script, in its element.
+	const outline = await until('the outline', async () => {
+		const symbols = await vscode.commands.executeCommand<vscode.DocumentSymbol[]>(
+			'vscode.executeDocumentSymbolProvider',
+			typed.uri,
+		);
+		return symbols?.length > 0 ? symbols : undefined;
+	});
+	const script = outline.find((symbol) => symbol.name === 'script');
+	assert.deepEqual(
+		script?.children.map((symbol) => symbol.name),
+		['n'],
+	);
+	const found = await vscode.commands.executeCommand<vscode.SymbolInformation[]>(
+		'vscode.executeWorkspaceSymbolProvider',
+		'n',
+	);
+	assert.ok(found.some((symbol) => symbol.location.uri.path.endsWith('/Typed.svelte')));
+
 	// The server follows a changed setting without a restart, though VS Code tells only that one
 	// changed.
 	const settings = vscode.workspace.getConfiguration('svelte.plugin', typed.uri);
@@ -130,6 +200,8 @@ export async function run(): Promise<void> {
 	await until('no hover', async () => ((await hovers()) === 0 ? true : undefined));
 	await settings.update('typescript.hover.enable', undefined);
 	await until('the hover again', async () => ((await hovers()) > 0 ? true : undefined));
+
+	await inScripts();
 
 	const format = await open('src/Format.svelte');
 	const edits = await vscode.commands.executeCommand<vscode.TextEdit[]>(

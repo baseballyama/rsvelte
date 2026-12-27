@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+// The `rsvelte` command, until its first run puts the native program in its place.
+import('../bin/rsvelte.js');

@@ -4119,6 +4119,8 @@
 []
 === 2 pattern/class-member-name.svelte	symbols.json
 []
+=== 2 pattern/component-pure-mark-as-comment.svelte	symbols.json
+[]
 === 2 pattern/const-read-by-a-snippet-in-component-content.svelte	symbols.json
 []
 === 114 pattern/css/a-markup-comment-in-a-block.svelte	symbols.json
@@ -5754,6 +5756,10 @@
 === 2 pattern/script-top-level-return.svelte	symbols.json
 []
 === 2 pattern/select-dynamic-multiple-size-binding.svelte	symbols.json
+[]
+=== 2 pattern/select-multiple-selection.svelte	symbols.json
+[]
+=== 2 pattern/select-spread-multiple.svelte	symbols.json
 []
 === 2 pattern/self-closing-block-in-a-string.svelte	symbols.json
 []

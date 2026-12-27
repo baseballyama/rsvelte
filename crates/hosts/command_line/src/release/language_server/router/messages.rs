@@ -6,10 +6,11 @@ use serde::Deserialize;
 use serde_json::value::RawValue;
 
 use super::{COMPLETE, Shape};
+use crate::release::language_server::outline;
 use crate::release::language_server::rpc::{Id, Message};
 
 /// The URI of the document a request is on, if it names one.
-pub(super) fn document_of(request: &Message) -> Option<String> {
+pub(in crate::release::language_server) fn document_of(request: &Message) -> Option<String> {
     #[derive(Deserialize)]
     #[serde(rename_all = "camelCase")]
     struct On {
@@ -110,9 +111,14 @@ pub(super) fn joined(
     if !listed {
         return None;
     }
+    if matches!(shape, Shape::Outline)
+        && let Some(nested) = outline::nested(&items)
+    {
+        return Some(nested);
+    }
     let mut out = match shape {
         Shape::CompletionList => format!(r#"{{"isIncomplete":{incomplete},"items":["#),
-        Shape::Array => "[".to_owned(),
+        Shape::Array | Shape::Outline => "[".to_owned(),
     };
     for (index, item) in items.iter().enumerate() {
         if index > 0 {

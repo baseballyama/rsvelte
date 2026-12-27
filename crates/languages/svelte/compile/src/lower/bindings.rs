@@ -170,8 +170,8 @@ pub(super) fn check_binding(
         invalid("bind_invalid_name", &message, a.span)
     };
     let Some(hosts) = hosts_of(name) else {
-        let names: Vec<&str> = BINDINGS.iter().map(|&(n, _)| n).collect();
-        if let Some(near) = rsvelte_svelte_semantic::fuzzymatch::fuzzymatch(name, &names)
+        let names = BINDINGS.iter().map(|&(n, _)| n);
+        if let Some(near) = rsvelte_svelte_semantic::fuzzymatch::fuzzymatch(name, names)
             && BINDINGS.iter().any(|&(n, h)| {
                 n == near && !matches!(h, Hosts::Only(only) if !only.contains(&host))
             })

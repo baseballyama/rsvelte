@@ -33354,6 +33354,21 @@ let a = $state({ b: true });
 
 <div class:a.b>x</div>
 
+=== 199 pattern/component-pure-mark-as-comment.svelte	svelte
+<script>
+import { h } from './h.js';
+
+const dropped = /* @__PURE__ */ h();
+
+function local() {
+	return /* @__PURE__ */ h();
+}
+
+const kept = /* @__PURE__ */ local();
+</script>
+
+<p>{dropped}{kept}</p>
+
 === 232 pattern/const-read-by-a-snippet-in-component-content.svelte	svelte
 <script>
 let { C, v } = $props();
@@ -46758,6 +46773,51 @@ let many = $state(false);
 <select multiple={many} bind:clientWidth={width}>
 	<option>one</option>
 </select>
+
+=== 1083 pattern/select-multiple-selection.svelte	svelte
+<script>
+let { many = false, chosen = $bindable([]) } = $props();
+let several = $state([]);
+let one = $state({ id: 1 });
+let raw = $state.raw([]);
+let checked = $state([]);
+let kind = $state('checkbox');
+let holder = $state({ value: [] });
+</script>
+
+<select multiple bind:value={several}><option value={one}>a</option></select>
+<select bind:value={one}><option value={one}>a</option></select>
+<select multiple bind:value={raw}><option value={one}>a</option></select>
+<select multiple bind:value={chosen}><option value={one}>a</option></select>
+<select multiple bind:value={holder.value}><option value={one}>a</option></select>
+
+<input type="checkbox" value={one} bind:group={checked} />
+<input type="radio" value={one} bind:group={checked} />
+<input {...{ type: kind }} value={one} bind:group={checked} />
+
+<select multiple={many} value={several}><option value={one}>a</option></select>
+<select multiple={several.length > 1 && kind.startsWith('c')}><option>a</option></select>
+<select multiple={true}><option>a</option></select>
+<select multiple={false}><option>a</option></select>
+
+=== 375 pattern/select-spread-multiple.svelte	svelte
+<script>
+let { options, value = $bindable(), children, ...rest } = $props();
+</script>
+
+<select {...rest} bind:value>
+	{#each options as option (option)}
+		<option value={option}>{option}</option>
+	{/each}
+</select>
+
+<select {...rest} multiple={false} class="narrow"></select>
+
+<svg><select {...rest}></select></svg>
+
+<optgroup {...rest}>
+	{@render children?.()}
+</optgroup>
 
 === 58 pattern/self-closing-block-in-a-string.svelte	svelte
 <script>
