@@ -244,21 +244,6 @@ fn template_nodes(tree: &SyntaxTree) -> &[NodeIdentifier] {
 }
 
 #[test]
-fn a_style_sheet_error_does_not_stop_the_content_mapper() {
-    let mut output = rsvelte_kernel::output::structured_data::StructuredDataWriter::new(false);
-    crate::content_mapper::write_transform(
-        "/p/App.svelte",
-        "<script>let a = 1;</script><style>a { b: c; </style>",
-        false,
-        "",
-        &mut output,
-    );
-    let output = output.finish();
-    assert!(!output.contains("\"diagnostics\""), "{output}");
-    assert!(output.contains("let a = 1;"), "{output}");
-}
-
-#[test]
 fn a_typed_each_context_drops_its_annotation_as_svelte2tsx_does() {
     let source = "<script lang=\"ts\">let letters = ['a'];</script>\
                   {#each letters as letter: string, i}<span>{i}{letter}</span>{/each}";

@@ -4,6 +4,7 @@
 //! JavaScript is parsed by oxc in place, into the component's one arena, and the parser, not a
 //! brace scan, decides where each expression ends.
 
+mod as_checked;
 mod attribute;
 mod block;
 mod checked_scripts;
@@ -29,6 +30,7 @@ mod token;
 mod typescript_suggestion;
 mod whitespace;
 
+pub use as_checked::{parse_as_checked, parse_for_editor_as_checked};
 pub use checked_scripts::{CheckedScripts, Languages, checked_scripts};
 pub use element_rules::{AUTOCLOSING_CHILDREN, Autoclosing, is_void};
 pub use error::ParseError;
@@ -146,45 +148,6 @@ pub fn parse_reading_scripts_as_typescript(source_text: &str) -> Result<Componen
         Markup::Compiler,
         Recording::Words,
     )
-}
-
-/// The component as svelte-check's checker reads svelte2tsx's output.
-///
-/// Each script is TypeScript when [`Component::checked_as_typescript`], else JavaScript with
-/// JSX, where TypeScript also reads TypeScript syntax and reports it.
-///
-/// The errors of a script that language rejects are [`Component::script_typescript_errors`],
-/// and its program is empty.
-///
-/// # Errors
-///
-/// As [`parse`], outside the scripts.
-pub fn parse_as_checked(source_text: &str) -> ParseResult<Component> {
-    let component = parse_with(
-        source_text,
-        Scripts::ReadAsChecked,
-        Markup::Compiler,
-        Recording::Words,
-    )?;
-    // The compiler's language came first; svelte2tsx's can differ only by the script tags.
-    let read_as = |component: &Component| {
-        [&component.instance, &component.module]
-            .into_iter()
-            .flatten()
-            .any(|script| script.typescript)
-    };
-    let typescript = component.checked_as_typescript(source_text);
-    if read_as(&component) == typescript {
-        return Ok(component);
-    }
-    Ok(parse_as(
-        source_text,
-        Scripts::ReadAsChecked,
-        Markup::Compiler,
-        Recording::Words,
-        typescript,
-    )
-    .0?)
 }
 
 /// The component as svelte-eslint-parser reads it: as
