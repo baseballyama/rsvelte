@@ -21171,6 +21171,12 @@ https://svelte.dev/e/attribute_duplicate
 4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
 4:18 4:18-4:21 markdown 4a87e9ccd6f2c172
 
+=== 164 pattern/component-pure-mark-as-comment.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:2 markdown d23d57b2c55694f8
+12:20 12:20-12:21 markdown d23d57b2c55694f8
+
 === 193 pattern/css/a-markup-comment-in-a-block.svelte	hover.txt
 0:1 0:1-0:2 markdown d23d57b2c55694f8
 0:3 0:3-0:8 markdown 628a1473bdeda401

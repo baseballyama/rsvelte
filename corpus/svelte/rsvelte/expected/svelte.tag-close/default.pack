@@ -11525,6 +11525,10 @@
 0:8 $0</script>
 4:15 $0</div>
 
+=== 28 pattern/component-pure-mark-as-comment.svelte	tag-close.txt
+0:8 $0</script>
+12:3 $0</p>
+
 === 27 pattern/css/a-markup-comment-in-a-block.svelte	tag-close.txt
 0:13 $0</p>
 2:7 $0</style>

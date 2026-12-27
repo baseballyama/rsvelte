@@ -26189,6 +26189,12 @@ https://svelte.dev/e/attribute_duplicate
 4:5 249 0 eb7707d3a677baaf
 4:18 127 0 f88ac1b687e62300
 
+=== 112 pattern/component-pure-mark-as-comment.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+10:2 127 0 eae3fe223ad9320c
+12:1 131 0 cfc8de04688baa32
+12:20 127 0 0b3526b91eb85dc0
+
 === 162 pattern/css/a-markup-comment-in-a-block.svelte	completion.txt
 0:1 132 0 eeb475fe27c35a01
 0:3 248 0 d24c64aab351d7b9

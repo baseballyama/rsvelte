@@ -4125,6 +4125,8 @@
 []
 === 2 pattern/class-member-name.svelte	folding.json
 []
+=== 2 pattern/component-pure-mark-as-comment.svelte	folding.json
+[]
 === 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json
 [{"startLine":3,"endLine":4}]
 === 29 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	folding.json

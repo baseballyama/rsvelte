@@ -33990,6 +33990,21 @@ plain text with no script, no markup elements and no expressions
 
 <div class:a.b>x</div>
 
+=== 212 pattern/component-pure-mark-as-comment.svelte	svelte
+<script>
+  import { h } from "./h.js";
+
+  const dropped = /* @__PURE__ */ h();
+
+  function local() {
+    return /* @__PURE__ */ h();
+  }
+
+  const kept = /* @__PURE__ */ local();
+</script>
+
+<p>{dropped}{kept}</p>
+
 === 69 pattern/css/a-markup-comment-in-a-block.svelte	svelte
 <p class="a">x</p>
 
