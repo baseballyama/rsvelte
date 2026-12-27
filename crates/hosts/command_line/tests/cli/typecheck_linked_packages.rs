@@ -215,3 +215,31 @@ fn typecheck_reads_a_component_of_another_package_that_imports_name() {
         assert!(report.contains("Found 3 errors"), "{imports}\n{report}");
     }
 }
+
+/// `imports` of two packages under one tsconfig can give a specifier different files.
+#[test]
+fn typecheck_keeps_what_a_specifier_means_in_each_package() {
+    let project = linked(
+        "",
+        &[
+            (
+                "app/package.json",
+                r##"{"name":"app","type":"module","imports":{"#c":"dep/C.svelte"}}"##,
+            ),
+            ("app/src/a.ts", "export { default } from '#c';\n"),
+            (
+                "app/src/b/package.json",
+                r##"{"name":"b","type":"module","imports":{"#c":"./c.ts"}}"##,
+            ),
+            ("app/src/b/c.ts", "export const one = 1;\n"),
+            (
+                "app/src/b/use.ts",
+                "import { one } from '#c';\nexport const two: number = one;\n",
+            ),
+            ("dep/package.json", r#"{"name":"dep","type":"module"}"#),
+            ("dep/C.svelte", "<p>text</p>\n"),
+        ],
+    );
+    let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+    assert!(!report.contains("use.ts"), "{report}");
+}

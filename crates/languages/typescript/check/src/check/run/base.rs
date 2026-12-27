@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use rsvelte_typescript_api::{Layer, Project, Session};
 
 use super::declared;
-use super::package_imports::{self, Files, Paths};
+use super::package_imports::{self, Reading, WriteOptions};
 use super::selection::{self, Selected};
 use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
@@ -60,26 +60,17 @@ pub(super) fn base_project(
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     // One snapshot holds both projects.
     let declared = |path: &Path| req.env.reads_declaration(path);
-    let text = |files: &[PathBuf], paths: Option<&Paths>| {
-        selection::config(req, root, base, store, Some((files, paths))).1
+    let config = |files: &[PathBuf], options: WriteOptions<'_>| {
+        selection::config(req, root, base, store, Some((files, options))).1
     };
     let opened = declared::open(session, &configs, layer, &declared, &|files| {
-        text(files, None)
+        config(files, &|_| ())
     })?;
-    let importers: HashSet<&Path> = (paths.iter().zip(&req.imports))
-        .filter(|(_, imports)| {
-            (imports.iter()).any(|checked| checked.import.specifier.starts_with('#'))
-        })
-        .map(|(path, _)| path.as_path())
-        .collect();
-    let files = Files {
-        import: &|file| importers.contains(file),
-        mapped: &|file| req.env.reader(file).is_some(),
+    let reading = Reading {
+        reader: &|file| req.env.reader(file).copied(),
+        config: &config,
     };
-    let (opened, crossing) =
-        package_imports::open(session, &configs, layer, opened, &files, &|files, paths| {
-            text(files, Some(paths))
-        })?;
+    let (opened, crossing) = package_imports::open(session, &configs, layer, opened, &reading)?;
     let mut projects = opened.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
     let (untyped, reports_untyped) = match projects.next() {

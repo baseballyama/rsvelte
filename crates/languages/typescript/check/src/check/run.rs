@@ -8,6 +8,9 @@ use std::time::{Duration, Instant};
 
 use base::{BaseProject, base_project};
 use overlay::{overlay_roots, tsconfig_json};
+use oxc_allocator::Allocator;
+use oxc_parser::Parser;
+use oxc_span::SourceType;
 use rsvelte_kernel::performance::measurement;
 use rsvelte_kernel::source::paths;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
@@ -16,7 +19,8 @@ use shares::{Checked, Helpers, Idle, Resolving, check_shares};
 use untyped::reread::{Rereading, apart};
 use untyped::{UntypedDocuments, UntypedImport};
 
-use super::{StandIn, Tsc, TypeScriptEnv};
+use super::{FileReader, StandIn, Tsc, TypeScriptEnv};
+use crate::Import;
 use crate::type_checker::{CONTRACT, TypeChecker};
 
 #[derive(Debug)]
@@ -466,6 +470,19 @@ fn layer(
 /// What native TypeScript adds to a finding in code a content mapper synthesized.
 pub(super) const VIRTUAL_CODE: &str =
     "This location is in virtual code produced by the content mapper";
+
+/// The modules the file at `path` with this `text` names; `reader` reads a file of a language.
+fn imports_in(path: &Path, text: &str, reader: Option<FileReader>) -> Vec<Import> {
+    if let Some(reader) = reader {
+        return (reader.imports)(text);
+    }
+    let Ok(source_type) = SourceType::from_path(path) else {
+        return Vec::new();
+    };
+    let allocator = Allocator::default();
+    let program = Parser::new(&allocator, text, source_type).parse().program;
+    crate::imports(&program, text)
+}
 
 /// Each document's index by its path, the first of a path given twice.
 fn path_index(paths: &[PathBuf]) -> HashMap<&Path, usize> {

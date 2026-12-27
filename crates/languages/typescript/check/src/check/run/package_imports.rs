@@ -2,8 +2,10 @@
 //! loses there that a content mapper reads the file: it reports TS6263 and does not load it. It
 //! loads the same file through `paths`, which it reads before `imports`.
 
-use std::collections::{BTreeMap, HashMap};
+use std::borrow::Cow;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
@@ -11,20 +13,24 @@ use rsvelte_typescript_api::{DiagnosticKind, Layer, Project, Session};
 use serde::Deserialize;
 use serde::de::IgnoredAny;
 
-/// `compilerOptions.paths`: each pattern and its targets.
-pub(super) type Paths = Vec<(String, Vec<PathBuf>)>;
+use super::untyped::matched;
+use crate::Import;
+use crate::check::FileReader;
 
-/// What tells the components apart in a project's files.
-pub(super) struct Files<'a> {
-    /// Whether a file may import a specifier that starts with `#`.
-    pub(super) import: &'a dyn Fn(&Path) -> bool,
-    /// Whether a content mapper reads a file.
-    pub(super) mapped: &'a dyn Fn(&Path) -> bool,
+/// Writes compiler options over those of the tsconfig a config extends.
+pub(super) type WriteOptions<'a> = &'a dyn Fn(&mut StructuredDataWriter);
+
+/// How to read the files of a project and to write its config.
+pub(super) struct Reading<'a> {
+    /// The reader of a file that a content mapper reads.
+    pub(super) reader: &'a dyn Fn(&Path) -> Option<FileReader>,
+    /// The text of the project's config with these root files and options.
+    pub(super) config: &'a dyn Fn(&[PathBuf], WriteOptions<'_>) -> String,
 }
 
 /// Opens `configs` again where the project of the first, in `opened`, imports components that
-/// `imports` take from another package, with these in its `paths`; `text` gives the first config
-/// with these root files and `paths`. It also returns those components.
+/// `imports` take from another package, with these in its `paths`. It also returns those
+/// components.
 ///
 /// # Errors
 /// The checker fails.
@@ -32,119 +38,215 @@ pub(super) fn open(
     session: &mut Session,
     configs: &[&Path],
     layer: &mut Layer,
-    opened: Vec<Project>,
-    files: &Files<'_>,
-    text: &dyn Fn(&[PathBuf], &Paths) -> String,
+    mut opened: Vec<Project>,
+    reading: &Reading<'_>,
 ) -> Result<(Vec<Project>, Vec<PathBuf>), String> {
     let Some(project) = opened.first() else {
         return Ok((opened, Vec::new()));
     };
-    let components = components(session, project, files)?;
-    if components.is_empty() {
-        return Ok((opened, Vec::new()));
+    let (roots, own) = (project.root_files.clone(), project.paths.clone());
+    let mut packages = Packages::default();
+    let mut ambiguous = BTreeSet::new();
+    let mut added = BTreeMap::new();
+    // A component that loads may import another one so.
+    while let Some(project) = opened.first() {
+        let files = session.source_file_names(project)?;
+        let uses = packages.uses(&files, layer, reading);
+        let found = components(session, configs[0], layer, reading, &uses)?;
+        ambiguous.extend(two_meanings(&uses, &found));
+        let components: BTreeMap<String, PathBuf> = (uses.into_iter().zip(found))
+            .filter(|((specifier, _), _)| !ambiguous.contains(specifier))
+            .filter_map(|((specifier, _), path)| Some((specifier, path?)))
+            .collect();
+        if components == added {
+            break;
+        }
+        let options = |output: &mut StructuredDataWriter| write_paths(output, &own, &components);
+        let text = (reading.config)(&roots, &options);
+        layer.files.insert(configs[0].to_owned(), text);
+        let again = session.open(configs, layer)?;
+        session.release(project.snapshot)?;
+        opened = again;
+        added = components;
     }
-    let mut paths = project.paths.clone();
-    paths.retain(|(pattern, _)| !components.contains_key(pattern));
-    paths.extend(
-        (components.iter()).map(|(specifier, path)| (specifier.clone(), vec![path.clone()])),
-    );
-    let text = text(&project.root_files, &paths);
-    layer.files.insert(configs[0].to_owned(), text);
-    let again = session.open(configs, layer)?;
-    session.release(project.snapshot)?;
-    Ok((again, components.into_values().collect()))
+    Ok((opened, added.into_values().collect()))
 }
 
-/// By specifier, the components of other packages that the files of `project` import by `imports`.
+/// A specifier and the directory of the package that imports it.
+type Use = (String, Rc<Path>);
+
+/// The component of another package that each of `uses` reaches, as the checker says of files that
+/// import only these.
 fn components(
     session: &mut Session,
-    project: &Project,
-    files: &Files<'_>,
-) -> Result<BTreeMap<String, PathBuf>, String> {
-    let mut packages = Packages::default();
-    // The program's files are asked for only where the project's own packages need them.
-    if !(project.root_files.iter()).any(|file| packages.name_another(file)) {
-        return Ok(BTreeMap::new());
+    config: &Path,
+    layer: &mut Layer,
+    reading: &Reading<'_>,
+    uses: &BTreeSet<Use>,
+) -> Result<Vec<Option<PathBuf>>, String> {
+    if uses.is_empty() {
+        return Ok(Vec::new());
     }
-    let program = session.source_file_names(project)?;
-    let importers: Vec<&Path> = (program.iter().map(PathBuf::as_path))
-        .filter(|file| packages.name_another(file) && (files.import)(file))
+    let mut probes: BTreeMap<PathBuf, String> = BTreeMap::new();
+    for (specifier, package) in uses {
+        let text = probes.entry(package.join(PROBE)).or_default();
+        let mut import = StructuredDataWriter::new(false);
+        import.write_string(specifier);
+        text.extend(["export * from ", &import.finish(), ";\n"]);
+    }
+    let files: Vec<PathBuf> = probes.keys().cloned().collect();
+    let config = config.with_file_name(PROBE_CONFIG);
+    let text = (reading.config)(&files, &|output| {
+        output.key("allowArbitraryExtensions").write_boolean(false);
+    });
+    layer.files.extend(probes);
+    layer.files.insert(config.clone(), text);
+    let opened = session.open(&[&config], layer)?;
+    for file in files.iter().chain([&config]) {
+        layer.files.remove(file);
+    }
+    let project = opened.first().ok_or("the checker opened no probe")?;
+    let asked: Vec<&Path> = files.iter().map(PathBuf::as_path).collect();
+    let found = session.diagnostics(project, DiagnosticKind::Semantic, Some(&asked))?;
+    session.release(project.snapshot)?;
+    let reached: HashMap<(&str, &Path), &Path> = (found.iter())
+        .filter(|found| found.code == NEEDS_OPTION)
+        .filter_map(|found| {
+            let (specifier, path) = resolution(&found.text)?;
+            Some(((specifier, found.file_name.as_deref()?.parent()?), path))
+        })
+        .filter(|(_, path)| (reading.reader)(path).is_some())
         .collect();
-    if importers.is_empty() {
-        return Ok(BTreeMap::new());
-    }
-    let found = session.diagnostics(project, DiagnosticKind::Semantic, Some(&importers))?;
-    Ok((found.iter())
-        .filter_map(|found| resolution(found.code, &found.text))
-        .filter(|(specifier, path)| specifier.starts_with('#') && (files.mapped)(path))
-        .map(|(specifier, path)| (specifier.to_owned(), path.to_owned()))
+    Ok((uses.iter())
+        .map(|(specifier, package)| reached.get(&(specifier.as_str(), &**package)))
+        .map(|path| path.map(|path| (*path).to_owned()))
         .collect())
 }
 
-/// Writes `paths` in the `compilerOptions` of a tsconfig.
-pub(super) fn write_paths(output: &mut StructuredDataWriter, paths: &Paths) {
+/// The file that imports the specifiers of a package, in its directory, and the project of these.
+const PROBE: &str = ".rsvelte.imports.ts";
+const PROBE_CONFIG: &str = ".rsvelte.imports.json";
+
+/// The specifiers that two packages of `uses` give different files in `found`. `paths` holds for
+/// the whole project, so it can say only one of them.
+fn two_meanings(uses: &BTreeSet<Use>, found: &[Option<PathBuf>]) -> Vec<String> {
+    // The uses are in the order of their specifiers.
+    (uses.iter().zip(found))
+        .zip(uses.iter().zip(found).skip(1))
+        .filter(|(((one, _), first), ((other, _), second))| one == other && first != second)
+        .map(|(((specifier, _), _), _)| specifier.clone())
+        .collect()
+}
+
+/// Writes the `paths` option: the project's `own`, with `components` by specifier.
+fn write_paths(
+    output: &mut StructuredDataWriter,
+    own: &[(String, Vec<PathBuf>)],
+    components: &BTreeMap<String, PathBuf>,
+) {
     output.key("paths").begin_object();
-    for (pattern, targets) in paths {
+    for (pattern, targets) in own.iter().filter(|(own, _)| !components.contains_key(own)) {
         output.key(pattern).begin_array();
         for target in targets {
             output.write_string(&paths::typescript(target));
         }
         output.end_array();
     }
+    for (specifier, path) in components {
+        output
+            .key(specifier)
+            .begin_array()
+            .write_string(&paths::typescript(path))
+            .end_array();
+    }
     output.end_object();
 }
 
-/// The parts of the messages that name a specifier and the file it reaches without loading it:
-/// TS6263, and TS7016 where the project allows every extension.
-const UNLOADED: [(u32, [&str; 3]); 2] = [
-    (6263, ["Module '", "' was resolved to '", "', but '"]),
-    (
-        7016,
-        [
-            "Could not find a declaration file for module '",
-            "'. '",
-            "' implicitly has an 'any' type",
-        ],
-    ),
-];
+/// "Module '{0}' was resolved to '{1}', but '--allowArbitraryExtensions' is not set."
+const NEEDS_OPTION: u32 = 6263;
 
-/// The specifier and the file of an [`UNLOADED`] message.
-fn resolution(code: u32, message: &str) -> Option<(&str, &Path)> {
-    let (_, [start, middle, end]) = UNLOADED.iter().find(|(known, _)| *known == code)?;
-    let (specifier, rest) = message.strip_prefix(start)?.split_once(middle)?;
-    let (path, _) = rest.rsplit_once(end)?;
+/// The specifier and the file of a [`NEEDS_OPTION`] message.
+fn resolution(message: &str) -> Option<(&str, &Path)> {
+    let (specifier, rest) =
+        (message.strip_prefix("Module '")?).split_once("' was resolved to '")?;
+    let (path, _) = rest.rsplit_once("', but '")?;
     Some((specifier, Path::new(path)))
 }
 
-/// Whether the `imports` of the package of each directory's files name another package.
+/// The package that holds each directory, where it has `imports`.
 #[derive(Default)]
-struct Packages(HashMap<PathBuf, bool>);
+struct Packages(HashMap<PathBuf, Option<Rc<Package>>>);
 
 impl Packages {
-    fn name_another(&mut self, file: &Path) -> bool {
-        (file.parent()).is_some_and(|directory| self.of(directory))
+    /// The imports of `files` that go by the `imports` of their package; none where no package
+    /// takes one of them from another package.
+    fn uses(&mut self, files: &[PathBuf], layer: &Layer, reading: &Reading<'_>) -> BTreeSet<Use> {
+        let mut in_package = |file: &PathBuf| Some((file.clone(), self.of(file.parent()?)?));
+        let files: Vec<(PathBuf, Rc<Package>)> = files.iter().filter_map(&mut in_package).collect();
+        if !(files.iter()).any(|(_, package)| package.imports.values().any(Target::is_a_package)) {
+            return BTreeSet::new();
+        }
+        let mut uses = BTreeSet::new();
+        let mut crosses = false;
+        for (file, package) in &files {
+            for import in imports_of(file, layer, reading) {
+                if import.specifier.starts_with('#') {
+                    crosses |= package.takes_from_another(&import.specifier);
+                    uses.insert((import.specifier, Rc::clone(&package.directory)));
+                }
+            }
+        }
+        if crosses { uses } else { BTreeSet::new() }
     }
 
-    fn of(&mut self, directory: &Path) -> bool {
-        if let Some(&known) = self.0.get(directory) {
-            return known;
+    fn of(&mut self, directory: &Path) -> Option<Rc<Package>> {
+        if let Some(known) = self.0.get(directory) {
+            return known.clone();
         }
-        let names = std::fs::read_to_string(directory.join("package.json")).map_or_else(
-            |_| directory.parent().is_some_and(|above| self.of(above)),
-            |text| {
-                serde_json::from_str::<Package>(text.trim_start_matches('\u{feff}'))
-                    .is_ok_and(|package| package.imports.values().any(Target::is_a_package))
-            },
+        let package = std::fs::read_to_string(directory.join("package.json")).map_or_else(
+            |_| self.of(directory.parent()?),
+            |text| Package::read(directory, &text).map(Rc::new),
         );
-        self.0.insert(directory.to_owned(), names);
-        names
+        self.0.insert(directory.to_owned(), package.clone());
+        package
     }
 }
 
-#[derive(Deserialize)]
+/// The modules `file` names, as `layer` holds it or else the disk.
+fn imports_of(file: &Path, layer: &Layer, reading: &Reading<'_>) -> Vec<Import> {
+    let text = (layer.files.get(file)).map_or_else(
+        || Cow::Owned(std::fs::read_to_string(file).unwrap_or_default()),
+        |text| Cow::Borrowed(text.as_str()),
+    );
+    // Most files import nothing so, and need no parse.
+    if !text.contains("'#") && !text.contains("\"#") {
+        return Vec::new();
+    }
+    super::imports_in(file, &text, (reading.reader)(file))
+}
+
 struct Package {
-    #[serde(default)]
+    directory: Rc<Path>,
     imports: HashMap<String, Target>,
+}
+
+impl Package {
+    fn read(directory: &Path, text: &str) -> Option<Self> {
+        #[derive(Deserialize)]
+        struct Manifest {
+            imports: HashMap<String, Target>,
+        }
+        let manifest: Manifest = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
+        Some(Self {
+            directory: directory.into(),
+            imports: manifest.imports,
+        })
+    }
+
+    fn takes_from_another(&self, specifier: &str) -> bool {
+        (self.imports.iter())
+            .any(|(pattern, target)| matched(pattern, specifier).is_some() && target.is_a_package())
+    }
 }
 
 /// What an entry of `imports` gives.
