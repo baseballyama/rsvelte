@@ -181,7 +181,10 @@ fn typecheck_loads_a_component_its_linked_package_imports_by_another_name() {
 /// else imports. The declaration of a stylesheet still needs its option.
 #[test]
 fn typecheck_reads_a_component_of_another_package_that_imports_name() {
-    let component = "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n\tn satisfies string;\n</script>\n\n{n}\n";
+    let component = "<script lang=\"ts\">\n\
+                     \tlet { n }: { n: number } = $props();\n\
+                     \tn satisfies string;\n\
+                     </script>\n\n{n}\n";
     for (imports, specifier) in [
         (r##""#c":"dep/C.svelte""##, "#c"),
         (r##""#dep/*":"dep/*""##, "#dep/C.svelte"),
