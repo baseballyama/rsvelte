@@ -103,9 +103,10 @@ pub(super) fn accepted(
             }
         }
         TypeScriptReader::Erasing => {
-            // TypeScript's emit drops every modifier of an object literal's property.
+            // TypeScript's emit drops every modifier of an object literal's property, but reads
+            // `default` there as the property's name unless a declaration follows it.
             if head.of == Of::ObjectProperty {
-                return true;
+                return !words.contains(&Kind::Default);
             }
             let parameter = matches!(
                 head.of,

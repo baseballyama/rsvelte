@@ -208,10 +208,19 @@ fn an_erasure_reads_the_modifiers_typescript_s_emit_drops_from_an_object_literal
     ] {
         assert!(!rejects(TypeScriptReader::Erasing, text), "{text:?}");
     }
-    // The emit keeps `static` and `accessor` on a method, which acorn rejects.
+    // The emit keeps `static` and `accessor` on a method, which acorn rejects. TypeScript reads
+    // `default` before a property as a name, so rsvelte refuses these rather than erase it.
     for text in [
         "const o = { static m() {} };",
         "const o = { accessor m() {} };",
+        "const o = { default x: 1 };",
+        "const o = { default [k]: 1 };",
+        "const o = { default public x: 1 };",
+        "const o = { default \"s\": 1 };",
+        "const o = { default 0: 1 };",
+        "const o = { default y };",
+        "const o = { export default x: 1 };",
+        "class C { f = { default x: 1 }; }",
     ] {
         assert!(rejects(TypeScriptReader::Erasing, text), "{text:?}");
     }
