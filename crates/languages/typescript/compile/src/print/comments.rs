@@ -42,7 +42,7 @@ struct Note {
 
 pub(super) struct CommentCursor<'a> {
     text: &'a str,
-    /// The comments the cursor writes, in source order; annotations are the printer's own.
+    /// The comments the cursor writes, in source order.
     comments: Vec<Note>,
     next: usize,
     /// How many nodes are being printed.
@@ -54,7 +54,6 @@ pub(super) struct CommentCursor<'a> {
 impl<'a> CommentCursor<'a> {
     pub(super) fn new(text: &'a str, comments: &[Comment]) -> Self {
         let mut comments: Vec<Note> = (comments.iter())
-            .filter(|c| !(c.is_pure() || c.is_no_side_effects() || c.is_annotation()))
             .map(|c| Note {
                 span: c.span,
                 shape: if c.is_line() {

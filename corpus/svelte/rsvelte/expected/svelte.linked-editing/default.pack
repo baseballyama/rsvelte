@@ -18507,6 +18507,12 @@
 4:1 4:4 4:1-4:4 4:18-4:21
 4:18 4:21 4:1-4:4 4:18-4:21
 
+=== 120 pattern/component-pure-mark-as-comment.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 10:2-10:8
+10:2 10:8 0:1-0:7 10:2-10:8
+12:1 12:2 12:1-12:2 12:20-12:21
+12:20 12:21 12:1-12:2 12:20-12:21
+
 === 156 pattern/const-read-by-a-snippet-in-component-content.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8

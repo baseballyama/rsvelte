@@ -97947,6 +97947,37 @@ export default Class_member_name;
 	}
 ]
 
+=== 907 pattern/component-pure-mark-as-comment.svelte	js
+Component_pure_mark_as_comment[$.FILENAME] = 'pattern/component-pure-mark-as-comment.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { h } from "./h.js";
+
+function Component_pure_mark_as_comment($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const dropped = /* @__PURE__ */ h();
+
+			function local() {
+				return (/* @__PURE__ */ h());
+			}
+
+			const kept = /* @__PURE__ */ local();
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 13, 0);
+			$$renderer.push(`${$.escape(dropped)}${$.escape(kept)}</p>`);
+			$.pop_element();
+		},
+		Component_pure_mark_as_comment
+	);
+}
+
+Component_pure_mark_as_comment.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Component_pure_mark_as_comment;
 === 1811 pattern/const-read-by-a-snippet-in-component-content.svelte	js
 Const_read_by_a_snippet_in_component_content[$.FILENAME] = 'pattern/const-read-by-a-snippet-in-component-content.svelte';
 

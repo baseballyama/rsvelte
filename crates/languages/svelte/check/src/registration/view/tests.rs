@@ -8,7 +8,7 @@ fn a_dynamic_import_s_specifier_is_an_import_too() {
         "\t\tawait import('./d.svelte');\n\t\timport(name);\n\t\timport('pkg');\n\t}\n</script>\n",
     );
     let component = rsvelte_svelte_syntax::parse::parse(source).expect("valid Svelte source");
-    let found: Vec<_> = imports(&component)
+    let found: Vec<_> = imports(&component, source)
         .into_iter()
         .map(|import| (import.at.text(source).to_owned(), import.specifier))
         .collect();

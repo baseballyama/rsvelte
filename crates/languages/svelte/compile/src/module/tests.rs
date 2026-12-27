@@ -595,4 +595,5 @@ mod ambient_enums;
 mod erased_comments;
 mod erased_errors;
 mod namespace_exports;
+mod pure_annotations;
 mod undefined_exports;
