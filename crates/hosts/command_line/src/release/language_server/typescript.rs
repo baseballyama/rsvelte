@@ -196,9 +196,10 @@ pub(super) async fn serve(
                 () = to_checker(&mut input, initialize, ends, &prepared.configs, &proxy) => {}
                 () = answering => {}
             }
+            // The checker has nothing to save, and one that hangs would keep the editor waiting.
+            drop(child.kill().await);
             drop(checker);
             drop(writing.await);
-            drop(child.wait().await);
         }
         Some(Err(error)) => {
             drop(router.send(log(&format!("the type checker does not start: {error}"))));
@@ -268,7 +269,16 @@ async fn to_checker(
         .or(initialize.parameters);
     drop(checker.send(initialize));
     while let Some(mut message) = next(input).await {
-        // The checker reads `null` parameters, which some clients send to `exit`, as wrong ones.
+        // The checker may hang as it shuts down, so it is stopped at `exit` instead.
+        match (message.method.as_deref(), &message.id) {
+            (Some("shutdown"), Some(id)) => {
+                drop(router.send(Message::empty(id.clone())));
+                continue;
+            }
+            (Some("exit"), None) => return,
+            _ => {}
+        }
+        // The checker reads `null` parameters, which some clients send, as wrong ones.
         if message
             .parameters
             .as_deref()
@@ -301,12 +311,9 @@ async fn to_checker(
         proxy.documents.read(&message);
         proxy.added_lines.ask(&message);
         proxy.projected.ask(&message);
-        let method = message.method.clone();
+        let initialized = message.method.as_deref() == Some("initialized");
         drop(checker.send(message));
-        if method.as_deref() == Some("exit") {
-            return;
-        }
-        if method.as_deref() == Some("initialized") {
+        if initialized {
             for config in configs {
                 drop(checker.send(config.message()));
             }
