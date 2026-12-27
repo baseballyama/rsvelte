@@ -184,7 +184,7 @@ pub(super) async fn serve(
                 scripts: Scripts::new(wanted, Arc::clone(&asks)),
                 asks,
                 added_lines: AddedLines::new(Arc::clone(&documents), plugins),
-                projected: Projected::default(),
+                projected: Projected::new(Arc::clone(&documents)),
                 sveltekit,
                 documents,
             });

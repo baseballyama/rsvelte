@@ -1,6 +1,6 @@
 use std::fmt::Write as _;
 
-use rsvelte_kernel::output::emitter::Emitter;
+use rsvelte_kernel::output::emitter::{Atom, Emitter};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::Range;
 
@@ -20,9 +20,33 @@ pub fn emit(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
 }
 
 /// [`emit`], with the declaration of the default export at the start of the component, where an
-/// editor goes from a name that imports it.
+/// editor goes from a name that imports it, and a point at the end of each copy.
 pub(crate) fn emit_for_editor(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
-    print(tree, source, path, Some(Span::new(0, 0)))
+    let mut output = print(tree, source, path, Some(Span::new(0, 0)));
+    mark_ends(&mut output);
+    output
+}
+
+/// Adds a point at the end of each copy that no other segment starts at.
+///
+/// The checker reads a copy as ending before its end, and offers a name to import only where the
+/// cursor maps back to the component, so none at the end of the word being typed.
+fn mark_ends(output: &mut Emitter) {
+    let copies = || output.mappings.iter().filter(|copy| copy.len > 0);
+    let mut starts: Vec<u32> = (copies().map(|copy| copy.generated))
+        .chain(output.atoms.iter().map(|atom| atom.generated.start_offset))
+        .collect();
+    starts.sort_unstable();
+    let ends: Vec<Atom> = copies()
+        .map(|copy| (copy.generated + copy.len, copy.source_text + copy.len))
+        .filter(|(generated, _)| starts.binary_search(generated).is_err())
+        .map(|(generated, original)| Atom {
+            generated: Span::new(generated, generated),
+            original: Span::new(original, original),
+        })
+        .collect();
+    output.atoms.extend(ends);
+    output.atoms.sort_by_key(|atom| atom.generated.start_offset);
 }
 
 fn print(tree: &SyntaxTree, source: &str, path: &str, declared: Option<Span>) -> Emitter {
@@ -122,6 +146,7 @@ impl Printer<'_> {
         self.output.push("\"");
         match spelling {
             Spelling::AsWritten => self.output.push(name.text(self.source)),
+            Spelling::Typed => self.output.copy(self.source, name),
             Spelling::Lowercase => {
                 for c in name.text(self.source).chars().flat_map(char::to_lowercase) {
                     self.output.push_char(c);
@@ -133,12 +158,14 @@ impl Printer<'_> {
             }
         }
         self.output.push("\"");
-        // An `end` inside the name shortens what a finding on it covers.
-        let original = match end {
-            Some(end) if end < name.end_offset => Span::new(name.start_offset, end),
-            _ => name,
-        };
-        self.output.atom_since(start, original);
+        if spelling != Spelling::Typed {
+            // An `end` inside the name shortens what a finding on it covers.
+            let original = match end {
+                Some(end) if end < name.end_offset => Span::new(name.start_offset, end),
+                _ => name,
+            };
+            self.output.atom_since(start, original);
+        }
         if let Some(end) = end {
             self.output.mark(end);
         }
@@ -245,6 +272,10 @@ impl Printer<'_> {
                 self.output.push(",\n");
             }
             Node::UnmappedSource(span) => self.output.push(span.text(self.source)),
+            Node::Gap(span) => {
+                self.output.copy(self.source, span);
+                self.output.push("\n");
+            }
             Node::Commented { comments, value } => self.commented(comments, value),
             Node::IgnoredRange(value) => self.ignored_range(value),
             Node::Ignored(statement) => self.ignored(statement),
@@ -470,6 +501,11 @@ impl Printer<'_> {
     }
 
     fn source_expression(&mut self, expression: SourceExpression) {
+        // Only an editor's reading has an empty one, `{}`, where a person types next.
+        if expression.span.is_empty() {
+            self.output.atom("", expression.span);
+            return;
+        }
         self.output.copy(self.source, expression.span);
         self.output.mark(expression.end);
     }

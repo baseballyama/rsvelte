@@ -81,7 +81,18 @@ pub fn lower<'a>(
     path: &str,
     resolution: &'a Resolve<'a>,
 ) -> Result<SyntaxTree> {
+    lower_with(component, source, path, resolution, false)
+}
+
+fn lower_with<'a>(
+    component: &'a Component,
+    source: &'a str,
+    path: &str,
+    resolution: &'a Resolve<'a>,
+    editor: bool,
+) -> Result<SyntaxTree> {
     let mut builder = Builder {
+        editor,
         component,
         resolution,
         source,
@@ -157,7 +168,23 @@ pub fn lower_alone(component: &Component, source: &str, path: &str) -> Result<Sy
     lower(component, source, path, &resolve)
 }
 
+/// [`lower_alone`], with what an editor completes in the start tag of a component.
+pub(crate) fn lower_for_editor(
+    component: &Component,
+    source: &str,
+    path: &str,
+) -> Result<SyntaxTree> {
+    let resolution = OnceCell::new();
+    let resolve = || {
+        Some(resolution.get_or_init(|| rsvelte_svelte_semantic::resolve_alone(component, source)))
+    };
+    lower_with(component, source, path, &resolve, true)
+}
+
 struct Builder<'a> {
+    /// Whether an editor reads the projection, which asks for what goes at a place where the
+    /// component has nothing yet.
+    editor: bool,
     component: &'a Component,
     resolution: &'a Resolve<'a>,
     source: &'a str,

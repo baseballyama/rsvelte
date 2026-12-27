@@ -265,6 +265,12 @@
 					"scope": "resource",
 					"description": "Offer the features of a component's style sheet."
 				},
+				"svelte.plugin.css.globals": {
+					"type": "string",
+					"default": "",
+					"scope": "resource",
+					"description": "Style sheets whose custom properties complete in each component, as paths or globs with commas between them, such as src/app.css,src/theme/**/*.css."
+				},
 				"svelte.plugin.css.diagnostics.enable": {
 					"type": "boolean",
 					"default": true,

@@ -31,12 +31,14 @@ impl Printer<'_> {
         let quote = if template { "`" } else { "\"" };
         self.output.push(quote);
         for &part in self.tree.children(parts) {
-            if let Node::Text(span) = self.tree.node(part) {
-                self.text(span, template);
-            } else {
-                self.output.push("${");
-                self.node(part);
-                self.output.push("}");
+            match self.tree.node(part) {
+                Node::Text(span) => self.text(span, template),
+                Node::Gap(at) => self.output.atom("", at),
+                _ => {
+                    self.output.push("${");
+                    self.node(part);
+                    self.output.push("}");
+                }
             }
         }
         self.output.push(quote);

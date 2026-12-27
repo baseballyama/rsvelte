@@ -14,7 +14,7 @@ fn offered(language: &str, marked: &str) -> Vec<(String, String)> {
     };
     let settings = Settings::new(source.language);
     let offset = offset as u32;
-    let place = completions(source, &text, offset, true).and_then(|found| found.place);
+    let place = completions(source, &text, offset, true, &[]).and_then(|found| found.place);
     (place.into_iter())
         .flat_map(|place| expansions(source, &text, offset, place, &settings))
         .map(|(span, item)| (item.label, span.text(&text).to_owned()))
