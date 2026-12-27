@@ -590,3 +590,19 @@ fn a_declare_accessor_is_erased_with_its_member() {
     Strip::new(&allocator).visit_program(&mut program);
     assert_eq!(print(&program), javascript("export class C { b = 1; }"));
 }
+
+#[test]
+fn the_semicolon_after_a_declare_function_with_a_body_stays() {
+    // TypeScript 6.0.3's `transpileModule` emits `;` for each, and reports nothing.
+    for source_text in ["declare function f() {};", "declare function f() {}\n;"] {
+        let allocator = Allocator::default();
+        let parsed = Parser::new(&allocator, source_text, SourceType::ts()).parse();
+        // oxc reports TS1183 for the body.
+        assert_eq!(parsed.diagnostics.len(), 1, "{source_text}");
+        assert_eq!(
+            emit(&parsed.program),
+            "\"use strict\";\n;\n",
+            "{source_text}"
+        );
+    }
+}
