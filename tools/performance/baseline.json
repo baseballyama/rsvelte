@@ -1,7 +1,7 @@
 {
 	"population": {
-		"documents": 52842,
-		"source_bytes": 67301355,
+		"documents": 52843,
+		"source_bytes": 67301400,
 		"tasks": [
 			"ts.compile/default",
 			"ts.format/default",
@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54251045,
-	"alloc_bytes": 13399304451,
+	"allocs": 54251245,
+	"alloc_bytes": 13399356485,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -42,9 +42,9 @@
 			"alloc_bytes": 9638927
 		},
 		"js.print": {
-			"calls": 248610,
-			"allocs": 1725655,
-			"alloc_bytes": 1087557991
+			"calls": 248614,
+			"allocs": 1725667,
+			"alloc_bytes": 1087559799
 		},
 		"no-unused-vars": {
 			"calls": 35550,
@@ -97,29 +97,29 @@
 			"alloc_bytes": 23109454
 		},
 		"svelte.compileModule.read": {
-			"calls": 6382,
-			"allocs": 213805,
-			"alloc_bytes": 63158557
+			"calls": 6383,
+			"allocs": 213834,
+			"alloc_bytes": 63163121
 		},
 		"svelte.compileModule/client": {
-			"calls": 6382,
-			"allocs": 12642,
-			"alloc_bytes": 1357748
+			"calls": 6383,
+			"allocs": 12644,
+			"alloc_bytes": 1357942
 		},
 		"svelte.compileModule/client-dev": {
-			"calls": 6382,
-			"allocs": 12642,
-			"alloc_bytes": 1357748
+			"calls": 6383,
+			"allocs": 12644,
+			"alloc_bytes": 1357942
 		},
 		"svelte.compileModule/server": {
-			"calls": 6382,
-			"allocs": 12642,
-			"alloc_bytes": 1357748
+			"calls": 6383,
+			"allocs": 12644,
+			"alloc_bytes": 1357942
 		},
 		"svelte.compileModule/server-dev": {
-			"calls": 6382,
-			"allocs": 12642,
-			"alloc_bytes": 1357748
+			"calls": 6383,
+			"allocs": 12644,
+			"alloc_bytes": 1357942
 		},
 		"svelte.compiler_syntax_tree": {
 			"calls": 35447,
@@ -192,14 +192,14 @@
 			"alloc_bytes": 29221577
 		},
 		"svelte.lower.client": {
-			"calls": 148258,
-			"allocs": 21278609,
-			"alloc_bytes": 1744831610
+			"calls": 148260,
+			"allocs": 21278667,
+			"alloc_bytes": 1744842808
 		},
 		"svelte.lower.server": {
-			"calls": 114265,
-			"allocs": 9164241,
-			"alloc_bytes": 665394124
+			"calls": 114267,
+			"allocs": 9164299,
+			"alloc_bytes": 665405322
 		},
 		"svelte.output_identity": {
 			"calls": 35058,
@@ -412,29 +412,29 @@
 			"alloc_bytes": 3374
 		},
 		"ts.compile/default": {
-			"calls": 15070,
-			"allocs": 133160,
-			"alloc_bytes": 484290170
+			"calls": 15071,
+			"allocs": 133169,
+			"alloc_bytes": 484307560
 		},
 		"ts.format/default": {
-			"calls": 15070,
-			"allocs": 664571,
-			"alloc_bytes": 111833038
+			"calls": 15071,
+			"allocs": 664573,
+			"alloc_bytes": 111833351
 		},
 		"ts.lint/default": {
-			"calls": 15070,
-			"allocs": 257221,
-			"alloc_bytes": 208538817
+			"calls": 15071,
+			"allocs": 257223,
+			"alloc_bytes": 208539130
 		},
 		"ts.tree": {
-			"calls": 15070,
-			"allocs": 73162,
-			"alloc_bytes": 17187994
+			"calls": 15071,
+			"allocs": 73171,
+			"alloc_bytes": 17189227
 		},
 		"ts.tree.emit": {
-			"calls": 283,
-			"allocs": 4821,
-			"alloc_bytes": 801761
+			"calls": 284,
+			"allocs": 4832,
+			"alloc_bytes": 803946
 		},
 		"vuelte.check": {
 			"calls": 70370,
