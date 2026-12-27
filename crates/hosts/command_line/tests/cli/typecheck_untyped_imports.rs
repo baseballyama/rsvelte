@@ -168,3 +168,20 @@ fn typecheck_reads_a_package_component_as_any_without_no_implicit_any() {
         }
     }
 }
+
+/// svelte-check 4.8.2 reports each `import()` in a type at its specifier.
+#[test]
+fn typecheck_reports_an_untyped_import_in_a_type() {
+    let script = "export type A = typeof import(\"dep/C.svelte\");\n\
+                  export type B = import(\"dep/C.svelte\").default;\n\
+                  export type C = import(\"dep\").C;\n";
+    for component in [RUNES, LEGACY] {
+        let file = ("node_modules/dep/C.svelte", component);
+        let (_project, report) = report_of("", script, file);
+        for at in ["1,31", "2,24"] {
+            let finding = format!("use.ts({at}): error TS7016");
+            assert!(report.contains(&finding), "{at} {component}\n{report}");
+        }
+        assert!(report.contains("Found 2 errors in 1 file."), "{report}");
+    }
+}
