@@ -107,3 +107,31 @@ fn each_rejection_stops_acorn_where_upstream_does() {
         );
     }
 }
+
+#[test]
+fn acorn_typescript_reads_a_type_alias_named_as_or_satisfies_as_an_operator() {
+    // Svelte 5.63.0 rejects each in a component, at the token after the name.
+    for (text, at) in [
+        ("type satisfies = 1;", 15),
+        ("type as = 1;", 8),
+        ("type satisfies<T> = T;", 14),
+        ("{ type as = 1; }", 10),
+        ("function f() { type as = 1; }", 23),
+        ("declare namespace N { type as = 1; }", 30),
+    ] {
+        assert_eq!(
+            acorn_stops_at(text, SourceType::ts()),
+            Some(("Unexpected token".to_owned(), at)),
+            "{text:?}"
+        );
+    }
+    // Svelte 5.63.0 compiles each.
+    for text in [
+        "export type as = 1;",
+        "declare type satisfies = 1;",
+        "interface as {}",
+        "type T<satisfies> = satisfies;",
+    ] {
+        assert_eq!(acorn_stops_at(text, SourceType::ts()), None, "{text:?}");
+    }
+}
