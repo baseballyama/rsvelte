@@ -296,14 +296,26 @@ export default defineConfig({
 	<code>cssHash</code> or <code>experimental</code>.
 </p>
 
+<p>
+	On a machine that has no native build of rsvelte, the compiler runs in Node as a WebAssembly
+	module. The linter, formatter and type checker do not run in Node on such a machine.
+</p>
+
 <h3 id="webassembly">In a browser</h3>
 
 <p>
-	The package also has the compiler as a WebAssembly module. A bundler that applies the
-	<code>browser</code> condition of <code>exports</code>, as Vite does, picks it when your page
-	imports
-	<code>@rsvelte/rsvelte/compiler</code>. Node runs it too, on a machine that has no native build of
-	rsvelte. The package has its linter, formatter and type checker as a native build only.
+	The compiler, linter, formatter and type checker also run in a browser, as WebAssembly modules.
+	Import <code>@rsvelte/rsvelte/compiler</code>, <code>@rsvelte/rsvelte/lint</code> or
+	<code>@rsvelte/rsvelte/format</code> in your page, and Vite bundles the WebAssembly build. Another
+	bundler has to apply the <code>browser</code> condition of the <code>exports</code> in the
+	package's <code>package.json</code>.
+</p>
+
+<p>
+	To type check in a browser, install <code>@tsrs/wasm</code>, which is TypeScript as a WebAssembly
+	module, and import <code>@rsvelte/rsvelte/check-files</code>. The package's
+	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">README</a> has an example, and lists what
+	does not work in a browser.
 </p>
 
 <h2 id="functions">Call rsvelte from JavaScript</h2>

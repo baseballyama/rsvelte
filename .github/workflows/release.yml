@@ -313,3 +313,18 @@ jobs:
           curl --silent --show-error --fail-with-body --request POST \
             --header 'Content-Type: application/octet-stream' --data-binary @dist/rsvelte.vsix \
             "https://open-vsx.org/api/-/publish?token=$OVSX_PAT"
+
+  # A run of its own, so that its wait for CI does not hold up the next release run. Skipped until
+  # the repository has the GitHub App that update-site.yml needs.
+  site:
+    needs: [plan, publish]
+    if: (needs.plan.outputs.release == 'true' || inputs.publish) && vars.UPDATE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: gh workflow run update-site.yml --repo "$GITHUB_REPOSITORY" --ref main --field "version=$VERSION"
