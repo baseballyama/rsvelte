@@ -1,11 +1,10 @@
-// The compiler of the WebAssembly module, as the Node.js addon's: its functions return what the
-// addon returns, with the reports as JSON.
+// The compiler of the WebAssembly module, as the Node.js addon's.
 
 /**
  * @typedef {{
  *   version(): string,
- *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): string,
- *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): string,
+ *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): import('./compiler-api.js').Outcome,
+ *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): import('./compiler-api.js').Outcome,
  *   parse(source: Uint8Array, loose: boolean, epoch: number, known: number): { tokens?: Uint32Array, literals?: string, kinds?: string, epoch?: number, first?: number, keys?: string, error?: string, free(): void },
  * }} Module
  */
@@ -20,15 +19,12 @@ const encoder = new TextEncoder();
 export function wasmBinding(wasm) {
 	return {
 		VERSION: wasm.version(),
-		compile: (source, { filename, generate, dev, hmr, preserveWhitespace, css }) =>
-			JSON.parse(wasm.compile(source, filename, generate, dev, hmr, preserveWhitespace, css)),
-		compileModule: (source, { filename, generate, dev }) =>
-			JSON.parse(wasm.compileModule(source, filename, generate, dev)),
+		compile: wasm.compile,
+		compileModule: wasm.compileModule,
 		parse(source, loose, epoch, known) {
 			const parsed = wasm.parse(encoder.encode(source), loose, epoch, known);
 			try {
-				const error = parsed.error && JSON.parse(parsed.error);
-				const { tokens, literals, kinds, epoch: from, first, keys } = parsed;
+				const { tokens, literals, kinds, epoch: from, first, keys, error } = parsed;
 				return { tokens, literals, kinds, epoch: from, first, keys, error };
 			} finally {
 				parsed.free();
