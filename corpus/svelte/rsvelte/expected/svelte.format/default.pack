@@ -47395,6 +47395,12 @@ b`;
 <!-- b -->
 <button>b</button>
 
+=== 69 pattern/module-script-export-of-erased-type.svelte	svelte
+<script module lang="ts">
+  interface Q {}
+  export { Q };
+</script>
+
 === 362 pattern/nested-derived-shadows-prop.svelte	svelte
 <script>
   let { ref = $bindable() } = $props();

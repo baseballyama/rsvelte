@@ -9825,6 +9825,9 @@ d0df20969a4e674509c906e513e2baa2f5bf5fec5ba041cdbe0f2fe19ed2aca0
 === 65 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	ast.sha256
 d9da6aae405be4177aeb8cedc0256267bceb04e5a53275818ad0063cef845692
 
+=== 65 pattern/module-script-export-of-erased-type.svelte	ast.sha256
+9d085c6a043216a611b9110555bbf2ab0173cbba84dfc00f45b5845eb489394d
+
 === 65 pattern/nested-derived-shadows-prop.svelte	ast.sha256
 f9e7a581eb3cd0ba1f901bdbe0b6d0ea6fca4939fce99d0d79d7992065ed186f
 

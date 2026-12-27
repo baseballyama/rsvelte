@@ -203,3 +203,32 @@ const TYPESCRIPT_CASES: &[(&str, super::outcomes::Outcome<'_>)] = &[
 fn a_typescript_name_declared_again_raises_what_svelte_raises() {
     super::outcomes::assert_component_outcomes(TYPESCRIPT_CASES);
 }
+
+#[test]
+fn a_component_s_override_parameter_declares_no_field() {
+    // Svelte 5.63.0's own stripping drops `override` and declares nothing, unlike TypeScript's
+    // emit; `public` is refused as a parameter property first.
+    for open in ["<script lang=\"ts\">", "<script module lang=\"ts\">"] {
+        for (class, expected) in [
+            ("class C { constructor(override x) {} x = 1; }", None),
+            ("class C { constructor(override x) {} x() {} }", None),
+            (
+                "class C { constructor(override x) {} x = $state(1); }",
+                None,
+            ),
+            (
+                "class C { constructor(public x) {} x = 1; }",
+                Some("typescript_invalid_feature"),
+            ),
+        ] {
+            let source = format!("{open}{class}</script>");
+            let raised = rsvelte_svelte_compile::compile(
+                &source,
+                &rsvelte_svelte_compile::CompileOptions::default(),
+            )
+            .err()
+            .map(|error| error.code.to_string());
+            assert_eq!(raised.as_deref(), expected, "{source}");
+        }
+    }
+}
