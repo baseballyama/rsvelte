@@ -494,3 +494,89 @@ fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
             .native()
     );
 }
+
+/// An import of untyped JavaScript is `any`, whether the projection covers the component or not:
+/// one with `export let` has only a stand-in. A package's component is no document of the run.
+/// The expected lines are svelte-check 4.8.2's.
+#[test]
+fn typecheck_reads_an_untyped_import_as_any() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let module = "<script module>\n\texport const m = 1;\n</script>\n\n";
+    let runes = "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n";
+    let legacy = "<script>\n\texport let n;\n</script>\n\n{n}\n";
+    let package = ("dep/C.svelte", "node_modules/dep/C.svelte");
+    let local = ("./C.svelte", "src/C.svelte");
+    let (named, named_legacy) = (format!("{module}{runes}"), format!("{module}{legacy}"));
+    let cells = [
+        ("", local, legacy),
+        ("", package, legacy),
+        ("", package, &named),
+        ("", package, &named_legacy),
+        ("", package, runes),
+        (r#","allowJs":true"#, package, legacy),
+        (r#","allowJs":true"#, package, runes),
+    ];
+    for (options, (specifier, file), component) in cells {
+        let tsconfig = format!(
+            r#"{{"compilerOptions":{{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[]{options}}},"include":["src"]}}"#
+        );
+        let uses = if component.starts_with(module) {
+            "import { m } from \"./m\";\nexport const c: string = m;\n"
+        } else {
+            "import C from \"./m\";\nexport const c: string = C;\n"
+        };
+        let script = uses.replace("./m", specifier);
+        let column = script.find('"').expect("a specifier") + 1;
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            ("tsconfig.json", &tsconfig),
+            ("src/use.ts", &script),
+            (
+                "node_modules/dep/package.json",
+                r#"{"name":"dep","type":"module"}"#,
+            ),
+            (file, component),
+        ]);
+        let output = project.rsvelte(&["typecheck"]);
+        assert_eq!(
+            format!("{}{}", text(&output.stdout), text(&output.stderr)),
+            format!(
+                "src/use.ts(1,{column}): error TS7016: Could not find a declaration file for module \
+                 '{specifier}'. '{}' implicitly has an 'any' type.\n\nFound 1 error in 1 file.\n",
+                typescript(&project.0.join(file))
+            )
+            .native(),
+            "{options} {specifier} {component}"
+        );
+    }
+}
+
+/// A TypeScript component is typed whether or not JavaScript is, so its stand-in is no `any`.
+#[test]
+fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler","types":[]},
+"include":["src"]}"#,
+        ),
+        (
+            "src/use.ts",
+            "import C from \"./C.svelte\";\nexport const c: string = C;\n",
+        ),
+        (
+            "src/C.svelte",
+            "<script lang=\"ts\">\n\texport let n: number;\n</script>\n\n{n}\n",
+        ),
+    ]);
+    let output = project.rsvelte(&["typecheck"]);
+    let stdout = text(&output.stdout);
+    assert!(
+        stdout.starts_with("src/use.ts(2,14): error TS2322"),
+        "{stdout}"
+    );
+    assert!(stdout.ends_with("Found 1 error in 1 file.\n"), "{stdout}");
+}

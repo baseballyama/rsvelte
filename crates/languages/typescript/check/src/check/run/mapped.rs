@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::emitter::{Atom, Mapping};
@@ -175,16 +175,32 @@ pub(super) fn store_json(
         let strings = [file.source.as_str(), text, file.generated_extension];
         entry(path, strings, &file.mappings, &file.atoms);
     }
+    let mut others: BTreeSet<&Path> = untyped.iter().map(PathBuf::as_path).collect();
+    for path in paths {
+        others.remove(path.as_path());
+    }
     // A stand-in reads as the script it is.
     for (path, StandIn { text, .. }) in req.stand_ins(root) {
-        entry(&path, [text, text, ".ts"], &[], &[]);
+        let strings = if others.remove(path.as_path()) {
+            [text, UNTYPED, ".js"]
+        } else {
+            [text, text, ".ts"]
+        };
+        entry(&path, strings, &[], &[]);
+    }
+    // A component of a package is no document, and the mapper would project it as a typed one.
+    for path in others {
+        if let Ok(text) = std::fs::read_to_string(path) {
+            let source = text.strip_prefix('\u{feff}').unwrap_or(&text);
+            entry(path, [source, UNTYPED, ".js"], &[], &[]);
+        }
     }
     output.end_object().end_object();
     output.finish()
 }
 
-/// The store to read where the documents at the paths of `untyped` read as untyped JavaScript:
-/// `store` where no projection is among them, else one beside it whose projections of them are
+/// The store to read where the components at the paths of `untyped` read as untyped JavaScript:
+/// `store` where there are none, else one beside it whose projections of them are
 /// [`UNTYPED`]. The mapper reads a store once per options, so this one has a name of its own.
 pub(super) fn untyped_store(
     req: &CheckRequest<'_>,
@@ -193,7 +209,7 @@ pub(super) fn untyped_store(
     untyped: &HashSet<PathBuf>,
     store: PathBuf,
 ) -> Result<PathBuf, String> {
-    if !paths.iter().any(|path| untyped.contains(path)) {
+    if untyped.is_empty() {
         return Ok(store);
     }
     let path = store.with_file_name("projections-untyped.json");
