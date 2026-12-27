@@ -67,7 +67,14 @@ impl Svelte {
             let switches = plugins.stylesheet.completions;
             let source = stylesheet::Source::of(component, text).filter(|_| switches.enable);
             let offered = source.and_then(|source| {
-                let found = stylesheet::completion::completions(source, text, offset, markdown)?;
+                let content = source.content;
+                let globals = if content.start_offset <= offset && offset <= content.end_offset {
+                    self.globals(&plugins.stylesheet.globals)
+                } else {
+                    Vec::new()
+                };
+                let found =
+                    stylesheet::completion::completions(source, text, offset, markdown, &globals)?;
                 Some((source, found))
             });
             if let Some((source, found)) = offered {

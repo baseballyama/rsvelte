@@ -42,8 +42,15 @@ impl Svelte {
             let at = |position: Position| lines.offset(position.line + 1, position.character);
             let selection = Span::new(at(asked.range.start)?, at(asked.range.end)?);
             let folder = uri_to_file_path(&asked.uri)?.parent()?.to_path_buf();
-            let extraction =
-                extract::extract(component, text, &folder, selection, &asked.file_path)?;
+            let start_tag = (self.plugins.borrow().svelte.default_script_language).start_tag();
+            let extraction = extract::extract(
+                component,
+                text,
+                &folder,
+                selection,
+                &asked.file_path,
+                start_tag,
+            )?;
             let created = file_path_to_uri(&extraction.file)?;
             let import =
                 convert::range(&lines, Span::new(extraction.import.0, extraction.import.0));

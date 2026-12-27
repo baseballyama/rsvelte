@@ -18,8 +18,8 @@ use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tokio::sync::mpsc;
 use tower_lsp_server::gen_lsp_types::InitializeParams;
 
+use self::added_lines::AddedLines;
 use self::asks::Asks;
-use self::code_actions::CodeActions;
 use self::component_references::References;
 use self::documents::Documents;
 use self::projected::Projected;
@@ -28,11 +28,12 @@ use self::scripts::{Scripts, Wanted};
 use self::settings::{Route, Settings};
 use self::sveltekit::SvelteKit;
 use super::folders::{Folder, folders};
+use super::plugins::Current;
 use super::rpc::{self, Message};
 use crate::configuration;
 
+mod added_lines;
 mod asks;
-mod code_actions;
 mod component_references;
 mod documents;
 mod projected;
@@ -106,6 +107,7 @@ const PACKAGE: &[&str] = &["node_modules", ".cache", "rsvelte", "content-mapper"
 /// components, else only as the editor's initialization options say.
 pub(super) async fn serve(
     in_scripts: bool,
+    plugins: Current,
     input: impl AsyncRead + Send + Unpin + 'static,
     output: impl AsyncWrite + Send + Unpin + 'static,
 ) {
@@ -181,8 +183,8 @@ pub(super) async fn serve(
                 )),
                 scripts: Scripts::new(wanted, Arc::clone(&asks)),
                 asks,
-                code_actions: CodeActions::new(Arc::clone(&documents)),
-                projected: Projected::default(),
+                added_lines: AddedLines::new(Arc::clone(&documents), plugins),
+                projected: Projected::new(Arc::clone(&documents)),
                 sveltekit,
                 documents,
             });
@@ -242,7 +244,7 @@ struct Proxy {
     asks: Arc<Asks>,
     references: Arc<References>,
     scripts: Scripts,
-    code_actions: CodeActions,
+    added_lines: AddedLines,
     projected: Projected,
     sveltekit: Arc<SvelteKit>,
 }
@@ -297,7 +299,7 @@ async fn to_checker(
             continue;
         };
         proxy.documents.read(&message);
-        proxy.code_actions.ask(&message);
+        proxy.added_lines.ask(&message);
         proxy.projected.ask(&message);
         let method = message.method.clone();
         drop(checker.send(message));
@@ -351,7 +353,7 @@ async fn from_checker(
             (Some(_), None) => {
                 if let Some(answer) = proxy.asks.answered(message) {
                     let answer = proxy.scripts.answered(answer);
-                    let answer = proxy.code_actions.answered(answer);
+                    let answer = proxy.added_lines.answered(answer);
                     drop(router.send(proxy.projected.answered(answer)));
                 }
             }

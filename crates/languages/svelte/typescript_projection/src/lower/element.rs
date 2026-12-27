@@ -27,7 +27,12 @@ fn is_element(tag: &str) -> bool {
 /// Whether svelte2tsx constructs the element `tag` as a component, given whether its name
 /// refers to one.
 fn constructs(tag: &str, named_component: bool) -> bool {
-    named_component || matches!(tag, "svelte:component" | "svelte:self")
+    named_component || matches!(tag, "svelte:component" | "svelte:self") || is_half_typed(tag)
+}
+
+/// Whether `tag` is a name an editor's reading alone has: none yet, or a member of nothing yet.
+pub(super) fn is_half_typed(tag: &str) -> bool {
+    tag.is_empty() || tag.ends_with('.')
 }
 
 /// Each start tag of a component svelte2tsx constructs, in document order, with its name.

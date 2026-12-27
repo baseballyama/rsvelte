@@ -3,13 +3,16 @@
 
 use std::borrow::Cow;
 use std::collections::HashMap;
-use std::sync::{Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError};
 
 use serde::Deserialize;
 use serde_json::value::RawValue;
+use tower_lsp_server::gen_lsp_types::CompletionParams;
 
+use super::documents::Documents;
 use super::scripts::is_in_component;
 use super::{Object, components, raw};
+use crate::release::language_server::convert;
 use crate::release::language_server::router::document_of;
 use crate::release::language_server::rpc::{Id, Message};
 
@@ -43,21 +46,34 @@ const TYPES: &[&str] = &[
 /// The checker's requests whose answers list what a projection may add to, until it answers.
 #[derive(Default)]
 pub(super) struct Projected {
+    documents: Arc<Documents>,
     asked: Mutex<HashMap<Id, Listed>>,
 }
 
 enum Listed {
-    Completions,
+    /// With what a request in a component asks.
+    Completions(Option<CompletionParams>),
     Hints,
     Outline,
     WorkspaceSymbols,
 }
 
 impl Projected {
+    pub(super) fn new(documents: Arc<Documents>) -> Self {
+        Self {
+            documents,
+            asked: Mutex::default(),
+        }
+    }
+
     /// Keeps the id of the editor's `request` for a list.
     pub(super) fn ask(&self, request: &Message) {
         let listed = match request.method.as_deref() {
-            Some("textDocument/completion") => Listed::Completions,
+            Some("textDocument/completion") => Listed::Completions(
+                (request.parameters.as_deref())
+                    .filter(|_| document_of(request).is_some_and(|uri| components(&uri)))
+                    .and_then(|given| serde_json::from_str(given.get()).ok()),
+            ),
             Some("textDocument/inlayHint") => Listed::Hints,
             Some("textDocument/documentSymbol")
                 if document_of(request).is_some_and(|uri| components(&uri)) =>
@@ -77,8 +93,12 @@ impl Projected {
         let listed = (answer.id.as_ref())
             .and_then(|id| (self.asked.lock().unwrap_or_else(PoisonError::into_inner)).remove(id));
         let kept = match (listed, answer.result.as_deref()) {
-            (Some(Listed::Completions), Some(result)) => {
-                written_items(result, is_written_completion)
+            (Some(Listed::Completions(asked)), Some(result)) => {
+                let kept = written_items(result, is_written_completion);
+                match asked.filter(|asked| self.names_a_prop(asked, result)) {
+                    Some(_) => kept.map(|kept| without_quotes(&kept).unwrap_or(kept)),
+                    None => kept,
+                }
             }
             (Some(Listed::Hints), Some(result)) => written(result, is_written_hint),
             (Some(Listed::Outline), Some(result)) => written_symbols(result, true),
@@ -89,6 +109,24 @@ impl Projected {
             answer.result = kept;
         }
         Self::renamed(answer)
+    }
+
+    /// Whether `result` has a name in quotes, as an object has it, where `asked` is about the
+    /// name of a prop, which takes none.
+    fn names_a_prop(&self, asked: &CompletionParams, result: &RawValue) -> bool {
+        let at = &asked.text_document_position_params;
+        ([r#""label":"\""#, r#""label":"'"#].iter()).any(|quoted| result.get().contains(quoted))
+            && (self.documents.text(&at.text_document.uri)).is_some_and(|text| {
+                let offset =
+                    (convert::lines(&text)).offset(at.position.line + 1, at.position.character);
+                let component = rsvelte_svelte_syntax::parse::parse_for_editor(&text)
+                    .or_else(rsvelte_svelte_syntax::parse::ParseError::into_kept);
+                offset
+                    .zip(component.ok())
+                    .is_some_and(|(offset, component)| {
+                        rsvelte_svelte_editor::tags::between_attributes(&component, &text, offset)
+                    })
+            })
     }
 
     /// The checker's `answer` with each component under its own name.
@@ -109,6 +147,38 @@ pub(super) fn written_items(
         return written(result, kept);
     };
     let items = written(list.get("items")?, kept)?;
+    list.insert("items".to_owned(), items);
+    raw(&list)
+}
+
+/// The completions of `result` with no quotes around what each one names.
+fn without_quotes(result: &RawValue) -> Option<Box<RawValue>> {
+    let unquoted = |list: &RawValue| {
+        let mut items: Vec<Object> = serde_json::from_str(list.get()).ok()?;
+        for item in &mut items {
+            for member in ["label", "insertText", "filterText"] {
+                let Some(value) = item.get_mut(member) else {
+                    continue;
+                };
+                let Ok(text) = serde_json::from_str::<String>(value.get()) else {
+                    continue;
+                };
+                // An optional prop's label has a `?` after the quotes, which are the file's.
+                let unquoted = ['"', '\''].into_iter().find_map(|quote| {
+                    let (name, rest) = text.strip_prefix(quote)?.split_once(quote)?;
+                    Some(format!("{name}{rest}"))
+                });
+                if let Some(unquoted) = unquoted {
+                    *value = serde_json::value::to_raw_value(&unquoted).ok()?;
+                }
+            }
+        }
+        serde_json::value::to_raw_value(&items).ok()
+    };
+    let Ok(mut list) = serde_json::from_str::<Object>(result.get()) else {
+        return unquoted(result);
+    };
+    let items = unquoted(list.get("items")?)?;
     list.insert("items".to_owned(), items);
     raw(&list)
 }

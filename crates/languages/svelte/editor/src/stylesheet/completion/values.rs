@@ -201,7 +201,7 @@ impl<'a> Completion<'a> {
     }
 
     /// The custom properties the sheet declares, each the first time.
-    fn custom_properties(&self) -> Vec<(&'a str, String)> {
+    pub(super) fn custom_properties(&self) -> Vec<(&'a str, String)> {
         let mut seen = HashSet::new();
         (self.nodes.walk())
             .filter(|&id| matches!(self.kind(id), Kind::Declaration { custom: true, .. }))
@@ -217,7 +217,7 @@ impl<'a> Completion<'a> {
             .collect()
     }
 
-    fn variable_kind(value: &str) -> ItemKind {
+    pub(super) fn variable_kind(value: &str) -> ItemKind {
         if is_color(value) {
             ItemKind::Color
         } else {
@@ -241,7 +241,7 @@ impl<'a> Completion<'a> {
         }
     }
 
-    /// In `var()`: the sheet's custom properties, then the others it reads.
+    /// In `var()`: the sheet's custom properties, the global ones, then the others it reads.
     pub(super) fn var_function(&mut self) {
         let range = self.range(None);
         let read: Vec<&'a str> = (self.nodes.walk())
@@ -259,7 +259,13 @@ impl<'a> Completion<'a> {
                 item.documentation = Some(Documentation::Text(value.clone()));
             }
         }
-        let declared: HashSet<&str> = declared.iter().map(|(name, _)| *name).collect();
+        let mut declared: HashSet<&str> = declared.iter().map(|(name, _)| *name).collect();
+        for global in self.globals {
+            if declared.insert(&global.name) {
+                let item = global.item(global.name.clone(), range);
+                self.out.items.push(item);
+            }
+        }
         for name in object_keys(read) {
             if !declared.contains(name.as_str()) {
                 self.push(&name, ItemKind::Variable, range, None);
