@@ -19,8 +19,11 @@ use super::Source;
 use super::facts::{self, Entry};
 use super::nodes::{Kind, NodeId, Nodes, ROOT};
 
+mod globals;
 pub(crate) mod task;
 mod values;
+
+pub use globals::{Global, custom_properties};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Item {
@@ -84,11 +87,17 @@ pub struct Completions {
 }
 
 /// The completions at byte `offset` of `text`, in the style sheet `source`; `None` outside it.
-/// `markdown` when the editor shows markdown.
+/// `markdown` when the editor shows markdown. `globals` complete where a value does.
 ///
 /// The sheet is read past its errors, as a property being typed is one.
 #[must_use]
-pub fn completions(source: Source, text: &str, offset: u32, markdown: bool) -> Option<Completions> {
+pub fn completions(
+    source: Source,
+    text: &str,
+    offset: u32,
+    markdown: bool,
+    globals: &[Global],
+) -> Option<Completions> {
     let content = source.content;
     if offset < content.start_offset || offset > content.end_offset {
         return None;
@@ -100,10 +109,24 @@ pub fn completions(source: Source, text: &str, offset: u32, markdown: bool) -> O
             place: Some(Place::Property),
         });
     };
-    let mut completions =
-        Completion::new(&nodes, text, content.start_offset, offset, markdown).run();
+    let completion = Completion {
+        globals,
+        ..Completion::new(&nodes, text, content.start_offset, offset, markdown)
+    };
+    let range = completion.range(None);
+    let mut completions = completion.run();
+    // As the server finds a value's place, which it has in SCSS and Less too.
+    let takes_value = (completions.items.iter()).any(|item| item.kind == ItemKind::Value);
     if source.language != Language::Standard {
         completions.items.clear();
+    }
+    if takes_value {
+        let values = globals.iter().map(|global| Item {
+            // After the values of the property itself.
+            sort_text: Some("z".to_owned()),
+            ..global.item(format!("var({})", global.name), range)
+        });
+        completions.items.extend(values);
     }
     Some(completions)
 }
@@ -132,6 +155,7 @@ pub(super) struct Completion<'a> {
     word_start: u32,
     has_word: bool,
     markdown: bool,
+    globals: &'a [Global],
     out: Completions,
 }
 
@@ -157,6 +181,7 @@ impl<'a> Completion<'a> {
             word_start: offset - word as u32,
             has_word: word > 0,
             markdown,
+            globals: &[],
             out: Completions::default(),
         }
     }
