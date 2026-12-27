@@ -29,6 +29,8 @@ const PROBE_CONFIG: &str = ".rsvelte.untyped-probe.json";
 
 /// `Could not find a declaration file for module '{0}'. '{1}' implicitly has an 'any' type.`
 pub(super) const CODE: u32 = 7016;
+/// `Parameter '{0}' implicitly has an '{1}' type.`
+const IMPLICIT_ANY: u32 = 7006;
 
 /// An import as the run reads it.
 #[derive(Debug)]
@@ -376,7 +378,8 @@ pub(super) fn probe(root: &Path, overlay: &Path, base: &Path) -> [(PathBuf, Stri
         (
             package_probe,
             format!(
-                "import untyped from '{}';\nexport default untyped;\n",
+                "import untyped from '{}';\nexport const read: string = untyped;\n\
+                 export function implicit(any) {{}}\n",
                 PACKAGE_PROBE.1
             ),
         ),
@@ -423,26 +426,33 @@ impl UntypedDocuments {
     }
 }
 
-/// Which imports the probes' project reports TS7016 for: that of a file by its path, and that
-/// of a package's, which TypeScript loads only to `maxNodeModuleJsDepth`.
+/// Which imports the probes' project reads as untyped, and whether it reports an implicit `any`.
+///
+/// Without `noImplicitAny` TypeScript loads a file imported by its path, and reads a package's
+/// beyond `maxNodeModuleJsDepth` as `any` without a TS7016. So the package's probe assigns its
+/// import, a number where it is loaded, to a string.
 pub(super) fn reported(
     session: &mut Session,
     project: &Project,
     overlay: &Path,
-) -> Result<UntypedJavaScript, String> {
+) -> Result<(UntypedJavaScript, bool), String> {
     let probes = [overlay.join(PROBE.0), overlay.join(PACKAGE_PROBE.0)];
     let files: Vec<&Path> = probes.iter().map(PathBuf::as_path).collect();
     let found = session.diagnostics(project, DiagnosticKind::Semantic, Some(&files))?;
-    let reported = probes.map(|probe| {
-        (found.iter()).any(|d| {
-            d.code == CODE && d.is_error() && d.file_name.as_deref() == Some(probe.as_path())
-        })
+    let [file, package] = probes.map(|probe| -> Vec<u32> {
+        (found.iter())
+            .filter(|d| d.is_error() && d.file_name.as_deref() == Some(probe.as_path()))
+            .map(|d| d.code)
+            .collect()
     });
-    Ok(match reported {
-        [true, _] => UntypedJavaScript::All,
-        [false, true] => UntypedJavaScript::Packages,
-        [false, false] => UntypedJavaScript::None,
-    })
+    let untyped = if file.contains(&CODE) {
+        UntypedJavaScript::All
+    } else if package.iter().all(|&code| code == IMPLICIT_ANY) || package.contains(&CODE) {
+        UntypedJavaScript::Packages
+    } else {
+        UntypedJavaScript::None
+    };
+    Ok((untyped, package.contains(&IMPLICIT_ANY)))
 }
 
 /// Tells a projection that an import of a JavaScript document is untyped, as TypeScript reads a
