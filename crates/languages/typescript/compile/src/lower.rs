@@ -353,8 +353,6 @@ impl<'a> Lowering<'a> {
     }
 }
 
-/// Records the name `declaration` declares at runtime, which TypeScript's first `var` of a merged
-/// enum or namespace then does not declare again.
 /// The span of the call TypeScript runs the body at `body` of the declaration at `span` in: from
 /// the body on when a `var N;` before it holds the comments before the declaration, else all of it.
 const fn call_span(
@@ -369,6 +367,8 @@ const fn call_span(
     }
 }
 
+/// Records the name `declaration` declares at runtime, which TypeScript's first `var` of a merged
+/// enum or namespace then does not declare again.
 fn record<'a>(declaration: &Declaration<'a>, declared: &mut FxHashSet<&'a str>) {
     let id = match declaration {
         Declaration::FunctionDeclaration(f) if !f.declare => f.id.as_ref(),

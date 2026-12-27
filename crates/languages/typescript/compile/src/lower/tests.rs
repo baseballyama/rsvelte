@@ -398,3 +398,19 @@ fn an_enum_that_is_a_statement_body_is_declared_where_its_declaration_hoists_to(
         [ScopeFlags::empty(), ScopeFlags::Function, ScopeFlags::Top]
     );
 }
+
+#[test]
+fn a_merged_declaration_keeps_the_comment_before_it_on_its_call() {
+    assert_emits(&[
+        (
+            "namespace N { export const a = 1; }\n// before\nnamespace N { export const b = 2; }\n",
+            "\"use strict\";\nvar N;\n(function (N) {\n    N.a = 1;\n})(N || (N = {}));\n// \
+             before\n(function (N) {\n    N.b = 2;\n})(N || (N = {}));\n",
+        ),
+        (
+            "enum E { A }\n// before\nenum E { B = 2 }\n",
+            "\"use strict\";\nvar E;\n(function (E) {\n    E[E[\"A\"] = 0] = \"A\";\n})(E || (E = \
+             {}));\n// before\n(function (E) {\n    E[E[\"B\"] = 2] = \"B\";\n})(E || (E = {}));\n",
+        ),
+    ]);
+}
