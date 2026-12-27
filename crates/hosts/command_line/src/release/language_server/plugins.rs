@@ -21,7 +21,7 @@ const SECTION: &str = "svelte.plugin";
 /// The settings as they are now, for a server that follows them.
 pub(super) type Current = watch::Receiver<Arc<Plugins>>;
 
-#[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 #[serde(default)]
 pub(super) struct Plugins {
     pub(super) typescript: TypeScript,
@@ -98,7 +98,7 @@ part!(TypeScript {
 part!(Stylesheet {
     diagnostics: Switch,
     hover: Switch,
-    completions: Switch,
+    completions: Completions,
     document_colors: Switch,
     color_presentations: Switch,
     document_symbols: Switch,

@@ -2,8 +2,9 @@
 
 use std::sync::atomic::Ordering;
 
+use rsvelte_emmet::Completion as Expansion;
 use rsvelte_kernel::source::positions::{LineIndex, Span};
-use rsvelte_markup_emmet::{Completion as Expansion, Random};
+use rsvelte_markup_emmet::Random;
 use rsvelte_svelte_editor::completion::{self, Completion, Kind};
 use rsvelte_svelte_editor::hover::Contents;
 use rsvelte_svelte_editor::markup::Markup;
@@ -58,15 +59,30 @@ impl Svelte {
                 }));
             }
             // The official server lists its HTML part's completions, then its CSS part's.
-            let sheet = (stylesheet::of(component, text).ok().flatten()).filter(|_| {
-                plugins.stylesheet.completions.enable && completes(STYLESHEET_TRIGGERS)
+            let switches = plugins.stylesheet.completions;
+            let source = stylesheet::Source::of(component, text).filter(|_| switches.enable);
+            let offered = source.and_then(|source| {
+                let found = stylesheet::completion::completions(source, text, offset, markdown)?;
+                Some((source, found))
             });
-            let style = sheet.and_then(|sheet| {
-                stylesheet::completion::completions(sheet, text, offset, markdown)
-            });
-            items.extend(
-                (style.into_iter().flatten()).map(|item| stylesheet_completion_item(&lines, item)),
-            );
+            if let Some((source, found)) = offered {
+                if completes(STYLESHEET_TRIGGERS) {
+                    items.extend(
+                        (found.items.into_iter())
+                            .map(|item| stylesheet_completion_item(&lines, item)),
+                    );
+                }
+                let settings =
+                    (plugins.emmet.stylesheet(source.language)).filter(|_| switches.emmet);
+                if let (Some(place), Some(settings)) = (found.place, settings) {
+                    let expanded =
+                        stylesheet::emmet::expansions(source, text, offset, place, settings);
+                    is_incomplete |= !expanded.is_empty();
+                    items.extend((expanded.into_iter()).map(|(span, item)| {
+                        expansion_item(&lines, span, item, plugins.emmet.as_snippets)
+                    }));
+                }
+            }
             Some(CompletionResponse::from(CompletionList {
                 is_incomplete,
                 items,

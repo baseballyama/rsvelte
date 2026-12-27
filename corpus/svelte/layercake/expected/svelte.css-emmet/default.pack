@@ -1,0 +1,354 @@
+# rsvelte pack 1
+=== 0 src/_components/Annotations.html.svelte	emmet.txt
+
+=== 0 src/_components/AnnotationsData.html.svelte	emmet.txt
+
+=== 0 src/_components/Area-D3.svelte	emmet.txt
+
+=== 0 src/_components/Area.svelte	emmet.txt
+
+=== 0 src/_components/AreaStacked.svelte	emmet.txt
+
+=== 0 src/_components/ArrowheadMarker.svelte	emmet.txt
+
+=== 0 src/_components/Arrows.svelte	emmet.txt
+
+=== 0 src/_components/AxisRadial.svelte	emmet.txt
+
+=== 0 src/_components/AxisX.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/AxisX.svelte	emmet.txt
+
+=== 0 src/_components/AxisXTop.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/AxisXTop.svelte	emmet.txt
+
+=== 0 src/_components/AxisY.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/AxisY.svelte	emmet.txt
+
+=== 0 src/_components/AxisYRight.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/AxisYRight.svelte	emmet.txt
+
+=== 0 src/_components/Bar.svelte	emmet.txt
+
+=== 0 src/_components/BarStacked.svelte	emmet.txt
+
+=== 0 src/_components/Beeswarm.html.svelte	emmet.txt
+
+=== 0 src/_components/Beeswarm.svelte	emmet.txt
+
+=== 0 src/_components/BeeswarmForce.html.svelte	emmet.txt
+
+=== 0 src/_components/BeeswarmForce.svelte	emmet.txt
+
+=== 0 src/_components/Brush.html.svelte	emmet.txt
+
+=== 0 src/_components/CalendarMonth.svelte	emmet.txt
+
+=== 0 src/_components/CirclePack.html.svelte	emmet.txt
+
+=== 0 src/_components/CirclePackForce.svelte	emmet.txt
+
+=== 0 src/_components/ClevelandDotPlot.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/ClevelandDotPlot.svelte	emmet.txt
+
+=== 0 src/_components/Column.svelte	emmet.txt
+
+=== 0 src/_components/ColumnStacked.svelte	emmet.txt
+
+=== 0 src/_components/GroupLabels.html.svelte	emmet.txt
+
+=== 0 src/_components/Key.html.svelte	emmet.txt
+
+=== 0 src/_components/Labels.html.svelte	emmet.txt
+
+=== 0 src/_components/Line-D3.svelte	emmet.txt
+
+=== 0 src/_components/Line.svelte	emmet.txt
+
+=== 0 src/_components/Map.canvas.svelte	emmet.txt
+
+=== 0 src/_components/Map.svg.svelte	emmet.txt
+
+=== 0 src/_components/MapLabels.html.svelte	emmet.txt
+
+=== 0 src/_components/MapLabels.svg.svelte	emmet.txt
+
+=== 0 src/_components/MapPoints.canvas.svelte	emmet.txt
+
+=== 0 src/_components/MapPoints.html.svelte	emmet.txt
+
+=== 0 src/_components/MapPoints.svelte	emmet.txt
+
+=== 0 src/_components/MultiLine.svelte	emmet.txt
+
+=== 0 src/_components/QuadTree.html.svelte	emmet.txt
+
+=== 0 src/_components/QuadTree.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/Radar.svelte	emmet.txt
+
+=== 0 src/_components/Sankey.svelte	emmet.txt
+
+=== 0 src/_components/Scatter.canvas.svelte	emmet.txt
+
+=== 0 src/_components/Scatter.html.svelte	emmet.txt
+
+=== 0 src/_components/Scatter.svg.svelte	emmet.txt
+
+=== 0 src/_components/Scatter.webgl.svelte	emmet.txt
+
+=== 0 src/_components/SharedTooltip.html.svelte	emmet.txt
+
+=== 0 src/_components/SharedTooltip.percent-range.html.svelte	emmet.txt
+
+=== 0 src/_components/SmallMultipleWrapper.percent-range.svelte	emmet.txt
+
+=== 0 src/_components/SmallMultipleWrapper.svelte	emmet.txt
+
+=== 0 src/_components/SyncedBrushWrapper.percent-range.svelte	emmet.txt
+
+=== 0 src/_components/SyncedBrushWrapper.svelte	emmet.txt
+
+=== 0 src/_components/Tooltip.html.svelte	emmet.txt
+
+=== 0 src/_components/Voronoi.svelte	emmet.txt
+
+=== 0 src/lib/layouts/Canvas.svelte	emmet.txt
+
+=== 0 src/lib/layouts/Html.svelte	emmet.txt
+
+=== 0 src/lib/layouts/ScaledSvg.svelte	emmet.txt
+
+=== 0 src/lib/layouts/Svg.svelte	emmet.txt
+
+=== 0 src/lib/layouts/Webgl.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/_components/Annotations.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/AnnotationsData.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Area-D3.svelte	emmet.txt
+
+=== 0 src/routes/_components/Area.svelte	emmet.txt
+
+=== 0 src/routes/_components/AreaStacked.svelte	emmet.txt
+
+=== 0 src/routes/_components/Arrows.svelte	emmet.txt
+
+=== 0 src/routes/_components/AxisRadial.svelte	emmet.txt
+
+=== 0 src/routes/_components/AxisX.svelte	emmet.txt
+
+=== 0 src/routes/_components/AxisXTop.svelte	emmet.txt
+
+=== 0 src/routes/_components/AxisY.svelte	emmet.txt
+
+=== 0 src/routes/_components/AxisYRight.svelte	emmet.txt
+
+=== 0 src/routes/_components/Bar.svelte	emmet.txt
+
+=== 0 src/routes/_components/BarStacked.svelte	emmet.txt
+
+=== 0 src/routes/_components/Beeswarm.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Beeswarm.svelte	emmet.txt
+
+=== 0 src/routes/_components/BeeswarmForce.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/BeeswarmForce.svelte	emmet.txt
+
+=== 0 src/routes/_components/Brush.svelte	emmet.txt
+
+=== 0 src/routes/_components/Calendar.svelte	emmet.txt
+
+=== 0 src/routes/_components/CirclePack.svelte	emmet.txt
+
+=== 0 src/routes/_components/CirclePackForce.svelte	emmet.txt
+
+=== 0 src/routes/_components/ClevelandDotPlot.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/ClevelandDotPlot.svelte	emmet.txt
+
+=== 0 src/routes/_components/Column.svelte	emmet.txt
+
+=== 0 src/routes/_components/ColumnStacked.svelte	emmet.txt
+
+=== 0 src/routes/_components/GroupLabels.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Labels.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Line-D3.svelte	emmet.txt
+
+=== 0 src/routes/_components/Line.svelte	emmet.txt
+
+=== 0 src/routes/_components/Map.canvas.svelte	emmet.txt
+
+=== 0 src/routes/_components/Map.svg.svelte	emmet.txt
+
+=== 0 src/routes/_components/MapLabels.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/MapLabels.svelte	emmet.txt
+
+=== 0 src/routes/_components/MapPoints.canvas.svelte	emmet.txt
+
+=== 0 src/routes/_components/MapPoints.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/MapPoints.svelte	emmet.txt
+
+=== 0 src/routes/_components/MultiLine.svelte	emmet.txt
+
+=== 0 src/routes/_components/QuadTree.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Radar.svelte	emmet.txt
+
+=== 0 src/routes/_components/Sankey.svelte	emmet.txt
+
+=== 0 src/routes/_components/Scatter.canvas.svelte	emmet.txt
+
+=== 0 src/routes/_components/Scatter.svg.svelte	emmet.txt
+
+=== 0 src/routes/_components/ScatterWebgl.svelte	emmet.txt
+
+=== 0 src/routes/_components/SharedTooltip.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Tooltip.html.svelte	emmet.txt
+
+=== 0 src/routes/_components/Voronoi.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/AxisX.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/AxisXTop.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/AxisY.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/AxisYRight.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/Key.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/QuadTree.percent-range.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/Scatter.html.svelte	emmet.txt
+
+=== 0 src/routes/_components_ssr/SharedTooltip.percent-range.html.svelte	emmet.txt
+
+=== 24 src/routes/_error.svelte	emmet.txt
+45:4 1 2d57bb148c92d977
+
+=== 0 src/routes/_examples/AreaStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Bar.svelte	emmet.txt
+
+=== 0 src/routes/_examples/BarStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Beeswarm.svelte	emmet.txt
+
+=== 0 src/routes/_examples/BeeswarmForce.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Brush.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Calendar.svelte	emmet.txt
+
+=== 0 src/routes/_examples/CirclePack.svelte	emmet.txt
+
+=== 0 src/routes/_examples/CirclePackForce.svelte	emmet.txt
+
+=== 0 src/routes/_examples/CirclePackNested.svelte	emmet.txt
+
+=== 0 src/routes/_examples/ClevelandDotPlot.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Column.svelte	emmet.txt
+
+=== 0 src/routes/_examples/ColumnStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Histogram.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Line.svelte	emmet.txt
+
+=== 0 src/routes/_examples/MapLayered.svelte	emmet.txt
+
+=== 0 src/routes/_examples/MapSvg.svelte	emmet.txt
+
+=== 0 src/routes/_examples/MultiLine.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Radar.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Sankey.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Scatter.svelte	emmet.txt
+
+=== 0 src/routes/_examples/ScatterWebgl.svelte	emmet.txt
+
+=== 0 src/routes/_examples/SmallMultiples.svelte	emmet.txt
+
+=== 0 src/routes/_examples/SyncedBrush.svelte	emmet.txt
+
+=== 0 src/routes/_examples/Timeplot.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/AreaStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Bar.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/BarStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Brush.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Calendar.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/ClevelandDotPlot.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Column.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/ColumnStacked.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Histogram.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Line.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/MapLayered.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/MapSvg.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/MultiLine.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Scatter.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/ScatterWebgl.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/SmallMultiples.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/SyncedBrush.svelte	emmet.txt
+
+=== 0 src/routes/_examples_ssr/Timeplot.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/CopyBtn.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/CopyIcon.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/DownloadBtn.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/DownloadComponentBtn.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/GuideContents.svelte	emmet.txt
+
+=== 0 src/routes/_site-components/Nav.svelte	emmet.txt
+
+=== 0 src/routes/components/+page.svelte	emmet.txt
+
+=== 0 src/routes/components/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/example-ssr/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/example/[slug]/+page.svelte	emmet.txt
+
+=== 0 src/routes/guide/+page.svelte	emmet.txt
+
+=== 0 src/scripts/svelte-app/src/routes/+layout.svelte	emmet.txt
+

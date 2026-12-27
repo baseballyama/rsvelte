@@ -1,37 +1,35 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import Code from '#lib/playground/Code.svelte';
 	import FileTabs from '#lib/playground/FileTabs.svelte';
-	import Preview from '#lib/playground/Preview.svelte';
+	import Output from '#lib/playground/Output.svelte';
 	import ProblemList from '#lib/playground/ProblemList.svelte';
 	import Split from '#lib/playground/Split.svelte';
 	import StatusBar from '#lib/playground/StatusBar.svelte';
 	import Toolbar from '#lib/playground/Toolbar.svelte';
 	import { Checker, type Report } from '#lib/playground/checker.ts';
 	import { Compiler } from '#lib/playground/compiler.ts';
-	import { examples } from '#lib/playground/examples.ts';
+	import { examples, type Example } from '#lib/playground/examples.ts';
 	import type { FrameInput } from '#lib/playground/frame.ts';
 	import type { Runtime } from '#lib/playground/link.ts';
 	import { mergeProblems, type Position, type Problem } from '#lib/playground/problems.ts';
 	import { ENTRY, type Build, type ProjectFile } from '#lib/playground/project.ts';
 	import { decodeProject, encodeProject } from '#lib/playground/share.ts';
-
-	const outputs = [
-		{ id: 'preview', label: 'Preview' },
-		{ id: 'client', label: 'Client JS' },
-		{ id: 'server', label: 'Server JS' },
-		{ id: 'stylesheet', label: 'CSS' },
-	] as const;
+	import type { SourceRange } from '#lib/playground/syntax-tree.ts';
 
 	const copy = (files: ProjectFile[]) => files.map((file) => ({ ...file }));
 
+	const same = (a: ProjectFile[], b: ProjectFile[]) =>
+		a.length === b.length &&
+		a.every(({ name, text }, i) => name === b[i]!.name && text === b[i]!.text);
+
+	let opened: Example | undefined = $state.raw(examples[0]);
 	let files = $state(copy(examples[0]!.files));
 	let current = $state(ENTRY);
 	/** Counts the opened projects, so each one starts with a fresh editor. */
 	let project = $state(0);
-	let output: (typeof outputs)[number]['id'] = $state('preview');
 	let view: 'left' | 'right' = $state('left');
 	let dragging = $state(false);
 
@@ -41,13 +39,14 @@
 	let checker: Checker | undefined;
 	let reports: { lint?: Report; types?: Report } = $state.raw({});
 	let input: FrameInput | undefined = $state.raw();
-	let pulse = $state(0);
 	let failure = $state('');
 	let checkFailure = $state('');
 	let notice: { text: string; undo?: () => void } | undefined = $state();
 
+	let selection: SourceRange | undefined = $state.raw();
+	let pointed: SourceRange | undefined = $state.raw();
+
 	let editor: Code | undefined = $state();
-	let preview: Preview | undefined = $state();
 	/** The project in the address, so that the page does not open its own changes. */
 	let address = '';
 
@@ -80,7 +79,13 @@
 	);
 	/** What the tools found in the text the editor shows. */
 	const marked = $derived(result?.text === file.text ? problemsOf(current, file.text) : undefined);
-	const outputText = $derived(output === 'preview' ? undefined : result?.[output]);
+	const edited = $derived(opened !== undefined && !same(files, opened.files));
+
+	/** The time of a check, or that its first result is due; a check does not run after an error. */
+	function activity(report: Report | undefined, blocked: boolean) {
+		if (blocked || failure || checkFailure) return undefined;
+		return report?.time ?? 'starting';
+	}
 
 	onMount(() => {
 		const started = new Compiler();
@@ -111,6 +116,7 @@
 	const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 	function open(next: ProjectFile[]) {
+		opened = examples.find((example) => same(example.files, next));
 		files = copy(next);
 		current = ENTRY;
 		reports = {};
@@ -128,7 +134,7 @@
 		else notice = { text: 'This link is damaged, so the playground opened an example.' };
 	}
 
-	async function openExample(next: ProjectFile[]) {
+	async function openExample({ files: next }: Example) {
 		address = await encodeProject(next);
 		// A new history entry, so Back returns to the project before.
 		await goto(resolve(`/playground#${address}`), { shallow: true });
@@ -157,7 +163,8 @@
 					if (!stale) failure = `rsvelte stopped: ${describe(error)}`;
 				}
 			},
-			build ? 120 : 0,
+			// Untracked, because a finished build must not start the next one.
+			untrack(() => build) ? 120 : 0,
 		);
 		return () => {
 			stale = true;
@@ -171,7 +178,6 @@
 		// A new comment or a space can leave the output as it was.
 		if (JSON.stringify(next) === JSON.stringify(input)) return;
 		input = next;
-		pulse++;
 	}
 
 	// The address holds the project, so a reload and a copied link both open it.
@@ -206,6 +212,7 @@
 		const target = file;
 		if (!compiler || !/\.(svelte|js|ts)$/.test(target.name)) return;
 		const before = target.text;
+		notice = { text: `Formatting ${target.name}…` };
 		try {
 			const formatted = await compiler.format($state.snapshot(target));
 			// Typing during the run wins.
@@ -269,6 +276,8 @@
 
 	<Toolbar
 		bind:view
+		{opened}
+		{edited}
 		ready={compiler !== undefined}
 		onopen={openExample}
 		onformat={format}
@@ -276,14 +285,13 @@
 	/>
 
 	<div class="workspace">
-		<Split {view} {pulse} bind:dragging>
+		<Split {view} bind:dragging>
 			{#snippet left()}
 				<div class="column">
 					<div class="bar">
 						<FileTabs
 							names={files.map(({ name }) => name)}
 							bind:current
-							{problems}
 							oncreate={(name) => {
 								files.push({ name, text: '' });
 								current = name;
@@ -304,6 +312,8 @@
 								file={file.name}
 								label="Source of {file.name}"
 								problems={marked}
+								{pointed}
+								bind:selection
 							/>
 						{/key}
 					</div>
@@ -317,79 +327,23 @@
 			{/snippet}
 
 			{#snippet right()}
-				<div class="column">
-					<div class="bar">
-						<div class="outputs" role="group" aria-label="Output">
-							{#each outputs as option (option.id)}
-								<button
-									type="button"
-									aria-pressed={output === option.id}
-									onclick={() => (output = option.id)}
-								>
-									{option.label}
-								</button>
-							{/each}
-						</div>
-						{#if output === 'preview'}
-							<button
-								type="button"
-								class="restart"
-								aria-label="Restart the preview"
-								title="Restart the preview"
-								onclick={() => preview?.restart()}
-							>
-								<svg viewBox="0 0 16 16" aria-hidden="true">
-									<path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3h-3" />
-								</svg>
-							</button>
-						{/if}
-					</div>
-					<div class="body">
-						<!-- The preview keeps running behind the other outputs. -->
-						<div class={['layer', { hidden: output !== 'preview' }]}>
-							<div class={['running', { stale: firstError }]}>
-								<Preview bind:this={preview} {input} busy={dragging} />
-							</div>
-							{#if firstError}
-								<div class="blocked" role="status">
-									<p>Fix the error to update the preview.</p>
-									<button
-										type="button"
-										onclick={() => show(firstError.name, firstError.problem.start)}
-									>
-										<span class="message">{firstError.problem.message}</span>
-										<span class="place">
-											{firstError.name}:{firstError.problem.start.line}:{firstError.problem.start
-												.column}
-										</span>
-									</button>
-								</div>
-							{:else if !input && !failure}
-								<p class="empty">Loading rsvelte…</p>
-							{/if}
-						</div>
-						{#if output !== 'preview'}
-							{#if outputText === undefined}
-								<p class="empty">
-									{#if result?.problems.some(({ severity }) => severity === 'error')}
-										Fix the error in {current} to see its output.
-									{:else if output === 'stylesheet'}
-										{current} has no styles.
-									{:else}
-										{current} has no JavaScript output.
-									{/if}
-								</p>
-							{:else}
-								<Code
-									value={outputText}
-									file={output === 'stylesheet' ? 'output.css' : 'output.js'}
-									label="Output for {current}"
-									readonly
-								/>
-							{/if}
-						{/if}
-					</div>
-				</div>
+				<Output
+					{compiler}
+					{file}
+					{result}
+					{input}
+					{firstError}
+					failed={failure !== ''}
+					busy={dragging}
+					{selection}
+					onpoint={(range) => (pointed = range)}
+					onselect={(range) => {
+						view = 'left';
+						// After a narrow window shows the editor.
+						setTimeout(() => editor?.select(range));
+					}}
+					onshow={show}
+				/>
 			{/snippet}
 		</Split>
 	</div>
@@ -397,9 +351,9 @@
 	<StatusBar
 		failure={failure || checkFailure}
 		{notice}
-		{build}
-		lintTime={reports.lint?.time}
-		typeTime={reports.types?.time}
+		compile={failure ? undefined : (build?.compileTime ?? 'starting')}
+		lint={activity(reports.lint, hasError(result?.problems ?? []))}
+		types={activity(reports.types, build !== undefined && !build.modules)}
 		version={loaded?.version}
 	/>
 </div>
@@ -418,14 +372,6 @@
 		margin: 0;
 		overflow: hidden;
 		clip-path: inset(50%);
-	}
-
-	button {
-		border: 0;
-		color: inherit;
-		background: none;
-		font: inherit;
-		cursor: pointer;
 	}
 
 	.workspace {
@@ -450,109 +396,5 @@
 		flex: 1;
 		min-height: 0;
 		background: var(--bg);
-	}
-
-	.outputs {
-		display: flex;
-	}
-
-	.outputs button {
-		padding: 0 0.9rem;
-		color: var(--muted);
-		font-size: 0.85rem;
-		white-space: nowrap;
-
-		&:hover {
-			color: var(--fg);
-		}
-
-		&[aria-pressed='true'] {
-			color: var(--fg);
-			background: var(--bg);
-			box-shadow: inset 0 2px var(--link);
-		}
-	}
-
-	.restart {
-		margin-left: auto;
-		padding: 0 0.8rem;
-		color: var(--muted);
-
-		&:hover {
-			color: var(--fg);
-		}
-
-		svg {
-			display: block;
-			width: 1rem;
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 1.5;
-		}
-	}
-
-	.layer,
-	.running {
-		height: 100%;
-	}
-
-	.layer {
-		display: flex;
-		position: relative;
-		flex-direction: column;
-	}
-
-	.running {
-		flex: 1;
-		min-height: 0;
-		transition: opacity 0.15s;
-
-		&.stale {
-			opacity: 0.35;
-		}
-	}
-
-	.hidden {
-		display: none;
-	}
-
-	.blocked {
-		flex: none;
-		padding: 0.7rem 1rem;
-		border-top: 2px solid var(--error);
-		background: var(--error-soft);
-		font-size: 0.85rem;
-
-		p {
-			margin: 0;
-			font-weight: 600;
-		}
-
-		button {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0 0.75rem;
-			padding: 0;
-			text-align: left;
-		}
-	}
-
-	.empty {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-content: center;
-		margin: 0;
-		padding: 1rem;
-		color: var(--muted);
-		text-align: center;
-	}
-
-	.place {
-		color: var(--muted);
-	}
-
-	.message {
-		overflow-wrap: anywhere;
 	}
 </style>

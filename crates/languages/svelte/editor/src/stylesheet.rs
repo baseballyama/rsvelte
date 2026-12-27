@@ -3,12 +3,14 @@
 
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_stylesheet_emmet::settings::Language;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_stylesheet_syntax::language_service::scanner::Dialect;
 use rsvelte_svelte_syntax::syntax_tree::{Component, Style};
 
 pub mod colors;
 pub mod completion;
+pub mod emmet;
 mod facts;
 pub mod folding;
 pub mod highlight;
@@ -52,6 +54,33 @@ fn language<'t>(style: &Style, text: &'t str) -> &'t str {
             .filter(|value| !value.is_empty())
     };
     value("lang").or_else(|| value("type")).unwrap_or("css")
+}
+
+/// The text of a component's style sheet, with the language the server completes it in.
+#[derive(Clone, Copy, Debug)]
+pub struct Source {
+    pub content: Span,
+    pub language: Language,
+}
+
+impl Source {
+    /// `None` without a `<style>`, or with one in Stylus, which the server does not complete.
+    #[must_use]
+    pub fn of(component: &Component, text: &str) -> Option<Self> {
+        let style = component.style.as_ref()?;
+        let language = language(style, text);
+        let language = match language.strip_prefix("text/").unwrap_or(language) {
+            "stylus" | "styl" => return None,
+            "scss" => Language::Scss,
+            "less" => Language::Less,
+            "sass" => Language::Indented,
+            _ => Language::Standard,
+        };
+        Some(Self {
+            content: style.content,
+            language,
+        })
+    }
 }
 
 /// The style sheet the server reads as CSS; `Ok(None)` without a `<style>`.
