@@ -93,8 +93,28 @@ impl SyntaxError {
     }
 }
 
-/// The codes of TypeScript 6.0.3's parser and scanner, whose first error typescript-eslint throws
-/// before it checks anything itself.
+/// The grammar rules a host's parser does not check, whose errors the trees let pass.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Unchecked {
+    /// The rules with these codes.
+    Rules(&'static &'static [&'static str]),
+    /// Every rule TypeScript's parser does not check, which only its checker reports.
+    Checker,
+}
+
+impl Unchecked {
+    pub(crate) fn contains(self, number: &str) -> bool {
+        match self {
+            Self::Rules(codes) => codes.contains(&number),
+            Self::Checker => number
+                .parse()
+                .is_ok_and(|code| !TYPESCRIPT_PARSER_CODES.contains(&code)),
+        }
+    }
+}
+
+/// The codes of TypeScript 6.0.3's parser and scanner: the errors `transpileModule` reports, and
+/// whose first typescript-eslint throws before it checks anything itself.
 /// Not 2427 and 2457: tsc's parser raises them only for a missing name, oxc only for a reserved
 /// one, which tsc's checker reports.
 pub(crate) const TYPESCRIPT_PARSER_CODES: [u32; 139] = [

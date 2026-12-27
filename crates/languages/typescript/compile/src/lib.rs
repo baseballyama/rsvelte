@@ -37,7 +37,8 @@ pub fn emit(program: &Program<'_>) -> String {
     let parsed = Parser::new(&allocator, program.source_text, program.source_type)
         .with_options(options)
         .parse();
-    debug_assert!(parsed.diagnostics.is_empty(), "the tree read the same text");
+    // The tree read the same text, and let pass only what tsc's checker reports.
+    debug_assert!(!parsed.fatal_error, "the tree read the same text");
     let mut program = parsed.program;
     // Before the types go: an `import type` still makes the file a module.
     let module = prologue::is_external_module(&program);

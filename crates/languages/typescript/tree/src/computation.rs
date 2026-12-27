@@ -51,20 +51,45 @@ impl Artifact for Parsed {
     const NAME: &'static str = "ts.tree";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        // oxc reads TypeScript and declaration files (`.d.ts`) from the extension.
-        let source_type =
-            SourceType::from_path(Path::new(&context.document.path)).map_err(|error| {
-                Diagnostic::error("unknown_extension", error.to_string(), Span::new(0, 0))
-            })?;
-        // Prettier reads `export` in a `.cjs` file too; only Node decides what a module is.
-        let source_type = if source_type.is_commonjs() {
-            source_type.with_unambiguous(true)
-        } else {
-            source_type
-        };
-        let (tree, root) = Tree::program(context.document, source_type)?;
+        let (tree, root) = Tree::program(context.document, source_type(context.document)?)?;
         Ok(Script { tree, root })
     }
+}
+
+/// The tree of a standalone file as TypeScript's `transpileModule` reads it, stopped only by an
+/// error tsc's parser reports, for an emit when [`Parsed`] fails.
+#[derive(Debug)]
+pub struct ParsedForEmit;
+
+impl Artifact for ParsedForEmit {
+    type Output = Result<Script, Diagnostic>;
+
+    const NAME: &'static str = "ts.tree.emit";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        let source_type = source_type(context.document)?;
+        let (tree, root) = Tree::build(&context.document.text, |builder| {
+            builder.leave_checker_unchecked();
+            let whole = Span::new(0, builder.source_text().len() as u32);
+            builder
+                .program(whole, source_type)
+                .map_err(Diagnostic::from)
+        })?;
+        Ok(Script { tree, root })
+    }
+}
+
+fn source_type(document: &Document) -> Result<SourceType, Diagnostic> {
+    // oxc reads TypeScript and declaration files (`.d.ts`) from the extension.
+    let source_type = SourceType::from_path(Path::new(&document.path)).map_err(|error| {
+        Diagnostic::error("unknown_extension", error.to_string(), Span::new(0, 0))
+    })?;
+    // Prettier reads `export` in a `.cjs` file too; only Node decides what a module is.
+    Ok(if source_type.is_commonjs() {
+        source_type.with_unambiguous(true)
+    } else {
+        source_type
+    })
 }
 
 pub(crate) static PLUGIN: Plugin = Plugin {
@@ -76,4 +101,5 @@ pub(crate) static PLUGIN: Plugin = Plugin {
 pub fn register(registry: &mut Registry) {
     registry.plugin(&PLUGIN);
     registry.artifact::<Parsed>();
+    registry.artifact::<ParsedForEmit>();
 }

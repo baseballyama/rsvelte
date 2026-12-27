@@ -120,6 +120,40 @@ fn compilation_lowers_enums_and_namespaces() {
 }
 
 #[test]
+fn compilation_stops_only_where_typescripts_parser_does() {
+    // TypeScript 6.0.3's transpileModule emits each; only its checker reports their errors.
+    for (source, compiled) in [
+        ("export class any {}", "export class any {}\n"),
+        (
+            "interface string {}\nexport type object = 1;",
+            "export {};\n",
+        ),
+        (
+            "export class C { static public x = 1; }",
+            "export class C {\n\tstatic x = 1;\n}\n",
+        ),
+        (
+            "export class C { declare accessor x = 1; }",
+            "export class C {}\n",
+        ),
+        (
+            "export class C { accessor a = 1; }",
+            "export class C {\n\taccessor a = 1;\n}\n",
+        ),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    let output = task("export class C { m( }", "ts.compile/default");
+    assert_eq!(output.diagnostics[0].code, "parse_error");
+}
+
+#[test]
 fn compilation_refuses_types_that_need_runtime_lowering() {
     let output = task(
         "export class Point { constructor(public x: number) {} }",
