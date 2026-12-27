@@ -17,7 +17,11 @@ impl Artifact for Checked {
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
         let c = rsvelte_svelte_syntax::fully_parsed(context).map_err(Clone::clone)?;
         // The translation reads a component svelte accepts, so it fails where svelte does.
-        let errors = rsvelte_svelte_compile::compile_errors(context, true);
+        let errors = rsvelte_svelte_compile::compile_errors(
+            context,
+            true,
+            rsvelte_svelte_compile::Erasure::Svelte,
+        );
         if let Some(error) = errors
             .raised
             .into_iter()
@@ -72,7 +76,11 @@ impl Compile {
         let checked = context.get::<Checked>().as_ref().map_err(Clone::clone)?;
         let c = rsvelte_svelte_syntax::fully_parsed(context).map_err(Clone::clone)?;
         // The translation reads a component svelte accepts, so it fails where svelte does.
-        let errors = rsvelte_svelte_compile::compile_errors(context, true);
+        let errors = rsvelte_svelte_compile::compile_errors(
+            context,
+            true,
+            rsvelte_svelte_compile::Erasure::Svelte,
+        );
         if let Some(error) = errors
             .raised
             .into_iter()

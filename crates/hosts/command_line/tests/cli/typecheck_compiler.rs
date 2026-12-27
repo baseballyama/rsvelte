@@ -261,3 +261,68 @@ fn typecheck_drops_the_warnings_the_warning_filter_of_svelte_config_rejects() {
             .native(),
     );
 }
+
+/// svelte-check transpiles a TypeScript script as the Svelte config says, or itself without one,
+/// before Svelte refuses what has a runtime value; a decorator stays. svelte-check 4.8.2 reports
+/// these lines.
+#[test]
+fn typecheck_refuses_only_the_typescript_a_preprocessor_leaves() {
+    let refused = |config: Option<&str>, script: &str| {
+        let component = format!("<script module lang=\"ts\">\n\t{script}\n</script>\n");
+        let mut files = vec![("src/A.svelte", component.as_str())];
+        files.extend(config.map(|config| ("svelte.config.js", config)));
+        check(&files)
+            .lines()
+            .filter(|line| line.contains("error typescript_invalid_feature"))
+            .count()
+    };
+    let import = "import { vitePreprocess } from \"@sveltejs/vite-plugin-svelte\";\n";
+    let plain = format!("{import}export default {{ preprocess: vitePreprocess() }};\n");
+    let scripts =
+        format!("{import}export default {{ preprocess: vitePreprocess({{ script: true }}) }};\n");
+    for (script, left) in [
+        ("export enum E { A }", 0),
+        (
+            "declare module \"svelte\" { export const extra: number; }",
+            0,
+        ),
+        ("export class K { constructor(private x: number) {} }", 0),
+        ("export class K { accessor x = 1; }", 1),
+        (
+            "export enum E { A }\n\texport class K { accessor x = 1; }",
+            1,
+        ),
+    ] {
+        assert_eq!(refused(None, script), left, "{script}");
+        assert_eq!(refused(Some(&scripts), script), left, "{script}");
+        assert_eq!(refused(Some(&plain), script), 1, "{script}");
+    }
+}
+
+/// A preprocessor takes each script by its own `lang`, and a Vite config without a Svelte plugin
+/// leaves the config above it. svelte-check 4.8.2 reports these lines.
+#[test]
+fn typecheck_transpiles_only_the_scripts_a_configured_preprocessor_takes() {
+    let script = "<script lang=\"ts\">\n\tenum E { A }\n</script>\n\n{E.A}\n";
+    let mixed = "<script module>\n\tenum E { A }\n</script>\n\n<script lang=\"ts\">\n\t\
+                 enum F { A }\n</script>\n\n{E.A}{F.A}\n";
+    let plain = "export default {};\n";
+    let cells: [(&[(&str, &str)], usize); 4] = [
+        (&[("src/A.svelte", mixed)], 1),
+        (&[("src/A.svelte", script)], 0),
+        (&[("src/A.svelte", script), ("svelte.config.ts", plain)], 1),
+        (
+            &[
+                ("src/A.svelte", script),
+                ("src/vite.config.js", plain),
+                ("svelte.config.js", plain),
+            ],
+            1,
+        ),
+    ];
+    for (files, refused) in cells {
+        let report = check(files);
+        let count = report.matches("error typescript_invalid_feature").count();
+        assert_eq!(count, refused, "{files:?}\n{report}");
+    }
+}

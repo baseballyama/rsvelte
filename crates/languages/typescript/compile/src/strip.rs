@@ -284,6 +284,12 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
             }
             kept
         });
+        // An abstract method with a body stays, as a method, in TypeScript's emit.
+        for element in &mut it.body {
+            if let ClassElement::MethodDefinition(method) = element {
+                method.r#type = MethodDefinitionType::MethodDefinition;
+            }
+        }
         walk_mut::walk_class_body(self, it);
     }
 

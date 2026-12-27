@@ -36,3 +36,20 @@ fn an_accessor_field_is_refused_in_a_component_even_when_ambient() {
         }
     }
 }
+
+#[test]
+fn a_component_compiles_the_modifiers_acorn_typescript_reads() {
+    // Svelte 5.63.0 compiles each: acorn-typescript reads these modifiers, and upstream's stripping
+    // drops a `declare class` it does not export.
+    for script in [
+        "class C { accessor m() {} }",
+        "class C { declare #x = 1; }",
+        "class C { m(public x) {} }",
+        "class C { set s(public v) {} }",
+        "declare class C { accessor x: number; }",
+        "declare abstract class C { abstract accessor x: number; }",
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        assert_eq!(compile(&source, Target::Client).err(), None, "{source}");
+    }
+}

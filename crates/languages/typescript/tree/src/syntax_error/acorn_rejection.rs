@@ -58,6 +58,8 @@ fn acorn_accepts(
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
+        // TypeScript's emit keeps an abstract method's body and drops `abstract`.
+        "1245" => reader == TypeScriptReader::Erasing,
         // A reserved word that names a type, or a type parameter the emit erases.
         "1212" => {
             let parameters = reader == TypeScriptReader::Erasing;

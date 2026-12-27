@@ -50,9 +50,10 @@ use rsvelte_svelte_semantic::resolve::Resolution;
 pub(crate) use rsvelte_svelte_syntax::svelte_diagnostics::error;
 use rustc_hash::FxHashMap;
 pub use script::is_expression_async;
-pub use validation::CompileErrors;
+pub use validation::{CompileErrors, Erasure};
 pub(crate) use validation::{
-    Unit, Validation, mode_independent_errors, raised_in_parse, rune_error, validate, validate_unit,
+    TYPESCRIPT_FEATURE, Unit, Validation, mode_independent_errors, raised_in_parse, rune_error,
+    validate, validate_erased, validate_unit,
 };
 
 use crate::input::{CompileInput, Target};
