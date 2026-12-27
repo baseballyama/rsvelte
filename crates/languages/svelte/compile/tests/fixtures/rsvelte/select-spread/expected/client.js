@@ -8,7 +8,7 @@ var rest_excludes = new Set([
 	"options"
 ]);
 var root = $.from_html(`<option> </option>`);
-var root_1 = $.from_html(`<select><!><optgroup label="more"><option>other</option></optgroup></select>`);
+var root_1 = $.from_html(`<select multiple=""><!><optgroup label="more"><option>other</option></optgroup></select>`);
 export default function Select_spread($$anchor, $$props) {
 	let options = $.prop($$props, "options", 19, () => []), rest = $.rest_props($$props, rest_excludes);
 	let current = $.state("x");
@@ -37,6 +37,6 @@ export default function Select_spread($$anchor, $$props) {
 	$.attribute_effect(option_2, () => ({ ...rest }), void 0, void 0, void 0, "svelte-1c2357i");
 	$.reset(optgroup);
 	$.reset(select);
-	$.bind_select_value(select, () => $.get(current), ($$value) => $.set(current, $$value));
+	$.bind_select_value(select, () => $.get(current), ($$value) => $.set(current, select.multiple ? $.proxy_selection($.get(current), $$value) : $$value));
 	$.append($$anchor, select);
 }

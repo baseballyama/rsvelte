@@ -11774,6 +11774,10 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/select-dynamic-multiple-size-binding.svelte	completion.txt
 
+=== 0 pattern/select-multiple-selection.svelte	completion.txt
+
+=== 0 pattern/select-spread-multiple.svelte	completion.txt
+
 === 0 pattern/self-closing-block-in-a-string.svelte	completion.txt
 
 === 53 pattern/self-closing-script-lang-ts.svelte	error.txt

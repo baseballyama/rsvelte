@@ -13,7 +13,7 @@ use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_stylesheet_syntax::StyleSheet;
 
-use super::facts::COLORS;
+use super::facts;
 use super::nodes::{Kind, NodeId, Nodes};
 
 mod spaces;
@@ -146,7 +146,7 @@ fn color(nodes: &Nodes, id: NodeId, text: &str) -> Option<Color> {
                 return None;
             }
             let name = source.to_lowercase();
-            let (_, hex) = COLORS.iter().find(|(color, _)| *color == name)?;
+            let (_, hex) = facts::pairs(facts::COLORS).find(|&(color, _)| color == name)?;
             from_hex(hex)
         }
         _ => None,

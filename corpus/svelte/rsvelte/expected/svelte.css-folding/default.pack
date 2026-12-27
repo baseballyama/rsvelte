@@ -5775,6 +5775,10 @@
 []
 === 2 pattern/select-dynamic-multiple-size-binding.svelte	folding.json
 []
+=== 2 pattern/select-multiple-selection.svelte	folding.json
+[]
+=== 2 pattern/select-spread-multiple.svelte	folding.json
+[]
 === 2 pattern/self-closing-block-in-a-string.svelte	folding.json
 []
 === 2 pattern/self-closing-script-lang-ts.svelte	folding.json
