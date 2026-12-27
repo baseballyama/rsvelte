@@ -171,14 +171,12 @@ impl Builder<'_> {
                     .any(|part| matches!(part, Part::Expression { .. }));
                 let start = self.scratch.len();
                 self.scratch.reserve(parts.len());
-                // `""`, where a person types the value next.
-                if self.editor && parts.is_empty() {
-                    let at = attribute.span.end_offset - 1;
-                    self.scratch
-                        .push(self.tree.push(Node::Gap(Span::new(at, at))));
-                }
                 for part in parts {
                     let value = match *part {
+                        // `""`, where a person types the value next.
+                        Part::Text(span) if self.editor && span.is_empty() => {
+                            self.tree.push(Node::Gap(span))
+                        }
                         Part::Text(span) => self.tree.push(Node::Text(span)),
                         Part::Expression { expression, span } => {
                             self.expression_source(expression, Some(span.end_offset - 1))
