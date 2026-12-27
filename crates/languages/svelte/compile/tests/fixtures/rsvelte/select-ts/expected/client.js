@@ -23,10 +23,10 @@ export default function Select_ts($$anchor) {
 	$.init_select(select_1);
 	$.template_effect(($0) => {
 		if (select_value !== (select_value = $.get(size))) {
-			select.value = (select.__value = select_value) ?? "", $.select_option(select, select_value);
+			(select.value = (select.__value = select_value) ?? "", $.select_option(select, select_value));
 		}
 		if (select_1_value !== (select_1_value = $0)) {
-			select_1.value = (select_1.__value = select_1_value) ?? "", $.select_option(select_1, select_1_value);
+			(select_1.value = (select_1.__value = select_1_value) ?? "", $.select_option(select_1, select_1_value));
 		}
 	}, [() => name.toFixed(1)]);
 	$.delegated("change", select, (e) => $.set(size, e.currentTarget.selectedIndex, true));

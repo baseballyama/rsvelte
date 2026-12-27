@@ -24,8 +24,8 @@ pub enum Layout<'o> {
     /// `oxc_codegen`'s, with each comment before the node it is attached to.
     Oxc,
     /// Upstream's printer, esrap: comments where it puts them by the source positions the printed
-    /// nodes keep, a literal operand of a member access or call in parentheses, and bare the
-    /// string statements the lowering moved out of a prologue, wherever they landed.
+    /// nodes keep, operands in parentheses where its precedence table ranks them lower, and bare
+    /// the string statements the lowering moved out of a prologue, wherever they landed.
     Esrap(Directives<'o>),
 }
 
@@ -63,7 +63,7 @@ fn codegen<'a>(program: &Program<'a>, options: CodegenOptions, layout: Layout<'a
         return Codegen::new().with_options(options);
     };
     let options = CodegenOptions {
-        literals_below_calls: true,
+        esrap_precedence: true,
         ..options
     };
     let codegen = Codegen::new().with_directive_statements(directives.0);

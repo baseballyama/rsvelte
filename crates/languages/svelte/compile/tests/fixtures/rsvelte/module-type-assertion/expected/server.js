@@ -1,5 +1,5 @@
 import * as $ from "svelte/internal/server";
-export const wrap = (value) => (() => value);
+export const wrap = (value) => () => value;
 const n = "text";
 function f() {
 	return n;

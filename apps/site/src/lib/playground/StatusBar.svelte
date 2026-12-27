@@ -5,12 +5,15 @@
 		failure,
 		notice,
 		build,
+		lintTime,
 		typeTime,
 		version,
 	}: {
 		failure: string;
 		notice: { text: string; undo?: () => void } | undefined;
 		build: Build | undefined;
+		/** Milliseconds of the last lint run. */
+		lintTime: number | undefined;
 		/** Milliseconds of the last type check. */
 		typeTime: number | undefined;
 		/** The version of Svelte that the compiler reproduces. */
@@ -35,10 +38,12 @@
 				<dt>Compile</dt>
 				<dd>{milliseconds(build.compileTime)}</dd>
 			</div>
-			<div>
-				<dt>Lint</dt>
-				<dd>{milliseconds(build.lintTime)}</dd>
-			</div>
+			{#if lintTime !== undefined}
+				<div>
+					<dt>Lint</dt>
+					<dd>{milliseconds(lintTime)}</dd>
+				</div>
+			{/if}
 			{#if typeTime !== undefined}
 				<div>
 					<dt>Types</dt>

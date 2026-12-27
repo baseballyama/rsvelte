@@ -4115,6 +4115,8 @@
 []
 === 2 pattern/bind-member-name.svelte	symbols.json
 []
+=== 2 pattern/class-abstract-modifier-orders.svelte	symbols.json
+[]
 === 2 pattern/class-member-name.svelte	symbols.json
 []
 === 2 pattern/const-read-by-a-snippet-in-component-content.svelte	symbols.json

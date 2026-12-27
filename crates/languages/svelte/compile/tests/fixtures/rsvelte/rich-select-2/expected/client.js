@@ -52,7 +52,7 @@ export default function Rich_select_2($$anchor) {
 		});
 		$.append(anchor_3, fragment_4);
 	});
-	select_2.value = select_2.__value = x, $.select_option(select_2, x);
+	(select_2.value = select_2.__value = x, $.select_option(select_2, x));
 	$.init_select(select_2);
 	$.append($$anchor, fragment);
 }

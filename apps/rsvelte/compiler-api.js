@@ -75,7 +75,10 @@ export function compiler(binding, installed) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compileModule(source, options = {}) {
-			const taking = { ...taken(options, MODULE), dev: options.dev };
+			// svelte ignores runes in a module, which is always in runes mode, and never calls it.
+			const module = { ...options };
+			delete module.runes;
+			const taking = { ...taken(module, MODULE), dev: options.dev };
 			return result(source, options, binding.compileModule(source, taking));
 		},
 		/**
@@ -100,7 +103,10 @@ export function compiler(binding, installed) {
  * @param {Set<string>} names
  */
 function taken(options, names) {
-	for (const [name, value] of Object.entries(options)) {
+	// svelte asks a function for the component's filename as given, before rootDir shortens it.
+	const asking = { filename: options.filename ?? '(unknown)' };
+	for (const [name, given] of Object.entries(options)) {
+		const value = name === 'runes' && typeof given === 'function' ? given(asking) : given;
 		if (value === undefined || names.has(name)) continue;
 		if (!Object.hasOwn(DEFAULTS, name)) {
 			throw new Error(`rsvelte/compiler does not take the option \`${name}\` yet`);
@@ -114,11 +120,7 @@ function taken(options, names) {
 	const { generate, preserveWhitespace } = options;
 	const filename = relative(options);
 	if (generate === false) throw new Error('rsvelte/compiler does not take `generate: false` yet');
-	// svelte asks a function for the component's filename as given, before rootDir shortens it.
-	const css =
-		typeof options.css === 'function'
-			? options.css({ filename: options.filename ?? '(unknown)' })
-			: options.css;
+	const css = typeof options.css === 'function' ? options.css(asking) : options.css;
 	return { filename, generate, preserveWhitespace, css };
 }
 

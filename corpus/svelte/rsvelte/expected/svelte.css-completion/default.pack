@@ -7589,6 +7589,8 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/bind-member-name.svelte	completion.txt
 
+=== 0 pattern/class-abstract-modifier-orders.svelte	completion.txt
+
 === 0 pattern/class-member-name.svelte	completion.txt
 
 === 0 pattern/const-read-by-a-snippet-in-component-content.svelte	completion.txt
