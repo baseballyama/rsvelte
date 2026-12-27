@@ -229,7 +229,10 @@ impl Strip<'_> {
 impl<'a> VisitMut<'a> for Strip<'a> {
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
         it.retain(|s| !self.removes(s));
-        walk_mut::walk_statements(self, it);
+        // What the list keeps stays, so only a statement's body reaches `visit_statement`.
+        for statement in it.iter_mut() {
+            walk_mut::walk_statement(self, statement);
+        }
     }
 
     /// A statement's body it removes, as in `if (a) type T = 1;`, leaves an empty one.

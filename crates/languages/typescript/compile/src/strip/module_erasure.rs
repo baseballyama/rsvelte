@@ -157,7 +157,10 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
             self.record(s, kept);
             kept
         });
-        walk_mut::walk_statements(self, it);
+        // What the list keeps stays, so only a statement's body reaches `visit_statement`.
+        for statement in it.iter_mut() {
+            walk_mut::walk_statement(self, statement);
+        }
     }
 
     /// A statement's body the emit removes, as in `if (a) type T = 1;`, leaves an empty one. The
