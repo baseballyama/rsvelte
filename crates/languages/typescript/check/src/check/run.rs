@@ -309,6 +309,12 @@ impl Tsc {
                     .as_ref()
                     .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
             })
+            .map(|found| {
+                found.map(|found| TypeScriptDiagnostic {
+                    message: declared::own_paths(found.message),
+                    ..found
+                })
+            })
             .chain(untyped.iter().map(|import| Ok(import.finding())))
             .collect()
     }
@@ -551,6 +557,7 @@ fn unlocated(checker: &TypeChecker, d: &rsvelte_typescript_api::Diagnostic) -> S
 }
 
 mod base;
+mod declared;
 mod mapped;
 mod overlay;
 mod project;

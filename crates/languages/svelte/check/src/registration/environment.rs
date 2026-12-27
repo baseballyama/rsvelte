@@ -46,6 +46,7 @@ pub(super) fn package_env(
             .collect(),
         replaced: vec![(types, without_any_component_module(text))],
         script_modules: vec![".svelte"],
+        declared: vec![".svelte"],
         // svelte-check reads a component as JavaScript unless a script is TypeScript.
         javascript: vec![(".svelte", |text| {
             !rsvelte_svelte_syntax::parse::checked_scripts(text).typescript
