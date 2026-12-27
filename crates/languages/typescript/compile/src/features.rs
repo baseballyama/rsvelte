@@ -104,7 +104,9 @@ impl Finder {
 
 impl<'a> Visit<'a> for Finder {
     fn visit_statement(&mut self, it: &Statement<'a>) {
-        if self.found.is_none() {
+        // Upstream's `remove_typescript_nodes` drops a `declare class` it does not export whole.
+        let ambient_class = matches!(it, Statement::ClassDeclaration(class) if class.declare);
+        if self.found.is_none() && !(ambient_class && self.host == Host::Svelte) {
             walk::walk_statement(self, it);
         }
     }

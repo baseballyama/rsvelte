@@ -9,7 +9,6 @@ use rsvelte_kernel::source::paths;
 use rsvelte_typescript_api::Layer;
 
 use super::mapped::write_no_mappers;
-use super::untyped::{self, UntypedJavaScript};
 use super::{BaseProject, CheckRequest, MAPPER_PACKAGE, script_module};
 
 /// The overlay's roots: the project's own, then each of the documents at `paths` the project
@@ -20,16 +19,11 @@ pub(super) fn overlay_roots(
     (root, paths): (&Path, &[PathBuf]),
     own: &mut BaseProject,
     declarations: Vec<PathBuf>,
-    (overlay, layer): (&Path, &mut Layer),
+    layer: &mut Layer,
 ) -> (Vec<PathBuf>, bool) {
     let mut roots = std::mem::take(&mut own.roots);
     let own_roots = roots.len();
     own.script_modules = own.node_resolution && script_module::add(layer, &roots, paths, req);
-    if own.untyped == UntypedJavaScript::All {
-        let declaration = untyped::options_declaration(overlay);
-        roots.push(declaration.0.clone());
-        layer.files.insert(declaration.0, declaration.1);
-    }
     // A document is a root only where the project does not reach it.
     roots.extend(
         (paths.iter())

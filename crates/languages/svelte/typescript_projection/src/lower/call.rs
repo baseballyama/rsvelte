@@ -7,7 +7,8 @@ use rsvelte_svelte_syntax::syntax_tree::{
 use rsvelte_typescript_tree::{ExpressionIdentifier, node_span};
 
 use super::directive::Directives;
-use super::{Builder, Node, NodeIdentifier, Result, refuse};
+use super::element::is_half_typed;
+use super::{Builder, Node, NodeIdentifier, Result, refuse, source_expression};
 
 impl Builder<'_> {
     /// `new (__rsvelte_component(C))({ target, props: properties })`, as svelte2tsx constructs
@@ -33,6 +34,10 @@ impl Builder<'_> {
         };
         let component = match component {
             Some(component) => self.expression_source(component, None),
+            None if is_half_typed(name.text(self.source)) => {
+                let name = source_expression(name, None);
+                self.tree.push(Node::Source(name))
+            }
             None => self.tree.push(Node::AnyComponent),
         };
         let callee = self.tree.push(Node::IdentifierAt {

@@ -107,13 +107,16 @@ fn typescript_emit<'o>(
     out: &mut Program<'o>,
 ) -> Result<(), Diagnostic> {
     out.source_type = SourceType::ts();
-    rsvelte_typescript_compile::lower::lower(allocator, out);
-    let scoping = (SemanticBuilder::new()
-        .with_build_jsdoc(false)
-        .with_enum_eval(true))
-    .build(out)
-    .semantic
-    .into_scoping();
+    // One analysis: the lowering's own when it lowers an enum or a namespace. It covers only what
+    // removing type-only imports reads; its emitted names have no symbols or references.
+    let scoping = rsvelte_typescript_compile::lower::lower(allocator, out).unwrap_or_else(|| {
+        (SemanticBuilder::new()
+            .with_build_jsdoc(false)
+            .with_enum_eval(true))
+        .build(out)
+        .semantic
+        .into_scoping()
+    });
     let mut options = TransformOptions::default();
     options.typescript.only_remove_type_imports = true;
     let transformed =

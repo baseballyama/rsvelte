@@ -183,3 +183,25 @@ fn a_hover_shows_what_a_block_or_a_tag_does() {
         assert_eq!(found, expected, "{text}");
     }
 }
+
+#[test]
+fn an_attributes_name_goes_in_a_start_tag_and_in_no_attribute() {
+    for (text, between) in [
+        ("<P ^ />", true),
+        ("<P a={1} ^></P>", true),
+        ("<P ^", true),
+        ("<P^ />", false),
+        ("<P a={{ ^ }} />", false),
+        ("<P></P> ^", false),
+        ("{#if a}<P ^ />{/if}", true),
+    ] {
+        let offset = text.find('^').expect("a cursor");
+        let text = text.replace('^', "");
+        let component = parse_for_editor(&text).expect("an editor's parse reads it");
+        assert_eq!(
+            between_attributes(&component, &text, offset as u32),
+            between,
+            "{text}"
+        );
+    }
+}
