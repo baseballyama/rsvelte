@@ -11,7 +11,7 @@ use oxc_syntax::scope::ScopeId;
 use rustc_hash::FxHashSet;
 
 use super::evaluate::Constant;
-use super::{Container, Export, Lowering};
+use super::{Container, Export, Lowering, call_span};
 
 impl<'a> Lowering<'a> {
     pub(super) fn lower_enum(
@@ -26,6 +26,7 @@ impl<'a> Lowering<'a> {
         let scope = declaration.body.scope_id();
         // An enum has no locals for TypeScript to rename its parameter after.
         let parameter = name;
+        let body_span = declaration.body.span;
         self.declare_object(name, at, declared, out);
         self.containers.push(Container {
             parameter,
@@ -35,8 +36,8 @@ impl<'a> Lowering<'a> {
         let members = declaration.body.members.take_in(&self.b);
         let statements = self.enum_members(members, scope, parameter);
         self.containers.pop();
-        let body = FunctionBody::boxed(SPAN, [], statements, &self.b);
-        out.push(self.call_with_object(name, parameter, at, (body, scope)));
+        let body = FunctionBody::boxed(body_span, [], statements, &self.b);
+        out.push(self.call_with_object(name, parameter, call_span(at, body_span), (body, scope)));
     }
 
     /// `E[E["A"] = 0] = "A";` for each member, or `E["A"] = "a";` for one whose value is a string.

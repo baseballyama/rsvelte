@@ -241,9 +241,11 @@ impl CommentHook for CommentCursor<'_> {
 }
 
 impl CommentCursor<'_> {
-    /// Whether `comment` is on the line where an item ended at `end`, and ends by `next`.
+    /// Whether `comment` follows an item that ended at `end` on its line, and ends by `next`. One
+    /// inside the item belongs to what the item holds, such as the body of a lowered enum.
     fn trails_at(&self, comment: &Note, end: u32, next: Option<u32>) -> bool {
-        next.is_none_or(|next| comment.span.end <= next)
+        comment.span.start >= end
+            && next.is_none_or(|next| comment.span.end <= next)
             && !self.breaks_between(end, comment.span.start)
     }
 }

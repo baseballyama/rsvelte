@@ -7,11 +7,11 @@ use oxc_ast::ast::{
     TSNamespaceDeclarationBody, TSTypeName, VariableDeclarationKind,
 };
 use oxc_ast_visit::VisitMut;
-use oxc_span::{SPAN, Span};
+use oxc_span::Span;
 use oxc_syntax::scope::ScopeFlags;
 use rustc_hash::FxHashSet;
 
-use super::{Container, Export, Lowering};
+use super::{Container, Export, Lowering, call_span};
 
 impl<'a> Lowering<'a> {
     pub(super) fn lower_namespace(
@@ -25,6 +25,10 @@ impl<'a> Lowering<'a> {
         let name = self.b.str(&namespace.id.name);
         let scope = namespace.scope_id();
         let parameter = (self.census.renamed(scope)).map_or(name, |renamed| self.b.str(renamed));
+        let body_span = match &namespace.body {
+            TSNamespaceDeclarationBody::TSModuleBlock(block) => block.span,
+            TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => inner.span,
+        };
         self.declare_object(name, at, declared, out);
         self.containers.push(Container {
             parameter,
@@ -36,7 +40,7 @@ impl<'a> Lowering<'a> {
                 let mut block = block.unbox();
                 let let_ = VariableDeclarationKind::Let;
                 self.lower_list(&mut block.body, let_, Some(parameter));
-                FunctionBody::boxed(SPAN, block.directives, block.body, &self.b)
+                FunctionBody::boxed(body_span, block.directives, block.body, &self.b)
             }
             // The inner names of `namespace A.B` are declared as the outer one is.
             TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => {
@@ -44,11 +48,11 @@ impl<'a> Lowering<'a> {
                 let mut inner_declared = FxHashSet::default();
                 let at = (inner.span, Export::Namespace(parameter));
                 self.lower_namespace(inner, at, &mut inner_declared, &mut statements);
-                FunctionBody::boxed(SPAN, [], statements, &self.b)
+                FunctionBody::boxed(body_span, [], statements, &self.b)
             }
         };
         self.containers.pop();
-        out.push(self.call_with_object(name, parameter, at, (body, scope)));
+        out.push(self.call_with_object(name, parameter, call_span(at, body_span), (body, scope)));
     }
 
     /// `declaration`, exported from the namespace whose parameter is `parameter`.

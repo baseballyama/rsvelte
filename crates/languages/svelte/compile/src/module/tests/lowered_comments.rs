@@ -26,3 +26,32 @@ fn a_namespace_that_typescript_emits_keeps_its_comments() {
     let source = "namespace T {\n\t// t\n\texport type X = 1;\n}\nexport const y = 1;\n";
     assert_eq!(emitted(source), "export const y = 1;", "{source:?}");
 }
+
+#[test]
+fn the_function_an_enum_or_a_namespace_becomes_writes_its_comments_once() {
+    // TypeScript 6.0.3's `transpileModule`, then svelte 5.63.0's `compileModule`.
+    for (source, want) in [
+        (
+            "export namespace N {\n\t// inside\n\texport const x = 1; // trailing\n}\n",
+            "export var N;\n(function(N) {\n\t// inside\n\tN.x = 1; // trailing\n})(N || (N = \
+             {}));",
+        ),
+        (
+            "function f() {}\nenum E { A = 1 /* one */ }\nexport const e = E.A;\n",
+            "function f() {}\nvar E;\n(function(E) {\n\tE[E[\"A\"] = 1] = \"A\"; /* one \
+             */\n})(E || (E = {}));\nexport const e = E.A;",
+        ),
+        (
+            "enum E { A }\nenum E {\n\t// second\n\tB = 2,\n}\nexport const e = E.B;\n",
+            "var E;\n(function(E) {\n\tE[E[\"A\"] = 0] = \"A\";\n})(E || (E = {}));\n(function(E) \
+             {\n\t// second\n\tE[E[\"B\"] = 2] = \"B\";\n})(E || (E = {}));\nexport const e = E.B;",
+        ),
+        (
+            "namespace N {\n\t/** doc */\n\texport class K {}\n}\nexport const k = N.K;\n",
+            "var N;\n(function(N) {\n\t/** doc */\n\tclass K {}\n\tN.K = K;\n})(N || (N = \
+             {}));\nexport const k = N.K;",
+        ),
+    ] {
+        assert_eq!(emitted(source), want, "{source:?}");
+    }
+}
