@@ -25,6 +25,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "value" | "text">} */ (__rsvelte_export_component))();
 }
-export const SpreadBindable__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const SpreadBindable__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof SpreadBindable__SvelteComponent_>} SpreadBindable__SvelteComponent_ */
 export default SpreadBindable__SvelteComponent_;

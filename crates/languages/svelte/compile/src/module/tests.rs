@@ -4,10 +4,6 @@ use rsvelte_kernel::computation::registry::Registry;
 use super::*;
 use crate::compiler::VERSION;
 
-mod numbers;
-mod parentheses;
-mod prologue;
-
 /// What the task writes for `path` after the banner, or its diagnostics when it writes nothing.
 fn compile(path: &str, source: &str, target: Target) -> String {
     let mut output = output(path, source, target);
@@ -594,6 +590,11 @@ mod acorn_typescript;
 mod ambient_enums;
 mod erased_comments;
 mod erased_errors;
+mod lowered_comments;
 mod namespace_exports;
+mod numbers;
+mod parentheses;
+mod prologue;
 mod pure_annotations;
+mod static_constructors;
 mod undefined_exports;

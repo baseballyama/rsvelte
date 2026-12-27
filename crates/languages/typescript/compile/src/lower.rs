@@ -248,7 +248,8 @@ impl<'a> Lowering<'a> {
     }
 
     /// The `var` or `let` TypeScript declares before the first emitted declaration of `name` in a
-    /// statement list.
+    /// statement list, if this is the first. It has no width at the declaration's start: its
+    /// comments are those before the declaration, since TypeScript writes it on a line of its own.
     fn declare_object(
         &self,
         name: &'a str,
@@ -259,6 +260,7 @@ impl<'a> Lowering<'a> {
         if !declared.insert(name) {
             return;
         }
+        let span = Span::empty(span.start);
         let declarator = self.b.declarator(self.b.binding(name), None);
         let declaration = Declaration::new_variable_declaration(
             span,

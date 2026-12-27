@@ -7,21 +7,8 @@ use rsvelte_typescript_content_mapper::write_mappings_after;
 
 use crate::Unprojected;
 
-/// Hides the global `__rsvelte_javascript_export` in one JavaScript component.
-const UNTYPED: &str = "\n/** @template T @typedef {any} __rsvelte_javascript_export */\n";
-
-/// [`UNTYPED`] in a stand-in, which is TypeScript.
-const UNTYPED_STAND_IN: &str = "type __rsvelte_javascript_export<T> = any;\n";
-
 /// The projection of the component at `path` after the lines of `header`, as the check prints it.
-/// The default export of a JavaScript component is `any` where an import of it is `untyped`.
-pub fn write_transform(
-    path: &str,
-    source: &str,
-    untyped: bool,
-    header: &str,
-    output: &mut StructuredDataWriter,
-) {
+pub fn write_transform(path: &str, source: &str, header: &str, output: &mut StructuredDataWriter) {
     let component = crate::read_alone(source);
     let result = match &component {
         Err(error) => project_for_editor(path, source)
@@ -43,10 +30,7 @@ pub fn write_transform(
     };
     output.begin_object().key("extension");
     match result {
-        Ok(((extension, mut projection), error)) => {
-            if untyped {
-                projection.out.push_str(UNTYPED);
-            }
+        Ok(((extension, projection), error)) => {
             output.write_string(extension);
             output
                 .key("text")
@@ -62,10 +46,7 @@ pub fn write_transform(
             }
         }
         Err((code, message, span, why)) => {
-            let mut text = crate::unprojected(source, why);
-            if untyped && matches!(why, Unprojected::Unsupported(_)) {
-                text.push_str(UNTYPED_STAND_IN);
-            }
+            let text = crate::unprojected(source, why);
             output
                 .write_string(".ts")
                 .key("text")

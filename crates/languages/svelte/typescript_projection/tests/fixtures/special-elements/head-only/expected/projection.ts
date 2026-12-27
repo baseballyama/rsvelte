@@ -10,6 +10,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_isomorphic<{ [x: string]: never }, {}, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});
 }
-export const HeadOnly__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const HeadOnly__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof HeadOnly__SvelteComponent_>} HeadOnly__SvelteComponent_ */
 export default HeadOnly__SvelteComponent_;

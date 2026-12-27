@@ -33,6 +33,6 @@ let total=$derived(items.length*2+1)
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const FormatCases__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const FormatCases__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof FormatCases__SvelteComponent_>} FormatCases__SvelteComponent_ */
 export default FormatCases__SvelteComponent_;

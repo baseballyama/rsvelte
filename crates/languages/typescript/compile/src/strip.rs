@@ -20,6 +20,7 @@ pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
 mod chain;
+pub(crate) mod constructor;
 use chain::{holds_types, links_optionally};
 
 /// Erases the types of every node it visits.
@@ -166,21 +167,23 @@ impl std::fmt::Debug for ModuleErasure<'_> {
 }
 
 impl<'a> ModuleErasure<'a> {
+    /// An erasure of the module `instantiation` was decided on before anything went, since an
+    /// export list in a namespace is resolved against the declarations around it.
     #[must_use]
-    pub fn new(allocator: &'a Allocator) -> Self {
+    pub const fn new(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
         Self {
             allocator,
-            instantiation: Instantiation::default(),
+            instantiation,
             erased: None,
         }
     }
 
     /// An erasure that records the spans of what the emit removes.
     #[must_use]
-    pub fn recording(allocator: &'a Allocator) -> Self {
+    pub const fn recording(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
         Self {
             allocator,
-            instantiation: Instantiation::default(),
+            instantiation,
             erased: Some(Vec::new()),
         }
     }
@@ -228,10 +231,7 @@ impl<'a> ModuleErasure<'a> {
 }
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
-    /// Which namespaces are emitted is decided before anything goes, since an export list in one
-    /// is resolved against the declarations around it.
     fn visit_program(&mut self, it: &mut Program<'a>) {
-        self.instantiation = Instantiation::new(it);
         walk_mut::walk_program(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }
@@ -241,8 +241,25 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
         self.open_prologue(&mut it.directives, &mut it.statements);
     }
 
+    /// The emit makes a constructor of a `static` method named `constructor`, as ts.compile does.
+    fn visit_class(&mut self, it: &mut Class<'a>) {
+        let erased = &mut self.erased;
+        constructor::retype_static_constructors(it, false, self.allocator, |span| {
+            if let Some(erased) = erased.as_mut() {
+                erased.push(span);
+            }
+        });
+        walk_mut::walk_class(self, it);
+    }
+
     /// A namespace's body becomes a function's in the emit.
     fn visit_ts_module_block(&mut self, it: &mut TSModuleBlock<'a>) {
+        let erased = &mut self.erased;
+        constructor::retype_exported_classes(it, self.allocator, |span| {
+            if let Some(erased) = erased.as_mut() {
+                erased.push(span);
+            }
+        });
         walk_mut::walk_ts_module_block(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }
@@ -541,6 +558,10 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
+        // A decorator on a constructor is an error that TypeScript's emit drops.
+        if it.kind == MethodDefinitionKind::Constructor {
+            it.decorators.clear();
+        }
         it.r#type = MethodDefinitionType::MethodDefinition;
         it.accessibility = None;
         it.optional = false;

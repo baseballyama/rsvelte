@@ -63,6 +63,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // svelte 5.63.0 compiles each, as the emit drops the alias and keeps the namespace.
         "namespace N { export import type A = B.C; }",
         "namespace N { export import type A = require(\"x\"); }",
+        // svelte 5.63.0 compiles each, as the emit drops the member with its decorator.
+        "export class C { @d m(): void; m() {} }",
+        "export abstract class C { @d abstract m(): void; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -211,5 +214,28 @@ fn a_typescript_module_keeps_what_its_emit_keeps_past_a_modifier_error() {
         assert_eq!(first_error(source), None, "{source:?}");
         let compiled = compile("a.svelte.ts", source, Target::Client);
         assert!(compiled.contains(kept), "{source:?}: {compiled}");
+    }
+}
+
+#[test]
+fn a_parameter_property_declares_its_field_before_the_class_members() {
+    // TypeScript 6.0.3's emit writes `x;` first, then svelte 5.63.0's `compileModule` reads it.
+    let duplicate = Some((
+        "duplicate_class_field".to_owned(),
+        "`x` has already been declared".to_owned(),
+    ));
+    for source in [
+        "export class C { constructor(public x: number) {} x: number; }",
+        "export class C { x: number; constructor(public x: number) {} }",
+        "export class C { constructor(readonly x: number) {} x() {} }",
+        "export class C { get x() { return 1; } constructor(private x: number) {} }",
+    ] {
+        assert_eq!(first_error(source), duplicate, "{source:?}");
+    }
+    for source in [
+        "export class C { a = 1; constructor(public x: number) {} b; }",
+        "export class C { constructor(x: number) {} x: number; }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
     }
 }

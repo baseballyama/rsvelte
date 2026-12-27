@@ -177,7 +177,9 @@ impl<'a> Visit<'a> for Finder {
     }
 
     fn visit_method_definition(&mut self, it: &MethodDefinition<'a>) {
-        if it.kind == MethodDefinitionKind::Constructor
+        let constructor = it.kind == MethodDefinitionKind::Constructor
+            || (self.host == Host::Erasure && crate::strip::constructor::read_as_constructor(it));
+        if constructor
             && let Some(parameter) =
                 (it.value.params.items.iter()).find(|p| p.readonly || p.accessibility.is_some())
         {

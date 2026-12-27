@@ -1,4 +1,4 @@
-# svelte.compileModule/client-dev: 5803 match
+# svelte.compileModule/client-dev: 5933 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -180,11 +180,12 @@ svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAc
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
+svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItselfIndirectly2.svelte.ts	missing
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
-svelte/typescript/classes/constructorDeclarations/constructorParameters/constructorParameterProperties2.svelte.ts	unexpected
 svelte/typescript/classes/constructorDeclarations/superCalls/derivedClassConstructorWithoutSuperCall.svelte.ts	js-equivalent
 svelte/typescript/classes/constructorDeclarations/superCalls/superCallInConstructorWithNoBaseType.svelte.ts	js-equivalent
 svelte/typescript/classes/members/privateNames/privateNameEnum.svelte.ts	js-equivalent
+svelte/typescript/constEnums/constEnumInNamespace.svelte.ts	mismatch
 svelte/typescript/decorators/decoratorMetadata-jsdoc.svelte.ts	js-equivalent
 svelte/typescript/decorators/invalid/decoratorOnEnum.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnFunctionDeclaration.svelte.ts	refused
@@ -195,6 +196,11 @@ svelte/typescript/decorators/invalid/decoratorOnTypeAlias.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnVar.svelte.ts	refused
 svelte/typescript/dynamicImport/importCallExpressionGrammarError.svelte.ts	js-equivalent
 svelte/typescript/enums/awaitAndYield.svelte.ts	js-equivalent
+svelte/typescript/enums/enumBasics.svelte.ts	mismatch
+svelte/typescript/enums/enumClassification.svelte.ts	mismatch
+svelte/typescript/enums/enumConstantMemberWithTemplateLiterals.svelte.ts	mismatch
+svelte/typescript/enums/enumConstantMemberWithTemplateLiteralsEmitDeclaration.svelte.ts	mismatch
+svelte/typescript/enums/enumConstantMembers.svelte.ts	mismatch
 svelte/typescript/es6/arrowFunction/disallowLineTerminatorBeforeArrow.svelte.ts	refused
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments05.svelte.ts	js-equivalent
 svelte/typescript/es6/arrowFunction/emitArrowFunctionWhenUsingArguments07_ES6.svelte.ts	js-equivalent
@@ -204,6 +210,7 @@ svelte/typescript/es6/computedProperties/computedPropertyNames26_ES5.svelte.ts	j
 svelte/typescript/es6/computedProperties/computedPropertyNames49_ES6.svelte.ts	js-equivalent
 svelte/typescript/es6/destructuring/emptyVariableDeclarationBindingPatterns02_ES6.svelte.ts	js-equivalent
 svelte/typescript/es6/for-ofStatements/for-of-excess-declarations.svelte.ts	js-equivalent
+svelte/typescript/es6/for-ofStatements/for-of47.svelte.ts	mismatch
 svelte/typescript/es6/for-ofStatements/for-of53.svelte.ts	js-equivalent
 svelte/typescript/es6/functionDeclarations/FunctionDeclaration11_es6.svelte.ts	js-equivalent
 svelte/typescript/es6/functionDeclarations/FunctionDeclaration12_es6.svelte.ts	js-equivalent
@@ -232,7 +239,10 @@ svelte/typescript/expressions/objectLiterals/objectLiteralErrors.svelte.ts	js-eq
 svelte/typescript/expressions/optionalChaining/elementAccessChain/elementAccessChain.3.svelte.ts	js-equivalent
 svelte/typescript/expressions/optionalChaining/propertyAccessChain/propertyAccessChain.3.svelte.ts	js-equivalent
 svelte/typescript/expressions/optionalChaining/taggedTemplateChain/taggedTemplateChain.svelte.ts	refused
+svelte/typescript/expressions/propertyAccess/propertyAccess.svelte.ts	mismatch
 svelte/typescript/expressions/superPropertyAccess/errorSuperPropertyAccess.svelte.ts	js-equivalent
+svelte/typescript/expressions/thisKeyword/thisInInvalidContexts.svelte.ts	mismatch
+svelte/typescript/expressions/thisKeyword/thisInInvalidContextsExternalModule.svelte.ts	mismatch
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithEnumTypeInvalidOperations.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithNumberTypeInvalidOperations.svelte.ts	js-equivalent
 svelte/typescript/expressions/unaryOperators/decrementOperator/decrementOperatorWithUnsupportedBooleanType.svelte.ts	js-equivalent
@@ -253,14 +263,16 @@ svelte/typescript/externalModules/multipleExportDefault6.svelte.ts	js-equivalent
 svelte/typescript/externalModules/topLevelAwaitErrors.2.svelte.ts	js-equivalent
 svelte/typescript/functions/functionNameConflicts.svelte.ts	js-equivalent
 svelte/typescript/functions/functionWithUseStrictAndSimpleParameterList_es2016.svelte.ts	js-equivalent
+svelte/typescript/interfaces/declarationMerging/mergeThreeInterfaces2.svelte.ts	mismatch
 svelte/typescript/interfaces/interfaceDeclarations/asiPreventsParsingAsInterface01.svelte.ts	js-equivalent
 svelte/typescript/interfaces/interfaceDeclarations/asiPreventsParsingAsInterface04.svelte.ts	js-equivalent
+svelte/typescript/internalModules/DeclarationMerging/ClassAndModuleThatMergeWithStaticFunctionAndExportedFunctionThatShareAName.svelte.ts	mismatch
+svelte/typescript/internalModules/importDeclarations/importAliasMergedNamespace.svelte.ts	mismatch
 svelte/typescript/internalModules/importDeclarations/shadowedInternalModule.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryKind.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleBody/invalidModuleWithVarStatements.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleDeclarations/invalidInstantiatedModule.svelte.ts	refused
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
@@ -318,6 +330,8 @@ svelte/typescript/parser/ecmascript5/StrictMode/parserStrictMode13.svelte.ts	js-
 svelte/typescript/parser/ecmascript5/StrictMode/parserStrictMode3-negative.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/StrictMode/parserStrictMode4.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/StrictMode/parserStrictMode6-negative.svelte.ts	js-equivalent
+svelte/typescript/parser/ecmascript5/SuperExpressions/parserSuperExpression1.svelte.ts	mismatch
+svelte/typescript/parser/ecmascript5/SuperExpressions/parserSuperExpression4.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/VariableDeclarations/parserVariableDeclaration10.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/VariableDeclarations/parserVariableDeclaration5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/parser10.1.1-8gs.svelte.ts	js-equivalent

@@ -56,8 +56,8 @@
 </div>
 
 <p>
-	<a href="https://github.com/baseballyama/rsvelte#videos">Videos in the README</a> play these runs
-	in real time.
+	<a href="https://github.com/baseballyama/rsvelte#videos">Videos in the README</a> play one run of
+	each in real time.
 </p>
 
 <h2 id="conditions">Conditions</h2>
@@ -68,8 +68,8 @@
 		and Node 26.15.1. Nothing else ran beside a command.
 	</li>
 	<li>
-		<strong>Numbers:</strong> each is the run with the median time of five. The memory is the peak
-		of all the processes that a command starts.
+		<strong>Numbers:</strong> each is the median of five runs. The memory is the peak of all the
+		processes that a command starts.
 	</li>
 	<li>
 		<strong>Projects:</strong> the type check reads
@@ -91,14 +91,14 @@
 		<tr><th>Task</th><th>rsvelte</th><th>Compared with</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>Lint</td><td>0.12.0</td><td>ESLint 10.17.0</td></tr>
+		<tr><td>Lint</td><td>0.14.0</td><td>ESLint 10.17.0</td></tr>
 		<tr>
-			<td>Format check</td><td>0.13.0</td><td>
+			<td>Format check</td><td>0.14.0</td><td>
 				<code>prettier</code> 3.10.3, <code>oxfmt</code> 0.84.0, <code>tidy</code> 2.2.4
 			</td>
 		</tr>
 		<tr>
-			<td>Type check</td><td>0.12.0</td><td>
+			<td>Type check</td><td>0.14.0</td><td>
 				<code>svelte-check</code> 4.8.2, on TypeScript 7.1.2 and <code>tsrs</code> 7.1.0
 			</td>
 		</tr>
@@ -112,7 +112,7 @@
 <ul>
 	<li>
 		<strong>Format check:</strong> the first <code>rsvelte</code> after an install starts through
-		Node and takes 48 ms. The table has a later run. The clock counts in milliseconds, so the speed
+		Node and takes 47 ms. The table has a later run. The clock counts in milliseconds, so the speed
 		against <code>prettier</code> is approximate.
 	</li>
 	<li>

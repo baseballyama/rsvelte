@@ -49837,6 +49837,10 @@ export class Counter {
 	async public load() {}
 }
 
+=== 45 pattern/module-declare-function-body-semicolon.svelte.ts	svelte-module-ts	runes	-
+declare function f() {};
+export const z = 1;
+
 === 48 pattern/module-declare-module.svelte.ts	svelte-module-ts	runes	-
 declare module "m" {
 	export const a: number;
@@ -49866,6 +49870,41 @@ declare const a: number;
 export { a };
 export const a = 1;
 
+=== 554 pattern/module-enum-namespace-comments.svelte.ts	svelte-module-ts	runes	-
+export function start() {}
+
+// before the enum
+export enum Kind {
+	// the first member
+	A, /* after a comma */
+	B = 2 // after the last member
+}
+
+enum Merged /* in the head */ { X /* before a comma */, Y }
+enum Merged { // on the brace line
+	Z = 9,
+	// at the end
+}
+
+export namespace Shapes {
+	// inside
+	export const side = 1; // trailing
+	function area() {
+		// deep
+		return side * side;
+	}
+	/** a class */
+	export class Square {}
+	export const size = area();
+}
+
+namespace Types {
+	// only types
+	export type T = number;
+}
+
+export const z = Merged.Z;
+
 === 42 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	svelte-module-ts	runes	-
 "\01";
 let a: number = 1;
@@ -49882,6 +49921,12 @@ export const a = [
 	(x?.y! as any)?.z,
 	1 .toString(),
 ];
+
+=== 65 pattern/module-parameter-property-duplicate-field.svelte.ts	svelte-module-ts	runes	-
+export class C {
+	constructor(public x: number) {}
+	x: number;
+}
 
 === 31 pattern/module-prologue-script.svelte.js	svelte-module-js	runes	-
 'use strict'
@@ -49908,6 +49953,12 @@ function local() {
 }
 
 export const kept = /* @__PURE__ */ local();
+
+=== 67 pattern/module-script-export-of-erased-type.svelte	svelte	runes	rejected
+<script module lang="ts">
+	interface Q {}
+	export { Q };
+</script>
 
 === 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
 let x: number = 1;

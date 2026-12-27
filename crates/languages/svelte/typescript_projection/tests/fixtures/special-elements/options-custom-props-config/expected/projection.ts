@@ -17,6 +17,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const OptionsCustomPropsConfig__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const OptionsCustomPropsConfig__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof OptionsCustomPropsConfig__SvelteComponent_>} OptionsCustomPropsConfig__SvelteComponent_ */
 export default OptionsCustomPropsConfig__SvelteComponent_;

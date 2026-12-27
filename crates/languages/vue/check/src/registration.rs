@@ -70,12 +70,6 @@ const HELPERS: (&str, &str) = (
 
 const EXTENSION: &str = ".vue";
 
-/// What the run tells a projection, which a JavaScript component's export reads.
-const CHECK_OPTIONS: (&str, &str) = (
-    "vue-check-options.d.ts",
-    "interface __rsvelte_check_options {}\n",
-);
-
 /// What an import of a component the check cannot project reads: a value of any type.
 pub(crate) const STAND_IN: &str =
     "declare const __rsvelte_stand_in: any;\nexport default __rsvelte_stand_in;\n";
@@ -87,7 +81,7 @@ fn typescript_env(vue: &std::path::Path, content_mapper: &std::path::Path) -> Ty
     TypeScriptEnv {
         mapped_extension: Some(EXTENSION),
         content_mapper: Some(content_mapper.to_owned()),
-        declarations: vec![HELPERS, CHECK_OPTIONS],
+        declarations: vec![HELPERS],
         include: Vec::new(),
         replaced: Vec::new(),
         script_modules: Vec::new(),

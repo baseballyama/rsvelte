@@ -34,6 +34,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<globalThis.Record<string, never>, {}, "">} */ (__rsvelte_export_component))();
 }
-export const SelectMultiple__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const SelectMultiple__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof SelectMultiple__SvelteComponent_>} SelectMultiple__SvelteComponent_ */
 export default SelectMultiple__SvelteComponent_;

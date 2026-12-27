@@ -24,6 +24,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "width" | "x">} */ (__rsvelte_export_component))();
 }
-export const GlobalsPropsBinding__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const GlobalsPropsBinding__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof GlobalsPropsBinding__SvelteComponent_>} GlobalsPropsBinding__SvelteComponent_ */
 export default GlobalsPropsBinding__SvelteComponent_;

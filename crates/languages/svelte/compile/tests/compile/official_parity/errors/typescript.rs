@@ -53,3 +53,34 @@ fn a_component_compiles_the_modifiers_acorn_typescript_reads() {
         assert_eq!(compile(&source, Target::Client).err(), None, "{source}");
     }
 }
+
+#[test]
+fn a_decorator_on_a_method_without_a_body_is_a_typescript_feature() {
+    // Svelte 5.63.0 refuses each as a TypeScript feature: acorn-typescript reads the decorator,
+    // which upstream's stripping then refuses.
+    for script in [
+        "<script lang=\"ts\">class C { @d m(): void; m() {} }</script>",
+        "<script module lang=\"ts\">class C { @d m(): void; m() {} }</script>",
+        "<script lang=\"ts\">abstract class C { @d abstract m(): void; }</script>",
+    ] {
+        assert_eq!(
+            compile(script, Target::Client),
+            Err("typescript_invalid_feature".to_owned()),
+            "{script}"
+        );
+    }
+}
+
+#[test]
+fn a_component_keeps_a_static_method_named_constructor() {
+    // Svelte 5.63.0 compiles each, and its stripping keeps the method a static one.
+    for script in [
+        "class C { private static constructor() {} }",
+        "class C { static constructor(public x) {} }",
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        let output =
+            compile(&source, Target::Client).unwrap_or_else(|code| panic!("{source}: {code}"));
+        assert!(output.contains("static constructor("), "{source}: {output}");
+    }
+}
