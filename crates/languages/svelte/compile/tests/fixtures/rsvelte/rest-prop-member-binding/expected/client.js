@@ -30,7 +30,7 @@ export default function Rest_prop_member_binding($$anchor, $$props) {
 			rest.d2 = $$array_1[0];
 			$.set(s, $$array_1[1], true);
 		})(arr);
-		rest.e2 = obj.e, $.set(s, obj.s, true);
+		(rest.e2 = obj.e, $.set(s, obj.s, true));
 		(($$value) => {
 			var $$array_2 = $.to_array($$value, 2);
 			t = $$array_2[0];

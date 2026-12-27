@@ -146,14 +146,17 @@ reports what `lint` reports and offers its fixes. It formats as `format` does. A
 reports the errors `typecheck` finds in every file of the project, with the unsaved texts. In Svelte
 components it offers TypeScript's features from the checker `typecheck` runs: hover and completion,
 references and renames, inlay hints and code lenses, semantic tokens and more. With
-`--no-typescript` it leaves them to another server. The checker reads the editor's TypeScript
+`--no-typescript` it leaves them to another server. With `--typescript-files` it offers them in
+TypeScript and JavaScript files too, where an imported component has its props' types. Use it in an
+editor that runs no other TypeScript server. The checker reads the editor's TypeScript
 settings. A code lens that counts places runs the command the editor names in the initialization
 option `codeLensShowLocationsCommandName`. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
 attributes and character references, as the official Svelte language server does. It serves the
 snippets of the official Svelte extension: code actions that surround markup with a block, and
 completions of SvelteKit's exports in JavaScript and TypeScript files. It expands Emmet
-abbreviations such as `ul>li*3` in markup, as the editor's `emmet` settings say. A compiler warning that
+abbreviations such as `ul>li*3` in markup and `m10` in style sheets, as the editor's `emmet`
+settings say. A compiler warning that
 `typecheck` reports takes a quick fix that adds a `svelte-ignore` comment. The method
 `$/extractComponent` moves selected markup to a new component. The
 [Visual Studio Code extension](../vscode/README.md) runs the project's `rsvelte lsp`. Another editor can run

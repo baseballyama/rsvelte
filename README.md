@@ -4,10 +4,16 @@ A native toolchain for Svelte 5, written in Rust: compile, lint, format and type
 file once and keeps immutable trees and a database of facts derived from them. A task computes
 only what it needs, one file per thread.
 
-![ESLint on one thread, ESLint with `--concurrency=auto` and `rsvelte lint`, with the same rules on a large open-source Svelte project: 23.5 s, 6.7 s and 0.09 s](.github/assets/lint.gif)
+![ESLint on one thread, ESLint with `--concurrency=auto` and `rsvelte lint`, with the same rules on a large open-source Svelte project: 24.5 s, 7.2 s and 0.09 s](.github/assets/lint.gif)
 
-All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). Each ran alone, and the video plays them in real time.
-ESLint uses one thread by default. The memory is the peak of all the processes that a command starts.
+All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). ESLint uses one thread by default.
+
+![Type check with `svelte-check --tsgo`, `rsvelte typecheck` with TypeScript 7 and `rsvelte typecheck` with `tsrs`, on a large open-source Svelte project: 9.1 s, 3.1 s and 2.0 s](.github/assets/typecheck.gif)
+
+All three type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
+to generate SvelteKit's types, which `rsvelte typecheck` reads as they are.
+
+Each command ran alone, and the videos play them in real time. The memory is the peak of all the processes that a command starts.
 
 ## Use
 

@@ -1,0 +1,34 @@
+m10
+	"margin : 10pt" "0-3" "" "m10" "margin : 10pt" "margin : 10pt"
+m.5
+	"margin : 0.5rem" "0-3" "" "m.5" "margin : 0.5rem" "margin : 0.5rem"
+m10-20!
+	"margin : 10pt 20pt !important" "0-7" "" "m10-20!" "margin : 10pt 20pt !important" "margin : 10pt 20pt !important"
+p10+m5
+	"padding : 10pt\nmargin : 5pt" "0-6" "" "p10+m5" "padding : 10pt\nmargin : 5pt" "padding : 10pt\nmargin : 5pt"
+c#f
+	"color : #ffffff" "0-3" "" "c#f" "color : #ffffff" "color : #ffffff"
+c#fc0
+	"color : #ffcc00" "0-5" "" "c#fc0" "color : #ffcc00" "color : #ffcc00"
+bd1-s#0
+	"border : 1pt solid #000000" "0-7" "" "bd1-s#0" "border : 1pt solid #000000" "border : 1pt solid #000000"
+pos:s
+	"position : static" "0-5" "" "pos:s" "position : static" "position : static"
+tac
+	"text-align : center" "0-3" "" "tac" "text-align : center" "text-align : center"
+@m
+	"@media screen {\n\t\n}" "0-2" "" "@m" "@media ${1:screen} {\n\t${0}\n}" "@media screen {\n\t|\n}"
+@kf
+	"@keyframes identifier {\n\t\n}" "0-3" "" "@kf" "@keyframes ${1:identifier} {\n\t${0}\n}" "@keyframes identifier {\n\t|\n}"
+!i
+	"!important" "0-2" "" "!i" "!important" "!important"
+anim
+	"animation : name duration timing-function delay iteration-count direction fill-mode" "0-4" "" "anim" "animation : ${1:name} ${2:duration} ${3:timing-function} ${4:delay} ${5:iteration-count} ${6:direction} ${7:fill-mode}" "animation : name duration timing-function delay iteration-count direction fill-mode"
+w100p
+	"width : 100%" "0-5" "" "w100p" "width : 100%" "width : 100%"
+fz2z
+	"font-size : 2zoll" "0-4" "" "fz2z" "font-size : 2zoll" "font-size : 2zoll"
+dn
+	"display : none" "0-2" "" "dn" "display : none" "display : none"
+xyz10
+	"xyz : 10pt" "0-5" "" "xyz10" "xyz : 10pt" "xyz : 10pt"

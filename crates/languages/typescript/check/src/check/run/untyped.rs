@@ -314,7 +314,8 @@ pub(super) fn javascript_documents(
 }
 
 /// The files among `reached`, beside the `javascript` documents, that a language reads as
-/// JavaScript by their text: components of a package, which are no documents.
+/// JavaScript by their text: components of a package, which are no documents. An import of one
+/// that reads the declaration beside it is typed.
 pub(super) fn packaged(
     req: &CheckRequest<'_>,
     reached: &HashSet<PathBuf>,
@@ -328,7 +329,9 @@ pub(super) fn packaged(
         })
     };
     (reached.iter())
-        .filter(|path| !javascript.contains(*path) && reads(path))
+        .filter(|path| {
+            !javascript.contains(*path) && !req.env.reads_declaration(path) && reads(path)
+        })
         .cloned()
         .collect()
 }

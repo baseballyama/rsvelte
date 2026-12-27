@@ -35,11 +35,13 @@ mod workspace;
 /// Serves the editor until it exits. `arguments` are the words after `lsp`.
 pub(super) fn language_server(arguments: &[String]) -> ExitCode {
     let mut with_typescript = true;
+    let mut in_scripts = false;
     for argument in arguments {
         match argument.as_str() {
             // What language clients add to say the server talks on standard input and output.
             "--stdio" => {}
             "--no-typescript" => with_typescript = false,
+            "--typescript-files" => in_scripts = true,
             "-h" | "--help" => {
                 print!("{}", super::help::LSP);
                 return ExitCode::SUCCESS;
@@ -48,6 +50,9 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 return crate::usage(&format!("lsp takes no `{other}`; see `rsvelte lsp --help`"));
             }
         }
+    }
+    if in_scripts && !with_typescript {
+        return crate::usage("lsp takes --typescript-files or --no-typescript, not both");
     }
     let runtime = match tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -101,7 +106,9 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 methods: typescript::METHODS,
                 capabilities: typescript::CAPABILITIES,
                 documents: Box::new(move |method, uri| {
-                    typescript::components(uri) && plugins.borrow().checker_answers(method)
+                    // The plugin settings are about components alone.
+                    (typescript::components(uri) && plugins.borrow().checker_answers(method))
+                        || (in_scripts && typescript::scripts(uri))
                 }),
             };
             servers.push(served("TypeScript", answers, |input, output| {

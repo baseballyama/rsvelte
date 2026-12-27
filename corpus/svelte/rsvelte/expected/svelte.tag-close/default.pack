@@ -11518,9 +11518,18 @@
 === 16 pattern/bind-member-name.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 17 pattern/class-abstract-modifier-orders.svelte	tag-close.txt
+0:18 $0</script>
+
 === 30 pattern/class-member-name.svelte	tag-close.txt
 0:8 $0</script>
 4:15 $0</div>
+
+=== 48 pattern/const-read-by-a-snippet-in-component-content.svelte	tag-close.txt
+0:8 $0</script>
+4:3 $0</C>
+7:6 $0</div>
+10:3 C>
 
 === 27 pattern/css/a-markup-comment-in-a-block.svelte	tag-close.txt
 0:13 $0</p>

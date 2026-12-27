@@ -1,0 +1,1071 @@
+# rsvelte pack 1
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-netlify/test/apps/basic/src/routes/greeting/[name]/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-netlify/test/apps/edge/src/routes/treeshake-server/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/+error.svelte	emmet.txt
+
+=== 0 packages/adapter-netlify/test/apps/split/src/routes/dynamic/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-node/test/apps/basic/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/prerendered/src/routes/public-env/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+error.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/about/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-static/test/apps/spa/src/routes/fallback/[...rest]/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/deep/nested/route/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/isr/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/basic/src/routes/server-data/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/adapter-vercel/test/apps/split/src/routes/a/+page.svelte	emmet.txt
+
+=== 0 packages/enhanced-img/test/Input.svelte	emmet.txt
+
+=== 0 packages/enhanced-img/test/Output.svelte	emmet.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/enhanced-img/test/apps/basics/src/routes/image.svelte	emmet.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/named-layouts/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/src/core/sync/create_manifest_data/test/samples/prerendered-dual-route/x/+page.svelte	emmet.txt
+
+=== 0 packages/kit/src/core/sync/write_types/test/slugs-layout-not-all-pages-have-load/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/src/runtime/components/error.svelte	emmet.txt
+
+=== 0 packages/kit/src/runtime/components/layout.svelte	emmet.txt
+
+=== 0 packages/kit/src/runtime/components/root.svelte	emmet.txt
+
+=== 24 packages/kit/test/apps/async/src/routes/+error.svelte	emmet.txt
+34:4 1 e946aeda1fe6eb54
+
+=== 0 packages/kit/test/apps/async/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/fork/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/plain-lib/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/dev/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/error-hydration/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/as-value/Form.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/file-upload/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/native-result/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-for/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/redirect-target/destination/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/requested/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-id/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/select-untouched/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/set-ssr/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/submitter/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/throwing-error-page/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/touched/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/underscore/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/form/value/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-error-seed/[key]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-ssr-value/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live-terminal/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/prerender/functions-only/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-redirect/from-common-layout/redirected/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/requested-limit/[key]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-action/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/server-load-command/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/transport-status/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/layout-throws/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/async/src/routes/server-error-boundary/nested/+page.svelte	emmet.txt
+
+=== 24 packages/kit/test/apps/basics/src/routes/+error.svelte	emmet.txt
+30:4 1 26bd036bd982122f
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/autofocus/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/other/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/blur-during-navigation/page-with-input/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/accessibility/c/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/destination/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/redirected/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/enhance-non-action-response/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/file-without-enctype/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/form-errors/adjacent-error-boundary/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/actions/redirect-in-handle/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-afternavigate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor-with-manual-scroll/anchor-onmount/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/anchor/anchor/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-environment/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/app-manifest/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-import/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/asset-preload/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/caching/server-data/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/collect-without-re-escaping/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag-multiple/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cookies/forwarded-in-etag/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/dynamic/Dynamic.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/encöded/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/css/other/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-code/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/slow-navigation/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/offline/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/repeat/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/preload-data/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/hash/new/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reload/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/replacestate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/data-sveltekit/reset/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/delete-route/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/@[username]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+82d7]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[u+d83e][u+dd2a]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+23]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+25]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+2f]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3a]-[x+29]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3c]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x+3f]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/escape-sequences/[x][x+3c][y]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/encoded/苗条/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/actions-with-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/fallback-with-page/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/endpoint-output/post-only-with-page/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/env/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/clientside/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/endpoint-shadow-not-ok/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/error-in-handle/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/invalid-load-response/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/kind/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/load-error-page-options/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-client/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/module-scope-server/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/nested-error-page/nope/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/page-endpoint/get-explicit/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/serverside/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/errors/stack-trace/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-error/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/get-request-event/with-message/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testentry/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/testfinish/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/goto/teststart/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/headers/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/child/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/iframes/nested/parent/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/ignored-files/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/init-hooks/navigate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/interactivity/toggle-element/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/keepfocus/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/accumulated/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/devalue/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/dynamic-import-styles/_/Thing.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-cache-control/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/fetch-no-body/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/during-navigation/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/multiple/redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/params/[a]/[b]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/server/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/invalidation/route/shared/[x]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/mutated-url/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/no-server-load/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/parent/server/[x]/[y]/[z]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/raw-body/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-collision/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/serialization-post-body-object/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged-parent/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/unchanged/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-query-param/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/url-to-string/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/load/window-fetch/patching-server-load/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/load/foo/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/match/slug/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate-properly-removed/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/after-navigate/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/complete/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/event/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/hash-links/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/before-navigate/prevent-navigation/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/on-navigate/[x]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/navigation-lifecycle/scroll-state/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/bar/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/foo/baz/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+layout@.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/nested-layout/reset/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/after-navigate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/browser-only-global/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/margin/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/no-ssr/ssr-page-config/layout/overwrite/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/origin/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/params-prop/[x]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/preload-code-on-load/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/dynamic/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/env/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/log-url/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/mutative-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/no-ssr/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/prerendering/prerendered-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/query/echo/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect-on-load/redirected/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/c/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/redirect/in-handle/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/async/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/basic/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/client-only-redirect/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error-rewritten/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/client-error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/error-handling/server-error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/external/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reroute/prerendered/destination/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/reset-focus/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/cancellation/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/client/bar/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/clobbered-node-name/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/const/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/bar/[a]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/dirs/foo/[b]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/external-popstate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/focus/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-get/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/form-target-blank/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/base/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/focus/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/pagestate/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/hashes/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/source/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/link-outside-app-target/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/long-navigation/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[fallback]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=lowercase]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[letter=uppercase]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/matched/[number=numeric]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/missing-href/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/next-paint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/preloading/hash-route/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/[...rest]/deep/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/non-greedy/[dynamic]-bar/[...rest]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/rest/path/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/route-id/[x]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/shadow-dom/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/slashes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/split-params/[a]-[b]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/symlink-to/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash-server/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/routing/trailing-slash/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/cross-document/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/push-state/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/scroll/top/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/selection/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-basic/child/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-enhanced/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/serialization-form-non-enhanced/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-get/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/error-post/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/missing-get/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/post-success-redirect/redirected/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/[a]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/redirect/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shadowed/same-render-entry/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/[param]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/effect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/foo/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/refresh/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/effect/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/helper/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/order/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/Stale.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/snapshot/stale/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/client-access/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/data/state-update/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/navigating/c/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/state/url/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/streaming/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/http-error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/tracing/one/two/three/[...four]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/browser/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/treeshaking/dev/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/use-action/focus-and-scroll/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/[path]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query-tracking/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/basics/src/routes/xss/query/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/app-server/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/env/private/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/path-top-level/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-folder/relative-nested/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/illegal-imports/server-only-modules/static-import/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/optimize-deps/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/embed/src/routes/embed/b/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/anchor/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/b/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/focus/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/rerouted/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/hash-based-routing/src/routes/resolve/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-csr/src/routes/assets/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/root-layout-error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/styles/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/no-ssr/src/routes/styles/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/asset-preload/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/csp-trusted-types/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/deeply/nested/page/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/import-all/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/env/prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/[...rest]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/fetch-prerendered/shadowed/static/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/hello/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-2/src/routes/trailing-slash-server/prerender/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-3/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options-3/src/routes/app-manifest/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/components/Message.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/components/SharedCSS.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/components/SvelteLogo.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/base/[slug]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp-trusted-types/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/csp/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/custom-extensions/unsafe-replacement/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/error/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-outside-base/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/fetch/link-root/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/conditional-rendering/Component.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/dynamic-import/Thing.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/import-meta/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/static-dir/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/inline-style/url-encoded/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/on-navigate/a/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/performance/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/preloading/code/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/source/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/routing/link-outside-app-target/target/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/options/source/pages/slash/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+error.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/prerendered-app-error-pages/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/double-mount/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/apps/writes/src/routes/new-route/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/env-private-service-worker/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-entry-generator-mismatch/src/routes/[slug]/specific/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-incorrect-fragment/src/routes/foo/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/prerenderable-not-prerendered/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/remote-function-without-flag/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-lib-import/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/removed-service-worker-import/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-folder/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-module/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/build-errors/apps/server-only-shared/src/routes/+page.svelte	emmet.txt
+
+=== 60 packages/kit/test/build-errors/apps/syntax-error/src/routes/+page.svelte	error.txt
+Unexpected end of input
+https://svelte.dev/e/unexpected_eof
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/(grouped)/grouped/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/content-type-charset/[dynamic]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encoding/[path]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/encöded-hash-link/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/fetch-image/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/max-age/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/missing-id/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/optional-params/[[optional]]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/origin/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerender-origin/[dynamic]/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/prerendering-true/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/resolve-relative/lv1/lv2/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/spa-shell/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/basics/src/routes/初めまして/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/(group)/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/+layout.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/nested/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/options/src/routes/non-prerendered-page-and-endpoint/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/c/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/a/b/d/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/+page.svelte	emmet.txt
+
+=== 0 packages/kit/test/prerendering/paths-base/src/routes/assets/emitted/+page.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/emitTypes-false/expected/Test.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/expected/Test.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/svelte-3-types/src/lib/Test.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/expected/Test.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/typescript-declaration-map/src/lib/Test.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/expected/Demo.svelte	emmet.txt
+
+=== 0 packages/package/test/fixtures/typescript-ts-extension-rewrites/src/lib/Demo.svelte	emmet.txt
+
+=== 0 packages/package/test/watch/expected/post-error.svelte	emmet.txt
+
+=== 0 playgrounds/basic/src/routes/+page.svelte	emmet.txt
+

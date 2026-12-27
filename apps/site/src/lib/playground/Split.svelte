@@ -6,15 +6,12 @@
 		right,
 		view,
 		dragging = $bindable(false),
-		pulse,
 	}: {
 		left: Snippet;
 		right: Snippet;
 		/** The pane a narrow window shows. */
 		view: 'left' | 'right';
 		dragging?: boolean;
-		/** Each new number sends a light down the seam: the code reached the preview. */
-		pulse: number;
 	} = $props();
 
 	let share = $state(50);
@@ -57,9 +54,7 @@
 		onpointercancel={() => (dragging = false)}
 		ondblclick={() => (share = 50)}
 		onkeydown={keydown}
-	>
-		{#key pulse}{#if pulse}<span></span>{/if}{/key}
-	</div>
+	></div>
 	<div class="pane second">{@render right()}</div>
 </div>
 
@@ -96,30 +91,6 @@
 		&.dragging {
 			box-shadow: 0 0 0 1px var(--link);
 			background: var(--link);
-		}
-	}
-
-	span {
-		position: absolute;
-		inset: 0 -1px;
-		background: linear-gradient(transparent, var(--link) 70%, transparent) no-repeat 0 0 / 100% 40%;
-		pointer-events: none;
-		animation: run 0.55s ease-in both;
-	}
-
-	@keyframes run {
-		from {
-			background-position: 0 -70%;
-		}
-
-		to {
-			background-position: 0 170%;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		span {
-			display: none;
 		}
 	}
 

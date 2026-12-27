@@ -1,7 +1,7 @@
 //! Type erasure in place: what upstream's `remove_typescript_nodes` removes, on a tree that
 //! [`crate::features::first_erasure_feature`] found nothing to refuse in.
 
-use oxc_allocator::{Allocator, CloneIn, TakeIn, Vec as ArenaVec};
+use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
     ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
@@ -120,7 +120,7 @@ pub(crate) fn is_type_only_element(element: &ClassElement<'_>) -> bool {
         ClassElement::PropertyDefinition(p) => {
             p.declare || p.r#type != PropertyDefinitionType::PropertyDefinition
         }
-        ClassElement::AccessorProperty(p) => p.r#type.is_abstract(),
+        ClassElement::AccessorProperty(p) => p.declare || p.r#type.is_abstract(),
         ClassElement::StaticBlock(_) => false,
     }
 }
@@ -198,31 +198,29 @@ impl<'a> ModuleErasure<'a> {
         statements: &mut ArenaVec<'a, Statement<'a>>,
     ) {
         let opening = directives.len();
-        directives.extend(statements.iter().map_while(|s| self.directive(s)));
+        directives.extend(statements.iter_mut().map_while(|s| self.take_directive(s)));
         statements.drain(..directives.len() - opening);
     }
 
-    /// `statement` as a directive, if it is a string statement with its source text.
-    fn directive(&self, statement: &Statement<'a>) -> Option<Directive<'a>> {
+    /// `statement` as a directive, if it is a string statement with its source text: the string
+    /// moves out, and the statement is left to be dropped.
+    fn take_directive(&self, statement: &mut Statement<'a>) -> Option<Directive<'a>> {
         let Statement::ExpressionStatement(statement) = statement else {
             return None;
         };
-        let Expression::StringLiteral(string) = &statement.expression else {
+        let span = statement.span;
+        let Expression::StringLiteral(string) = &mut statement.expression else {
             return None;
         };
         // A string in parentheses is none, and its statement starts at the parenthesis.
-        if string.span.start != statement.span.start {
+        if string.span.start != span.start {
             return None;
         }
         let raw = string.raw?.as_str();
         let text = raw.get(1..raw.len().saturating_sub(1))?;
         let b = DummyAstBuilder::new(self.allocator);
-        Some(Directive::new(
-            statement.span,
-            (**string).clone_in(self.allocator),
-            text,
-            &b,
-        ))
+        let string = (**string).take_in(&self.allocator);
+        Some(Directive::new(span, string, text, &b))
     }
 }
 
@@ -321,6 +319,17 @@ pub(crate) fn is_erased_statement(statement: &Statement<'_>) -> bool {
     is_type_declaration(statement)
         || is_erased_module_syntax(statement)
         || is_ambient_enum(statement)
+        || is_type_only_import_alias(statement)
+}
+
+/// Whether `statement` is `import type A = B.C`, exported or not, which TypeScript's emit removes
+/// and upstream's own stripping keeps.
+fn is_type_only_import_alias(statement: &Statement<'_>) -> bool {
+    let declaration = match statement {
+        Statement::ExportDeclaration(export) => Some(&export.declaration),
+        statement => statement.as_declaration(),
+    };
+    matches!(declaration, Some(Declaration::TSImportEqualsDeclaration(it)) if it.import_kind.is_type())
 }
 
 /// Whether `statement` is an enum that `declare` makes ambient, exported or not.

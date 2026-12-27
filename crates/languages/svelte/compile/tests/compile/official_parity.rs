@@ -107,8 +107,8 @@ fn a_destructuring_assignment_writes_each_path_as_upstream_does() {
         ),
         (
             "let d = $derived(1); function f(o) { ({ d } = o); }",
-            "functionf(o){$.set(d,o.d);}",
-            "functionf(o){d(o.d);}",
+            "functionf(o){($.set(d,o.d));}",
+            "functionf(o){(d(o.d));}",
         ),
     ] {
         let markup = if script.contains("$derived") {

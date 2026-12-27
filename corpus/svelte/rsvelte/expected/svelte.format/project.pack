@@ -33336,12 +33336,41 @@ let a = $state({ b: '' });
 
 <input bind:a.b />
 
+=== 236 pattern/class-abstract-modifier-orders.svelte	svelte
+<script lang="ts">
+abstract class Shape {
+	protected abstract area(): number;
+	public abstract name(): string;
+	protected abstract get sides(): number;
+	private abstract reset(): void;
+	abstract async load(): Promise<void>;
+}
+</script>
+
 === 72 pattern/class-member-name.svelte	svelte
 <script>
 let a = $state({ b: true });
 </script>
 
 <div class:a.b>x</div>
+
+=== 232 pattern/const-read-by-a-snippet-in-component-content.svelte	svelte
+<script>
+let { C, v } = $props();
+</script>
+
+<C>
+	{const x = $derived(v + 1)}
+	{@const y = v + 2}
+	<div>
+		{#snippet s()}{x}{y}{/snippet}
+		{@render s()}
+	</div>
+	{#if v}
+		{#snippet t()}{x}{y}{/snippet}
+		{@render t()}
+	{/if}
+</C>
 
 === 69 pattern/css/a-markup-comment-in-a-block.svelte	svelte
 <p class="a">x</p>

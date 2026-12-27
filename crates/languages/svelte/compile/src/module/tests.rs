@@ -202,8 +202,8 @@ fn a_destructuring_assignment_writes_each_path_through_its_transform() {
     let compiled = compile("a.svelte.js", source, Target::Client);
     assert!(
         compiled.contains(
-            "return $.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
-             $.exclude_from_object(x, [\"a\", \"b\"]), x;"
+            "return ($.set(a, x.a, true), o.b = $.fallback(x.b, 2), o.c = \
+             $.exclude_from_object(x, [\"a\", \"b\"]), x);"
         ),
         "{compiled}"
     );
@@ -592,6 +592,7 @@ fn a_typescript_module_is_analyzed_with_what_its_emit_lowers() {
 
 mod acorn_typescript;
 mod ambient_enums;
+mod erased_comments;
 mod erased_errors;
 mod namespace_exports;
 mod undefined_exports;

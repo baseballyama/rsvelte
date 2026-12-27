@@ -246,7 +246,7 @@ impl<'a> Lowering<'a, '_> {
                 if !assignments.is_empty() {
                     // At the declaration's span, so its comments print before it as TypeScript's
                     // `setTextRange` keeps them.
-                    let assignments = self.b.sequence(assignments);
+                    let assignments = self.b.comma_list(assignments);
                     out.push(Statement::new_expression_statement(
                         span,
                         assignments,

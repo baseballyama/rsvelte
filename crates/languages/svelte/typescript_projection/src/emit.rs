@@ -16,6 +16,16 @@ fn projection_emitter(source: usize) -> Emitter {
 /// names a component without a file, an empty `path`, `$$Component`.
 #[must_use]
 pub fn emit(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
+    print(tree, source, path, None)
+}
+
+/// [`emit`], with the declaration of the default export at the start of the component, where an
+/// editor goes from a name that imports it.
+pub(crate) fn emit_for_editor(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
+    print(tree, source, path, Some(Span::new(0, 0)))
+}
+
+fn print(tree: &SyntaxTree, source: &str, path: &str, declared: Option<Span>) -> Emitter {
     let mut printer = Printer {
         tree,
         source,
@@ -24,6 +34,7 @@ pub fn emit(tree: &SyntaxTree, source: &str, path: &str) -> Emitter {
         } else {
             default_export_name(path)
         },
+        declared,
         output: projection_emitter(source.len()),
         indent: 0,
         in_type: false,
@@ -77,6 +88,8 @@ struct Printer<'a> {
     source: &'a str,
     /// The default export's name, which the projection writes several times.
     default_export: String,
+    /// Where the declaration of the default export maps to, until it is written.
+    declared: Option<Span>,
     output: Emitter,
     indent: usize,
     /// Inside a `JSDoc` type, where a JavaScript projection prints types as TypeScript does.
@@ -281,7 +294,9 @@ impl Printer<'_> {
     }
 
     pub(super) fn push_default_export(&mut self) {
-        self.output.push(&self.default_export);
+        // Each form writes the declaration before the other uses.
+        self.output
+            .atom_at(&self.default_export, self.declared.take());
     }
 
     fn program_end(&mut self, end_tag: Option<Span>) {

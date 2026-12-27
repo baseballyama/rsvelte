@@ -1,3 +1,4 @@
+use rsvelte_stylesheet_emmet::settings::Language;
 use serde_json::json;
 
 use super::{Level, Plugins, feed};
@@ -103,4 +104,8 @@ fn the_emmet_settings_are_read_beside_the_others() {
         feed.answered(&answer(json!(null)));
         assert!(current.borrow().emmet.markup.is_some());
     }
+    feed.answered(&answer(json!({ "excludeLanguages": ["scss"] })));
+    let emmet = current.borrow().emmet.clone();
+    assert!(emmet.stylesheet(Language::Scss).is_none());
+    assert!(emmet.stylesheet(Language::Less).is_some() && emmet.markup.is_some());
 }

@@ -1,0 +1,61 @@
+# rsvelte pack 1
+=== 0 src/components/CodeBlock.svelte	emmet.txt
+
+=== 0 src/components/Custom.svelte	emmet.txt
+
+=== 0 src/components/Expand.svelte	emmet.txt
+
+=== 0 src/components/Footer.svelte	emmet.txt
+
+=== 0 src/components/Hero.svelte	emmet.txt
+
+=== 0 src/components/Installation.svelte	emmet.txt
+
+=== 0 src/components/Other.svelte	emmet.txt
+
+=== 0 src/components/Position.svelte	emmet.txt
+
+=== 0 src/components/Test.svelte	emmet.txt
+
+=== 0 src/components/TestWithProps.svelte	emmet.txt
+
+=== 0 src/components/Types.svelte	emmet.txt
+
+=== 0 src/components/Usage.svelte	emmet.txt
+
+=== 0 src/lib/Icon.svelte	emmet.txt
+
+=== 0 src/lib/Loader.svelte	emmet.txt
+
+=== 0 src/lib/Toast.svelte	emmet.txt
+
+=== 0 src/lib/Toaster.svelte	emmet.txt
+
+=== 0 src/lib/icons/CloseIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/ErrorIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/InfoIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/SuccessIcon.svelte	emmet.txt
+
+=== 0 src/lib/icons/WarningIcon.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/test/+page.svelte	emmet.txt
+
+=== 0 src/routes/test/CustomIcon.svelte	emmet.txt
+
+=== 0 src/routes/test/WideDescription.svelte	emmet.txt
+
+=== 0 src/tests/MultiToasterTest.svelte	emmet.txt
+
+=== 0 src/tests/PropsToastTest.svelte	emmet.txt
+
+=== 0 src/tests/TestIcon.svelte	emmet.txt
+
+=== 0 src/tests/ToastTest.svelte	emmet.txt
+

@@ -10,7 +10,7 @@ use crate::acorn_grammar::{
     Unsupported, lexed, non_ecmascript_whitespace, read, read_before_stopping, rejection,
 };
 use crate::syntax_error::{
-    Locator, SyntaxError, acorn_stop, reported, syntax_error, typescript_eslint_at,
+    Heads, Locator, SyntaxError, acorn_stop, reported, syntax_error, typescript_eslint_at,
 };
 
 impl<'a> TreeBuilder<'a> {
@@ -37,8 +37,9 @@ impl<'a> TreeBuilder<'a> {
         }
         let unrecorded = self.acorn_rejection.is_none()
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
+        let heads = Heads::new(tokens, source_type.is_typescript());
         let first = (diagnostics.iter())
-            .position(|error| reported(error, self.unchecked, self.as_acorn, visit));
+            .position(|error| reported(error, self.unchecked, self.as_acorn, &heads, visit));
         let stop = if as_acorn && !self.unread_by_acorn && (first.is_some() || unrecorded) {
             let mut unsupported = Unsupported::new(self.typescript_reader(source_type), tokens);
             part.walk(&mut unsupported);

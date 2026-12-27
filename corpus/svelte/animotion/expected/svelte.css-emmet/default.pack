@@ -1,0 +1,34 @@
+# rsvelte pack 1
+=== 0 src/lib/components/action.svelte	emmet.txt
+
+=== 0 src/lib/components/code.svelte	emmet.txt
+
+=== 25 src/lib/components/embed.svelte	emmet.txt
+155:3 1 2f4d842f1ef9086d
+
+=== 0 src/lib/components/notes.svelte	emmet.txt
+
+=== 0 src/lib/components/presentation.svelte	emmet.txt
+
+=== 0 src/lib/components/recorder.svelte	emmet.txt
+
+=== 0 src/lib/components/slide.svelte	emmet.txt
+
+=== 0 src/lib/components/slides.svelte	emmet.txt
+
+=== 0 src/lib/components/transition.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/file-based/+page.svelte	emmet.txt
+
+=== 0 src/slides/100/slide.svelte	emmet.txt
+
+=== 0 src/slides/200/slide.svelte	emmet.txt
+
+=== 0 src/slides/300/slide.svelte	emmet.txt
+
+=== 0 src/slides/400/slide.svelte	emmet.txt
+

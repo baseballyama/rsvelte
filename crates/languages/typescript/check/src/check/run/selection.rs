@@ -9,6 +9,7 @@ use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_typescript_api::{Project, Session};
 
 use super::MAPPER_PACKAGE;
+use super::mapped::write_files;
 use crate::check::CheckRequest;
 
 const CONFIG: &str = ".rsvelte.selection.json";
@@ -23,12 +24,13 @@ pub(super) struct Selected {
 
 /// The tsconfig of a project that extends the project's `base`, in its directory `root`, with the
 /// content mappers of `req` only, so that its root files are those the tsconfig selects,
-/// components included.
+/// components included, or `files` where given.
 pub(super) fn config(
     req: &CheckRequest<'_>,
     root: &Path,
     base: &Path,
     store: &Path,
+    files: Option<&[PathBuf]>,
 ) -> (PathBuf, String) {
     let mut config = StructuredDataWriter::new(true);
     config
@@ -41,6 +43,9 @@ pub(super) fn config(
         .write_boolean(true)
         .end_object();
     req.write_mapper_config(&mut config, MAPPER_PACKAGE, store);
+    if let Some(files) = files {
+        write_files(&mut config, files);
+    }
     config.end_object();
     (root.join(CONFIG), config.finish())
 }

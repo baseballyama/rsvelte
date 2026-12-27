@@ -1,6 +1,138 @@
 import type { ProjectFile } from './project.ts';
 
-type Example = { label: string; files: ProjectFile[] };
+export type Example = { label: string; files: ProjectFile[] };
+
+/** The first example, in which every tool has something to do. */
+export const tour: Example = {
+	label: 'Every tool at once',
+	files: [
+		{
+			name: 'App.svelte',
+			text: `<script lang="ts">
+  import Counter from "./Counter.svelte";
+
+  // Types: step is a number, so the second counter shows 02, not 2.
+  // Lint: nothing reads this variable.
+  const unused = 1;
+
+  let total = $state(0);
+</script>
+
+<h1>Clicked {total} {total === 1 ? "time" : "times"}</h1>
+
+<Counter label="Rust" step={1} onclick={() => total++} />
+<Counter label="Svelte" step="2" onclick={() => total++} />
+
+<!-- Format: press the button above to tidy this line. -->
+<button   type="button" onclick={()=>{total=0}}>Reset the total</button>
+
+<style>
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+    font-weight: 650;
+  }
+
+  /* Compile: no element has this class. */
+  .missing {
+    color: red;
+  }
+</style>
+`,
+		},
+		{
+			name: 'Counter.svelte',
+			text: `<script lang="ts">
+  type Props = { label: string; step: number; onclick: () => void };
+
+  let { label, step, onclick }: Props = $props();
+
+  let count = $state(0);
+
+  $inspect(label, count);
+
+  function increment() {
+    count += step;
+    onclick();
+  }
+</script>
+
+<button type="button" onclick={increment}>
+  {label}
+  <b>{count}</b>
+</button>
+
+<style>
+  button {
+    margin: 0 0.5rem 1rem 0;
+    padding: 0.5rem 1rem;
+    border: 1px solid #b33a26;
+    border-radius: 0.4rem;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+  }
+
+  b {
+    margin-left: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+`,
+		},
+	],
+};
+
+/** An example with three type errors, which do not stop the preview. */
+export const mistyped: Example = {
+	label: 'Type check',
+	files: [
+		{
+			name: 'App.svelte',
+			text: `<script lang="ts">
+  import Reading from "./Reading.svelte";
+  import { warmest, type Room } from "./rooms.ts";
+
+  const rooms: Room[] = [
+    { name: "Kitchen", degrees: 21 },
+    // The type Room, from another file, wants a number.
+    { name: "Attic", degrees: "17" },
+  ];
+</script>
+
+<!-- A misspelled property is an error in the markup, too. -->
+<p>The warmest room is the {warmest(rooms).nam}.</p>
+
+{#each rooms as room (room.name)}
+  <!-- The component requires a unit. -->
+  <Reading {room} />
+{/each}
+`,
+		},
+		{
+			name: 'Reading.svelte',
+			text: `<script lang="ts">
+  import type { Room } from "./rooms.ts";
+
+  type Props = { room: Room; unit: "°C" | "°F" };
+
+  let { room, unit }: Props = $props();
+</script>
+
+<p>{room.name}: <strong>{room.degrees} {unit}</strong></p>
+`,
+		},
+		{
+			name: 'rooms.ts',
+			text: `export type Room = { name: string; degrees: number };
+
+export function warmest(rooms: Room[]): Room {
+  return rooms.reduce((a, b) => (b.degrees > a.degrees ? b : a));
+}
+`,
+		},
+	],
+};
 
 /** An example with lint findings and uneven formatting, to try both tools on. */
 export const untidy: Example = {
@@ -29,8 +161,10 @@ ul{padding:0}
 	],
 };
 
-/** The projects the playground opens with. Only `untidy` has findings. */
+/** The projects the playground offers, the one it opens with first. */
 export const examples: Example[] = [
+	tour,
+	mistyped,
 	{
 		label: 'Two components',
 		files: [

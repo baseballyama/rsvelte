@@ -91,6 +91,9 @@ fn typescript_env(vue: &std::path::Path, content_mapper: &std::path::Path) -> Ty
         include: Vec::new(),
         replaced: Vec::new(),
         script_modules: Vec::new(),
+        // vue-tsc reads the declaration only in place of a JavaScript component, which a list of
+        // extensions cannot say.
+        declared: Vec::new(),
         notes: Vec::new(),
         javascript: vec![(EXTENSION, crate::content_mapper::reads_as_javascript)],
         paths: vec![

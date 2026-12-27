@@ -4121,7 +4121,11 @@
 []
 === 2 pattern/bind-member-name.svelte	folding.json
 []
+=== 2 pattern/class-abstract-modifier-orders.svelte	folding.json
+[]
 === 2 pattern/class-member-name.svelte	folding.json
+[]
+=== 2 pattern/const-read-by-a-snippet-in-component-content.svelte	folding.json
 []
 === 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json
 [{"startLine":3,"endLine":4}]

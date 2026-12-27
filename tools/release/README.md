@@ -32,9 +32,20 @@ yet.
 The workspace and the site run the published `@rsvelte/cli`, pinned to an exact version. Changesets
 leaves that pin alone (`bumpVersionsWithWorkspaceProtocolOnly` in
 [`.changeset/config.json`](../../.changeset/config.json)): the version it writes is not on npm
-yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. Renovate moves the pin
-once npm has the version. The site compiles with that release, so its `svelte` is the version the
-release reproduces, and the two pins move together.
+yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. The site compiles with that
+release, so its `svelte` is the version the release reproduces, and the two pins move together.
+
+Once npm has the version, the release starts [Update the site](../../.github/workflows/update-site.yml).
+It moves the pins in a pull request, and merges it when CI and the changeset check pass. When one of
+them fails, the pull request stays open for a person to fix and merge. To retry, delete its branch
+and run the workflow by hand with the version. The workflow opens and merges the pull request as a
+GitHub App, because GitHub starts no workflow for what the workflow's own token pushes. It needs:
+
+1. A GitHub App with the repository permissions "Contents: Read and write" and "Pull requests: Read
+   and write", installed on this repository only.
+2. The repository variable `UPDATE_APP_CLIENT_ID`, with the App's client ID. Without it, a release
+   skips the update.
+3. The repository secret `UPDATE_APP_PRIVATE_KEY`, with a private key of the App.
 
 Each platform builds `rsvelte`, `rsvelte-content-mapper` and the Node addon
 (`crates/hosts/node`), and one job builds the WebAssembly module. Then

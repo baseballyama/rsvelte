@@ -1,7 +1,9 @@
-//! The editor's `emmet` settings, under Visual Studio Code's names, and the files they name.
+//! The editor's `emmet` settings, for markup, under Visual Studio Code's names, and the
+//! user's files.
 
 use std::collections::BTreeMap;
 
+use rsvelte_emmet::configuration::Names;
 use serde::Deserialize;
 
 use crate::settings::{Case, Filters, Output, Quotes, Settings, VoidEnd};
@@ -10,32 +12,18 @@ use crate::settings::{Case, Filters, Output, Quotes, Settings, VoidEnd};
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Configuration {
-    show_expanded_abbreviation: Option<String>,
     show_abbreviation_suggestions: bool,
-    /// Whether an editor marks what is offered as a snippet.
-    pub show_suggestions_as_snippets: bool,
-    exclude_languages: Vec<String>,
-    /// The directories of the user's [`Files`].
-    pub extensions_path: Names,
     variables: BTreeMap<String, String>,
     syntax_profiles: Profiles,
     preferences: Preferences,
 }
 
-/// What the files in the directories of [`Configuration::extensions_path`] add.
+/// What the user's files add.
 #[derive(Debug, Default)]
 pub struct Files {
     variables: BTreeMap<String, String>,
     snippets: Vec<(String, String)>,
     profile: Option<Profile>,
-}
-
-/// Names in a list, or in one text with commas between them.
-#[derive(Clone, Debug, Deserialize)]
-#[serde(untagged)]
-pub enum Names {
-    List(Vec<String>),
-    Text(String),
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -107,25 +95,6 @@ struct Preferences {
     compact_booleans: Option<bool>,
 }
 
-impl Default for Names {
-    fn default() -> Self {
-        Self::List(Vec::new())
-    }
-}
-
-impl Names {
-    pub fn iter(&self) -> impl Iterator<Item = &str> {
-        let (list, text) = match self {
-            Self::List(list) => (list.as_slice(), ""),
-            Self::Text(text) => (&[][..], text.as_str()),
-        };
-        (list.iter().map(String::as_str))
-            .chain(text.split(','))
-            .map(str::trim)
-            .filter(|name| !name.is_empty())
-    }
-}
-
 impl Files {
     /// Reads the text of a `snippets.json` without comments, over the files read before.
     ///
@@ -166,15 +135,9 @@ impl Files {
 }
 
 impl Configuration {
-    /// How markup abbreviations are offered with the user's `files`; `None` where they are not.
+    /// How markup abbreviations are offered with the user's `files`.
     #[must_use]
-    pub fn settings(&self, files: Files) -> Option<Settings> {
-        let excluded = |language: &String| matches!(language.as_str(), "html" | "svelte");
-        if self.show_expanded_abbreviation.as_deref() == Some("never")
-            || self.exclude_languages.iter().any(excluded)
-        {
-            return None;
-        }
+    pub fn settings(&self, files: Files) -> Settings {
         let mut settings = Settings {
             suggest_snippets: self.show_abbreviation_suggestions,
             output: self.preferences.output(),
@@ -197,7 +160,7 @@ impl Configuration {
             Some(Profile::Options(options)) => options.apply(&mut settings.output),
             _ => {}
         }
-        Some(settings)
+        settings
     }
 }
 

@@ -58,7 +58,7 @@ cannot run.
 ";
 
 pub(super) const LSP: &str = "\
-Usage: rsvelte lsp [--stdio] [--no-typescript]
+Usage: rsvelte lsp [--stdio] [--no-typescript | --typescript-files]
 
 Serves an editor over the Language Server Protocol, on standard input and output. For the text
 in the editor, it reports what rsvelte lint reports and offers its fixes, as oxlint's language
@@ -73,12 +73,14 @@ to, its $/getFileReferences with the module names in the workspace that name a f
 $/getComponentReferences with the imports of a component and where the checker finds them used.
 The editor's svelte.plugin settings, named as the official Svelte extension names them, turn single
 features off. Its emmet settings, named as Visual Studio Code names them, say how Emmet
-abbreviations expand in a component's markup.
+abbreviations expand in a component's markup and style sheet.
 --stdio, which language clients add, is accepted.
 
 Options:
-  --no-typescript  Offers none of TypeScript's features, for an editor whose Svelte extension
-                   offers them
+  --no-typescript     Offers none of TypeScript's features, for an editor whose Svelte extension
+                      offers them
+  --typescript-files  Offers them in TypeScript and JavaScript files too, with the types of the
+                      components they import, for an editor that runs no other TypeScript server
 ";
 
 pub(super) const HELP: &str = "\

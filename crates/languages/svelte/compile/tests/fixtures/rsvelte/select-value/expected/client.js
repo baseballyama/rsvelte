@@ -42,7 +42,7 @@ export default function Select_value($$anchor) {
 			option_2.__value = option_2_value;
 		}
 		if (select_value !== (select_value = $.get(picked))) {
-			select.value = (select.__value = select_value) ?? "", $.select_option(select, select_value);
+			(select.value = (select.__value = select_value) ?? "", $.select_option(select, select_value));
 		}
 	});
 	$.delegated("change", select, (e) => $.set(picked, +e.currentTarget.value));
