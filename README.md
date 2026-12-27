@@ -19,14 +19,15 @@ only what it needs, one file per thread.
 |              | svelte/compiler, both on 16 threads |     1.12 s | 0.058 s |  **19×** |              2.18 GB → 356 MB |
 | Vite build   | svelte/compiler                     |     4.90 s |  1.87 s | **2.6×** |              1.21 GB → 574 MB |
 
-How these were measured, in December 2026:
+The conditions, in December 2026:
 
-- **Machine:** an AWS c7g.4xlarge with 16 Arm cores, Ubuntu 24.04 and Node 26.15.1. Nothing else ran beside a command.
+- **Machine:** a c7g.4xlarge of Amazon Web Services (AWS) with 16 Arm cores, Ubuntu 24.04 and Node 26.15.1. Nothing else ran beside a command.
 - **Numbers:** each is the run with the median time of five. The memory is the peak of all the processes that a command starts.
 - **Projects:** the type check reads `flowbite-svelte`, with 1,296 components. The others read `shadcn-svelte`: 1,681 components for the lint and the
   format, 1,678 for the compile and 697 for the build.
-- **Versions:** rsvelte 0.12.0 for the lint and the type check, and 0.13.0 for the others. ESLint 10.17.0, prettier 3.10.3,
-  oxfmt 0.84.0, tidy 2.2.4, svelte-check 4.8.2, TypeScript 7.1.2, tsrs 7.1.0, Svelte 5.63.0 and Vite 8.1.5.
+- **Versions:** rsvelte 0.12.0 for the lint and the type check, and 0.13.0 for the others. The linter is ESLint 10.17.0.
+  The formatters are prettier 3.10.3, oxfmt 0.84.0 and tidy 2.2.4. The type check uses svelte-check 4.8.2, TypeScript 7.1.2 and tsrs 7.1.0.
+  The compile and the build use Svelte 5.63.0 and Vite 8.1.5.
 - **Same work:** both linters run the same 33 rules, the formatters have the same options, and both compilers run in runes mode.
 - **Format:** the first `rsvelte` after an install starts through Node and takes 48 ms. `time` counts in milliseconds, so 800× is approximate.
 - **Compile:** the time is that of the compile alone, without the start of Node and the reading of files.

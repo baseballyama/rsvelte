@@ -12,6 +12,7 @@
 		{ route: '/guide', href: resolve('/guide'), label: 'Guide' },
 		{ route: '/rules', href: resolve('/rules'), label: 'Rules' },
 		{ route: '/playground', href: resolve('/playground'), label: 'Playground' },
+		{ route: '/benchmarks', href: resolve('/benchmarks'), label: 'Benchmarks' },
 		{ route: '/architecture', href: resolve('/architecture'), label: 'Architecture' },
 	];
 </script>
