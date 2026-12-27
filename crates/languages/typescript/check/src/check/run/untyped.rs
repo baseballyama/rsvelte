@@ -43,6 +43,8 @@ pub(crate) struct CheckedImport {
     pub import: Import,
     /// Where the checker reads the specifier, in UTF-16 code units of the projection.
     pub position: u32,
+    /// The same place, in bytes.
+    pub generated: u32,
 }
 
 /// `document`'s imports as the run reads them; `source` is the document's text.
@@ -86,6 +88,7 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
             CheckedImport {
                 import,
                 position: units,
+                generated: inside,
             }
         })
         .collect()
@@ -98,6 +101,8 @@ pub(super) struct UntypedImport<'a> {
     pub import: &'a Import,
     /// The document it reads, as the checker names it.
     pub module: PathBuf,
+    /// Where the checker's text of the importing document has the specifier, in bytes.
+    pub generated: u32,
 }
 
 impl UntypedImport<'_> {
@@ -251,53 +256,21 @@ pub(super) fn imports<'a>(
 ) -> Vec<UntypedImport<'a>> {
     let mut untyped = Vec::new();
     for (file, modules) in modules {
-        for (CheckedImport { import, .. }, module) in req.imports[*file].iter().zip(modules) {
+        for (checked, module) in req.imports[*file].iter().zip(modules) {
             let Some(module) = module.as_deref().map(normalized) else {
                 continue;
             };
             if untyped_documents.is(&module) {
                 untyped.push(UntypedImport {
                     file: *file,
-                    import,
+                    import: &checked.import,
                     module,
+                    generated: checked.generated,
                 });
             }
         }
     }
     untyped
-}
-
-/// Drops from `external` each document an import of a typed document reaches other than by a
-/// search of `node_modules`: TypeScript loads a JavaScript file such an import reaches, whatever
-/// else reaches it, and svelte-check reads only that import's resolution, not its link.
-pub(super) fn drop_loaded(
-    req: &CheckRequest<'_>,
-    paths: &[PathBuf],
-    modules: &[(usize, Vec<Option<PathBuf>>)],
-    external: &mut HashSet<PathBuf>,
-) {
-    let mut loaded = Vec::new();
-    for (file, modules) in modules {
-        for (CheckedImport { import, .. }, module) in req.imports[*file].iter().zip(modules) {
-            if let Some(module) = module.as_deref().map(normalized)
-                && !searched(&import.specifier, &module)
-                && external.remove(&module)
-            {
-                loaded.push(module);
-            }
-        }
-    }
-    drop_imported(req, paths, loaded, external);
-}
-
-/// Whether TypeScript reads an import of `specifier` that reaches `module` as a search of
-/// `node_modules` (`isExternalLibraryImport`): a relative or rooted one is not, unless its path
-/// passes through `node_modules`.
-fn searched(specifier: &str, module: &Path) -> bool {
-    let rest = (specifier.strip_prefix("..")).or_else(|| specifier.strip_prefix('.'));
-    let relative = rest.is_some_and(|rest| rest.is_empty() || rest.starts_with(['/', '\\']))
-        || Path::new(specifier).has_root();
-    !relative || module.components().any(|c| c.as_os_str() == "node_modules")
 }
 
 /// `Unused '@ts-expect-error' directive.`
@@ -464,15 +437,21 @@ pub(super) enum UntypedJavaScript {
 /// The JavaScript documents whose imports are untyped, by path: all of them, or the `external`
 /// ones, which TypeScript does not load.
 pub(super) struct UntypedDocuments {
-    pub(super) all: bool,
+    pub(super) kind: UntypedJavaScript,
     pub(super) javascript: HashSet<PathBuf>,
     pub(super) external: HashSet<PathBuf>,
 }
 
 impl UntypedDocuments {
+    /// Whether an import may be untyped.
+    pub(super) fn any(&self) -> bool {
+        self.kind == UntypedJavaScript::All || !self.external.is_empty()
+    }
+
     /// Whether an import of `path` is untyped.
     fn is(&self, path: &Path) -> bool {
-        self.external.contains(path) || self.all && self.javascript.contains(path)
+        self.external.contains(path)
+            || (self.kind == UntypedJavaScript::All) && self.javascript.contains(path)
     }
 
     /// Whether TypeScript would not load `path`: it loads no untyped JavaScript file the tsconfig
@@ -522,9 +501,8 @@ pub(super) fn options_declaration(overlay: &Path) -> (PathBuf, String) {
     )
 }
 
-pub(super) mod ambient;
+mod ambient;
 mod loaded;
+pub(super) mod reread;
+pub(super) use ambient::Texts;
 pub(super) use loaded::drop_imported;
-
-#[cfg(test)]
-mod tests;

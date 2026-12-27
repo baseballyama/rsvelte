@@ -7,6 +7,8 @@ use crate::typecheck_linked_packages::linked;
 
 const ENV: &str = "declare module '*.svelte' {\n  import type { Component } from 'svelte';\n  \
                    const component: Component;\n  export default component;\n}\n";
+/// A component with a prop, which TypeScript does not load.
+const PROPS: &str = "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n";
 const ICON: &str = "<svg width=\"16\" height=\"16\"></svg>\n";
 
 /// Components without `<script>` read as untyped JavaScript: one of the project, and one of a
@@ -78,6 +80,50 @@ fn typecheck_reads_an_untyped_import_as_the_ambient_module_its_specifier_matches
             .native()
         )
     );
+}
+
+/// The import has the type the project declares, in a script and in a component, with
+/// `noImplicitAny` and without; one no pattern matches stays `any`. The expected lines are
+/// svelte-check 4.8.2's.
+#[test]
+fn typecheck_gives_an_untyped_import_the_type_of_its_ambient_module() {
+    let typecheck = |options: &str, pattern: &str| {
+        let env = format!(
+            "declare module '{pattern}' {{\n  import type {{ Component }} from 'svelte';\n  \
+             const component: Component<{{ n: number }}>;\n  export default component;\n}}\n"
+        );
+        let files = [
+            ("app/src/env.d.ts", env.as_str()),
+            (
+                "app/src/use.ts",
+                "import C, { m } from '../lib/C.svelte';\nexport const c: string = C;\n\
+                 export { m };\n",
+            ),
+            (
+                "app/src/P.svelte",
+                "<script lang=\"ts\">\n  import C from '../lib/C.svelte';\n</script>\n\n\
+                 <C zz={1} />\n",
+            ),
+            ("app/lib/C.svelte", PROPS),
+            ("dep/package.json", r#"{"name":"dep"}"#),
+        ];
+        let project = linked(options, &files);
+        text(&project.rsvelte_in("app", &["typecheck"]).stdout)
+    };
+    for options in ["", r#","noImplicitAny":false"#] {
+        let report = typecheck(options, "*.svelte");
+        let expected = ["src/P.svelte(5,4)", "src/use.ts(1,13)", "src/use.ts(2,14)"];
+        for line in expected {
+            let line = line.native();
+            assert!(report.contains(&line), "{options} {line}: {report}");
+        }
+        assert!(
+            report.contains("Found 3 errors in 2 files."),
+            "{options}: {report}"
+        );
+    }
+    let report = typecheck(r#","noImplicitAny":false"#, "*.svelte.md");
+    assert!(!report.contains("error"), "{report}");
 }
 
 /// svelte-check blanks the svelte package's `declare module '*.svelte'` in a project without a
