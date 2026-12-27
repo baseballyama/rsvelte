@@ -3,6 +3,8 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { Packed, rows } from './packed.ts';
+
 interface Markup {
 	kind: string;
 	value: string;
@@ -35,21 +37,6 @@ type Documentation = (item: Item, settings: object, markdown: boolean) => Markup
 const version = (installed: string): string =>
 	JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')).version;
 
-// A Rust string literal: JSON's escapes, with each `\uXXXX` and `\b` or `\f` spelled as Rust does.
-export const string = (text: string): string =>
-	`"${[...text]
-		.map((c) => {
-			if (c === '"' || c === '\\') return `\\${c}`;
-			if (c === '\n') return '\\n';
-			if (c === '\t') return '\\t';
-			if (c === '\r') return '\\r';
-			const code = c.codePointAt(0)!;
-			// Characters that do not show, such as U+200B, stay readable in the source.
-			const hidden = code !== 0x20 && /[\p{Cc}\p{Cf}\p{Z}]/u.test(c);
-			return hidden ? `\\u{${code.toString(16)}}` : c;
-		})
-		.join('')}"`;
-
 // `oracle html-data`: vendor the elements, attributes and values the official Svelte language
 // server describes, with the parts of the documentation it shows for each, and the character
 // references it names.
@@ -71,6 +58,11 @@ export async function main(): Promise<void> {
 	};
 	const images = Object.values(BaselineImages).map((image) => `![Baseline icon](${image})`);
 
+	const packed = new Packed();
+	const at = (value: string): string => packed.text(value);
+	// The tables an element's attributes, an attribute's or a set's values and an entry's references
+	// are runs of.
+	const runs = { attributes: [] as string[], values: [] as string[], references: [] as string[] };
 	const texts: string[] = [];
 	const indices = new Map<string, number>();
 	const text = (value: string): number => {
@@ -101,38 +93,48 @@ export async function main(): Promise<void> {
 				throw new Error(`baseline of ${item.name}`);
 			baseline = `Some((${image}, ${text(label)}))`;
 		}
-		const references = (item.references ?? [])
-			.map((reference) => `(${string(reference.name)}, ${string(reference.url)})`)
-			.join(', ');
-		return `Entry { name: ${string(item.name)}, described: ${item.description ? 'true' : 'false'}, description: ${description === undefined ? 'None' : `Some(${text(description)})`}, baseline: ${baseline}, references: &[${references}] }`;
+		const references = packed.run(
+			runs.references,
+			(item.references ?? []).map((reference) => `(${at(reference.name)}, ${at(reference.url)})`),
+		);
+		return `Entry { name: ${at(item.name)}, described: ${item.description ? 'true' : 'false'}, description: ${description === undefined ? 'None' : `Some(${text(description)})`}, baseline: ${baseline}, references: ${references} }`;
 	};
 	// The provider keeps the global attributes and the value sets in fields it does not export.
 	const { _globalAttributes: globalAttributes, _valueSetMap: valueSetMap } = provider;
 	const sets = Object.keys(valueSetMap);
-	const attribute = (a: Attribute): string =>
-		`Attribute { entry: ${entry(a)}, values: &[${(a.values ?? []).map(entry).join(', ')}], value_set: ${a.valueSet ? `Some(${string(a.valueSet)})` : 'None'} }`;
+	const attribute = (a: Attribute): string => {
+		const head = entry(a);
+		const values = packed.run(runs.values, (a.values ?? []).map(entry));
+		return `Attribute { entry: ${head}, values: ${values}, value_set: ${a.valueSet ? `Some(${at(a.valueSet)})` : 'None'} }`;
+	};
 	const tags = provider
 		.provideTags()
-		.map(
-			(tag) =>
-				`    (${entry(tag)}, &[\n${tag.attributes.map((a) => `        ${attribute(a)},\n`).join('')}    ]),\n`,
-		)
+		.map((tag) => {
+			const head = entry(tag);
+			return `    (${head}, ${packed.run(runs.attributes, tag.attributes.map(attribute))}),\n`;
+		})
 		.join('');
 	const globals = globalAttributes.map((a) => `    ${attribute(a)},\n`).join('');
 	const valueSets = sets
-		.map((name) => `    (${string(name)}, &[${valueSetMap[name]!.map(entry).join(', ')}]),\n`)
+		.map(
+			(name) => `    (${at(name)}, ${packed.run(runs.values, valueSetMap[name]!.map(entry))}),\n`,
+		)
 		.join('');
 	const header = `// svelte-language-server ${version(server)}, vscode-html-languageservice ${version(service)}\n`;
 	const body = [
-		'use crate::elements::{Attribute, Entry};\n',
-		`pub(in crate::elements) static TAGS: &[(Entry, &[Attribute])] = &[\n${tags}];\n`,
+		'use rsvelte_kernel::source::packed::{Run, Strings, Text};\n\nuse crate::elements::{Attribute, Entry};\n',
+		`pub(in crate::elements) static TAGS: &[(Entry, Run)] = &[\n${tags}];\n`,
 		`pub(in crate::elements) static GLOBAL_ATTRIBUTES: &[Attribute] = &[\n${globals}];\n`,
-		`pub(in crate::elements) static VALUE_SETS: &[(&str, &[Entry])] = &[\n${valueSets}];\n`,
-		`pub(in crate::elements) static TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
-		`pub(in crate::elements) static ENTITIES: &[(&str, &str)] = &[\n${Object.entries(entities)
-			.map(([name, value]) => `    (${string(name)}, ${string(value)}),\n`)
+		`pub(in crate::elements) static VALUE_SETS: &[(Text, Run)] = &[\n${valueSets}];\n`,
+		`pub(in crate::elements) static TEXTS: &[Text] = &[\n${texts.map((t) => `    ${at(t)},\n`).join('')}];\n`,
+		`pub(in crate::elements) static ENTITIES: &[(Text, Text)] = &[\n${Object.entries(entities)
+			.map(([name, value]) => `    (${at(name)}, ${at(value)}),\n`)
 			.join('')}];\n`,
-		`pub(in crate::elements) static BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
+		`pub(in crate::elements) static BASELINE_IMAGES: &[Text] = &[\n${images.map((t) => `    ${at(t)},\n`).join('')}];\n`,
+		`pub(in crate::elements) static ATTRIBUTES: &[Attribute] = &[\n${rows(runs.attributes)}];\n`,
+		`pub(in crate::elements) static VALUES: &[Entry] = &[\n${rows(runs.values)}];\n`,
+		`pub(in crate::elements) static REFERENCES: &[(Text, Text)] = &[\n${rows(runs.references)}];\n`,
+		packed.strings('pub(in crate::elements)'),
 	].join('\n');
 	const directory = path.join(root, 'crates/languages/svelte/editor/src/elements/vendor');
 	mkdirSync(directory, { recursive: true });
