@@ -175,7 +175,7 @@ impl Builder<'_> {
                 if self.editor && parts.is_empty() {
                     let at = attribute.span.end_offset - 1;
                     self.scratch
-                        .push(self.tree.push(Node::Text(Span::new(at, at))));
+                        .push(self.tree.push(Node::Gap(Span::new(at, at))));
                 }
                 for part in parts {
                     let value = match *part {

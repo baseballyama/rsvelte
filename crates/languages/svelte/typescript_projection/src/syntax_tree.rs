@@ -248,7 +248,8 @@ pub(crate) enum Node {
         comments: Span,
         value: NodeIdentifier,
     },
-    /// The whitespace in a component's start tag where a prop goes, for an editor.
+    /// Where a person types next, for an editor: the whitespace in a component's start tag, or
+    /// the place in an empty value.
     Gap(Span),
     Parenthesized(NodeIdentifier),
     /// The target of `target = value as T`, which svelte2tsx writes for a one-way binding to
