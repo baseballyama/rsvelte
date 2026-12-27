@@ -16,11 +16,10 @@ export function sourceMap(json, source, preprocessed) {
 			map,
 			merged(map, read(/** @type {string | object} */ (preprocessed), map.sources[0])),
 		);
-	return Object.defineProperties(map, {
-		toString: { value: () => JSON.stringify(map) },
-		toUrl: {
-			value: () => `data:application/json;charset=utf-8;base64,${base64(JSON.stringify(map))}`,
-		},
+	// Two calls cost less than one `defineProperties`.
+	Object.defineProperty(map, 'toString', { value: () => JSON.stringify(map) });
+	return Object.defineProperty(map, 'toUrl', {
+		value: () => `data:application/json;charset=utf-8;base64,${base64(JSON.stringify(map))}`,
 	});
 }
 
