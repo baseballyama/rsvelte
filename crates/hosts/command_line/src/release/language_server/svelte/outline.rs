@@ -1,11 +1,13 @@
 //! A component's symbols as the protocol lists them: nested in one another, or each naming the
 //! one it is in.
 
-use rsvelte_kernel::source::positions::{LineIndex, Span};
+use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_editor::symbols::{self, Symbol};
 use tower_lsp_server::gen_lsp_types::{
     BaseSymbolInformation, DocumentSymbol, Location, SymbolInformation, SymbolKind, Uri,
 };
+
+use crate::release::language_server::{convert, outline};
 
 /// `symbols` and the symbols in them, each before those in it, without their children.
 pub(super) fn flatten(symbols: Vec<Symbol>, flat: &mut Vec<Symbol>) {
@@ -16,34 +18,11 @@ pub(super) fn flatten(symbols: Vec<Symbol>, flat: &mut Vec<Symbol>) {
     }
 }
 
-/// `flat` with each symbol in the last one before it whose range holds it, as the official
-/// server nests the symbols of all its parts.
-pub(super) fn nest(lines: &LineIndex, mut flat: Vec<Symbol>) -> Vec<DocumentSymbol> {
-    flat.sort_by_key(|symbol| {
-        (
-            symbol.span.start_offset,
-            std::cmp::Reverse(symbol.span.end_offset),
-        )
-    });
-    let mut flat = flat.into_iter().peekable();
-    nested_in(lines, &mut flat, None)
-}
-
-fn nested_in(
-    lines: &LineIndex,
-    flat: &mut std::iter::Peekable<std::vec::IntoIter<Symbol>>,
-    parent: Option<Span>,
-) -> Vec<DocumentSymbol> {
-    let mut nested = Vec::new();
-    while let Some(symbol) = flat.next_if(|symbol| {
-        parent.is_none_or(|parent| {
-            parent.start_offset <= symbol.span.start_offset
-                && symbol.span.end_offset <= parent.end_offset
-        })
-    }) {
-        let range = crate::release::language_server::convert::range(lines, symbol.span);
-        let children = nested_in(lines, flat, Some(symbol.span));
-        nested.push(DocumentSymbol::new(
+/// `flat` as the symbols of an outline.
+pub(super) fn nest(lines: &LineIndex, flat: Vec<Symbol>) -> Vec<DocumentSymbol> {
+    let symbols = flat.into_iter().map(|symbol| {
+        let range = convert::range(lines, symbol.span);
+        DocumentSymbol::new(
             symbol.name,
             None,
             kind(symbol.kind),
@@ -51,10 +30,10 @@ fn nested_in(
             None,
             range,
             range,
-            Some(children),
-        ));
-    }
-    nested
+            None,
+        )
+    });
+    outline::nest(symbols.collect())
 }
 
 const fn kind(kind: symbols::SymbolKind) -> SymbolKind {
@@ -80,10 +59,7 @@ pub(super) fn list(
         children,
     } in symbols
     {
-        let location = Location::new(
-            uri.clone(),
-            crate::release::language_server::convert::range(lines, span),
-        );
+        let location = Location::new(uri.clone(), convert::range(lines, span));
         let base = BaseSymbolInformation::new(
             name.clone(),
             kind(symbol_kind),

@@ -16,5 +16,5 @@ export default function Selectedcontent($$renderer, $$props) {
 	$$renderer.option({}, ($$renderer) => {
 		$$renderer.push(`one`);
 	});
-	$$renderer.push(`<!></select>`);
+	$$renderer.push(`<!----></select>`);
 }

@@ -94,6 +94,8 @@ part!(TypeScript {
     code_actions: Switch,
     signature_help: Switch,
     semantic_tokens: Switch,
+    document_symbols: Switch,
+    workspace_symbols: Switch,
 });
 part!(Stylesheet {
     diagnostics: Switch,
@@ -155,7 +157,7 @@ impl Plugins {
         }
     }
 
-    /// Whether the checker answers `method` in a component.
+    /// Whether the checker answers `method` in a component, or for the workspace.
     pub(super) fn checker_answers(&self, method: &str) -> bool {
         let typescript = &self.typescript;
         match method {
@@ -166,6 +168,8 @@ impl Plugins {
             "textDocument/semanticTokens/full" | "textDocument/semanticTokens/range" => {
                 typescript.semantic_tokens.enable
             }
+            "textDocument/documentSymbol" => typescript.document_symbols.enable,
+            "workspace/symbol" => typescript.workspace_symbols.enable,
             "textDocument/documentHighlight" => {
                 typescript.whole.enable && self.svelte.document_highlight.enable
             }

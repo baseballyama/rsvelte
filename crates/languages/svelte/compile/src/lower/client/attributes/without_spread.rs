@@ -98,6 +98,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 l.initializer.push(self.autofocus(node, a)?);
             } else if attribute_name == "style" {
                 self.set_style(node, Some(a), &style_directives, &mut frag.memo, l);
+            } else if in_markup && tag == "select" && attribute_name == "multiple" {
+                self.multiple(node, a, frag, l);
             } else if custom_element {
                 l.initializer
                     .push(self.custom_element_data(node, raw_name, a));
@@ -192,6 +194,32 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             "set_custom_element_data",
             [node.id(b), b.string(name), value],
         );
+        self.isolated_update(memo, call, has_state)
+    }
+
+    /// The template holds `multiple`, so that the browser neither selects the first option by
+    /// itself nor drops all selected ones but the last; the mode itself is set before the value.
+    fn multiple(&self, node: &NodeVar, a: &Attribute, frag: &mut Frag<'o>, l: &mut Lists<'o>) {
+        let b = self.b;
+        let mut memo = Memo::default();
+        let (value, has_state) = self.attribute_value(a, &mut memo, false);
+        frag.tpl.set_prop("multiple", Some(String::new()));
+        if matches!(&value, Expression::BooleanLiteral(literal) if literal.value) {
+            return;
+        }
+        let call = b.runtime("set_multiple", [node.id(b), value]);
+        l.initializer
+            .push(self.isolated_update(memo, call, has_state));
+    }
+
+    /// An update in an effect of its own.
+    fn isolated_update(
+        &self,
+        memo: Memo<'o>,
+        call: Expression<'o>,
+        has_state: bool,
+    ) -> Statement<'o> {
+        let b = self.b;
         if !has_state {
             return b.statement(call);
         }

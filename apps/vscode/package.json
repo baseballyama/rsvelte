@@ -247,6 +247,18 @@
 					"scope": "resource",
 					"description": "Color the names in components by what TypeScript knows of them."
 				},
+				"svelte.plugin.typescript.documentSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "List the names that a component's scripts declare in the outline."
+				},
+				"svelte.plugin.typescript.workspaceSymbols.enable": {
+					"type": "boolean",
+					"default": true,
+					"scope": "resource",
+					"description": "Find the names that components declare among the symbols of the workspace."
+				},
 				"svelte.plugin.css.enable": {
 					"type": "boolean",
 					"default": true,
