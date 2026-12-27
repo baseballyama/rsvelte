@@ -115,6 +115,8 @@ part!(Markup {
 });
 part!(Svelte {
     diagnostics: Switch,
+    hover: Switch,
+    completions: Switch,
     format: Switch,
     rename: Switch,
     code_actions: Switch,

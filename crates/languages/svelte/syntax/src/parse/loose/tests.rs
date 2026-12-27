@@ -38,3 +38,55 @@ fn the_component_ends_inside_the_open_nodes_innermost_first() {
     assert_eq!(names, ["p", "if"]);
     crate::parse::parse("{#if a}<p>").unwrap_err();
 }
+
+/// The kinds and texts of the tokens an editor's parse reads of `text`.
+fn read_for_editor(text: &str) -> Vec<(crate::syntax_tree::TokenType, &str)> {
+    let component = crate::parse::parse_for_editor(text).expect("an editor's parse reads it");
+    assert_eq!(component.tokens.check_lossless(text), Ok(()));
+    (component.tokens.iter())
+        .map(|token| (token.kind, token.span.text(text)))
+        .collect()
+}
+
+#[test]
+#[expect(
+    clippy::literal_string_with_formatting_args,
+    reason = "the texts are blocks of a component"
+)]
+fn an_editors_parse_reads_past_a_tag_whose_word_is_typed() {
+    use crate::syntax_tree::TokenType::{BlockOpen, MustacheClose, MustacheOpen, Whitespace};
+    assert_eq!(read_for_editor("{#"), [(BlockOpen, "{#")]);
+    assert_eq!(
+        read_for_editor("{ @ht }"),
+        [
+            (MustacheOpen, "{"),
+            (Whitespace, " "),
+            (BlockOpen, "@ht"),
+            (Whitespace, " "),
+            (MustacheClose, "}"),
+        ]
+    );
+    for text in [
+        "{#", "{#e}", "{#if}", "{@", "{/if}", "{:else}", "<p {@}>", "<!--",
+    ] {
+        crate::parse::parse_loose(text).unwrap_err();
+        read_for_editor(text);
+    }
+}
+
+#[test]
+fn the_block_around_a_tag_whose_word_is_typed_still_closes() {
+    for text in [
+        "{#if a}{:}{/if}",
+        "{#each a as b}{/e}{/each}",
+        "{#if a}<p>{/}</p>{/if}",
+        "{#await a}{#}{/await}",
+    ] {
+        let component = crate::parse::parse_for_editor(text).expect("an editor's parse reads it");
+        let [only] = component.children(component.root) else {
+            panic!("one block is at the root of {text}");
+        };
+        assert_eq!(component.node(*only).span().text(text), text);
+        assert!(component.left_open.is_empty(), "{text}");
+    }
+}

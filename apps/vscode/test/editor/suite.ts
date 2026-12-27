@@ -217,9 +217,10 @@ export async function run(): Promise<void> {
 	await apply(format, [vscode.TextEdit.insert(end, '<b>')]);
 	await until('the end tag', () => (format.getText().endsWith('<b></b>') ? true : undefined));
 
-	// An abbreviation in the markup or a style sheet expands from the completion list.
+	// A block completes, and an abbreviation in the markup or a style sheet expands.
 	const last = format.positionAt(format.getText().length);
 	for (const [before, after, label, snippet] of [
+		['\n{#', '}', 'if', 'if $1}\n\t$2\n{/if'],
 		['\nul>li*2', '', 'ul>li*2', '<ul>\n\t<li>${1}</li>\n\t<li>${0}</li>\n</ul>'],
 		['\n<style>p { m10', ' }</style>', 'margin: 10px;', 'margin: 10px;'],
 	] as const) {
