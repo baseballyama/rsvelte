@@ -46708,6 +46708,80 @@ setup(1);
 
 <div bind:this={ref}></div>
 
+=== 788 pattern/nested-rules-of-an-element-outside-the-component.svelte	svelte
+<script>
+import Box from './Box.svelte';
+</script>
+
+<Box><span class="x"><i class="y">a</i></span></Box>
+
+<style>
+:global(.box) {
+	& > .x {
+		color: red;
+	}
+	& + .x {
+		color: red;
+	}
+	& ~ .x {
+		color: red;
+	}
+	&:hover > .x > .y {
+		color: red;
+	}
+	:is(&) > .x {
+		color: red;
+	}
+	:where(&, .absent) + .x {
+		color: red;
+	}
+	:is(:global(.theme)) > .x {
+		color: red;
+	}
+	& & > .x {
+		color: red;
+	}
+	:global(.theme) & > .x {
+		color: red;
+	}
+	& > .absent {
+		color: red;
+	}
+	&:hover {
+		& > .x {
+			color: red;
+		}
+	}
+	@media print {
+		& > .x {
+			color: red;
+		}
+	}
+}
+:global(.box),
+.absent {
+	& > .x {
+		color: red;
+	}
+	& .x {
+		color: red;
+	}
+}
+:is(:global(.box)) {
+	& > .x {
+		color: red;
+	}
+}
+.absent {
+	& > .x {
+		color: red;
+	}
+	:global(.theme) + .x {
+		color: red;
+	}
+}
+</style>
+
 === 269 pattern/optional-chain-type-boundary.svelte	svelte
 <script lang="ts">
 interface Selection {
@@ -46735,6 +46809,35 @@ const member = new materials.Current({ direct: false });
 </script>
 
 <p>{direct.constructor.name} {member.constructor.name}</p>
+
+=== 358 pattern/rules-of-an-element-around-a-snippet.svelte	svelte
+{#snippet item()}
+	<span class="x">a</span>
+{/snippet}
+
+<div class="list">{@render item()}</div>
+<p class="local">a</p>
+<span class="y">b</span>
+
+<style>
+:global(.box) + .x {
+	color: red;
+}
+:global(.box) {
+	& ~ .x {
+		color: red;
+	}
+	& + .y {
+		color: red;
+	}
+}
+:global(.theme).local + .y {
+	color: red;
+}
+:global(.theme).list > .x {
+	color: red;
+}
+</style>
 
 === 165 pattern/script-directive-escapes.svelte	svelte
 <script module>

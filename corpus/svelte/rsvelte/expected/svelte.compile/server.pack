@@ -82560,6 +82560,158 @@ export default function Nested_derived_shadows_prop($$renderer, $$props) {
 		$.bind_props($$props, { ref });
 	});
 }
+=== 988 pattern/nested-rules-of-an-element-outside-the-component.svelte	css
+
+	.box {
+		& > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& + .x.svelte-1cwch8v {
+			color: red;
+		}
+		& ~ .x.svelte-1cwch8v {
+			color: red;
+		}
+		&:hover > .x.svelte-1cwch8v > .y:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		:is(&) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		:where(& /* (unused) .absent*/) + .x.svelte-1cwch8v {
+			color: red;
+		}
+		:is(.theme) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		.theme & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& > .absent {
+			color: red;
+		}
+		&:hover {
+			& > .x:where(.svelte-1cwch8v) {
+				color: red;
+			}
+		}
+		@media print {
+			& > .x.svelte-1cwch8v {
+				color: red;
+			}
+		}
+	}
+	.box /* (unused) .absent*/ {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		& .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	:is(.box) {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	/* (empty) .absent {
+		& > .x {
+			color: red;
+		}
+		:global(.theme) + .x {
+			color: red;
+		}
+	}*/
+
+=== 349 pattern/nested-rules-of-an-element-outside-the-component.svelte	js
+import * as $ from 'svelte/internal/server';
+import Box from './Box.svelte';
+
+export default function Nested_rules_of_an_element_outside_the_component($$renderer) {
+	Box($$renderer, {
+		children: ($$renderer) => {
+			$$renderer.push(`<span class="x svelte-1cwch8v"><i class="y svelte-1cwch8v">a</i></span>`);
+		},
+		$$slots: { default: true }
+	});
+}
+=== 1343 pattern/nested-rules-of-an-element-outside-the-component.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 24,
+			"column": 12,
+			"character": 310
+		},
+		"end": {
+			"line": 24,
+			"column": 19,
+			"character": 317
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 630
+		},
+		"end": {
+			"line": 51,
+			"column": 8,
+			"character": 637
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 64,
+			"column": 1,
+			"character": 757
+		},
+		"end": {
+			"line": 64,
+			"column": 8,
+			"character": 764
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"& > .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 65,
+			"column": 2,
+			"character": 769
+		},
+		"end": {
+			"line": 65,
+			"column": 8,
+			"character": 775
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \":global(.theme) + .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 799
+		},
+		"end": {
+			"line": 68,
+			"column": 22,
+			"character": 819
+		}
+	}
+]
+
 === 380 pattern/optional-chain-type-boundary.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -82626,6 +82778,38 @@ export default function Reactive_new_callee($$renderer, $$props) {
 	}
 ]
 
+=== 291 pattern/rules-of-an-element-around-a-snippet.svelte	css
+
+	.box + .x.svelte-fr496v {
+		color: red;
+	}
+	.box {
+		& ~ .x.svelte-fr496v {
+			color: red;
+		}
+		& + .y.svelte-fr496v {
+			color: red;
+		}
+	}
+	.theme.local.svelte-fr496v + .y:where(.svelte-fr496v) {
+		color: red;
+	}
+	.theme.list.svelte-fr496v > .x:where(.svelte-fr496v) {
+		color: red;
+	}
+
+=== 397 pattern/rules-of-an-element-around-a-snippet.svelte	js
+import * as $ from 'svelte/internal/server';
+
+function item($$renderer) {
+	$$renderer.push(`<span class="x svelte-fr496v">a</span>`);
+}
+
+export default function Rules_of_an_element_around_a_snippet($$renderer) {
+	$$renderer.push(`<div class="list svelte-fr496v">`);
+	item($$renderer);
+	$$renderer.push(`<!----></div> <p class="local svelte-fr496v">a</p> <span class="y svelte-fr496v">b</span>`);
+}
 === 245 pattern/script-directive-escapes.svelte	js
 import * as $ from 'svelte/internal/server';
 

@@ -6,8 +6,8 @@ use rsvelte_stylesheet_syntax::syntax_tree::{
 };
 
 mod global;
-use global::is_outer_global;
-pub use global::{is_explicitly_global, is_global, is_unscoped_pseudo_class};
+use global::{all_reach_outside, is_outer_global};
+pub use global::{is_explicitly_global, is_global, is_unscoped_pseudo_class, reaches_outside};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Match {
@@ -29,9 +29,10 @@ pub trait Element: Copy {
     fn unknown_sibling(&self, _adjacent: bool) -> bool {
         false
     }
-    fn nesting(&self, _rule: RuleIdentifier) -> Match {
-        Match::Maybe
-    }
+    /// Whether an `&` that stands for `rule` can select the element.
+    fn nesting(&self, rule: RuleIdentifier) -> bool;
+    /// Whether a selector of `rule` can select an element outside the component.
+    fn rule_reaches_outside(&self, rule: RuleIdentifier) -> bool;
     /// `None` when the tag is only known at runtime.
     fn tag_name(&self) -> Option<&str>;
     fn class(&self, name: &str) -> Match;
@@ -49,6 +50,7 @@ pub trait Element: Copy {
             _ => Match::Maybe,
         }
     }
+    /// The element that encloses this one in the source.
     fn parent(&self) -> Option<Self>;
     fn parents(&self) -> impl Iterator<Item = Self> {
         self.parent().into_iter()
@@ -192,15 +194,11 @@ fn match_from<
         .expect("every compound after the first has a combinator")
     {
         Combinator::Child => {
-            // A parent must match what a `:global(...)` holds, as a sibling must.
             let mut found = false;
-            for parent in el.parents().filter(|&p| {
-                rest.last()
-                    .is_none_or(|relative| global_arguments_match(source_text, relative, p))
-            }) {
+            for parent in el.parents() {
                 found |= match_from(source_text, rest, parent, scoped, used, boundary, false);
             }
-            found || el.parent().is_none() && rest.iter().all(|r| is_global(source_text, r))
+            found || el.parents().next().is_none() && all_outside(source_text, rest, el)
         }
         Combinator::Descendant => {
             let mut found = false;
@@ -209,36 +207,39 @@ fn match_from<
                     found |= match_from(source_text, rest, parent, scoped, used, boundary, false);
                 }
             }
-            found
-                || rest.iter().all(|r| {
-                    is_global(source_text, r)
-                        || r.simple.iter().any(|s| matches!(s, Simple::Nesting(_)))
-                            && r.parent_rule
-                                .is_some_and(|rule| el.nesting(rule) == Match::Maybe)
-                })
+            found || all_outside(source_text, rest, el)
         }
         // Table layout decides a cell's column, so Svelte matches it without the column's selector.
         Combinator::Column => true,
-        Combinator::NextSibling | Combinator::SubsequentSibling => {
+        combinator @ (Combinator::NextSibling | Combinator::SubsequentSibling) => {
+            let adjacent = combinator == Combinator::NextSibling;
             let mut found = false;
-            for sibling in el.previous_siblings(last.combinator == Some(Combinator::NextSibling)) {
-                if rest
-                    .last()
-                    .is_none_or(|relative| global_arguments_match(source_text, relative, sibling))
-                {
-                    found |= match_from(source_text, rest, sibling, scoped, used, boundary, false);
-                }
+            for sibling in el.previous_siblings(adjacent) {
+                found |= match_from(source_text, rest, sibling, scoped, used, boundary, false);
             }
             found
-                || ((el.parent().is_none()
-                    || el.unknown_sibling(last.combinator == Some(Combinator::NextSibling)))
-                    && rest.iter().all(|r| is_global(source_text, r)))
+                || (el.parent().is_none() || el.unknown_sibling(adjacent))
+                    && all_outside(source_text, rest, el)
         }
     };
     if matched {
         mark(source_text, last, el, scoped, used);
     }
     matched
+}
+
+/// Whether `parts`, the first compounds of a selector, can all select elements outside the
+/// component, with the parent rule where an implicit `&` comes before them.
+fn all_outside<E: Element>(source: &str, parts: &[RelativeSelector], el: E) -> bool {
+    let rule_reaches = |rule| el.rule_reaches_outside(rule);
+    parts
+        .iter()
+        .all(|part| reaches_outside(source, part, &rule_reaches))
+        && parts
+            .first()
+            .filter(|first| first.implicit_parent)
+            .and_then(|first| first.parent_rule)
+            .is_none_or(rule_reaches)
 }
 
 /// Whether what comes before the first compound fits: the `:has(...)` subject it is relative to,
@@ -274,22 +275,6 @@ fn fits_before_it<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
     true
 }
 
-fn global_arguments_match<E: Element>(
-    source: &str,
-    relative: &RelativeSelector,
-    element: E,
-) -> bool {
-    relative.simple.iter().all(|simple| match simple {
-        Simple::PseudoClass { selectors, .. } if simple.is_pseudo(source, &["global"]) => {
-            selectors.is_empty()
-                || selectors
-                    .iter()
-                    .any(|selector| matches(source, selector, element))
-        }
-        _ => true,
-    })
-}
-
 /// Whether the parent rule matches where Svelte's implicit `&` puts it, scoping each element it
 /// matches there.
 fn matches_parent<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
@@ -301,21 +286,28 @@ fn matches_parent<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
     let combinator = combinator.unwrap_or(Combinator::Descendant);
     let mut matched = false;
     let mut visit = |candidate: E| {
-        if candidate.nesting(rule) != Match::No {
+        if candidate.nesting(rule) {
             scoped(candidate, None);
             matched = true;
         }
     };
-    match combinator {
-        Combinator::Descendant => element.ancestors().for_each(&mut visit),
-        Combinator::Child => element.parents().for_each(&mut visit),
-        Combinator::NextSibling | Combinator::SubsequentSibling => element
-            .previous_siblings(combinator == Combinator::NextSibling)
-            .for_each(&mut visit),
+    let outside = match combinator {
+        Combinator::Descendant => {
+            element.ancestors().for_each(&mut visit);
+            true
+        }
+        Combinator::Child => {
+            element.parents().for_each(&mut visit);
+            element.parents().next().is_none()
+        }
+        Combinator::NextSibling | Combinator::SubsequentSibling => {
+            let adjacent = combinator == Combinator::NextSibling;
+            element.previous_siblings(adjacent).for_each(&mut visit);
+            element.parent().is_none() || element.unknown_sibling(adjacent)
+        }
         Combinator::Column => return true,
-    }
-    // A parent of only global selectors matches outside the component too.
-    matched || element.nesting(rule) == Match::Maybe
+    };
+    matched || outside && element.rule_reaches_outside(rule)
 }
 
 /// A global compound before the last local one, which Svelte matches against the element: a lone
@@ -381,9 +373,10 @@ fn compound<E: Element>(source_text: &str, rel: &RelativeSelector, el: E) -> Mat
                 None => Match::Maybe,
             },
             Simple::Universal(_) | Simple::Nth(_) => Match::Yes,
-            Simple::Nesting(_) => rel
-                .parent_rule
-                .map_or(Match::Maybe, |rule| el.nesting(rule)),
+            Simple::Nesting(_) => match rel.parent_rule {
+                Some(rule) if !el.nesting(rule) => Match::No,
+                _ => Match::Maybe,
+            },
             Simple::Class { name, .. } => el.class(el.text(source_text, *name)),
             Simple::Identifier { name, .. } => el.identifier(el.text(source_text, *name)),
             Simple::Attribute {
@@ -417,15 +410,9 @@ fn compound<E: Element>(source_text: &str, rel: &RelativeSelector, el: E) -> Mat
             Simple::PseudoClass {
                 name, selectors, ..
             } if el.text(source_text, *name) == "has" => {
-                let external = rel
-                    .simple
-                    .first()
-                    .is_pseudo(source_text, &["global", "root", "host"])
-                    || rel
-                        .parent_rule
-                        .is_some_and(|rule| el.nesting(rule) == Match::Maybe);
+                let from_outside = has_from_outside(source_text, rel, el);
                 if selectors.iter().any(|selector| {
-                    (external && matches(source_text, selector, el))
+                    (from_outside && matches(source_text, selector, el))
                         || has(source_text, selector, el, &mut |_, _| {}, &mut |_| {})
                 }) {
                     Match::Maybe
@@ -498,15 +485,9 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
                     }
                 }
                 "has" => {
+                    let from_outside = has_from_outside(source, relative, element);
                     for selector in selectors {
-                        if relative
-                            .simple
-                            .first()
-                            .is_pseudo(source, &["global", "root", "host"])
-                            || relative
-                                .parent_rule
-                                .is_some_and(|rule| element.nesting(rule) == Match::Maybe)
-                        {
+                        if from_outside {
                             matches_with(source, selector, element, scoped, used);
                         }
                         has(source, selector, element, scoped, used);
@@ -516,6 +497,18 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
             }
         }
     }
+}
+
+/// Whether the subject of a `:has(...)` in `rel` may be an element outside the component, so that
+/// `element` itself may be what the argument selects.
+fn has_from_outside<E: Element>(source: &str, rel: &RelativeSelector, element: E) -> bool {
+    let rule_reaches = |rule| element.rule_reaches_outside(rule);
+    let subject = (rel.simple.iter()).filter(|s| !s.is_pseudo(source, &["has"]));
+    rel.simple
+        .first()
+        .is_pseudo(source, &["global", "root", "host"])
+        || rel.parent_rule.is_some_and(rule_reaches)
+        || all_reach_outside(source, rel, subject, &rule_reaches)
 }
 
 fn has<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u32) + ?Sized>(

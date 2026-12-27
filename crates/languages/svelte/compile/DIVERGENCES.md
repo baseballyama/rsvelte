@@ -135,6 +135,22 @@ The corpus compares JavaScript as a syntax tree
     `new A().b` where TypeScript writes `(new A).b`.
   - Test: `tests/parentheses.rs` in `crates/languages/typescript/compile`.
 
+## CSS that an element outside the component can match
+
+A selector can start outside the component, as `:global(.box) > .x` does, and the compiler sees only
+the elements inside. Both keep such a rule. Svelte 5.63.0 still drops some of them, and rsvelte
+keeps a rule when an element outside can match (`all_outside` in the CSS crate's
+[`matcher.rs`](../../css/semantic/src/matcher.rs)).
+
+- Under `:root` or `:global(.a) :global(.b)`, svelte marks the `&` of `:is(&) .x` as unused and
+  writes `:is() .x`, which matches nothing. rsvelte keeps the `&`.
+- An element after a component, both inside an element, can have a sibling from that component.
+  Svelte tests that sibling only against one `:global(...)`, so it drops `& + .x` there.
+- Svelte looks for the start of a `:has(...)` argument in the component, so it drops
+  `&:has(:global(.k) .x)` when `.k` is outside.
+- Test: `a_rule_that_an_element_outside_the_component_completes_is_used` in the semantic crate's
+  `analyze/tests.rs`.
+
 ## Source maps
 
 Svelte maps the output with esrap's locations, and rsvelte follows them. Each node maps its start
