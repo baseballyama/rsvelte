@@ -1,7 +1,5 @@
 //! The tree as JavaScript reads it, and as its JSON.
 
-use rsvelte_kernel::performance::stack::grow;
-
 use super::shapes::Keys;
 use super::{ARRAY, FALSE, INTEGER, KIND, LITERAL, NULL, TRUE, Tables, Transfer, close_array};
 
@@ -63,6 +61,7 @@ impl Transfer {
     fn print(&self, at: usize, objects: &[Keys], json: &mut String) -> usize {
         let token = self.tokens[at];
         let number = token >> 3;
+        let mut next = at + 1;
         match token & 7 {
             NULL => json.push_str("null"),
             TRUE => json.push_str("true"),
@@ -74,38 +73,29 @@ impl Transfer {
                 json.push_str(self.kind_names[number as usize]);
                 json.push('"');
             }
-            // A tree nests as deeply as its source.
-            _ => return grow(|| self.print_nested(at, objects, json)),
-        }
-        at + 1
-    }
-
-    /// Prints the array or object at `at`, and returns the token after it.
-    fn print_nested(&self, at: usize, objects: &[Keys], json: &mut String) -> usize {
-        let token = self.tokens[at];
-        let number = token >> 3;
-        let mut next = at + 1;
-        if token & 7 == ARRAY {
-            json.push('[');
-            for index in 0..number {
-                if index > 0 {
-                    json.push(',');
+            ARRAY => {
+                json.push('[');
+                for index in 0..number {
+                    if index > 0 {
+                        json.push(',');
+                    }
+                    next = self.print(next, objects, json);
                 }
-                next = self.print(next, objects, json);
+                json.push(']');
             }
-            json.push(']');
-        } else {
-            json.push('{');
-            for (index, key) in objects[number as usize].keys.iter().enumerate() {
-                if index > 0 {
-                    json.push(',');
+            _ => {
+                json.push('{');
+                for (index, key) in objects[number as usize].keys.iter().enumerate() {
+                    if index > 0 {
+                        json.push(',');
+                    }
+                    json.push('"');
+                    json.push_str(key);
+                    json.push_str("\":");
+                    next = self.print(next, objects, json);
                 }
-                json.push('"');
-                json.push_str(key);
-                json.push_str("\":");
-                next = self.print(next, objects, json);
+                json.push('}');
             }
-            json.push('}');
         }
         next
     }

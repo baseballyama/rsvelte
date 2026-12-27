@@ -24,13 +24,15 @@ use rsvelte_svelte_syntax::syntax_tree::{
 #[derive(Debug)]
 pub struct SyntaxTree {
     pub transfer: transfer::Transfer,
+    /// Of the source, in bytes, which bounds how deep the tree nests.
+    source_length: usize,
 }
 
 impl SyntaxTree {
     /// The tree as the official parser's JSON.
     #[must_use]
     pub fn json(&self) -> String {
-        self.transfer.json()
+        for_text(self.source_length, || self.transfer.json())
     }
 }
 
