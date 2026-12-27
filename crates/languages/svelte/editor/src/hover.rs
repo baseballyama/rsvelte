@@ -54,7 +54,8 @@ pub fn hover(markup: &Markup, text: &str, offset: u32, markdown: bool) -> Option
     let attributes = element.attributes.iter().filter(|a| !a.shorthand);
     if let Some(attribute) = attributes.clone().find(|a| contains(a.name, offset)) {
         let name = attribute.name.text(text);
-        let found = elements::attributes(tag).filter(|a| a.entry.name == name && a.entry.described);
+        let found =
+            elements::attributes(tag).filter(|a| a.entry.name() == name && a.entry.described);
         return documented(found.map(|a| &a.entry), attribute.name, markdown);
     }
     // After an `&`, the server answers only what a character reference stands for.
@@ -67,7 +68,7 @@ pub fn hover(markup: &Markup, text: &str, offset: u32, markdown: bool) -> Option
     let value_span = attribute.value?;
     let value = trim_quotes(value_span.text(text));
     let found = elements::values(tag, attribute.name.text(text))
-        .filter(|entry| entry.name == value && entry.described);
+        .filter(|entry| entry.name() == value && entry.described);
     documented(found, value_span, markdown)
 }
 

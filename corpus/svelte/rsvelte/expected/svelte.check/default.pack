@@ -7722,6 +7722,12 @@
 === 3 pattern/class-member-name.svelte	json
 []
 
+=== 3 pattern/component-pure-mark-as-comment.svelte	json
+[]
+
+=== 3 pattern/const-read-by-a-snippet-in-component-content.svelte	json
+[]
+
 === 3 pattern/css/a-markup-comment-in-a-block.svelte	json
 []
 
@@ -11917,6 +11923,12 @@
 []
 
 === 3 pattern/select-dynamic-multiple-size-binding.svelte	json
+[]
+
+=== 3 pattern/select-multiple-selection.svelte	json
+[]
+
+=== 3 pattern/select-spread-multiple.svelte	json
 []
 
 === 3 pattern/self-closing-block-in-a-string.svelte	json

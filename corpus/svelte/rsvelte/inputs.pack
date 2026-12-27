@@ -36358,6 +36358,39 @@ export const y = N.b;
 
 <div class:a.b>x</div>
 
+=== 205 pattern/component-pure-mark-as-comment.svelte	svelte	runes	neutral
+<script>
+	import { h } from "./h.js";
+
+	const dropped = /* @__PURE__ */ h();
+
+	function local() {
+		return /* @__PURE__ */ h();
+	}
+
+	const kept = /* @__PURE__ */ local();
+</script>
+
+<p>{dropped}{kept}</p>
+
+=== 233 pattern/const-read-by-a-snippet-in-component-content.svelte	svelte	runes	runes
+<script>
+	let { C, v } = $props();
+</script>
+
+<C>
+	{const x = $derived(v + 1)}
+	{@const y = v + 2}
+	<div>
+		{#snippet s()}{x}{y}{/snippet}
+		{@render s()}
+	</div>
+	{#if v}
+		{#snippet t()}{x}{y}{/snippet}
+		{@render t()}
+	{/if}
+</C>
+
 === 69 pattern/css/a-markup-comment-in-a-block.svelte	svelte	runes	neutral
 <p class="a">x</p>
 
@@ -49865,6 +49898,17 @@ console.log(a);
 import { x } from "y";
 export const a = $state(x);
 
+=== 170 pattern/module-pure-mark-as-comment.svelte.js	svelte-module-js	runes	-
+import { h } from "./h.js";
+
+export const dropped = /* @__PURE__ */ h();
+
+function local() {
+	return /* @__PURE__ */ h();
+}
+
+export const kept = /* @__PURE__ */ local();
+
 === 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
 let x: number = 1;
 delete x;
@@ -49995,6 +50039,51 @@ x";
 <select multiple={many} bind:clientWidth={width}>
 	<option>one</option>
 </select>
+
+=== 1090 pattern/select-multiple-selection.svelte	svelte	runes	runes
+<script>
+	let { many = false, chosen = $bindable([]) } = $props();
+	let several = $state([]);
+	let one = $state({ id: 1 });
+	let raw = $state.raw([]);
+	let checked = $state([]);
+	let kind = $state('checkbox');
+	let holder = $state({ value: [] });
+</script>
+
+<select multiple bind:value={several}><option value={one}>a</option></select>
+<select bind:value={one}><option value={one}>a</option></select>
+<select multiple bind:value={raw}><option value={one}>a</option></select>
+<select multiple bind:value={chosen}><option value={one}>a</option></select>
+<select multiple bind:value={holder.value}><option value={one}>a</option></select>
+
+<input type="checkbox" value={one} bind:group={checked} />
+<input type="radio" value={one} bind:group={checked} />
+<input {...{ type: kind }} value={one} bind:group={checked} />
+
+<select multiple={many} value={several}><option value={one}>a</option></select>
+<select multiple={several.length > 1 && kind.startsWith('c')}><option>a</option></select>
+<select multiple={true}><option>a</option></select>
+<select multiple={false}><option>a</option></select>
+
+=== 376 pattern/select-spread-multiple.svelte	svelte	runes	runes
+<script>
+	let { options, value = $bindable(), children, ...rest } = $props();
+</script>
+
+<select {...rest} bind:value>
+	{#each options as option (option)}
+		<option value={option}>{option}</option>
+	{/each}
+</select>
+
+<select {...rest} multiple={false} class="narrow"></select>
+
+<svg><select {...rest}></select></svg>
+
+<optgroup {...rest}>
+	{@render children?.()}
+</optgroup>
 
 === 60 pattern/self-closing-block-in-a-string.svelte	svelte	runes	neutral
 <script>

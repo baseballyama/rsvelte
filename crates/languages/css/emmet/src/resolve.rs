@@ -24,7 +24,7 @@ pub(crate) fn resolve(node: &mut Node, settings: &Settings) {
     let Some(name) = &node.name else {
         return;
     };
-    let has_units = !data::UNITLESS.contains(&name.as_str());
+    let has_units = !data::STRINGS.contains(data::UNITLESS, name);
     for term in node.values.iter_mut().flatten() {
         let Term::Number(number) = term else {
             continue;

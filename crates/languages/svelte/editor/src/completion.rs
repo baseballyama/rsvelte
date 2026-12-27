@@ -29,6 +29,8 @@ pub struct Completion {
     pub kind: Kind,
     /// What an editor sorts it by, when not by its label.
     pub sort_text: Option<String>,
+    /// An editor chooses it in the list.
+    pub preselect: bool,
     /// What an editor matches the typed text against, when not its label.
     pub filter_text: Option<String>,
     /// Its text holds tab stops such as `$1`.
@@ -50,6 +52,7 @@ pub enum Kind {
     Value = 12,
     Keyword = 14,
     Snippet = 15,
+    Event = 23,
 }
 
 impl Kind {
@@ -189,7 +192,7 @@ impl Offer<'_> {
         let markdown = self.markdown;
         elements::elements().map(move |entry| Completion {
             documentation: documentation(entry, markdown),
-            ..plain(entry.name, Kind::Property, span, entry.name.into())
+            ..plain(entry.name(), Kind::Property, span, entry.name().into())
         })
     }
 
@@ -232,7 +235,7 @@ impl Offer<'_> {
         }
         (elements::elements())
             .map(|entry| {
-                let label = format!("/{}", entry.name);
+                let label = format!("/{}", entry.name());
                 let new_text = format!("{label}{close}");
                 Completion {
                     filter_text: Some(new_text.clone()),
@@ -271,17 +274,17 @@ impl Offer<'_> {
         seen.remove(&text[start as usize..end as usize]);
         let mut items = Vec::new();
         for attribute in elements::attributes(tag) {
-            let name = attribute.entry.name;
+            let name = attribute.entry.name();
             if !seen.insert(name) {
                 continue;
             }
             let mut new_text = name.to_owned();
-            let with_value = attribute.value_set != Some("v") && !value.is_empty();
+            let with_value = attribute.value_set() != Some("v") && !value.is_empty();
             if with_value {
                 new_text.push_str(value);
             }
-            let suggest_again = with_value && (attribute.value_set.is_some() || name == "style");
-            let kind = if attribute.value_set == Some("handler") {
+            let suggest_again = with_value && (attribute.value_set().is_some() || name == "style");
+            let kind = if attribute.value_set() == Some("handler") {
                 Kind::Function
             } else {
                 Kind::Value
@@ -338,14 +341,14 @@ impl Offer<'_> {
         let mut items: Vec<Completion> = elements::values(tag, attribute)
             .map(|entry| {
                 let insert = if quoted {
-                    entry.name.to_owned()
+                    entry.name().to_owned()
                 } else {
-                    format!("\"{}\"", entry.name)
+                    format!("\"{}\"", entry.name())
                 };
                 Completion {
                     filter_text: Some(insert.clone()),
                     documentation: documentation(entry, self.markdown),
-                    ..plain(entry.name, Kind::Unit, span, insert)
+                    ..plain(entry.name(), Kind::Unit, span, insert)
                 }
             })
             .collect();
@@ -366,7 +369,7 @@ impl Offer<'_> {
             return Vec::new();
         }
         let span = self.span(ampersand as u32 - 1, self.offset);
-        (elements::entities().iter())
+        elements::entities()
             .filter(|(name, _)| name.ends_with(';'))
             .map(|(name, value)| Completion {
                 documentation: Some(Contents::Text(format!(
@@ -393,6 +396,7 @@ fn plain(label: &str, kind: Kind, span: Span, new_text: String) -> Completion {
         label: label.to_owned(),
         kind,
         sort_text: None,
+        preselect: false,
         filter_text: None,
         snippet: false,
         span,

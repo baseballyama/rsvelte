@@ -75,7 +75,7 @@ pub(super) fn typescript_view(
         map_back: Emitter::lookup_span_or_overlap,
         env: Arc::clone(env),
         extension: if typescript { ".ts" } else { ".js" },
-        imports: imports(component),
+        imports: imports(component, &context.document.text),
         store_reads: read.resolution(context).map_or_default(store_reads),
         hidden: hidden(component, &context.document.text),
         drops_unmapped: read.has_script_errors(&context.document.text),
@@ -192,10 +192,13 @@ fn rejected(
 }
 
 /// Each module the scripts name.
-fn imports(component: &Component) -> Vec<Import> {
+pub(super) fn imports(component: &Component, source: &str) -> Vec<Import> {
     (component.instance.iter().chain(&component.module))
         .flat_map(|script| {
-            rsvelte_typescript_check::imports(component.javascript.get_program(script.program))
+            rsvelte_typescript_check::imports(
+                component.javascript.get_program(script.program),
+                source,
+            )
         })
         .collect()
 }

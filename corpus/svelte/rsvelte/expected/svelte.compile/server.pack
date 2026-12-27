@@ -58158,6 +58158,86 @@ export default function Class_member_name($$renderer) {
 	}
 ]
 
+=== 405 pattern/component-pure-mark-as-comment.svelte	js
+import * as $ from 'svelte/internal/server';
+import { h } from "./h.js";
+
+export default function Component_pure_mark_as_comment($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const dropped = /* @__PURE__ */ h();
+
+		function local() {
+			return (/* @__PURE__ */ h());
+		}
+
+		const kept = /* @__PURE__ */ local();
+
+		$$renderer.push(`<p>${$.escape(dropped)}${$.escape(kept)}</p>`);
+	});
+}
+=== 914 pattern/const-read-by-a-snippet-in-component-content.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Const_read_by_a_snippet_in_component_content($$renderer, $$props) {
+	let { C, v } = $$props;
+
+	if (C) {
+		$$renderer.push('<!--[-->');
+
+		C($$renderer, {
+			children: ($$renderer) => {
+				const x = $.derived(() => v + 1);
+				const y = v + 2;
+
+				function s($$renderer) {
+					$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+				}
+
+				$$renderer.push(`<div>`);
+				s($$renderer);
+				$$renderer.push(`<!----></div> `);
+
+				if (v) {
+					$$renderer.push('<!--[0-->');
+
+					function t($$renderer) {
+						$$renderer.push(`<!---->${$.escape(x())}${$.escape(y)}`);
+					}
+
+					t($$renderer);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push('<!--]-->');
+	} else {
+		$$renderer.push('<!--[!-->');
+		$$renderer.push('<!--]-->');
+	}
+}
+=== 374 pattern/const-read-by-a-snippet-in-component-content.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 7,
+			"column": 1,
+			"character": 80
+		},
+		"end": {
+			"line": 7,
+			"column": 19,
+			"character": 98
+		}
+	}
+]
+
 === 47 pattern/css/a-markup-comment-in-a-block.svelte	css
 
 	.a.svelte-dtjh6n {
@@ -82597,6 +82677,127 @@ x";
 	}
 }
 
+=== 2317 pattern/select-multiple-selection.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Select_multiple_selection($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { many = false, chosen = [] } = $$props;
+		let several = [];
+		let one = { id: 1 };
+		let raw = [];
+		let checked = [];
+		let kind = 'checkbox';
+		let holder = { value: [] };
+
+		$$renderer.select({ multiple: true, value: several }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` `);
+
+		$$renderer.select({ value: one }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` `);
+
+		$$renderer.select({ multiple: true, value: raw }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` `);
+
+		$$renderer.select({ multiple: true, value: chosen }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` `);
+
+		$$renderer.select({ multiple: true, value: holder.value }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` <input type="checkbox"${$.attr('value', one)}${$.attr('checked', (checked ?? []).includes(one), true)}/> <input type="radio"${$.attr('value', one)}${$.attr('checked', checked === one, true)}/> <input${$.attributes({ ...{ type: kind }, value: one, checked: checked === one }, void 0, void 0, void 0, 4)}/> `);
+
+		$$renderer.select({ multiple: many, value: several }, ($$renderer) => {
+			$$renderer.option({ value: one }, ($$renderer) => {
+				$$renderer.push(`a`);
+			});
+		});
+
+		$$renderer.push(` <select${$.attr('multiple', several.length > 1 && kind.startsWith('c'), true)}>`);
+
+		$$renderer.option({}, ($$renderer) => {
+			$$renderer.push(`a`);
+		});
+
+		$$renderer.push(`</select> <select${$.attr('multiple', true, true)}>`);
+
+		$$renderer.option({}, ($$renderer) => {
+			$$renderer.push(`a`);
+		});
+
+		$$renderer.push(`</select> <select${$.attr('multiple', false, true)}>`);
+
+		$$renderer.option({}, ($$renderer) => {
+			$$renderer.push(`a`);
+		});
+
+		$$renderer.push(`</select>`);
+		$.bind_props($$props, { chosen });
+	});
+}
+=== 1067 pattern/select-spread-multiple.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Select_spread_multiple($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			options,
+			value = void 0,
+			children,
+			$$slots,
+			$$events,
+			...rest
+		} = $$props;
+
+		$$renderer.select({ ...rest, value }, ($$renderer) => {
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(options);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let option = each_array[$$index];
+
+				$$renderer.option({ value: option }, ($$renderer) => {
+					$$renderer.push(`${$.escape(option)}`);
+				});
+			}
+
+			$$renderer.push(`<!--]-->`);
+		});
+
+		$$renderer.push(` `);
+		$$renderer.select({ ...rest, multiple: false, class: 'narrow' }, ($$renderer) => {});
+		$$renderer.push(` <svg>`);
+		$$renderer.select({ ...rest }, ($$renderer) => {});
+		$$renderer.push(`</svg> <optgroup${$.attributes({ ...rest })}>`);
+		children?.($$renderer);
+		$$renderer.push(`<!----><!----></optgroup>`);
+		$.bind_props($$props, { value });
+	});
+}
 === 184 pattern/self-closing-block-in-a-string.svelte	js
 import * as $ from 'svelte/internal/server';
 

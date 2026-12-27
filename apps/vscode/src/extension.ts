@@ -2,8 +2,9 @@
 // served by its own version of rsvelte, in that folder, as its commands run there.
 import path from 'node:path';
 import * as vscode from 'vscode';
-import { LanguageClient } from 'vscode-languageclient/node';
+import { LanguageClient, State } from 'vscode-languageclient/node';
 import { showCompiled } from './compiled.ts';
+import { withoutDoubles } from './doubles.ts';
 import { extractComponent } from './extract.ts';
 import { outermost } from './folders.ts';
 import { SHOW_LOCATIONS, showLocations } from './locations.ts';
@@ -103,6 +104,7 @@ async function serve({
 	const typescript = vscode.workspace
 		.getConfiguration('rsvelte', folder)
 		.get<'on' | 'off'>('typescript', 'on');
+	const doubles = withoutDoubles();
 	const client = new LanguageClient(
 		'rsvelte',
 		`rsvelte (${folder.name})`,
@@ -119,9 +121,18 @@ async function serve({
 			})),
 			workspaceFolder: folder,
 			outputChannel: output,
-			initializationOptions: { codeLensShowLocationsCommandName: SHOW_LOCATIONS },
+			initializationOptions: {
+				codeLensShowLocationsCommandName: SHOW_LOCATIONS,
+				// VS Code's own TypeScript answers in scripts, but reads no component. An option rather
+				// than an argument, which an older rsvelte would refuse.
+				typescriptFiles: 'components',
+			},
+			middleware: { handleDiagnostics: doubles.handleDiagnostics },
 		},
 	);
+	client.onDidChangeState(({ newState }) => {
+		if (newState === State.Stopped) doubles.clear();
+	});
 	try {
 		await client.start();
 		output.info(`${folder.name}: serving with ${program}`);

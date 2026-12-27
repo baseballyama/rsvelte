@@ -3,13 +3,13 @@
 
 use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
-    ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class, ClassBody,
-    ClassElement, Declaration, Directive, ExportDeclaration, ExportDefaultDeclarationKind,
-    ExportNamedDeclaration, ExportSpecifier, Expression, FormalParameter, FormalParameterRest,
-    Function, FunctionBody, FunctionType, ImportDeclaration, ImportDeclarationSpecifier,
-    MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression, Program,
-    PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement, TSModuleBlock,
-    TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
+    AccessorProperty, ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class,
+    ClassBody, ClassElement, Declaration, Directive, ExportDeclaration,
+    ExportDefaultDeclarationKind, ExportNamedDeclaration, ExportSpecifier, Expression,
+    FormalParameter, FormalParameterRest, Function, FunctionBody, FunctionType, ImportDeclaration,
+    ImportDeclarationSpecifier, MethodDefinition, MethodDefinitionKind, MethodDefinitionType,
+    NewExpression, Program, PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget,
+    Statement, TSModuleBlock, TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -519,6 +519,14 @@ impl<'a> VisitMut<'a> for Strip<'a> {
         it.optional = false;
         it.r#override = false;
         walk_mut::walk_method_definition(self, it);
+    }
+
+    fn visit_accessor_property(&mut self, it: &mut AccessorProperty<'a>) {
+        it.type_annotation = None;
+        it.accessibility = None;
+        it.definite = false;
+        it.r#override = false;
+        walk_mut::walk_accessor_property(self, it);
     }
 
     fn visit_property_definition(&mut self, it: &mut PropertyDefinition<'a>) {

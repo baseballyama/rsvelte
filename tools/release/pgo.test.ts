@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { cargoInvocation, missingProfiles, run } from './pgo.ts';
+import { cargoInvocation, missingProfiles, run, withoutMissingProfiles } from './pgo.ts';
 
 test('the instrumented and the optimized build differ only in RUSTFLAGS', () => {
 	const environment = {
@@ -45,6 +45,20 @@ const missing = (name: string) =>
 test('a build that missed the profile is counted', () => {
 	assert.equal(missingProfiles(`${missing('a')}${missing('b')}Finished\n`), 2);
 	assert.equal(missingProfiles('Finished\n'), 0);
+});
+
+test('the log leaves out the counted warnings and keeps the others', () => {
+	const bold = '\x1b[1m\x1b[33mwarning\x1b[0m';
+	const other = `${bold}: unused variable: \`x\`\n --> a.rs:1:1\n\n`;
+	const output = [
+		'   Compiling a\n',
+		`${bold}\x1b[1m: a-cgu.0: no profile data available for function f Hash = 1\x1b[0m\n\n`,
+		other,
+		`${missing('g')}\n`,
+		`${bold}: \`a\` (lib) generated 3 warnings\n`,
+		'    Finished\n',
+	].join('');
+	assert.equal(withoutMissingProfiles(output), `   Compiling a\n${other}    Finished\n`);
 });
 
 const exit = (status: number, accepted?: number) =>

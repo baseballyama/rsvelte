@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use rsvelte_typescript_api::{Layer, Project, Session};
 
+use super::declared;
 use super::selection::{self, Selected};
 use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
@@ -18,9 +19,10 @@ pub(crate) struct BaseProject {
     pub(super) roots: Vec<PathBuf>,
     /// `compilerOptions.paths`, which the overlay's own `paths` would otherwise replace.
     pub(super) paths: Vec<(String, Vec<PathBuf>)>,
-    /// Which imports of JavaScript the options make untyped. Without a tsconfig,
-    /// `noImplicitAny` is off and such an import stays quiet.
+    /// Which imports of JavaScript the options make untyped.
     pub(super) untyped: UntypedJavaScript,
+    /// Whether an untyped import is an error, as `noImplicitAny` says.
+    pub(super) reports_untyped: bool,
     /// Whether modules resolve as `node16` or `nodenext` do.
     pub(super) node_resolution: bool,
     /// Whether the file layer holds a declaration of a script module, such as `x.d.svelte.ts`.
@@ -49,24 +51,27 @@ pub(super) fn base_project(
         return Ok(BaseProject::default());
     };
     let root = base.parent().ok_or("a tsconfig has a directory")?;
-    let selection = selection::config(req, root, base, store);
+    let selection = selection::config(req, root, base, store, None);
     layer.files.extend([selection.clone()]);
     let probe = (!javascript.is_empty()).then(|| untyped::probe(root, overlay, base));
     layer.files.extend(probe.iter().flatten().cloned());
     let mut configs = vec![selection.0.as_path()];
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     // One snapshot holds both projects.
-    let mut projects = session.open(&configs, layer)?.into_iter();
+    let declared = |path: &Path| req.env.reads_declaration(path);
+    let with_files = |files: &[PathBuf]| selection::config(req, root, base, store, Some(files)).1;
+    let mut projects =
+        declared::open(session, &configs, layer, &declared, &with_files)?.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
-    let untyped = match projects.next() {
+    let (untyped, reports_untyped) = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,
-        None => UntypedJavaScript::None,
+        None => (UntypedJavaScript::None, false),
     };
     let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
     let mut selected = selection::selected(session, &project, ask)?;
     let packaged = untyped::packaged(req, &selected.reached, javascript);
     // The probe is opened only where a JavaScript file may be imported.
-    let untyped = if probe.is_none() && !packaged.is_empty() {
+    let (untyped, reports_untyped) = if probe.is_none() && !packaged.is_empty() {
         let probe = untyped::probe(root, overlay, base);
         let config = probe[5].0.clone();
         layer.files.extend(probe);
@@ -76,11 +81,15 @@ pub(super) fn base_project(
         session.release(probe.snapshot)?;
         untyped
     } else {
-        untyped
+        (untyped, reports_untyped)
     };
     // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
     // it, as the probe says.
-    if untyped != UntypedJavaScript::None {
+    if untyped == UntypedJavaScript::Unselected {
+        let reached = |path: &&PathBuf| selected.reached.contains(*path);
+        let unselected = javascript.iter().chain(&packaged).filter(reached).cloned();
+        selected.external = unselected.collect();
+    } else if untyped != UntypedJavaScript::None {
         for path in packaged {
             if session.from_external_library(&project, &path)? == Some(true) {
                 selected.external.insert(path);
@@ -91,6 +100,14 @@ pub(super) fn base_project(
         let documents = (&selected, paths, javascript);
         let beyond = beyond_depth(req, session, &project, documents)?;
         selected.external.extend(beyond);
+    }
+    if matches!(
+        untyped,
+        UntypedJavaScript::None | UntypedJavaScript::Packages
+    ) {
+        let loaded = selected.reached.difference(&selected.external);
+        let loaded = loaded.chain(&project.root_files).cloned().collect();
+        untyped::drop_imported(req, paths, loaded, &mut selected.external);
     }
     let resolve = (req, paths, javascript);
     let modules = if selected.external.is_empty() {
@@ -103,6 +120,7 @@ pub(super) fn base_project(
         roots: project.root_files,
         paths: project.paths,
         untyped,
+        reports_untyped,
         node_resolution: project.node_resolution,
         script_modules: false,
         selected,
@@ -154,8 +172,7 @@ fn resolved(
         if !held(path) {
             return Ok(None);
         }
-        let typed = !javascript.contains(path);
-        let read = untyped::modules(req, session, project, paths, file, typed)?;
+        let read = untyped::modules(req, session, project, paths, file, javascript)?;
         if !read.is_empty() {
             modules.push((file, read));
         }

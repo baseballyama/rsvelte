@@ -24,6 +24,7 @@ use tower_lsp_server::jsonrpc::ErrorCode;
 mod convert;
 mod emmet;
 mod folders;
+mod outline;
 mod plugins;
 mod router;
 mod rpc;
@@ -35,11 +36,13 @@ mod workspace;
 /// Serves the editor until it exits. `arguments` are the words after `lsp`.
 pub(super) fn language_server(arguments: &[String]) -> ExitCode {
     let mut with_typescript = true;
+    let mut in_scripts = false;
     for argument in arguments {
         match argument.as_str() {
             // What language clients add to say the server talks on standard input and output.
             "--stdio" => {}
             "--no-typescript" => with_typescript = false,
+            "--typescript-files" => in_scripts = true,
             "-h" | "--help" => {
                 print!("{}", super::help::LSP);
                 return ExitCode::SUCCESS;
@@ -48,6 +51,9 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 return crate::usage(&format!("lsp takes no `{other}`; see `rsvelte lsp --help`"));
             }
         }
+    }
+    if in_scripts && !with_typescript {
+        return crate::usage("lsp takes --typescript-files or --no-typescript, not both");
     }
     let runtime = match tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -101,11 +107,14 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
                 methods: typescript::METHODS,
                 capabilities: typescript::CAPABILITIES,
                 documents: Box::new(move |method, uri| {
-                    typescript::components(uri) && plugins.borrow().checker_answers(method)
+                    // The plugin settings are about components, and the whole workspace.
+                    uri.is_some_and(typescript::scripts)
+                        || (uri.is_none_or(typescript::components)
+                            && plugins.borrow().checker_answers(method))
                 }),
             };
             servers.push(served("TypeScript", answers, |input, output| {
-                tokio::spawn(typescript::serve(input, output));
+                tokio::spawn(typescript::serve(in_scripts, input, output));
             }));
         }
         router::serve(tokio::io::stdin(), tokio::io::stdout(), servers, settings).await;

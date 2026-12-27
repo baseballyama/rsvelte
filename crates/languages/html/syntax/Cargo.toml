@@ -10,6 +10,7 @@ doctest = false
 
 [dependencies]
 memchr.workspace = true
+rsvelte_kernel.workspace = true
 
 [lints]
 workspace = true

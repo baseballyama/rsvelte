@@ -4125,6 +4125,10 @@
 []
 === 2 pattern/class-member-name.svelte	folding.json
 []
+=== 2 pattern/component-pure-mark-as-comment.svelte	folding.json
+[]
+=== 2 pattern/const-read-by-a-snippet-in-component-content.svelte	folding.json
+[]
 === 29 pattern/css/a-markup-comment-in-a-block.svelte	folding.json
 [{"startLine":3,"endLine":4}]
 === 29 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	folding.json
@@ -5770,6 +5774,10 @@
 === 2 pattern/script-top-level-return.svelte	folding.json
 []
 === 2 pattern/select-dynamic-multiple-size-binding.svelte	folding.json
+[]
+=== 2 pattern/select-multiple-selection.svelte	folding.json
+[]
+=== 2 pattern/select-spread-multiple.svelte	folding.json
 []
 === 2 pattern/self-closing-block-in-a-string.svelte	folding.json
 []

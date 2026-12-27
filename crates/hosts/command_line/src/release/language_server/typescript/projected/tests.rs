@@ -1,0 +1,62 @@
+use serde_json::{Value, json};
+
+use super::Projected;
+use crate::release::language_server::rpc::{Id, Message};
+
+/// What the editor gets for `result`, the checker's answer to a request of `method`.
+fn shown(method: &str, result: &Value) -> Value {
+    let raw = |value: &Value| serde_json::value::to_raw_value(value).ok();
+    let mut request = Message::notification(method, None);
+    request.id = Some(Id::Number(1));
+    let projected = Projected::default();
+    projected.ask(&request);
+    let answer = projected.answered(Message::answer(Id::Number(1), raw(result)));
+    let result = answer.result.expect("a result");
+    serde_json::from_str(result.get()).expect("JSON")
+}
+
+#[test]
+fn completions_name_no_helper_and_a_component_by_its_name() {
+    let data = json!({ "name": "Button__SvelteComponent_", "source": "./Button.svelte" });
+    let items = json!([
+        { "label": "mine" },
+        { "label": "$$render" },
+        { "label": "__rsvelte_each" },
+        { "label": "SvelteStore" },
+        { "label": "App__SvelteComponent_", "data": { "name": "App__SvelteComponent_" } },
+        { "label": "Button__SvelteComponent_", "data": data },
+    ]);
+    let kept = json!([{ "label": "mine" }, { "label": "Button", "data": data }]);
+    assert_eq!(shown("textDocument/completion", &items), kept);
+    assert_eq!(
+        shown(
+            "textDocument/completion",
+            &json!({ "isIncomplete": true, "items": items })
+        ),
+        json!({ "isIncomplete": true, "items": kept }),
+    );
+}
+
+#[test]
+fn a_hint_for_a_parameter_of_a_helper_is_not_shown() {
+    let hint = |file: &str| {
+        json!({ "position": { "line": 0, "character": 0 },
+                "label": [{ "value": "n", "location": { "uri": file } }, { "value": ":" }] })
+    };
+    let cache = "file:///a/node_modules/.cache/rsvelte/content-mapper/environment.d.ts";
+    let typed = json!({ "position": { "line": 1, "character": 0 }, "label": ": number" });
+    let hints = json!([hint(cache), hint("file:///a/math.ts"), typed]);
+    assert_eq!(
+        shown("textDocument/inlayHint", &hints),
+        json!([hint("file:///a/math.ts"), typed]),
+    );
+}
+
+#[test]
+fn a_hover_names_a_component_by_its_name() {
+    let hover = json!({ "contents": { "value": "(alias) const Button__SvelteComponent_: C" } });
+    assert_eq!(
+        shown("textDocument/hover", &hover),
+        json!({ "contents": { "value": "(alias) const Button: C" } }),
+    );
+}

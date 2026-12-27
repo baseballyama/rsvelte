@@ -91,8 +91,12 @@ fn typescript_env(vue: &std::path::Path, content_mapper: &std::path::Path) -> Ty
         include: Vec::new(),
         replaced: Vec::new(),
         script_modules: Vec::new(),
+        // vue-tsc reads the declaration only in place of a JavaScript component, which a list of
+        // extensions cannot say.
+        declared: Vec::new(),
         notes: Vec::new(),
         javascript: vec![(EXTENSION, crate::content_mapper::reads_as_javascript)],
+        imports: vec![(EXTENSION, crate::content_mapper::imports)],
         paths: vec![
             ("vue".to_owned(), vue.join("dist/vue.d.mts")),
             (
@@ -131,7 +135,10 @@ fn typescript_view(
         )
     })?;
     let imports = c.script.as_ref().map_or_else(Vec::new, |_| {
-        rsvelte_typescript_check::imports(c.javascript.get_program(c.program))
+        rsvelte_typescript_check::imports(
+            c.javascript.get_program(c.program),
+            &context.document.text,
+        )
     });
     Ok(TypeScriptDocument::Checked(Arc::new(CheckedDocument {
         map_back: Emitter::lookup_overlap,

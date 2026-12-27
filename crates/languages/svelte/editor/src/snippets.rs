@@ -149,6 +149,7 @@ pub fn in_script(text: &str, offset: u32, typescript: bool) -> Vec<Completion> {
             label: snippet.prefix.to_owned(),
             kind: Kind::Snippet,
             sort_text: None,
+            preselect: false,
             filter_text: None,
             snippet: true,
             span,

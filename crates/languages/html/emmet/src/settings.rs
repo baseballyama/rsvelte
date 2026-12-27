@@ -124,7 +124,7 @@ impl Case {
 }
 
 static EMMETS: LazyLock<HashMap<&str, &str>> =
-    LazyLock::new(|| data::SNIPPETS.iter().copied().collect());
+    LazyLock::new(|| data::STRINGS.pairs(data::SNIPPETS).collect());
 
 impl Snippets {
     /// Adds the user's snippet `abbreviation` under each of `names`, which `|` separates; it wins
@@ -156,7 +156,9 @@ impl Snippets {
         let own = (self.own.iter())
             .map(|(name, _)| name.as_str())
             .filter(|name| !EMMETS.contains_key(name));
-        data::SNIPPETS.iter().map(|&(name, _)| name).chain(own)
+        (data::SNIPPETS.iter())
+            .map(|&(name, _)| data::STRINGS.get(name))
+            .chain(own)
     }
 }
 
@@ -167,7 +169,7 @@ impl Settings {
             return value;
         }
         (data::VARIABLES.iter())
-            .find(|(known, _)| *known == name)
-            .map_or(name, |(_, value)| value)
+            .find(|&&(known, _)| data::STRINGS.is(known, name))
+            .map_or(name, |&(_, value)| data::STRINGS.get(value))
     }
 }

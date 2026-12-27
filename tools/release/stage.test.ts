@@ -106,7 +106,7 @@ test(
 			);
 			const run = spawnSync(
 				process.execPath,
-				[path.join(modules, COMMAND_PACKAGE, 'bin/rsvelte.js'), 'lint', 'a b'],
+				[path.join(modules, COMMAND_PACKAGE, manifest.bin.rsvelte), 'lint', 'a b'],
 				{ encoding: 'utf8' },
 			);
 			assert.equal(run.status, 3, run.stderr);
@@ -117,7 +117,7 @@ test(
 			fs.rmSync(path.join(modules, packageName(here)), { recursive: true });
 			const missing = spawnSync(
 				process.execPath,
-				[path.join(modules, COMMAND_PACKAGE, 'bin/rsvelte.js')],
+				[path.join(modules, COMMAND_PACKAGE, manifest.bin.rsvelte)],
 				{
 					encoding: 'utf8',
 				},

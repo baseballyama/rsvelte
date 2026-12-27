@@ -4459,6 +4459,10 @@
 
 === 0 pattern/class-member-name.svelte	colors.txt
 
+=== 0 pattern/component-pure-mark-as-comment.svelte	colors.txt
+
+=== 0 pattern/const-read-by-a-snippet-in-component-content.svelte	colors.txt
+
 === 0 pattern/css/a-markup-comment-in-a-block.svelte	colors.txt
 
 === 0 pattern/css/a-markup-comment-in-an-at-rule-block.svelte	colors.txt
@@ -6400,6 +6404,10 @@
 === 0 pattern/script-top-level-return.svelte	colors.txt
 
 === 0 pattern/select-dynamic-multiple-size-binding.svelte	colors.txt
+
+=== 0 pattern/select-multiple-selection.svelte	colors.txt
+
+=== 0 pattern/select-spread-multiple.svelte	colors.txt
 
 === 0 pattern/self-closing-block-in-a-string.svelte	colors.txt
 

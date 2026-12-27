@@ -7,7 +7,7 @@ export default function Group_beside_checked($$renderer, $$props) {
 		type: "checkbox",
 		value: t,
 		checked: t === g,
-		checked: g.includes(t),
+		checked: (g ?? []).includes(t),
 		...p
 	}, void 0, void 0, void 0, 4)}/> <input type="checkbox"${$.attr("checked", true, true)}/>`);
 }

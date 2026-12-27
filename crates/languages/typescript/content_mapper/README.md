@@ -8,6 +8,7 @@ It has no language parser and no type checker.
 | `write_mappings(mappings, output)` | Write copied byte ranges as native verbatim span tuples                         |
 | `serve_precomputed()`              | Serve saved projections without parsing their original inputs again             |
 | `serve_precomputed_or(missing)`    | Serve saved projections, and call `missing` for any other file or with no store |
+| `declaration_beside(path)`         | The declaration beside a component, such as `C.svelte.d.ts`                     |
 
 The protocol uses UTF-8 byte positions. Native TypeScript converts positions for its API
 and editor features. Synthesized gaps have no original range. The mapper writes a copy's end
@@ -23,6 +24,10 @@ once for each distinct `options`, so a host that rewrites a store also changes a
 The original content must equal `source`. Native TypeScript removes a leading byte order mark
 before it sends the content, so `source` and the mappings count from after it. Native TypeScript
 validates ranges and verbatim text, and stops using a mapper after five failed transforms.
+
+`contentMappers[].options.declared` lists extensions, such as `.svelte`. When the store does not
+hold a file with such an extension and `C.svelte.d.ts` or `C.d.svelte.ts` is beside it, the mapper
+serves the exports of that declaration.
 
 ```sh
 cargo install --path crates/languages/typescript/content_mapper

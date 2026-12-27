@@ -1,27 +1,42 @@
 <script lang="ts">
-	import type { Build } from './project.ts';
+	import Spinner from './Spinner.svelte';
+
+	/** What a tool last did: milliseconds, or that its first result is due, or neither. */
+	type Activity = number | 'starting' | undefined;
 
 	let {
 		failure,
 		notice,
-		build,
-		lintTime,
-		typeTime,
+		compile,
+		lint,
+		types,
 		version,
 	}: {
 		failure: string;
 		notice: { text: string; undo?: () => void } | undefined;
-		build: Build | undefined;
-		/** Milliseconds of the last lint run. */
-		lintTime: number | undefined;
-		/** Milliseconds of the last type check. */
-		typeTime: number | undefined;
+		compile: Activity;
+		lint: Activity;
+		types: Activity;
 		/** The version of Svelte that the compiler reproduces. */
 		version: string | undefined;
 	} = $props();
 
 	const milliseconds = (value: number) => `${value < 10 ? value.toFixed(1) : Math.round(value)} ms`;
 </script>
+
+{#snippet tool(name: string, activity: Activity)}
+	<div>
+		<dt>{name}</dt>
+		<dd>
+			{#if activity === 'starting'}
+				<Spinner />
+				<span>Starting…</span>
+			{:else}
+				{activity === undefined ? '–' : milliseconds(activity)}
+			{/if}
+		</dd>
+	</div>
+{/snippet}
 
 <div class="status">
 	<div aria-live="polite">
@@ -32,30 +47,17 @@
 			{#if notice.undo}<button type="button" onclick={notice.undo}>Undo</button>{/if}
 		{/if}
 	</div>
-	{#if build && version}
-		<dl>
-			<div>
-				<dt>Compile</dt>
-				<dd>{milliseconds(build.compileTime)}</dd>
-			</div>
-			{#if lintTime !== undefined}
-				<div>
-					<dt>Lint</dt>
-					<dd>{milliseconds(lintTime)}</dd>
-				</div>
-			{/if}
-			{#if typeTime !== undefined}
-				<div>
-					<dt>Types</dt>
-					<dd>{milliseconds(typeTime)}</dd>
-				</div>
-			{/if}
+	<dl>
+		{@render tool('Compile', compile)}
+		{@render tool('Lint', lint)}
+		{@render tool('Types', types)}
+		{#if version}
 			<div class="version">
 				<dt>Svelte</dt>
 				<dd>{version}</dd>
 			</div>
-		</dl>
-	{/if}
+		{/if}
+	</dl>
 </div>
 
 <style>

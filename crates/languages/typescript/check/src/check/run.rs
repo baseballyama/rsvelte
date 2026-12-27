@@ -1,7 +1,7 @@
 //! One run of the type checker over a batch of projections: the file layer, the overlay
 //! tsconfig and the mapper's store go in, findings located in each document come out.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
@@ -25,6 +25,9 @@ pub(crate) struct CheckRequest<'a> {
     /// Generated TypeScript, one per document.
     pub files: Vec<&'a str>,
     pub mapped_files: Vec<Option<ContentMappedInput>>,
+    /// The extensions of the languages the checker reads through the content mapper, with or
+    /// without a document of theirs.
+    pub mapped_extensions: BTreeSet<&'static str>,
     /// What the documents' languages add to the project.
     pub env: &'a TypeScriptEnv,
     /// Documents the run does not check, by path, with what an import of each one reads.
@@ -132,7 +135,7 @@ impl Tsc {
             (&overlay, &mut layer),
         );
         let mut external = std::mem::take(&mut own.selected.external);
-        let documents = (root.as_path(), paths.as_slice());
+        let documents = (root.as_path(), paths.as_slice(), own.untyped);
         // Where the selection resolved the imports, the components a search of `node_modules`
         // finds read as untyped in the one check.
         let resolved = own.modules.take();
@@ -189,9 +192,8 @@ impl Tsc {
             external,
         };
         let mut untyped = untyped::imports(req, &checked.modules, &untyped_documents);
-        let extensions = req.mapped_extensions();
         let config = |roots: &[PathBuf]| tsconfig_json(base.as_deref(), req, &own, roots, None);
-        let probed = (roots.as_slice(), extensions.as_slice());
+        let probed = (roots.as_slice(), &req.mapped_extensions);
         ambient::drop_matched(
             &mut session,
             &mut layer,
@@ -203,7 +205,13 @@ impl Tsc {
         .map_err(failed)?;
         // The session ends when it drops, which frees the snapshot with the process.
         let unloaded = unloaded(&paths, &files, &untyped_documents, &own.selected.reached);
-        let diagnostics = self.findings(req, checked, &path_index(&paths), &unloaded, &untyped)?;
+        let diagnostics = self.findings(
+            req,
+            checked,
+            &path_index(&paths),
+            &unloaded,
+            (&untyped, own.reports_untyped),
+        )?;
         Ok(Report {
             diagnostics,
             unloaded,
@@ -263,7 +271,7 @@ impl Tsc {
             check,
         } = listed;
         // Where no document is mapped, the listing's project is the tsconfig's own.
-        let unmapped = req.mapped_extensions().is_empty() && javascript.is_empty();
+        let unmapped = req.mapped_files.iter().all(Option::is_none) && req.stand_ins.is_empty();
         let open = Some(open);
         if let Some(own) = known.filter(|_| unmapped && base.is_some()) {
             return Ok((session, Left { open, check }, own));
@@ -276,15 +284,16 @@ impl Tsc {
         Ok((session, Left { open, check: None }, own))
     }
 
-    /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import, but none in a document TypeScript does not load.
+    /// The errors of `checked`, at the lines of the documents `index` names, with what
+    /// TypeScript says of each `untyped` import where TS7016 is `reported`, but none in a document
+    /// TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
         checked: Checked,
         index: &HashMap<&Path, usize>,
         unloaded: &[bool],
-        untyped: &[UntypedImport<'_>],
+        (untyped, reported): (&[UntypedImport<'_>], bool),
     ) -> Result<Vec<TypeScriptDiagnostic>, String> {
         let [program, syntactic, semantic] = checked.found;
         let lines: Vec<LineIndex> = (0..req.files.len())
@@ -303,11 +312,22 @@ impl Tsc {
                 located(&d, index, &lines, syntactic).ok_or_else(|| unlocated(&self.checker, &d))
             })
             .filter(|found| {
-                !found
-                    .as_ref()
-                    .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
+                !found.as_ref().is_ok_and(|found| {
+                    unloaded[found.file] || untyped::hides(found, (untyped, reported), req)
+                })
             })
-            .chain(untyped.iter().map(|import| Ok(import.finding())))
+            .map(|found| {
+                found.map(|found| TypeScriptDiagnostic {
+                    message: declared::own_paths(found.message),
+                    ..found
+                })
+            })
+            .chain(
+                untyped
+                    .iter()
+                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
+                    .filter_map(|import| import.finding(reported).map(Ok)),
+            )
             .collect()
     }
 
@@ -487,16 +507,20 @@ pub(super) fn located(
 }
 
 /// Drops from `external` each component an import of a typed document loads, as `modules` say,
-/// and the store in which those left read as untyped JavaScript, where one is a document.
+/// and the store in which those left read as untyped JavaScript, where `store` does not say so;
+/// `kind` says which JavaScript is untyped.
 fn untyped_store(
     req: &CheckRequest<'_>,
-    (root, paths): (&Path, &[PathBuf]),
+    (root, paths, kind): (&Path, &[PathBuf], UntypedJavaScript),
     modules: &Modules,
     external: &mut HashSet<PathBuf>,
     store: &Path,
 ) -> Result<Option<PathBuf>, String> {
-    untyped::drop_loaded(req, modules, external);
-    let untyped = mapped::untyped_store(req, root, paths, external, store.to_owned())?;
+    if kind != UntypedJavaScript::Unselected {
+        untyped::drop_loaded(req, paths, modules, external);
+    }
+    let all = kind == UntypedJavaScript::All;
+    let untyped = mapped::untyped_store(req, root, paths, (external, all), store.to_owned())?;
     Ok((untyped != store).then_some(untyped))
 }
 
@@ -549,6 +573,7 @@ fn unlocated(checker: &TypeChecker, d: &rsvelte_typescript_api::Diagnostic) -> S
 }
 
 mod base;
+mod declared;
 mod mapped;
 mod overlay;
 mod project;

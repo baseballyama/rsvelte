@@ -251,7 +251,7 @@ fn hovers() -> Answers {
     Answers::Features {
         methods: &["textDocument/hover"],
         capabilities: &["hoverProvider"],
-        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
+        documents: Box::new(|_, uri| uri.is_none_or(|uri| uri.ends_with(".svelte"))),
     }
 }
 
@@ -365,11 +365,36 @@ async fn a_later_server_answers_what_the_first_feature_server_has_no_answer_to()
     );
 }
 
+#[tokio::test]
+async fn a_later_server_answers_on_a_document_the_first_feature_server_does_not_accept() {
+    let scripts = Answers::Features {
+        methods: &["textDocument/hover"],
+        capabilities: &["hoverProvider"],
+        documents: Box::new(|_, uri| uri == Some("file:///a/main.ts")),
+    };
+    let (mut editor, mut servers, _routing) = routed_with(vec![Answers::Rest, hovers(), scripts]);
+    editor
+        .send(
+            json!({ "jsonrpc": "2.0", "id": 1, "method": "textDocument/hover",
+                      "params": { "textDocument": { "uri": "file:///a/main.ts" },
+                                  "position": { "line": 0, "character": 0 } } }),
+        )
+        .await;
+    let request = servers[2].receive().await;
+    servers[2]
+        .send(json!({ "jsonrpc": "2.0", "id": request["id"], "result": { "contents": "t" } }))
+        .await;
+    assert_eq!(
+        editor.receive().await,
+        json!({ "jsonrpc": "2.0", "id": 1, "result": { "contents": "t" } }),
+    );
+}
+
 fn completions() -> Answers {
     Answers::Features {
         methods: &["textDocument/completion"],
         capabilities: &["completionProvider"],
-        documents: Box::new(|_, uri| uri.ends_with(".svelte")),
+        documents: Box::new(|_, uri| uri.is_none_or(|uri| uri.ends_with(".svelte"))),
     }
 }
 

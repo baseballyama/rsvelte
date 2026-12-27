@@ -14,9 +14,9 @@ use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_typescript_api::{Layer, Session};
 
-use super::mapped::{normalized, package_json, write_no_mappers};
+use super::mapped::{normalized, package_json, write_declared, write_files, write_no_mappers};
 use super::selection::Selected;
-use super::{BaseProject, OVERLAY_CONFIG, in_temporary_directory, untyped};
+use super::{BaseProject, OVERLAY_CONFIG, declared, in_temporary_directory, untyped};
 use crate::check::{MappedLanguage, Tsc, TypeScriptEnv};
 
 impl Tsc {
@@ -59,15 +59,8 @@ fn root_files(
     let dir = &rsvelte_kernel::source::paths::canonicalize(dir).map_err(|e| io(dir, e))?;
     let root = config.parent().ok_or("a tsconfig has a directory")?;
     let mut layer = Layer::default();
-    let mut overlay = StructuredDataWriter::new(false);
-    overlay
-        .begin_object()
-        .key("extends")
-        .write_string(&rsvelte_kernel::source::paths::typescript(config))
-        .key("contentMappers")
-        .begin_array();
     for (i, language) in languages.iter().enumerate() {
-        let name = format!("rsvelte-project-mapper-{i}");
+        let name = mapper_package(i);
         let package = dir.join(&name);
         std::fs::create_dir_all(&package).map_err(|e| io(&package, e))?;
         let manifest = package.join("package.json");
@@ -76,21 +69,12 @@ fn root_files(
         layer
             .links
             .push((root.join("node_modules").join(&name), package));
-        overlay
-            .begin_object()
-            .key("package")
-            .write_string(&name)
-            .key("extensions")
-            .begin_array()
-            .write_string(language.extension)
-            .end_array()
-            .end_object();
     }
-    overlay.end_array().end_object();
     // Beside the project's tsconfig, since TypeScript reads `${configDir}` as the directory of the
     // tsconfig it opens.
     let overlay_path = root.join(OVERLAY);
-    layer.files.insert(overlay_path.clone(), overlay.finish());
+    let overlay = overlay_config(config, languages, None);
+    layer.files.insert(overlay_path.clone(), overlay);
     // What the check reads where it adds nothing to the project, at the path of its tsconfig, so
     // a finding names the same project. A second project in the snapshot costs little; a snapshot
     // of its own costs as much as the first.
@@ -100,9 +84,14 @@ fn root_files(
     let mut session = tsc.checker.session(root)?;
     let opening = Instant::now();
     // One snapshot holds both projects.
-    let mut projects = session
-        .open(&[overlay_path.as_path(), &check_path], &layer)?
-        .into_iter();
+    let mut projects = declared::open(
+        &mut session,
+        &[overlay_path.as_path(), &check_path],
+        &mut layer,
+        &|path| reads_declaration(path, languages),
+        &|files| overlay_config(config, languages, Some(files)),
+    )?
+    .into_iter();
     let open = opening.elapsed();
     let (Some(project), Some(check)) = (projects.next(), projects.next()) else {
         return Err("the checker opened no project".to_owned());
@@ -121,9 +110,12 @@ fn root_files(
     // As svelte-check, a tsconfig with errors is reported instead of its program.
     let (files, base) = if problems.is_empty() {
         let program = session.source_file_names(&project)?;
+        let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
         let files = (program.iter())
             .map(|file| normalized(&root.join(file)))
             .filter(|file| reported(file, languages, own.skip_lib_check))
+            .filter(|file| roots.contains(file.as_path()) || !reads_declaration(file, languages))
+            .filter(|file| !declared::is_source(file))
             .collect();
         (files, own_project(program, &check, languages))
     } else {
@@ -144,6 +136,47 @@ fn root_files(
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(listed);
     Ok(Project { files, problems })
+}
+
+/// The name of the mapper's package of the language at `index`.
+fn mapper_package(index: usize) -> String {
+    format!("rsvelte-project-mapper-{index}")
+}
+
+/// The tsconfig that lists the project of `config` with the files of `languages`; its roots are
+/// `files` where given.
+fn overlay_config(
+    config: &Path,
+    languages: &[MappedLanguage],
+    files: Option<&[PathBuf]>,
+) -> String {
+    let mut w = StructuredDataWriter::new(false);
+    w.begin_object()
+        .key("extends")
+        .write_string(&rsvelte_kernel::source::paths::typescript(config))
+        .key("contentMappers")
+        .begin_array();
+    for (i, language) in languages.iter().enumerate() {
+        w.begin_object()
+            .key("package")
+            .write_string(&mapper_package(i))
+            .key("extensions")
+            .begin_array()
+            .write_string(language.extension)
+            .end_array();
+        if let Some(env) = &language.env {
+            w.key("options").begin_object();
+            write_declared(&mut w, &env.declared);
+            w.end_object();
+        }
+        w.end_object();
+    }
+    w.end_array();
+    if let Some(files) = files {
+        write_files(&mut w, files);
+    }
+    w.end_object();
+    w.finish()
 }
 
 /// What listing a project's files leaves for its check: the checker's process, how long it took
@@ -186,6 +219,7 @@ fn own_project(
         roots: own.root_files.clone(),
         paths: own.paths.clone(),
         untyped: untyped::UntypedJavaScript::None,
+        reports_untyped: false,
         node_resolution: own.node_resolution,
         script_modules: false,
         selected: Selected {
@@ -249,6 +283,14 @@ fn reported(file: &Path, languages: &[MappedLanguage], skip_lib_check: bool) -> 
         Kind::JavaScript => !in_node_modules,
         Kind::Other => true,
     }
+}
+
+/// Whether an import of `file` reads the declaration beside it, so svelte-check loads `file` only
+/// where the tsconfig selects it.
+fn reads_declaration(file: &Path, languages: &[MappedLanguage]) -> bool {
+    (languages.iter())
+        .filter_map(|language| language.env.as_ref())
+        .any(|env| env.reads_declaration(file))
 }
 
 /// The tsconfig the check reads where it adds no file and no option to the tsconfig `config`'s

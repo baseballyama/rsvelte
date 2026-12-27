@@ -173,6 +173,35 @@ fn a_component_of_a_package_reads_through_the_content_mapper() {
     }
 }
 
+/// The same where the project has no component of its own.
+#[test]
+fn a_component_of_a_package_is_found_without_a_component_in_the_project() {
+    for (component, expected) in [
+        (TYPESCRIPT, not_a_string()),
+        (
+            JAVASCRIPT,
+            untyped("dep/Comp.vue", "node_modules/dep/Comp.vue"),
+        ),
+    ] {
+        let project = project(
+            "dep/Comp.vue",
+            "",
+            &[
+                (
+                    "node_modules/dep/package.json",
+                    r#"{"name":"dep","type":"module"}"#,
+                ),
+                ("node_modules/dep/Comp.vue", component),
+            ],
+        );
+        assert_eq!(
+            findings_of_use(&project, &["check"]),
+            expected,
+            "{component}"
+        );
+    }
+}
+
 /// `rsvelte typecheck` checks the components of a project that installs `vue`, with nothing
 /// configuring `vue.check`, and prints vue-tsc's line for an import of a JavaScript one.
 #[test]
@@ -209,4 +238,37 @@ fn typecheck_checks_the_components_of_a_project_that_installs_vue() {
         .native()
     );
     assert_eq!(output.status.code(), Some(1));
+}
+
+/// Without `allowJs` and `noImplicitAny` a JavaScript component outside `include` is `any`, as
+/// vue-tsc reads it.
+#[test]
+fn typecheck_reads_an_unloaded_vue_component_as_any() {
+    let config =
+        crate::typecheck::typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    let project = Project::new(&[
+        ("rsvelte.config.json", &config),
+        (
+            "tsconfig.json",
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"target":"esnext","types":[],"skipLibCheck":true,"noEmit":true,"noImplicitAny":false},
+"include":["src"]}"#,
+        ),
+        (
+            "lib/Comp.vue",
+            "<script setup>\ndefineProps([\"n\"]);\n</script>\n<template>{{ n }}</template>\n",
+        ),
+        (
+            "src/use.ts",
+            "import Comp from \"../lib/Comp.vue\";\nexport const c: string = Comp;\n",
+        ),
+    ]);
+    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+    crate::typecheck::link(
+        NodePackages::locate().package("vue"),
+        project.0.join("node_modules/vue"),
+    );
+    let output = project.rsvelte(&["typecheck"]);
+    let report = format!("{}{}", text(&output.stdout), text(&output.stderr));
+    assert!(!report.contains("error"), "{report}");
 }

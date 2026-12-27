@@ -8,7 +8,7 @@ use rsvelte_markup_emmet::Random;
 use rsvelte_svelte_editor::completion::{self, Completion, Kind};
 use rsvelte_svelte_editor::hover::Contents;
 use rsvelte_svelte_editor::markup::Markup;
-use rsvelte_svelte_editor::{emmet, stylesheet};
+use rsvelte_svelte_editor::{emmet, stylesheet, tags};
 use tower_lsp_server::gen_lsp_types::{
     Command, CompletionItem, CompletionItemKind, CompletionList, CompletionResponse, Documentation,
     InsertTextFormat, MarkupContent, TextDocumentPositionParams, TextEdit,
@@ -42,6 +42,11 @@ impl Svelte {
             let switches = plugins.markup.completions;
             let markup = switches.enable.then(|| Markup::new(component, text));
             let mut items = Vec::new();
+            // The official server lists its Svelte part's completions first.
+            if plugins.svelte.completions.enable {
+                let offered = tags::completions(component, text, offset);
+                items.extend((offered.into_iter()).map(|item| completion_item(&lines, item)));
+            }
             if let Some(markup) = (markup.as_ref()).filter(|_| completes(MARKUP_TRIGGERS)) {
                 let offered = completion::completions(markup, text, offset, markdown);
                 items.extend((offered.into_iter()).map(|item| completion_item(&lines, item)));
@@ -102,6 +107,7 @@ pub(super) fn completion_item(lines: &LineIndex, item: Completion) -> Completion
         Kind::Value => CompletionItemKind::Value,
         Kind::Keyword => CompletionItemKind::Keyword,
         Kind::Snippet => CompletionItemKind::Snippet,
+        Kind::Event => CompletionItemKind::Event,
     };
     let documentation = item.documentation.map(|contents| match contents {
         Contents::Markup { markdown, value } => Documentation::MarkupContent(MarkupContent {
@@ -115,6 +121,7 @@ pub(super) fn completion_item(lines: &LineIndex, item: Completion) -> Completion
         kind: Some(kind),
         documentation,
         sort_text: item.sort_text,
+        preselect: item.preselect.then_some(true),
         filter_text: item.filter_text,
         insert_text_format: Some(if item.snippet {
             InsertTextFormat::Snippet

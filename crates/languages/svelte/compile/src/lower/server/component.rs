@@ -47,7 +47,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             Target::Server,
         );
         // A development build refuses to print the default slot's snippet as a string.
-        let dev = self.dev;
+        let dev = self.development.dev;
         let children = move |callback| {
             if dev {
                 b.runtime("prevent_snippet_stringification", [callback])
@@ -132,7 +132,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     let source = self.javascript.get_expression(target);
                     let assignment = self.rewrite().binding_assignment(
                         source,
-                        false,
+                        crate::lower::script::Held::Proxied,
                         crate::lower::script::Bound::Built,
                     );
                     let setter = vec![b.statement(assignment), set_settled(b, false)];

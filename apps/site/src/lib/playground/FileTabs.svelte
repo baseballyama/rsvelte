@@ -1,18 +1,15 @@
 <script lang="ts">
 	import { ENTRY, nameProblem } from './project.ts';
-	import type { Problem } from './problems.ts';
 
 	let {
 		names,
 		current = $bindable(),
-		problems,
 		oncreate,
 		onrename,
 		onremove,
 	}: {
 		names: string[];
 		current: string;
-		problems: Record<string, Problem[]>;
 		oncreate: (name: string) => void;
 		onrename: (from: string, to: string) => void;
 		onremove: (name: string) => void;
@@ -46,12 +43,6 @@
 	function select(input: HTMLInputElement) {
 		input.focus();
 		input.setSelectionRange(0, input.value.indexOf('.'));
-	}
-
-	function severity(name: string) {
-		const found = problems[name] ?? [];
-		if (found.some((problem) => problem.severity === 'error')) return 'error';
-		return found.length ? 'warning' : undefined;
 	}
 
 	function keydown(event: KeyboardEvent, name: string) {
@@ -113,7 +104,6 @@
 						onkeydown={(event) => keydown(event, name)}
 					>
 						{name}
-						{#if severity(name)}<i class={severity(name)}></i>{/if}
 					</button>
 					{#if name !== ENTRY && name === current}
 						<button
@@ -193,17 +183,6 @@
 		padding: 0 0.9rem;
 		font-size: 0.85rem;
 		white-space: nowrap;
-	}
-
-	i {
-		width: 0.4rem;
-		height: 0.4rem;
-		border-radius: 50%;
-		background: var(--warning);
-
-		&.error {
-			background: var(--error);
-		}
 	}
 
 	svg {

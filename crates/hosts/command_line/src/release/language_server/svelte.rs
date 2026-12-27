@@ -10,7 +10,7 @@ use rsvelte_svelte_editor::folding::{self, FoldingKind};
 use rsvelte_svelte_editor::hover::{self, Contents};
 use rsvelte_svelte_editor::markup::Markup;
 use rsvelte_svelte_editor::stylesheet::hover::Marked;
-use rsvelte_svelte_editor::{stylesheet, symbols};
+use rsvelte_svelte_editor::{stylesheet, symbols, tags};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 use tower_lsp_server::LanguageServer;
 use tower_lsp_server::gen_lsp_types::{
@@ -81,9 +81,11 @@ pub(super) const CAPABILITIES: &[&str] = &[
 
 /// Whether the server answers `method` on the document `uri`: each method on a component, and
 /// completion on a script too, where `SvelteKit`'s exports complete.
-pub(super) fn documents(method: &str, uri: &str) -> bool {
-    super::typescript::components(uri)
-        || (method == "textDocument/completion" && snippets::script(uri).is_some())
+pub(super) fn documents(method: &str, uri: Option<&str>) -> bool {
+    uri.is_none_or(|uri| {
+        super::typescript::components(uri)
+            || (method == "textDocument/completion" && snippets::script(uri).is_some())
+    })
 }
 
 /// Whether an editor that asks for code actions of the kinds `only`, or of any, takes `kind`.
@@ -443,10 +445,17 @@ impl Svelte {
         self.answer(uri, |component, text| {
             let lines = super::convert::lines(text);
             let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            // The official server asks its HTML part first, then its CSS part.
-            let markup = (plugins.markup.hover.enable)
-                .then(|| hover::hover(&Markup::new(component, text), text, offset, markdown))
-                .flatten();
+            // The official server asks its Svelte part first, then its HTML part and its CSS part.
+            let markup = (plugins.svelte.hover.enable)
+                .then(|| tags::hover(component, text, offset))
+                .flatten()
+                .or_else(|| {
+                    (plugins.markup.hover.enable)
+                        .then(|| {
+                            hover::hover(&Markup::new(component, text), text, offset, markdown)
+                        })
+                        .flatten()
+                });
             let (contents, span) = if let Some(found) = markup {
                 (markup_contents(found.contents), found.span)
             } else {

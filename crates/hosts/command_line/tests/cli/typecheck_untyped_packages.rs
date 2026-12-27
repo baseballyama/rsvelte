@@ -310,6 +310,57 @@ fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
     }
 }
 
+/// A script imports a component of a package in a project that has no component of its own. The
+/// expected lines are svelte-check 4.8.2's.
+#[test]
+fn typecheck_finds_a_package_component_in_a_project_without_components() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    for (component, typed) in [
+        (
+            "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n",
+            false,
+        ),
+        (
+            "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n",
+            true,
+        ),
+    ] {
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            (
+                "tsconfig.json",
+                r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[]},"include":["src"]}"#,
+            ),
+            (
+                "src/use.ts",
+                "import C from \"dep/C.svelte\";\nexport const c: string = C;\n",
+            ),
+            (
+                "node_modules/dep/package.json",
+                r#"{"name":"dep","type":"module"}"#,
+            ),
+            ("node_modules/dep/C.svelte", component),
+        ]);
+        let output = project.rsvelte(&["typecheck"]);
+        let line = if typed {
+            "src/use.ts(2,14): error TS2322: Type 'Component<$$ComponentProps, {}, \"\">' is not \
+             assignable to type 'string'."
+                .to_owned()
+        } else {
+            format!(
+                "src/use.ts(1,15): error TS7016: Could not find a declaration file for module \
+                 'dep/C.svelte'. '{}' implicitly has an 'any' type.",
+                typescript(&project.0.join("node_modules/dep/C.svelte"))
+            )
+        };
+        assert_eq!(
+            format!("{}{}", text(&output.stdout), text(&output.stderr)),
+            format!("{line}\n\nFound 1 error in 1 file.\n").native()
+        );
+    }
+}
+
 /// TypeScript never loads the package's JavaScript component, so it never reaches the TypeScript
 /// component only that one imports, which is not checked. svelte-check 4.7.8 reports only the
 /// TS7016.
@@ -401,8 +452,8 @@ fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javasc
 }
 
 /// A package that ships `Icon.svelte.d.ts` beside its JavaScript component: an import that reaches
-/// the declaration is typed, also where the program holds the component, here because the page
-/// imports it by its path. The checker names the modules of both files alike.
+/// either file is typed, and neither is untyped JavaScript. The checker names the modules of both
+/// files alike. svelte-check finds no module where an export names the component itself.
 #[test]
 fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
@@ -430,20 +481,16 @@ fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
         ),
         (
             "node_modules/icons/dist/Icon.svelte.d.ts",
-            "export declare const size: number;\n",
+            "import { SvelteComponent } from \"svelte\";\nexport declare const size: number;\n\
+             export default class Icon extends SvelteComponent<{ size: string }> {}\n",
         ),
     ]);
     let output = project.rsvelte_in("", &["typecheck"]);
-    let component = project.0.join("node_modules/icons/dist/Icon.svelte");
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
-        format!(
-            "src/Page.svelte(3,24): error TS7016: Could not find a declaration file for module \
-             'icons/component'. '{}' implicitly has an 'any' type.\n\
-             src/Page.svelte(4,8): error TS2322: Type 'number' is not assignable to type \
-             'string'.\n\nFound 2 errors in 1 file.\n",
-            typescript(&component)
-        )
-        .native()
+        "src/Page.svelte(4,8): error TS2322: Type 'number' is not assignable to type 'string'.\n\
+         src/Page.svelte(7,15): error TS2322: Type 'number' is not assignable to type \
+         'string'.\n\nFound 2 errors in 1 file.\n"
+            .native()
     );
 }

@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { string } from './html-data.ts';
+import { Packed, rows } from './packed.ts';
 
 interface Entry {
 	name: string;
@@ -42,11 +42,9 @@ const version = (installed: string): string =>
 const optional = (value: number | undefined): string =>
 	value === undefined ? 'None' : `Some(${value})`;
 
-const list = (values: string[]): string => `&[${values.map(string).join(', ')}]`;
-
-const pairs = (record: Record<string, string>): string =>
+const pairs = (packed: Packed, record: Record<string, string>): string =>
 	`&[\n${Object.entries(record)
-		.map(([name, text]) => `    (${string(name)}, ${string(text)}),\n`)
+		.map(([name, text]) => `    (${packed.text(name)}, ${packed.text(text)}),\n`)
 		.join('')}]`;
 
 /** The indices of `entries`, by name, for a binary search. */
@@ -110,6 +108,11 @@ export async function main(): Promise<void> {
 	const describe = (entry: Partial<Entry>, markdown: boolean): string =>
 		getEntryDescription(entry, markdown)?.value ?? '';
 
+	const packed = new Packed();
+	const at = (value: string): string => packed.text(value);
+	// The tables an entry's references, a property's restrictions and its values are runs of.
+	const runs = { references: [] as string[], restrictions: [] as string[], values: [] as string[] };
+	const run = (table: string[], added: string[]): string => packed.run(table, added);
 	const texts: string[] = [];
 	const indices = new Map<string, number>();
 	const text = (value: string): number => {
@@ -129,7 +132,7 @@ export async function main(): Promise<void> {
 		const deprecated = item.status === 'nonstandard' || item.status === 'obsolete';
 		if (!item.description) {
 			if (describe(item, true) !== '') throw new Error(`documentation of ${item.name}`);
-			return `Entry { name: ${string(item.name)}, deprecated: ${deprecated}, warning: None, description: None, baseline: None, syntax: None, references: &[] }`;
+			return `Entry { name: ${at(item.name)}, deprecated: ${deprecated}, warning: None, description: None, baseline: None, syntax: None, references: Run::EMPTY }`;
 		}
 		const status = item.status ? describe({ description: 'x', status: item.status }, false) : '';
 		const warning = status.slice(0, -1);
@@ -163,14 +166,19 @@ export async function main(): Promise<void> {
 			if (joined(markdown) !== describe(item, markdown))
 				throw new Error(`documentation of ${item.name}`);
 		}
-		return `Entry { name: ${string(item.name)}, deprecated: ${deprecated}, warning: ${optional(warning ? text(warning) : undefined)}, description: Some(${text(item.description)}), baseline: ${words === undefined ? 'None' : `Some((${image}, ${text(words)}))`}, syntax: ${optional(item.syntax ? text(item.syntax) : undefined)}, references: &[${references.map((r) => `(${string(r.name)}, ${string(r.url)})`).join(', ')}] }`;
+		return `Entry { name: ${at(item.name)}, deprecated: ${deprecated}, warning: ${optional(warning ? text(warning) : undefined)}, description: Some(${text(item.description)}), baseline: ${words === undefined ? 'None' : `Some((${image}, ${text(words)}))`}, syntax: ${optional(item.syntax ? text(item.syntax) : undefined)}, references: ${run(
+			runs.references,
+			references.map((r) => `(${at(r.name)}, ${at(r.url)})`),
+		)} }`;
 	};
 	const entries = (items: Entry[]): string => items.map((item) => `    ${entry(item)},\n`).join('');
 	const property = (item: Entry): string => {
 		const relevance =
 			typeof item.relevance === 'number' ? Math.min(Math.max(item.relevance, 0), 99) : 50;
-		const values = (item.values ?? []).map(entry).join(', ');
-		return `    Property { entry: ${entry(item)}, relevance: ${relevance}, restrictions: ${list(item.restrictions ?? [])}, values: &[${values}] },\n`;
+		const values = run(runs.values, (item.values ?? []).map(entry));
+		const head = entry(item);
+		const restrictions = run(runs.restrictions, (item.restrictions ?? []).map(at));
+		return `    Property { entry: ${head}, relevance: ${relevance}, restrictions: ${restrictions}, values: ${values} },\n`;
 	};
 	const properties = manager.getProperties();
 	const atRules = manager.getAtDirectives();
@@ -186,20 +194,28 @@ export async function main(): Promise<void> {
 		insertText: string;
 		desc: string;
 	}[];
+	const propertyRows = properties.map(property).join('');
+	const atRuleRows = entries(atRules);
+	const pseudoClassRows = entries(pseudoClasses);
+	const pseudoElementRows = entries(pseudoElements);
+	const textRows = texts.map((t) => `    ${at(t)},\n`).join('');
 	const body = [
-		'use crate::stylesheet::facts::{Entry, Property};\n',
-		`${visible} PROPERTIES: &[Property] = &[\n${properties.map(property).join('')}];\n`,
+		'use rsvelte_kernel::source::packed::{Run, Strings, Text};\n\nuse crate::stylesheet::facts::{Entry, Property};\n',
+		`${visible} PROPERTIES: &[Property] = &[\n${propertyRows}];\n`,
 		`${visible} PROPERTY_ORDER: &[u16] = ${order(properties)};\n`,
-		`${visible} AT_RULES: &[Entry] = &[\n${entries(atRules)}];\n`,
+		`${visible} AT_RULES: &[Entry] = &[\n${atRuleRows}];\n`,
 		`${visible} AT_RULE_ORDER: &[u16] = ${order(atRules)};\n`,
-		`${visible} PSEUDO_CLASSES: &[Entry] = &[\n${entries(pseudoClasses)}];\n`,
-		`${visible} PSEUDO_ELEMENTS: &[Entry] = &[\n${entries(pseudoElements)}];\n`,
+		`${visible} PSEUDO_CLASSES: &[Entry] = &[\n${pseudoClassRows}];\n`,
+		`${visible} PSEUDO_ELEMENTS: &[Entry] = &[\n${pseudoElementRows}];\n`,
 		`${visible} PSEUDO_ELEMENT_ORDER: &[u16] = ${order(pseudoElements)};\n`,
-		`${visible} TEXTS: &[&str] = &[\n${texts.map((t) => `    ${string(t)},\n`).join('')}];\n`,
-		`${visible} BASELINE_IMAGES: &[&str] = &[\n${images.map((t) => `    ${string(t)},\n`).join('')}];\n`,
-		`${visible} COLORS: &[(&str, &str)] = ${pairs(record('colors'))};\n`,
-		`${visible} COLOR_KEYWORDS: &[(&str, &str)] = ${pairs(record('colorKeywords'))};\n`,
-		`${visible} COLOR_FUNCTIONS: &[[&str; 4]] = &[\n${functions.map((f) => `    [${[f.label, f.func, f.insertText, f.desc].map(string).join(', ')}],\n`).join('')}];\n`,
+		`${visible} TEXTS: &[Text] = &[\n${textRows}];\n`,
+		`${visible} VALUES: &[Entry] = &[\n${rows(runs.values)}];\n`,
+		`${visible} REFERENCES: &[(Text, Text)] = &[\n${rows(runs.references)}];\n`,
+		`${visible} RESTRICTIONS: &[Text] = &[\n${rows(runs.restrictions)}];\n`,
+		`${visible} BASELINE_IMAGES: &[Text] = &[\n${images.map((t) => `    ${at(t)},\n`).join('')}];\n`,
+		`${visible} COLORS: &[(Text, Text)] = ${pairs(packed, record('colors'))};\n`,
+		`${visible} COLOR_KEYWORDS: &[(Text, Text)] = ${pairs(packed, record('colorKeywords'))};\n`,
+		`${visible} COLOR_FUNCTIONS: &[[Text; 4]] = &[\n${functions.map((f) => `    [${[f.label, f.func, f.insertText, f.desc].map(at).join(', ')}],\n`).join('')}];\n`,
 		...(
 			[
 				['POSITION_KEYWORDS', 'positionKeywords'],
@@ -213,17 +229,18 @@ export async function main(): Promise<void> {
 				['TIMING_FUNCTIONS', 'transitionTimingFunctions'],
 				['BASIC_SHAPE_FUNCTIONS', 'basicShapeFunctions'],
 			] as const
-		).map(([rust, js]) => `${visible} ${rust}: &[(&str, &str)] = ${pairs(record(js))};\n`),
-		`${visible} LINE_WIDTH_KEYWORDS: &[&str] = ${list(facts.lineWidthKeywords as string[])};\n`,
-		`${visible} UNITS: &[(&str, &[&str])] = &[\n${Object.entries(
+		).map(([rust, js]) => `${visible} ${rust}: &[(Text, Text)] = ${pairs(packed, record(js))};\n`),
+		`${visible} LINE_WIDTH_KEYWORDS: &[Text] = ${packed.texts(facts.lineWidthKeywords as string[])};\n`,
+		`${visible} UNITS: &[(Text, &[Text])] = &[\n${Object.entries(
 			facts.units as Record<string, string[]>,
 		)
-			.map(([name, units]) => `    (${string(name)}, ${list(units)}),\n`)
+			.map(([name, units]) => `    (${at(name)}, ${packed.texts(units)}),\n`)
 			.join('')}];\n`,
-		`${visible} TAG_NAMES: &[&str] = ${list(facts.html5Tags as string[])};\n`,
-		`${visible} SVG_ELEMENTS: &[&str] = ${list(facts.svgElements as string[])};\n`,
-	].join('\n');
+		`${visible} TAG_NAMES: &[Text] = ${packed.texts(facts.html5Tags as string[])};\n`,
+		`${visible} SVG_ELEMENTS: &[Text] = ${packed.texts(facts.svgElements as string[])};\n`,
+	];
+	body.push(packed.strings('pub(crate)'));
 	const directory = path.join(root, 'crates/languages/svelte/editor/src/stylesheet/facts/vendor');
 	mkdirSync(directory, { recursive: true });
-	writeFileSync(path.join(directory, 'data.rs'), header + '\n' + body);
+	writeFileSync(path.join(directory, 'data.rs'), header + '\n' + body.join('\n'));
 }

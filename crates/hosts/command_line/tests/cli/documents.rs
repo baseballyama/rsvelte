@@ -120,6 +120,83 @@ fn compilation_lowers_enums_and_namespaces() {
 }
 
 #[test]
+fn compilation_stops_only_where_typescripts_parser_does() {
+    // TypeScript 6.0.3's transpileModule emits each; only its checker reports their errors.
+    for (source, compiled) in [
+        ("export class any {}", "export class any {}\n"),
+        (
+            "interface string {}\nexport type object = 1;",
+            "export {};\n",
+        ),
+        (
+            "export class C { static public x = 1; }",
+            "export class C {\n\tstatic x = 1;\n}\n",
+        ),
+        (
+            "export class C { declare accessor x = 1; }",
+            "export class C {}\n",
+        ),
+        (
+            "export class C { accessor a = 1; }",
+            "export class C {\n\taccessor a = 1;\n}\n",
+        ),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    let output = task("export class C { m( }", "ts.compile/default");
+    assert_eq!(output.diagnostics[0].code, "parse_error");
+}
+
+#[test]
+fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
+    // oxc recovers each with a member that has no name, which would print text the file lacks.
+    for source in [
+        "1 = 2;",
+        "f() = 1;",
+        "x++ = 1;",
+        "for (1 of []) {}",
+        "[a + 1] = [1];",
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(output.files.is_empty(), "{source}: {:?}", output.files);
+        assert_eq!(output.diagnostics[0].code, "parse_error", "{source}");
+    }
+    // The refusal names the target, not an error before it the emit lets pass.
+    let output = task("class any {}\n1 = 2;", "ts.compile/default");
+    assert_eq!(output.diagnostics[0].span.start_offset, 13);
+}
+
+#[test]
+fn compilation_erases_the_types_of_an_accessor() {
+    // TypeScript 6.0.3's transpileModule output for each.
+    for (source, compiled) in [
+        ("private accessor x = 1;", "accessor x = 1;"),
+        ("accessor x: number;", "accessor x;"),
+        ("accessor x!: number;", "accessor x;"),
+        ("override accessor x = 1;", "accessor x = 1;"),
+        ("public static accessor x = 1;", "static accessor x = 1;"),
+    ] {
+        let output = task(
+            &format!("export class C {{ {source} }}"),
+            "ts.compile/default",
+        );
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        let compiled = format!("export class C {{\n\t{compiled}\n}}\n");
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+}
+
+#[test]
 fn compilation_refuses_types_that_need_runtime_lowering() {
     let output = task(
         "export class Point { constructor(public x: number) {} }",

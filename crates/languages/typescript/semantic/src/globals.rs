@@ -3,6 +3,8 @@
 use oxc_semantic::ReferenceFlags;
 use rustc_hash::FxHashMap;
 
+use crate::vendor::globals;
+
 /// Where a global variable comes from.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Global {
@@ -15,29 +17,21 @@ pub enum Global {
     },
 }
 
-static GLOBALS: &[(&str, Global)] = &include!("vendor/globals.rs");
-
-/// The TypeScript library's names, each with whether it is a value as well as a type.
-static LIBRARY: &[(&str, bool)] = &include!("vendor/typescript_library.rs");
-
 /// The global variable called `name`, if `ESLint` declares one for `ecmaVersion: "latest"` with
 /// `globals.browser`.
 #[must_use]
 pub fn global(name: &str) -> Option<Global> {
-    GLOBALS
-        .binary_search_by(|(row, _)| row.cmp(&name))
-        .ok()
-        .map(|at| GLOBALS[at].1)
+    let found = globals::STRINGS.search(globals::NAMES, name, |row| row.0);
+    found.ok().map(|at| globals::NAMES[at].1)
 }
 
 /// Whether typescript-eslint declares `name` from the TypeScript library a parse without a
 /// program reads (`lib: ['esnext']`): `Some(true)` for a value and a type, `Some(false)` for a
 /// type only.
 fn library(name: &str) -> Option<bool> {
-    LIBRARY
-        .binary_search_by(|(row, _)| row.cmp(&name))
-        .ok()
-        .map(|at| LIBRARY[at].1)
+    use crate::vendor::typescript_library::{NAMES, STRINGS};
+    let found = STRINGS.search(NAMES, name, |row| row.0);
+    found.ok().map(|at| NAMES[at].1)
 }
 
 /// What a configuration or a `/* global */` comment sets a global variable to
@@ -104,10 +98,9 @@ impl Declared {
     #[must_use]
     pub fn browser() -> Self {
         Self::new(
-            GLOBALS
-                .iter()
+            (globals::NAMES.iter())
                 .filter(|(_, global)| matches!(global, Global::Browser { .. }))
-                .map(|&(name, _)| name),
+                .map(|&(name, _)| globals::STRINGS.get(name)),
         )
     }
 

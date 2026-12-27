@@ -69,7 +69,7 @@ struct ServerCompilationContext<'c, 'o> {
     instance_script: bool,
     /// The component's function, which `<svelte:self>` calls.
     component_name: &'c str,
-    dev: bool,
+    development: crate::Development,
     tracker: &'c super::dev::Tracker<'c>,
 }
 
@@ -85,7 +85,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         tag: oxc_ast::ast::Expression<'o>,
         offset: u32,
     ) -> Option<Statement<'o>> {
-        if !self.dev {
+        if !self.development.dev {
             return None;
         }
         let b = self.b;
@@ -97,7 +97,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 
     /// The `$.pop_element()` that closes [`Self::push_element`].
     fn pop_element(&self) -> Option<Statement<'o>> {
-        self.dev
+        self.development
+            .dev
             .then(|| self.b.statement(self.b.runtime("pop_element", [])))
     }
 }
@@ -174,7 +175,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         hoistable: &facts.validated.hoistable,
         instance_script: input.component.instance.is_some(),
         component_name: &component_name,
-        dev: facts.development.dev,
+        development: facts.development,
         tracker,
     };
     let (mut snippets, template) =
