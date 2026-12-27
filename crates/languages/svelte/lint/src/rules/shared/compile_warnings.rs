@@ -270,7 +270,11 @@ fn apply<'a>(
         .filter(|_| stripped.is_none())
         .cloned();
     let first_error = parse_error.or_else(|| {
-        let others = rsvelte_svelte_compile::compile_errors(file.context, compile.runes);
+        let others = rsvelte_svelte_compile::compile_errors(
+            file.context,
+            compile.runes,
+            rsvelte_svelte_compile::Erasure::Svelte,
+        );
         compile
             .first_error_with(component, experimental_async, &others.raised)
             .or(others.after_analysis)
