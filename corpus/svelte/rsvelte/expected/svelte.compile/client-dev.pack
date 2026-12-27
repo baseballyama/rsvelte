@@ -158744,6 +158744,352 @@ x";
 	}
 }
 
+=== 6198 pattern/select-multiple-selection.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Select_multiple_selection[$.FILENAME] = 'pattern/select-multiple-selection.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<select multiple=""><option>a</option></select> <select><option>a</option></select> <select multiple=""><option>a</option></select> <select multiple=""><option>a</option></select> <select multiple=""><option>a</option></select> <input type="checkbox"/> <input type="radio"/> <input/> <select multiple=""><option>a</option></select> <select multiple=""><option>a</option></select> <select multiple=""><option>a</option></select> <select multiple=""><option>a</option></select>`, 1), Select_multiple_selection[$.FILENAME], [
+	[11, 0, [[11, 38]]],
+	[12, 0, [[12, 25]]],
+	[13, 0, [[13, 34]]],
+	[14, 0, [[14, 37]]],
+	[15, 0, [[15, 43]]],
+	[17, 0],
+	[18, 0],
+	[19, 0],
+	[21, 0, [[21, 40]]],
+	[22, 0, [[22, 62]]],
+	[23, 0, [[23, 24]]],
+	[24, 0, [[24, 25]]]
+]);
+
+export default function Select_multiple_selection($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Select_multiple_selection);
+
+	const binding_group = [];
+
+	let many = $.prop($$props, 'many', 3, false),
+		chosen = $.prop($$props, 'chosen', 31, () => $.tag_proxy($.proxy([]), 'chosen'));
+
+	let several = $.tag($.state($.proxy([])), 'several');
+	let one = $.tag($.state($.proxy({ id: 1 })), 'one');
+	let raw = $.tag($.state([]), 'raw');
+	let checked = $.tag($.state($.proxy([])), 'checked');
+	let kind = 'checkbox';
+	let holder = $.tag_proxy($.proxy({ value: [] }), 'holder');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var select = $.first_child(fragment);
+	var option = $.child(select);
+	var option_value = {};
+
+	$.reset(select);
+	$.init_select(select);
+
+	var select_1 = $.sibling(select, 2);
+	var option_1 = $.child(select_1);
+	var option_1_value = {};
+
+	$.reset(select_1);
+	$.init_select(select_1);
+
+	var select_2 = $.sibling(select_1, 2);
+	var option_2 = $.child(select_2);
+	var option_2_value = {};
+
+	$.reset(select_2);
+	$.init_select(select_2);
+
+	var select_3 = $.sibling(select_2, 2);
+	var option_3 = $.child(select_3);
+	var option_3_value = {};
+
+	$.reset(select_3);
+	$.init_select(select_3);
+
+	var select_4 = $.sibling(select_3, 2);
+	var option_4 = $.child(select_4);
+	var option_4_value = {};
+
+	$.reset(select_4);
+	$.validate_binding('bind:value={holder.value}', [], () => holder, () => 'value', 15, 17);
+	$.init_select(select_4);
+
+	var input = $.sibling(select_4, 2);
+
+	$.remove_input_defaults(input);
+
+	var input_value;
+	var input_1 = $.sibling(input, 2);
+
+	$.remove_input_defaults(input_1);
+
+	var input_1_value;
+	var input_2 = $.sibling(input_1, 2);
+
+	$.attribute_effect(input_2, () => ({ ...{ type: kind }, value: $.get(one) }), void 0, void 0, void 0, void 0, true);
+
+	var select_5 = $.sibling(input_2, 2);
+
+	$.template_effect(() => $.set_multiple(select_5, many()));
+
+	var option_5 = $.child(select_5);
+	var option_5_value = {};
+
+	$.reset(select_5);
+
+	var select_5_value;
+
+	$.init_select(select_5);
+
+	var select_6 = $.sibling(select_5, 2);
+
+	$.template_effect(($0) => $.set_multiple(select_6, $0), [() => $.get(several).length > 1 && kind.startsWith('c')]);
+
+	var select_7 = $.sibling(select_6, 2);
+	var select_8 = $.sibling(select_7, 2);
+
+	$.set_multiple(select_8, false);
+
+	$.template_effect(() => {
+		if (option_value !== (option_value = $.get(one))) {
+			option.value = (option.__value = option_value) ?? '';
+		}
+
+		if (option_1_value !== (option_1_value = $.get(one))) {
+			option_1.value = (option_1.__value = option_1_value) ?? '';
+		}
+
+		if (option_2_value !== (option_2_value = $.get(one))) {
+			option_2.value = (option_2.__value = option_2_value) ?? '';
+		}
+
+		if (option_3_value !== (option_3_value = $.get(one))) {
+			option_3.value = (option_3.__value = option_3_value) ?? '';
+		}
+
+		if (option_4_value !== (option_4_value = $.get(one))) {
+			option_4.value = (option_4.__value = option_4_value) ?? '';
+		}
+
+		if (input_value !== (input_value = $.get(one))) {
+			input.value = (input.__value = input_value) ?? '';
+		}
+
+		if (input_1_value !== (input_1_value = $.get(one))) {
+			input_1.value = (input_1.__value = input_1_value) ?? '';
+		}
+
+		if (option_5_value !== (option_5_value = $.get(one))) {
+			option_5.value = (option_5.__value = option_5_value) ?? '';
+		}
+
+		if (select_5_value !== (select_5_value = $.get(several))) {
+			(
+				select_5.value = (select_5.__value = select_5_value) ?? '',
+				$.select_option(select_5, select_5_value)
+			);
+		}
+	});
+
+	$.bind_select_value(
+		select,
+		function get() {
+			return $.get(several);
+		},
+		function set($$value) {
+			$.set(several, select.multiple ? $.proxy_selection($.get(several), $$value) : $$value);
+		}
+	);
+
+	$.bind_select_value(
+		select_1,
+		function get() {
+			return $.get(one);
+		},
+		function set($$value) {
+			$.set(one, select_1.multiple ? $.proxy_selection($.get(one), $$value) : $$value);
+		}
+	);
+
+	$.bind_select_value(
+		select_2,
+		function get() {
+			return $.get(raw);
+		},
+		function set($$value) {
+			$.set(raw, $$value);
+		}
+	);
+
+	$.bind_select_value(
+		select_3,
+		function get() {
+			return chosen();
+		},
+		function set($$value) {
+			chosen($$value);
+		}
+	);
+
+	$.bind_select_value(
+		select_4,
+		function get() {
+			return holder.value;
+		},
+		function set($$value) {
+			holder.value = $$value;
+		}
+	);
+
+	$.bind_group(
+		binding_group,
+		[],
+		input,
+		() => {
+			$.get(one);
+
+			return $.get(checked);
+		},
+		function set($$value) {
+			$.set(checked, input.type === 'checkbox' ? $.proxy_selection($.get(checked), $$value) : $$value);
+		}
+	);
+
+	$.bind_group(
+		binding_group,
+		[],
+		input_1,
+		() => {
+			$.get(one);
+
+			return $.get(checked);
+		},
+		function set($$value) {
+			$.set(checked, input_1.type === 'checkbox' ? $.proxy_selection($.get(checked), $$value) : $$value);
+		}
+	);
+
+	$.bind_group(
+		binding_group,
+		[],
+		input_2,
+		() => {
+			$.get(one);
+
+			return $.get(checked);
+		},
+		function set($$value) {
+			$.set(checked, input_2.type === 'checkbox' ? $.proxy_selection($.get(checked), $$value) : $$value);
+		}
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2552 pattern/select-spread-multiple.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Select_spread_multiple[$.FILENAME] = 'pattern/select-spread-multiple.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'options',
+	'value',
+	'children'
+]);
+
+var root = $.add_locations($.from_html(`<option> </option>`), Select_spread_multiple[$.FILENAME], [[7, 2]]);
+var root_1 = $.add_locations($.from_html(`<select multiple=""></select> <select multiple=""></select> <svg><select></select></svg> <optgroup><!></optgroup>`, 1), Select_spread_multiple[$.FILENAME], [[5, 0], [11, 0], [13, 0, [[13, 5]]], [15, 0]]);
+
+export default function Select_spread_multiple($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Select_spread_multiple);
+
+	let value = $.prop($$props, 'value', 15),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var select = $.first_child(fragment);
+
+	$.attribute_effect(select, () => ({ ...rest }));
+
+	$.add_svelte_meta(
+		() => $.each(select, 20, () => $$props.options, (option) => option, ($$anchor, option) => {
+			var option_1 = root();
+			var text = $.only_child(option_1, true);
+			var option_1_value = {};
+
+			$.template_effect(() => {
+				$.set_text(text, option);
+
+				if (option_1_value !== (option_1_value = option)) {
+					option_1.value = (option_1.__value = option_1_value) ?? '';
+				}
+			});
+
+			root.hydrate_assign_locations(option_1);
+			$.append($$anchor, option_1);
+		}),
+		'each',
+		Select_spread_multiple,
+		6,
+		1
+	);
+
+	$.reset(select);
+
+	var select_1 = $.sibling(select, 2);
+
+	$.attribute_effect(select_1, () => ({ ...rest, multiple: false, class: 'narrow' }));
+
+	var svg = $.sibling(select_1, 2);
+	var select_2 = $.child(svg);
+
+	$.attribute_effect(select_2, () => ({ ...rest }));
+	$.reset(svg);
+
+	var optgroup = $.sibling(svg, 2);
+
+	$.attribute_effect(optgroup, () => ({ ...rest }));
+
+	$.customizable_select(optgroup, () => {
+		var anchor = $.child(optgroup);
+		var fragment_1 = $.comment();
+		var node = $.first_child(fragment_1);
+
+		$.add_svelte_meta(() => $.snippet(node, () => $$props.children ?? $.noop), 'render', Select_spread_multiple, 16, 1, { snippetName: 'children' });
+		$.append(anchor, fragment_1);
+	});
+
+	$.bind_select_value(
+		select,
+		function get() {
+			return value();
+		},
+		function set($$value) {
+			value($$value);
+		}
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
 === 697 pattern/self-closing-block-in-a-string.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

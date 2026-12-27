@@ -29,6 +29,6 @@ export default function Select_multiple($$anchor) {
 	var p = $.sibling(select, 2);
 	var text_1 = $.only_child(p, true);
 	$.template_effect(($0) => $.set_text(text_1, $0), [() => $.get(flavours).join(", ")]);
-	$.bind_select_value(select, () => $.get(flavours), ($$value) => $.set(flavours, $$value));
+	$.bind_select_value(select, () => $.get(flavours), ($$value) => $.set(flavours, select.multiple ? $.proxy_selection($.get(flavours), $$value) : $$value));
 	$.append($$anchor, fragment);
 }

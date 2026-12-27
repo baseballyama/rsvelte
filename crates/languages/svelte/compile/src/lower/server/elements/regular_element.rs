@@ -10,7 +10,7 @@ use rsvelte_svelte_syntax::parse::is_void;
 use crate::lower::attributes::lowercase;
 use crate::lower::server::special::Hoisted;
 use crate::lower::server::template::Template;
-use crate::lower::server::{R, ServerCompilationContext};
+use crate::lower::server::{EMPTY_COMMENT, R, ServerCompilationContext};
 
 impl<'o> ServerCompilationContext<'_, 'o> {
     /// Upstream `RegularElement` + `build_element_attributes` (server, no spread).
@@ -141,7 +141,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             if matches!(tag, "optgroup" | "select")
                 && compiler_syntax_tree.is_customizable_select(el, self.source_text)
             {
-                template.text("<!>");
+                template.text(EMPTY_COMMENT);
             }
         }
         if !void {

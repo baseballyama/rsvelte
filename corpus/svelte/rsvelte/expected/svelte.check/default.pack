@@ -11919,6 +11919,12 @@
 === 3 pattern/select-dynamic-multiple-size-binding.svelte	json
 []
 
+=== 3 pattern/select-multiple-selection.svelte	json
+[]
+
+=== 3 pattern/select-spread-multiple.svelte	json
+[]
+
 === 3 pattern/self-closing-block-in-a-string.svelte	json
 []
 

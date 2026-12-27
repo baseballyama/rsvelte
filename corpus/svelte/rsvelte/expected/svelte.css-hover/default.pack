@@ -9877,6 +9877,10 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/select-dynamic-multiple-size-binding.svelte	hover.txt
 
+=== 0 pattern/select-multiple-selection.svelte	hover.txt
+
+=== 0 pattern/select-spread-multiple.svelte	hover.txt
+
 === 0 pattern/self-closing-block-in-a-string.svelte	hover.txt
 
 === 53 pattern/self-closing-script-lang-ts.svelte	error.txt

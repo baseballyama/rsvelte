@@ -5753,6 +5753,10 @@
 []
 === 2 pattern/select-dynamic-multiple-size-binding.svelte	symbols.json
 []
+=== 2 pattern/select-multiple-selection.svelte	symbols.json
+[]
+=== 2 pattern/select-spread-multiple.svelte	symbols.json
+[]
 === 2 pattern/self-closing-block-in-a-string.svelte	symbols.json
 []
 === 2 pattern/self-closing-script-lang-ts.svelte	symbols.json

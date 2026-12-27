@@ -134619,6 +134619,191 @@ export default Script_directive_escapes;
 	}
 }
 
+=== 3933 pattern/select-multiple-selection.svelte	js
+Select_multiple_selection[$.FILENAME] = 'pattern/select-multiple-selection.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Select_multiple_selection($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { many = false, chosen = [] } = $$props;
+			let several = [];
+			let one = { id: 1 };
+			let raw = [];
+			let checked = [];
+			let kind = 'checkbox';
+			let holder = { value: [] };
+
+			$$renderer.select({ multiple: true, value: several }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 11, 38);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` `);
+
+			$$renderer.select({ value: one }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 12, 25);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` `);
+
+			$$renderer.select({ multiple: true, value: raw }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 13, 34);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` `);
+
+			$$renderer.select({ multiple: true, value: chosen }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 14, 37);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` `);
+
+			$$renderer.select({ multiple: true, value: holder.value }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 15, 43);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` <input type="checkbox"${$.attr('value', one)}${$.attr('checked', (checked ?? []).includes(one), true)}/>`);
+			$.push_element($$renderer, 'input', 17, 0);
+			$.pop_element();
+			$$renderer.push(` <input type="radio"${$.attr('value', one)}${$.attr('checked', checked === one, true)}/>`);
+			$.push_element($$renderer, 'input', 18, 0);
+			$.pop_element();
+			$$renderer.push(` <input${$.attributes({ ...{ type: kind }, value: one, checked: checked === one }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 19, 0);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			$$renderer.select({ multiple: many, value: several }, ($$renderer) => {
+				$$renderer.option({ value: one }, ($$renderer) => {
+					$.push_element($$renderer, 'option', 21, 40);
+					$$renderer.push(`a`);
+					$.pop_element();
+				});
+			});
+
+			$$renderer.push(` <select${$.attr('multiple', several.length > 1 && kind.startsWith('c'), true)}>`);
+			$.push_element($$renderer, 'select', 22, 0);
+
+			$$renderer.option({}, ($$renderer) => {
+				$.push_element($$renderer, 'option', 22, 62);
+				$$renderer.push(`a`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`</select>`);
+			$.pop_element();
+			$$renderer.push(` <select${$.attr('multiple', true, true)}>`);
+			$.push_element($$renderer, 'select', 23, 0);
+
+			$$renderer.option({}, ($$renderer) => {
+				$.push_element($$renderer, 'option', 23, 24);
+				$$renderer.push(`a`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`</select>`);
+			$.pop_element();
+			$$renderer.push(` <select${$.attr('multiple', false, true)}>`);
+			$.push_element($$renderer, 'select', 24, 0);
+
+			$$renderer.option({}, ($$renderer) => {
+				$.push_element($$renderer, 'option', 24, 25);
+				$$renderer.push(`a`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`</select>`);
+			$.pop_element();
+			$.bind_props($$props, { chosen });
+		},
+		Select_multiple_selection
+	);
+}
+
+Select_multiple_selection.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Select_multiple_selection;
+=== 1721 pattern/select-spread-multiple.svelte	js
+Select_spread_multiple[$.FILENAME] = 'pattern/select-spread-multiple.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Select_spread_multiple($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				options,
+				value = void 0,
+				children,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			$$renderer.select({ ...rest, value }, ($$renderer) => {
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(options);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let option = each_array[$$index];
+
+					$$renderer.option({ value: option }, ($$renderer) => {
+						$.push_element($$renderer, 'option', 7, 2);
+						$$renderer.push(`${$.escape(option)}`);
+						$.pop_element();
+					});
+				}
+
+				$$renderer.push(`<!--]-->`);
+			});
+
+			$$renderer.push(` `);
+			$$renderer.select({ ...rest, multiple: false, class: 'narrow' }, ($$renderer) => {});
+			$$renderer.push(` <svg>`);
+			$.push_element($$renderer, 'svg', 13, 0);
+			$$renderer.select({ ...rest }, ($$renderer) => {});
+			$$renderer.push(`</svg>`);
+			$.pop_element();
+			$$renderer.push(` <optgroup${$.attributes({ ...rest })}>`);
+			$.push_element($$renderer, 'optgroup', 15, 0);
+			$.validate_snippet(children, true)?.($$renderer);
+			$$renderer.push(`<!----><!----></optgroup>`);
+			$.pop_element();
+			$.bind_props($$props, { value });
+		},
+		Select_spread_multiple
+	);
+}
+
+Select_spread_multiple.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Select_spread_multiple;
 === 737 pattern/self-closing-block-in-a-string.svelte	js
 Self_closing_block_in_a_string[$.FILENAME] = 'pattern/self-closing-block-in-a-string.svelte';
 

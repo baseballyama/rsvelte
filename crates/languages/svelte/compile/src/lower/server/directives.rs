@@ -1,4 +1,4 @@
-use oxc_ast::ast::{BinaryOperator, Expression};
+use oxc_ast::ast::{BinaryOperator, Expression, LogicalOperator};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Attribute, AttributeValue, CompilerNodeIdentifier, Part,
 };
@@ -68,7 +68,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         );
         let target = self.expression(e);
         Some(if checkbox {
-            b.call(b.member(target, "includes"), [value])
+            let chosen = b.logical(target, LogicalOperator::Coalesce, b.array([]));
+            b.call(b.member(chosen, "includes"), [value])
         } else {
             b.binary(target, BinaryOperator::StrictEquality, value)
         })

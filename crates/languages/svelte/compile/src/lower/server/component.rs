@@ -132,7 +132,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     let source = self.javascript.get_expression(target);
                     let assignment = self.rewrite().binding_assignment(
                         source,
-                        false,
+                        crate::lower::script::Held::Proxied,
                         crate::lower::script::Bound::Built,
                     );
                     let setter = vec![b.statement(assignment), set_settled(b, false)];

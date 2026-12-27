@@ -15,7 +15,7 @@ use rustc_hash::FxHashSet;
 
 use super::ClientCompilationContext;
 use crate::lower::builder::Runtime;
-use crate::lower::script::{Bound, Exempt, Read, ScriptRewrite};
+use crate::lower::script::{Bound, Exempt, Held, Read, ScriptRewrite};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `validate_binding`: a development build checks that a binding to a member writes
@@ -84,7 +84,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn binding_accessors(
         &self,
         expression: ExpressionIdentifier,
-        primitive: bool,
+        held: Held<'_>,
     ) -> (Expression<'o>, Expression<'o>) {
         if let Expression::SequenceExpression(s) = self
             .javascript
@@ -110,7 +110,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             b.thunk(value)
         };
-        let set = self.binding_setter(expression, primitive);
+        let set = self.binding_setter(expression, held);
         (get, set)
     }
 
@@ -168,9 +168,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         // Upstream visits the getter and the setter as the directive's own children.
         let get = rewrite.callbacks(getter, exempt);
+        let held = if element { Held::Given } else { Held::Proxied };
         let set = match setter {
             Some(set) => rewrite.callbacks(set, exempt),
-            None => rewrite.binding_assignment(source, element, bound),
+            None => rewrite.binding_assignment(source, held, bound),
         };
         let parameter = |name| b.parameter(b.binding(name));
         let get = match get {
@@ -207,7 +208,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn binding_setter(
         &self,
         expression: ExpressionIdentifier,
-        primitive: bool,
+        held: Held<'_>,
     ) -> Expression<'o> {
         if let Expression::SequenceExpression(s) = self
             .javascript
@@ -218,7 +219,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return self.callback(set, Exempt::BINDING);
         }
         let b = self.b;
-        let assignment = self.binding_assignment(expression, primitive, Bound::Directive);
+        let assignment = self.binding_assignment(expression, held, Bound::Directive);
         if self.development.dev {
             let body = [b.statement(assignment)];
             return b.function_expression(Some("set"), b.parameters(["$$value"]), body, false);
@@ -230,14 +231,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn binding_assignment(
         &self,
         expression: ExpressionIdentifier,
-        primitive: bool,
+        held: Held<'_>,
         bound: Bound,
     ) -> Expression<'o> {
         let source = self
             .javascript
             .get_expression(expression)
             .get_inner_expression();
-        self.rewriter().binding_assignment(source, primitive, bound)
+        self.rewriter().binding_assignment(source, held, bound)
     }
 }
 
