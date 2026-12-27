@@ -65,9 +65,12 @@ export function compiler(binding, installed) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compile(source, options = {}) {
-			const css = taken(options, COMPONENT);
+			const css = typed('css', 'string', taken(options, COMPONENT));
 			const filename = relative(options);
-			const { generate, dev, hmr, preserveWhitespace } = options;
+			const generate = typed('generate', 'string', options.generate);
+			const dev = typed('dev', 'boolean', options.dev);
+			const hmr = typed('hmr', 'boolean', options.hmr);
+			const preserveWhitespace = typed('preserveWhitespace', 'boolean', options.preserveWhitespace);
 			return result(
 				source,
 				filename,
@@ -85,11 +88,13 @@ export function compiler(binding, installed) {
 			delete module.runes;
 			taken(module, MODULE);
 			const filename = relative(options);
+			const generate = typed('generate', 'string', options.generate);
+			const dev = typed('dev', 'boolean', options.dev);
 			return result(
 				source,
 				filename,
 				options,
-				binding.compileModule(source, filename, options.generate, options.dev),
+				binding.compileModule(source, filename, generate, dev),
 			);
 		},
 		/**
@@ -133,6 +138,19 @@ function taken(options, names) {
 	if (options.generate === false)
 		throw new Error('rsvelte/compiler does not take `generate: false` yet');
 	return typeof options.css === 'function' ? options.css(asking) : options.css;
+}
+
+/**
+ * An option's value; throws unless it has the type the binding takes, whose own error could not
+ * name the option.
+ * @param {string} name
+ * @param {'boolean' | 'string'} type
+ * @param {unknown} value
+ */
+function typed(name, type, value) {
+	if (value !== undefined && value !== null && typeof value !== type)
+		throw new Error(`rsvelte/compiler takes \`${name}\` only as a ${type}`);
+	return value;
 }
 
 /**
