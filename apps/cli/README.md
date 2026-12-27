@@ -155,9 +155,10 @@ TypeScript and JavaScript files too, where an imported component has its props' 
 the exports of a SvelteKit route file have the types `typecheck` gives them. Use it in an editor
 that runs no other TypeScript server. The checker reads the editor's TypeScript
 settings. A code lens that counts places runs the command the editor names in the initialization
-option `codeLensShowLocationsCommandName`. It folds the markup
-of components, lists its elements as symbols and shows the documentation of its elements,
-attributes and character references, as the official Svelte language server does. It serves the
+option `codeLensShowLocationsCommandName`. The symbols of a component
+are its elements and the names its scripts declare. The server folds the markup and shows the
+documentation of its elements, attributes and character references, as the official Svelte
+language server does. It serves the
 snippets of the official Svelte extension: code actions that surround markup with a block, and
 completions of SvelteKit's exports in JavaScript and TypeScript files. It expands Emmet
 abbreviations such as `ul>li*3` in markup and `m10` in style sheets, as the editor's `emmet`

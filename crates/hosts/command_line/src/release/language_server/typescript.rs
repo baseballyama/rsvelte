@@ -60,6 +60,8 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/prepareCallHierarchy",
     "callHierarchy/incomingCalls",
     "callHierarchy/outgoingCalls",
+    "textDocument/documentSymbol",
+    "workspace/symbol",
     "textDocument/codeLens",
     "codeLens/resolve",
     component_references::METHOD,
@@ -81,6 +83,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "semanticTokensProvider",
     "callHierarchyProvider",
     "codeLensProvider",
+    "workspaceSymbolProvider",
 ];
 
 /// The requests of the checker that the editor answers, beside those for its settings.
