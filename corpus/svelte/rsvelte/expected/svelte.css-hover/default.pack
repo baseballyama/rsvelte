@@ -9867,6 +9867,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	hover.txt
 
+=== 0 pattern/module-script-export-of-erased-type.svelte	hover.txt
+
 === 0 pattern/nested-derived-shadows-prop.svelte	hover.txt
 
 === 0 pattern/optional-chain-type-boundary.svelte	hover.txt

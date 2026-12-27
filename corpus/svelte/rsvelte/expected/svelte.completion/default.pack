@@ -34042,6 +34042,13 @@ https://svelte.dev/e/js_parse_error
 3:1 131 0 2571546be672ca85
 3:11 127 0 98745b705adfd7dd
 
+=== 135 pattern/module-script-export-of-erased-type.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:15 259 0 14eb8f02ee7308f9
+0:21 0 0 e3b0c44298fc1c14
+3:2 127 0 b33a8b9185ae0ff7
+
 === 140 pattern/nested-derived-shadows-prop.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 18:2 127 0 1287dc593605e7ab

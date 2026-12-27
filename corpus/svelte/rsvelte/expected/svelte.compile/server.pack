@@ -82537,6 +82537,22 @@ import * as $ from 'svelte/internal/server';
 export default function Two_adjacent_root($$renderer) {
 	$$renderer.push(`<header>h</header>  <button>b</button>`);
 }
+=== 229 pattern/module-script-export-of-erased-type.svelte	error.json
+{
+	"code": "export_undefined",
+	"message": "`Q` is not defined\nhttps://svelte.dev/e/export_undefined",
+	"start": {
+		"line": 3,
+		"column": 10,
+		"character": 52
+	},
+	"end": {
+		"line": 3,
+		"column": 11,
+		"character": 53
+	}
+}
+
 === 538 pattern/nested-derived-shadows-prop.svelte	js
 import * as $ from 'svelte/internal/server';
 
