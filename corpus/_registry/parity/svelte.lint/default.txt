@@ -1,4 +1,4 @@
-# svelte.lint/default: 41270 match
+# svelte.lint/default: 41275 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -624,7 +624,6 @@ svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3220-assign-rvalue-member.svelte	js-equivalent
 svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	js-equivalent
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	mismatch
-svelte/rsvelte/pattern/module-type-keyword-declaration-names.svelte.ts	refused
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
 svelte/rsvelte/pattern/script-top-level-return-ts.svelte	js-equivalent
 svelte/rsvelte/pattern/script-top-level-return.svelte	js-equivalent
@@ -689,7 +688,6 @@ svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAccessor.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	mismatch
-svelte/typescript/classes/classDeclarations/classWithPredefinedTypesAsNames.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
 svelte/typescript/classes/classStaticBlock/classStaticBlock7.svelte.ts	refused
 svelte/typescript/classes/members/privateNames/privateNameEnum.svelte.ts	refused
@@ -748,7 +746,6 @@ svelte/typescript/parser/ecmascript5/Accessors/parserAccessors10.svelte.ts	refus
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration24.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedPropertyName6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration3.svelte.ts	mismatch
@@ -776,7 +773,6 @@ svelte/typescript/parser/ecmascript5/IndexSignatures/parserIndexSignature6.svelt
 svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration3.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration6.svelte.ts	refused
-svelte/typescript/parser/ecmascript5/InterfaceDeclarations/parserInterfaceDeclaration8.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration10.svelte.ts	mismatch
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration12.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration16.svelte.ts	refused
@@ -817,7 +813,6 @@ svelte/typescript/types/objectTypeLiteral/callSignatures/constructSignatureWithA
 svelte/typescript/types/objectTypeLiteral/callSignatures/restParametersOfNonArrayTypes.svelte.ts	refused
 svelte/typescript/types/objectTypeLiteral/methodSignatures/objectTypesWithOptionalProperties.svelte.ts	mismatch
 svelte/typescript/types/rest/objectRestPropertyMustBeLast.svelte.ts	refused
-svelte/typescript/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName.svelte.ts	refused
 svelte/typescript/types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	refused
 svelte/typescript/types/tuple/named/namedTupleMembersErrors.svelte.ts	refused
 svelte/typescript/types/tuple/readonlyArraysAndTuples.svelte.ts	refused

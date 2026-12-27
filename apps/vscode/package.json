@@ -398,6 +398,20 @@
 					"scope": "resource",
 					"description": "Complete blocks, tags such as {@html}, and event modifiers."
 				},
+				"svelte.plugin.svelte.defaultScriptLanguage": {
+					"type": "string",
+					"enum": [
+						"none",
+						"ts"
+					],
+					"enumDescriptions": [
+						"JavaScript, as <script>",
+						"TypeScript, as <script lang=\"ts\">"
+					],
+					"default": "none",
+					"scope": "resource",
+					"description": "The language of the script that an import adds to a component without one."
+				},
 				"svelte.plugin.svelte.format.enable": {
 					"type": "boolean",
 					"default": true,

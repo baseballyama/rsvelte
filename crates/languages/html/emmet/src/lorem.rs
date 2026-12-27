@@ -1,5 +1,7 @@
 //! Filler text, such as `lorem`, `lorem10` and `loremru5-10`.
 
+use rsvelte_kernel::source::packed::Text;
+
 use crate::vendor::data;
 
 /// How many words a text has at most.
@@ -33,8 +35,8 @@ impl Random {
 /// How much filler text an element's name asks for.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Filler {
-    common: &'static [&'static str],
-    words: &'static [&'static str],
+    common: &'static [Text],
+    words: &'static [Text],
     least: usize,
     most: usize,
 }
@@ -79,19 +81,19 @@ impl Filler {
         if first {
             let words = &self.common[..count.min(self.common.len())];
             written = words.len();
-            sentences.push(sentence(words, Some('.'), random));
+            sentences.push(sentence(data::STRINGS.iter(words), Some('.'), random));
         }
         while written < count {
             let length = random.between(2, 30).min(count - written);
             let mut words: Vec<&str> = Vec::new();
             while words.len() < length {
-                let word = self.words[random.between(0, self.words.len())];
+                let word = data::STRINGS.get(self.words[random.between(0, self.words.len())]);
                 if !words.contains(&word) {
                     words.push(word);
                 }
             }
             written += length;
-            sentences.push(sentence(&words, None, random));
+            sentences.push(sentence(words.iter().copied(), None, random));
         }
         sentences.join(" ")
     }
@@ -103,7 +105,11 @@ fn words_of(digits: &str) -> Option<usize> {
 }
 
 /// `words` with commas after some of them, a capital first and `end` or one of the usual ends last.
-fn sentence(words: &[&str], end: Option<char>, random: &mut Random) -> String {
+fn sentence<'w>(
+    words: impl ExactSizeIterator<Item = &'w str>,
+    end: Option<char>,
+    random: &mut Random,
+) -> String {
     let mut commas = vec![false; words.len()];
     if words.len() > 1 {
         let count = match words.len() {
@@ -116,7 +122,7 @@ fn sentence(words: &[&str], end: Option<char>, random: &mut Random) -> String {
         }
     }
     let mut out = String::new();
-    for (index, (word, comma)) in words.iter().zip(commas).enumerate() {
+    for (index, (word, comma)) in words.zip(commas).enumerate() {
         if index == 0 {
             let mut letters = word.chars();
             out.extend(letters.next().into_iter().flat_map(char::to_uppercase));

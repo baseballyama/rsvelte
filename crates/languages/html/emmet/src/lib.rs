@@ -16,6 +16,8 @@ mod suggest;
 mod tokens;
 mod unroll;
 mod vendor {
+    // Printed by `oracle.ts emmet-data`, one row a line.
+    #[rustfmt::skip]
     pub(crate) mod data;
 }
 

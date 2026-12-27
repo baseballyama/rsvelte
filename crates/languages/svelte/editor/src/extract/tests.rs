@@ -10,6 +10,7 @@ fn extracted(text: &str, selected: &str, path: &str) -> Option<Extraction> {
         Path::new("/app/src/routes"),
         Span::new(start, start + selected.len() as u32),
         path,
+        "<script lang=\"ts\">",
     )
 }
 
@@ -54,7 +55,11 @@ fn a_component_without_a_script_gets_one_for_the_import() {
         extraction.import,
         (
             0,
-            "<script>\n\n  import NewComponent from './NewComponent.svelte';\n</script>".to_owned()
+            concat!(
+                "<script lang=\"ts\">\n\n",
+                "  import NewComponent from './NewComponent.svelte';\n</script>"
+            )
+            .to_owned()
         )
     );
     assert_eq!(extraction.text, "<p>a</p>\n\n");
