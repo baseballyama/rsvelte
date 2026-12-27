@@ -11,6 +11,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 input.file_name,
                 input.content,
                 input.untyped,
+                input.header,
                 output,
             );
         }

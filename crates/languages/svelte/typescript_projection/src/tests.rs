@@ -250,6 +250,7 @@ fn a_style_sheet_error_does_not_stop_the_content_mapper() {
         "/p/App.svelte",
         "<script>let a = 1;</script><style>a { b: c; </style>",
         false,
+        "",
         &mut output,
     );
     let output = output.finish();

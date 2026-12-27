@@ -1,4 +1,5 @@
 use std::collections::{HashMap, HashSet};
+use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
@@ -15,12 +16,17 @@ struct Options {
     /// beside them.
     #[serde(default)]
     declared: Vec<String>,
+    /// The declaration files that each projection outside the store reads its helpers from.
+    #[serde(default)]
+    references: Vec<String>,
 }
 
 /// What the options of a project name.
 struct Named {
     store: Option<Store>,
     declared: Vec<String>,
+    /// The `references`, as a projection names them.
+    header: String,
 }
 
 impl Named {
@@ -30,9 +36,14 @@ impl Named {
             let bytes = std::fs::read(&path).map_err(|e| format!("{path}: {e}"))?;
             serde_json::from_slice(&bytes).map_err(|e| e.to_string())
         };
+        let mut header = String::new();
+        for path in &options.references {
+            writeln!(header, "/// <reference path=\"{path}\" />").map_err(|e| e.to_string())?;
+        }
         Ok(Self {
             store: options.projections.map(read).transpose()?,
             declared: options.declared,
+            header,
         })
     }
 
@@ -96,9 +107,13 @@ pub fn serve_precomputed_or(
                 write_exports(&declaration, output);
                 return Ok(());
             }
-            let untyped =
-                (named.store.as_ref()).is_some_and(|store| store.untyped.contains(input.file_name));
-            return missing(crate::Input { untyped, ..input }, output);
+            let input = crate::Input {
+                untyped: (named.store.as_ref())
+                    .is_some_and(|store| store.untyped.contains(input.file_name)),
+                header: &named.header,
+                ..input
+            };
+            return missing(input, output);
         };
         if projection.source != input.content {
             return Err("projection source does not match the native input".into());
