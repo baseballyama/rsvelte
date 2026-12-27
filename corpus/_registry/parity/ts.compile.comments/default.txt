@@ -863,7 +863,7 @@ svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	ski
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	skipped
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
-svelte/rsvelte/pattern/module-enum-namespace-comments.svelte.ts	mismatch
+svelte/rsvelte/pattern/module-enum-namespace-comments.svelte.ts	missing
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
 svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	skipped
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	skipped
