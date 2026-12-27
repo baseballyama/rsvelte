@@ -19,9 +19,10 @@ pub(crate) struct BaseProject {
     pub(super) roots: Vec<PathBuf>,
     /// `compilerOptions.paths`, which the overlay's own `paths` would otherwise replace.
     pub(super) paths: Vec<(String, Vec<PathBuf>)>,
-    /// Which imports of JavaScript the options make untyped. Without a tsconfig,
-    /// `noImplicitAny` is off and such an import stays quiet.
+    /// Which imports of JavaScript the options make untyped.
     pub(super) untyped: UntypedJavaScript,
+    /// Whether an untyped import is an error, as `noImplicitAny` says.
+    pub(super) reports_untyped: bool,
     /// Whether modules resolve as `node16` or `nodenext` do.
     pub(super) node_resolution: bool,
     /// Whether the file layer holds a declaration of a script module, such as `x.d.svelte.ts`.
@@ -62,15 +63,15 @@ pub(super) fn base_project(
     let mut projects =
         declared::open(session, &configs, layer, &declared, &with_files)?.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
-    let untyped = match projects.next() {
+    let (untyped, reports_untyped) = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,
-        None => UntypedJavaScript::None,
+        None => (UntypedJavaScript::None, false),
     };
     let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
     let mut selected = selection::selected(session, &project, ask)?;
     let packaged = untyped::packaged(req, &selected.reached, javascript);
     // The probe is opened only where a JavaScript file may be imported.
-    let untyped = if probe.is_none() && !packaged.is_empty() {
+    let (untyped, reports_untyped) = if probe.is_none() && !packaged.is_empty() {
         let probe = untyped::probe(root, overlay, base);
         let config = probe[5].0.clone();
         layer.files.extend(probe);
@@ -80,7 +81,7 @@ pub(super) fn base_project(
         session.release(probe.snapshot)?;
         untyped
     } else {
-        untyped
+        (untyped, reports_untyped)
     };
     // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
     // it, as the probe says.
@@ -107,6 +108,7 @@ pub(super) fn base_project(
         roots: project.root_files,
         paths: project.paths,
         untyped,
+        reports_untyped,
         node_resolution: project.node_resolution,
         script_modules: false,
         selected,
