@@ -1,5 +1,7 @@
 use std::path::Path;
 
+use oxc_ast::ast::{BindingIdentifier, IdentifierName, IdentifierReference};
+use oxc_ast_visit::Visit;
 use oxc_span::SourceType;
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
 use rsvelte_kernel::computation::plugins::Plugin;
@@ -75,7 +77,32 @@ impl Artifact for ParsedForEmit {
                 .program(whole, source_type)
                 .map_err(Diagnostic::from)
         })?;
+        // A recovery that left a name it could not read prints text the file never held.
+        let mut placeholder = Placeholder(false);
+        placeholder.visit_program(tree.get_program(root));
+        if placeholder.0
+            && let Some(error) = tree.unchecked_errors().first()
+        {
+            return Err(error.diagnostic.clone());
+        }
         Ok(Script { tree, root })
+    }
+}
+
+/// Whether a tree holds a name with no text, which oxc puts where a recovered node has none.
+struct Placeholder(bool);
+
+impl<'a> Visit<'a> for Placeholder {
+    fn visit_identifier_name(&mut self, it: &IdentifierName<'a>) {
+        self.0 |= it.name.is_empty();
+    }
+
+    fn visit_identifier_reference(&mut self, it: &IdentifierReference<'a>) {
+        self.0 |= it.name.is_empty();
+    }
+
+    fn visit_binding_identifier(&mut self, it: &BindingIdentifier<'a>) {
+        self.0 |= it.name.is_empty();
     }
 }
 

@@ -154,6 +154,46 @@ fn compilation_stops_only_where_typescripts_parser_does() {
 }
 
 #[test]
+fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
+    // oxc recovers each with a member that has no name, which would print text the file lacks.
+    for source in [
+        "1 = 2;",
+        "f() = 1;",
+        "x++ = 1;",
+        "for (1 of []) {}",
+        "[a + 1] = [1];",
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(output.files.is_empty(), "{source}: {:?}", output.files);
+        assert_eq!(output.diagnostics[0].code, "parse_error", "{source}");
+    }
+}
+
+#[test]
+fn compilation_erases_the_types_of_an_accessor() {
+    // TypeScript 6.0.3's transpileModule output for each.
+    for (source, compiled) in [
+        ("private accessor x = 1;", "accessor x = 1;"),
+        ("accessor x: number;", "accessor x;"),
+        ("accessor x!: number;", "accessor x;"),
+        ("override accessor x = 1;", "accessor x = 1;"),
+        ("public static accessor x = 1;", "static accessor x = 1;"),
+    ] {
+        let output = task(
+            &format!("export class C {{ {source} }}"),
+            "ts.compile/default",
+        );
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        let compiled = format!("export class C {{\n\t{compiled}\n}}\n");
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+}
+
+#[test]
 fn compilation_refuses_types_that_need_runtime_lowering() {
     let output = task(
         "export class Point { constructor(public x: number) {} }",
