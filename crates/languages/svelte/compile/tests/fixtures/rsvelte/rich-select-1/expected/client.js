@@ -38,6 +38,6 @@ export default function Rich_select_1($$anchor) {
 	$.reset(optgroup);
 	$.reset(select_1);
 	$.init_select(select_1);
-	$.bind_select_value(select_1, () => $.get(x), ($$value) => $.set(x, $$value));
+	$.bind_select_value(select_1, () => $.get(x), ($$value) => $.set(x, select_1.multiple ? $.proxy_selection($.get(x), $$value) : $$value));
 	$.append($$anchor, fragment);
 }

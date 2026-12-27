@@ -43,7 +43,7 @@ use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
 use rustc_hash::FxHashMap;
 use statements::{Inspect, inspect, inspects_with, removed_on_server};
 pub(super) use writes::mutates_signal;
-pub(in crate::lower) use writes::{Bound, Setter};
+pub(in crate::lower) use writes::{Bound, Held, Setter};
 
 use super::Builder;
 use super::builder::Runtime;
@@ -75,7 +75,7 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     /// invalidates.
     pub invalidates: Option<&'r FxHashMap<SymbolId, &'r str>>,
     /// The binding setter being rewritten, if any.
-    pub setter: Setter,
+    pub setter: Setter<'r>,
     pub classes: Classes,
     /// The names a script takes for what it declares, such as a nested destructured derived's;
     /// a template's rewrite declares none.

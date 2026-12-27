@@ -24,11 +24,11 @@ export default function Group_beside_checked($$anchor, $$props) {
 	$.bind_group(binding_group, [], input, () => {
 		t;
 		return $.get(g);
-	}, ($$value) => $.set(g, $$value));
+	}, ($$value) => $.set(g, input.type === "checkbox" ? $.proxy_selection($.get(g), $$value) : $$value));
 	$.bind_group(binding_group, [], input_1, () => {
 		t;
 		return $.get(g);
-	}, ($$value) => $.set(g, $$value));
-	$.bind_group(binding_group, [], input_2, () => $.get(g), ($$value) => $.set(g, $$value));
+	}, ($$value) => $.set(g, input_1.type === "checkbox" ? $.proxy_selection($.get(g), $$value) : $$value));
+	$.bind_group(binding_group, [], input_2, () => $.get(g), ($$value) => $.set(g, input_2.type === "checkbox" ? $.proxy_selection($.get(g), $$value) : $$value));
 	$.append($$anchor, fragment);
 }
