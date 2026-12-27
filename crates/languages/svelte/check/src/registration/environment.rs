@@ -51,6 +51,12 @@ pub(super) fn package_env(
         javascript: vec![(".svelte", |text| {
             !rsvelte_svelte_syntax::parse::checked_scripts(text).typescript
         })],
+        imports: vec![(".svelte", |text| {
+            rsvelte_svelte_syntax::parse::parse(text).map_or_else(
+                |_| Vec::new(),
+                |component| super::view::imports(&component, text),
+            )
+        })],
         // svelte-check's `adjustIfNecessary` for Svelte 5, in language-tools'
         // `packages/language-server/src/plugins/typescript/features/DiagnosticsProvider.ts`.
         notes: vec![

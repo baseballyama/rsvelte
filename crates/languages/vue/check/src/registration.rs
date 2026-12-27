@@ -96,6 +96,7 @@ fn typescript_env(vue: &std::path::Path, content_mapper: &std::path::Path) -> Ty
         declared: Vec::new(),
         notes: Vec::new(),
         javascript: vec![(EXTENSION, crate::content_mapper::reads_as_javascript)],
+        imports: vec![(EXTENSION, crate::content_mapper::imports)],
         paths: vec![
             ("vue".to_owned(), vue.join("dist/vue.d.mts")),
             (
