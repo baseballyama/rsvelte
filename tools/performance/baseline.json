@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54248308,
-	"alloc_bytes": 13398898774,
+	"allocs": 54248489,
+	"alloc_bytes": 13398963236,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -42,9 +42,9 @@
 			"alloc_bytes": 9638043
 		},
 		"js.print": {
-			"calls": 248602,
-			"allocs": 1725407,
-			"alloc_bytes": 1087481255
+			"calls": 248606,
+			"allocs": 1725427,
+			"alloc_bytes": 1087483443
 		},
 		"no-unused-vars": {
 			"calls": 35550,
@@ -98,28 +98,28 @@
 		},
 		"svelte.compileModule.read": {
 			"calls": 6381,
-			"allocs": 212902,
-			"alloc_bytes": 63091181
+			"allocs": 212931,
+			"alloc_bytes": 63095525
 		},
 		"svelte.compileModule/client": {
 			"calls": 6381,
 			"allocs": 12640,
-			"alloc_bytes": 1357690
+			"alloc_bytes": 1357554
 		},
 		"svelte.compileModule/client-dev": {
 			"calls": 6381,
 			"allocs": 12640,
-			"alloc_bytes": 1357690
+			"alloc_bytes": 1357554
 		},
 		"svelte.compileModule/server": {
 			"calls": 6381,
 			"allocs": 12640,
-			"alloc_bytes": 1357690
+			"alloc_bytes": 1357554
 		},
 		"svelte.compileModule/server-dev": {
 			"calls": 6381,
 			"allocs": 12640,
-			"alloc_bytes": 1357690
+			"alloc_bytes": 1357554
 		},
 		"svelte.compiler_syntax_tree": {
 			"calls": 35447,
@@ -192,14 +192,14 @@
 			"alloc_bytes": 29221577
 		},
 		"svelte.lower.client": {
-			"calls": 148254,
-			"allocs": 21278337,
-			"alloc_bytes": 1744765184
+			"calls": 148256,
+			"allocs": 21278393,
+			"alloc_bytes": 1744776236
 		},
 		"svelte.lower.server": {
-			"calls": 114261,
-			"allocs": 9163969,
-			"alloc_bytes": 665327698
+			"calls": 114263,
+			"allocs": 9164025,
+			"alloc_bytes": 665338750
 		},
 		"svelte.output_identity": {
 			"calls": 35058,
@@ -413,8 +413,8 @@
 		},
 		"ts.compile/default": {
 			"calls": 15069,
-			"allocs": 132192,
-			"alloc_bytes": 484176173
+			"allocs": 132208,
+			"alloc_bytes": 484210639
 		},
 		"ts.format/default": {
 			"calls": 15069,
@@ -433,8 +433,8 @@
 		},
 		"ts.tree.emit": {
 			"calls": 283,
-			"allocs": 4817,
-			"alloc_bytes": 799857
+			"allocs": 4821,
+			"alloc_bytes": 801761
 		},
 		"vuelte.check": {
 			"calls": 70370,
