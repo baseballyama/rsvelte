@@ -20,10 +20,11 @@ cannot notice, add an empty one with `pnpm changeset --empty`, or the label `ski
 
 On each push to `main`, [the release workflow](../../.github/workflows/release.yml) opens or
 updates the pull request "Release `@rsvelte/cli`". It runs `pnpm run release:version`: Changesets
-writes the version and the changelog into [`apps/cli`](../../apps/cli) and
-[`apps/rsvelte`](../../apps/rsvelte), and `node tools/release/release.ts version` copies the
-version into `Cargo.toml` and `Cargo.lock`. The two packages are a `fixed` group in
-[`.changeset/config.json`](../../.changeset/config.json), so they always have one version: the
+writes the version and the changelog into [`apps/cli`](../../apps/cli),
+[`apps/rsvelte`](../../apps/rsvelte) and the Visual Studio Code extension,
+[`apps/vscode`](../../apps/vscode), and `node tools/release/release.ts version` copies the
+version into `Cargo.toml` and `Cargo.lock`. The three are a `fixed` group in
+[`.changeset/config.json`](../../.changeset/config.json), so a release gives them one version: the
 one `rsvelte --version` reports, from `Cargo.toml`.
 Merging that pull request releases the version, because its tag `v<version>` does not exist
 yet.
@@ -32,7 +33,8 @@ The workspace and the site run the published `@rsvelte/cli`, pinned to an exact 
 leaves that pin alone (`bumpVersionsWithWorkspaceProtocolOnly` in
 [`.changeset/config.json`](../../.changeset/config.json)): the version it writes is not on npm
 yet, so neither `pnpm-lock.yaml` nor a frozen install could resolve it. Renovate moves the pin
-once npm has the version.
+once npm has the version. The site compiles with that release, so its `svelte` is the version the
+release reproduces, and the two pins move together.
 
 Each platform builds `rsvelte`, `rsvelte-content-mapper` and the Node addon
 (`crates/hosts/node`), and one job builds the WebAssembly module. Then

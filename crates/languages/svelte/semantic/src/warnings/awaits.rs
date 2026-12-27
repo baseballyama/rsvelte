@@ -10,7 +10,7 @@ use rsvelte_typescript_tree::{
 };
 
 use crate::compiler_syntax_tree::CompilerSyntaxTree;
-use crate::resolve::{Resolution, Roots, TemplateName, TemplateScope};
+use crate::resolve::{Resolution, Roots, TemplateName, TemplateScope, derives_expression};
 
 /// The `await`s that suspend rendering, as upstream raises `experimental_async` at them: at the
 /// top level of the instance script or of a template expression, or in a `$derived(…)` argument
@@ -36,7 +36,7 @@ pub(super) fn suspending_awaits(
             match kind {
                 AstKind::Function(_) | AstKind::ArrowFunctionExpression(_) => self.functions += 1,
                 AstKind::CallExpression(call)
-                    if self.resolution.rune_of_call(call) == Some("$derived") =>
+                    if (self.resolution.rune_of_call(call)).is_some_and(derives_expression) =>
                 {
                     self.deriveds.push(self.functions);
                 }
@@ -54,7 +54,7 @@ pub(super) fn suspending_awaits(
             match kind {
                 AstKind::Function(_) | AstKind::ArrowFunctionExpression(_) => self.functions -= 1,
                 AstKind::CallExpression(call)
-                    if self.resolution.rune_of_call(call) == Some("$derived") =>
+                    if (self.resolution.rune_of_call(call)).is_some_and(derives_expression) =>
                 {
                     self.deriveds.pop();
                 }

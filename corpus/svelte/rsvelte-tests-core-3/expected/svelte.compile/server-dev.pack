@@ -35669,7 +35669,7 @@ Eed1627d1b791a33.render = function () {
 };
 
 export default Eed1627d1b791a33;
-=== 857 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
+=== 777 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
 _cffe17b5cfa94e5[$.FILENAME] = 'store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -35687,12 +35687,8 @@ const state = {
 function _cffe17b5cfa94e5($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			var $$store_subs;
-
 			data.list.length = 0;
 			console.log('$inspect(', state, ')');
-
-			if ($$store_subs) $.unsubscribe_stores($$store_subs);
 		},
 		_cffe17b5cfa94e5
 	);
@@ -35703,24 +35699,6 @@ _cffe17b5cfa94e5.render = function () {
 };
 
 export default _cffe17b5cfa94e5;
-=== 451 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 936 store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte	js
 _53855e6d15d2a12[$.FILENAME] = 'store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte';
 

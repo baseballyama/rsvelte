@@ -66,7 +66,9 @@ impl<'r> StoreSubscriptions<'r> {
     ) -> impl Iterator<Item = ReferenceId> {
         (self.names.iter())
             .filter(move |(name, _)| res.is_store_subscription(name))
-            .flat_map(|(_, references)| references.iter().copied())
+            .flat_map(|(name, references)| references.iter().map(move |&r| (*name, r)))
+            .filter(|&(name, r)| res.subscribes(name, res.reference_span(r)))
+            .map(|(_, r)| r)
     }
 
     /// Upstream's errors for a `$name` as it declares the subscriptions.
@@ -98,7 +100,22 @@ impl<'r> StoreSubscriptions<'r> {
             if name == "$" || name.starts_with("$$") {
                 return global_reference_invalid(name, span(references[0]));
             }
-            if !res.is_store_subscription(name) {
+            // A store never shadows a rune in the module script, whose other `$name`s are errors.
+            let (in_module, references): (Vec<_>, Vec<_>) =
+                references.iter().copied().partition(|&r| {
+                    let start = res.reference_span(r).start;
+                    module.is_some_and(|m| m.start < start && start < m.end)
+                });
+            if (!is_rune(name) || res.shadows_rune(name))
+                && let Some(r) = in_module.into_iter().find(|&r| !res.calls_rune(r))
+            {
+                return crate::lower::invalid(
+                    "store_invalid_subscription",
+                    "Cannot reference store value inside `<script module>`",
+                    span(r),
+                );
+            }
+            if references.is_empty() || !res.is_store_subscription(name) {
                 continue;
             }
             let store = Ident::from(&name[1..]);
@@ -121,18 +138,6 @@ impl<'r> StoreSubscriptions<'r> {
                 .is_some_and(|symbol| scoping.symbol_flags(symbol).is_value());
             if !declared && name[1..].starts_with(|c: char| c.is_ascii_lowercase()) {
                 return global_reference_invalid(name, span(references[0]));
-            }
-            // A module script's rune call stays the rune, as upstream's `get_rune` of its parent.
-            let in_module = references.iter().find(|&&r| {
-                let start = res.reference_span(r).start;
-                module.is_some_and(|m| m.start < start && start < m.end) && !res.calls_rune(r)
-            });
-            if let Some(&r) = in_module {
-                return crate::lower::invalid(
-                    "store_invalid_subscription",
-                    "Cannot reference store value inside `<script module>`",
-                    span(r),
-                );
             }
         }
         Ok(())

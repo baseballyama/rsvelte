@@ -12463,7 +12463,7 @@ export default function SharedTooltip_html($$anchor, $$props) {
 		height: 250px;
 	}
 
-=== 4531 src/routes/_components/Tooltip.html.svelte	js
+=== 4542 src/routes/_components/Tooltip.html.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -12586,7 +12586,7 @@ export default function Tooltip_html($$anchor, $$props) {
 										var node_4 = $.first_child(fragment_4);
 
 										$.each(node_4, 17, () => Object.entries($.get(tooltipFeature)), $.index, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array)[0];
 											let value = () => $.get($$array)[1];
 											var div_1 = root();
@@ -16097,7 +16097,7 @@ export default function MapLayered($$anchor, $$props) {
 		height: 250px;
 	}
 
-=== 4712 src/routes/_examples/MapSvg.svelte	js
+=== 4723 src/routes/_examples/MapSvg.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -16219,7 +16219,7 @@ export default function MapSvg_1($$anchor, $$props) {
 										var node_4 = $.first_child(fragment_4);
 
 										$.each(node_4, 17, () => Object.entries($.get(tooltipData)), $.index, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array)[0];
 											let value = () => $.get($$array)[1];
 											const keyCapitalized = $.derived(() => key().replace(/^\w/, (d) => d.toUpperCase()));
@@ -20770,7 +20770,7 @@ $.delegate(['click', 'change']);
 		}
 	}
 
-=== 9209 src/routes/components/+page.svelte	js
+=== 9220 src/routes/components/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20984,7 +20984,7 @@ export default function _page($$anchor, $$props) {
 		var div_2 = $.sibling(h3, 2);
 
 		$.each(div_2, 21, () => Object.entries(groupBy($.get(componentGroup).components, (d) => d.group)), $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let subgroup = () => $.get($$array)[0];
 			let items = () => $.get($$array)[1];
 			var fragment_3 = root_3();

@@ -21198,7 +21198,7 @@ export default function Icon($$anchor, $$props) {
     color: inherit;
   }
 
-=== 22238 packages/site/src/lib/Demo.svelte	js
+=== 22249 packages/site/src/lib/Demo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21385,7 +21385,7 @@ export default function Demo($$anchor, $$props) {
 
 						$.add_svelte_meta(
 							() => $.each(node_8, 17, () => Object.entries(sources), $.index, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let curFile = () => $.get($$array)[0];
 
 								curFile();

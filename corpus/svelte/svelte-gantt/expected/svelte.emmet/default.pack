@@ -1,0 +1,101 @@
+# rsvelte pack 1
+=== 8 examples/example-svelte/src/App.svelte	emmet.txt
+0 words
+
+=== 8 examples/example-svelte/src/routes/Dependencies.svelte	emmet.txt
+0 words
+
+=== 8 examples/example-svelte/src/routes/Events.svelte	emmet.txt
+0 words
+
+=== 8 examples/example-svelte/src/routes/External.svelte	emmet.txt
+2 words
+
+=== 8 examples/example-svelte/src/routes/LargeDataset.svelte	emmet.txt
+0 words
+
+=== 8 examples/example-svelte/src/routes/Tree.svelte	emmet.txt
+0 words
+
+=== 8 examples/example-sveltekit/src/routes/+layout.svelte	emmet.txt
+2 words
+
+=== 33 packages/demo/src/routes/+layout.svelte	emmet.txt
+6 words
+30:80 1 83d407c43c27e1c4
+
+=== 159 packages/demo/src/routes/+page.svelte	emmet.txt
+27 words
+9:80 1 26a2d3607d810f88
+11:21 1 96325f04f51e429d
+11:40 1 ab55fe077830ecf9
+11:49 36 b2ff526ec2f87af4
+11:53 1 60cf44509284be17
+11:61 1 c4610db9b60f3c6e
+
+=== 8 packages/docs-mdsvex/src/lib/icons/CloseIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/lib/icons/GithubIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/lib/icons/MenuIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/lib/icons/MoonIcon.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/lib/icons/SunIcon.svelte	emmet.txt
+0 words
+
+=== 267 packages/docs-mdsvex/src/routes/+page.svelte	emmet.txt
+71 words
+34:129 1 bbc9998fffb3a1be
+34:131 20 923ce83e34a71dc3
+34:185 1 e35e7cc69bd3a333
+35:69 1 d608a3b6b31e0a09
+64:47 1 fd0c7842c283244d
+64:83 3 f10ced570618c615
+68:115 36 18b01aa98292805e
+68:126 1 2a4a3dc0d20a2420
+72:46 1 6999c61e797c078a
+72:55 36 34837501dd695bc7
+
+=== 8 packages/docs-mdsvex/src/routes/FeatureCard.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/data/rows/RowsExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/data/rows/TreeExample.svelte	emmet.txt
+7 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/data/tasks/TaskComponentExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/data/tasks/TasksExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/data/time-ranges/TimeRangesExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/layout.svelte	emmet.txt
+0 words
+
+=== 60 packages/docs-mdsvex/src/routes/docs/modules/create-tasks/CreateTasksExample.svelte	emmet.txt
+10 words
+24:23 1 212141fb3f253d48
+24:44 20 0afbdc7ee1737f18
+
+=== 8 packages/docs-mdsvex/src/routes/docs/modules/external/ExternalExample.svelte	emmet.txt
+3 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/modules/table/TableExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/options/layout/LayoutExample.svelte	emmet.txt
+0 words
+
+=== 8 packages/docs-mdsvex/src/routes/docs/options/zoom/ZoomExample.svelte	emmet.txt
+1 words
+

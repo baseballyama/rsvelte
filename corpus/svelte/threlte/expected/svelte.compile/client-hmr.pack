@@ -35270,7 +35270,7 @@ if (import.meta.hot) {
 }
 
 export default Settings;
-=== 7005 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	js
+=== 7016 apps/docs/src/examples/extras/instanced-sprite/TreeSpriteAtlas.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -35392,7 +35392,7 @@ function TreeSpriteAtlas($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node_2, 17, () => points, $.index, ($$anchor, $$item, i) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let x = () => $.get($$array)[0];
 
 							x();
@@ -43729,7 +43729,7 @@ if (import.meta.hot) {
 }
 
 export default Scene;
-=== 7847 apps/docs/src/examples/extras/sky/App.svelte	js
+=== 7858 apps/docs/src/examples/extras/sky/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -43981,7 +43981,7 @@ function App($$anchor, $$props) {
 
 							$.add_svelte_meta(
 								() => $.each(node_10, 17, () => entries, $.index, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let title = () => $.get($$array)[0];
 
 									title();
@@ -50887,7 +50887,7 @@ export default Character;
     background: rgba(74, 144, 217, 0.8);
   }
 
-=== 13747 apps/docs/src/examples/extras/use-follow/Scene.svelte	js
+=== 13758 apps/docs/src/examples/extras/use-follow/Scene.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -51239,7 +51239,7 @@ function Scene($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node_8, 17, () => pillars, $.index, ($$anchor, $$item, i) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let x = () => $.get($$array)[0];
 
 			x();
@@ -75458,7 +75458,7 @@ if (import.meta.hot) {
 }
 
 export default GoblinSprites;
-=== 7125 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	js
+=== 7136 apps/docs/src/examples/instancing/instanced-sprite-mania/sprites/TreeSpriteAtlas.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -75580,7 +75580,7 @@ function TreeSpriteAtlas($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node_2, 17, () => points, $.index, ($$anchor, $$item, i) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let x = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 0));
 
 							$.get(x);
@@ -144850,7 +144850,7 @@ export default Space;
     color: var(--lbl-fg);
   }
 
-=== 10993 packages/studio/src/lib/extensions/static-state/StaticState.svelte	js
+=== 11004 packages/studio/src/lib/extensions/static-state/StaticState.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -145065,7 +145065,7 @@ function StaticState_1($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_6, 17, () => StaticState[instances].entries(), ([constructor, ix]) => constructor.name, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let constructor = () => $.get($$array)[0];
 
 											constructor();

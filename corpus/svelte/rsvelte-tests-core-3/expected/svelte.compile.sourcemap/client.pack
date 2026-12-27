@@ -1205,14 +1205,14 @@
 === 117 server_global_fold_fns_3388/a_nan_identifier_argument_is_not_a_known_value/d86814a826fb44a1.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;;SAAkB,CAAC,mBAAG,MAAM,CAAC,YAAY,CAAC,GAAG,CAAC;;;kDAAE,CAAC;;;;;OAA5C,IAAI;;;;;"}
 
-=== 27 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	error.txt
-Invalid code point 1114112
+=== 117 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/7d852d86356c29fe.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;;SAAkB,CAAC,mBAAG,MAAM,CAAC,aAAa,CAAC,OAAO,CAAC;;;kDAAE,CAAC;;;;;OAAjD,IAAI;;;;;"}
 
-=== 23 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	error.txt
-Invalid code point 1.5
+=== 117 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/aff6c094f7f09b91.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;;SAAkB,CAAC,mBAAG,MAAM,CAAC,aAAa,CAAC,GAAG,CAAC;;;kDAAE,CAAC;;;;;OAA7C,IAAI;;;;;"}
 
-=== 22 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	error.txt
-Invalid code point -1
+=== 122 server_global_fold_fns_3388/an_out_of_range_code_point_is_not_folded/f4163d314d83ab72.svelte	js.map
+{"version":3,"mappings":";;;;;;;;;;SAAkB,CAAC,mBAAG,MAAM,CAAC,aAAa,CAAC,CAAC,CAAC,CAAC;;;kDAAE,CAAC;;;;;OAA5C,IAAI;;;;;"}
 
 === 126 server_global_fold_fns_3388/an_unknown_argument_is_not_folded/880d36a1d28bf7c5.svelte	js.map
 {"version":3,"mappings":";;;;4DAAA,CAAC;;;;;;SAIiB,CAAC,mBAAG,MAAM,CAAC,YAAY,WAAG;;;kDAAE,CAAC;;;;;OAA1C,IAAI;;;;;AAFD,CAAC"}
@@ -1808,8 +1808,8 @@ Invalid code point -1
 === 195 snippet_param_destructuring/array_pattern_nested_and_rest/79bc1ca45e3a667e.svelte	js.map
 {"version":3,"mappings":";;;;MAAU,GAAG;;KAAI,EAAE,2BAAF,EAAE;KAAO,IAAI;KAAI,CAAC;yBAAD,CAAC;;0CAAE,EAAE;oBAAL,CAAC;;;;;;CAA4B,GAAG,iBAAC,CAAC,EAAC,EAAE,EAAC,CAAC,EAAC,EAAC,CAAC,EAAC,CAAC,CAAC;"}
 
-=== 351 snippet_param_destructuring/array_temporaries_precede_every_leaf_binding/c78ff7dc64c102c9.svelte	js.map
-{"version":3,"mappings":";;;;MAAU,GAAG;uDAAW,EAAE;;yDAAiB,EAAE;KAA7B,MAAM,sBAAN,MAAM;KAAQ,CAAC;KAAI,MAAM,sBAAN,MAAM;KAAO,CAAC;KAAM,CAAC;yBAAD,CAAC;;6CAAE,MAAM,WAAE,CAAC,WAAE,MAAM,WAAE,CAAC;oBAAvB,CAAC;;;;;;CAA8C,GAAG,iBAAC,CAAA,EAAC,MAAM,EAAC,CAAC,EAAC,EAAE,EAAC,CAAC,CAAC,CAAC,CAAC,CAAC,EAAC,MAAM,EAAC,CAAC,EAAC,EAAE,EAAC,CAAC,CAAC,CAAC,EAAC,CAAA;"}
+=== 349 snippet_param_destructuring/array_temporaries_precede_every_leaf_binding/c78ff7dc64c102c9.svelte	js.map
+{"version":3,"mappings":";;;;MAAU,GAAG;KAAG,MAAM,sBAAN,MAAM;kEAAE,EAAE;;KAAI,CAAC;KAAI,MAAM,sBAAN,MAAM;oEAAE,EAAE;KAAG,CAAC;KAAM,CAAC;yBAAD,CAAC;;6CAAE,MAAM,WAAE,CAAC,WAAE,MAAM,WAAE,CAAC;oBAAvB,CAAC;;;;;;CAA8C,GAAG,iBAAC,CAAA,EAAC,MAAM,EAAC,CAAC,EAAC,EAAE,EAAC,CAAC,CAAC,CAAC,CAAC,CAAC,EAAC,MAAM,EAAC,CAAC,EAAC,EAAE,EAAC,CAAC,CAAC,CAAC,EAAC,CAAA;"}
 
 === 164 snippet_param_destructuring/object_pattern_binds_alias_not_key/d37c074b0e173a3a.svelte	js.map
 {"version":3,"mappings":";;;;MAAU,GAAG;KAAO,KAAK,sBAAT,EAAE;KAAY,CAAC;yBAAD,CAAC;;0CAAE,KAAK;oBAAR,CAAC;;;;;;CAA+B,GAAG,iBAAC,CAAA,EAAC,EAAE,EAAC,CAAC,EAAC,CAAA;"}
@@ -1820,8 +1820,8 @@ Invalid code point -1
 === 194 snippet_param_destructuring/object_pattern_rest_excludes_consumed_keys/dde5c845e63219f4.svelte	js.map
 {"version":3,"mappings":";;;;MAAU,GAAG;KAAG,EAAE,sBAAF,EAAE;KAAK,IAAI;KAAK,CAAC;yBAAD,CAAC;;0CAAE,EAAE;oBAAL,CAAC;;;;;;CAA4B,GAAG,iBAAC,CAAA,EAAC,EAAE,EAAC,CAAC,EAAC,CAAC,EAAC,CAAC,EAAC,CAAA;"}
 
-=== 165 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js.map
-{"version":3,"mappings":";;;;MAAU,GAAG;KAAG,EAAE,2DAAK,CAAA,EAAE,EAAE,EAAE,CAAC,EAAE,CAAA,QAAhB,EAAE;KAAiB,CAAC;yBAAD,CAAC;;gDAAE,EAAE;oBAAL,CAAC;;;;;;CAA4B,GAAG;"}
+=== 166 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js.map
+{"version":3,"mappings":";;;;MAAU,GAAG;wEAAU,CAAA,EAAE,EAAE,EAAE,CAAC,EAAE,CAAA;KAAhB,EAAE,8CAAF,EAAE;KAAiB,CAAC;yBAAD,CAAC;;gDAAE,EAAE;oBAAL,CAAC;;;;;;CAA4B,GAAG;"}
 
 === 122 snippet_param_object_type_optional_4116/a_required_member_object_type_is_unchanged/472f3d82ef94729e.svelte	js.map
 {"version":3,"mappings":";;;;MACU,CAAC,cAAC,CAAU,WAAE,CAAgB;KAAG,CAAC;;oBAAD,CAAC;;;;;mDAD5C,CAAC;CACoE,CAAC;AAD5C,CAAC"}
@@ -2208,13 +2208,13 @@ Invalid code point -1
 {"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,CAAC,CAAC,GAAG,OAAM,CAAC,CAAC;GAAC;;CAEjB,CAAC;MAAC,KAAU;gBAAE,CAAC;;;MAAb,KAAU;SAAE,CAAC;;;AADR,CAAC"}
 
 === 267 state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,OAAgE,EAAE;;;EAAhE,CAAC,yCAAG,MAAM,CAAC;GAAC,GAAG,SAAc,CAAC,CAAC,CAAC;;IAAf,CAAC,gCAAgB;;GAAC,MAAM,CAAC,CAAC,CAAC;EAAC,CAAC;EAAG,CAAC,gCAAgB;;KAEvE,CAAC;yBAAD,CAAC;;0DAAO,CAAC,kBAAN,CAAC,EAAE;oBAAN,CAAC;AADM,CAAC"}
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,OAAgE,EAAE;;EAAhE,CAAC,kCAAG,MAAM,CAAC;GAAC,GAAG,SAAc,CAAC,CAAC,CAAC;;IAAf,CAAC,yBAAgB;;GAAC,MAAM,CAAC,CAAC,CAAC;EAAC,CAAC;;EAAG,CAAC,yBAAgB;;KAEvE,CAAC;yBAAD,CAAC;;0DAAO,CAAC,kBAAN,CAAC,EAAE;oBAAN,CAAC;AADM,CAAC"}
 
 === 102 state_destructure_default_2002/an_empty_object_pattern_keeps_only_the_tmp/2f173bfd9048f6af.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,OAAa,EAAE,CAAE;KAEpB,CAAC;;oBAAD,CAAC;AADM,CAAC"}
 
 === 169 state_destructure_default_2002/array_pattern_default_becomes_a_fallback/f312c55dadf6c142.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,OAAqB,EAAE;;EAArB,CAAC;EAAE,CAAC,yCAAG,CAAC,GAAe;;KAE5B,CAAC;yBAAD,CAAC;;6CAAE,CAAC,SAAE,CAAC;oBAAP,CAAC;AADM,CAAC"}
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,OAAqB,EAAE;;EAArB,CAAC;EAAE,CAAC,kCAAG,CAAC,GAAe;;KAE5B,CAAC;yBAAD,CAAC;;6CAAE,CAAC,SAAE,CAAC;oBAAP,CAAC;AADM,CAAC"}
 
 === 235 state_destructure_default_2002/non_simple_default_is_thunked/4370a5eff0700712.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CACA,GAAG,CAAC,CAAC,GAAG,EAAE,CAAC;;CACX,GAAG,OAAyB,EAAE;EAAxB,CAAC,eAAD,CAAC;EAAE,CAAC,0BAAD,CAAC,QAAG,CAAC,CAAC,CAAC,SAAgB;;KAEhC,CAAC;yBAAD,CAAC;;6CAAE,CAAC,SAAE,CAAC;oBAAP,CAAC;AADM,CAAC"}
@@ -2612,8 +2612,8 @@ Invalid code point -1
 === 249 store_rune_conflict_3597/conflicted_rune_initializers_do_not_enable_runes_mode/eed1627d1b791a33.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;;;CACA,GAAG,CAAC,CAAC,GAAG,MAAM,GAAC,GAAG,CAAC,CAAC,CAAC,CAAC;CACtB,GAAG,CAAC,KAAK,GAAG,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC;KAGrB,CAAC;yBAAD,CAAC;;6CAAE,MAAM,CAAC,CAAC,GAAE,MAAM,CAAC,KAAK;oBAAzB,CAAC;;AAFM,CAAC"}
 
-=== 354 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js.map
-{"version":3,"mappings":";;;;AACC,KAAK,CAAC,IAAI,WAAU,EAAE,IAAI,EAAE,EAAE,EAAE,EAAE;AAClC,KAAK,CAAC,OAAO,mBAAY,IAAI,CAAC,IAAI,CAAC,MAAM,CAAC,MAAM,IAAI,CAAC,EAAE;;AACvD,KAAK,CAAC,KAAK,GAAG;CAAE,IAAI;CAAE,IAAI,OAAO,GAAG,CAAC;EAAC,MAAM,OAAC,OAAO,EAAA;CAAC,CAAC;CAAE,CAAC;;mDAE1D,CAAC;;;;CACA,IAAI,CAAC,IAAI,CAAC,MAAM,GAAG,CAAC,CAAC;CACrB,EAAgB;;AACT,CAAC"}
+=== 350 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js.map
+{"version":3,"mappings":";;;;AACC,KAAK,CAAC,IAAI,WAAU,EAAE,IAAI,EAAE,EAAE,EAAE,EAAE;AAClC,KAAK,CAAC,OAAO,mBAAY,IAAI,CAAC,IAAI,CAAC,MAAM,CAAC,MAAM,IAAI,CAAC,EAAE;;AACvD,KAAK,CAAC,KAAK,GAAG;CAAE,IAAI;CAAE,IAAI,OAAO,GAAG,CAAC;EAAC,MAAM,OAAC,OAAO,EAAA;CAAC,CAAC;CAAE,CAAC;;mDAE1D,CAAC;CACA,IAAI,CAAC,IAAI,CAAC,MAAM,GAAG,CAAC,CAAC;CACrB,EAAgB;AACT,CAAC"}
 
 === 244 store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte	js.map
 {"version":3,"mappings":";;;AACC,MAAM,GAAG,QAAQ,QAAQ,cAAc,CAAC;;;;4DADzC,CAAC;;;;;CAEA,GAAG,CAAC,WAAW,GAAG,QAAQ,CAAC,EAAE,CAAC,CAAC;;CAC/B,WAAW,GAAG,QAAQ,CAAC,GAAG,CAAC,CAAC;;KAG5B,KAAK;;yBAAL,KAAK;cAAL,KAAK,EAAa,YAAY;oBAA9B,KAAK;;;AAFE,CAAC"}
@@ -3821,8 +3821,8 @@ Invalid code point -1
 === 259 template_expression_ts_gate/matches_the_official_compiler/170f8f230a4c8c97.svelte	js.map
 {"version":3,"mappings":";;;;AAAyB,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;mDACrD,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC,KAAK,CAAC,CAAC;KACrC,CAAC;;oBAAD,CAAC,cAAK,EAAE,CAAC,EAAE,CAAC,AAAiB,EAAE;oBAA/B,CAAC;AAD4C,CAAC"}
 
-=== 376 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js.map
-{"version":3,"mappings":";;;;AAAyB,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;mDACrD,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAM,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAM,CAAC,CAAC,CAAC;;;;wBACtD,CAAC,EAAE,CAAC;MAAM,CAAC,gDAAD,CAAC,QAAG,AAAC,CAAA,CAAC,CAAS,KAAK,CAAC,CAAA,CAAE,EAAE,CAAC;MAAI,CAAC;0BAAD,CAAC;;iDAAE,CAAC;qBAAJ,CAAC;;;;AADqB,CAAC"}
+=== 379 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js.map
+{"version":3,"mappings":";;;;AAAyB,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;4DACrD,CAAC;;;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAM,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAM,CAAC,CAAC,CAAC;;;;wBACtD,CAAC,EAAE,CAAC;MAAM,CAAC,gDAAD,CAAC,QAAG,AAAC,CAAA,CAAC,CAAS,KAAK,CAAC,CAAA,CAAE,EAAE,CAAC;MAAI,CAAC;0BAAD,CAAC;;iDAAE,CAAC;qBAAJ,CAAC;;;;;AADqB,CAAC"}
 
 === 314 template_expression_ts_gate/matches_the_official_compiler/1b7f81de713085c1.svelte	js.map
 {"version":3,"mappings":";;;;MAEU,CAAC,cAAC,CAAS;KAAG,CAAC;yBAAD,CAAC;;0CAAE,CAAC;oBAAJ,CAAC;;;AAFA,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;mDACrD,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAM,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAM,CAAC,CAAC,CAAC;;CACT,CAAC,iBAAC,GAAG;AADY,CAAC"}
@@ -4145,8 +4145,8 @@ Invalid code point -1
 === 321 template_expression_ts_gate/matches_the_official_compiler/76f08d5d395f109e.svelte	js.map
 {"version":3,"mappings":";;;;AAAyB,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;mDACrD,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAM,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAM,CAAC,CAAC,CAAC;;;;wBACtD,CAAC,CAAC,CAAC,sBAAI,EAAE;;;;;;QAAU,CAAC;;IAAD,CAAC;uBAAD,CAAC;;;;QAAL,EAAE;;;;;;;;AAD6C,CAAC"}
 
-=== 329 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAAA,CAAC;CAAiB,GAAG,CAAC,CAAM,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAW,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAW,CAAC,CAAC,CAAC;;;;wBAC/E,CAAC,EAAE,CAAC;MAAM,CAAC,gDAAD,CAAC,QAAG,AAAC,CAAA,CAAC,CAAS,KAAK,CAAC,CAAA,CAAE,EAAE,CAAC;MAAI,CAAC;0BAAD,CAAC;;iDAAE,CAAC;qBAAJ,CAAC;;;;AAD8C,CAAC"}
+=== 332 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js.map
+{"version":3,"mappings":";;;;;;4DAAA,CAAC;;;CAAiB,GAAG,CAAC,CAAM,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,GAAG,GAAG,MAAW,CAAC,CAAC,CAAC;CAAC,GAAG,CAAC,IAAI,GAAG,MAAW,CAAC,CAAC,CAAC;;;;wBAC/E,CAAC,EAAE,CAAC;MAAM,CAAC,gDAAD,CAAC,QAAG,AAAC,CAAA,CAAC,CAAS,KAAK,CAAC,CAAA,CAAE,EAAE,CAAC;MAAI,CAAC;0BAAD,CAAC;;iDAAE,CAAC;qBAAJ,CAAC;;;;;AAD8C,CAAC"}
 
 === 259 template_expression_ts_gate/matches_the_official_compiler/7a8958cbd1317b33.svelte	js.map
 {"version":3,"mappings":";;;;AAAyB,MAAM,CAAC,KAAK,CAAC,EAAU,GAAG,CAAC,CAAC;;;;mDACrD,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,GAAG,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC,KAAK,CAAC,CAAC;;;;wBAC/B,CAAC,CAAC,CAAC,sBAAI,EAAE;MAAE,CAAC;;EAAD,CAAC;qBAAD,CAAC;;;;AAD2B,CAAC"}
@@ -4730,8 +4730,8 @@ Invalid code point -1
 === 183 template_reference_analysis/boundary_handler_is_a_template_reference/3f1b3031a9b2481d.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAGA,CAAC;CACD,SAAS,YAAY,CAAC,KAAK,EAAE,CAAC;EAC5B,OAAO,CAAC,KAAK,CAAC,KAAK,CAAC,CAAC;CACvB,CAAC;;;;;6BANyB,YAAY;MACnC,CAAC;;qBAAD,CAAC;;;;AAMI,CAAC"}
 
-=== 225 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAGA,CAAC;OAHS,IAAI;MAAG,KAAK,gEAAgB,MAAM,EAA3B,KAAK,EAAG,QAAQ;MAC9B,CAAC;0BAAD,CAAC;;iDAAE,KAAK;qBAAR,CAAC;;;CAGJ,GAAG,CAAC,QAAQ,GAAG,CAAC,CAAC;CACjB,GAAG,CAAC,MAAM,GAAG,EAAE,CAAC;AACR,CAAC"}
+=== 226 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAGA,CAAC;OAHS,IAAI;mEAAwB,MAAM;MAA3B,KAAK,yDAAL,KAAK,EAAG,QAAQ;MAC9B,CAAC;0BAAD,CAAC;;iDAAE,KAAK;qBAAR,CAAC;;;CAGJ,GAAG,CAAC,QAAQ,GAAG,CAAC,CAAC;CACjB,GAAG,CAAC,MAAM,GAAG,EAAE,CAAC;AACR,CAAC"}
 
 === 167 template_reference_analysis/snippet_default_is_a_template_reference/c13a029357032c01.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAGA,CAAC;OAHS,IAAI;MAAC,KAAK,qDAAG,OAAO;MAC3B,CAAC;0BAAD,CAAC;;iDAAE,KAAK;qBAAR,CAAC;;;CAGJ,GAAG,CAAC,OAAO,GAAG,CAAC,CAAC;AACR,CAAC"}
@@ -7250,8 +7250,8 @@ node.body.body.map is not a function
 === 323 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1880994a21b20352.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,MAAM,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC;CAAC,GAAG,CAAC,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC;;;;wBAChE,KAAK;MAAM,CAAC,uDAAD,CAAC,EAAG,IAAI;MAAI,IAAI;0BAAJ,IAAI;;iDAAE,CAAC;qBAAP,IAAI;;;;AAD6C,CAAC"}
 
-=== 338 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js.map
-{"version":3,"mappings":";;;;;;mDAAA,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,MAAM,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC;CAAC,GAAG,CAAC,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC;;;;wBAChE,KAAK;MAAM,CAAC,uDAAD,CAAC,QAAG,GAAG,CAAC,GAAG,EAAE;MAAI,IAAI;0BAAJ,IAAI;;iDAAE,CAAC;qBAAP,IAAI;;;;AADwC,CAAC"}
+=== 341 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js.map
+{"version":3,"mappings":";;;;;;4DAAA,CAAC;;;CAAO,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,MAAM,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC;CAAC,GAAG,CAAC,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC;;;;wBAChE,KAAK;MAAM,CAAC,uDAAD,CAAC,QAAG,GAAG,CAAC,GAAG,EAAE;MAAI,IAAI;0BAAJ,IAAI;;iDAAE,CAAC;qBAAP,IAAI;;;;;AADwC,CAAC"}
 
 === 323 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/2740394444b8bb8e.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;CAAO,GAAG,CAAC,CAAC,GAAG,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,MAAM,CAAC,CAAC;CAAC,GAAG,CAAC,CAAC,GAAG,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC;CAAC,GAAG,CAAC,KAAK,GAAG,CAAC,EAAE,CAAC,CAAC;;;;wBAChE,KAAK;MAAM,CAAC,uDAAD,CAAC,EAAG,SAAS;MAAI,IAAI;0BAAJ,IAAI;;iDAAE,CAAC;qBAAP,IAAI;;;;AADwC,CAAC"}

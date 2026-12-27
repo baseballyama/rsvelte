@@ -20,7 +20,7 @@ use super::found::{Found, Stage};
 use super::template::{bidirectional, bidirectional_runs};
 use super::{Options, Scripts, Section, warning};
 use crate::compiler_syntax_tree::{CompilerSyntaxTree, NodeKind};
-use crate::resolve::{BindingKind, Resolution, is_rune};
+use crate::resolve::{BindingKind, Resolution, derives_expression, is_rune};
 
 /// Where in the walk a node is.
 #[derive(Clone, Copy)]
@@ -174,8 +174,9 @@ impl Walk<'_> {
         let info = resolution.binding(symbol);
         let at = identifier.span;
         let declared_scope = scoping.symbol_scope_id(symbol);
-        // The declarator's visitor gives a binding its rune kind, so earlier reads see a plain one.
-        let declared_before = scoping.symbol_span(symbol).start < at.start;
+        // The declarator's visitor gives a binding its rune kind before it visits the pattern, so
+        // reads before the declarator see a plain one.
+        let declared_before = resolution.declaration_start(symbol) < at.start;
         // A `{let …}` tag reads every binding in view at the tag's own depth.
         let tag_read =
             self.declaration_tag && self.place.program.is_none() && self.place.depth == 0;
@@ -267,7 +268,7 @@ impl Walk<'_> {
         if called
             && self.store_conflicts
             && is_rune(name)
-            && self.resolution.is_store_subscription(name)
+            && self.resolution.subscribes(name, identifier.span)
         {
             let message = format!(
                 "It looks like you're using the `{name}` rune, but there is a local binding called \
@@ -476,7 +477,8 @@ impl<'a> Visit<'a> for Walk<'_> {
         self.next.called = matches!(it.callee, Expression::Identifier(_));
         self.visit_expression(&it.callee);
         let mut argument = inner;
-        argument.depth += u32::from(matches!(rune, Some("$derived" | "$inspect")));
+        argument.depth +=
+            u32::from(rune.is_some_and(|rune| rune == "$inspect" || derives_expression(rune)));
         for a in &it.arguments {
             self.place = argument;
             self.next.called = matches!(a, Argument::Identifier(_));

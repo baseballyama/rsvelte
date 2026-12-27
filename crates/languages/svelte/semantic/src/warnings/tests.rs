@@ -28,6 +28,7 @@ pub(super) fn compiled_with_errors(
     let options = Options {
         runes,
         custom_element: false,
+        server: false,
     };
     let analysis = context.get::<Analyzed>().as_ref();
     let found = super::warnings(
@@ -135,6 +136,7 @@ fn a_module_file_warns_as_svelte_s_compile_module() {
     let options = Options {
         runes: None,
         custom_element: false,
+        server: false,
     };
     let found = super::module_warnings(&tree, program, &resolution, code, options);
     // `tripled`'s read is found, and the `svelte-ignore` before it drops it.

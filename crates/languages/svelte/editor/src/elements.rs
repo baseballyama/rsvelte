@@ -42,9 +42,7 @@ impl Entry {
 
     /// Whether the entry is called `name`, ignoring ASCII case.
     fn is_named(&self, name: &str) -> bool {
-        data::STRINGS
-            .bytes(self.name)
-            .eq_ignore_ascii_case(name.as_bytes())
+        data::STRINGS.is_ignoring_ascii_case(self.name, name)
     }
 
     /// The documentation the language service writes: the description, the browsers' support and

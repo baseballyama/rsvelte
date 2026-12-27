@@ -1,4 +1,4 @@
-# svelte.hover/default: 35526 match
+# svelte.hover/default: 35568 match
 svelte/rsvelte-tests-core-1/compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/25cc84cda4760858.svelte	refused
 svelte/rsvelte-tests-core-1/compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/35efd90757e6abdb.svelte	refused
 svelte/rsvelte-tests-core-1/compiler/tests/typescript_is_stripped_on_the_parser_decision_not_the_script_lang/9096b19bedcfe51e.svelte	refused
@@ -8,4 +8,5 @@ svelte/rsvelte/errors/js_parse_error_arguments_in_static_block.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	unexpected
 svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	unexpected
 svelte/rsvelte/format/decorator-in-a-template-expression.svelte	unexpected
+svelte/rsvelte/pattern/deep-runes-and-patterns/focused-bindings.svelte	mismatch
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	refused

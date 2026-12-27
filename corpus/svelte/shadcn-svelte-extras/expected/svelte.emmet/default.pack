@@ -1,0 +1,2054 @@
+# rsvelte pack 1
+=== 8 src/lib/components/add.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/carbon-ads.svelte	emmet.txt
+0 words
+
+=== 86 src/lib/components/copy-markdown-button.svelte	emmet.txt
+8 words
+79:11 11 a10e30542e74b802
+95:13 1 ec64551816021df4
+115:13 36 42e2ab0d0e9013f0
+
+=== 8 src/lib/components/delayed.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/demo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/docs-sidebar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/docs/code.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/docs/command/command.svelte	emmet.txt
+2 words
+
+=== 33 src/lib/components/docs/examples/code-block.svelte	emmet.txt
+1 words
+17:29 1 a48167a96bb45092
+
+=== 33 src/lib/components/docs/examples/configure-device.svelte	emmet.txt
+7 words
+17:21 1 c1b26f0402845795
+
+=== 8 src/lib/components/docs/examples/editor-file-tree.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/docs/examples/file-drop-zone.svelte	emmet.txt
+0 words
+
+=== 521 src/lib/components/docs/examples/github-merge.svelte	emmet.txt
+124 words
+30:59 2 a38ca2780c38db15
+32:8 38 1bd13b909ea943d4
+33:16 2 b4d31660ac82ba76
+55:11 1 446e6d1cbcd719b4
+61:55 1 7b47c6a9728a5a05
+88:41 20 f708daf9ab2c3508
+90:57 1 a98182a8e585a8fb
+90:62 2 8e00f4786e4a23f8
+90:75 20 a31fc501bb972055
+96:11 1 92b1027d44cdae69
+96:58 1 4f8bffaa92b2bd6a
+96:63 2 dbfe99cba38379d5
+102:11 1 fb6bf8f0bd113f04
+102:70 1 dff88147277aa22b
+102:75 2 874cd8aa76e74f45
+110:10 1 77b4096541fbddac
+110:35 1 f8d13611a8322994
+110:43 1 3d93097caaafd68c
+112:16 1 d9f8d481eb41c039
+118:10 36 ec5a68b2a51736b4
+
+=== 33 src/lib/components/docs/examples/phone-number-setting.svelte	emmet.txt
+6 words
+14:50 1 1b3be8d38acab041
+
+=== 8 src/lib/components/docs/examples/pm-command.svelte	emmet.txt
+0 words
+
+=== 60 src/lib/components/docs/examples/review-form.svelte	emmet.txt
+10 words
+13:21 20 43b8a40eda345ce8
+14:64 1 71821d81a60d52c6
+
+=== 9 src/lib/components/docs/examples/signup-form.svelte	emmet.txt
+10 words
+
+=== 8 src/lib/components/docs/examples/stepper-example.svelte	emmet.txt
+0 words
+
+=== 57 src/lib/components/docs/examples/terminal.svelte	emmet.txt
+13 words
+6:38 1 4cdde2f8c3ef987b
+6:50 1 ae1874a13f6f16c7
+
+=== 233 src/lib/components/docs/installation-setup-tabs.svelte	emmet.txt
+38 words
+34:16 1 e8e98bb6cd1c18c9
+41:16 1 b58e929ff348b8a7
+44:6 1 53e35308c6df4d8b
+44:9 36 98b84801b8890c0f
+47:12 9 936978f344456574
+47:50 5 9f13d5e67db421e3
+47:63 1 0cdcc625fa678b6d
+62:15 1 22dbd6dc8edee3dc
+71:22 1 8ef421a22385e522
+
+=== 8 src/lib/components/docs/jsrepo-command.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/icons/apple.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/icons/css.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/icons/github.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/icons/mcp.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/icons/svelte.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/icons/typescript.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/installation.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/layout-toggle.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/anthropic.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/azure-devops.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/bitbucket.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/bun.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/finalchat.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/github.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/gitlab.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/jsrepo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/markdown.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/npm.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/openai.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/pnpm.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/shadcn-svelte.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/logos/yarn.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/a.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/blockquote.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/blueprint.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/figcaption.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h1.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h2.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h3.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h4.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h5.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/h6.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/hr.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/img.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/li.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/ol.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/p.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/pre.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/strong.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/table.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/td.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/th.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/tr.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/mdsx/ul.svelte	emmet.txt
+0 words
+
+=== 32 src/lib/components/mobile-sheet.svelte	emmet.txt
+1 words
+24:6 5 e194e331c664bc13
+
+=== 33 src/lib/components/page-wrapper.svelte	emmet.txt
+3 words
+96:51 8 77ed15ce6f74954f
+
+=== 8 src/lib/components/playground.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/search-button.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/shadcn-svelte-extras.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/site-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/accordion/accordion-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/accordion/accordion-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/accordion/accordion-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/accordion/accordion.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-agent-logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-agent-option.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-copy-init.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-docs-link.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-installer-option.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-registry-option.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-dropdown.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-group-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-installer-logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-provider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add-registry-logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/add/add.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-cancel.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-media.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert-dialog/alert-dialog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert/alert-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert/alert-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert/alert-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/alert/alert.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/aspect-ratio/aspect-ratio.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar-badge.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar-fallback.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar-group-count.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar-image.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/avatar/avatar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/badge/badge.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-ellipsis.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-page.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/breadcrumb/breadcrumb.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/button-group/button-group-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/button-group/button-group-text.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/button-group/button-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/button/button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-caption.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-cell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-day.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-grid-body.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-grid-head.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-grid-row.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-grid.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-head-cell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-month-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-month.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-months.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-nav.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-next-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar-year-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/calendar/calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/card/card.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/carousel/carousel-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/carousel/carousel-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/carousel/carousel-next.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/carousel/carousel-previous.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/carousel/carousel.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chart/chart-container.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chart/chart-style.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chart/chart-tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chat/chat-bubble-avatar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chat/chat-bubble-message.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chat/chat-bubble.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chat/chat-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/chat/loading-dots.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/checkbox/checkbox.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/code/code-copy-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/code/code-overflow.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/code/code.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/collapsible/collapsible-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/collapsible/collapsible-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/collapsible/collapsible.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-dialog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-loading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/command/command.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/confirm-delete-dialog/confirm-delete-dialog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/context-menu/context-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/copy-button/copy-button.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/ui/data-table/flex-render.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-actions-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-code.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-fullscreen.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-group-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-refresh.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-size-desktop.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-size-mobile.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-control-size-tablet.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/demo/demo-preview.svelte	emmet.txt
+0 words
+
+=== 32 src/lib/components/ui/demo/demo-tabs.svelte	emmet.txt
+2 words
+24:6 1 16a571356d54b08e
+
+=== 8 src/lib/components/ui/demo/demo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-close.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dialog/dialog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-close.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-nested.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/drawer/drawer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/dropdown-menu/dropdown-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker-list.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker-search.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker-skin-tone-selector.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker-viewport.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/emoji-picker/emoji-picker.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty-media.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/empty/empty.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field-set/field-set-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field-set/field-set-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field-set/field-set-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field-set/field-set.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-error.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-legend.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-set.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/field/field.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/file-drop-zone/file-drop-zone-drag-overlay.svelte	emmet.txt
+4 words
+
+=== 8 src/lib/components/ui/file-drop-zone/file-drop-zone-textarea.svelte	emmet.txt
+0 words
+
+=== 59 src/lib/components/ui/file-drop-zone/file-drop-zone-trigger.svelte	emmet.txt
+19 words
+36:49 3 d0eea5348578191b
+42:15 1 eb570218c67e33ad
+
+=== 8 src/lib/components/ui/file-drop-zone/file-drop-zone.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-element-field.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-field-errors.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-field.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-fieldset.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/form/form-legend.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/github-button/github-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/hover-card/hover-card-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/hover-card/hover-card-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/hover-card/hover-card-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/hover-card/hover-card.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-cancel.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-controls.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-crop.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-cropper.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-dialog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-preview.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper-upload-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/image-cropper/image-cropper.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-addon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-text.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group-textarea.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-group/input-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-otp/input-otp-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-otp/input-otp-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-otp/input-otp-slot.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input-otp/input-otp.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/input/input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/ipv4address-input/ipv4address-input-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/ipv4address-input/ipv4address-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-actions.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-media.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/item/item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/kbd/kbd-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/kbd/kbd.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/language-switcher/language-switcher.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/light-switch/light-switch.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/link/link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-checkbox-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-group-heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-radio-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-radio-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-sub-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-sub-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-sub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/menubar/menubar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/meter/meter.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-nested-root.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/modal/modal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/native-select/native-select-opt-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/native-select/native-select-option.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/native-select/native-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-indicator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu-viewport.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/navigation-menu/navigation-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/nlp-date-input/nlp-date-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/number-field/number-field-decrement.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/number-field/number-field-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/number-field/number-field-increment.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/number-field/number-field-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/number-field/number-field.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-ellipsis.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/pagination/pagination-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-link.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-next-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-next.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination-previous.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pagination/pagination.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/password/password-copy.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/password/password-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/password/password-strength.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/password/password-toggle-visibility.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/password/password.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/phone-input/country-selector.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/components/ui/phone-input/flag.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/phone-input/phone-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/pm-command/pm-command.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/components/ui/popover/popover-close.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/popover/popover.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/prev-next/next.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/prev-next/prev-next.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/prev-next/previous.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/progress/progress.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/radio-group/radio-group-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/radio-group/radio-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-caption.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-cell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-day.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-grid-body.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-grid-head.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-grid-row.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-grid.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-head-cell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-month-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-month.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-next-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-prev-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar-year-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/range-calendar/range-calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/rename/rename-cancel.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/rename/rename-edit.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/rename/rename-provider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/rename/rename-save.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/rename/rename.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/resizable/resizable-handle.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/resizable/resizable-pane-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/scroll-area/scroll-area-scrollbar.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/scroll-area/scroll-area.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-scroll-down-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-scroll-up-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/select/select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/separator/separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/shadcn-svelte-spinner/spinner.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-close.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sheet/sheet.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-group-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-group-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-group-label.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-inset.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-badge.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-skeleton.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-sub-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-sub-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu-sub.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-provider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-rail.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sidebar/sidebar-trigger.svelte	emmet.txt
+1 words
+
+=== 33 src/lib/components/ui/sidebar/sidebar.svelte	emmet.txt
+3 words
+51:35 1 8997ed31f46c3c24
+
+=== 8 src/lib/components/ui/skeleton/skeleton.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/slider/slider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/snippet/snippet.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/sonner/sonner.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button-select-action.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button-select-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button-select.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/split-button/split-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/star-rating/star-rating-star.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/star-rating/star-rating.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-description.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-indicator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-nav.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-next.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-previous.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-separator.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-title.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/stepper/stepper.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/switch/switch.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-body.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-caption.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-cell.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-head.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table-row.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/table/table.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tabs/tabs.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tags-input/tags-input-suggestion.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tags-input/tags-input-tag.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tags-input/tags-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/terminal/terminal-animated-span.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/terminal/terminal-loading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/terminal/terminal-loop.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/terminal/terminal-typing-animation.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/terminal/terminal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/textarea/textarea.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/theme-selector/theme-selector.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/ui/toc/toc.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/toggle-group/toggle-group-item.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/toggle-group/toggle-group.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/toggle/toggle.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-portal.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-provider.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tooltip/tooltip.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tree-view/tree-view-file.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tree-view/tree-view-folder.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/tree-view/tree-view.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/underline-tabs/underline-tabs-content.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/underline-tabs/underline-tabs-list.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/underline-tabs/underline-tabs-trigger.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/underline-tabs/underline-tabs.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/ui/window/window.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/active.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/button-loading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/button-on-click-promise.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/chat.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/demos/code-block.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code-copy-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code-highlight-lines.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code-no-line-numbers.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code-overflow.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/code.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte	emmet.txt
+7 words
+
+=== 8 src/lib/demos/confirm-delete-dialog-with-text.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/confirm-delete-dialog.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/demos/copy-button-icon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/copy-button-with-text.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/copy-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/emoji-picker-footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/emoji-picker-popover.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/demos/emoji-picker-recents.svelte	emmet.txt
+8 words
+17:74 1 bd7776f3c07d13d1
+
+=== 8 src/lib/demos/emoji-picker-skin.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/emoji-picker.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/field-set-destructive.svelte	emmet.txt
+3 words
+
+=== 8 src/lib/demos/field-set.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/demos/file-drop-zone-drag-overlay.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/file-drop-zone-form.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/demos/file-drop-zone-paste-capture.svelte	emmet.txt
+9 words
+65:20 1 1b3b08fcb533e181
+
+=== 8 src/lib/demos/file-drop-zone-text-area.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/file-drop-zone.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/github-button-icon-only.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/github-button.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/image-cropper-custom-preview.svelte	emmet.txt
+0 words
+
+=== 59 src/lib/demos/image-cropper-custom-trigger.svelte	emmet.txt
+3 words
+33:32 20 31471a841e62989b
+33:41 1 524001f3618a7906
+
+=== 8 src/lib/demos/image-cropper-no-default-image.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/image-cropper-square-preview.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/image-cropper.svelte	emmet.txt
+0 words
+
+=== 32 src/lib/demos/ipv4address-input-placeholder.svelte	emmet.txt
+1 words
+7:18 1 190d4a307705cf68
+
+=== 33 src/lib/demos/ipv4address-input-reactive.svelte	emmet.txt
+1 words
+10:18 1 0f4a75324a1803fa
+
+=== 32 src/lib/demos/ipv4address-input-valid.svelte	emmet.txt
+2 words
+9:18 1 ec076fc0a5674956
+
+=== 32 src/lib/demos/ipv4address-input.svelte	emmet.txt
+1 words
+7:18 1 190d4a307705cf68
+
+=== 8 src/lib/demos/is-mac-keys.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/is-mac.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/demos/language-switcher-paraglide.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/language-switcher-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/language-switcher.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/light-switch-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/light-switch.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/link.svelte	emmet.txt
+4 words
+
+=== 8 src/lib/demos/meter.svelte	emmet.txt
+0 words
+
+=== 9 src/lib/demos/modal.svelte	emmet.txt
+14 words
+
+=== 8 src/lib/demos/nlp-date-input-min-max.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/nlp-date-input.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/number-field-step.svelte	emmet.txt
+6 words
+
+=== 8 src/lib/demos/number-field.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/password-both.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/demos/password-copy.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/password-strength.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/password-toggle-visibility.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/password.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/phone-input-custom-ordering.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/phone-input-default-country.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/phone-input-default-value.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/phone-input.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/pm-command-commands.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/pm-command-customize-agents.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/pm-command-overflow.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/pm-command-persisted-pm.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/pm-command-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/pm-command.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/rename-content-editable.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/demos/rename-context-menu.svelte	emmet.txt
+7 words
+71:18 1 4ba9b2dadaf556f2
+
+=== 8 src/lib/demos/rename-text-area.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/rename.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/shortcut.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/snippet-multiline.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/snippet-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/snippet.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/split-button-variants.svelte	emmet.txt
+1 words
+
+=== 335 src/lib/demos/split-button.svelte	emmet.txt
+63 words
+21:19 20 1865c6cd27b05e5d
+23:55 1 927efba458440c83
+23:60 2 ce835d012315a52f
+23:73 20 99f4684c85412af9
+29:9 1 79ea52fe76847234
+29:72 36 e612c914d43ff474
+29:76 1 507ee96101b70f01
+29:81 2 3c85d556f9ac9dc1
+33:38 1 9e3daf7372060fa6
+33:43 2 98d110a24026527e
+35:9 1 a9785f20512208bf
+35:69 1 4ea428ac44429b35
+35:74 2 bd035e596cfe038b
+
+=== 8 src/lib/demos/star-rating-custom-color.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/star-rating-custom-size.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/star-rating-custom-stars.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/star-rating-disabled.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/demos/star-rating-half-rating.svelte	emmet.txt
+3 words
+15:55 1 0ffc9674cd05d925
+
+=== 8 src/lib/demos/star-rating-readonly.svelte	emmet.txt
+0 words
+
+=== 33 src/lib/demos/star-rating.svelte	emmet.txt
+1 words
+14:54 1 a1cf332ab640c23d
+
+=== 296 src/lib/demos/stepper-form.svelte	emmet.txt
+45 words
+108:57 1 185f7bb9ec2de1a6
+109:81 1 c1959c3738b70524
+113:41 1 bde6ff5640bc908a
+127:32 1 4903cf0e71a39031
+136:84 1 f06e3285dfc4f7b3
+161:63 13 0a5121290bdbc02a
+216:20 8 06db787a56d250ec
+221:38 1 55f889a72949b6d4
+230:54 1 1f6a568fe1f3869f
+231:72 1 cf1af70cee456461
+236:50 1 c49479abd67154b2
+
+=== 8 src/lib/demos/stepper-icon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/stepper-vertical.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/stepper.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tags-input-autocomplete-restricted.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tags-input-autocomplete.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tags-input-lowercase.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tags-input.svelte	emmet.txt
+0 words
+
+=== 132 src/lib/demos/terminal-loop.svelte	emmet.txt
+20 words
+6:43 1 9a7ad8416b04d97f
+6:55 1 8a1ff34e88c68965
+14:63 1 7899de3f0ee25c8c
+21:22 1 05ffae1347edeba7
+24:52 1 954f5e977ed274c3
+
+=== 132 src/lib/demos/terminal.svelte	emmet.txt
+20 words
+5:42 1 f00984bc0d8fd92c
+5:54 1 e25de1d85f14cc25
+13:62 1 79eb2ea2b6474a64
+20:21 1 eeca3f4193d5ea03
+23:51 1 0c7288005ba22c06
+
+=== 8 src/lib/demos/theme-selector-variants.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/theme-selector.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/toc.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tree-view-custom-icons.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/tree-view.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/underline-tabs-overflow.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/demos/underline-tabs.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/demos/use-frecency.svelte	emmet.txt
+0 words
+
+=== 59 src/lib/demos/use-media-custom.svelte	emmet.txt
+12 words
+14:12 1 06e0e92232c9a6ac
+14:30 1 6b55c4e052fbf888
+
+=== 58 src/lib/demos/use-media.svelte	emmet.txt
+8 words
+22:12 1 039b6de551d4d155
+22:30 1 11f4d5aabd016ec2
+
+=== 8 src/lib/demos/use-promise.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/demos/window.svelte	emmet.txt
+5 words
+
+=== 8 src/lib/docs/api-reference/api-reference.svelte	emmet.txt
+1 words
+
+=== 85 src/lib/docs/api-reference/reference-table.svelte	emmet.txt
+10 words
+37:21 3 269de9bdd858df09
+37:38 38 9edbfe8af0ac9f60
+37:48 1 6d77a6584ae4a472
+
+=== 8 src/lib/docs/tree-view-file-custom.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(app)/+layout.svelte	emmet.txt
+0 words
+
+=== 34 src/routes/(app)/+page.svelte	emmet.txt
+15 words
+28:33 9 20cdfb46a361f6f1
+
+=== 33 src/routes/(app)/actions/+page.svelte	emmet.txt
+5 words
+29:72 1 de6aeb5fb1ac9878
+
+=== 8 src/routes/(app)/components/+page.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/(app)/docs/[...slug]/+layout.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(app)/docs/[...slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/(app)/hooks/+page.svelte	emmet.txt
+5 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/demos/[...path]/+layout@.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/demos/[...path]/+page.svelte	emmet.txt
+1 words
+19:26 1 92d2b1c579457cbd
+

@@ -7585,7 +7585,7 @@ if (import.meta.hot) {
 }
 
 export default Nested;
-=== 79545 docs/src/lib/components/cards/notion-prompt-form.svelte	js
+=== 79556 docs/src/lib/components/cards/notion-prompt-form.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8083,7 +8083,7 @@ function Notion_prompt_form($$anchor, $$props) {
 
 																													$.add_svelte_meta(
 																														() => $.each(node_21, 17, () => Object.entries($.get(grouped)), ([type, items]) => type, ($$anchor, $$item) => {
-																															var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																															let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																															let type = () => $.get($$array)[0];
 
 																															type();
@@ -14551,7 +14551,7 @@ if (import.meta.hot) {
 }
 
 export default Code_tabs;
-=== 5896 docs/src/lib/components/color-format-selector.svelte	js
+=== 5907 docs/src/lib/components/color-format-selector.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14648,7 +14648,7 @@ function Color_format_selector($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_3, 17, () => Object.entries($.get(formats)), ([format, value]) => format, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let format = () => $.get($$array)[0];
 
 											format();
@@ -19878,7 +19878,7 @@ if (import.meta.hot) {
 }
 
 export default Doc_tabs;
-=== 18761 docs/src/lib/components/docs-copy-page.svelte	js
+=== 18783 docs/src/lib/components/docs-copy-page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -20169,7 +20169,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 
 													$.add_svelte_meta(
 														() => $.each(node_10, 17, () => Object.entries(menuItems), ([key, value]) => key, ($$anchor, $$item) => {
-															var $$array = $.derived(() => $.to_array($.get($$item), 2));
+															let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 															let key = () => $.get($$array)[0];
 
 															key();
@@ -20302,7 +20302,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 
 									$.add_svelte_meta(
 										() => $.each(node_16, 17, () => Object.entries(menuItems), ([key, value]) => key, ($$anchor, $$item) => {
-											var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array_1)[0];
 
 											key();
@@ -26706,7 +26706,7 @@ if (import.meta.hot) {
 }
 
 export default Tailwind_indicator;
-=== 42390 docs/src/lib/components/theme-customizer-code.svelte	js
+=== 42434 docs/src/lib/components/theme-customizer-code.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27226,7 +27226,7 @@ function Theme_customizer_code($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_11, 17, () => Object.entries($$props.activeThemeOKLCH?.light || {}), ([key, value]) => key, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array)[0];
 
 											key();
@@ -27277,7 +27277,7 @@ function Theme_customizer_code($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_13, 17, () => Object.entries($$props.activeThemeOKLCH?.dark || {}), ([key, value]) => key, ($$anchor, $$item) => {
-											var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array_1)[0];
 
 											key();
@@ -27424,7 +27424,7 @@ function Theme_customizer_code($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_21, 17, () => Object.entries($$props.activeTheme?.cssVars.light || {}), ([key, value]) => key, ($$anchor, $$item) => {
-											var $$array_2 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_2 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array_2)[0];
 
 											key();
@@ -27479,7 +27479,7 @@ function Theme_customizer_code($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_23, 17, () => Object.entries($$props.activeTheme?.cssVars.dark || {}), ([key, value]) => key, ($$anchor, $$item) => {
-											var $$array_3 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_3 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array_3)[0];
 
 											key();

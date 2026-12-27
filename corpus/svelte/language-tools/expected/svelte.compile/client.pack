@@ -9610,7 +9610,7 @@ export default function Input($$anchor) {
 	}
 ]
 
-=== 1779 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	js
+=== 1790 packages/svelte-vscode/test/grammar/samples/each-block/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -9645,7 +9645,7 @@ export default function Input($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 16, () => showGroups, ([key, items]) => key, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item, 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let key = () => $.get($$array)[0];
 		let items = () => $.get($$array)[1];
 	});
@@ -18263,7 +18263,7 @@ export default function Input($$anchor) {
 	}
 }
 
-=== 2790 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	js
+=== 2801 packages/svelte2tsx/test/sourcemaps/samples/each-block/input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -18328,7 +18328,7 @@ export default function Input($$anchor) {
 	var node_5 = $.sibling(node_3, 2);
 
 	$.each(node_5, 16, () => items, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item));
 		let id = () => $.get($$array)[0];
 		let rest = () => $.get($$array).slice(1);
 		var li_4 = root_1();

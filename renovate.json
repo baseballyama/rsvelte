@@ -113,7 +113,7 @@
 			"automerge": false
 		},
 		{
-			"description": "The oracles define expected output, so a bump also regenerates the corpus. svelte is included everywhere so the site and the workspace stay on the oracle's version.",
+			"description": "The oracles define expected output, so a bump also regenerates the corpus. svelte is included everywhere so the workspace stays on the oracle's version; the site keeps the one its published rsvelte reproduces.",
 			"matchFileNames": ["tools/oracle/package.json"],
 			"matchDepTypes": ["dependencies"],
 			"groupName": "oracles",

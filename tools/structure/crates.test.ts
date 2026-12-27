@@ -23,6 +23,7 @@ type Role =
 	| 'semantic'
 	| 'support'
 	| 'host_library'
+	| 'host_extension'
 	| 'host'
 	| 'capability'
 	| 'bridge'
@@ -39,6 +40,8 @@ function role(manifestPath: string): Role | undefined {
 		return 'support';
 	// Only hosts load configuration files; a plugin reads its options through the plugin interface.
 	if (path === 'hosts/configuration_loading') return 'host_library';
+	// What hosts give oxfmt and oxlint: a language's tools, and no host.
+	if (path === 'hosts/oxc_extension') return 'host_extension';
 	if (path.startsWith('hosts/')) return 'host';
 	// A language's trees are syntax, whether its crate parses them or only holds them.
 	if (/^languages\/[^/]+\/(syntax|tree)$/.test(path)) return 'syntax';
@@ -57,9 +60,19 @@ const allowed: Record<Role, readonly Role[]> = {
 	semantic: ['kernel', 'syntax', 'semantic'],
 	support: ['kernel'],
 	host_library: ['kernel', 'support'],
+	host_extension: ['kernel', 'syntax', 'semantic', 'support', 'capability'],
 	capability: ['kernel', 'syntax', 'semantic', 'support', 'capability'],
 	bridge: ['kernel', 'syntax', 'semantic', 'support', 'capability'],
-	host: ['kernel', 'syntax', 'semantic', 'support', 'host_library', 'capability', 'bridge'],
+	host: [
+		'kernel',
+		'syntax',
+		'semantic',
+		'support',
+		'host_library',
+		'host_extension',
+		'capability',
+		'bridge',
+	],
 	example: ['kernel', 'syntax', 'semantic', 'support', 'capability'],
 };
 
@@ -149,6 +162,7 @@ test('every workspace crate has a role from its path', () => {
 		'rsvelte_typescript_content_mapper',
 	]);
 	assert.deepEqual(named('host_library'), ['rsvelte_configuration_loading']);
+	assert.deepEqual(named('host_extension'), ['rsvelte_oxc_extension']);
 	assert.deepEqual(named('host'), [
 		'rsvelte_browser',
 		'rsvelte_command_line',

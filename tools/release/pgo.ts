@@ -43,6 +43,9 @@ export function cargoInvocation(
 /** A build whose cargo settings differ misses some 20,000 functions; a matching one, under 4,000. */
 const MISSING_LIMIT = 10_000;
 
+/** format, lint and typecheck exit with 1 or 2 for what they find in the corpus. */
+const FOUND = 2;
+
 /** Below this many counted blocks, the training ran nothing. */
 const COUNT_FLOOR = 1e9;
 
@@ -51,15 +54,21 @@ export function missingProfiles(output: string): number {
 	return output.match(/no profile data available for function/g)?.length ?? 0;
 }
 
-function run(command: string, args: string[], options: SpawnSyncOptions = {}): string {
+/** Runs a command and returns its stdout; an exit status above `accepted` is a failure. */
+export function run(
+	command: string,
+	args: string[],
+	options: SpawnSyncOptions = {},
+	accepted = 0,
+): string {
 	const result = spawnSync(command, args, {
 		cwd: ROOT,
 		encoding: 'utf8',
 		maxBuffer: 1 << 30,
+		stdio: ['ignore', 'pipe', 'inherit'],
 		...options,
 	});
-	// format, lint and typecheck exit with 1 or 2 for what they find in the corpus.
-	if (result.error || result.signal || (result.status ?? 3) > 2)
+	if (result.error || result.signal || result.status === null || result.status > accepted)
 		throw new Error(
 			`${command} ${args.join(' ')}: ${result.error ?? result.signal ?? result.status}`,
 		);
@@ -118,11 +127,16 @@ function train(directory: string, programs: string, addon: string): void {
 	];
 	const rsvelte = path.join(programs, process.platform === 'win32' ? 'rsvelte.exe' : 'rsvelte');
 	const quiet = { cwd: directory, stdio: 'ignore' } as const;
-	for (const command of commands) run(rsvelte, command, quiet);
-	run(rsvelte, ['typecheck'], { ...quiet, cwd: path.join(directory, 'typecheck') });
+	for (const command of commands) run(rsvelte, command, quiet, FOUND);
+	run(rsvelte, ['typecheck'], { ...quiet, cwd: path.join(directory, 'typecheck') }, FOUND);
 	const env = { ...process.env, RSVELTE_BINDING: addon };
 	for (const command of commands)
-		run(process.execPath, [path.join(ROOT, 'apps/rsvelte/bin.js'), ...command], { ...quiet, env });
+		run(
+			process.execPath,
+			[path.join(ROOT, 'apps/rsvelte/bin.js'), ...command],
+			{ ...quiet, env },
+			FOUND,
+		);
 }
 
 function addonFile(target: string): string {
@@ -145,7 +159,8 @@ function buildWithProfile(target: string): void {
 	const host = /host: (\S+)/.exec(run('rustc', ['-vV']))![1]!;
 	const profdata = path.join(sysroot, 'lib/rustlib', host, 'bin', 'llvm-profdata');
 	const profiles = fs.readdirSync(raw).map((f) => path.join(raw, f));
-	run(profdata, ['merge', '-o', profile, ...profiles]);
+	// The type checker can end a content mapper while it writes its profile. The merge skips that one.
+	run(profdata, ['merge', '--failure-mode=all', '-o', profile, ...profiles]);
 	const summary = run(profdata, ['show', profile]);
 	const count = Number(/Total count: (\d+)/.exec(summary)![1]);
 	console.error(`profile: ${count} counted blocks`);

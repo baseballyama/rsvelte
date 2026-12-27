@@ -37,10 +37,10 @@ export default {
 			entry: ['launcher.js', 'program.js'],
 		},
 		'apps/rsvelte': {
-			// The Rust tool that builds the WebAssembly module, and the module, which only the
+			// The Rust tool that builds the WebAssembly modules, and the modules, which only the
 			// package job builds.
 			ignoreBinaries: ['wasm-pack'],
-			ignoreUnresolved: ['#wasm'],
+			ignoreUnresolved: ['#wasm', '#wasm-check', '#wasm-tools'],
 		},
 		'apps/vscode': {
 			// The extension host loads the bundle of the first, and VS Code the bundle of the last.

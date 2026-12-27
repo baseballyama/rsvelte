@@ -16797,7 +16797,7 @@ export default function SharedTooltip_html($$anchor, $$props) {
 		height: 250px;
 	}
 
-=== 6340 src/routes/_components/Tooltip.html.svelte	js
+=== 6351 src/routes/_components/Tooltip.html.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -16943,7 +16943,7 @@ export default function Tooltip_html($$anchor, $$props) {
 
 													$.add_svelte_meta(
 														() => $.each(node_4, 17, () => Object.entries($.get(tooltipFeature)), $.index, ($$anchor, $$item) => {
-															var $$array = $.derived(() => $.to_array($.get($$item), 2));
+															let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 															let key = () => $.get($$array)[0];
 
 															key();
@@ -21718,7 +21718,7 @@ export default function MapLayered($$anchor, $$props) {
 		height: 250px;
 	}
 
-=== 6635 src/routes/_examples/MapSvg.svelte	js
+=== 6646 src/routes/_examples/MapSvg.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -21868,7 +21868,7 @@ export default function MapSvg_1($$anchor, $$props) {
 
 													$.add_svelte_meta(
 														() => $.each(node_4, 17, () => Object.entries($.get(tooltipData)), $.index, ($$anchor, $$item) => {
-															var $$array = $.derived(() => $.to_array($.get($$item), 2));
+															let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 															let key = () => $.get($$array)[0];
 
 															key();
@@ -27591,7 +27591,7 @@ $.delegate(['click', 'change']);
 		}
 	}
 
-=== 11284 src/routes/components/+page.svelte	js
+=== 11295 src/routes/components/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -27842,7 +27842,7 @@ export default function _page($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_2, 21, () => Object.entries(groupBy($.get(componentGroup).components, (d) => d.group)), $.index, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let subgroup = () => $.get($$array)[0];
 
 					subgroup();

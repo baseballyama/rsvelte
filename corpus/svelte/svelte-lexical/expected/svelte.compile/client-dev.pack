@@ -8896,7 +8896,7 @@ export default function BoldButton($$anchor, $$props) {
 }
 
 $.delegate(['click']);
-=== 4330 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	js
+=== 4341 packages/svelte-lexical/src/lib/components/toolbar/CodeLanguageDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -8993,7 +8993,7 @@ export default function CodeLanguageDropDown($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node_1, 17, () => CODE_LANGUAGE_OPTIONS, $.index, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let value = () => $.get($$array)[0];
 
 							value();
@@ -9053,7 +9053,7 @@ export default function CodeLanguageDropDown($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 4616 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	js
+=== 4627 packages/svelte-lexical/src/lib/components/toolbar/CodeThemeShikiDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9158,7 +9158,7 @@ export default function CodeThemeShikiDropDown($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node_1, 17, () => CODE_THEME_OPTIONS_SHIKI, $.index, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let value = () => $.get($$array)[0];
 
 							value();
@@ -9653,7 +9653,7 @@ export default function DropDownTextColorPicker($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 3929 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	js
+=== 3940 packages/svelte-lexical/src/lib/components/toolbar/FontFamilyDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9737,7 +9737,7 @@ export default function FontFamilyDropDown($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node, 17, () => FONT_FAMILY_OPTIONS, $.index, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let option = () => $.get($$array)[0];
 
 							option();
@@ -9797,7 +9797,7 @@ export default function FontFamilyDropDown($$anchor, $$props) {
 
 	return $$pop;
 }
-=== 3785 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	js
+=== 3796 packages/svelte-lexical/src/lib/components/toolbar/FontSizeDropDown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -9886,7 +9886,7 @@ export default function FontSizeDropDown($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(node, 17, () => FONT_SIZE_OPTIONS, $.index, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let option = () => $.get($$array)[0];
 
 							option();

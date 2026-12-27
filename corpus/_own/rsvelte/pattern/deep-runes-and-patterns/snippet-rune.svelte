@@ -1,0 +1,1 @@
+{#snippet s(a = $state(1))}{a}{/snippet}

@@ -44,7 +44,7 @@ export default function Reads_before_transform($$anchor, $$props) {
 	});
 	var node_2 = $.sibling(node_1, 2);
 	$.each(node_2, 17, () => $$props.items, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 3));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 3));
 		let x = () => $.get($$array)[0];
 		let y = $.derived_safe_equal(() => $.fallback($.get($$array)[1], z));
 		let z = $.derived_safe_equal(() => $.fallback($.get($$array)[2], x()));

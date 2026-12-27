@@ -96764,7 +96764,7 @@ Main.render = function () {
 };
 
 export default Main;
-=== 985 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	js
+=== 905 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	js
 Main[$.FILENAME] = 'packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte';
 
 import * as $ from 'svelte/internal/server';
@@ -96782,8 +96782,6 @@ const state = {
 function Main($$renderer, $$props) {
 	$$renderer.component(
 		($$renderer) => {
-			var $$store_subs;
-
 			data.list.length = 0;
 			console.log('$inspect(', state, ')');
 			$$renderer.push(`<button>`);
@@ -96791,8 +96789,6 @@ function Main($$renderer, $$props) {
 			$$renderer.push(`update</button>`);
 			$.pop_element();
 			$$renderer.push(` ${$.escape(state.data.list)}`);
-
-			if ($$store_subs) $.unsubscribe_stores($$store_subs);
 		},
 		Main
 	);
@@ -96803,24 +96799,6 @@ Main.render = function () {
 };
 
 export default Main;
-=== 451 packages/svelte/tests/runtime-runes/samples/inspect-derived-2/main.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 951 packages/svelte/tests/runtime-runes/samples/inspect-derived-3/Item.svelte	js
 Item[$.FILENAME] = 'packages/svelte/tests/runtime-runes/samples/inspect-derived-3/Item.svelte';
 

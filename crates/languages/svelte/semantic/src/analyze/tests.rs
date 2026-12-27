@@ -69,7 +69,7 @@ fn a_global_block_scopes_no_element_and_uses_its_rules() {
 }
 
 #[test]
-fn a_call_in_a_snippet_default_needs_context_and_one_in_a_block_pattern_does_not() {
+fn a_call_in_a_snippet_default_or_a_block_pattern_needs_context() {
     let needs = |source: &str| analyzed(source, |_, _, analysis| analysis.needs_context);
     let script = "<script>let { f, xs } = $props();</script>";
     assert!(!needs(&format!(
@@ -78,11 +78,10 @@ fn a_call_in_a_snippet_default_needs_context_and_one_in_a_block_pattern_does_not
     assert!(needs(&format!(
         "{script}{{#snippet s(v = f())}}{{v}}{{/snippet}}{{@render s()}}"
     )));
-    // From svelte 5.57.3: its visitors never meet an `{#each}` or `{:then}` pattern.
-    assert!(!needs(&format!(
+    assert!(needs(&format!(
         "{script}{{#each xs as {{ v = f() }}}}{{v}}{{/each}}"
     )));
-    assert!(!needs(&format!(
+    assert!(needs(&format!(
         "{script}{{#await xs then [v = f()]}}{{v}}{{/await}}"
     )));
 }

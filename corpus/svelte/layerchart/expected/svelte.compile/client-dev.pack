@@ -14062,7 +14062,7 @@ export default function Highlight_color_based_on_value_using_tooltip_slot_prop($
 	}
 ]
 
-=== 9351 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	js
+=== 9362 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -14143,7 +14143,7 @@ export default function Multiple_series_highlight_on_hover($$anchor, $$props) {
 
 						$.add_svelte_meta(
 							() => $.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let fruit = () => $.get($$array)[0];
 
 								fruit();
@@ -15064,7 +15064,7 @@ export default function Multiple_series_with_labels($$anchor, $$props) {
 	}
 ]
 
-=== 8400 docs/src/examples/components/Area/multiple-series.svelte	js
+=== 8411 docs/src/examples/components/Area/multiple-series.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -15144,7 +15144,7 @@ export default function Multiple_series($$anchor, $$props) {
 
 						$.add_svelte_meta(
 							() => $.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let fruit = () => $.get($$array)[0];
 
 								fruit();
@@ -76737,7 +76737,7 @@ export default function Use_id($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2457 docs/src/examples/components/ColorRamp/basic.svelte	js
+=== 2468 docs/src/examples/components/ColorRamp/basic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -76781,7 +76781,7 @@ export default function Basic($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => interpolators, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let name = () => $.get($$array)[0];
 
 			name();
@@ -76834,7 +76834,7 @@ export default function Basic($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 2964 docs/src/examples/components/ColorRamp/pixelated.svelte	js
+=== 2975 docs/src/examples/components/ColorRamp/pixelated.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -76899,7 +76899,7 @@ export default function Pixelated($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div, 21, () => interpolators, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let name = () => $.get($$array)[0];
 
 			name();
@@ -76955,7 +76955,7 @@ export default function Pixelated($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 4481 docs/src/examples/components/ColorRamp/schemes.svelte	js
+=== 4492 docs/src/examples/components/ColorRamp/schemes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -76982,7 +76982,7 @@ export default function Schemes($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div, 21, () => schemes, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let name = () => $.get($$array)[0];
 
 			name();
@@ -98220,7 +98220,7 @@ export default function Us_state($$anchor, $$props) {
 	}
 ]
 
-=== 14897 docs/src/examples/components/GeoProjection/geojson-preview.svelte	js
+=== 14908 docs/src/examples/components/GeoProjection/geojson-preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -98589,7 +98589,7 @@ export default function Geojson_preview($$anchor, $$props) {
 
 													$.add_svelte_meta(
 														() => $.each(node_15, 17, () => Object.entries(data().properties), $.index, ($$anchor, $$item) => {
-															var $$array = $.derived(() => $.to_array($.get($$item), 2));
+															let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 															let key = () => $.get($$array)[0];
 
 															key();
@@ -99609,7 +99609,7 @@ export default function Shapefile_preview($$anchor, $$props) {
 	}
 ]
 
-=== 16733 docs/src/examples/components/GeoProjection/topojson-preview.svelte	js
+=== 16744 docs/src/examples/components/GeoProjection/topojson-preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -99988,7 +99988,7 @@ export default function Topojson_preview($$anchor, $$props) {
 
 													$.add_svelte_meta(
 														() => $.each(node_15, 17, () => Object.entries(data().properties), $.index, ($$anchor, $$item) => {
-															var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+															let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 															let key = () => $.get($$array_1)[0];
 
 															key();
@@ -152902,7 +152902,7 @@ export default function Math_formula($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 8273 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	js
+=== 8284 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -152981,7 +152981,7 @@ export default function Multiple_series_highlight_on_hover($$anchor, $$props) {
 
 						$.add_svelte_meta(
 							() => $.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item, $$index, $$array) => {
-								var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let fruit = () => $.get($$array_1)[0];
 
 								fruit();
@@ -153741,7 +153741,7 @@ export default function Multiple_series_with_labels($$anchor, $$props) {
 	}
 ]
 
-=== 7227 docs/src/examples/components/Spline/multiple-series.svelte	js
+=== 7238 docs/src/examples/components/Spline/multiple-series.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -153818,7 +153818,7 @@ export default function Multiple_series($$anchor, $$props) {
 
 						$.add_svelte_meta(
 							() => $.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item, $$index, $$array) => {
-								var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let fruit = () => $.get($$array_1)[0];
 
 								fruit();
@@ -177384,7 +177384,7 @@ export default function Kde($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 12192 docs/src/lib/components/DocsMenu.svelte	js
+=== 12214 docs/src/lib/components/DocsMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -177588,7 +177588,7 @@ export default function DocsMenu($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node_5, 17, () => guidesByCategory, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let category = () => $.get($$array)[0];
 
 			category();
@@ -177743,7 +177743,7 @@ export default function DocsMenu($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node_8, 17, () => componentsByCategory, $.index, ($$anchor, $$item) => {
-			var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let category = () => $.get($$array_1)[0];
 
 			category();
@@ -245935,7 +245935,7 @@ export default function GeoSpline_svg($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 5956 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	js
+=== 5967 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -246041,7 +246041,7 @@ export default function GeoTile_base($$anchor, $$props) {
 
 											$.add_svelte_meta(
 												() => $.each(node_4, 17, () => $.get(tiles), ([x, y, z]) => $$props.url(x, y, z), ($$anchor, $$item) => {
-													var $$array = $.derived(() => $.to_array($.get($$item), 3));
+													let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 3));
 													let x = () => $.get($$array)[0];
 
 													x();

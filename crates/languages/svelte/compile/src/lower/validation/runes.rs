@@ -2,8 +2,8 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    AssignmentTarget, Expression, ForStatementLeft, MemberExpression, MethodDefinitionKind,
-    VariableDeclaration,
+    AssignmentTarget, BindingPattern, Expression, ForStatementLeft, FormalParameters,
+    MemberExpression, MethodDefinitionKind, VariableDeclaration,
 };
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -12,12 +12,13 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     AttributeValue, ElementKind, MetadataTag, NodeKind,
 };
-use rsvelte_svelte_semantic::resolve::Resolution;
-use rsvelte_typescript_tree::{ExpressionIdentifier, document_span, node_span};
+use rsvelte_svelte_semantic::resolve::{Resolution, derives_expression, is_derived_rune};
+use rsvelte_typescript_tree::{ExpressionIdentifier, Tree, document_span, node_span};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::input::{CompileInput, Target};
 use crate::lower::attributes::event_attribute;
+use crate::lower::script::awaits_in_pattern;
 use crate::lower::validation::Unit;
 
 mod assignments;
@@ -164,6 +165,10 @@ struct RuneWalk<'a> {
 enum Root<'a> {
     Expression(ExpressionIdentifier, &'a Expression<'a>),
     Declaration(&'a VariableDeclaration<'a>),
+    /// What an `{#each}`, `{:then}` or `{:catch}` binds.
+    Pattern(&'a BindingPattern<'a>),
+    /// What a `{#snippet}` takes.
+    Parameters(&'a FormalParameters<'a>),
 }
 
 /// Raises upstream's rune placement, rune argument and assignment errors, a `bind:` target's
@@ -251,12 +256,7 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
             _ => None,
         })
         .collect();
-    let mut template: Vec<(u32, Root<'_>)> = (javascript.expressions())
-        .map(|(identifier, e)| (e.span().start, Root::Expression(identifier, e)))
-        .chain((javascript.declarations()).map(|(_, d)| (d.span.start, Root::Declaration(d))))
-        .collect();
-    // The tree keeps them in the order the parser met them, which is not the document's.
-    template.sort_by_key(|&(start, _)| start);
+    let template = roots(javascript);
     walk.root = Place {
         parent: Parent::Other,
         module: false,
@@ -296,10 +296,15 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
                     walk.refused = None;
                 }
             }
-            Root::Declaration(d) => {
+            root => {
                 walk.tag = None;
                 walk.root.parent = Parent::Other;
-                walk.visit_variable_declaration(d);
+                match root {
+                    Root::Expression(..) => unreachable!("matched above"),
+                    Root::Declaration(d) => walk.visit_variable_declaration(d),
+                    Root::Pattern(pattern) => walk.visit_binding_pattern(pattern),
+                    Root::Parameters(parameters) => walk.visit_formal_parameters(parameters),
+                }
             }
         }
     }
@@ -307,6 +312,19 @@ fn walk_template<'a>(input: &CompileInput<'a>, mut walk: RuneWalk<'a>) -> Result
         (Some(error), _) | (None, Some(error)) => Err(error),
         (None, None) => Ok(()),
     }
+}
+
+/// What the template holds, by where each starts, in document order.
+fn roots(javascript: &Tree) -> Vec<(u32, Root<'_>)> {
+    let mut roots: Vec<(u32, Root<'_>)> = (javascript.expressions())
+        .map(|(identifier, e)| (e.span().start, Root::Expression(identifier, e)))
+        .chain((javascript.declarations()).map(|(_, d)| (d.span.start, Root::Declaration(d))))
+        .chain((javascript.patterns()).map(|(_, p)| (p.span.start, Root::Pattern(&p.pattern))))
+        .chain((javascript.parameters()).map(|(_, p)| (p.span.start, Root::Parameters(p))))
+        .collect();
+    // The tree keeps them in the order the parser met them, which is not the document's.
+    roots.sort_by_key(|&(start, _)| start);
+    roots
 }
 
 /// A walk over the module script, then the instance's.
@@ -410,9 +428,9 @@ impl<'a> RuneWalk<'a> {
         let in_derived = || {
             self.frames.iter().rev().find_map(|f| match f.kind {
                 AstKind::Function(_) | AstKind::ArrowFunctionExpression(_) => Some(false),
-                AstKind::CallExpression(call) => {
-                    (self.res.rune_of_call(call) == Some("$derived")).then_some(true)
-                }
+                AstKind::CallExpression(call) => (self.res.rune_of_call(call))
+                    .is_some_and(derives_expression)
+                    .then_some(true),
                 _ => None,
             }) == Some(true)
         };
@@ -476,6 +494,18 @@ impl<'a> RuneWalk<'a> {
                 let rune = res.rune_named(init.get_inner_expression());
                 if rune == Some("$props") {
                     check_props_pattern(declarator)?;
+                }
+                // Each path of the pattern is read in a synchronous derived.
+                if rune.is_some_and(is_derived_rune)
+                    && !declarator.id.is_binding_identifier()
+                    && awaits_in_pattern(&declarator.id)
+                {
+                    return crate::lower::invalid(
+                        "derived_invalid_await",
+                        "Cannot use `await` in the destructuring pattern of a derived declaration. \
+                            Move the `await` into the derived expression instead",
+                        node_span(&declarator.id),
+                    );
                 }
                 return Ok(rune);
             }

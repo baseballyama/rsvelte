@@ -34,6 +34,12 @@ pub struct Evaluation {
 }
 
 impl Evaluation {
+    /// Whether the value, which must be known, is truthy.
+    #[must_use]
+    pub fn is_truthy(&self) -> bool {
+        self.value.truthy()
+    }
+
     fn from_values(values: Values) -> Self {
         let value = values.value().clone();
         let facts = ValueFacts::of(&values);

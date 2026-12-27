@@ -1,4 +1,4 @@
-// svelte 5.62.0, aria-query 5.3.1, axobject-query 4.1.0
+// svelte 5.63.0, aria-query 5.3.1, axobject-query 4.1.0
 
 pub(super) const INTERACTIVE_ROLES: Names = Names(Run::new(0, 38));
 

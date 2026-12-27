@@ -22,7 +22,7 @@ export default function Class_state_in_constructor($$anchor, $$props) {
 		#a = $.state();
 		#b = $.state($.proxy({ val: -1 }));
 		constructor() {
-			this.#a.v || $.set(this.#a, { val: 0 }, true);
+			$.get(this.#a) || $.set(this.#a, { val: 0 }, true);
 			this.#b.v.val += 1;
 			this.#sum = $.derived(() => $.get(this.#a).val + $.get(this.#b).val);
 			this.#copy = $.state($.proxy(this.#b.v));

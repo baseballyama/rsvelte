@@ -1451,83 +1451,83 @@
 === 51 bigint_constant_fold_3539/an_operation_on_a_bigint_folds_to_the_value_official_computes/f81dcf0aeddb1510.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;;AACO,CAAC"}
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,KAAK,EAAE;AADL,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,GAAG,GAAG,EAAE;AADJ,CAAC"}
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	error.txt
-Division by zero
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,EAAE;AADH,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,IAAI,CAAC;AADH,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,KAAK,EAAE;AADL,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 91 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,IAAI,CAAC,GAAG,CAAC,CAAC,EAAE,CAAC;AADT,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,IAAI;AADL,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,IAAI;AADL,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	error.txt
-Division by zero
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,EAAE;AADH,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 66 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,CAAC,EAAE;AADC,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,IAAI,CAAC;AADH,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,CAAC;AADF,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,GAAG;AADJ,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,GAAG,SAAS;AADV,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,IAAI,CAAC;AADH,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 71 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,CAAC,GAAG,EAAE;AADF,CAAC"}
 
-=== 26 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	error.txt
-Exponent must be positive
+=== 76 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,EAAE,IAAI,CAAC,EAAE;AADL,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 86 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,IAAI,CAAC,KAAK,CAAC,EAAE,CAAC;AADV,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 96 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;gCAEG,IAAI,CAAC,GAAG,CAAC,EAAE,EAAE,EAAE,CAAC;AADZ,CAAC"}
 
 === 51 bigint_constant_fold_3539/the_non_bigint_folds_are_unchanged/019ac59230992ac1.svelte	js.map
 {"version":3,"mappings":";;qDAAA,CAAC;;AACO,CAAC"}

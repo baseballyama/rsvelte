@@ -1,0 +1,613 @@
+# rsvelte pack 1
+=== 8 src/_components/Annotations.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AnnotationsData.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Area-D3.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Area.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AreaStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/ArrowheadMarker.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Arrows.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisRadial.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisX.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisX.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisXTop.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisXTop.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisY.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisY.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisYRight.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/AxisYRight.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Bar.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/BarStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Beeswarm.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Beeswarm.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/BeeswarmForce.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/BeeswarmForce.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Brush.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/CalendarMonth.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/CirclePack.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/CirclePackForce.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/ClevelandDotPlot.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/ClevelandDotPlot.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Column.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/ColumnStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/GroupLabels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Key.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Labels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Line-D3.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Line.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Map.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Map.svg.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MapLabels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MapLabels.svg.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MapPoints.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MapPoints.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MapPoints.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/MultiLine.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/QuadTree.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/QuadTree.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Radar.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Sankey.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Scatter.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Scatter.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Scatter.svg.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Scatter.webgl.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SharedTooltip.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SharedTooltip.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SmallMultipleWrapper.percent-range.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SmallMultipleWrapper.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SyncedBrushWrapper.percent-range.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/SyncedBrushWrapper.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Tooltip.html.svelte	emmet.txt
+0 words
+
+=== 8 src/_components/Voronoi.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layouts/Canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layouts/Html.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layouts/ScaledSvg.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layouts/Svg.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/layouts/Webgl.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 1215 src/routes/+page.svelte	emmet.txt
+253 words
+73:16 1 64738baa9bef6d60
+73:18 20 db2d2188a499eee7
+73:50 3 73d5ca757cf02aab
+77:17 1 de93a4a66c627a9d
+77:49 1 b6c0725442f531f4
+77:63 2 b10c914a7c8249a6
+81:9 1 b2d0827adad861da
+81:44 1 24b766872ce95c73
+81:75 1 7f9547a15a70d5bf
+82:17 20 6fde25155afcd91c
+82:30 1 e6d8a7f34db61afa
+83:55 1 318e461b4d50da23
+89:54 9 50ff90d54d21c801
+89:84 3 7ab7eacbca79c7b2
+91:82 2 d591104a25d2f485
+91:91 1 c171195c51e1f6df
+95:11 1 8d5a677922ae1b58
+95:46 1 0f9f770189e48fda
+99:15 1 800f70a41cb3f619
+99:19 1 91ec3a849ee05950
+99:72 1 a09dc5b1ef93bd9b
+100:25 38 e9811a932eef22c6
+100:27 20 2e4978c779b0a5a5
+100:46 1 41ed484c81e15bd2
+100:51 1 4f0ac125bbc718ee
+123:86 1 4be1f6f65fdce7b1
+124:26 3 dd7f1ce82d7dfa15
+124:74 3 7a3f88ccf4ef016d
+124:87 1 279ac883cc17cd9f
+125:62 1 bfb71073a1f46d48
+125:78 1 3ab5a231d993978b
+125:91 1 09447ddb9e371e3d
+126:10 1 b525a3c752c9aa5a
+126:18 1 ad09f0b85fa1fea1
+126:27 1 2f97629100c316c3
+126:35 1 74b66c890017badd
+126:39 1 c9115ddb60cb28d6
+126:91 3 225355570cc60cfe
+127:30 1 3662b3b74f785bdc
+132:46 38 30851825063b187d
+132:67 36 842d5fdd206cd605
+140:6 3 69db38f0568a5809
+140:22 5 1d4f29d12e4284a4
+140:69 1 38547bb175280242
+141:43 1 bb302cdb0ce9d415
+141:91 1 9b5010c325b73ea4
+142:21 1 890c6c9b8b529aac
+
+=== 8 src/routes/_components/Annotations.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/AnnotationsData.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Area-D3.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Area.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/AreaStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Arrows.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/AxisRadial.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/AxisX.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/_components/AxisXTop.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/_components/AxisY.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/_components/AxisYRight.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/_components/Bar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/BarStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Beeswarm.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Beeswarm.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/BeeswarmForce.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/BeeswarmForce.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Brush.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/CirclePack.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/CirclePackForce.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/_components/ClevelandDotPlot.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/ClevelandDotPlot.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Column.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/ColumnStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/GroupLabels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Labels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Line-D3.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Line.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Map.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Map.svg.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MapLabels.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MapLabels.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MapPoints.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MapPoints.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MapPoints.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/MultiLine.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/QuadTree.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Radar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Sankey.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Scatter.canvas.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Scatter.svg.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/ScatterWebgl.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/SharedTooltip.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Tooltip.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components/Voronoi.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components_ssr/AxisX.html.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/_components_ssr/AxisXTop.html.svelte	emmet.txt
+7 words
+
+=== 8 src/routes/_components_ssr/AxisY.html.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/_components_ssr/AxisYRight.html.svelte	emmet.txt
+6 words
+
+=== 8 src/routes/_components_ssr/Key.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components_ssr/QuadTree.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components_ssr/Scatter.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_components_ssr/SharedTooltip.percent-range.html.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_error.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/AreaStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Bar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/BarStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Beeswarm.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/BeeswarmForce.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Brush.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/CirclePack.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/CirclePackForce.svelte	emmet.txt
+3 words
+
+=== 8 src/routes/_examples/CirclePackNested.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/ClevelandDotPlot.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Column.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/ColumnStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Histogram.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/_examples/Line.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/MapLayered.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/MapSvg.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/MultiLine.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Radar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Sankey.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Scatter.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/ScatterWebgl.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/SmallMultiples.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/_examples/SyncedBrush.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples/Timeplot.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/AreaStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Bar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/BarStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Brush.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Calendar.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/ClevelandDotPlot.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Column.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/ColumnStacked.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Histogram.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/_examples_ssr/Line.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/MapLayered.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/MapSvg.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/MultiLine.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Scatter.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/ScatterWebgl.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/SmallMultiples.svelte	emmet.txt
+2 words
+
+=== 8 src/routes/_examples_ssr/SyncedBrush.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_examples_ssr/Timeplot.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_site-components/CopyBtn.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_site-components/CopyIcon.svelte	emmet.txt
+9 words
+
+=== 8 src/routes/_site-components/DownloadBtn.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/_site-components/DownloadComponentBtn.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/_site-components/GuideContents.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/_site-components/Nav.svelte	emmet.txt
+2 words
+
+=== 922 src/routes/components/+page.svelte	emmet.txt
+131 words
+146:29 19 6343156b82a4557c
+146:53 1 293d8eda06a2fd4c
+146:74 5 2be1ca7addeeef91
+146:76 20 529c21253a909f19
+147:25 5 814787f2a92ce67b
+147:43 1 4bd19ca3a6f2ef85
+147:63 3 1ecd116e7ef0e74a
+148:9 20 64e5e89222977ee2
+148:22 1 5a5452eb45389e59
+148:49 3 d080ab71a4a713b4
+148:81 9 fa49d5b1860f11d6
+148:90 1 5815e7624a91f105
+149:12 1 a91fe7d3de166455
+149:20 1 8c7df8d7011007d6
+149:34 3 a5416911d813601c
+149:47 1 fdac7bd5ba5befbf
+153:55 9 d953535255a11b69
+153:63 1 0603b2f290bfa9d8
+153:75 36 e75aabf3f6997e30
+153:97 20 f34024e6e7b11863
+155:6 9 b6b9d09784fa932d
+155:27 1 f556ed9f8159edbc
+156:77 1 ad27d187264d9354
+156:85 1 8607c248f19501a6
+156:88 1 6d0ac1cbdc6d1717
+161:44 1 5dd7518c1f20e1de
+161:73 1 c1fd0cf11acf0bcd
+164:6 5 2108d75a512ca2fc
+164:39 1 31dd59ab75307fa2
+164:48 1 d2412b928c98ff56
+169:6 1 af5a2e714f1f74c9
+172:31 38 3c4f39724c7c8cad
+174:14 1 dbad62e6f86e1e0b
+174:38 5 4f2ffac53ad4fa1b
+174:61 1 98a00060d0de1267
+
+=== 36 src/routes/components/[slug]/+page.svelte	emmet.txt
+10 words
+161:11 36 b60a478add23189a
+
+=== 8 src/routes/example-ssr/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/example/[slug]/+page.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/guide/+page.svelte	emmet.txt
+6 words
+90:40 1 f4e62485ae737a47
+
+=== 8 src/scripts/svelte-app/src/routes/+layout.svelte	emmet.txt
+0 words
+

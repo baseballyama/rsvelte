@@ -4102,7 +4102,7 @@ export default function Footer_menu($$anchor, $$props) {
 	}
 
 
-=== 19946 src/lib/components/common/footer.svelte	js
+=== 19957 src/lib/components/common/footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -4353,7 +4353,7 @@ export default function Footer($$anchor, $$props) {
 					var div_7 = root_11();
 
 					$.each(div_7, 21, () => Object.entries($.get(socialSharing) || {}).filter(([key]) => !['active', 'position'].includes(key)), $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let key = () => $.get($$array)[0];
 						let social = () => $.get($$array)[1];
 						var fragment_10 = $.comment();
@@ -56040,7 +56040,7 @@ export default function _page($$anchor, $$props) {
 		text-decoration: line-through;
 	}
 
-=== 3932 src/routes/(www)/products/[slug]/components/product-aggregation.svelte	js
+=== 3943 src/routes/(www)/products/[slug]/components/product-aggregation.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56064,7 +56064,7 @@ export default function Product_aggregation($$anchor, $$props) {
 			var div = root_1();
 
 			$.each(div, 21, () => Object.entries(page.data?.product?.ag || {}), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let optionName = () => $.get($$array)[0];
 				let values = () => $.get($$array)[1];
 				var fragment_1 = $.comment();
@@ -58191,7 +58191,7 @@ export default function Product_gallery($$anchor, $$props) {
 }
 
 $.delegate(['click', 'keydown']);
-=== 1519 src/routes/(www)/products/[slug]/components/product-gallery.svelte	warnings.json
+=== 2355 src/routes/(www)/products/[slug]/components/product-gallery.svelte	warnings.json
 [
 	{
 		"code": "const_tag_deprecated",
@@ -58205,6 +58205,20 @@ $.delegate(['click', 'keydown']);
 			"line": 93,
 			"column": 43,
 			"character": 2898
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 119,
+			"column": 8,
+			"character": 3816
+		},
+		"end": {
+			"line": 122,
+			"column": 16,
+			"character": 3972
 		}
 	},
 	{
@@ -58236,6 +58250,20 @@ $.delegate(['click', 'keydown']);
 		}
 	},
 	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 281,
+			"column": 9,
+			"character": 9450
+		},
+		"end": {
+			"line": 284,
+			"column": 17,
+			"character": 9613
+		}
+	},
+	{
 		"code": "const_tag_deprecated",
 		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
 		"start": {
@@ -58247,6 +58275,20 @@ $.delegate(['click', 'keydown']);
 			"line": 299,
 			"column": 43,
 			"character": 10219
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 313,
+			"column": 7,
+			"character": 10667
+		},
+		"end": {
+			"line": 316,
+			"column": 15,
+			"character": 10828
 		}
 	}
 ]
@@ -58275,7 +58317,7 @@ $.delegate(['click', 'keydown']);
 		color: var(--ed-ink);
 	}
 
-=== 1930 src/routes/(www)/products/[slug]/components/product-meta-data-section.svelte	js
+=== 1941 src/routes/(www)/products/[slug]/components/product-meta-data-section.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -58300,7 +58342,7 @@ export default function Product_meta_data_section($$anchor, $$props) {
 			var div_1 = $.child(div);
 
 			$.each(div_1, 21, () => $.get(metadataEntries), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let key = () => $.get($$array)[0];
 				let value = () => $.get($$array)[1];
 				var div_2 = root();

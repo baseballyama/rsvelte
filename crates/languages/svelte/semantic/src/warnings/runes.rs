@@ -46,9 +46,9 @@ pub(super) fn runes(
     if !awaits.is_empty() {
         return true;
     }
-    resolution
-        .unresolved_names()
-        .any(|name| is_rune(name) && !resolution.is_store_subscription(name))
+    resolution.unbound(is_rune).any(|(name, references)| {
+        (references.iter()).any(|&r| !resolution.subscribes(name, resolution.reference_span(r)))
+    })
 }
 
 /// `dollar_prefix_invalid` and `dollar_binding_invalid`, with where the compiler raises each.
@@ -436,7 +436,7 @@ fn legacy_rune_calls(
                 && let name = callee.name.as_str()
                 && matches!(name, "$state" | "$derived" | "$props")
                 && (self.resolution.symbol(callee).is_some()
-                    || !self.resolution.is_store_subscription(name))
+                    || !self.resolution.subscribes(name, callee.span))
             {
                 let at = document_span(call.span);
                 let raised = Raised {

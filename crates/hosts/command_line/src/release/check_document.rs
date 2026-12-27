@@ -2,9 +2,9 @@
 
 use std::path::Path;
 
-use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths::canonicalize;
+use rsvelte_typescript_check::write_report;
 
 use crate::commands::typecheck::{self, Checked};
 use crate::configuration;
@@ -49,38 +49,12 @@ pub fn check_document(directory: &Path, file_name: &str, text: &str) -> Result<S
         return Err(format!("{file_name}: {}", failure.message));
     }
     let findings = outputs().flat_map(|output| &output.findings);
-    Ok(render(
+    let mut json = StructuredDataWriter::new(true);
+    write_report(
+        &mut json,
         &path,
         text,
         findings.map(|finding| &finding.diagnostic),
-    ))
-}
-
-/// The findings of a document with `text` at `path`, placed as `rsvelte typecheck` places them.
-fn render<'d>(path: &Path, text: &str, found: impl Iterator<Item = &'d Diagnostic>) -> String {
-    let place = typecheck::placement(path, text);
-    let mut w = StructuredDataWriter::new(true);
-    w.begin_array();
-    for d in found {
-        w.begin_object()
-            .key("severity")
-            .write_string(d.severity.as_str())
-            .key("code")
-            .write_string(&d.code)
-            .key("message")
-            .write_string(&d.message);
-        for (key, at) in [("start", d.span.start_offset), ("end", d.span.end_offset)] {
-            let at = place(at);
-            w.key(key)
-                .begin_object()
-                .key("line")
-                .write_number(at.line - 1)
-                .key("character")
-                .write_number(at.column)
-                .end_object();
-        }
-        w.end_object();
-    }
-    w.end_array();
-    w.finish()
+    );
+    Ok(json.finish())
 }

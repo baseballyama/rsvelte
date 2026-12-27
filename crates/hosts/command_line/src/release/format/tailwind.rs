@@ -6,6 +6,7 @@ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use oxfmt::HostTailwindSorter;
+use rsvelte_oxc_extension::format::ProjectTailwind;
 use rsvelte_svelte_format::tailwind::ClassSorter;
 use serde_json::{Value, json};
 
@@ -133,10 +134,19 @@ impl HostTailwindSorter for Tailwind {
     }
 }
 
+impl ProjectTailwind for Tailwind {
+    fn for_file(&self, options: Value) -> Arc<dyn ClassSorter> {
+        Arc::new(ForFile {
+            tailwind: self.clone(),
+            options,
+        })
+    }
+}
+
 /// The sorter of one Svelte file, whose options name its project.
-pub(super) struct ForFile {
-    pub(super) tailwind: Tailwind,
-    pub(super) options: Value,
+struct ForFile {
+    tailwind: Tailwind,
+    options: Value,
 }
 
 impl ClassSorter for ForFile {
@@ -161,7 +171,7 @@ impl ClassSorter for ForFile {
     }
 }
 
-pub(super) struct Process {
+struct Process {
     child: Child,
     input: Option<ChildStdin>,
     output: BufReader<ChildStdout>,

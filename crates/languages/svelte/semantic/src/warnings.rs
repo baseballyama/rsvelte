@@ -57,6 +57,8 @@ pub struct CompileWarnings {
     pub awaits: Vec<Span>,
     /// Whether the compiler is in runes mode, given or inferred.
     pub runes: bool,
+    /// Whether [`Options::server`] changes the warnings.
+    pub by_target: bool,
 }
 
 impl CompileWarnings {
@@ -67,6 +69,7 @@ impl CompileWarnings {
         "a11y_aria_attributes",
         "a11y_autocomplete_valid",
         "a11y_autofocus",
+        "a11y_autoplay",
         "a11y_click_events_have_key_events",
         "a11y_consider_explicit_label",
         "a11y_distracting_elements",
@@ -185,6 +188,8 @@ pub struct Options {
     pub runes: Option<bool>,
     /// The `customElement` option.
     pub custom_element: bool,
+    /// `generate: 'server'`, whose markup turns on a boolean attribute given an empty string.
+    pub server: bool,
 }
 
 impl Options {
@@ -196,6 +201,7 @@ impl Options {
         Self {
             runes,
             custom_element: names("tag") || names("customElement"),
+            server: false,
         }
     }
 }
@@ -264,6 +270,7 @@ pub fn warnings(
             resolution,
             runes,
             custom_element: is_custom_element,
+            server: options.server,
             name: &name,
             basename,
         },
@@ -272,7 +279,6 @@ pub fn warnings(
     );
     template.fragment(component.root, a11y::Parent::None);
     let bind_this = std::mem::take(&mut template.bind_this);
-    let first_slot = template.first_slot.map(|(_, at)| at);
     component_errors(
         component,
         resolution,
@@ -280,7 +286,7 @@ pub fn warnings(
         template
             .event_directive
             .filter(|_| template.event_attributes),
-        first_slot,
+        template.first_slot.map(|(_, at)| at),
         is_custom_element,
         &mut out.errors,
     );
@@ -305,6 +311,7 @@ pub fn warnings(
         stylesheet_warnings(component, analysis, source, runes, &mut found);
     }
     let regions = ignore::regions(component, compiler_syntax_tree, source, runes, &mut found);
+    out.by_target = found.by_target;
     let (found, silenced) = found.finish(&VisitOrder::of(component, source));
     out.ignored = ignore::ignored(&found, &regions);
     for (ignored, silenced) in out.ignored.iter_mut().zip(silenced) {

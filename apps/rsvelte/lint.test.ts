@@ -65,7 +65,11 @@ test('lint() reports a Svelte rule in a component', async () => {
 	);
 });
 
-for (const config of [{ rules: { 'svelte/nope': 'error' } }, { rules: 1 }]) {
+for (const config of [
+	{ rules: { 'svelte/nope': 'error' } },
+	{ rules: 1 },
+	{ jsPlugins: ['./missing.js'] },
+]) {
 	test(`lint() rejects the configuration ${JSON.stringify(config)}`, async () => {
 		await assert.rejects(lint('a.svelte', '', config));
 	});

@@ -23,7 +23,7 @@ export default function Each_store_destructured($$anchor, $$props) {
 	});
 	var node_1 = $.sibling(node, 2);
 	$.each(node_1, 1, $items, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let a = () => $.get($$array)[0];
 		let b = () => $.get($$array)[1];
 		var button = root_1();

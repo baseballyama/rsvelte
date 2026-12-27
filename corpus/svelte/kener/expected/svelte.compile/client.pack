@@ -26425,7 +26425,7 @@ export default function DocsPageNavigation($$anchor, $$props) {
 	$.append($$anchor, nav);
 	$.pop();
 }
-=== 11612 src/routes/(docs)/docs/DocsSearch.svelte	js
+=== 11623 src/routes/(docs)/docs/DocsSearch.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -26664,7 +26664,7 @@ export default function DocsSearch($$anchor, $$props) {
 									var node_7 = $.first_child(fragment_6);
 
 									$.each(node_7, 17, () => Object.entries($.get(groupedResults)), ([group, groupResults]) => group, ($$anchor, $$item) => {
-										var $$array = $.derived(() => $.to_array($.get($$item), 2));
+										let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 										let group = () => $.get($$array)[0];
 										let groupResults = () => $.get($$array)[1];
 										var fragment_7 = $.comment();

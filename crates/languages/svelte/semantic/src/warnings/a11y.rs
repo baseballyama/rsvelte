@@ -11,6 +11,8 @@ use rsvelte_svelte_syntax::syntax_tree::{
 use rsvelte_typescript_semantic::number::string_to_number;
 use rustc_hash::{FxHashMap, FxHashSet};
 
+use crate::resolve::Resolution;
+
 mod elements;
 mod handlers;
 mod roles;
@@ -52,7 +54,8 @@ struct Attributes<'a> {
     handlers: Vec<&'a str>,
     spread: bool,
     contenteditable_attribute: bool,
-    contenteditable_binding: bool,
+    /// The names `bind:` directives bind.
+    bindings: Vec<&'a str>,
     source: &'a str,
     component: &'a Component,
 }
@@ -65,7 +68,7 @@ impl<'a> Attributes<'a> {
             handlers: Vec::new(),
             spread: false,
             contenteditable_attribute: false,
-            contenteditable_binding: false,
+            bindings: Vec::new(),
             source,
             component,
         };
@@ -89,10 +92,7 @@ impl<'a> Attributes<'a> {
                     out.map.insert(name, attribute);
                     out.contenteditable_attribute |= name == "contenteditable";
                 }
-                AttributeKind::Bind => {
-                    out.contenteditable_binding |=
-                        matches!(directive(), Some("textContent" | "innerHTML" | "innerText"));
-                }
+                AttributeKind::Bind => out.bindings.extend(directive()),
                 AttributeKind::On => {
                     if let Some(event) = directive() {
                         out.handler(event);
@@ -112,6 +112,10 @@ impl<'a> Attributes<'a> {
 
     fn handles(&self, event: &str) -> bool {
         self.handlers.contains(&event)
+    }
+
+    fn binds(&self, names: &[&str]) -> bool {
+        self.bindings.iter().any(|name| names.contains(name))
     }
 
     fn get(&self, name: &str) -> Option<&'a Attribute> {
@@ -230,6 +234,8 @@ fn interactivity(name: &str, attributes: &Attributes<'_>) -> Interactivity {
 /// One element being checked.
 struct Element<'a, 'o> {
     component: &'a Component,
+    resolution: &'a Resolution,
+    server: bool,
     source: &'a str,
     name: &'a str,
     span: Span,
@@ -238,16 +244,20 @@ struct Element<'a, 'o> {
     parent: Parent<'a>,
     attributes: Attributes<'a>,
     interactivity: Interactivity,
+    by_target: bool,
     out: &'o mut Vec<Diagnostic>,
 }
 
-/// Checks a `RegularElement` or, with `dynamic`, a `<svelte:element>`.
+/// Checks a `RegularElement` or, with `dynamic`, a `<svelte:element>`. Returns whether the other
+/// target's warnings differ.
 #[expect(
     clippy::too_many_arguments,
     reason = "one element's parts, as the surface tree stores them"
 )]
 pub(super) fn check_element<'a>(
     component: &'a Component,
+    resolution: &'a Resolution,
+    server: bool,
     source: &'a str,
     name: &'a str,
     span: Span,
@@ -256,11 +266,13 @@ pub(super) fn check_element<'a>(
     dynamic: bool,
     parent: Parent<'a>,
     out: &mut Vec<Diagnostic>,
-) {
+) -> bool {
     let attributes = Attributes::new(component, source, attributes);
     let interactivity = interactivity(name, &attributes);
     let mut element = Element {
         component,
+        resolution,
+        server,
         source,
         name,
         span,
@@ -269,9 +281,11 @@ pub(super) fn check_element<'a>(
         parent,
         attributes,
         interactivity,
+        by_target: false,
         out,
     };
     element.check();
+    element.by_target
 }
 
 impl Element<'_, '_> {
@@ -307,7 +321,7 @@ impl Element<'_, '_> {
         let a = &self.attributes;
         if !a.spread
             && !self.labelled()
-            && !a.contenteditable_binding
+            && !a.binds(&["textContent", "innerHTML", "innerText"])
             && tables::REQUIRED_CONTENT.contains(name)
             && !has_content(self.component, self.source, self.children)
         {

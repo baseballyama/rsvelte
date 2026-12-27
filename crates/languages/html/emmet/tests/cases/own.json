@@ -1,0 +1,9 @@
+{
+	"showAbbreviationSuggestions": true,
+	"syntaxProfiles": {
+		"html": "xhtml"
+	},
+	"extensionsPath": [
+		"own.snippets"
+	]
+}

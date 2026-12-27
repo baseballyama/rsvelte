@@ -17,6 +17,7 @@ crates/
 │   ├── compile/               compile tasks, or what compilers share (css: scoping)
 │   ├── format/                format tasks
 │   ├── lint/                  lint tasks, or what linters share (html: button types)
+│   ├── emmet/                 Emmet abbreviations (html)
 │   ├── check/                 type check tasks (svelte, typescript, vue)
 │   └── editor/                what an editor shows, such as folds and hovers (svelte)
 ├── languages/svelte/typescript_projection/  Svelte to TypeScript, for type checks
@@ -28,6 +29,7 @@ crates/
 │   └── vue_to_svelte/         Vue compiled for the Svelte runtime
 └── hosts/                     run plugins: command_line, browser; see hosts/README.md
     ├── configuration_loading/ loads configuration files, for hosts only
+    ├── oxc_extension/         the Svelte formatter in oxfmt and linter in oxlint, for hosts only
     └── content_mapper/        the content mapper rsvelte ships, for every language's documents
 ```
 

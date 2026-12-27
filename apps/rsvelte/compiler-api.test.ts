@@ -25,8 +25,8 @@ test('the peer range is the svelte the compiler reproduces', () => {
 
 test('another installed svelte stops the compiler and names both versions', () => {
 	assert.throws(
-		() => compiler(binding('5.62.0'), '5.59.1'),
-		/rsvelte\/compiler reproduces svelte 5\.62\.0, but svelte 5\.59\.1 is installed/,
+		() => compiler(binding('5.63.0'), '5.59.1'),
+		/rsvelte\/compiler reproduces svelte 5\.63\.0, but svelte 5\.59\.1 is installed/,
 	);
-	assert.equal(typeof compiler(binding('5.62.0'), '5.62.0').compile, 'function');
+	assert.equal(typeof compiler(binding('5.63.0'), '5.63.0').compile, 'function');
 });

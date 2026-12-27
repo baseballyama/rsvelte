@@ -3739,7 +3739,7 @@ if (import.meta.hot) {
 }
 
 export default Use_resize_observer;
-=== 5642 sites/docs/src/lib/components/demos/use-search-params.svelte	js
+=== 5653 sites/docs/src/lib/components/demos/use-search-params.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -3787,7 +3787,7 @@ function Use_search_params($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(node_1, 17, () => Object.entries(params.fields), ([key, _value]) => key, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let key = () => $.get($$array)[0];
 
 						key();

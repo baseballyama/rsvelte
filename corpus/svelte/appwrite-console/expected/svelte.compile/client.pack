@@ -5582,7 +5582,7 @@ $.delegate(['click', 'keyup']);
         }
     }
 
-=== 10069 src/lib/components/csvExportBox.svelte	js
+=== 10080 src/lib/components/csvExportBox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -5803,7 +5803,7 @@ export default function CsvExportBox($$anchor, $$props) {
 						var div = $.sibling(header, 2);
 
 						$.each(div, 21, () => [...$.get(exportItems).entries()], ([key, value]) => key, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let key = () => $.get($$array)[0];
 							let value = () => $.get($$array)[1];
 							var div_1 = root_1();
@@ -6034,7 +6034,7 @@ $.delegate(['click']);
         }
     }
 
-=== 13199 src/lib/components/csvImportBox.svelte	js
+=== 13210 src/lib/components/csvImportBox.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -6288,7 +6288,7 @@ export default function CsvImportBox($$anchor, $$props) {
 						var div = $.sibling(header, 2);
 
 						$.each(div, 21, () => [...$.get(importItems).entries()], ([key, value]) => key, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let key = () => $.get($$array)[0];
 							let value = () => $.get($$array)[1];
 							var div_1 = root_2();
@@ -93389,7 +93389,7 @@ export default function Create($$anchor, $$props) {
 	$.pop();
 	$$cleanup();
 }
-=== 3289 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	js
+=== 3300 src/routes/(console)/project-[region]-[project]/messaging/createMessageDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -93470,7 +93470,7 @@ export default function CreateMessageDropdown($$anchor, $$props) {
 							var node_2 = $.first_child(fragment_5);
 
 							$.each(node_2, 17, () => Object.entries(providers), $.index, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let type = () => $.get($$array)[0];
 								let option = () => $.get($$array)[1];
 								var fragment_6 = $.comment();
@@ -94854,7 +94854,7 @@ export default function Create($$anchor, $$props) {
 	}
 ]
 
-=== 3261 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	js
+=== 3272 src/routes/(console)/project-[region]-[project]/messaging/providers/createProviderDropdown.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -94911,7 +94911,7 @@ export default function CreateProviderDropdown($$anchor, $$props) {
 							var node_2 = $.first_child(fragment_3);
 
 							$.each(node_2, 17, () => Object.entries(providers), $.index, ($$anchor, $$item) => {
-								var $$array = $.derived(() => $.to_array($.get($$item), 2));
+								let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 								let type = () => $.get($$array)[0];
 								let option = () => $.get($$array)[1];
 								var fragment_4 = $.comment();
@@ -105677,7 +105677,7 @@ const val APPWRITE_PUBLIC_ENDPOINT = "${sdk.forProject(page.params.region, page.
         }
     }
 
-=== 27235 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	js
+=== 27246 src/routes/(console)/project-[region]-[project]/overview/platforms/createApple.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -105880,7 +105880,7 @@ APPWRITE_PUBLIC_ENDPOINT: "${sdk.forProject(page.params.region, page.params.proj
 															var node_4 = $.first_child(fragment_5);
 
 															$.each(node_4, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																let key = () => $.get($$array)[0];
 																let value = () => $.get($$array)[1];
 																var fragment_6 = $.comment();
@@ -106599,7 +106599,7 @@ APPWRITE_PUBLIC_ENDPOINT: "${sdk.forProject(page.params.region, page.params.proj
         }
     }
 
-=== 33936 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	js
+=== 33947 src/routes/(console)/project-[region]-[project]/overview/platforms/createFlutter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -106916,7 +106916,7 @@ client.ping();
 															var node_4 = $.first_child(fragment_5);
 
 															$.each(node_4, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																let key = () => $.get($$array)[0];
 																let value = () => $.get($$array)[1];
 																var fragment_6 = $.comment();
@@ -107740,7 +107740,7 @@ client.ping();
         }
     }
 
-=== 29041 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	js
+=== 29052 src/routes/(console)/project-[region]-[project]/overview/platforms/createReactNative.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -107960,7 +107960,7 @@ EXPO_PUBLIC_APPWRITE_ENDPOINT=${sdk.forProject(page.params.region, page.params.p
 															var node_4 = $.first_child(fragment_5);
 
 															$.each(node_4, 17, () => Object.entries(platforms), $.index, ($$anchor, $$item) => {
-																var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																let key = () => $.get($$array)[0];
 																let value = () => $.get($$array)[1];
 																var fragment_6 = $.comment();

@@ -62,6 +62,7 @@ impl Artifact for Compiled {
             Options {
                 runes: config.runes,
                 custom_element: false,
+                server: false,
             },
         );
         // A style sheet that does not parse stops the compile before analysis.

@@ -1,5 +1,5 @@
-// rsvelte/compiler bundled for a browser runs the WebAssembly module, and a server build leaves it
-// to Node.js. generated/wasm/ holds the module (`node scripts/generate.ts --dev`); CI's package job
+// The package bundled for a browser runs the WebAssembly modules, and a server build leaves it to
+// Node.js. generated/wasm/ holds the modules (`node scripts/generate.ts --dev`); CI's package job
 // builds it and runs this file.
 // oxlint-disable-next-line import/no-unassigned-import -- it lets `fetch` read the bundles' files
 import './browser.ts';
@@ -16,7 +16,7 @@ import {
 	writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 
@@ -46,6 +46,16 @@ writeFileSync(
 	join(app, 'main.js'),
 	`import { compile } from '@rsvelte/rsvelte/compiler';
 globalThis.compiled = compile(${JSON.stringify(SOURCE)}, { filename: 'App.svelte' }).js.code;`,
+);
+
+writeFileSync(
+	join(app, 'tools.js'),
+	`import { format } from '@rsvelte/rsvelte/format';
+import { lint } from '@rsvelte/rsvelte/lint';
+globalThis.tools = {
+	formatted: await format('a.ts', 'let  a'),
+	linted: (await lint('a.ts', 'debugger;')).map((d) => d.code),
+};`,
 );
 
 /** What the bundle at `file` compiled. */
@@ -115,4 +125,29 @@ test("Vite's server build that bundles the package runs the WebAssembly module",
 		build: { outDir: out, ssr: 'main.js' },
 	});
 	assert.equal(await compiled(join(out, 'main.js')), expected);
+});
+
+test('esbuild bundles the formatter and the linter for a browser, without the compiler', async () => {
+	const out = join(app, 'tools');
+	const { metafile } = await esbuild({
+		entryPoints: [join(app, 'tools.js')],
+		bundle: true,
+		format: 'esm',
+		platform: 'browser',
+		outdir: out,
+		logLevel: 'silent',
+		metafile: true,
+	});
+	const inputs = Object.keys(metafile.inputs).map((input) => basename(input));
+	assert.ok(inputs.includes('rsvelte_tools.js'), `the bundle has the module: ${inputs}`);
+	assert.ok(!inputs.includes('rsvelte.js'), `the bundle has no compiler: ${inputs}`);
+	copyFileSync(
+		join(installed, 'generated/wasm/rsvelte_tools_bg.wasm'),
+		join(out, 'rsvelte_tools_bg.wasm'),
+	);
+	await import(pathToFileURL(join(out, 'tools.js')).href);
+	assert.deepEqual((globalThis as { tools?: unknown }).tools, {
+		formatted: { code: 'let a;\n', errors: [] },
+		linted: ['eslint(no-debugger)'],
+	});
 });

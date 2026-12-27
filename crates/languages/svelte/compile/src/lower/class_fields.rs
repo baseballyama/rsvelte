@@ -4,18 +4,19 @@
 use std::borrow::Cow;
 
 use oxc_ast::ast::{
-    ClassBody, ClassElement, Expression, MemberExpression, MethodDefinitionKind, PropertyKey,
-    Statement,
+    AssignmentOperator, ClassBody, ClassElement, Expression, MemberExpression,
+    MethodDefinitionKind, PrivateFieldExpression, PropertyKey, Statement,
 };
+use oxc_ast_visit::{Visit, walk};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_svelte_semantic::resolve::Resolution;
+use rsvelte_svelte_semantic::resolve::{Resolution, is_derived_rune, is_state_rune};
 use rsvelte_typescript_tree::{document_span, node_span};
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::validation::Unit;
 
-/// A `$state`, `$state.raw`, `$derived` or `$derived.by` field.
+/// A field a state or a derived rune declares.
 #[derive(Clone)]
 pub(super) struct StateField {
     /// The field's name, with its `#` when private.
@@ -26,6 +27,9 @@ pub(super) struct StateField {
     /// The field definition, or the constructor's assignment, that declares it.
     pub at: oxc_span::Span,
     pub constructor: bool,
+    /// The private getter, without `#`, that an optional chain reads the field through, as a
+    /// `$.get(…)` around the read would break the chain.
+    pub getter: Option<Box<str>>,
 }
 
 impl StateField {
@@ -34,7 +38,7 @@ impl StateField {
     }
 
     pub(super) fn is_state(&self) -> bool {
-        matches!(self.rune, "$state" | "$state.raw")
+        is_state_rune(self.rune)
     }
 }
 
@@ -139,6 +143,9 @@ pub(super) fn class_fields(
             let Expression::AssignmentExpression(assign) = &s.expression else {
                 continue;
             };
+            if assign.operator != AssignmentOperator::Assign {
+                continue;
+            }
             let Some(member) = assign.left.as_member_expression() else {
                 continue;
             };
@@ -160,7 +167,68 @@ pub(super) fn class_fields(
         field.key = key.as_str().into();
         private_ids.push(key.into());
     }
+    if fields.iter().any(StateField::is_private) {
+        let mut chained = ChainedReads::default();
+        chained.visit_class_body(body);
+        for field in fields.fields.iter_mut().filter(|f| f.is_private()) {
+            if !chained.names.contains(&*field.key) {
+                continue;
+            }
+            let mut getter = format!("_{}", field.key);
+            while private_ids.iter().any(|id| *id == getter) {
+                getter.insert(0, '_');
+            }
+            field.getter = Some(getter.as_str().into());
+            private_ids.push(getter.into());
+        }
+    }
     Ok(fields)
+}
+
+/// The private names a class body reads where an earlier `?.` of the chain may skip the read; a
+/// class inside has fields of its own.
+#[derive(Default)]
+struct ChainedReads {
+    names: FxHashSet<Box<str>>,
+    inside: bool,
+}
+
+impl<'a> Visit<'a> for ChainedReads {
+    fn visit_class_body(&mut self, it: &ClassBody<'a>) {
+        if !std::mem::replace(&mut self.inside, true) {
+            walk::walk_class_body(self, it);
+        }
+    }
+
+    fn visit_private_field_expression(&mut self, it: &PrivateFieldExpression<'a>) {
+        if is_optional_chain(it) {
+            self.names.insert(it.field.name.as_str().into());
+        }
+        walk::walk_private_field_expression(self, it);
+    }
+}
+
+/// Upstream `is_optional_chain`: whether an earlier `?.` of the chain may skip this access.
+pub(super) fn is_optional_chain(member: &PrivateFieldExpression<'_>) -> bool {
+    if member.optional {
+        return true;
+    }
+    let mut object = &member.object;
+    loop {
+        let (optional, next) = match object {
+            Expression::StaticMemberExpression(m) => (m.optional, &m.object),
+            Expression::ComputedMemberExpression(m) => (m.optional, &m.object),
+            Expression::PrivateFieldExpression(m) => (m.optional, &m.object),
+            Expression::CallExpression(call) => (call.optional, &call.callee),
+            // The chain goes through the types upstream erases.
+            Expression::TSNonNullExpression(e) => (false, &e.expression),
+            _ => return false,
+        };
+        if optional {
+            return true;
+        }
+        object = next;
+    }
 }
 
 struct Analysis<'r> {
@@ -183,9 +251,12 @@ impl Analysis<'_> {
         };
         // Upstream erases the types before it reads a rune.
         let rune = value.and_then(|v| self.res.rune(v.get_inner_expression()));
-        let Some((rune @ ("$state" | "$state.raw" | "$derived" | "$derived.by"), _)) = rune else {
+        let Some((rune, _)) = rune else {
             return Ok(());
         };
+        if !is_state_rune(rune) && !is_derived_rune(rune) {
+            return Ok(());
+        }
         let span = document_span(at);
         if self.fields.by_name.contains_key(name.as_ref()) {
             return crate::lower::invalid(
@@ -210,6 +281,7 @@ impl Analysis<'_> {
             key,
             at,
             constructor,
+            getter: None,
         });
         Ok(())
     }

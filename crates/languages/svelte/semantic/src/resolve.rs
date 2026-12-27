@@ -27,7 +27,10 @@ mod runes;
 mod walk;
 
 pub use counts::Counts;
-pub use runes::{RUNE_ROOTS, RUNES, is_rune, rune_call};
+pub use runes::{
+    RUNE_ROOTS, RUNES, derives_expression, is_derived_rune, is_rune, is_state_rune, proxies,
+    rune_call,
+};
 pub use walk::{Roots, TemplateName, TemplateScope, walk};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -59,6 +62,8 @@ pub struct BindingInformation<'a> {
     pub is_function: bool,
     /// For props: the default value; for state/derived: the rune's argument.
     pub initial: Option<&'a Expression<'a>>,
+    /// `$derived.deep` declares it, so each value it is given is proxied.
+    pub deep: bool,
     /// For props: the key in `$$props` (the property name, not the local name).
     pub prop_key: Option<&'a PropertyKey<'a>>,
 }
@@ -187,14 +192,12 @@ fn resolve_scripts(
             &template,
         );
         let subscribed = if stores {
-            let instance_program = instance.and_then(|p| tree.get_program(p).scope_id.get());
             let instance_body = instance.map_or(&[][..], |p| &tree.get_program(p).body[..]);
             runes::subscribed(
                 semantic,
                 instance_scope,
-                instance_program,
                 instance_body,
-                module.is_some(),
+                module.map(|p| tree.get_program(p).span),
             )
         } else {
             runes::Subscriptions::default()
@@ -296,8 +299,7 @@ impl Resolution {
         self.semantic().nodes().kind(node).span()
     }
 
-    /// Whether `reference` is the callee of a call to the rune it names, which upstream's
-    /// `get_rune` of the reference's parent reads.
+    /// Whether `reference` is the root of the callee of a call to a rune, `$x(…)` or `$x.y(…)`.
     #[must_use]
     pub fn calls_rune(&self, reference: ReferenceId) -> bool {
         let nodes = self.semantic().nodes();
@@ -305,11 +307,15 @@ impl Resolution {
         let AstKind::IdentifierReference(identifier) = nodes.kind(node) else {
             return false;
         };
-        let AstKind::CallExpression(call) = nodes.parent_kind(node) else {
+        let mut parents = nodes.ancestor_kinds(node);
+        let mut parent = parents.next();
+        if let Some(AstKind::StaticMemberExpression(_)) = parent {
+            parent = parents.next();
+        }
+        let Some(AstKind::CallExpression(call)) = parent else {
             return false;
         };
-        matches!(&call.callee, Expression::Identifier(callee) if callee.span == identifier.span)
-            && is_rune(&identifier.name)
+        runes::named(call).is_some_and(|(_, root)| root.span == identifier.span)
     }
 
     /// The scope the reference `reference` is in.
@@ -425,6 +431,17 @@ impl Resolution {
         classify::initializer(self.semantic(), symbol)
     }
 
+    /// Where the declarator that binds `symbol` starts, or the name itself outside of one.
+    #[must_use]
+    pub fn declaration_start(&self, symbol: SymbolId) -> u32 {
+        let scoping = self.scoping();
+        let declaration = scoping.symbol_declaration(symbol);
+        match self.semantic().nodes().kind(declaration) {
+            AstKind::VariableDeclarator(declarator) => declarator.span.start,
+            _ => scoping.symbol_span(symbol).start,
+        }
+    }
+
     /// Upstream `get_rune`: the rune the call `e` makes, with its first argument. A callee whose
     /// root is a binding, or a store subscription such as `$state` beside a `state`, makes none.
     #[must_use]
@@ -460,6 +477,21 @@ impl Resolution {
                 .strip_prefix('$')
                 .is_some_and(|store| !store.is_empty() && !store.starts_with('$'))
             && (!is_rune(name) || facts.subscribed.contains(name))
+    }
+
+    /// Whether `name` is a rune's whose store the component declares, so that the module script
+    /// may only call it.
+    #[must_use]
+    pub fn shadows_rune(&self, name: &str) -> bool {
+        self.0.borrow_dependent().subscribed.declares(name)
+    }
+
+    /// [`Self::is_store_subscription`] of a reference: a rune's name in the module script is the
+    /// rune, whatever the instance's scope binds.
+    #[must_use]
+    pub fn subscribes(&self, name: &str, reference: Span) -> bool {
+        self.is_store_subscription(name)
+            && !(is_rune(name) && self.0.borrow_dependent().subscribed.in_module(reference))
     }
 
     /// Upstream `is_state_source`: in runes mode a `$state` needs a signal only if it is

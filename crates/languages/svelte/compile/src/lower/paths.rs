@@ -1,5 +1,6 @@
 //! Upstream's `extract_paths`: each name a destructuring pattern binds, with the expression that
-//! reads it from the destructured value. Snippet parameters and destructured `$derived` share it.
+//! reads it from the destructured value. Snippet parameters, `{#each}` contexts and destructured
+//! `$state` and `$derived` share it.
 
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{
@@ -11,21 +12,34 @@ use super::Builder;
 use super::builder::Runtime;
 use super::javascript::{is_simple_expression_in, literal_key_name};
 
-/// What a caller of [`extract_paths`] decides: how its script reads the pattern's own
-/// expressions, and how it keeps an array the pattern destructures.
+/// What a temporary of a pattern holds, which decides its name.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Temporary {
+    /// The array an array pattern reads its elements from.
+    Array,
+    /// The one evaluation of a default value that an object pattern destructures.
+    Object,
+}
+
+/// What a caller of [`Paths`] decides: how its script reads the pattern's own expressions, and
+/// how it declares what the pattern needs and binds.
 pub(super) trait Destructure<'a, 'o> {
+    /// Upstream's `extract_paths_in_order`: a temporary is declared between the names around it,
+    /// so an object pattern's default value may read an earlier name and still run once.
+    const IN_ORDER: bool;
+
     /// A key or a default value of the pattern, rewritten as the caller's script reads it.
     fn rewrite(&mut self, e: &'a Expression<'a>) -> Expression<'o>;
 
-    /// A fresh name for an array the pattern destructures.
-    fn array_name(&mut self) -> String;
+    /// A fresh name for a temporary.
+    fn temporary_name(&mut self, kind: Temporary) -> String;
 
-    /// Declares `$.to_array(…)` as `name`, which upstream calls an insert, and returns how a path
-    /// reads it.
-    fn array(&mut self, name: &str, value: Expression<'o>) -> Expression<'o>;
+    /// Declares `value` as `name`, which upstream calls an insert, and returns how a path reads
+    /// it.
+    fn temporary(&mut self, name: &str, value: Expression<'o>) -> Expression<'o>;
 
-    /// Called once `binding`'s path is read, as upstream gives a name its transform only then.
-    fn bound(&mut self, _binding: &'a BindingIdentifier<'a>, _default: bool) {}
+    /// Declares a name the pattern binds, which only then gets its transform.
+    fn path(&mut self, path: Path<'a, 'o>);
 
     /// How many pairs of parentheses upstream keeps around `e`, which make it no simple value.
     fn parentheses(&self, _e: &Expression<'_>) -> u8 {
@@ -46,76 +60,91 @@ pub(super) struct Path<'a, 'o> {
 }
 
 pub(super) struct Paths<'b, 'o, D> {
-    pub b: &'b Builder<'o>,
-    pub hooks: D,
-    /// The names of the pattern's arrays, last first: upstream names every one before it visits
-    /// a default value.
-    pub reserved: Vec<String>,
+    b: &'b Builder<'o>,
+    hooks: D,
+    /// The names of the pattern's temporaries, last first: upstream names every one before it
+    /// visits a default value.
+    reserved: Vec<String>,
 }
 
-impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
-    /// The paths of `pattern` read from `value`, in source order.
-    pub(super) fn extract(
-        &mut self,
-        pattern: &'a BindingPattern<'a>,
-        value: Expression<'o>,
-        default: bool,
-        paths: &mut Vec<Path<'a, 'o>>,
-    ) {
-        let mut arrays = 0;
-        count_arrays(pattern, &mut arrays);
-        self.reserved = (0..arrays).map(|_| self.hooks.array_name()).collect();
-        self.reserved.reverse();
-        self.extract_paths(pattern, value, default, paths);
+impl<'a, 'b, 'o, D: Destructure<'a, 'o>> Paths<'b, 'o, D> {
+    pub(super) const fn new(b: &'b Builder<'o>, hooks: D) -> Self {
+        Self {
+            b,
+            hooks,
+            reserved: Vec::new(),
+        }
     }
 
-    fn extract_paths(
+    /// Declares what `pattern` binds, read from `value`, in source order.
+    pub(super) fn extract(&mut self, pattern: &'a BindingPattern<'a>, value: Expression<'o>) {
+        self.reserve(|kinds| temporaries(pattern, kinds));
+        self.pattern(pattern, value, false);
+    }
+
+    /// [`Self::extract`] of `pattern = fallback`.
+    pub(super) fn extract_with_default(
         &mut self,
         pattern: &'a BindingPattern<'a>,
+        fallback: &'a Expression<'a>,
         value: Expression<'o>,
-        default: bool,
-        paths: &mut Vec<Path<'a, 'o>>,
     ) {
+        self.reserve(|kinds| temporaries_with_default(pattern, kinds));
+        self.with_default(pattern, fallback, value);
+    }
+
+    fn reserve(&mut self, list: impl FnOnce(&mut Vec<Temporary>)) {
+        let mut kinds = Vec::new();
+        list(&mut kinds);
+        self.reserved = (kinds.into_iter())
+            .filter(|&kind| D::IN_ORDER || kind == Temporary::Array)
+            .map(|kind| self.hooks.temporary_name(kind))
+            .collect();
+        self.reserved.reverse();
+    }
+
+    fn temporary(&mut self, value: Expression<'o>) -> Expression<'o> {
+        let name = self
+            .reserved
+            .pop()
+            .expect("each temporary of the pattern has a reserved name");
+        self.hooks.temporary(&name, value)
+    }
+
+    fn pattern(&mut self, pattern: &'a BindingPattern<'a>, value: Expression<'o>, default: bool) {
         match pattern {
-            BindingPattern::BindingIdentifier(binding) => {
-                self.hooks.bound(binding, default);
-                paths.push(Path {
-                    binding,
-                    value,
-                    default,
-                });
-            }
+            BindingPattern::BindingIdentifier(binding) => self.hooks.path(Path {
+                binding,
+                value,
+                default,
+            }),
             BindingPattern::ObjectPattern(object) => {
-                self.object(
-                    &object.properties,
-                    object.rest.as_deref(),
-                    value,
-                    default,
-                    paths,
-                );
+                self.object(&object.properties, object.rest.as_deref(), value, default);
             }
             BindingPattern::ArrayPattern(array) => {
-                self.array(
-                    &array.elements,
-                    array.rest.as_deref(),
-                    value,
-                    default,
-                    paths,
-                );
+                self.array(&array.elements, array.rest.as_deref(), value, default);
             }
             BindingPattern::AssignmentPattern(assignment) => {
-                let value = self.fallback(&assignment.right, value);
-                self.extract_paths(&assignment.left, value, true, paths);
+                self.with_default(&assignment.left, &assignment.right, value);
             }
         }
     }
 
-    /// Upstream `build_fallback`: `value`, or `fallback` when it is `undefined`.
-    pub(super) fn fallback(
+    fn with_default(
         &mut self,
+        pattern: &'a BindingPattern<'a>,
         fallback: &'a Expression<'a>,
         value: Expression<'o>,
-    ) -> Expression<'o> {
+    ) {
+        let mut value = self.fallback(fallback, value);
+        if D::IN_ORDER && pattern.is_object_pattern() {
+            value = self.temporary(value);
+        }
+        self.pattern(pattern, value, true);
+    }
+
+    /// Upstream `build_fallback`: `value`, or `fallback` when it is `undefined`.
+    fn fallback(&mut self, fallback: &'a Expression<'a>, value: Expression<'o>) -> Expression<'o> {
         let b = self.b;
         let parenthesized = self.hooks.parentheses(fallback) > 0;
         let hooks = &self.hooks;
@@ -143,7 +172,6 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
         rest: Option<&'a BindingRestElement<'a>>,
         value: Expression<'o>,
         default: bool,
-        paths: &mut Vec<Path<'a, 'o>>,
     ) {
         let b = self.b;
         let excluded: Vec<_> = if rest.is_some() {
@@ -174,11 +202,11 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
                     b.computed(object, key)
                 }
             };
-            self.extract_paths(&property.value, member, default, paths);
+            self.pattern(&property.value, member, default);
         }
         if let Some(rest) = rest {
             let value = b.runtime("exclude_from_object", [value, b.array(excluded)]);
-            self.extract_paths(&rest.argument, value, default, paths);
+            self.pattern(&rest.argument, value, default);
         }
     }
 
@@ -198,7 +226,6 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
         rest: Option<&'a BindingRestElement<'a>>,
         value: Expression<'o>,
         default: bool,
-        paths: &mut Vec<Path<'a, 'o>>,
     ) {
         let b = self.b;
         #[expect(clippy::cast_precision_loss, reason = "a pattern has few elements")]
@@ -207,51 +234,56 @@ impl<'a, 'o, D: Destructure<'a, 'o>> Paths<'_, 'o, D> {
         if rest.is_none() {
             arguments.push(length(elements.len()));
         }
-        let name = self
-            .reserved
-            .pop()
-            .expect("each array of the pattern has a reserved name");
-        let array = self.hooks.array(&name, b.runtime("to_array", arguments));
+        let array = self.temporary(b.runtime("to_array", arguments));
         for (index, element) in elements.iter().enumerate() {
             if let Some(element) = element.as_binding_pattern() {
                 let item = b.computed(array.clone_in(b.allocator()), length(index));
-                self.extract_paths(element, item, default, paths);
+                self.pattern(element, item, default);
             }
         }
         if let Some(rest) = rest {
             let value = b.call(b.member(array, "slice"), [length(elements.len())]);
-            self.extract_paths(&rest.argument, value, default, paths);
+            self.pattern(&rest.argument, value, default);
         }
     }
 }
 
-/// How many arrays `pattern` destructures, its default values aside.
-fn count_arrays(pattern: &BindingPattern<'_>, count: &mut usize) {
+/// The temporaries of `pattern` in the order it needs them, its default values' own aside.
+fn temporaries(pattern: &BindingPattern<'_>, kinds: &mut Vec<Temporary>) {
     match pattern {
         BindingPattern::BindingIdentifier(_) => {}
         BindingPattern::ObjectPattern(object) => {
             for property in &object.properties {
-                count_arrays(&property.value, count);
+                temporaries(&property.value, kinds);
             }
             if let Some(rest) = &object.rest {
-                count_arrays(&rest.argument, count);
+                temporaries(&rest.argument, kinds);
             }
         }
         BindingPattern::ArrayPattern(array) => {
-            *count += 1;
+            kinds.push(Temporary::Array);
             for element in array
                 .elements
                 .iter()
                 .filter_map(ArrayPatternElement::as_binding_pattern)
             {
-                count_arrays(element, count);
+                temporaries(element, kinds);
             }
             if let Some(rest) = &array.rest {
-                count_arrays(&rest.argument, count);
+                temporaries(&rest.argument, kinds);
             }
         }
-        BindingPattern::AssignmentPattern(assignment) => count_arrays(&assignment.left, count),
+        BindingPattern::AssignmentPattern(assignment) => {
+            temporaries_with_default(&assignment.left, kinds);
+        }
     }
+}
+
+fn temporaries_with_default(pattern: &BindingPattern<'_>, kinds: &mut Vec<Temporary>) {
+    if pattern.is_object_pattern() {
+        kinds.push(Temporary::Object);
+    }
+    temporaries(pattern, kinds);
 }
 
 /// Each name `pattern` binds, and whether a default value applies to it.

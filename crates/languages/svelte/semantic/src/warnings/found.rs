@@ -41,6 +41,8 @@ pub(super) struct Found {
     items: Vec<(Stage, u64, Diagnostic)>,
     /// The places where a check read a `svelte-ignore` itself, with the code it ignored there.
     silenced: Vec<(Span, &'static str)>,
+    /// Whether the other target's warnings differ.
+    pub(super) by_target: bool,
 }
 
 impl Found {

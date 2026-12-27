@@ -1,4 +1,4 @@
-// svelte 5.62.0, @vue/compiler-sfc 3.5.48
+// svelte 5.63.0, @vue/compiler-sfc 3.5.48
 
 use rsvelte_kernel::source::packed::{Strings, Text};
 

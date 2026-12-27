@@ -302,7 +302,7 @@ export default function Layer($$anchor, $$props) {
     pointer-events: none;
   }
 
-=== 5106 src/routes/_components/Code.svelte	js
+=== 5117 src/routes/_components/Code.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import { createHighlighter } from 'shiki';
@@ -333,7 +333,7 @@ export default function Code($$anchor, $$props) {
 			var div_1 = root_1();
 
 			$.each(div_1, 21, files, $.index, ($$anchor, $$item, i) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 1));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 				let title = () => $.get($$array)[0];
 				var button = root();
 				let classes;
@@ -1083,7 +1083,7 @@ $.delegate(['click']);
     margin: 1.5rem 0 0.25rem;
   }
 
-=== 2010 src/routes/_components/NavMenu.svelte	js
+=== 2021 src/routes/_components/NavMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -1102,7 +1102,7 @@ export default function NavMenu_1($$anchor, $$props) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => Object.entries($$props.items), $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let title = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var fragment_1 = $.comment();
@@ -1207,7 +1207,7 @@ export default function NavMenu_1($$anchor, $$props) {
     fill: transparent;
   }
 
-=== 2007 src/routes/examples/canvas-svg/App.svelte	js
+=== 2018 src/routes/examples/canvas-svg/App.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -1261,7 +1261,7 @@ export default function App($$anchor, $$props) {
 			var node_2 = $.first_child(fragment);
 
 			$.each(node_2, 17, () => $.get(centroids), $.index, ($$anchor, $$item, i) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let x = () => $.get($$array)[0];
 				let y = () => $.get($$array)[1];
 

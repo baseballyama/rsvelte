@@ -36096,7 +36096,7 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 3955 src/routes/admin-dashboard/(sidebar)/Footer.svelte	js
+=== 3966 src/routes/admin-dashboard/(sidebar)/Footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -36188,7 +36188,7 @@ export default function Footer($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(div, 21, () => brands, $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let component = () => $.get($$array)[0];
 
 						component();
@@ -36969,7 +36969,7 @@ export default function Navbar_1($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 15421 src/routes/admin-dashboard/(sidebar)/Sidebar.svelte	js
+=== 15432 src/routes/admin-dashboard/(sidebar)/Sidebar.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -37254,7 +37254,7 @@ export default function Sidebar_1($$anchor, $$props) {
 
 																		$.add_svelte_meta(
 																			() => $.each(node_7, 17, () => Object.entries(children()), $.index, ($$anchor, $$item, $$index, $$array) => {
-																				var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+																				let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																				let title = () => $.get($$array_1)[0];
 
 																				title();
@@ -43887,7 +43887,7 @@ export default function Message($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 19263 src/routes/admin-dashboard/utils/dashboard/Transactions.svelte	js
+=== 19274 src/routes/admin-dashboard/utils/dashboard/Transactions.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -44354,7 +44354,7 @@ export default function Transactions($$anchor, $$props) {
 
 										$.add_svelte_meta(
 											() => $.each(node_13, 17, () => data, $.index, ($$anchor, $$item) => {
-												var $$array = $.derived(() => $.to_array($.get($$item), 6));
+												let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 6));
 												let name = () => $.get($$array)[0];
 
 												name();
@@ -46515,7 +46515,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 6238 src/routes/blocks/utils/Footer.svelte	js
+=== 6260 src/routes/blocks/utils/Footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -46608,7 +46608,7 @@ export default function Footer_1($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(div_3, 21, () => Object.entries(footer_links), $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let column = () => $.get($$array)[0];
 
 						column();
@@ -46630,7 +46630,7 @@ export default function Footer_1($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_2, 17, () => Object.entries(links()), $.index, ($$anchor, $$item) => {
-											var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let name = () => $.get($$array_1)[0];
 
 											name();
@@ -123413,7 +123413,7 @@ export default function Widget($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 4446 src/routes/docs-examples/components/speed-dial/Alignment.svelte	js
+=== 4457 src/routes/docs-examples/components/speed-dial/Alignment.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -123443,7 +123443,7 @@ export default function Alignment($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node, 17, () => placements, $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 3));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 3));
 			let position = () => $.get($$array)[0];
 
 			position();
@@ -197136,7 +197136,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 10854 src/routes/illustrations/utils/IllustPage.svelte	js
+=== 10865 src/routes/illustrations/utils/IllustPage.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -197336,7 +197336,7 @@ export default function IllustPage($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_5, 21, () => $.get(filteredEntries), ([name, Component]) => name, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let name = () => $.get($$array)[0];
 
 			name();
@@ -198639,7 +198639,7 @@ export default function DesignFigma($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 3235 src/routes/landing/Featured.svelte	js
+=== 3257 src/routes/landing/Featured.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -198677,7 +198677,7 @@ export default function Featured($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(div_1, 21, () => Object.entries(features), $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let _href = () => $.get($$array)[0];
 
 						_href();
@@ -198715,7 +198715,7 @@ export default function Featured($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(node_1, 17, () => Object.entries(features), $.index, ($$anchor, $$item) => {
-						var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let _href = () => $.get($$array_1)[0];
 
 						_href();
@@ -199309,7 +199309,7 @@ export default function Section($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 17849 src/routes/layouts/ComponentsLayout.svelte	js
+=== 17860 src/routes/layouts/ComponentsLayout.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -199475,7 +199475,7 @@ export default function ComponentsLayout($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_4, 17, () => Object.entries($.get(posts)), ([key, values]) => key, ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let key = () => $.get($$array)[0];
 
 											key();
@@ -202667,7 +202667,7 @@ export default function FathomAnalytics($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 6377 src/routes/utils/Footer.svelte	js
+=== 6399 src/routes/utils/Footer.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -202759,7 +202759,7 @@ export default function Footer_1($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(div_3, 21, () => Object.entries(footer_links), $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let column = () => $.get($$array)[0];
 
 						column();
@@ -202781,7 +202781,7 @@ export default function Footer_1($$anchor, $$props) {
 
 									$.add_svelte_meta(
 										() => $.each(node_2, 17, () => Object.entries(links()), $.index, ($$anchor, $$item) => {
-											var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+											let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 											let name = () => $.get($$array_1)[0];
 
 											name();

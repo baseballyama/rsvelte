@@ -74016,7 +74016,7 @@ if (import.meta.hot) {
 }
 
 export default Bbeef75a25154991;
-=== 1358 rsvelte_projection/svelte2tsx_snippet_param_type/array_pattern_snippet_param_keeps_type_annotation/71a2ce46f0179262.svelte	js
+=== 1369 rsvelte_projection/svelte2tsx_snippet_param_type/array_pattern_snippet_param_keeps_type_annotation/71a2ce46f0179262.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -74033,7 +74033,7 @@ function _1a2ce46f0179262($$anchor, $$props) {
 	const row = $.wrap_snippet(_1a2ce46f0179262, function ($$anchor, $$arg0) {
 		$.validate_snippet_args(...arguments);
 
-		var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+		let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 		let first = () => $.get($$array)[0];
 
 		first();

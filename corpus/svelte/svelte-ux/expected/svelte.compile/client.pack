@@ -326,7 +326,7 @@ module.exports = {
 	$.reset(div);
 	$.append($$anchor, div);
 }
-=== 6397 packages/svelte-ux/src/routes/_NavMenu.svelte	js
+=== 6408 packages/svelte-ux/src/routes/_NavMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -501,7 +501,7 @@ export default function _NavMenu($$anchor, $$props) {
 	var node_4 = $.sibling(node_3, 4);
 
 	$.each(node_4, 17, () => entries(components), $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let header = () => $.get($$array)[0];
 		let items = () => $.get($$array)[1];
 		var fragment_1 = root();

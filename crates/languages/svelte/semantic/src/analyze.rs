@@ -198,10 +198,13 @@ impl Roots for Walked<'_, '_> {
         self.needs_context |= walker.needs_context();
     }
 
-    // Upstream never visits the patterns of `{#each}` or `{:then}`.
-    fn pattern(&mut self, _: PatternIdentifier) {}
+    fn pattern(&mut self, pattern: PatternIdentifier) {
+        let mut walker =
+            MetadataWalker::<true>::new(self.res, self.values).with_parentheses(self.tree);
+        walker.visit_formal_parameter(self.tree.get_pattern(pattern));
+        self.needs_context |= walker.needs_context();
+    }
 
-    // Upstream visits a snippet's parameters.
     fn parameters(&mut self, parameters: ParametersIdentifier) {
         let mut walker =
             MetadataWalker::<true>::new(self.res, self.values).with_parentheses(self.tree);

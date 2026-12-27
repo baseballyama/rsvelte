@@ -10281,7 +10281,7 @@ export default function Highlight_color_based_on_value_using_tooltip_slot_prop($
 	}
 ]
 
-=== 5960 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	js
+=== 5971 docs/src/examples/components/Area/multiple-series-highlight-on-hover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -10345,7 +10345,7 @@ export default function Multiple_series_highlight_on_hover($$anchor, $$props) {
 					var node_3 = $.sibling(node_2);
 
 					$.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let fruit = () => $.get($$array)[0];
 						let data = () => $.get($$array)[1];
 						const active = $.derived(() => context().tooltip.data == null || context().tooltip.data.fruit === fruit());
@@ -10996,7 +10996,7 @@ export default function Multiple_series_with_labels($$anchor, $$props) {
 	}
 ]
 
-=== 5537 docs/src/examples/components/Area/multiple-series.svelte	js
+=== 5548 docs/src/examples/components/Area/multiple-series.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -11057,7 +11057,7 @@ export default function Multiple_series($$anchor, $$props) {
 					var node_3 = $.sibling(node_2, 2);
 
 					$.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let fruit = () => $.get($$array)[0];
 						let data = () => $.get($$array)[1];
 						const color = $.derived(() => context().cScale?.(fruit()));
@@ -56209,7 +56209,7 @@ export default function Use_id($$anchor) {
 		Chart($$anchor, { height: 300, children, $$slots: { default: true } });
 	}
 }
-=== 1848 docs/src/examples/components/ColorRamp/basic.svelte	js
+=== 1859 docs/src/examples/components/ColorRamp/basic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56247,7 +56247,7 @@ export default function Basic($$anchor, $$props) {
 	var node = $.child(div);
 
 	$.each(node, 17, () => interpolators, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array)[0];
 		let interpolator = () => $.get($$array)[1];
 		var div_1 = root();
@@ -56279,7 +56279,7 @@ export default function Basic($$anchor, $$props) {
 	$.append($$anchor, div);
 	$.pop();
 }
-=== 2197 docs/src/examples/components/ColorRamp/pixelated.svelte	js
+=== 2208 docs/src/examples/components/ColorRamp/pixelated.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56331,7 +56331,7 @@ export default function Pixelated($$anchor, $$props) {
 	var div = $.sibling(node, 2);
 
 	$.each(div, 21, () => interpolators, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array)[0];
 		let interpolator = () => $.get($$array)[1];
 		var div_1 = root();
@@ -56366,7 +56366,7 @@ export default function Pixelated($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 3105 docs/src/examples/components/ColorRamp/schemes.svelte	js
+=== 3116 docs/src/examples/components/ColorRamp/schemes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56386,7 +56386,7 @@ export default function Schemes($$anchor, $$props) {
 	var div = root_1();
 
 	$.each(div, 21, () => schemes, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array)[0];
 		let scheme = () => $.get($$array)[1];
 		var fragment = $.comment();
@@ -71450,7 +71450,7 @@ export default function Us_state($$anchor, $$props) {
 	}
 ]
 
-=== 9719 docs/src/examples/components/GeoProjection/geojson-preview.svelte	js
+=== 9730 docs/src/examples/components/GeoProjection/geojson-preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -71717,7 +71717,7 @@ export default function Geojson_preview($$anchor, $$props) {
 											var node_15 = $.first_child(fragment_8);
 
 											$.each(node_15, 17, () => Object.entries(data().properties), $.index, ($$anchor, $$item) => {
-												var $$array = $.derived(() => $.to_array($.get($$item), 2));
+												let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 												let key = () => $.get($$array)[0];
 												let value = () => $.get($$array)[1];
 												var fragment_9 = $.comment();
@@ -72449,7 +72449,7 @@ export default function Shapefile_preview($$anchor) {
 	}
 ]
 
-=== 11026 docs/src/examples/components/GeoProjection/topojson-preview.svelte	js
+=== 11037 docs/src/examples/components/GeoProjection/topojson-preview.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -72726,7 +72726,7 @@ export default function Topojson_preview($$anchor, $$props) {
 											var node_15 = $.first_child(fragment_8);
 
 											$.each(node_15, 17, () => Object.entries(data().properties), $.index, ($$anchor, $$item) => {
-												var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+												let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 												let key = () => $.get($$array_1)[0];
 												let value = () => $.get($$array_1)[1];
 												var fragment_9 = $.comment();
@@ -110420,7 +110420,7 @@ export default function Math_formula($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 5159 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	js
+=== 5170 docs/src/examples/components/Spline/multiple-series-highlight-on-hover.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -110482,7 +110482,7 @@ export default function Multiple_series_highlight_on_hover($$anchor, $$props) {
 					var node_3 = $.sibling(node_2);
 
 					$.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item, $$index, $$array) => {
-						var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let fruit = () => $.get($$array_1)[0];
 						let data = () => $.get($$array_1)[1];
 						const active = $.derived(() => context().tooltip.data == null || context().tooltip.data.fruit === fruit());
@@ -111018,7 +111018,7 @@ export default function Multiple_series_with_labels($$anchor, $$props) {
 	}
 ]
 
-=== 4670 docs/src/examples/components/Spline/multiple-series.svelte	js
+=== 4681 docs/src/examples/components/Spline/multiple-series.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -111077,7 +111077,7 @@ export default function Multiple_series($$anchor, $$props) {
 					var node_3 = $.sibling(node_2, 2);
 
 					$.each(node_3, 17, () => dataByFruit, $.index, ($$anchor, $$item, $$index, $$array) => {
-						var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let fruit = () => $.get($$array_1)[0];
 						let data = () => $.get($$array_1)[1];
 						const color = $.derived(() => context().cScale?.(fruit()));
@@ -128208,7 +128208,7 @@ export default function Kde($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 8782 docs/src/lib/components/DocsMenu.svelte	js
+=== 8804 docs/src/lib/components/DocsMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -128348,7 +128348,7 @@ export default function DocsMenu($$anchor, $$props) {
 	var node_5 = $.sibling(h2, 2);
 
 	$.each(node_5, 17, () => guidesByCategory, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let category = () => $.get($$array)[0];
 		let guides = () => $.get($$array)[1];
 		var fragment_1 = $.comment();
@@ -128443,7 +128443,7 @@ export default function DocsMenu($$anchor, $$props) {
 	var node_8 = $.sibling(h2_1, 2);
 
 	$.each(node_8, 17, () => componentsByCategory, $.index, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let category = () => $.get($$array_1)[0];
 		let components = () => $.get($$array_1)[1];
 		var div_4 = root_1();
@@ -181294,7 +181294,7 @@ export default function GeoSpline_svg($$anchor, $$props) {
 		() => props
 	));
 }
-=== 4732 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	js
+=== 4743 packages/layerchart/src/lib/components/geo/GeoTile/GeoTile.base.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -181390,7 +181390,7 @@ export default function GeoTile_base($$anchor, $$props) {
 										var node_4 = $.first_child(fragment_4);
 
 										$.each(node_4, 17, () => $.get(tiles), ([x, y, z]) => $$props.url(x, y, z), ($$anchor, $$item) => {
-											var $$array = $.derived(() => $.to_array($.get($$item), 3));
+											let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 3));
 											let x = () => $.get($$array)[0];
 											let y = () => $.get($$array)[1];
 											let z = () => $.get($$array)[2];

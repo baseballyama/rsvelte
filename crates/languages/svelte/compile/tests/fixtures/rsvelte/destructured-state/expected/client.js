@@ -3,7 +3,7 @@ import "svelte/internal/disclose-version";
 import * as $ from "svelte/internal/client";
 export function make() {
 	let tmp = get(), h = $.state($.proxy(tmp.h)), i = $.proxy($.fallback(tmp.i, 1));
-	let tmp_1 = get(), $$array = $.derived(() => $.to_array(tmp_1, 1)), j = $.state($.get($$array)[0]);
+	let tmp_1 = get(), $$array = $.to_array(tmp_1, 1), j = $.state($$array[0]);
 	return () => {
 		$.set(h, 1);
 		$.set(j, 2);
@@ -21,10 +21,10 @@ export default function Destructured_state($$anchor) {
 		"b",
 		"c"
 	]));
-	let tmp_3 = [10, "Admin"], $$array_1 = $.derived(() => $.to_array(tmp_3)), one = $.state($.proxy($.get($$array_1)[0])), two = $.proxy($.fallback($.get($$array_1)[1], 2)), others = $.state($.proxy($.get($$array_1).slice(2)));
+	let tmp_3 = [10, "Admin"], $$array_1 = $.to_array(tmp_3), one = $.state($.proxy($$array_1[0])), two = $.proxy($.fallback($$array_1[1], 2)), others = $.state($.proxy($$array_1.slice(2)));
 	const tmp_4 = get(), d = $.proxy(tmp_4.d);
 	let tmp_5 = obj, e = $.proxy(tmp_5.e);
-	let tmp_6 = get(), $$array_2 = $.derived(() => $.to_array(tmp_6, 1)), f = $.state($.proxy($.get($$array_2)[0]));
+	let tmp_6 = get(), $$array_2 = $.to_array(tmp_6, 1), f = $.state($.proxy($$array_2[0]));
 	let tmp_7 = get(), g = $.state(tmp_7.g);
 	var button = root();
 	var text = $.only_child(button);

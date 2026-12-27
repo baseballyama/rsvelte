@@ -5,11 +5,14 @@
 	let {
 		listed,
 		loading,
+		checking,
 		onselect,
 	}: {
 		listed: { name: string; problem: Problem }[];
 		/** Whether the first run of the linter has not ended. */
 		loading: boolean;
+		/** Whether the first type check has not ended. */
+		checking: boolean;
 		onselect: (name: string, position: Position) => void;
 	} = $props();
 </script>
@@ -18,7 +21,11 @@
 	label="Problems"
 	count={listed.length}
 	important
-	empty={loading ? 'Loading rsvelte…' : 'rsvelte lint found nothing to fix. It runs as you type.'}
+	empty={loading
+		? 'Loading rsvelte…'
+		: checking
+			? 'Nothing to fix from lint. Checking the types…'
+			: 'Nothing to fix from lint, and no type errors. Both run as you type.'}
 >
 	<ul class="problems">
 		{#each listed as { name, problem }, i (i)}

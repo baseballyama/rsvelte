@@ -21963,7 +21963,7 @@ export default function Eed1627d1b791a33($$renderer) {
 
 	if ($$store_subs) $.unsubscribe_stores($$store_subs);
 }
-=== 363 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
+=== 287 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
 import * as $ from 'svelte/internal/server';
 
 const data = { list: [] };
@@ -21977,31 +21977,9 @@ const state = {
 };
 
 export default function _cffe17b5cfa94e5($$renderer) {
-	var $$store_subs;
-
 	data.list.length = 0;
 	;;
-
-	if ($$store_subs) $.unsubscribe_stores($$store_subs);
 }
-=== 451 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 452 store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte	js
 import * as $ from 'svelte/internal/server';
 import { writable } from 'svelte/store';
@@ -39456,27 +39434,29 @@ export default function _70f8f230a4c8c97($$renderer) {
 	}
 }
 
-=== 478 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js
+=== 542 template_expression_ts_gate/matches_the_official_compiler/1a0f32d4ff38073e.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export const zz = 1;
 
-export default function _a0f32d4ff38073e($$renderer) {
-	let y = "s";
-	let act = () => {};
-	let flip = () => {};
+export default function _a0f32d4ff38073e($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let y = "s";
+		let act = () => {};
+		let flip = () => {};
 
-	$$renderer.push(`<!--[-->`);
+		$$renderer.push(`<!--[-->`);
 
-	const each_array = $.ensure_array_like([{}]);
+		const each_array = $.ensure_array_like([{}]);
 
-	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-		let { a = ((a) => a)("") } = each_array[$$index];
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let { a = ((a) => a)("") } = each_array[$$index];
 
-		$$renderer.push(`<p>${$.escape(a)}</p>`);
-	}
+			$$renderer.push(`<p>${$.escape(a)}</p>`);
+		}
 
-	$$renderer.push(`<!--]-->`);
+		$$renderer.push(`<!--]-->`);
+	});
 }
 === 277 template_expression_ts_gate/matches_the_official_compiler/1b7f81de713085c1.svelte	js
 import * as $ from 'svelte/internal/server';
@@ -42441,25 +42421,27 @@ export default function _6f08d5d395f109e($$renderer) {
 	}
 }
 
-=== 456 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js
+=== 520 template_expression_ts_gate/matches_the_official_compiler/79bd879b6935eba9.svelte	js
 import * as $ from 'svelte/internal/server';
 
-export default function _9bd879b6935eba9($$renderer) {
-	let y = "s";
-	let act = () => {};
-	let flip = () => {};
+export default function _9bd879b6935eba9($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let y = "s";
+		let act = () => {};
+		let flip = () => {};
 
-	$$renderer.push(`<!--[-->`);
+		$$renderer.push(`<!--[-->`);
 
-	const each_array = $.ensure_array_like([{}]);
+		const each_array = $.ensure_array_like([{}]);
 
-	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-		let { a = ((a) => a)("") } = each_array[$$index];
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let { a = ((a) => a)("") } = each_array[$$index];
 
-		$$renderer.push(`<p>${$.escape(a)}</p>`);
-	}
+			$$renderer.push(`<p>${$.escape(a)}</p>`);
+		}
 
-	$$renderer.push(`<!--]-->`);
+		$$renderer.push(`<!--]-->`);
+	});
 }
 === 260 template_expression_ts_gate/matches_the_official_compiler/7a58e54764ae034b.svelte	error.json
 {
@@ -67422,26 +67404,28 @@ export default function _880994a21b20352($$renderer) {
 
 	$$renderer.push(`<!--]-->`);
 }
-=== 469 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js
+=== 534 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/1fc50e9c4276207f.svelte	js
 import * as $ from 'svelte/internal/server';
 
-export default function _fc50e9c4276207f($$renderer) {
-	let x = 1;
-	let f = () => 1;
-	let o = { k: 1 };
-	let items = [{}];
+export default function _fc50e9c4276207f($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let x = 1;
+		let f = () => 1;
+		let o = { k: 1 };
+		let items = [{}];
 
-	$$renderer.push(`<!--[-->`);
+		$$renderer.push(`<!--[-->`);
 
-	const each_array = $.ensure_array_like(items);
+		const each_array = $.ensure_array_like(items);
 
-	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-		let { a = new Map() } = each_array[$$index];
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let { a = new Map() } = each_array[$$index];
 
-		$$renderer.push(`<span>${$.escape(a)}</span>`);
-	}
+			$$renderer.push(`<span>${$.escape(a)}</span>`);
+		}
 
-	$$renderer.push(`<!--]-->`);
+		$$renderer.push(`<!--]-->`);
+	});
 }
 === 469 unary_fallback_arm_4386/an_each_destructuring_default_takes_the_arm_upstream_takes/2740394444b8bb8e.svelte	js
 import * as $ from 'svelte/internal/server';

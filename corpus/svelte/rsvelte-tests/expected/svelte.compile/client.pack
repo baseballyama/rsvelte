@@ -38516,7 +38516,7 @@ const s = ($$anchor) => {
 };
 
 export default function Bbeef75a25154991($$anchor) {}
-=== 567 rsvelte_projection/svelte2tsx_snippet_param_type/array_pattern_snippet_param_keeps_type_annotation/71a2ce46f0179262.svelte	js
+=== 578 rsvelte_projection/svelte2tsx_snippet_param_type/array_pattern_snippet_param_keeps_type_annotation/71a2ce46f0179262.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -38525,7 +38525,7 @@ var root = $.from_html(`<button> </button>`);
 
 export default function _1a2ce46f0179262($$anchor) {
 	const row = ($$anchor, $$arg0) => {
-		var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+		let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 		let first = () => $.get($$array)[0];
 		var button = root();
 		var text = $.only_child(button);

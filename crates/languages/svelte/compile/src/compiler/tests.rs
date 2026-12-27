@@ -86,6 +86,28 @@ fn the_source_map_names_the_source_by_its_file_name() {
 }
 
 #[test]
+fn a_warning_the_target_decides_is_the_targets_own() {
+    let bound = r#"<script>let muted = $state(true);</script>
+<video autoplay bind:muted><track kind="captions" /></video>"#;
+    for (source, client, server) in [
+        (bound, false, true),
+        (r#"<audio autoplay muted=""></audio>"#, true, false),
+        ("<audio autoplay></audio>", true, true),
+    ] {
+        for (generate, expected) in [(Target::Client, client), (Target::Server, server)] {
+            let options = CompileOptions {
+                generate,
+                ..CompileOptions::default()
+            };
+            let warnings = compile(source, &options).expect("compiles").warnings;
+            let codes: Vec<_> = warnings.iter().map(|w| &*w.code).collect();
+            let expected: &[&str] = if expected { &["a11y_autoplay"] } else { &[] };
+            assert_eq!(codes, expected, "{generate:?} {source}");
+        }
+    }
+}
+
+#[test]
 fn compile_returns_the_warnings_the_task_reports() {
     let source = "<img src=\"a.png\">";
     let mut registry = Registry::new();

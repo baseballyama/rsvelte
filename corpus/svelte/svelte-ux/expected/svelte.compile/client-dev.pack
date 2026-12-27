@@ -471,7 +471,7 @@ module.exports = {
 
 	return $.pop($$exports);
 }
-=== 8718 packages/svelte-ux/src/routes/_NavMenu.svelte	js
+=== 8729 packages/svelte-ux/src/routes/_NavMenu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -684,7 +684,7 @@ export default function _NavMenu($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node_4, 17, () => entries(components), $.index, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let header = () => $.get($$array)[0];
 
 			header();

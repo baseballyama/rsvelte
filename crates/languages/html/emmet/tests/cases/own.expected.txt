@@ -1,0 +1,115 @@
+ul>li#a.b*2
+	"ul>li#a.b*2" "0-11" "" "" "<ul>\n\t<li id=\"a\" class=\"b\">${1}</li>\n\t<li id=\"a\" class=\"b\">${0}</li>\n</ul>" "<ul>\n\t<li id=\"a\" class=\"b\">|</li>\n\t<li id=\"a\" class=\"b\">|</li>\n</ul>"
+div#a>p.c|c
+	"div#a>p.c|c" "0-11" "" "" "<div id=\"a\">\n\t<p class=\"c\">${0}</p>\n\t<!-- /.c -->\n</div>\n<!-- /#a -->" "<div id=\"a\">\n\t<p class=\"c\">|</p>\n\t<!-- /.c -->\n</div>\n<!-- /#a -->"
+.block>.-element_mod*2
+	".block>.-element_mod*2" "0-22" "" "" "<div class=\"block\">\n\t<div class=\"-element_mod\">${1}</div>\n\t<div class=\"-element_mod\">${0}</div>\n</div>" "<div class=\"block\">\n\t<div class=\"-element_mod\">|</div>\n\t<div class=\"-element_mod\">|</div>\n</div>"
+a.x[Title=Y checked]>img+br
+	"a.x[Title=Y checked]>img+br" "0-27" "0a.x[Title=Y checked]>img+br" "" "<a href=\"${1}\" class=\"x\" Title=\"Y\" checked=\"checked\"><img src=\"${0}\" loading=\"lazy\" /><br /></a>" "<a href=\"|\" class=\"x\" Title=\"Y\" checked=\"checked\"><img src=\"|\" loading=\"lazy\" /><br /></a>"
+	"br:x" "0-27" "9a.x[Title=Y checked]>img+br" "a.x[Title=Y checked]>img+br" "<a href=\"${1}\" class=\"x\" Title=\"Y\" checked=\"checked\"><img src=\"${0}\" loading=\"lazy\" /><br class=\"x\" /></a>" "<a href=\"|\" class=\"x\" Title=\"Y\" checked=\"checked\"><img src=\"|\" loading=\"lazy\" /><br class=\"x\" /></a>"
+label>input:t
+	"label>input:t" "0-13" "0label>input:t" "" "<label><input type=\"text\" name=\"${0}\" /></label>" "<label><input type=\"text\" name=\"|\" /></label>"
+	"input:text" "0-13" "9label>input:t" "label>input:t" "<label><input type=\"text\" name=\"${0}\" /></label>" "<label><input type=\"text\" name=\"|\" /></label>"
+	"input:time" "0-13" "9label>input:t" "label>input:t" "<label><input type=\"time\" name=\"${0}\" /></label>" "<label><input type=\"time\" name=\"|\" /></label>"
+	"input:tel" "0-13" "9label>input:t" "label>input:t" "<label><input type=\"tel\" name=\"${0}\" /></label>" "<label><input type=\"tel\" name=\"|\" /></label>"
+b+i+u
+	"b+i+u" "0-5" "" "" "<b>${1}</b><i>${2}</i><u>${0}</u>" "<b>|</b><i>|</i><u>|</u>"
+	"ul" "0-5" "" "" "<b>${1}</b><i>${2}</i>\n<ul>${0}</ul>" "<b>|</b><i>|</i>\n<ul>|</ul>"
+b+i
+	"b+i" "0-3" "0b+i" "" "<b>${1}</b><i>${0}</i>" "<b>|</b><i>|</i>"
+	"iframe" "0-3" "" "" "<b>${1}</b><iframe src=\"${2}\" frameborder=\"0\">${0}</iframe>" "<b>|</b><iframe src=\"|\" frameborder=\"0\">|</iframe>"
+	"img" "0-3" "" "" "<b>${1}</b><img src=\"${0}\" loading=\"lazy\" />" "<b>|</b><img src=\"|\" loading=\"lazy\" />"
+	"input" "0-3" "" "" "<b>${1}</b><input type=\"${3:text}\" />" "<b>|</b><input type=\"text\" />"
+	"ins" "0-3" "" "" "<b>${1}</b><ins>${0}</ins>" "<b>|</b><ins>|</ins>"
+	"isindex" "0-3" "" "" "<b>${0}</b>\n<isindex />" "<b>|</b>\n<isindex />"
+	"img:s" "0-3" "9b+i" "b+i" "<b>${1}</b><img src=\"${2}\" loading=\"lazy\" srcset=\"${3}\" alt=\"${0}\" />" "<b>|</b><img src=\"|\" loading=\"lazy\" srcset=\"|\" alt=\"|\" />"
+	"img:srcset" "0-3" "9b+i" "b+i" "<b>${1}</b><img src=\"${2}\" loading=\"lazy\" srcset=\"${3}\" alt=\"${0}\" />" "<b>|</b><img src=\"|\" loading=\"lazy\" srcset=\"|\" alt=\"|\" />"
+	"img:z" "0-3" "9b+i" "b+i" "<b>${1}</b><img src=\"${2}\" loading=\"lazy\" sizes=\"${3}\" srcset=\"${4}\" alt=\"${0}\" />" "<b>|</b><img src=\"|\" loading=\"lazy\" sizes=\"|\" srcset=\"|\" alt=\"|\" />"
+	"img:sizes" "0-3" "9b+i" "b+i" "<b>${1}</b><img src=\"${2}\" loading=\"lazy\" sizes=\"${3}\" srcset=\"${4}\" alt=\"${0}\" />" "<b>|</b><img src=\"|\" loading=\"lazy\" sizes=\"|\" srcset=\"|\" alt=\"|\" />"
+	"inp" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"${3:text}\" name=\"${5}\" id=\"${0}\" />" "<b>|</b><input type=\"text\" name=\"|\" id=\"|\" />"
+	"input:h" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"hidden\" name=\"${0}\" />" "<b>|</b><input type=\"hidden\" name=\"|\" />"
+	"input:hidden" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"hidden\" name=\"${0}\" />" "<b>|</b><input type=\"hidden\" name=\"|\" />"
+	"input:t" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"text\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"text\" name=\"|\" id=\"|\" />"
+	"input:text" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"text\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"text\" name=\"|\" id=\"|\" />"
+	"input:search" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"search\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"search\" name=\"|\" id=\"|\" />"
+	"input:email" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"email\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"email\" name=\"|\" id=\"|\" />"
+	"input:url" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"url\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"url\" name=\"|\" id=\"|\" />"
+	"input:p" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"password\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"password\" name=\"|\" id=\"|\" />"
+	"input:password" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"password\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"password\" name=\"|\" id=\"|\" />"
+	"input:datetime" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"datetime\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"datetime\" name=\"|\" id=\"|\" />"
+	"input:date" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"date\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"date\" name=\"|\" id=\"|\" />"
+	"input:datetime-local" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"datetime-local\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"datetime-local\" name=\"|\" id=\"|\" />"
+	"input:month" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"month\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"month\" name=\"|\" id=\"|\" />"
+	"input:week" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"week\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"week\" name=\"|\" id=\"|\" />"
+	"input:time" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"time\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"time\" name=\"|\" id=\"|\" />"
+	"input:tel" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"tel\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"tel\" name=\"|\" id=\"|\" />"
+	"input:number" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"number\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"number\" name=\"|\" id=\"|\" />"
+	"input:color" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"color\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"color\" name=\"|\" id=\"|\" />"
+	"input:c" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"checkbox\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"checkbox\" name=\"|\" id=\"|\" />"
+	"input:checkbox" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"checkbox\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"checkbox\" name=\"|\" id=\"|\" />"
+	"input:r" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"radio\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"radio\" name=\"|\" id=\"|\" />"
+	"input:radio" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"radio\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"radio\" name=\"|\" id=\"|\" />"
+	"input:range" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"range\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"range\" name=\"|\" id=\"|\" />"
+	"input:f" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"file\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"file\" name=\"|\" id=\"|\" />"
+	"input:file" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"file\" name=\"${3}\" id=\"${0}\" />" "<b>|</b><input type=\"file\" name=\"|\" id=\"|\" />"
+	"input:s" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"submit\" value=\"${0}\" />" "<b>|</b><input type=\"submit\" value=\"|\" />"
+	"input:submit" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"submit\" value=\"${0}\" />" "<b>|</b><input type=\"submit\" value=\"|\" />"
+	"input:i" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"image\" src=\"${2}\" alt=\"${0}\" />" "<b>|</b><input type=\"image\" src=\"|\" alt=\"|\" />"
+	"input:image" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"image\" src=\"${2}\" alt=\"${0}\" />" "<b>|</b><input type=\"image\" src=\"|\" alt=\"|\" />"
+	"input:b" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"button\" value=\"${0}\" />" "<b>|</b><input type=\"button\" value=\"|\" />"
+	"input:btn" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"button\" value=\"${0}\" />" "<b>|</b><input type=\"button\" value=\"|\" />"
+	"input:button" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"button\" value=\"${0}\" />" "<b>|</b><input type=\"button\" value=\"|\" />"
+	"input:reset" "0-3" "9b+i" "b+i" "<b>${1}</b><input type=\"reset\" value=\"${0}\" />" "<b>|</b><input type=\"reset\" value=\"|\" />"
+	"ifr" "0-3" "9b+i" "b+i" "<b>${1}</b><iframe src=\"${2}\" frameborder=\"0\">${0}</iframe>" "<b>|</b><iframe src=\"|\" frameborder=\"0\">|</iframe>"
+div
+	"div" "0-3" "" "" "<div>${0}</div>" "<div>|</div>"
+p
+	"p" "0-1" "" "" "<p>${0}</p>" "<p>|</p>"
+	"pre" "0-1" "" "" "<pre>${0}</pre>" "<pre>|</pre>"
+	"param" "0-1" "" "" "<param name=\"${1}\" value=\"${0}\" />" "<param name=\"|\" value=\"|\" />"
+	"plaintext" "0-1" "" "" "<plaintext>${0}</plaintext>" "<plaintext>|</plaintext>"
+	"picture" "0-1" "" "" "<picture>${0}</picture>" "<picture>|</picture>"
+	"pic" "0-1" "" "" "<picture>${0}</picture>" "<picture>|</picture>"
+	"prog" "0-1" "" "" "<progress>${0}</progress>" "<progress>|</progress>"
+html
+	"html" "0-4" "" "" "<html>${0}</html>" "<html>|</html>"
+	"html:xml" "0-4" "" "" "<html xmlns=\"http://www.w3.org/1999/xhtml\">${0}</html>" "<html xmlns=\"http://www.w3.org/1999/xhtml\">|</html>"
+	"html:5" "0-4" "" "" "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=${2:device-width}, initial-scale=${3:1.0}\" />\n\t<title>${5:Document}</title>\n</head>\n<body>\n\t${0}\n</body>\n</html>" "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\t<title>Document</title>\n</head>\n<body>\n\t|\n</body>\n</html>"
+div>p>span
+	"div>p>span" "0-10" "" "" "<div>\n\t<p><span>${0}</span></p>\n</div>" "<div>\n\t<p><span>|</span></p>\n</div>"
+img[alt=x]
+	"img[alt=x]" "0-10" "" "" "<img src=\"${0}\" loading=\"lazy\" alt=\"x\" />" "<img src=\"|\" loading=\"lazy\" alt=\"x\" />"
+option[selected.]
+	"option[selected.]" "0-17" "" "" "<option value=\"${1}\" selected=\"selected\">${0}</option>" "<option value=\"|\" selected=\"selected\">|</option>"
+card
+	"card" "0-4" "" "" "<div class=\"card\">\n\t<div class=\"card-body\">${2:text}</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">text</div>\n</div>"
+card>p
+	"card>p" "0-6" "0card>p" "" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<p>${0}</p>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<p>|</p>\n\t</div>\n</div>"
+	"pre" "0-6" "" "" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<pre>${0}</pre>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<pre>|</pre>\n\t</div>\n</div>"
+	"param" "0-6" "" "" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<param name=\"${1}\" value=\"${0}\" />\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<param name=\"|\" value=\"|\" />\n\t</div>\n</div>"
+	"plaintext" "0-6" "" "" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<plaintext>${0}</plaintext>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<plaintext>|</plaintext>\n\t</div>\n</div>"
+	"picture" "0-6" "9card>p" "card>p" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<picture>${0}</picture>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<picture>|</picture>\n\t</div>\n</div>"
+	"pic" "0-6" "9card>p" "card>p" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<picture>${0}</picture>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<picture>|</picture>\n\t</div>\n</div>"
+	"prog" "0-6" "9card>p" "card>p" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<progress>${0}</progress>\n\t</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">\n\t\t<progress>|</progress>\n\t</div>\n</div>"
+hero.x
+	"hero.x" "0-6" "" "" "<section class=\"hero x\">\n\t<h1>yours</h1>\n</section>" "<section class=\"hero x\">\n\t<h1>yours</h1>\n</section>"
+ca
+	"caption" "0-2" "" "" "<caption>${0}</caption>" "<caption>|</caption>"
+	"canvas" "0-2" "" "" "<canvas>${0}</canvas>" "<canvas>|</canvas>"
+	"cap" "0-2" "" "" "<caption>${0}</caption>" "<caption>|</caption>"
+	"card" "0-2" "" "" "<div class=\"card\">\n\t<div class=\"card-body\">${2:text}</div>\n</div>" "<div class=\"card\">\n\t<div class=\"card-body\">text</div>\n</div>"
+he
+	"head" "0-2" "" "" "<head>${0}</head>" "<head>|</head>"
+	"header" "0-2" "" "" "<header>${0}</header>" "<header>|</header>"
+	"hero" "0-2" "" "" "<section class=\"hero\">\n\t<h1>yours</h1>\n</section>" "<section class=\"hero\">\n\t<h1>yours</h1>\n</section>"
+raw
+	"raw" "0-3" "" "" "<b>${2:x}</b>" "<b>x</b>"
+br:x
+	"br:x" "0-4" "" "" "<br class=\"x\" />" "<br class=\"x\" />"
+!
+	"!" "0-1" "" "" "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=${2:device-width}, initial-scale=${3:1.0}\" />\n\t<title>${5:Document}</title>\n</head>\n<body>\n\t${0}\n</body>\n</html>" "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\t<title>Document</title>\n</head>\n<body>\n\t|\n</body>\n</html>"
+	"!!!" "0-1" "" "" "<!DOCTYPE html>" "<!DOCTYPE html>"
+p{${lang} ${foo}}
+	"p{${lang} ${foo}}" "0-17" "" "" "<p>fr foo</p>" "<p>fr foo</p>"
+p{$ ${mine}}
+	"p{$ ${mine}}" "0-12" "" "" "<p>1 yours</p>" "<p>1 yours</p>"

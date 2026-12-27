@@ -1,13 +1,11 @@
-use oxc_ast::ast::{
-    BindingPattern, Expression, FormalParameter, Statement, VariableDeclarationKind,
-};
+use oxc_ast::ast::{BindingPattern, Expression, FormalParameter, Statement};
 use oxc_semantic::SymbolId;
 use oxc_span::GetSpan;
 use rsvelte_svelte_semantic::compiler_syntax_tree::Snippet;
 
 use crate::lower::builder::Runtime;
 use crate::lower::client::ClientCompilationContext;
-use crate::lower::paths::{Destructure, Paths};
+use crate::lower::paths::{Destructure, Path, Paths, Temporary};
 use crate::lower::script::Read;
 
 pub(super) struct Parameters<'o> {
@@ -45,43 +43,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let alias = format!("$$arg{index}");
             let value = b.optional_call(b.id(&alias), []);
             result.arguments.push(b.parameter(b.binding(&alias)));
-            let mut paths = Vec::new();
-            let mut walker = Paths {
-                b,
-                hooks: Hooks {
-                    context: self,
-                    declarations: &mut result.declarations,
-                },
-                reserved: Vec::new(),
+            let hooks = Hooks {
+                context: self,
+                declarations: &mut result.declarations,
             };
+            let mut paths = Paths::new(b, hooks);
             match &parameter.initializer {
-                Some(fallback) => {
-                    let value = walker.fallback(fallback, value);
-                    walker.extract(&parameter.pattern, value, true, &mut paths);
-                }
-                None => walker.extract(&parameter.pattern, value, false, &mut paths),
-            }
-            for path in paths {
-                let mut value = b.thunk(path.value);
-                if path.default {
-                    value = b.runtime("derived_safe_equal", [value]);
-                }
-                result.declarations.push(b.let_at(
-                    &path.binding.name,
-                    path.binding.span,
-                    Some(value),
-                ));
-                // A development build reads each name at once, so that a missing argument fails
-                // where the snippet starts.
-                if self.development.dev {
-                    let name = b.id(&path.binding.name);
-                    let read = if path.default {
-                        b.runtime("get", [name])
-                    } else {
-                        b.call(name, [])
-                    };
-                    result.declarations.push(b.statement(read));
-                }
+                Some(fallback) => paths.extract_with_default(&parameter.pattern, fallback, value),
+                None => paths.extract(&parameter.pattern, value),
             }
         }
         result
@@ -101,14 +70,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     }
 }
 
-/// A snippet or an `{#each}` keeps an array its pattern destructures in a `var` derived, read
-/// with `$.get`.
+/// Upstream's `build_block_binding`: a snippet or an `{#each}` reads each name its pattern binds
+/// through a thunk, or through a derived when a default applies or it is a temporary.
 pub(in crate::lower::client) struct Hooks<'c, 'x, 'o> {
     pub(in crate::lower::client) context: &'c mut ClientCompilationContext<'x, 'o>,
     pub(in crate::lower::client) declarations: &'c mut Vec<Statement<'o>>,
 }
 
 impl<'o> Destructure<'o, 'o> for Hooks<'_, '_, 'o> {
+    const IN_ORDER: bool = true;
+
     fn rewrite(&mut self, e: &'o Expression<'o>) -> Expression<'o> {
         self.context.rewrite(e)
     }
@@ -117,19 +88,38 @@ impl<'o> Destructure<'o, 'o> for Hooks<'_, '_, 'o> {
         self.context.javascript.parentheses(e.span())
     }
 
-    fn bound(&mut self, binding: &'o oxc_ast::ast::BindingIdentifier<'o>, default: bool) {
-        let read = if default { Read::Get } else { Read::Call };
-        self.context.reads.insert(binding.symbol_id(), read);
+    fn temporary_name(&mut self, kind: Temporary) -> String {
+        self.context.names.generate(match kind {
+            Temporary::Array => "$$array",
+            Temporary::Object => "$$object",
+        })
     }
 
-    fn array_name(&mut self) -> String {
-        self.context.names.generate("$$array")
-    }
-
-    fn array(&mut self, name: &str, value: Expression<'o>) -> Expression<'o> {
+    fn temporary(&mut self, name: &str, value: Expression<'o>) -> Expression<'o> {
         let b = self.context.b;
-        let derived = b.runtime("derived", [b.thunk(value)]);
-        (self.declarations).push(b.declare(VariableDeclarationKind::Var, name, Some(derived)));
+        let derived = b.runtime("derived_safe_equal", [b.thunk(value)]);
+        self.declarations.push(b.let_(name, Some(derived)));
         b.runtime("get", [b.id(name)])
+    }
+
+    fn path(&mut self, path: Path<'o, 'o>) {
+        let b = self.context.b;
+        let name = &path.binding.name;
+        let mut value = b.thunk(path.value);
+        if path.default {
+            value = b.runtime("derived_safe_equal", [value]);
+        }
+        (self.declarations).push(b.let_at(name, path.binding.span, Some(value)));
+        // A development build reads each name at once, to throw where it is used too early.
+        if self.context.development.dev {
+            let read = if path.default {
+                b.runtime("get", [b.id(name)])
+            } else {
+                b.call(b.id(name), [])
+            };
+            self.declarations.push(b.statement(read));
+        }
+        let read = if path.default { Read::Get } else { Read::Call };
+        self.context.reads.insert(path.binding.symbol_id(), read);
     }
 }

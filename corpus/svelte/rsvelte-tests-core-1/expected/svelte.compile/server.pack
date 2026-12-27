@@ -317,72 +317,18 @@ import * as $ from 'svelte/internal/server';
 export default function _bce401715573284($$renderer) {
 	$$renderer.push(`<video src="a"><track kind="subtitles"/> <track kind="captions"/></video>`);
 }
-=== 296 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/4bce401715573284.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 4,
-			"column": 8,
-			"character": 79
-		}
-	}
-]
-
 === 196 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function A77d93f5e349eac0($$renderer) {
 	$$renderer.push(`<video src="a"><track kind="subtitles"/><track kind="captions"/></video>`);
 }
-=== 297 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 74,
-			"character": 74
-		}
-	}
-]
-
 === 223 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	js
 import * as $ from 'svelte/internal/server';
 
 export default function D26815b2fa1dc18a($$renderer) {
 	$$renderer.push(`<video src="a"><track kind="descriptions"/><track kind="chapters"/><track kind="captions"/></video>`);
 }
-=== 299 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 102,
-			"character": 102
-		}
-	}
-]
-
 === 207 a11y_media_first_track_3353/a_track_nested_in_a_child_element_is_not_the_first_track/37fa28587ad0ed75.svelte	js
 import * as $ from 'svelte/internal/server';
 
@@ -431,24 +377,6 @@ import * as $ from 'svelte/internal/server';
 export default function A6075769caea25c8($$renderer) {
 	$$renderer.push(`<video src="a"><track kind="subtitles"/><track${$.attributes({ ...rest })} onload="this.__e=event" onerror="this.__e=event"/></video>`);
 }
-=== 297 a11y_media_first_track_3353/only_a_spread_on_the_first_track_counts/a6075769caea25c8.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 68,
-			"character": 68
-		}
-	}
-]
-
 === 147 a11y_media_first_track_3353/the_single_track_verdicts_are_unchanged/35c6d88168a032cf.svelte	js
 import * as $ from 'svelte/internal/server';
 

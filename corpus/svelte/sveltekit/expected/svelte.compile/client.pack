@@ -472,7 +472,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 10572 packages/enhanced-img/test/Output.svelte	js
+=== 10605 packages/enhanced-img/test/Output.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -569,7 +569,7 @@ export default function Output($$anchor, $$props) {
 			var node_2 = $.child(picture_3);
 
 			$.each(node_2, 17, () => Object.entries(src.sources), $.index, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let format = () => $.get($$array)[0];
 				let srcset = () => $.get($$array)[1];
 				var source_3 = root_1();
@@ -639,7 +639,7 @@ export default function Output($$anchor, $$props) {
 				var node_6 = $.child(picture_4);
 
 				$.each(node_6, 17, () => Object.entries($.get(image).sources), $.index, ($$anchor, $$item) => {
-					var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let format = () => $.get($$array_1)[0];
 					let srcset = () => $.get($$array_1)[1];
 					var source_4 = root_1();
@@ -714,7 +714,7 @@ export default function Output($$anchor, $$props) {
 				var node_10 = $.child(picture_5);
 
 				$.each(node_10, 17, () => Object.entries(get_image(i).sources), $.index, ($$anchor, $$item) => {
-					var $$array_2 = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array_2 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let format = () => $.get($$array_2)[0];
 					let srcset = () => $.get($$array_2)[1];
 					var source_5 = root_1();

@@ -400,24 +400,6 @@ export default function _bce401715573284($$anchor) {
 
 	$.append($$anchor, video);
 }
-=== 296 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/4bce401715573284.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 4,
-			"column": 8,
-			"character": 79
-		}
-	}
-]
-
 === 336 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -430,24 +412,6 @@ export default function A77d93f5e349eac0($$anchor) {
 
 	$.append($$anchor, video);
 }
-=== 297 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/a77d93f5e349eac0.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 74,
-			"character": 74
-		}
-	}
-]
-
 === 363 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -460,24 +424,6 @@ export default function D26815b2fa1dc18a($$anchor) {
 
 	$.append($$anchor, video);
 }
-=== 299 a11y_media_first_track_3353/a_caption_track_after_the_first_track_does_not_silence_the_warning/d26815b2fa1dc18a.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 102,
-			"character": 102
-		}
-	}
-]
-
 === 347 a11y_media_first_track_3353/a_track_nested_in_a_child_element_is_not_the_first_track/37fa28587ad0ed75.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -566,24 +512,6 @@ export default function A6075769caea25c8($$anchor) {
 	$.replay_events(track);
 	$.append($$anchor, video);
 }
-=== 297 a11y_media_first_track_3353/only_a_spread_on_the_first_track_counts/a6075769caea25c8.svelte	warnings.json
-[
-	{
-		"code": "a11y_media_has_caption",
-		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
-		"start": {
-			"line": 1,
-			"column": 0,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"column": 68,
-			"character": 68
-		}
-	}
-]
-
 === 287 a11y_media_first_track_3353/the_single_track_verdicts_are_unchanged/35c6d88168a032cf.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -14276,84 +14204,344 @@ export default function F81dcf0aeddb1510($$anchor) {
 	p.textContent = 'true';
 	$.append($$anchor, p);
 }
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 291 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	error.txt
-Division by zero
+export default function _9511e45c2f398d2($$anchor) {
+	var p = root();
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+	p.textContent = 2n >>> 1n;
+	$.append($$anchor, p);
+}
+=== 290 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+export default function _e3abc198418bc74($$anchor) {
+	var p = root();
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+	p.textContent = '1' - 2n;
+	$.append($$anchor, p);
+}
+=== 289 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+export default function _c753cd80489c8fb($$anchor) {
+	var p = root();
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	error.txt
-Cannot convert a BigInt value to a number
+	p.textContent = 1n / 0n;
+	$.append($$anchor, p);
+}
+=== 289 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+export default function _618d0bc377704a3($$anchor) {
+	var p = root();
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+	p.textContent = 2n >> 1;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	error.txt
-Division by zero
+var root = $.from_html(`<p></p>`);
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+export default function _2ac82a706464018($$anchor) {
+	var p = root();
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	error.txt
-Cannot convert a BigInt value to a number
+	p.textContent = 2n - 1;
+	$.append($$anchor, p);
+}
+=== 291 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+export default function _5399919d09d6ede($$anchor) {
+	var p = root();
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+	p.textContent = 1n >>> 1n;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+export default function _692964a76de3f52($$anchor) {
+	var p = root();
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+	p.textContent = 2n / 1;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+var root = $.from_html(`<p></p>`);
 
-=== 26 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	error.txt
-Exponent must be positive
+export default function _6376f67124b4d81($$anchor) {
+	var p = root();
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	error.txt
-Cannot convert a BigInt value to a number
+	p.textContent = 2n * 1;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	error.txt
-Cannot convert a BigInt value to a number
+var root = $.from_html(`<p></p>`);
 
+export default function _8629d53c79fcf5a($$anchor) {
+	var p = root();
+
+	p.textContent = 2n + 1;
+	$.append($$anchor, p);
+}
+=== 295 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _974a5a87fbd5b68($$anchor) {
+	var p = root();
+
+	p.textContent = Math.abs(-1n);
+	$.append($$anchor, p);
+}
+=== 291 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _a936932e986470d($$anchor) {
+	var p = root();
+
+	p.textContent = 2n * true;
+	$.append($$anchor, p);
+}
+=== 291 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _fd16479e929dc6d($$anchor) {
+	var p = root();
+
+	p.textContent = 2n / null;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _5ddd8c637dd1099($$anchor) {
+	var p = root();
+
+	p.textContent = 2n % 1;
+	$.append($$anchor, p);
+}
+=== 289 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _7e34b3a689f9448($$anchor) {
+	var p = root();
+
+	p.textContent = 1n % 0n;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _66796ac4d297f6f($$anchor) {
+	var p = root();
+
+	p.textContent = 2n ^ 1;
+	$.append($$anchor, p);
+}
+=== 285 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _de45e3b32fb9351($$anchor) {
+	var p = root();
+
+	p.textContent = +1n;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function A13c53ad2b76b622($$anchor) {
+	var p = root();
+
+	p.textContent = 2n | 1;
+	$.append($$anchor, p);
+}
+=== 289 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function A241a352683b3e49($$anchor) {
+	var p = root();
+
+	p.textContent = 2n ** 1;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Ab9c47ba37e79731($$anchor) {
+	var p = root();
+
+	p.textContent = 2n & 1;
+	$.append($$anchor, p);
+}
+=== 290 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Ad07f339dcdf112d($$anchor) {
+	var p = root();
+
+	p.textContent = 2n - 'x';
+	$.append($$anchor, p);
+}
+=== 296 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function D19c15ef72770620($$anchor) {
+	var p = root();
+
+	p.textContent = 2n % undefined;
+	$.append($$anchor, p);
+}
+=== 289 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function D53f03b5f885c454($$anchor) {
+	var p = root();
+
+	p.textContent = 2n << 1;
+	$.append($$anchor, p);
+}
+=== 288 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function F33536cb7a64911a($$anchor) {
+	var p = root();
+
+	p.textContent = 1 + 2n;
+	$.append($$anchor, p);
+}
+=== 291 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function F38d296e65efce2f($$anchor) {
+	var p = root();
+
+	p.textContent = 2n ** -1n;
+	$.append($$anchor, p);
+}
+=== 296 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Faf95531bc451aa2($$anchor) {
+	var p = root();
+
+	p.textContent = Math.floor(1n);
+	$.append($$anchor, p);
+}
+=== 298 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Fb93c1f8400ba356($$anchor) {
+	var p = root();
+
+	p.textContent = Math.max(1n, 2n);
+	$.append($$anchor, p);
+}
 === 288 bigint_constant_fold_3539/the_non_bigint_folds_are_unchanged/019ac59230992ac1.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -20474,7 +20662,7 @@ export default function _dc0c1211e55a799($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 533 block_header_pattern_validation/legal_neighbours_still_compile/127db611de112bc3.svelte	js
+=== 544 block_header_pattern_validation/legal_neighbours_still_compile/127db611de112bc3.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20484,7 +20672,7 @@ export default function _27db611de112bc3($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => arr, $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($$item, 1));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item, 1));
 		let a = () => $.get($$array)[0];
 
 		$.next();
@@ -20568,7 +20756,7 @@ export default function _bf2e3c4d85bda6c($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 596 block_header_pattern_validation/legal_neighbours_still_compile/2f109a50cb7531e0.svelte	js
+=== 607 block_header_pattern_validation/legal_neighbours_still_compile/2f109a50cb7531e0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20578,7 +20766,7 @@ export default function _f109a50cb7531e0($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item));
 		let a = () => $.get($$array)[0];
 		let r = () => $.get($$array).slice(1);
 
@@ -20592,7 +20780,7 @@ export default function _f109a50cb7531e0($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 593 block_header_pattern_validation/legal_neighbours_still_compile/3746316541b2f9d2.svelte	js
+=== 604 block_header_pattern_validation/legal_neighbours_still_compile/3746316541b2f9d2.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20602,7 +20790,7 @@ export default function _746316541b2f9d2($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item, 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let a = () => $.get($$array)[0];
 		let b = () => $.get($$array)[1];
 
@@ -20831,7 +21019,7 @@ export default function _48c46586a35fd17($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 558 block_header_pattern_validation/legal_neighbours_still_compile/824d2ef051f4a25f.svelte	js
+=== 569 block_header_pattern_validation/legal_neighbours_still_compile/824d2ef051f4a25f.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -20841,7 +21029,7 @@ export default function _24d2ef051f4a25f($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => arr, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item, 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let b = () => $.get($$array)[1];
 
 		$.next();
@@ -33176,21 +33364,21 @@ const one = ($$anchor, a = $.noop, $$arg1, $$arg2) => {
 export default function _26a9770498d0402($$anchor) {
 	one($$anchor, () => 0);
 }
-=== 619 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	js
+=== 557 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 export default function _414e5f08dacf868($$anchor) {
 	let tmp = [1, 2],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		a = $.proxy($.get($$array)[0]),
-		b = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		a = $.proxy($$array[0]),
+		b = $.proxy($$array[1]);
 
 	let tmp_1 = [3, 4],
-		$$array_1 = $.derived(() => $.to_array(tmp_1, 2)),
-		c = $.proxy($.get($$array_1)[0]),
-		d = $.proxy($.get($$array_1)[1]);
+		$$array_1 = $.to_array(tmp_1, 2),
+		c = $.proxy($$array_1[0]),
+		d = $.proxy($$array_1[1]);
 
 	$.next();
 
@@ -36525,16 +36713,16 @@ export default function E2be3e0af0f21062($$anchor) {
 
 	$.append($$anchor, p);
 }
-=== 479 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/2dd4c947e55c7ea9.svelte	js
+=== 448 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/2dd4c947e55c7ea9.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 export default function _dd4c947e55c7ea9($$anchor) {
 	let tmp = [10, "Admin"],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		level = $.proxy($.get($$array)[0]),
-		custom = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		level = $.proxy($$array[0]),
+		custom = $.proxy($$array[1]);
 
 	$.next();
 
@@ -36543,7 +36731,7 @@ export default function _dd4c947e55c7ea9($$anchor) {
 	$.template_effect(() => $.set_text(text, `${level ?? ''}, ${custom ?? ''}`));
 	$.append($$anchor, text);
 }
-=== 542 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/844246b8689635e0.svelte	js
+=== 511 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/844246b8689635e0.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -36558,9 +36746,9 @@ export default function _44246b8689635e0($$anchor) {
 	}
 
 	let tmp = test(),
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		one = $.proxy($.get($$array)[0]),
-		two = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		one = $.proxy($$array[0]),
+		two = $.proxy($$array[1]);
 
 	$.next();
 
@@ -39792,13 +39980,13 @@ export default function E1c694ca7c750934($$anchor) {
 	$.reset(div);
 	$.append($$anchor, div);
 }
-=== 507 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_snippet_params_and_hoist/f659266c1b3b86fb.svelte	js
+=== 518 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_snippet_params_and_hoist/f659266c1b3b86fb.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
 
 const content = ($$anchor, $$arg0) => {
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 	let x = () => $.get($$array)[0];
 
 	$.next();

@@ -11000,7 +11000,7 @@ export default function Lists($$anchor, $$props) {
 		height: 1rem;
 	}
 
-=== 24440 src/lib/edra/headless/drag-handle.svelte	js
+=== 24451 src/lib/edra/headless/drag-handle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -11293,7 +11293,7 @@ export default function Drag_handle($$anchor, $$props) {
 											var node_10 = $.first_child(fragment_9);
 
 											$.each(node_10, 17, () => Object.entries(turnIntos), ([key, turnIntoCommands]) => key, ($$anchor, $$item) => {
-												var $$array = $.derived(() => $.to_array($.get($$item), 2));
+												let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 												let key = () => $.get($$array)[0];
 												let turnIntoCommands = () => $.get($$array)[1];
 												var fragment_10 = root_3();
@@ -18590,7 +18590,7 @@ export default function Lists($$anchor, $$props) {
 	}
 ]
 
-=== 36355 src/lib/edra/shadcn/drag-handle.svelte	js
+=== 36366 src/lib/edra/shadcn/drag-handle.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -18923,7 +18923,7 @@ export default function Drag_handle($$anchor, $$props) {
 																			var node_14 = $.first_child(fragment_10);
 
 																			$.each(node_14, 17, () => Object.entries(turnIntos), ([key, turnIntoCommands]) => key, ($$anchor, $$item) => {
-																				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+																				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 																				let key = () => $.get($$array)[0];
 																				let turnIntoCommands = () => $.get($$array)[1];
 																				var fragment_11 = $.comment();

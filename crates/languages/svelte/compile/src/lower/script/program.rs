@@ -7,7 +7,7 @@ use oxc_ast::ast::{
 };
 use oxc_ast_visit::VisitMut;
 use rsvelte_kernel::diagnostics::Diagnostic;
-use rsvelte_svelte_semantic::resolve::Resolution;
+use rsvelte_svelte_semantic::resolve::{Resolution, is_derived_rune, is_state_rune};
 use rsvelte_typescript_compile::strip::is_type_only;
 use rsvelte_typescript_tree::node_span;
 
@@ -217,14 +217,11 @@ fn lower_declarator<'o>(
         return;
     }
     if !d.id.is_binding_identifier() {
-        match rune {
-            Some("$derived" | "$derived.by") => {
-                return declarators::lower_destructured_derived(rw, d, out, names);
-            }
-            Some("$state" | "$state.raw") => {
-                return declarators::lower_destructured_state(rw, d, out, names);
-            }
-            _ => {}
+        if rune.is_some_and(is_derived_rune) {
+            return declarators::lower_destructured_derived(rw, d, out, names);
+        }
+        if rune.is_some_and(is_state_rune) {
+            return declarators::lower_destructured_state(rw, d, out, names);
         }
     }
     if rune != Some("$props") {

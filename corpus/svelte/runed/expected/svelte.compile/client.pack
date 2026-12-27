@@ -2877,7 +2877,7 @@ export default function Use_resize_observer($$anchor, $$props) {
 
 	$.pop();
 }
-=== 3258 sites/docs/src/lib/components/demos/use-search-params.svelte	js
+=== 3269 sites/docs/src/lib/components/demos/use-search-params.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -2915,7 +2915,7 @@ export default function Use_search_params($$anchor, $$props) {
 			var node = $.first_child(fragment_1);
 
 			$.each(node, 17, () => Object.entries(params.fields), ([key, _value]) => key, ($$anchor, $$item) => {
-				var $$array = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let key = () => $.get($$array)[0];
 				let _value = () => $.get($$array)[1];
 				var div = root();

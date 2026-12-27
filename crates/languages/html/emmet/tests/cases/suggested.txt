@@ -1,0 +1,202 @@
+ul>li*3
+ul>li.item$*3
+ul>li.item$$@-3*4
+ol>li#n$@^2*2>a{x $}*2
+div>p>span+em^bq
+div+div>p>span+em^^^bq
+(div>dl>(dt+dd)*3)+footer>p
+(a+b)>c
+a{click}+b{here}
+.foo
+#a.b.c
+p>.x
+ul>.x*2
+table>.a>.b
+select>.o
+em>.x
+td[title="Hello world!" colspan=3]
+a[b='c d' e]
+input[disabled.]
+input[!name]
+input[!name=x]
+a[checked]
+!
+!!!
+!!!!
+img
+img[alt=x]
+a.x
+a:l
+a:link>b
+btn
+btn:s
+input:t
+input:email
+label>input
+label>input[id=x]
+label[for=y]>input:text
+link:css
+meta:vp
+c
+c>p
+cc:ie>p{a}
+cc:noie
+ri:a
+pic
+video
+lorem
+lorem5
+lorem10-20
+loremru4
+loremsp
+ul>lorem4*3
+ul>li*2>lorem3
+p*2>lorem
+LOREM3
+h$*6{H $}
+p>{Click }+a{here}+{ to continue}
+p{a{b}c}
+p{a}{b}
+p{}
+{abc}
+{abc}>p
+{a${0}b}>p+p
+span*3
+span+span
+div>span+p
+div>p+span
+a>span>div
+html>body
+body
+html
+div.a|c
+div#a.b>p|c
+.block>.-element|bem
+.block>.-element_mod|bem
+.b>.-e>.--f|bem
+.b__e_m|bem
+.b_m>._x|bem
+.b-c.d>.-e|bem|c
+.b>p.x>.-e._z|bem
+div|t
+foo
+foo.
+div.
+a.
+Hello
+hello-world
+x:y
+x:
+a--b
+don't
+foo.bar
+foo,bar
+.
+..a
+#
+a>
+a>b+
+ul>l
+ul>a
+ul>li+in
+(a
+(a)
+(some text)
+(a>b)+c
+span[onclick="alert();"]
+a[onclick=x]
+<p>foo.x
+<br/>b
+<a b="c">i.x
+<a b=c>i.x
+<a b={c d}>i.x
+x < y
+"a.b¦"
+[a.b¦]
+{a¦}
+foo a.b
+ 1.5
+v1.0
+a/b
+w-1/2
+.w-1/2
+div*0
+div*1
+*3
+a*
+ul>li*
+li.$@
+li.$@3*3
+li.x$@-*3
+p{\$5}
+p{$5}
+p[a=\$]
+a[href=$#]
+a{$#}
+div*1001
+a>b>c>d*2
+strong>em>b>i
+p>a[target=_blank]{x}+b
+tr>td*2^tr>td
+br*2
+br/
+p/
+custom-el
+custom-el/
+x-y.z*2
+b{a\{b}
+p[a="b'c"]
+p[a='b"c']
+p[a=b=c]
+p[a b=]
+p["q"]
+p[]
+p[a {b}]
+p[a={b}]
+p[a={b c}]
+p[a=x{b c}y]
+p[.a.]
+a%b
+50%
+a@b
+a^b
+^a
++a
+>a
+a>>b
+a++b
+é.x
+日本a.x
+.日本
+{日本}
+p{日本語 $}*2
+style
+textarea
+fst:d
+optg>opt*2
+tarea:cr
+form:post>input:s
+obj>param
+map>area
+ul>li>ul>li
+nav>ul>li*2>a{Item $}
+header+main+footer
+div>div
+div>{a}
+div>{a}+{b}
+div>a+{b}
+div{a}>b
+p{${1:x} y}
+p{${2:x} ${1:y}}>b
+p{${lang}}
+a[title=${lang}]
+p{${foo}}
+p{x${y}z}
+src:mt
+data
+b*3>i
+b+i+u
+select>option*2
+colg>.x
+audio>.x
+i>.y

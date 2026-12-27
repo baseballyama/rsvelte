@@ -1,0 +1,1 @@
+{#await foo then { a = bar.baz }}{a}{/await}

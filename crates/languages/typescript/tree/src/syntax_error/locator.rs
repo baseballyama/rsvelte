@@ -88,6 +88,9 @@ pub(super) enum Find {
     /// the label, or the parameter list around it or the signature or function without a body
     /// that holds it, where the label redeclares the name the span is.
     Redeclared(oxc_span::Span),
+    /// The binding pattern of a template's block that holds the label, outside any function's
+    /// parameters.
+    BlockPattern,
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
@@ -240,6 +243,17 @@ impl Locator {
                 _ => unchecked_type(kind),
             };
             if self.found.is_none() && held.is_some_and(|t| t.contains_inclusive(self.label)) {
+                self.found = Some((kind.span().start, kind.ty()));
+            }
+            return;
+        }
+        if matches!(self.find, Find::BlockPattern) {
+            let holds = match kind {
+                AstKind::FormalParameters(_) => true,
+                AstKind::FormalParameter(_) => self.found.is_none(),
+                _ => false,
+            };
+            if around && holds {
                 self.found = Some((kind.span().start, kind.ty()));
             }
             return;

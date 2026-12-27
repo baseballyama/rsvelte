@@ -34746,7 +34746,7 @@ if (import.meta.hot) {
 }
 
 export default Ee6e11939e921a80;
-=== 1369 snippet_param_destructuring/array_pattern_default_and_index/3c4c97a9b5cd6285.svelte	js
+=== 1380 snippet_param_destructuring/array_pattern_default_and_index/3c4c97a9b5cd6285.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -34757,7 +34757,7 @@ import * as $ from 'svelte/internal/client';
 const foo = $.wrap_snippet(_c4c97a9b5cd6285, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 2));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 2));
 	let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 
 	$.get(a);
@@ -34798,7 +34798,7 @@ if (import.meta.hot) {
 }
 
 export default _c4c97a9b5cd6285;
-=== 1320 snippet_param_destructuring/array_pattern_nested_and_rest/79bc1ca45e3a667e.svelte	js
+=== 1331 snippet_param_destructuring/array_pattern_nested_and_rest/79bc1ca45e3a667e.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -34809,7 +34809,7 @@ import * as $ from 'svelte/internal/client';
 const foo = $.wrap_snippet(_9bc1ca45e3a667e, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($$arg0?.()));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.()));
 	let id = () => $.get($$array)[0].id;
 
 	id();
@@ -35011,7 +35011,7 @@ export default Dde5c845e63219f4;
 	}
 }
 
-=== 1252 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js
+=== 1313 snippet_param_destructuring/whole_parameter_default_is_applied/2e6f03f576e7b734.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -35022,7 +35022,8 @@ import * as $ from 'svelte/internal/client';
 const foo = $.wrap_snippet(_e6f03f576e7b734, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	let id = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({ id: 1 }), true).id);
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({ id: 1 }), true));
+	let id = $.derived_safe_equal(() => $.get($$object).id);
 
 	$.get(id);
 
@@ -36091,7 +36092,7 @@ if (import.meta.hot) {
 }
 
 export default C78c19d07923804e;
-=== 1132 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/d3b7a62ca3bba387.svelte	js
+=== 1143 snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/d3b7a62ca3bba387.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -36102,7 +36103,7 @@ import * as $ from 'svelte/internal/client';
 const s = $.wrap_snippet(D3b7a62ca3bba387, function ($$anchor, $$arg0) {
 	$.validate_snippet_args(...arguments);
 
-	var $$array = $.derived(() => $.to_array($$arg0?.(), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($$arg0?.(), 1));
 	let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 
 	$.get(a);
@@ -42553,7 +42554,7 @@ if (import.meta.hot) {
 }
 
 export default Dc4dbc49bb6770a8;
-=== 1469 state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte	js
+=== 1306 state_destructure_default_2002/a_default_is_visited_after_every_array_is_named/7fffa763303d97fe.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -42568,19 +42569,19 @@ function _fffa763303d97fe($$anchor, $$props) {
 	$.push($$props, true, _fffa763303d97fe);
 
 	let tmp = [],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		$$array_1 = $.tag($.derived(() => $.to_array($.get($$array)[1], 1)), '[$state iterable]'),
+		$$array = $.to_array(tmp, 2),
 		a = $.tag_proxy(
-			$.proxy($.fallback($.get($$array)[0], () => {
+			$.proxy($.fallback($$array[0], () => {
 				let tmp_1 = [1],
-					$$array_2 = $.tag($.derived(() => $.to_array(tmp_1, 1)), '[$state iterable]'),
-					x = $.tag_proxy($.proxy($.get($$array_2)[0]), 'x');
+					$$array_2 = $.to_array(tmp_1, 1),
+					x = $.tag_proxy($.proxy($$array_2[0]), 'x');
 
 				return x;
 			})),
 			'a'
 		),
-		b = $.tag_proxy($.proxy($.get($$array_1)[0]), 'b');
+		$$array_1 = $.to_array($$array[1], 1),
+		b = $.tag_proxy($.proxy($$array_1[0]), 'b');
 
 	var $$exports = { ...$.legacy_api() };
 	var p = root();
@@ -42639,7 +42640,7 @@ if (import.meta.hot) {
 }
 
 export default _f173bfd9048f6af;
-=== 1153 state_destructure_default_2002/array_pattern_default_becomes_a_fallback/f312c55dadf6c142.svelte	js
+=== 1094 state_destructure_default_2002/array_pattern_default_becomes_a_fallback/f312c55dadf6c142.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -42654,9 +42655,9 @@ function F312c55dadf6c142($$anchor, $$props) {
 	$.push($$props, true, F312c55dadf6c142);
 
 	let tmp = [],
-		$$array = $.tag($.derived(() => $.to_array(tmp, 2)), '[$state iterable]'),
-		a = $.tag_proxy($.proxy($.get($$array)[0]), 'a'),
-		b = $.tag_proxy($.proxy($.fallback($.get($$array)[1], 5)), 'b');
+		$$array = $.to_array(tmp, 2),
+		a = $.tag_proxy($.proxy($$array[0]), 'a'),
+		b = $.tag_proxy($.proxy($.fallback($$array[1], 5)), 'b');
 
 	var $$exports = { ...$.legacy_api() };
 	var p = root();
@@ -49362,7 +49363,7 @@ if (import.meta.hot) {
 }
 
 export default Eed1627d1b791a33;
-=== 1165 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
+=== 973 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -49383,23 +49384,12 @@ const state = {
 function _cffe17b5cfa94e5($$anchor, $$props) {
 	$.check_target(new.target);
 	$.push($$props, true, _cffe17b5cfa94e5);
-
-	const $state = () => (
-		$.validate_store(state, 'state'),
-		$.store_get(state, '$state', $$stores)
-	);
-
-	const [$$stores, $$cleanup] = $.setup_stores();
-
 	data.list.length = 0;
 	$.inspect(() => [state], (...$$args) => console.log(...$$args), true);
 
 	var $$exports = { ...$.legacy_api() };
-	var $$pop = $.pop($$exports);
 
-	$$cleanup();
-
-	return $$pop;
+	return $.pop($$exports);
 }
 
 if (import.meta.hot) {
@@ -49413,24 +49403,6 @@ if (import.meta.hot) {
 }
 
 export default _cffe17b5cfa94e5;
-=== 451 store_rune_conflict_3597/module_state_keeps_module_proxy_lowering/0cffe17b5cfa94e5.svelte	warnings.json
-[
-	{
-		"code": "store_rune_conflict",
-		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
-		"start": {
-			"line": 2,
-			"column": 14,
-			"character": 30
-		},
-		"end": {
-			"line": 2,
-			"column": 20,
-			"character": 36
-		}
-	}
-]
-
 === 1374 store_setter_source_read/a_bind_setter_reads_the_store_source_through_its_binding/753855e6d15d2a12.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -98254,7 +98226,7 @@ if (import.meta.hot) {
 }
 
 export default _f1b3031a9b2481d;
-=== 1228 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js
+=== 1290 template_reference_analysis/nested_snippet_defaults_are_template_references/15565e725711e5c5.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -98271,7 +98243,8 @@ function _5565e725711e5c5($$anchor, $$props) {
 	const card = $.wrap_snippet(_5565e725711e5c5, function ($$anchor, $$arg0) {
 		$.validate_snippet_args(...arguments);
 
-		let value = $.derived_safe_equal(() => $.fallback($.fallback($$arg0?.(), source).value, fallback));
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), source));
+		let value = $.derived_safe_equal(() => $.fallback($.get($$object).value, fallback));
 
 		$.get(value);
 

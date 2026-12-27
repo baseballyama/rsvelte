@@ -35278,7 +35278,7 @@ export default function _4_generator_effect_body($$anchor, $$props) {
 	$.append($$anchor, text);
 	$.pop();
 }
-=== 667 lint/prefer-writable-derived/15-destructured-state.svelte	js
+=== 643 lint/prefer-writable-derived/15-destructured-state.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35289,8 +35289,8 @@ export default function _5_destructured_state($$anchor, $$props) {
 	let src = 0;
 
 	let tmp = [0],
-		$$array = $.derived(() => $.to_array(tmp, 1)),
-		a = $.state($.proxy($.get($$array)[0]));
+		$$array = $.to_array(tmp, 1),
+		a = $.state($.proxy($$array[0]));
 
 	let tmp_1 = { b: 0 },
 		b = $.state($.proxy(tmp_1.b));
@@ -35625,7 +35625,7 @@ export default function _1_class_and_nested_hosts($$anchor, $$props) {
 	}
 ]
 
-=== 1256 lint/prefer-writable-derived/23-destructured-shapes.svelte	js
+=== 1160 lint/prefer-writable-derived/23-destructured-shapes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35636,23 +35636,23 @@ export default function _3_destructured_shapes($$anchor, $$props) {
 	let src = 0;
 
 	let tmp = [0],
-		$$array = $.derived(() => $.to_array(tmp, 1)),
-		x = $.state($.proxy($.get($$array)[0]));
+		$$array = $.to_array(tmp, 1),
+		x = $.state($.proxy($$array[0]));
 
 	let tmp_1 = { y: 0 },
 		y = $.state($.proxy(tmp_1.y));
 
 	let tmp_2 = [[0]],
-		$$array_1 = $.derived(() => $.to_array(tmp_2, 1)),
-		$$array_2 = $.derived(() => $.to_array($.get($$array_1)[0], 1)),
-		z = $.state($.proxy($.get($$array_2)[0]));
+		$$array_1 = $.to_array(tmp_2, 1),
+		$$array_2 = $.to_array($$array_1[0], 1),
+		z = $.state($.proxy($$array_2[0]));
 
 	let tmp_3 = { p: { q: 0 } },
 		q = $.state($.proxy(tmp_3.p.q));
 
 	let tmp_4 = [0],
-		$$array_3 = $.derived(() => $.to_array(tmp_4)),
-		rest = $.state($.proxy($.get($$array_3).slice(0)));
+		$$array_3 = $.to_array(tmp_4),
+		rest = $.state($.proxy($$array_3.slice(0)));
 
 	$.user_effect(() => {
 		$.set(x, src, true);
@@ -35886,7 +35886,7 @@ export default function _6_decoys($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1371 lint/require-each-key/07-destructured.svelte	js
+=== 1382 lint/require-each-key/07-destructured.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35912,7 +35912,7 @@ export default function _7_destructured($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let a = () => $.get($$array)[0];
 		let b = () => $.get($$array)[1];
 		var span_1 = root();
@@ -35957,7 +35957,7 @@ export default function _8_crlf($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1167 lint/require-each-key/09-array-destructure.svelte	js
+=== 1189 lint/require-each-key/09-array-destructure.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35971,7 +35971,7 @@ export default function _9_array_destructure($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let a = () => $.get($$array)[0];
 		let b = () => $.get($$array)[1];
 		var span = root();
@@ -35984,7 +35984,7 @@ export default function _9_array_destructure($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => pairs, ([a, b]) => a, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let a = () => $.get($$array_1)[0];
 		let b = () => $.get($$array_1)[1];
 		var span_1 = root();
@@ -36186,7 +36186,7 @@ export default function _3_key_expression_forms($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 1308 lint/require-each-key/14-rest-and-default-patterns.svelte	js
+=== 1319 lint/require-each-key/14-rest-and-default-patterns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -36215,7 +36215,7 @@ export default function _4_rest_and_default_patterns($$anchor, $$props) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => arrs, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item)));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item)));
 		let first = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 0));
 		let others = () => $.get($$array).slice(1);
 		var span_1 = root();
@@ -55722,7 +55722,7 @@ export default function Deeply_nested_blocks($$anchor) {
 	}
 ]
 
-=== 3019 pattern/adversarial/control-flow/each-and-key-hostile.svelte	js
+=== 3041 pattern/adversarial/control-flow/each-and-key-hostile.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -55743,8 +55743,8 @@ export default function Each_and_key_hostile($$anchor, $$props) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 19, () => items, ({ id, tags: [head = 'none', ...tail] }) => id, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item).tags));
 		let id = () => $.get($$item).id;
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item).tags));
 		let head = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 'none'));
 		let tail = () => $.get($$array).slice(1);
 		var p = root();
@@ -55757,7 +55757,7 @@ export default function Each_and_key_hostile($$anchor, $$props) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => map, ([key, value]) => key, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array_1)[0];
 		let value = () => $.get($$array_1)[1];
 		var p_1 = root();
@@ -55834,7 +55834,7 @@ export default function Each_and_key_hostile($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 2811 pattern/adversarial/control-flow/each-collection-shapes.svelte	js
+=== 2833 pattern/adversarial/control-flow/each-collection-shapes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -55870,7 +55870,7 @@ export default function Each_collection_shapes($$anchor, $$props) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => map, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var b_1 = root();
@@ -55913,7 +55913,7 @@ export default function Each_collection_shapes($$anchor, $$props) {
 	var node_5 = $.sibling(node_4, 2);
 
 	$.each(node_5, 16, () => Object.entries({ z: 1 }), $.index, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($$item, 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let k = () => $.get($$array_1)[0];
 		let v = () => $.get($$array_1)[1];
 		var b_5 = root();
@@ -56025,7 +56025,7 @@ export default function Each_const_after_await($$anchor) {
 	}
 ]
 
-=== 1592 pattern/adversarial/control-flow/each-destructure-exotic.svelte	js
+=== 1676 pattern/adversarial/control-flow/each-destructure-exotic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56040,7 +56040,7 @@ export default function Each_destructure_exotic($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 19, () => pairs, ([first = 0, second = first, ...rest], i) => [first, i], ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item)));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item)));
 		let first = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 0));
 		let second = $.derived_safe_equal(() => $.fallback($.get($$array)[1], $.get(first)));
 		let rest = () => $.get($$array).slice(2);
@@ -56054,8 +56054,9 @@ export default function Each_destructure_exotic($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => objs, ({ id, meta: { tags: [firstTag = 'none'] } = {} }) => id, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.fallback($.get($$item).meta, () => ({}), true).tags, 1));
 		let id = () => $.get($$item).id;
+		let $$object = $.derived_safe_equal(() => $.fallback($.get($$item).meta, () => ({}), true));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$object).tags, 1));
 		let firstTag = $.derived_safe_equal(() => $.fallback($.get($$array_1)[0], 'none'));
 		var p_1 = root();
 		var text_1 = $.only_child(p_1);
@@ -56066,7 +56067,7 @@ export default function Each_destructure_exotic($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 3432 pattern/adversarial/control-flow/each-destructuring-defaults.svelte	js
+=== 3515 pattern/adversarial/control-flow/each-destructuring-defaults.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56074,7 +56075,8 @@ import * as $ from 'svelte/internal/client';
 const take = ($$anchor, $$arg0) => {
 	let id = () => ($$arg0?.()).id;
 	let label = $.derived_safe_equal(() => $.fallback(($$arg0?.()).label, () => `s${id()}`, true));
-	let deep = $.derived_safe_equal(() => $.fallback($.fallback(($$arg0?.()).nested, () => ({}), true).deep, id() + 1));
+	let $$object = $.derived_safe_equal(() => $.fallback(($$arg0?.()).nested, () => ({}), true));
+	let deep = $.derived_safe_equal(() => $.fallback($.get($$object).deep, id() + 1));
 	var b = root();
 	var text = $.only_child(b);
 
@@ -56111,7 +56113,7 @@ export default function Each_destructuring_defaults($$anchor, $$props) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let first = () => $.get($$array)[0];
 		let second = $.derived_safe_equal(() => $.fallback($.get($$array)[1], 10));
 		var b_2 = root();
@@ -56136,7 +56138,7 @@ export default function Each_destructuring_defaults($$anchor, $$props) {
 	var node_3 = $.sibling(node_2, 2);
 
 	$.each(node_3, 17, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let tail = $.derived_safe_equal(() => $.fallback($.get($$array_1)[1], 0));
 		var b_4 = root();
 		var text_4 = $.only_child(b_4, true);
@@ -56189,7 +56191,7 @@ export default function Each_destructuring_defaults($$anchor, $$props) {
 	}
 ]
 
-=== 3222 pattern/adversarial/control-flow/each-destructuring-patterns.svelte	js
+=== 3266 pattern/adversarial/control-flow/each-destructuring-patterns.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56228,7 +56230,7 @@ export default function Each_destructuring_patterns($$anchor, $$props) {
 	var node_2 = $.sibling(node_1, 2);
 
 	$.each(node_2, 17, () => rows, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item).pair, 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item).pair, 2));
 		let first = () => $.get($$array)[0];
 		let second = () => $.get($$array)[1];
 		var b_2 = root();
@@ -56264,7 +56266,7 @@ export default function Each_destructuring_patterns($$anchor, $$props) {
 	var node_5 = $.sibling(node_4, 2);
 
 	$.each(node_5, 16, () => [[1, 2]], $.index, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($$item, 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let left = () => $.get($$array_1)[0];
 		let right = () => $.get($$array_1)[1];
 		var b_5 = root();
@@ -56277,9 +56279,9 @@ export default function Each_destructuring_patterns($$anchor, $$props) {
 	var node_6 = $.sibling(node_5, 2);
 
 	$.each(node_6, 16, () => [[1, [2, 3]]], $.index, ($$anchor, $$item) => {
-		var $$array_2 = $.derived(() => $.to_array($$item, 2));
-		var $$array_3 = $.derived(() => $.to_array($.get($$array_2)[1]));
+		let $$array_2 = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let head = () => $.get($$array_2)[0];
+		let $$array_3 = $.derived_safe_equal(() => $.to_array($.get($$array_2)[1]));
 		let nested = () => $.get($$array_3)[0];
 		let tail = () => $.get($$array_3).slice(1);
 		var b_6 = root();
@@ -56424,7 +56426,7 @@ export default function Each_else_and_empty_bodies($$anchor) {
 	}
 ]
 
-=== 3304 pattern/adversarial/control-flow/each-index-and-key-forms.svelte	js
+=== 3326 pattern/adversarial/control-flow/each-index-and-key-forms.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56482,8 +56484,8 @@ export default function Each_index_and_key_forms($$anchor, $$props) {
 	var node_4 = $.sibling(node_3, 2);
 
 	$.each(node_4, 19, () => rows, ({ id, pair: [first, second], meta: { tag } }) => id, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item).pair, 2));
 		let id = () => $.get($$item).id;
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item).pair, 2));
 		let first = () => $.get($$array)[0];
 		let second = () => $.get($$array)[1];
 		let tag = () => $.get($$item).meta.tag;
@@ -56497,7 +56499,7 @@ export default function Each_index_and_key_forms($$anchor, $$props) {
 	var node_5 = $.sibling(node_4, 2);
 
 	$.each(node_5, 19, () => Object.entries(table), ([name, value]) => name, ($$anchor, $$item, i) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array_1)[0];
 		let value = () => $.get($$array_1)[1];
 		var b_5 = root();
@@ -56691,7 +56693,7 @@ export default function Each_key_and_index_matrix($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 2469 pattern/adversarial/control-flow/each-key-and-index.svelte	js
+=== 2480 pattern/adversarial/control-flow/each-key-and-index.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56741,7 +56743,7 @@ export default function Each_key_and_index($$anchor) {
 	var node_2 = $.sibling(node_1, 2);
 
 	$.each(node_2, 17, () => rows, $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item)));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item)));
 		let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 		let rest = () => $.get($$array).slice(1);
 		var p_3 = root();
@@ -56967,7 +56969,7 @@ export default function Each_no_item($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 2273 pattern/adversarial/control-flow/each-over-iterables.svelte	js
+=== 2284 pattern/adversarial/control-flow/each-over-iterables.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -56993,7 +56995,7 @@ export default function Each_over_iterables($$anchor, $$props) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 17, () => map, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var b = root();
@@ -57131,7 +57133,7 @@ $.delegate(['click']);
 	}
 ]
 
-=== 2672 pattern/adversarial/control-flow/each-over-string-and-entries.svelte	js
+=== 2694 pattern/adversarial/control-flow/each-over-string-and-entries.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -57169,7 +57171,7 @@ export default function Each_over_string_and_entries($$anchor, $$props) {
 	var node_2 = $.sibling(node_1, 2);
 
 	$.each(node_2, 17, () => map.entries(), $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var b_2 = root();
@@ -57212,7 +57214,7 @@ export default function Each_over_string_and_entries($$anchor, $$props) {
 	var node_6 = $.sibling(node_5, 2);
 
 	$.each(node_6, 17, () => rows.entries(), ([i, value]) => i, ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let i = () => $.get($$array_1)[0];
 		let value = () => $.get($$array_1)[1];
 		var b_6 = root();
@@ -57225,7 +57227,7 @@ export default function Each_over_string_and_entries($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 4098 pattern/adversarial/control-flow/each-shape-hostile.svelte	js
+=== 4120 pattern/adversarial/control-flow/each-shape-hostile.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -57271,7 +57273,7 @@ export default function Each_shape_hostile($$anchor, $$props) {
 	var node_2 = $.sibling(node_1, 2);
 
 	$.each(node_2, 17, () => map, ([key, value]) => key, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let value = () => $.get($$array)[1];
 		var u = root_2();
@@ -57294,8 +57296,8 @@ export default function Each_shape_hostile($$anchor, $$props) {
 	var node_4 = $.sibling(node_3, 2);
 
 	$.each(node_4, 19, () => rows, ({ id, tags: [first = 'z', ...rest] }) => id, ($$anchor, $$item, idx) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item).tags));
 		let id = () => $.get($$item).id;
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item).tags));
 		let first = $.derived_safe_equal(() => $.fallback($.get($$array_1)[0], 'z'));
 		let rest = () => $.get($$array_1).slice(1);
 		var p = root_4();
@@ -66424,7 +66426,7 @@ export default function Each_animate_and_transition($$anchor) {
 }
 
 $.delegate(['click']);
-=== 1483 pattern/adversarial/events-actions-transitions/each-item-transition-params.svelte	js
+=== 1494 pattern/adversarial/events-actions-transitions/each-item-transition-params.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -66459,7 +66461,7 @@ export default function Each_item_transition_params($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 16, () => Object.entries({ a: { id: 1 }, b: { id: 2 } }), ([name, meta]) => meta.id, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item, 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item, 2));
 		let name = () => $.get($$array)[0];
 		let meta = () => $.get($$array)[1];
 		var span = root_1();
@@ -77726,7 +77728,7 @@ export default function Props_without_destructuring($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 1805 pattern/adversarial/runes/reactivity-builtins.svelte	js
+=== 1816 pattern/adversarial/runes/reactivity-builtins.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -77757,7 +77759,7 @@ export default function Reactivity_builtins($$anchor, $$props) {
 	var node = $.sibling(button, 2);
 
 	$.each(node, 17, () => scores, ([name, score]) => name, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let name = () => $.get($$array)[0];
 		let score = () => $.get($$array)[1];
 		var span = root();
@@ -80407,7 +80409,7 @@ export default function Snippet_name_shadows($$anchor) {
 }
 
 $.delegate(['click']);
-=== 2263 pattern/adversarial/snippets/snippet-parameter-defaults-and-rest.svelte	js
+=== 2274 pattern/adversarial/snippets/snippet-parameter-defaults-and-rest.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -80438,7 +80440,7 @@ const withDefault = ($$anchor, $$arg0, $$arg1) => {
 
 const destructured = ($$anchor, $$arg0, $$arg1) => {
 	let id = () => ($$arg0?.()).id;
-	var $$array = $.derived(() => $.to_array($.fallback($$arg1?.(), () => [0], true), 1));
+	let $$array = $.derived_safe_equal(() => $.to_array($.fallback($$arg1?.(), () => [0], true), 1));
 	let head = $.derived_safe_equal(() => $.get($$array)[0]);
 	var b_3 = root_1();
 	var text_2 = $.only_child(b_3);
@@ -80495,7 +80497,7 @@ export default function Snippet_parameter_defaults_and_rest($$anchor) {
 	shadowing(node_7, () => "shadowed");
 	$.append($$anchor, fragment);
 }
-=== 1061 pattern/adversarial/snippets/snippet-params-exotic.svelte	js
+=== 1123 pattern/adversarial/snippets/snippet-params-exotic.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -80506,7 +80508,8 @@ var root_1 = $.from_html(`<!> <!> <!> <p></p>`, 1);
 export default function Snippet_params_exotic($$anchor) {
 	const row = ($$anchor, $$arg0, $$arg1) => {
 		let count = $.derived_safe_equal(() => $.fallback($$arg0?.(), base));
-		let title = $.derived_safe_equal(() => $.fallback($.fallback($$arg1?.(), () => ({}), true).title, () => `t${$.get(count)}`, true));
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg1?.(), () => ({}), true));
+		let title = $.derived_safe_equal(() => $.fallback($.get($$object).title, () => `t${$.get(count)}`, true));
 		var p = root();
 		var text = $.only_child(p);
 
@@ -80975,7 +80978,7 @@ export default function Snippet_shadow_and_scope($$anchor) {
 	outer(node_4, () => label);
 	$.append($$anchor, fragment_1);
 }
-=== 2387 pattern/adversarial/snippets/snippet-shape-hostile.svelte	js
+=== 2448 pattern/adversarial/snippets/snippet-shape-hostile.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -80988,7 +80991,8 @@ const noParams = ($$anchor) => {
 
 const withDefaults = ($$anchor, $$arg0, $$arg1, $$arg2) => {
 	let a = $.derived_safe_equal(() => $.fallback($$arg0?.(), 1));
-	let b = $.derived_safe_equal(() => $.fallback($.fallback($$arg1?.(), () => ({}), true).b, 2));
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg1?.(), () => ({}), true));
+	let b = $.derived_safe_equal(() => $.fallback($.get($$object).b, 2));
 	let extras = $.derived_safe_equal(() => $.fallback($$arg2?.(), () => [], true));
 	var b_1 = root_1();
 	var text = $.only_child(b_1);
@@ -81069,7 +81073,7 @@ export default function Snippet_shape_hostile($$anchor) {
 }
 
 $.delegate(['click']);
-=== 2881 pattern/adversarial/snippets/snippet-shape-zoo.svelte	js
+=== 2953 pattern/adversarial/snippets/snippet-shape-zoo.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -81082,8 +81086,9 @@ const plain = ($$anchor) => {
 
 const withArgs = ($$anchor, a = $.noop, $$arg1, $$arg2, $$arg3) => {
 	let b = $.derived_safe_equal(() => $.fallback($$arg1?.(), 2));
-	let c = $.derived_safe_equal(() => $.fallback($.fallback($$arg2?.(), () => ({}), true).c, 3));
-	var $$array = $.derived(() => $.to_array($.fallback($$arg3?.(), () => [], true), 1));
+	let $$object = $.derived_safe_equal(() => $.fallback($$arg2?.(), () => ({}), true));
+	let c = $.derived_safe_equal(() => $.fallback($.get($$object).c, 3));
+	let $$array = $.derived_safe_equal(() => $.to_array($.fallback($$arg3?.(), () => [], true), 1));
 	let d = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 4));
 	var span = root_1();
 	var text = $.only_child(span);
@@ -85155,7 +85160,7 @@ export default function Ts_generics_attribute($$anchor, $$props) {
 	$.append($$anchor, fragment);
 	$.pop();
 }
-=== 1232 pattern/adversarial/typescript/ts-generics-hostile.svelte	js
+=== 1243 pattern/adversarial/typescript/ts-generics-hostile.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -85178,7 +85183,7 @@ export default function Ts_generics_hostile($$anchor, $$props) {
 	var ul = $.first_child(fragment);
 
 	$.each(ul, 21, () => pairs, ([label, index]) => index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let label = () => $.get($$array)[0];
 		let index = () => $.get($$array)[1];
 		var li = root();
@@ -85984,6 +85989,2343 @@ export default function Value_ends_outside_strings_and_urls($$anchor) {
 	}
 }
 
+=== 2042 pattern/deep-runes-and-patterns/assign-pattern.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Assign_pattern($$anchor) {
+	let a = $.state(0);
+	let b = $.state(void 0);
+	let c;
+
+	function f(o) {
+		(
+			$.set(a, o.a, true),
+			$.set(b, $.fallback(o.b, $.get(a)), true)
+		);
+
+		(($$value) => {
+			var $$array = $.to_array($$value, 2);
+
+			$.set(a, $$array[0], true);
+			$.set(b, $$array[1], true);
+		})([$.get(b), $.get(a)]);
+
+		((o) => {
+			var $$object = $.fallback(o.x, () => ({}), true);
+
+			$.set(a, $$object.a, true);
+
+			var $$array_1 = $.to_array($.fallback(o.y, () => [], true), 1);
+
+			$.set(b, $.fallback($$array_1[0], $.get(a)), true);
+		})(o);
+
+		const r = ($.set(a, o.a, true), o);
+
+		if (($.set(a, o.a, true), o)) {}
+
+		return ((o) => {
+			var $$array_2 = $.to_array(o, 2);
+
+			$.set(a, $$array_2[0], true);
+			c = $$array_2[1];
+
+			return o;
+		})(o);
+	}
+
+	function g(o) {
+		o = 1;
+
+		(($$value) => {
+			$.set(a, $$value.a, true);
+		})(o);
+
+		({ c } = o);
+	}
+
+	function* h(o) {
+		({
+			[yield]: ({
+				set value($$value) {
+					$.set(a, $$value, true);
+				}
+			}).value,
+			c,
+			b: ({
+				set value($$value) {
+					$.set(b, $$value, true);
+				}
+			}).value = $.get(a)
+		} = o);
+
+		({
+			a: ({
+				set value($$value) {
+					$.set(a, $$value, true);
+				}
+			}).value,
+
+			b: [
+				({
+					set value($$value) {
+						$.set(b, $$value, true);
+					}
+				}).value
+			],
+			...c
+		} = o);
+
+		((o) => {
+			var $$array_3 = $.to_array(o, 2);
+
+			o.x = $$array_3[0];
+			$.set(a, $$array_3[1], true);
+		})(o);
+
+		const k = () => {
+			({
+				a: ({
+					set value($$value) {
+						$.set(a, $$value, true);
+					}
+				}).value
+			} = o);
+		};
+	}
+
+	async function i(o) {
+		($.set(a, await $.fallback(o.a, 1), true));
+
+		await (async (o) => {
+			var $$object_1 = await $.fallback(o.x, 2);
+
+			$.set(a, $$object_1.a, true);
+		})(o);
+	}
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}`));
+	$.append($$anchor, text);
+}
+=== 1358 pattern/deep-runes-and-patterns/await-state-in-default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button></button><!>`, 1);
+
+export default function Await_state_in_default($$anchor) {
+	let n = $.state(0);
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var node = $.sibling(button);
+
+	$.await(
+		node,
+		() => foo,
+		null,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = $.get(n), b = a, c: { d } = {} } = $.get($$source);
+
+				return { a, b, d };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var b = $.derived(() => $.get($$value).b);
+			var d = $.derived(() => $.get($$value).d);
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}${$.get(d) ?? ''}`));
+			$.append($$anchor, text);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { e = $.get(n), f: [g] = [] } = $.get($$source);
+
+				return { e, g };
+			});
+
+			var e = $.derived(() => $.get($$value).e);
+			var g = $.derived(() => $.get($$value).g);
+			var text_1 = $.text();
+
+			$.template_effect(() => $.set_text(text_1, `${$.get(e) ?? ''}${$.get(g) ?? ''}`));
+			$.append($$anchor, text_1);
+		}
+	);
+
+	$.delegated('click', button, () => $.update(n));
+	$.append($$anchor, fragment);
+}
+
+$.delegate(['click']);
+=== 360 pattern/deep-runes-and-patterns/await-state-in-default.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 38
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 75
+		}
+	}
+]
+
+=== 832 pattern/deep-runes-and-patterns/bind-this-member.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<div></div>`);
+var root_1 = $.from_html(`<div></div><!><!>`, 1);
+
+export default function Bind_this_member($$anchor) {
+	let o = $.proxy({ a: {} });
+	let p = {};
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+
+	$.bind_this(div, ($$value) => o.a.b = $$value, () => o?.a?.b);
+
+	var node = $.sibling(div);
+
+	$.bind_this(Foo(node, {}), ($$value) => p.x[o.i] = $$value, () => p?.x?.[o.i]);
+
+	var node_1 = $.sibling(node);
+
+	$.each(node_1, 17, () => o.l, $.index, ($$anchor, item, i) => {
+		var div_1 = root();
+
+		$.bind_this(div_1, ($$value, i) => p.y[i].z = $$value, (i) => p?.y?.[i]?.z, () => [i]);
+		$.append($$anchor, div_1);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 262 pattern/deep-runes-and-patterns/catch-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 30,
+		"character": 30
+	},
+	"end": {
+		"line": 1,
+		"column": 45,
+		"character": 45
+	}
+}
+
+=== 1489 pattern/deep-runes-and-patterns/class-chain.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Class_chain($$anchor, $$props) {
+	$.push($$props, true);
+
+	class A {
+		get #__a() {
+			return $.get(this.#a);
+		}
+
+		get #_b() {
+			return $.get(this.#b);
+		}
+
+		get #_r() {
+			return $.get(this.#r);
+		}
+
+		#x;
+
+		get x() {
+			return $.get(this.#x);
+		}
+
+		set x(value) {
+			$.set(this.#x, value, true);
+		}
+
+		#v;
+
+		get v() {
+			return $.get(this.#v);
+		}
+
+		set v(value) {
+			$.set(this.#v, value);
+		}
+
+		#a = $.state(0);
+		#b = $.derived(() => $.get(this.#a));
+		#_a = 1;
+		#r = $.state({});
+		#d = $.derived(() => later());
+
+		get d() {
+			return $.get(this.#d);
+		}
+
+		set d(value) {
+			$.set(this.#d, value);
+		}
+
+		#e = $.derived(() => $.proxy({}));
+
+		get e() {
+			return $.get(this.#e);
+		}
+
+		set e(value) {
+			$.set(this.#e, value, true);
+		}
+
+		#f = $.state($.proxy([]));
+
+		get f() {
+			return $.get(this.#f);
+		}
+
+		set f(value) {
+			$.set(this.#f, value, true);
+		}
+
+		static s = $.proxy({});
+		static t = void 0;
+
+		constructor(o) {
+			this.#x = $.state($.proxy(o));
+			this.#c = $.derived(() => $.proxy({ o }));
+			this.#v = $.derived(() => later());
+			o?.#a.v;
+			o?.#a.v.y;
+			this.#a.v?.z;
+			o?.#_b;
+		}
+
+		#c;
+
+		m(o) {
+			o?.#__a;
+			o?.#__a.b;
+			o?.x.#__a;
+			o.y?.().#_b;
+			$.get((o?.x).#a);
+			$.get(this.#a)?.#_r;
+			o?.#_b();
+			o?.#_r?.q;
+
+			return o?.#__a;
+		}
+	}
+
+	function later() {}
+
+	$.pop();
+}
+=== 401 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$state(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 6,
+		"column": 27,
+		"character": 103
+	},
+	"end": {
+		"line": 6,
+		"column": 36,
+		"character": 112
+	}
+}
+
+=== 313 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Class_constructor_parameter_shadow($$anchor, $$props) {
+	$.push($$props, true);
+
+	class A {
+		constructor($state) {
+			this.x = $state(1);
+		}
+	}
+
+	$.pop();
+}
+=== 820 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Class_writes_state_receiver($$anchor, $$props) {
+	$.push($$props, true);
+
+	let s = $.state($.proxy(new Map()));
+	let p = $.derived(() => $.get(s));
+
+	class A {
+		#a = $.state(0);
+		#d = $.derived(() => 1);
+
+		m() {
+			({
+				source: $.get(s).#a,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value += 1;
+
+			({
+				source: $.get(p).#d,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value += 1;
+
+			$.update($.get(s).#a);
+			$.get($.get(p).#d);
+		}
+	}
+
+	function up() {
+		$.set(s, 1);
+	}
+
+	$.pop();
+}
+=== 2295 pattern/deep-runes-and-patterns/class-writes.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Class_writes($$anchor, $$props) {
+	$.push($$props, true);
+
+	class A {
+		#a = $.state(0);
+		#r = $.state();
+		#d = $.derived(() => 1);
+		#e = $.derived(() => $.proxy({}));
+
+		constructor(o) {
+			$.set(this.#a, $.get(this.#a) + 1);
+			$.get(this.#a) || $.set(this.#a, {}, true);
+			$.set(o.#a, {}, true);
+			$.update(o.p.#a);
+			$.update(this.#a);
+			$.set(this.#d, 2);
+
+			((o) => {
+				var $$array = $.to_array(o, 2);
+
+				$.set(this.#a, $$array[0], true);
+				$.set(this.#d, $$array[1]);
+			})(o);
+		}
+
+		m(o, k) {
+			$.set(this.#a, {}, true);
+			$.set(this.#a, $.get(this.#a) + {});
+			$.get(this.#a) ?? $.set(this.#a, {}, true);
+			$.set(o.#a, 1);
+			$.set(o.#a, $.get(o.#a) - 1);
+
+			({
+				source: o.f().#a,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value += 1;
+
+			({
+				source: o.f().#a,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value ??= $.proxy({});
+
+			({
+				source: o.f().#r,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value ??= {};
+
+			$.set(o.f().#d, 1);
+
+			({
+				source: o.f().#d,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value += 1;
+
+			({
+				source: o.f().#d,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value ||= k();
+
+			$.set(this.#d, null);
+			$.set(this.#d, $.get(this.#d) + 1);
+			$.get(this.#d) ?? $.set(this.#d, k());
+			$.update(this.#d);
+			$.update_pre(o.f().#d, -1);
+			$.update(o.f().#a);
+			$.update_pre(o.#a, -1);
+			$.set(o.#e, {}, true);
+			$.get(o.#e) && $.set(o.#e, {}, true);
+
+			({
+				source: o.f().#e,
+				get value() {
+					return $.get(this.source);
+				},
+
+				set value($$value) {
+					$.set(this.source, $$value);
+				}
+			}).value &&= $.proxy({});
+
+			(
+				$.set(o.f().#a, o.x, true),
+				$.set(this.#d, $.fallback(o.y, k, true))
+			);
+		}
+	}
+
+	$.pop();
+}
+=== 970 pattern/deep-runes-and-patterns/const-tag-decl.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function Const_tag_decl($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			let tmp = foo(),
+				a = $.state($.proxy(tmp.a)),
+				$$object = $.fallback(tmp.b, () => ({}), true),
+				c = $.proxy($$object.c);
+
+			let d = $.state($.proxy({}));
+			let e = $.derived(() => $.proxy($.get(a).e));
+			var button = root();
+			var text = $.only_child(button);
+
+			$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${c ?? ''}${$.get(d) ?? ''}${$.get(e) ?? ''}`));
+
+			$.delegated('click', button, () => {
+				$.set(a, 1);
+				$.set(d, 2);
+			});
+
+			$.append($$anchor, button);
+		};
+
+		$.if(node, ($$render) => {
+			if (x) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+
+$.delegate(['click']);
+=== 637 pattern/deep-runes-and-patterns/deep-const.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Deep_const($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.each(node, 16, () => items, $.index, ($$anchor, item) => {
+		const x = $.derived(() => $.proxy({ item }));
+
+		const computed_const = $.derived(() => {
+			return $.proxy(item);
+		});
+
+		$.next();
+
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, `${$.get(x).item ?? ''}${$.get(computed_const).y ?? ''}`));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 747 pattern/deep-runes-and-patterns/deep-const.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 21,
+			"character": 21
+		},
+		"end": {
+			"line": 1,
+			"column": 55,
+			"character": 55
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 1,
+			"column": 55,
+			"character": 55
+		},
+		"end": {
+			"line": 1,
+			"column": 89,
+			"character": 89
+		}
+	}
+]
+
+=== 1039 pattern/deep-runes-and-patterns/deep-decl.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function Deep_decl($$anchor) {
+	let a = $.state($.proxy({}));
+	let b = $.state(1);
+	let c = $.state(void 0);
+	let d = $.derived(() => $.proxy({ a: $.get(a) }));
+	let e = $.derived(() => 1);
+	let f = $.derived(() => $.proxy($.get(a)));
+
+	const tmp = { g: 1 },
+		g = $.proxy(tmp.g),
+		h = $.proxy($.fallback(tmp.h, g));
+
+	function up() {
+		$.set(a, {}, true);
+		$.set(b, 2);
+		$.set(c, 3);
+		$.set(d, {}, true);
+		$.set(d, $.get(d) + 1);
+		$.set(d, $.get(d) ?? [], true);
+		$.set(e, foo, true);
+		$.set(f, 3);
+		$.get(d).x = 1;
+	}
+
+	var button = root();
+	var text = $.only_child(button);
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}${$.get(c) ?? ''}${$.get(d) ?? ''}${$.get(e) ?? ''}${$.get(f) ?? ''}${g ?? ''}${h ?? ''}`));
+	$.delegated('click', button, up);
+	$.append($$anchor, button);
+}
+
+$.delegate(['click']);
+=== 1470 pattern/deep-runes-and-patterns/deep-expr.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button><!><!>`, 1);
+
+export default function Deep_expr($$anchor, $$props) {
+	$.push($$props, true);
+
+	let a = $.state(0);
+	let x = foo($.proxy({ a: $.get(a) }), 1, void 0);
+
+	$.proxy(foo)();
+	$.proxy(foo.bar)(1);
+	(0, 'x')();
+	$.proxy(foo.bar)`x`;
+	delete $.proxy(foo.x);
+	delete $.proxy((1, 2));
+
+	let y = $.state($.proxy([]));
+	let z = $.derived(() => $.proxy({ a: $.get(a) }));
+
+	function up() {
+		$.update(a);
+		$.set(y, 1);
+		x = $.proxy($.get(a));
+	}
+
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var text = $.only_child(button);
+	var node = $.sibling(button);
+
+	{
+		let $0 = $.derived(() => $.proxy({}));
+		let $1 = $.derived(() => 1);
+		let $2 = $.derived(() => $.proxy({}));
+
+		Foo(node, $.spread_props(
+			{
+				get p() {
+					return $.get($0);
+				},
+
+				get q() {
+					return $.get($1);
+				}
+			},
+			() => $.get($2)
+		));
+	}
+
+	var node_1 = $.sibling(node);
+
+	{
+		let $0 = $.derived(() => $.proxy({}));
+
+		$.snippet(node_1, () => foo, () => $.get($0));
+	}
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(button, 'title', $0);
+			$.set_text(text, `${x ?? ''}${$.get(y) ?? ''}${$.get(z) ?? ''}${$1 ?? ''}`);
+		},
+		[() => 1, () => $.proxy({ a: $.get(a) }).a]
+	);
+
+	$.delegated('click', button, up);
+	$.append($$anchor, fragment);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 701 pattern/deep-runes-and-patterns/deep-expr.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `a`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 26,
+			"character": 54
+		},
+		"end": {
+			"line": 3,
+			"column": 27,
+			"character": 55
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`x` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 32
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 33
+		}
+	}
+]
+
+=== 529 pattern/deep-runes-and-patterns/deep-refs.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Deep_refs($$anchor) {
+	let a = $.proxy({});
+	let b = $.derived(() => $.proxy(a));
+	let c = $.proxy(a);
+	let d = $.state(0);
+	let e = $.proxy($.get(d));
+
+	foo($.get(d), $.get(b));
+
+	function up() {
+		$.update(d);
+	}
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}${$.get(b) ?? ''}${c ?? ''}${e ?? ''}`));
+	$.append($$anchor, text);
+}
+=== 1066 pattern/deep-runes-and-patterns/deep-refs.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 20,
+			"character": 123
+		},
+		"end": {
+			"line": 6,
+			"column": 21,
+			"character": 124
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 131
+		},
+		"end": {
+			"line": 7,
+			"column": 5,
+			"character": 132
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 7,
+			"character": 134
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 135
+		}
+	}
+]
+
+=== 373 pattern/deep-runes-and-patterns/derived-async-default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Derived_async_default($$anchor) {
+	let a = $.derived(() => $.fallback(foo.a, async () => await 1));
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)));
+	$.append($$anchor, text);
+}
+=== 346 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	error.json
+{
+	"code": "derived_invalid_await",
+	"message": "Cannot use `await` in the destructuring pattern of a derived declaration. Move the `await` into the derived expression instead\nhttps://svelte.dev/e/derived_invalid_await",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 19,
+		"character": 28
+	}
+}
+
+=== 261 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 17,
+		"character": 26
+	}
+}
+
+=== 292 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	error.json
+{
+	"code": "rune_invalid_arguments_length",
+	"message": "`$derived.deep` must be called with exactly one argument\nhttps://svelte.dev/e/rune_invalid_arguments_length",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 17
+	},
+	"end": {
+		"line": 2,
+		"column": 23,
+		"character": 32
+	}
+}
+
+=== 405 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$derived.deep(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 20,
+		"character": 29
+	}
+}
+
+=== 1315 pattern/deep-runes-and-patterns/derived-destructure.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Derived_destructure($$anchor) {
+	let $$d = $.derived(() => foo()),
+		$$array = $.derived(() => $.to_array($.fallback($.get($$d).d, () => [], true), 2)),
+		b = $.derived(() => $.fallback($.fallback($.get($$d).a, () => ({}), true).b, 1)),
+		c = $.derived(() => $.fallback($.fallback($.get($$d).a, () => ({}), true).c, $.get(b))),
+		e = $.derived(() => $.get($$array)[0]),
+		f = $.derived(() => $.fallback($.get($$array)[1], $.get(e)));
+
+	let $$d_1 = $.derived(() => foo()),
+		$$array_1 = $.derived(() => $.to_array($.get($$d_1).y, 1)),
+		x = $.derived(() => $.get($$d_1).x),
+		z = $.derived(() => $.get($$array_1)[0]);
+
+	let $$d_2 = $.derived(() => foo()),
+		$$array_2 = $.derived(() => $.to_array($.fallback($.get($$d_2).q, () => [1], true), 1)),
+		p = $.derived(() => $.proxy($.get($$d_2).p)),
+		r = $.derived(() => $.proxy($.get($$array_2)[0]));
+
+	let s = $.derived(() => $.proxy($.get(p).s));
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(b) ?? ''}${$.get(c) ?? ''}${$.get(e) ?? ''}${$.get(f) ?? ''}${$.get(x) ?? ''}${$.get(z) ?? ''}${$.get(p) ?? ''}${$.get(r) ?? ''}${$.get(s) ?? ''}`));
+	$.append($$anchor, text);
+}
+=== 705 pattern/deep-runes-and-patterns/derived-destructure.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 22,
+			"character": 31
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 32
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `e`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 43,
+			"character": 52
+		},
+		"end": {
+			"line": 2,
+			"column": 44,
+			"character": 53
+		}
+	}
+]
+
+=== 589 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import { derived } from './x';
+
+const a = $.derived(() => 1);
+
+export const b = () => $.get(a);
+
+export default function Derived_store_beside_module_rune($$anchor) {
+	const $derived = () => $.store_get(derived, '$derived', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let c = $derived();
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$derived() ?? ''}${c ?? ''}`));
+	$.append($$anchor, text);
+	$$cleanup();
+}
+=== 555 pattern/deep-runes-and-patterns/each-async-default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Each_async_default($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.each(node, 16, () => foo, $.index, ($$anchor, $$item) => {
+		let a = $.derived_safe_equal(() => $.fallback($$item.a, async () => await 1));
+
+		$.next();
+
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, $.get(a)));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 262 pattern/deep-runes-and-patterns/each-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 14,
+		"character": 14
+	},
+	"end": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	}
+}
+
+=== 1323 pattern/deep-runes-and-patterns/each-deep.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+const s = ($$anchor, $$arg0, $$arg1) => {
+	let c = $.derived_safe_equal(() => $.fallback(($$arg0?.()).c, () => $.proxy({}), true));
+	let d = $.derived_safe_equal(() => $.fallback($$arg1?.(), () => $.proxy({}), true));
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(c) ?? ''}${$.get(d) ?? ''}`));
+	$.append($$anchor, text);
+};
+
+var root = $.from_html(`<!><!>`, 1);
+
+export default function Each_deep($$anchor) {
+	var fragment_1 = root();
+	var node = $.first_child(fragment_1);
+
+	$.each(node, 16, () => foo, $.index, ($$anchor, $$item) => {
+		let a = $.derived_safe_equal(() => $.fallback($$item.a, () => $.proxy({}), true));
+
+		$.next();
+
+		var text_1 = $.text();
+
+		$.template_effect(() => $.set_text(text_1, $.get(a)));
+		$.append($$anchor, text_1);
+	});
+
+	var node_1 = $.sibling(node);
+
+	$.await(node_1, () => foo, null, ($$anchor, $$source) => {
+		var $$value = $.derived(() => {
+			var { b = $.proxy({}) } = $.get($$source);
+
+			return { b };
+		});
+
+		var b = $.derived(() => $.get($$value).b);
+		var text_2 = $.text();
+
+		$.template_effect(() => $.set_text(text_2, $.get(b)));
+		$.append($$anchor, text_2);
+	});
+
+	$.append($$anchor, fragment_1);
+}
+=== 401 pattern/deep-runes-and-patterns/each-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$derived(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 1,
+		"column": 20,
+		"character": 20
+	},
+	"end": {
+		"line": 1,
+		"column": 31,
+		"character": 31
+	}
+}
+
+=== 1366 pattern/deep-runes-and-patterns/each-state-in-default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button></button><!>`, 1);
+
+export default function Each_state_in_default($$anchor) {
+	let n = $.state(0);
+	let m = $.derived(() => $.get(n));
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var node = $.sibling(button);
+
+	$.each(
+		node,
+		18,
+		() => foo,
+		(
+			{
+				a = $.get(n),
+				b = a,
+				c: { d = $.get(m) } = {},
+				e: [g = b] = []
+			}
+		) => a,
+		($$anchor, $$item, i) => {
+			let a = $.derived_safe_equal(() => $.fallback($$item.a, $.get(n)));
+			let b = $.derived_safe_equal(() => $.fallback($$item.b, $.get(a)));
+			let $$object = $.derived_safe_equal(() => $.fallback($$item.c, () => ({}), true));
+			let d = $.derived_safe_equal(() => $.fallback($.get($$object).d, $.get(m)));
+			let $$array = $.derived_safe_equal(() => $.to_array($.fallback($$item.e, () => [], true), 1));
+			let g = $.derived_safe_equal(() => $.fallback($.get($$array)[0], $.get(b)));
+
+			$.next();
+
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}${$.get(d) ?? ''}${$.get(g) ?? ''}${$.get(i) ?? ''}`));
+			$.append($$anchor, text);
+		}
+	);
+
+	$.delegated('click', button, () => $.update(n));
+	$.append($$anchor, fragment);
+}
+
+$.delegate(['click']);
+=== 360 pattern/deep-runes-and-patterns/each-state-in-default.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 59
+		},
+		"end": {
+			"line": 5,
+			"column": 37,
+			"character": 96
+		}
+	}
+]
+
+=== 855 pattern/deep-runes-and-patterns/each-store.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import { w } from './x';
+
+export default function Each_store($$anchor) {
+	const $w = () => $.store_get(w, '$w', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.each(node, 1, $w, $.index, ($$anchor, $$item) => {
+		let a = $.derived_safe_equal(() => $.fallback($.get($$item).a, 1));
+		let $$array = $.derived_safe_equal(() => $.to_array($.fallback($.get($$item).b, () => [], true), 1));
+		let c = $.derived_safe_equal(() => $.get($$array)[0]);
+
+		$.next();
+
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(c) ?? ''}`));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+	$$cleanup();
+}
+=== 380 pattern/deep-runes-and-patterns/focused-bindings.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Focused_bindings($$anchor) {
+	let o = $.proxy({});
+
+	$.bind_window_focused(($$value) => o.a = $$value);
+	$.bind_body_focused((v) => o.c = v);
+	$.bind_element_size($.document.body, 'clientWidth', ($$value) => o.w = $$value);
+}
+=== 4250 pattern/deep-runes-and-patterns/media-autoplay.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x"></audio> <audio src="x"></audio> <audio src="x"></audio> <audio src="x"></audio> <audio src="x"></audio> <audio src="x"></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay="" muted=""></audio> <audio src="x"></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay=""></audio> <audio src="x" autoplay="" aria-hidden="true"></audio> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x"></video> <video src="x"></video> <video src="x"></video> <video src="x"></video> <video src="x"></video> <video src="x"></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x" autoplay="" muted=""></video> <video src="x"></video> <video src="x" autoplay=""></video> <video src="x" autoplay=""></video> <video src="x" autoplay="" aria-hidden="true"></video><button></button>`, 1);
+
+export default function Media_autoplay($$anchor, $$props) {
+	const t = true;
+	const f = false;
+	const e = '';
+	let s = $.state(false);
+	var fragment = root();
+	var audio = $.sibling($.first_child(fragment), 2);
+
+	audio.muted = true;
+
+	var audio_1 = $.sibling(audio, 2);
+
+	audio_1.muted = '';
+
+	var audio_2 = $.sibling(audio_1, 4);
+
+	audio_2.autoplay = true;
+
+	var audio_3 = $.sibling(audio_2, 2);
+
+	audio_3.autoplay = false;
+
+	var audio_4 = $.sibling(audio_3, 2);
+
+	audio_4.autoplay = f;
+
+	var audio_5 = $.sibling(audio_4, 2);
+
+	audio_5.autoplay = e;
+
+	var audio_6 = $.sibling(audio_5, 2);
+
+	audio_6.autoplay = t;
+
+	var audio_7 = $.sibling(audio_6, 2);
+	var audio_8 = $.sibling(audio_7, 2);
+	var audio_9 = $.sibling(audio_8, 2);
+
+	audio_9.muted = false;
+
+	var audio_10 = $.sibling(audio_9, 2);
+
+	audio_10.muted = e;
+
+	var audio_11 = $.sibling(audio_10, 2);
+
+	$.attribute_effect(audio_11, () => ({ src: 'x', autoplay: true, ...$$props.o }));
+
+	var audio_12 = $.sibling(audio_11, 2);
+	var audio_13 = $.sibling(audio_12, 6);
+	var audio_14 = $.sibling(audio_13, 2);
+	var audio_15 = $.sibling(audio_14, 2);
+
+	audio_15.muted = 'false';
+
+	var video = $.sibling(audio_15, 6);
+
+	video.muted = true;
+
+	var video_1 = $.sibling(video, 2);
+
+	video_1.muted = '';
+
+	var video_2 = $.sibling(video_1, 4);
+
+	video_2.autoplay = true;
+
+	var video_3 = $.sibling(video_2, 2);
+
+	video_3.autoplay = false;
+
+	var video_4 = $.sibling(video_3, 2);
+
+	video_4.autoplay = f;
+
+	var video_5 = $.sibling(video_4, 2);
+
+	video_5.autoplay = e;
+
+	var video_6 = $.sibling(video_5, 2);
+
+	video_6.autoplay = t;
+
+	var video_7 = $.sibling(video_6, 2);
+	var video_8 = $.sibling(video_7, 2);
+	var video_9 = $.sibling(video_8, 2);
+
+	video_9.muted = false;
+
+	var video_10 = $.sibling(video_9, 2);
+
+	video_10.muted = e;
+
+	var video_11 = $.sibling(video_10, 2);
+
+	$.attribute_effect(video_11, () => ({ src: 'x', autoplay: true, ...$$props.o }));
+
+	var video_12 = $.sibling(video_11, 2);
+	var video_13 = $.sibling(video_12, 6);
+	var video_14 = $.sibling(video_13, 2);
+	var video_15 = $.sibling(video_14, 2);
+
+	video_15.muted = 'false';
+
+	var button = $.sibling(video_15, 3);
+
+	$.template_effect(() => {
+		audio_7.autoplay = $$props.m;
+		audio_8.muted = $$props.m;
+		audio_13.autoplay = `a${$$props.m ?? ''}`;
+		audio_14.muted = `a${$$props.m ?? ''}`;
+		video_7.autoplay = $$props.m;
+		video_8.muted = $$props.m;
+		video_13.autoplay = `a${$$props.m ?? ''}`;
+		video_14.muted = `a${$$props.m ?? ''}`;
+	});
+
+	$.bind_muted(audio_12, () => $.get(s), ($$value) => $.set(s, $$value));
+	$.bind_muted(video_12, () => $.get(s), ($$value) => $.set(s, $$value));
+	$.delegated('click', button, () => $.set(s, true));
+	$.append($$anchor, fragment);
+}
+
+$.delegate(['click']);
+=== 10019 pattern/deep-runes-and-patterns/media-autoplay.svelte	warnings.json
+[
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 102
+		},
+		"end": {
+			"line": 6,
+			"column": 32,
+			"character": 134
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 174
+		},
+		"end": {
+			"line": 8,
+			"column": 41,
+			"character": 215
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 216
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 251
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 10,
+			"column": 0,
+			"character": 252
+		},
+		"end": {
+			"line": 10,
+			"column": 39,
+			"character": 291
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 14,
+			"column": 0,
+			"character": 407
+		},
+		"end": {
+			"line": 14,
+			"column": 38,
+			"character": 445
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 15,
+			"column": 0,
+			"character": 446
+		},
+		"end": {
+			"line": 15,
+			"column": 36,
+			"character": 482
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 17,
+			"column": 0,
+			"character": 526
+		},
+		"end": {
+			"line": 17,
+			"column": 46,
+			"character": 572
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 18,
+			"column": 0,
+			"character": 573
+		},
+		"end": {
+			"line": 18,
+			"column": 42,
+			"character": 615
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 21,
+			"column": 0,
+			"character": 704
+		},
+		"end": {
+			"line": 21,
+			"column": 32,
+			"character": 736
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 779
+		},
+		"end": {
+			"line": 23,
+			"column": 39,
+			"character": 818
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<audio>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 26,
+			"column": 0,
+			"character": 912
+		},
+		"end": {
+			"line": 26,
+			"column": 51,
+			"character": 963
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 27,
+			"column": 0,
+			"character": 964
+		},
+		"end": {
+			"line": 27,
+			"column": 32,
+			"character": 996
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 27,
+			"column": 0,
+			"character": 964
+		},
+		"end": {
+			"line": 27,
+			"column": 32,
+			"character": 996
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 29,
+			"column": 0,
+			"character": 1036
+		},
+		"end": {
+			"line": 29,
+			"column": 41,
+			"character": 1077
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 30,
+			"column": 0,
+			"character": 1078
+		},
+		"end": {
+			"line": 30,
+			"column": 35,
+			"character": 1113
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 30,
+			"column": 0,
+			"character": 1078
+		},
+		"end": {
+			"line": 30,
+			"column": 35,
+			"character": 1113
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 31,
+			"column": 0,
+			"character": 1114
+		},
+		"end": {
+			"line": 31,
+			"column": 39,
+			"character": 1153
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 31,
+			"column": 0,
+			"character": 1114
+		},
+		"end": {
+			"line": 31,
+			"column": 39,
+			"character": 1153
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 32,
+			"column": 0,
+			"character": 1154
+		},
+		"end": {
+			"line": 32,
+			"column": 40,
+			"character": 1194
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 33,
+			"column": 0,
+			"character": 1195
+		},
+		"end": {
+			"line": 33,
+			"column": 36,
+			"character": 1231
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 34,
+			"column": 0,
+			"character": 1232
+		},
+		"end": {
+			"line": 34,
+			"column": 36,
+			"character": 1268
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 35,
+			"column": 0,
+			"character": 1269
+		},
+		"end": {
+			"line": 35,
+			"column": 38,
+			"character": 1307
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 35,
+			"column": 0,
+			"character": 1269
+		},
+		"end": {
+			"line": 35,
+			"column": 38,
+			"character": 1307
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 36,
+			"column": 0,
+			"character": 1308
+		},
+		"end": {
+			"line": 36,
+			"column": 36,
+			"character": 1344
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 36,
+			"column": 0,
+			"character": 1308
+		},
+		"end": {
+			"line": 36,
+			"column": 36,
+			"character": 1344
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 38,
+			"column": 0,
+			"character": 1388
+		},
+		"end": {
+			"line": 38,
+			"column": 46,
+			"character": 1434
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 39,
+			"column": 0,
+			"character": 1435
+		},
+		"end": {
+			"line": 39,
+			"column": 42,
+			"character": 1477
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 1518
+		},
+		"end": {
+			"line": 41,
+			"column": 47,
+			"character": 1565
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 1566
+		},
+		"end": {
+			"line": 42,
+			"column": 32,
+			"character": 1598
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 1566
+		},
+		"end": {
+			"line": 42,
+			"column": 32,
+			"character": 1598
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 43,
+			"column": 0,
+			"character": 1599
+		},
+		"end": {
+			"line": 43,
+			"column": 41,
+			"character": 1640
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1641
+		},
+		"end": {
+			"line": 44,
+			"column": 39,
+			"character": 1680
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1641
+		},
+		"end": {
+			"line": 44,
+			"column": 39,
+			"character": 1680
+		}
+	},
+	{
+		"code": "a11y_autoplay",
+		"message": "`<video>` elements should not autoplay unless muted\nhttps://svelte.dev/e/a11y_autoplay",
+		"start": {
+			"line": 47,
+			"column": 0,
+			"character": 1774
+		},
+		"end": {
+			"line": 47,
+			"column": 51,
+			"character": 1825
+		}
+	},
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 47,
+			"column": 51,
+			"character": 1825
+		},
+		"end": {
+			"line": 47,
+			"column": 93,
+			"character": 1867
+		}
+	}
+]
+
+=== 767 pattern/deep-runes-and-patterns/media-track-kinds.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<video src="x"><track kind="subtitles"/><track kind="CAPTIONS"/></video> <video src="x"><track/></video> <video src="x"><track kind="subtitles"/><track/></video> <video src="x"><track/></video>`, 1);
+
+export default function Media_track_kinds($$anchor) {
+	var fragment = root();
+	var video = $.sibling($.first_child(fragment), 2);
+	var track = $.child(video);
+
+	$.attribute_effect(track, () => ({ ...a }));
+	$.reset(video);
+
+	var video_1 = $.sibling(video, 4);
+	var track_1 = $.child(video_1);
+
+	$.set_attribute(track_1, 'kind', kind);
+	$.reset(video_1);
+	$.replay_events(track);
+	$.append($$anchor, fragment);
+}
+=== 597 pattern/deep-runes-and-patterns/media-track-kinds.svelte	warnings.json
+[
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 109
+		},
+		"end": {
+			"line": 3,
+			"column": 54,
+			"character": 163
+		}
+	},
+	{
+		"code": "a11y_media_has_caption",
+		"message": "`<video>` elements must have a `<track kind=\"captions\">`\nhttps://svelte.dev/e/a11y_media_has_caption",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 164
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 201
+		}
+	}
+]
+
+=== 603 pattern/deep-runes-and-patterns/needs-context-await.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Needs_context_await($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => foo, null, ($$anchor, $$source) => {
+		var $$value = $.derived(() => {
+			var { a = bar.baz } = $.get($$source);
+
+			return { a };
+		});
+
+		var a = $.derived(() => $.get($$value).a);
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, $.get(a)));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 540 pattern/deep-runes-and-patterns/needs-context.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Needs_context($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.each(node, 16, () => foo, $.index, ($$anchor, $$item) => {
+		let a = $.derived_safe_equal(() => $.fallback($$item.a, bar, true));
+
+		$.next();
+
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, $.get(a)));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 676 pattern/deep-runes-and-patterns/nested-destructure.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Nested_destructure($$anchor) {
+	function f() {
+		let tmp = foo(),
+			a = $.state($.proxy(tmp.a)),
+			$$object = $.fallback(tmp.b, () => ({}), true),
+			c = $.state($.proxy($$object.c));
+
+		let $$d = $.derived(() => foo()),
+			$$array = $.derived(() => $.to_array($.get($$d), 2)),
+			d = $.derived(() => $.proxy($.get($$array)[0])),
+			e = $.derived(() => $.proxy($.fallback($.get($$array)[1], $.get(d))));
+
+		$.set(a, 1);
+		$.set(c, 2);
+		$.set(d, {}, true);
+
+		return () => [$.get(a), $.get(c), $.get(d), $.get(e)];
+	}
+}
+=== 354 pattern/deep-runes-and-patterns/nested-destructure.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `d`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 69,
+			"character": 78
+		},
+		"end": {
+			"line": 2,
+			"column": 70,
+			"character": 79
+		}
+	}
+]
+
+=== 260 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 1,
+		"column": 5,
+		"character": 5
+	},
+	"end": {
+		"line": 1,
+		"column": 11,
+		"character": 11
+	}
+}
+
+=== 261 pattern/deep-runes-and-patterns/rune-as-argument.svelte	error.json
+{
+	"code": "rune_missing_parentheses",
+	"message": "Cannot use rune without parentheses\nhttps://svelte.dev/e/rune_missing_parentheses",
+	"start": {
+		"line": 2,
+		"column": 4,
+		"character": 13
+	},
+	"end": {
+		"line": 2,
+		"column": 10,
+		"character": 19
+	}
+}
+
+=== 1548 pattern/deep-runes-and-patterns/snippet-defaults.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button></button><!>`, 1);
+
+export default function Snippet_defaults($$anchor) {
+	const s = ($$anchor, $$arg0, $$arg1, $$arg2, $$arg3) => {
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => ({}), true));
+		let a = $.derived_safe_equal(() => $.fallback($.get($$object).a, $.get(n)));
+		let b = $.derived_safe_equal(() => $.fallback($.get($$object).b, $.get(a)));
+		let $$array = $.derived_safe_equal(() => $.to_array($.fallback($$arg1?.(), () => [], true), 2));
+		let c = $.derived_safe_equal(() => $.get($$array)[0]);
+		let $$object_1 = $.derived_safe_equal(() => $.fallback($.get($$array)[1], () => ({ d: $.get(c) }), true));
+		let d = $.derived_safe_equal(() => $.get($$object_1).d);
+		let e = $.derived_safe_equal(() => $.fallback($$arg2?.(), $.get(n)));
+		let $$object_2 = $.derived_safe_equal(() => $.fallback(($$arg3?.()).f, () => ({}), true));
+		let g = $.derived_safe_equal(() => $.get($$object_2).g);
+
+		$.next();
+
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}${$.get(c) ?? ''}${$.get(d) ?? ''}${$.get(e) ?? ''}${$.get(g) ?? ''}`));
+		$.append($$anchor, text);
+	};
+
+	let n = $.state(0);
+	var fragment_1 = root();
+	var button = $.first_child(fragment_1);
+	var node = $.sibling(button);
+
+	s(node);
+	$.delegated('click', button, () => $.update(n));
+	$.append($$anchor, fragment_1);
+}
+
+$.delegate(['click']);
+=== 360 pattern/deep-runes-and-patterns/snippet-defaults.svelte	warnings.json
+[
+	{
+		"code": "a11y_consider_explicit_label",
+		"message": "Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute\nhttps://svelte.dev/e/a11y_consider_explicit_label",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 38
+		},
+		"end": {
+			"line": 4,
+			"column": 37,
+			"character": 75
+		}
+	}
+]
+
+=== 399 pattern/deep-runes-and-patterns/snippet-rune.svelte	error.json
+{
+	"code": "state_invalid_placement",
+	"message": "`$state(...)` can only be used as a variable declaration initializer, a class field declaration, or the first assignment to a class field at the top level of the constructor.\nhttps://svelte.dev/e/state_invalid_placement",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 25,
+		"character": 25
+	}
+}
+
+=== 291 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	error.json
+{
+	"code": "rune_invalid_arguments_length",
+	"message": "`$state.deep` must be called with zero or one arguments\nhttps://svelte.dev/e/rune_invalid_arguments_length",
+	"start": {
+		"line": 2,
+		"column": 8,
+		"character": 17
+	},
+	"end": {
+		"line": 2,
+		"column": 25,
+		"character": 34
+	}
+}
+
+=== 1163 pattern/deep-runes-and-patterns/state-in-order.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<button> </button>`);
+
+export default function State_in_order($$anchor) {
+	let tmp = foo(),
+		$$object = $.fallback(tmp.a, () => ({}), true),
+		b = $.state($.proxy($.fallback($$object.b, 1))),
+		c = $.proxy($.fallback($$object.c, $.get(b))),
+		$$array = $.to_array($.fallback(tmp.d, () => [], true), 2),
+		e = $.state($.proxy($$array[0])),
+		f = $.proxy($.fallback($$array[1], $.get(e))),
+		g = $.proxy($.exclude_from_object(tmp, ['a', 'd']));
+
+	let tmp_1 = bar(),
+		$$array_1 = $.to_array(tmp_1, 2),
+		h = $.state($$array_1[0]),
+		$$object_1 = $.fallback($$array_1[1], () => ({ i: $.get(h) }), true),
+		i = $.state($$object_1.i);
+
+	function up() {
+		$.update(b);
+		$.set(e, 2);
+		$.set(h, 3);
+		$.set(i, {});
+	}
+
+	var button = root();
+	var text = $.only_child(button);
+
+	$.template_effect(() => $.set_text(text, `${$.get(b) ?? ''}${c ?? ''}${$.get(e) ?? ''}${f ?? ''}${$.get(h) ?? ''}${$.get(i) ?? ''}${g.x ?? ''}`));
+	$.delegated('click', button, up);
+	$.append($$anchor, button);
+}
+
+$.delegate(['click']);
+=== 1058 pattern/deep-runes-and-patterns/state-in-order.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `b`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 22,
+			"character": 31
+		},
+		"end": {
+			"line": 2,
+			"column": 23,
+			"character": 32
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `e`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 2,
+			"column": 43,
+			"character": 52
+		},
+		"end": {
+			"line": 2,
+			"column": 44,
+			"character": 53
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `h`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 21,
+			"character": 106
+		},
+		"end": {
+			"line": 3,
+			"column": 22,
+			"character": 107
+		}
+	}
+]
+
+=== 525 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import { state } from './x';
+
+const a = 1;
+const b = 1;
+
+export { a, b };
+
+export default function Store_beside_module_rune($$anchor) {
+	const $state = () => $.store_get(state, '$state', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	foo($state());
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $state()));
+	$.append($$anchor, text);
+	$$cleanup();
+}
+=== 452 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	warnings.json
+[
+	{
+		"code": "store_rune_conflict",
+		"message": "It looks like you're using the `$state` rune, but there is a local binding called `state`. Referencing a local variable with a `$` prefix will create a store subscription. Please rename `state` to avoid the ambiguity\nhttps://svelte.dev/e/store_rune_conflict",
+		"start": {
+			"line": 8,
+			"column": 4,
+			"character": 131
+		},
+		"end": {
+			"line": 8,
+			"column": 10,
+			"character": 137
+		}
+	}
+]
+
+=== 283 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	error.json
+{
+	"code": "store_invalid_subscription",
+	"message": "Cannot reference store value inside `<script module>`\nhttps://svelte.dev/e/store_invalid_subscription",
+	"start": {
+		"line": 3,
+		"column": 4,
+		"character": 41
+	},
+	"end": {
+		"line": 3,
+		"column": 10,
+		"character": 47
+	}
+}
+
+=== 262 pattern/deep-runes-and-patterns/then-await.svelte	error.json
+{
+	"code": "block_invalid_await",
+	"message": "Cannot use `await` in a block binding pattern\nhttps://svelte.dev/e/block_invalid_await",
+	"start": {
+		"line": 1,
+		"column": 17,
+		"character": 17
+	},
+	"end": {
+		"line": 1,
+		"column": 32,
+		"character": 32
+	}
+}
+
+=== 690 pattern/deep-runes-and-patterns/ts-deep.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+export default function Ts_deep($$anchor, $$props) {
+	$.push($$props, true);
+
+	let a = $.proxy({ x: 1 });
+
+	class A {
+		get #_x() {
+			return $.get(this.#x);
+		}
+
+		#x = $.state(1);
+
+		m(o) {
+			return o?.#_x + o?.y.#_x;
+		}
+	}
+
+	let b = $.proxy(a);
+
+	$.proxy(foo)();
+
+	let c = $.derived(() => $.proxy($.fallback(a.c, 1))),
+		e = $.derived(() => $.proxy($.fallback(a.d, () => ({}), true).e));
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${b ?? ''}${$.get(c) ?? ''}${$.get(e) ?? ''}`));
+	$.append($$anchor, text);
+	$.pop();
+}
 === 221 pattern/deferred-interface-body-error.svelte	error.json
 {
 	"code": "expected_token",
@@ -86164,7 +88506,7 @@ export default function Event_directive_named_class($$anchor, $$props) {
 	}
 ]
 
-=== 516 pattern/global-focused-bindings.svelte	js
+=== 510 pattern/global-focused-bindings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -86175,8 +88517,8 @@ export default function Global_focused_bindings($$anchor) {
 	let focused = $.state(false);
 	var input = root();
 
-	$.bind_focused($.window, ($$value) => $.set(focused, $$value, true));
-	$.bind_focused($.document, ($$value) => $.set(focused, $$value, true));
+	$.bind_window_focused(($$value) => $.set(focused, $$value, true));
+	$.bind_document_focused(($$value) => $.set(focused, $$value, true));
 	$.bind_focused(input, ($$value) => $.set(focused, $$value));
 	$.append($$anchor, input);
 }
@@ -87156,7 +89498,7 @@ $.delegate(['click']);
 	}
 }
 
-=== 843 pattern/issues/2187-server-array-counter.svelte	js
+=== 781 pattern/issues/2187-server-array-counter.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -87165,14 +89507,14 @@ var root = $.from_html(`<button> </button>`);
 
 export default function _187_server_array_counter($$anchor) {
 	let tmp = [1, 2],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		a = $.state($.proxy($.get($$array)[0])),
-		b = $.proxy($.get($$array)[1]);
+		$$array = $.to_array(tmp, 2),
+		a = $.state($.proxy($$array[0])),
+		b = $.proxy($$array[1]);
 
 	let tmp_1 = [3, 4],
-		$$array_1 = $.derived(() => $.to_array(tmp_1, 2)),
-		c = $.state($.proxy($.get($$array_1)[0])),
-		d = $.proxy($.get($$array_1)[1]);
+		$$array_1 = $.to_array(tmp_1, 2),
+		c = $.state($.proxy($$array_1[0])),
+		d = $.proxy($$array_1[1]);
 
 	function inc() {
 		$.update(a);
@@ -89117,7 +91459,7 @@ export default function _032_async_placeholder_collision($$anchor) {
 }
 
 $.delegate(['click']);
-=== 976 pattern/issues/3033-snippet-param-shadow.svelte	js
+=== 1038 pattern/issues/3033-snippet-param-shadow.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -89128,7 +91470,8 @@ var root_1 = $.from_html(`<!> <!> <p></p>`, 1);
 export default function _033_snippet_param_shadow($$anchor) {
 	const row = ($$anchor, $$arg0, $$arg1) => {
 		let count = $.derived_safe_equal(() => $.fallback($$arg0?.(), base));
-		let title = $.derived_safe_equal(() => $.fallback($.fallback($$arg1?.(), () => ({}), true).title, () => `t${$.get(count)}`, true));
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg1?.(), () => ({}), true));
+		let title = $.derived_safe_equal(() => $.fallback($.get($$object).title, () => `t${$.get(count)}`, true));
 		var p = root();
 		var text = $.only_child(p);
 
@@ -89221,7 +91564,7 @@ customElements.define('rsvelte-host-repro', $.create_custom_element(_034_host_ru
 	}
 ]
 
-=== 2060 pattern/issues/3035-destructure-defaults.svelte	js
+=== 2144 pattern/issues/3035-destructure-defaults.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -89242,7 +91585,7 @@ export default function _035_destructure_defaults($$anchor, $$props) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 19, () => pairs, ([first = 0, second = first, ...rest], i) => [first, i], ($$anchor, $$item) => {
-		var $$array_1 = $.derived(() => $.to_array($.get($$item)));
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item)));
 		let first = $.derived_safe_equal(() => $.fallback($.get($$array_1)[0], 0));
 		let second = $.derived_safe_equal(() => $.fallback($.get($$array_1)[1], $.get(first)));
 		let rest = () => $.get($$array_1).slice(2);
@@ -89256,8 +91599,9 @@ export default function _035_destructure_defaults($$anchor, $$props) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => objs, ({ id, meta: { tags: [firstTag = 'none'] } = {} }) => id, ($$anchor, $$item) => {
-		var $$array_2 = $.derived(() => $.to_array($.fallback($.get($$item).meta, () => ({}), true).tags, 1));
 		let id = () => $.get($$item).id;
+		let $$object = $.derived_safe_equal(() => $.fallback($.get($$item).meta, () => ({}), true));
+		let $$array_2 = $.derived_safe_equal(() => $.to_array($.get($$object).tags, 1));
 		let firstTag = $.derived_safe_equal(() => $.fallback($.get($$array_2)[0], 'none'));
 		var p_1 = root();
 		var text_1 = $.only_child(p_1);
@@ -93228,7 +95572,7 @@ export default function _168_bind_target_hosts($$anchor) {
 	$.bind_content_editable('innerHTML', p, () => $.get(h), ($$value) => $.set(h, $$value));
 	$.append($$anchor, fragment);
 }
-=== 1280 pattern/issues/3169-script-module-rune-destructuring.svelte	js
+=== 1249 pattern/issues/3169-script-module-rune-destructuring.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -93243,9 +95587,9 @@ let tmp = source,
 	rest = $.proxy($.exclude_from_object(tmp, ['a', 'b', 'c-d']));
 
 let tmp_1 = seed,
-	$$array = $.derived(() => $.to_array(tmp_1, 2)),
-	first = $.get($$array)[0],
-	second = $.fallback($.get($$array)[1], 9);
+	$$array = $.to_array(tmp_1, 2),
+	first = $$array[0],
+	second = $.fallback($$array[1], 9);
 
 let $$d = $.derived(() => ({ ...source, a })),
 	da = $.derived(() => $.get($$d).a),
@@ -94493,7 +96837,7 @@ export default function _195_nth_of_selector_list($$anchor) {
 
 	$.append($$anchor, ul);
 }
-=== 1732 pattern/issues/3195-private-state-logical-assignment.svelte	js
+=== 1747 pattern/issues/3195-private-state-logical-assignment.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -94512,10 +96856,10 @@ export default function _195_private_state_logical_assignment($$anchor, $$props)
 
 		constructor() {
 			// constructor reads go through `.v`, method reads through `$.get`
-			this.#a.v || $.set(this.#a, { val: 0 }, true);
+			$.get(this.#a) || $.set(this.#a, { val: 0 }, true);
 
-			this.#b.v && $.set(this.#b, { val: 0 }, true);
-			this.#c.v ?? $.set(this.#c, 1);
+			$.get(this.#b) && $.set(this.#b, { val: 0 }, true);
+			$.get(this.#c) ?? $.set(this.#c, 1);
 		}
 
 		bump() {
@@ -104214,7 +106558,7 @@ export default function _403_ownership_ignore_reach($$anchor, $$props) {
 	}
 }
 
-=== 1399 pattern/issues/4894-state-destructure-nested.svelte	js
+=== 1313 pattern/issues/4894-state-destructure-nested.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -104228,15 +106572,15 @@ export default function _894_state_destructure_nested($$anchor, $$props) {
 	let k = 'a';
 
 	let tmp = [1, [2, { z: 3 }]],
-		$$array = $.derived(() => $.to_array(tmp, 2)),
-		$$array_1 = $.derived(() => $.to_array($.get($$array)[1], 2)),
-		x = $.proxy($.get($$array)[0]),
-		y = $.state($.proxy($.get($$array_1)[0])),
-		z = $.proxy($.get($$array_1)[1].z);
+		$$array = $.to_array(tmp, 2),
+		x = $.proxy($$array[0]),
+		$$array_1 = $.to_array($$array[1], 2),
+		y = $.state($.proxy($$array_1[0])),
+		z = $.proxy($$array_1[1].z);
 
 	let tmp_1 = { a: [], b: 4 },
-		$$array_2 = $.derived(() => $.to_array(tmp_1.a, 1)),
-		b = $.state($.proxy($.fallback($.get($$array_2)[0], n))),
+		$$array_2 = $.to_array(tmp_1.a, 1),
+		b = $.state($.proxy($.fallback($$array_2[0], n))),
 		c = $.proxy(tmp_1[k]),
 		rest = $.state($.proxy($.exclude_from_object(tmp_1, ['a', String(k)])));
 
@@ -107050,7 +109394,7 @@ export default function Custom_element_parent_traversal($$anchor) {
 	}
 ]
 
-=== 2542 pattern/issues/declaration-tag-destructured-state.svelte	js
+=== 2426 pattern/issues/declaration-tag-destructured-state.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -107061,23 +109405,23 @@ var root_2 = $.from_html(`<!> <!> <p> </p> <button>x</button>`, 1);
 
 export default function Declaration_tag_destructured_state($$anchor) {
 	let tmp = [0],
-		$$array = $.derived(() => $.to_array(tmp, 1)),
-		q = $.proxy($.get($$array)[0]);
+		$$array = $.to_array(tmp, 1),
+		q = $.proxy($$array[0]);
 
 	let n = 1;
 	let pairs = $.proxy([[1], [2]]);
 
 	let tmp_1 = [1],
-		$$array_1 = $.derived(() => $.to_array(tmp_1, 1)),
-		r = $.state($.proxy($.get($$array_1)[0]));
+		$$array_1 = $.to_array(tmp_1, 1),
+		r = $.state($.proxy($$array_1[0]));
 
 	let tmp_2 = { s: 1 },
 		s = $.state($.proxy(tmp_2.s));
 
 	let tmp_3 = [1, 2, 3],
-		$$array_2 = $.derived(() => $.to_array(tmp_3)),
-		x = $.get($$array_2)[0],
-		rest = $.get($$array_2).slice(1);
+		$$array_2 = $.to_array(tmp_3),
+		x = $$array_2[0],
+		rest = $$array_2.slice(1);
 
 	const $$d = $.derived(() => ({ d: n, e: [2] })),
 		$$array_3 = $.derived(() => $.to_array($.get($$d).e, 1)),
@@ -107094,8 +109438,8 @@ export default function Declaration_tag_destructured_state($$anchor) {
 	{
 		var consequent = ($$anchor) => {
 			let tmp_4 = [n],
-				$$array_5 = $.derived(() => $.to_array(tmp_4, 1)),
-				h = $.proxy($.get($$array_5)[0]);
+				$$array_5 = $.to_array(tmp_4, 1),
+				h = $.proxy($$array_5[0]);
 
 			const $$d_2 = $.derived(() => ({ k: h })),
 				k = $.derived(() => $.get($$d_2).k);
@@ -107115,12 +109459,12 @@ export default function Declaration_tag_destructured_state($$anchor) {
 	var node_1 = $.sibling(node, 2);
 
 	$.each(node_1, 17, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array_6 = $.derived(() => $.to_array($.get($$item), 1));
+		let $$array_6 = $.derived_safe_equal(() => $.to_array($.get($$item), 1));
 		let p = () => $.get($$array_6)[0];
 
 		let tmp_5 = [p()],
-			$$array_7 = $.derived(() => $.to_array(tmp_5, 1)),
-			m = $.proxy($.get($$array_7)[0]);
+			$$array_7 = $.to_array(tmp_5, 1),
+			m = $.proxy($$array_7[0]);
 
 		var b = root_1();
 		var text_1 = $.only_child(b, true);
@@ -107466,7 +109810,7 @@ $.delegate(['click']);
 	}
 }
 
-=== 1725 pattern/issues/destructure-in-a-statement-head-is-standalone.svelte	js
+=== 1806 pattern/issues/destructure-in-a-statement-head-is-standalone.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -107477,31 +109821,35 @@ export default function Destructure_in_a_statement_head_is_standalone($$anchor) 
 	let v = $.state(1);
 
 	function heads(o) {
-		if (($.set(v, o.v, true))) return $.get(v);
+		if (($.set(v, o.v, true), o)) return $.get(v);
 
-		while (($.set(v, o.v, true))) break;
+		while (($.set(v, o.v, true), o)) break;
 
-		do break; while (($.set(v, o.v, true)));
+		do break; while (($.set(v, o.v, true), o));
 
-		switch (($.set(v, o.v, true))) {
+		switch (($.set(v, o.v, true), o)) {
 			default:
 				break;
 		}
 
-		for (($.set(v, o.v, true)); false; ) break;
-		for (let i = 0; i < 1; ($.set(v, o.v, true))) i++;
+		for (($.set(v, o.v, true), o); false; ) break;
+		for (let i = 0; i < 1; ($.set(v, o.v, true), o)) i++;
 
 		if ((($$value) => {
 			$.set(v, $$value.v, true);
+
+			return $$value;
 		})(o.inner)) return $.get(v);
 
 		if ((($$value) => {
 			var $$array = $.to_array($$value, 1);
 
 			$.set(v, $$array[0], true);
+
+			return $$value;
 		})(o.list)) return $.get(v);
 
-		return ($.set(v, o.v, true));
+		return ($.set(v, o.v, true), o);
 	}
 
 	function keywords(o) {
@@ -107518,6 +109866,8 @@ export default function Destructure_in_a_statement_head_is_standalone($$anchor) 
 
 		throw (($$value) => {
 			$.set(v, $$value.v, true);
+
+			return $$value;
 		})(o.inner);
 	}
 
@@ -115669,7 +118019,7 @@ $.delegate(['click']);
 	}
 }
 
-=== 1435 pattern/snippet-parameter-defaults-on-the-server.svelte	js
+=== 1497 pattern/snippet-parameter-defaults-on-the-server.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -115689,7 +118039,8 @@ export default function Snippet_parameter_defaults_on_the_server($$anchor, $$pro
 		let d = $.derived_safe_equal(() => $.fallback($$arg1?.(), $.get(double)));
 		let n = $.derived_safe_equal(() => $.fallback($$arg2?.(), $$props.name));
 		let r = $.derived_safe_equal(() => $.fallback($$arg3?.(), () => $$props.x, true));
-		let a = $.derived_safe_equal(() => $.fallback($.fallback($$arg4?.(), () => ({}), true).a, $fallback()));
+		let $$object = $.derived_safe_equal(() => $.fallback($$arg4?.(), () => ({}), true));
+		let a = $.derived_safe_equal(() => $.fallback($.get($$object).a, $fallback()));
 		var p = root();
 		var text = $.only_child(p);
 

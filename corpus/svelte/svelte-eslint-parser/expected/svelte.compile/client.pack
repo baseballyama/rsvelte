@@ -2264,7 +2264,7 @@ export default function _4_input($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 1774 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/05-input.svelte	js
+=== 1785 tests/fixtures/parser/ast/docs/template-syntax/06-hash-each/05-input.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -2307,7 +2307,7 @@ export default function _5_input($$anchor) {
 	var node_3 = $.sibling(node_1, 2);
 
 	$.each(node_3, 16, () => items, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item));
 		let id = () => $.get($$array)[0];
 		let rest = () => $.get($$array).slice(1);
 		var li_2 = root_1();

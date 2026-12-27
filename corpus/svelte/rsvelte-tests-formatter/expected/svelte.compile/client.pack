@@ -35193,7 +35193,7 @@ export default function _8e6e6da5a72dff0($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 665 markup_patterns/each_array_destructuring_with_rest/4202f22441e1fb47.svelte	js
+=== 676 markup_patterns/each_array_destructuring_with_rest/4202f22441e1fb47.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35205,7 +35205,7 @@ export default function _202f22441e1fb47($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => pairs, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($$item));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item));
 		let first = () => $.get($$array)[0];
 		let rest = () => $.get($$array).slice(1);
 		var li = root();
@@ -35261,7 +35261,7 @@ export default function _e7c0915eb313114($$anchor) {
 
 	$.append($$anchor, fragment);
 }
-=== 727 markup_patterns/each_index_separator_after_a_destructuring_pattern/ecc11ba607706fb8.svelte	js
+=== 738 markup_patterns/each_index_separator_after_a_destructuring_pattern/ecc11ba607706fb8.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -35273,7 +35273,7 @@ export default function Ecc11ba607706fb8($$anchor) {
 	var node = $.first_child(fragment);
 
 	$.each(node, 16, () => rows, $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($$item));
+		let $$array = $.derived_safe_equal(() => $.to_array($$item));
 		let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], 1));
 		let rest = () => $.get($$array).slice(1);
 		var p = root();

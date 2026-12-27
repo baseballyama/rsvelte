@@ -47,6 +47,12 @@ impl Strings {
         text.len as usize == name.len() && self.bytes(text) == name.as_bytes()
     }
 
+    /// Whether `text` is `name`, ignoring ASCII case; checks the length first, as [`Self::is`].
+    #[must_use]
+    pub fn is_ignoring_ascii_case(&self, text: Text, name: &str) -> bool {
+        text.len as usize == name.len() && self.bytes(text).eq_ignore_ascii_case(name.as_bytes())
+    }
+
     /// Each of `texts`, in order.
     pub fn iter(&self, texts: &'static [Text]) -> impl Iterator<Item = &'static str> + Clone {
         let all: &'static str = self.0;

@@ -1,0 +1,58 @@
+ul>li#a.b*2
+	"ul>li#a.b*2" "0-11" "" "" "<ul>\n<li id=\"a\" class=\"b\">${1}</li>\n<li id=\"a\" class=\"b\">${0}</li>\n</ul>" "<ul>\n<li id=\"a\" class=\"b\">|</li>\n<li id=\"a\" class=\"b\">|</li>\n</ul>"
+div#a>p.c|c
+	"div#a>p.c|c" "0-11" "" "" "<!-- #a -->\n<div id=\"a\">\n\t<p class=\"c\">\n\t\t${0}\n\t</p>\n</div><!-- end #a -->" "<!-- #a -->\n<div id=\"a\">\n\t<p class=\"c\">\n\t\t|\n\t</p>\n</div><!-- end #a -->"
+.block>.-element_mod*2
+	".block>.-element_mod*2" "0-22" "" "" "<div class=\"block\">\n\t<div class=\"-element_mod\">\n\t\t${1}\n\t</div>\n\t<div class=\"-element_mod\">\n\t\t${0}\n\t</div>\n</div>" "<div class=\"block\">\n\t<div class=\"-element_mod\">\n\t\t|\n\t</div>\n\t<div class=\"-element_mod\">\n\t\t|\n\t</div>\n</div>"
+a.x[Title=Y checked]>img+br
+	"a.x[Title=Y checked]>img+br" "0-27" "" "" "<a class=\"x\" Title=\"Y\" checked=\"\" href=\"${1}\"><img src=\"${2}\" alt=\"${0}\" /><br /></a>" "<a class=\"x\" Title=\"Y\" checked=\"\" href=\"|\"><img src=\"|\" alt=\"|\" /><br /></a>"
+label>input:t
+	"label>input:t" "0-13" "" "" "<label><input type=\"text\" name=\"${0}\" /></label>" "<label><input type=\"text\" name=\"|\" /></label>"
+b+i+u
+	"b+i+u" "0-5" "" "" "<b>${1}</b>\n<i>${2}</i>\n<u>${0}</u>" "<b>|</b>\n<i>|</i>\n<u>|</u>"
+	"ul" "0-5" "" "" "<b>${1}</b><i>${2}</i>\n<ul>${0}</ul>" "<b>|</b><i>|</i>\n<ul>|</ul>"
+b+i
+	"b+i" "0-3" "" "" "<b>${1}</b><i>${0}</i>" "<b>|</b><i>|</i>"
+	"iframe" "0-3" "" "" "<b>${1}</b><iframe src=\"${2}\" frameborder=\"0\">${0}</iframe>" "<b>|</b><iframe src=\"|\" frameborder=\"0\">|</iframe>"
+	"img" "0-3" "" "" "<b>${1}</b><img src=\"${2}\" alt=\"${0}\" />" "<b>|</b><img src=\"|\" alt=\"|\" />"
+	"input" "0-3" "" "" "<b>${1}</b><input type=\"${3:text}\" />" "<b>|</b><input type=\"text\" />"
+	"ins" "0-3" "" "" "<b>${1}</b><ins>${0}</ins>" "<b>|</b><ins>|</ins>"
+	"isindex" "0-3" "" "" "<b>${0}</b>\n<isindex />" "<b>|</b>\n<isindex />"
+div
+	"div" "0-3" "" "" "<div>\n\t${0}\n</div>" "<div>\n\t|\n</div>"
+p
+	"p" "0-1" "" "" "<p>\n\t${0}\n</p>" "<p>\n\t|\n</p>"
+	"pre" "0-1" "" "" "<pre>${0}</pre>" "<pre>|</pre>"
+	"param" "0-1" "" "" "<param name=\"${1}\" value=\"${0}\" />" "<param name=\"|\" value=\"|\" />"
+	"plaintext" "0-1" "" "" "<plaintext>${0}</plaintext>" "<plaintext>|</plaintext>"
+html
+	"html" "0-4" "" "" "<html>${0}</html>" "<html>|</html>"
+div>p>span
+	"div>p>span" "0-10" "" "" "<div>\n\t<p><span>${0}</span></p>\n</div>" "<div>\n\t<p><span>|</span></p>\n</div>"
+img[alt=x]
+	"img[alt=x]" "0-10" "" "" "<img alt=\"x\" src=\"${0}\" />" "<img alt=\"x\" src=\"|\" />"
+option[selected.]
+	"option[selected.]" "0-17" "" "" "<option selected=\"\" value=\"${1}\">${0}</option>" "<option selected=\"\" value=\"|\">|</option>"
+card
+card>p
+	"card>p" "0-6" "" "" "<card>\n\t<p>\n\t\t${0}\n\t</p>\n</card>" "<card>\n\t<p>\n\t\t|\n\t</p>\n</card>"
+	"pre" "0-6" "" "" "<card>\n\t<pre>${0}</pre>\n</card>" "<card>\n\t<pre>|</pre>\n</card>"
+	"param" "0-6" "" "" "<card>\n\t<param name=\"${1}\" value=\"${0}\" />\n</card>" "<card>\n\t<param name=\"|\" value=\"|\" />\n</card>"
+	"plaintext" "0-6" "" "" "<card>\n\t<plaintext>${0}</plaintext>\n</card>" "<card>\n\t<plaintext>|</plaintext>\n</card>"
+hero.x
+	"hero.x" "0-6" "" "" "<hero class=\"x\">${0}</hero>" "<hero class=\"x\">|</hero>"
+ca
+	"caption" "0-2" "" "" "<caption>${0}</caption>" "<caption>|</caption>"
+	"canvas" "0-2" "" "" "<canvas>${0}</canvas>" "<canvas>|</canvas>"
+he
+	"head" "0-2" "" "" "<head>${0}</head>" "<head>|</head>"
+	"header" "0-2" "" "" "<header>${0}</header>" "<header>|</header>"
+raw
+br:x
+	"br:x" "0-4" "" "" "<br:x>${0}</br:x>" "<br:x>|</br:x>"
+!
+	"!" "0-1" "" "" "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=${2:device-width}, initial-scale=${3:1.0}\" />\n\t<title>${5:Document}</title>\n</head>\n<body>${0}</body>\n</html>" "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n\t<meta charset=\"UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\t<title>Document</title>\n</head>\n<body>|</body>\n</html>"
+p{${lang} ${foo}}
+	"p{${lang} ${foo}}" "0-17" "" "" "<p>ja bar</p>" "<p>ja bar</p>"
+p{$ ${mine}}
+	"p{$ ${mine}}" "0-12" "" "" "<p>1 mine</p>" "<p>1 mine</p>"

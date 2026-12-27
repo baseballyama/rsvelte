@@ -34,6 +34,7 @@ pub(super) fn classify<'a>(
                         )
                     })),
             initial: None,
+            deep: false,
             prop_key: None,
         })
         .collect();
@@ -79,9 +80,9 @@ fn classify_declarator<'a>(
         return;
     };
     let kind = match rune {
-        "$state" => BindingKind::State,
+        "$state" | "$state.deep" => BindingKind::State,
         "$state.raw" => BindingKind::RawState,
-        "$derived" => BindingKind::Derived,
+        "$derived" | "$derived.deep" => BindingKind::Derived,
         "$derived.by" => BindingKind::DerivedBy,
         "$props" => return props::classify_props(semantic, subscribed, &declarator.id, out),
         _ => return,
@@ -89,6 +90,7 @@ fn classify_declarator<'a>(
     for_each_binding(&declarator.id, &mut |symbol| {
         let info = &mut out[symbol.index()];
         info.kind = kind;
+        info.deep = rune == "$derived.deep";
         info.initial = argument;
         info.is_function = false;
     });

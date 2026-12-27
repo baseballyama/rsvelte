@@ -1,6 +1,7 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::{Argument, CallExpression, ChainElement, Expression, IdentifierReference};
 use oxc_semantic::{ScopeId, SymbolFlags};
+use oxc_span::{GetSpan, Span};
 use rsvelte_typescript_semantic::semantic::Semantic;
 
 use crate::typescript::without_typescript;
@@ -8,8 +9,10 @@ use crate::typescript::without_typescript;
 pub const RUNES: &[&str] = &[
     "$state",
     "$state.raw",
+    "$state.deep",
     "$derived",
     "$derived.by",
+    "$derived.deep",
     "$state.eager",
     "$state.snapshot",
     "$props",
@@ -33,6 +36,31 @@ pub fn is_rune(name: &str) -> bool {
     name.starts_with('$') && RUNES.contains(&name)
 }
 
+/// Upstream `is_state_rune`.
+#[must_use]
+pub fn is_state_rune(rune: &str) -> bool {
+    matches!(rune, "$state" | "$state.raw" | "$state.deep")
+}
+
+/// Upstream `is_derived_rune`.
+#[must_use]
+pub fn is_derived_rune(rune: &str) -> bool {
+    matches!(rune, "$derived" | "$derived.by" | "$derived.deep")
+}
+
+/// Whether the rune derives from its argument, not from a function, so that an `await` in the
+/// argument suspends and a read in it is no reference to an initial value.
+#[must_use]
+pub fn derives_expression(rune: &str) -> bool {
+    matches!(rune, "$derived" | "$derived.deep")
+}
+
+/// Whether what the rune's variable or field is given becomes a deep proxy.
+#[must_use]
+pub fn proxies(rune: &str) -> bool {
+    matches!(rune, "$state" | "$state.deep" | "$derived.deep")
+}
+
 /// The identifiers a rune starts with: each name in [`RUNES`] up to its first `.` or `(`.
 pub const RUNE_ROOTS: &[&str] = &[
     "$state",
@@ -46,7 +74,9 @@ pub const RUNE_ROOTS: &[&str] = &[
 
 /// The rune a call names by its callee's shape, and the callee's root: `$x`, `$x.y` or
 /// `$inspect(…).with`, with any optional links.
-fn named<'a>(call: &'a CallExpression<'a>) -> Option<(&'static str, &'a IdentifierReference<'a>)> {
+pub(super) fn named<'a>(
+    call: &'a CallExpression<'a>,
+) -> Option<(&'static str, &'a IdentifierReference<'a>)> {
     match &call.callee {
         Expression::Identifier(callee) => {
             let name = callee.name.as_str();
@@ -117,36 +147,30 @@ pub fn rune_call<'a>(e: &'a Expression<'a>) -> Option<(&'static str, Option<&'a 
 /// the instance's scope: a module script's rune call stays the rune.
 #[derive(Default)]
 pub(super) struct Subscriptions {
-    names: Vec<&'static str>,
-    /// The instance script's scope when a module script is beside it: only code below it, not
-    /// the module's, sees a subscription.
-    instance: Option<ScopeId>,
-    module: bool,
+    /// Each rune name a store has, and whether code outside the module script reads it.
+    names: Vec<(&'static str, bool)>,
+    /// The module script, whose code sees no subscription.
+    module: Option<Span>,
 }
 
 impl Subscriptions {
     pub(super) fn contains(&self, name: &str) -> bool {
-        self.names.contains(&name)
+        self.names.contains(&(name, true))
     }
 
-    /// Whether the subscription `root` names hides the rune: not in the module script, whose
-    /// scope is the instance's parent.
-    fn shadows(&self, semantic: &Semantic, root: &IdentifierReference<'_>) -> bool {
-        if !self.contains(root.name.as_str()) {
-            return false;
-        }
-        if !self.module {
-            return true;
-        }
-        let (Some(instance), Some(reference)) = (self.instance, root.reference_id.get()) else {
-            return false;
-        };
-        let node = semantic.scoping().get_reference(reference).node_id();
-        let scope = semantic.nodes().get_node(node).scope_id();
-        semantic
-            .scoping()
-            .scope_ancestors(scope)
-            .any(|s| s == instance)
+    /// Whether the instance's scope binds the store of the rune name `name`, read or not.
+    pub(super) fn declares(&self, name: &str) -> bool {
+        self.names.iter().any(|&(store, _)| store == name)
+    }
+
+    /// Whether `reference` is in the module script.
+    pub(super) fn in_module(&self, reference: Span) -> bool {
+        (self.module).is_some_and(|module| module.contains_inclusive(reference))
+    }
+
+    /// Whether the subscription `root` names hides the rune.
+    fn shadows(&self, root: &IdentifierReference<'_>) -> bool {
+        self.contains(root.name.as_str()) && !self.in_module(root.span)
     }
 }
 
@@ -162,7 +186,7 @@ pub(super) fn named_in_scope<'a>(
     let bound = (root.reference_id.get())
         .and_then(|reference| super::bound(scoping, scoping.get_reference(reference).symbol_id()))
         .is_some();
-    (!bound && !subscribed.shadows(semantic, root)).then_some(rune)
+    (!bound && !subscribed.shadows(root)).then_some(rune)
 }
 
 /// [`named_in_scope`] of an expression that is a call, inside an optional chain too: the rune
@@ -201,11 +225,22 @@ pub(super) fn rune<'a>(
 pub(super) fn subscribed(
     semantic: &Semantic,
     instance: ScopeId,
-    instance_program: Option<ScopeId>,
     instance_body: &[oxc_ast::ast::Statement<'_>],
-    module: bool,
+    module: Option<Span>,
 ) -> Subscriptions {
     let scoping = semantic.scoping();
+    let nodes = semantic.nodes();
+    let referenced_outside_module = |name: &str| {
+        let Some(module) = module else { return true };
+        // A `declare`d `$name`, which upstream erases, binds the references to it.
+        scoping.find_binding(instance, name.into()).is_some()
+            || (scoping.root_unresolved_references().get(name)).is_some_and(|references| {
+                references.iter().any(|&reference| {
+                    let node = scoping.get_reference(reference).node_id();
+                    !module.contains_inclusive(nodes.kind(node).span())
+                })
+            })
+    };
     let names = RUNE_ROOTS
         .iter()
         .copied()
@@ -246,10 +281,7 @@ pub(super) fn subscribed(
             (initial.is_none() || (store != "props" && initial == Some("$props")))
                 && !(name == "$derived" && from_svelte_store())
         })
+        .map(|name| (name, referenced_outside_module(name)))
         .collect();
-    Subscriptions {
-        names,
-        instance: instance_program,
-        module,
-    }
+    Subscriptions { names, module }
 }

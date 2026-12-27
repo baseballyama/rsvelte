@@ -1,0 +1,1 @@
+{#await foo then { a = await 1 }}{a}{/await}

@@ -2798,7 +2798,7 @@ export default function Reactive_events($$anchor, $$props) {
 		}
 	}
 
-=== 3039 posts/learn-svelte/examples/reactive-map.svelte	js
+=== 3050 posts/learn-svelte/examples/reactive-map.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -2849,7 +2849,7 @@ export default function Reactive_map($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_2, 21, () => pokemon, $.index, ($$anchor, $$item, $$index, $$array) => {
-			var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let name = () => $.get($$array_1)[0];
 
 			name();
@@ -4991,7 +4991,7 @@ export default function Logo($$anchor, $$props) {
 		}
 	}
 
-=== 3620 src/lib/ui/header/menu.svelte	js
+=== 3631 src/lib/ui/header/menu.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5056,7 +5056,7 @@ export default function Menu_1($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(ul, 21, () => Object.entries(config.categories), $.index, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let slug = () => $.get($$array)[0];
 
 					slug();
@@ -5831,7 +5831,7 @@ $.delegate(['click']);
 		}
 	}
 
-=== 5138 src/lib/ui/header/preferences/themes.svelte	js
+=== 5149 src/lib/ui/header/preferences/themes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5969,7 +5969,7 @@ export default function Themes($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_1, 21, () => Object.entries(themes), ([key, theme]) => key, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let key = () => $.get($$array)[0];
 
 					key();

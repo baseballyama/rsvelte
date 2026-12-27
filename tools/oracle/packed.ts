@@ -2,7 +2,7 @@
 // table holds no pointers for the loader to rewrite (`rsvelte_kernel::source::packed`).
 
 // A Rust string literal: JSON's escapes, with each `\uXXXX` and `\b` or `\f` spelled as Rust does.
-const string = (text: string): string =>
+export const string = (text: string): string =>
 	`"${[...text]
 		.map((c) => {
 			if (c === '"' || c === '\\') return `\\${c}`;

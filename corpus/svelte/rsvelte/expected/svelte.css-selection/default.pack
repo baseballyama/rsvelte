@@ -7792,6 +7792,92 @@ https://svelte.dev/e/element_invalid_closing_tag
 
 === 0 pattern/declared-legacy-props.svelte	selection.txt
 
+=== 0 pattern/deep-runes-and-patterns/assign-pattern.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/await-state-in-default.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/bind-this-member.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/catch-await.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-chain.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-compound-rune.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-constructor-parameter-shadow.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes-state-receiver.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/class-writes.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/const-tag-decl.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-const.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-decl.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-expr.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/deep-refs.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-async-default.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-await-pattern.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-as-argument.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-no-argument.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-deep-placement.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-destructure.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/derived-store-beside-module-rune.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-async-default.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-await.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-deep.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-rune.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-state-in-default.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/each-store.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/focused-bindings.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-autoplay.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/media-track-kinds.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context-await.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/needs-context.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/nested-destructure.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument-in-template.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/rune-as-argument.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-defaults.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/snippet-rune.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-deep-two-arguments.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/state-in-order.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-beside-module-rune.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/store-uncalled-in-module.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/then-await.svelte	selection.txt
+
+=== 0 pattern/deep-runes-and-patterns/ts-deep.svelte	selection.txt
+
 === 53 pattern/deferred-interface-body-error.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token

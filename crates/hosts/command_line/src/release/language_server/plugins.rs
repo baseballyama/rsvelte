@@ -1,16 +1,21 @@
 //! The editor's `svelte.plugin` settings, under the official Svelte extension's names: which of
-//! each part's features the editor wants. The router reads them, and every server follows them.
+//! each part's features the editor wants, with its `emmet` settings. The router reads them, and
+//! every server follows them.
 
+use std::borrow::Cow;
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use oxc_language_server::uri_utils::uri_to_file_path;
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::sync::watch;
 
+use super::emmet::{self, Emmet};
 use super::rpc::Message;
 
-/// The section the router asks the editor for.
+/// The section the router asks the editor for, beside Emmet's.
 const SECTION: &str = "svelte.plugin";
 
 /// The settings as they are now, for a server that follows them.
@@ -25,6 +30,8 @@ pub(super) struct Plugins {
     #[serde(rename = "html")]
     pub(super) markup: Markup,
     pub(super) svelte: Svelte,
+    #[serde(skip)]
+    pub(super) emmet: Emmet,
 }
 
 /// A feature's own switch, on unless the editor turns it off.
@@ -40,15 +47,33 @@ impl Default for Switch {
     }
 }
 
+/// The switches of the completions Emmet has a part in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[serde(default)]
+pub(super) struct Completions {
+    pub(super) enable: bool,
+    /// Whether abbreviations are expanded.
+    pub(super) emmet: bool,
+}
+
+impl Default for Completions {
+    fn default() -> Self {
+        Self {
+            enable: true,
+            emmet: true,
+        }
+    }
+}
+
 /// A part's settings: its own switch, which turns off each of its features, and theirs.
 macro_rules! part {
-    ($name:ident { $($feature:ident),* $(,)? } $($other:ident: $type:ty),*) => {
+    ($name:ident { $($feature:ident: $switch:ty),* $(,)? } $($other:ident: $type:ty),*) => {
         #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize)]
         #[serde(default, rename_all = "camelCase")]
         pub(super) struct $name {
             #[serde(flatten)]
             pub(super) whole: Switch,
-            $(pub(super) $feature: Switch,)*
+            $(pub(super) $feature: $switch,)*
             $(pub(super) $other: $type,)*
         }
 
@@ -63,36 +88,36 @@ macro_rules! part {
 }
 
 part!(TypeScript {
-    diagnostics,
-    hover,
-    completions,
-    code_actions,
-    signature_help,
-    semantic_tokens,
+    diagnostics: Switch,
+    hover: Switch,
+    completions: Switch,
+    code_actions: Switch,
+    signature_help: Switch,
+    semantic_tokens: Switch,
 });
 part!(Stylesheet {
-    diagnostics,
-    hover,
-    completions,
-    document_colors,
-    color_presentations,
-    document_symbols,
-    selection_range,
+    diagnostics: Switch,
+    hover: Switch,
+    completions: Switch,
+    document_colors: Switch,
+    color_presentations: Switch,
+    document_symbols: Switch,
+    selection_range: Switch,
 });
 part!(Markup {
-    hover,
-    completions,
-    tag_complete,
-    document_symbols,
-    linked_editing,
+    hover: Switch,
+    completions: Completions,
+    tag_complete: Switch,
+    document_symbols: Switch,
+    linked_editing: Switch,
 });
 part!(Svelte {
-    diagnostics,
-    format,
-    rename,
-    code_actions,
-    selection_range,
-    document_highlight,
+    diagnostics: Switch,
+    format: Switch,
+    rename: Switch,
+    code_actions: Switch,
+    selection_range: Switch,
+    document_highlight: Switch,
 } compiler_warnings: HashMap<String, Level>);
 
 /// What the editor makes of a compiler warning.
@@ -106,20 +131,28 @@ pub(super) enum Level {
 }
 
 impl Plugins {
-    /// The settings of `section`, where it reads as them.
-    fn read(section: &RawValue) -> Option<Self> {
+    /// Takes the settings of `section`, where it reads as them, and leaves Emmet's.
+    fn set_plugin(&mut self, section: &RawValue) {
         let mut read: Self = match serde_json::from_str(section.get()) {
             Ok(read) => read,
             Err(error) => {
                 eprintln!("rsvelte lsp: the `{SECTION}` settings do not read: {error}");
-                return None;
+                return;
             }
         };
         read.typescript.settle();
         read.stylesheet.settle();
         read.markup.settle();
         read.svelte.settle();
-        Some(read)
+        read.emmet = std::mem::take(&mut self.emmet);
+        *self = read;
+    }
+
+    /// Takes the Emmet settings of `section`, where it reads as them.
+    fn set_emmet(&mut self, section: &RawValue, folder: Option<&Path>) {
+        if let Some(read) = Emmet::read(section, folder) {
+            self.emmet = read;
+        }
     }
 
     /// Whether the checker answers `method` in a component.
@@ -217,11 +250,8 @@ impl Feed {
             .or(parameters.root_uri);
         let options = (parameters.initialization_options)
             .and_then(|options| serde_json::from_str::<Options>(options.get()).ok());
-        if let Some(plugin) = options
-            .and_then(|o| o.configuration)
-            .and_then(Sections::plugin)
-        {
-            self.set(&plugin);
+        if let Some(sections) = options.and_then(|options| options.configuration) {
+            self.set(&sections);
             self.first = (**self.settings.borrow()).clone();
         }
     }
@@ -248,7 +278,10 @@ impl Feed {
         let scope = (self.folder.as_ref())
             .and_then(|folder| serde_json::to_string(folder).ok())
             .map_or_else(String::new, |folder| format!(r#""scopeUri":{folder},"#));
-        let items = format!(r#"{{"items":[{{{scope}"section":"{SECTION}"}}]}}"#);
+        let items = [SECTION, emmet::SECTION]
+            .map(|section| format!(r#"{{{scope}"section":"{section}"}}"#))
+            .join(",");
+        let items = format!(r#"{{"items":[{items}]}}"#);
         Some(Message::notification(
             "workspace/configuration",
             RawValue::from_string(items).ok(),
@@ -259,11 +292,25 @@ impl Feed {
     pub(super) fn answered(&self, answer: &Message) {
         let sections = (answer.result.as_deref())
             .and_then(|result| serde_json::from_str::<Vec<Box<RawValue>>>(result.get()).ok());
-        match sections.as_deref() {
-            Some([section]) if section.get() == "null" => self.change(self.first.clone()),
-            Some([section]) => self.set(section),
-            _ => {}
+        let Some([plugin, emmet]) = sections.as_deref() else {
+            return;
+        };
+        let mut next = (**self.settings.borrow()).clone();
+        if plugin.get() == "null" {
+            let emmet = next.emmet;
+            next = Plugins {
+                emmet,
+                ..self.first.clone()
+            };
+        } else {
+            next.set_plugin(plugin);
         }
+        if emmet.get() == "null" {
+            next.emmet = self.first.emmet.clone();
+        } else {
+            next.set_emmet(emmet, self.directory().as_deref());
+        }
+        self.change(next);
     }
 
     /// Reads the settings a `workspace/didChangeConfiguration` holds, if it holds these.
@@ -272,19 +319,29 @@ impl Feed {
         struct Changed {
             settings: Option<Sections>,
         }
-        let plugin = (notification.parameters.as_deref())
+        let sections = (notification.parameters.as_deref())
             .and_then(|given| serde_json::from_str::<Changed>(given.get()).ok())
-            .and_then(|changed| changed.settings)
-            .and_then(Sections::plugin);
-        if let Some(plugin) = plugin {
-            self.set(&plugin);
+            .and_then(|changed| changed.settings);
+        if let Some(sections) = sections {
+            self.set(&sections);
         }
     }
 
-    fn set(&self, section: &RawValue) {
-        if let Some(read) = Plugins::read(section) {
-            self.change(read);
+    fn set(&self, sections: &Sections) {
+        let mut next = (**self.settings.borrow()).clone();
+        if let Some(plugin) = (sections.svelte.as_ref()).and_then(|svelte| svelte.plugin.as_ref()) {
+            next.set_plugin(plugin);
         }
+        if let Some(emmet) = &sections.emmet {
+            next.set_emmet(emmet, self.directory().as_deref());
+        }
+        self.change(next);
+    }
+
+    /// The path of the folder whose settings count.
+    fn directory(&self) -> Option<PathBuf> {
+        let uri = self.folder.as_ref()?.parse().ok()?;
+        uri_to_file_path(&uri).map(Cow::into_owned)
     }
 
     fn change(&self, plugins: Plugins) {
@@ -302,17 +359,12 @@ impl Feed {
 #[derive(Deserialize)]
 struct Sections {
     svelte: Option<Extension>,
+    emmet: Option<Box<RawValue>>,
 }
 
 #[derive(Deserialize)]
 struct Extension {
     plugin: Option<Box<RawValue>>,
-}
-
-impl Sections {
-    fn plugin(self) -> Option<Box<RawValue>> {
-        self.svelte?.plugin
-    }
 }
 
 #[cfg(test)]

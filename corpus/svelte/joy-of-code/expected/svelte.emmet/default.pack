@@ -1,0 +1,317 @@
+# rsvelte pack 1
+=== 8 posts/entry-and-exit-css-transitions/examples/Dialog.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/Discrete.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/KeyframeToggle.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/Keyframes.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/TransitionToggle.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/Transitions.svelte	emmet.txt
+0 words
+
+=== 8 posts/entry-and-exit-css-transitions/examples/ViewTransition.svelte	emmet.txt
+0 words
+
+=== 108 posts/learn-svelte/examples/accordion.svelte	emmet.txt
+4 words
+6:41 20 6ec9a9e2db293452
+7:41 20 c7f9122865fd7539
+8:41 20 e82f2e66f4245971
+9:41 20 78070602406439f4
+
+=== 8 posts/learn-svelte/examples/accordion/accordion-item.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/accordion/accordion.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/attachment.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/attributes.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/counter.svelte	emmet.txt
+1 words
+
+=== 58 posts/learn-svelte/examples/crossfade-flip.svelte	emmet.txt
+6 words
+71:18 5 4e0bedbe827e03c0
+71:21 2 a7f8a60a11d32e96
+
+=== 58 posts/learn-svelte/examples/crossfade.svelte	emmet.txt
+6 words
+66:18 5 07ba9423307b12c9
+66:21 2 236f6be91b470613
+
+=== 8 posts/learn-svelte/examples/custom-transition.svelte	emmet.txt
+0 words
+
+=== 32 posts/learn-svelte/examples/derived-by.svelte	emmet.txt
+4 words
+25:6 1 014c98375b181b07
+
+=== 8 posts/learn-svelte/examples/derived.svelte	emmet.txt
+2 words
+
+=== 8 posts/learn-svelte/examples/dynamic-classes.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/editor.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/example-loader.svelte	emmet.txt
+1 words
+
+=== 8 posts/learn-svelte/examples/expressions.svelte	emmet.txt
+1 words
+
+=== 8 posts/learn-svelte/examples/fade-transition.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/global-transitions.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/gsap-box.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/gsap-flip.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/input-binding.svelte	emmet.txt
+1 words
+
+=== 57 posts/learn-svelte/examples/mouse-position.svelte	emmet.txt
+5 words
+11:4 1 a53eb73d0e5234e1
+11:22 1 d0308451f72f0d10
+
+=== 8 posts/learn-svelte/examples/pokemon-search.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/reactive-events.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/reactive-map.svelte	emmet.txt
+1 words
+
+=== 32 posts/learn-svelte/examples/readonly-bindings.svelte	emmet.txt
+3 words
+7:50 4 4163e9105c864b6b
+
+=== 58 posts/learn-svelte/examples/scramble-text.svelte	emmet.txt
+3 words
+35:36 4 c11696b19fc4ef07
+38:53 4 4daa77e10749f0f8
+
+=== 8 posts/learn-svelte/examples/single-file-component.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/spongebob-case.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/spring.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/svg-grid.svelte	emmet.txt
+1 words
+
+=== 8 posts/learn-svelte/examples/todo-list.svelte	emmet.txt
+2 words
+
+=== 8 posts/learn-svelte/examples/tween.svelte	emmet.txt
+0 words
+
+=== 8 posts/learn-svelte/examples/video-bindings.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/card.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/embed.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/components/image.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/video.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/components/youtube.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/embed/youtube.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/arrow-right.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/bluesky.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/chevron-double-left.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/chevron-double-right.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/cog.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/envelope.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/eye.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/github.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/heart.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/mail.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/menu.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/pencil-square.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/rss.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/x.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/icons/youtube.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/footer.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/header.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/logo.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/menu.svelte	emmet.txt
+0 words
+
+=== 58 src/lib/ui/header/preferences/dyslexic.svelte	emmet.txt
+3 words
+40:37 1 859538fede6dc1f4
+40:41 3 8e2a0930f4eb45ff
+
+=== 8 src/lib/ui/header/preferences/index.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/preferences/reading.svelte	emmet.txt
+4 words
+
+=== 8 src/lib/ui/header/preferences/reset.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/ui/header/preferences/themes.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/search/search-icon.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/header/search/search.svelte	emmet.txt
+1 words
+
+=== 8 src/lib/ui/header/socials.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/heading.svelte	emmet.txt
+0 words
+
+=== 8 src/lib/ui/newsletter.svelte	emmet.txt
+2 words
+
+=== 8 src/lib/ui/posts.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+error.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/+layout.svelte	emmet.txt
+0 words
+
+=== 33 src/routes/+page.svelte	emmet.txt
+5 words
+43:20 3 18ad056a28eb43ba
+
+=== 8 src/routes/[slug]/+page.svelte	emmet.txt
+1 words
+
+=== 261 src/routes/[slug]/card.svelte	emmet.txt
+35 words
+17:25 1 d5c20b107ad34a35
+35:29 20 c87e1c15062f6fdd
+37:16 1 3f08b8891f1d93b7
+37:18 20 8f44c6c9419eb850
+37:35 9 6398dc5576f8f607
+37:51 1 ffc80ba0b7b0d88b
+37:61 1 615a1d1adb7700b0
+37:75 1 256d7d4d9f93da80
+38:7 11 dc7cc48a0b053599
+38:30 1 f77a04cc1a02e4b8
+
+=== 8 src/routes/[slug]/clipboard.svelte	emmet.txt
+0 words
+
+=== 8 src/routes/[slug]/toc.svelte	emmet.txt
+0 words
+
+=== 572 src/routes/about/+page.svelte	emmet.txt
+101 words
+13:5 19 7ff8d82615d9ae4e
+13:51 19 efd6bcac5092a449
+14:17 9 6967a389953b49c1
+14:21 19 4942a0eedcd975d2
+20:3 45 69841839bd1e68e3
+20:26 1 cba6316a321f9196
+20:40 45 3e8cd5446fa3a0e6
+20:48 20 56ce86e0486e2880
+20:71 19 1c39c29f33c9b6cc
+21:33 9 64d24bccde5cfa26
+21:47 1 a5d3171f104dc5c4
+22:9 20 ae2f05b7799fbffd
+25:44 20 b74ca254e4fdd0d9
+25:50 25 15e353bfb26e0a8b
+25:77 45 5d770d761b983a7a
+26:11 45 5956f4bf010075d0
+29:5 19 2354043d691b3bfc
+29:34 45 bb2b7db5ce178a46
+29:54 38 08f3e23dc4916014
+29:73 20 5780abca1f44f27f
+30:21 1 a5dc4aaaca667c89
+30:64 1 3a2ec959c3129613
+
+=== 8 src/routes/archive/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/categories/[category]/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/drafts/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/drafts/[slug]/+page.svelte	emmet.txt
+1 words
+
+=== 8 src/routes/newsletter/+page.svelte	emmet.txt
+0 words
+

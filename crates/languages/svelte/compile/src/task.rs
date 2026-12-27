@@ -209,7 +209,8 @@ pub(crate) fn compiled<'a>(
     let warnings = context
         .get::<crate::warnings::Warned>()
         .as_ref()
-        .map_err(Clone::clone)?;
+        .map_err(Clone::clone)?
+        .of(target);
     Ok(Compiled {
         javascript,
         stylesheet,

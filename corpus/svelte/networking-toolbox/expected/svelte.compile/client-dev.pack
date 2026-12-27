@@ -4994,7 +4994,7 @@ $.delegate(['click', 'change', 'input']);
     }
   }
 
-=== 17122 src/lib/components/furniture/ShortcutsDialog.svelte	js
+=== 17133 src/lib/components/furniture/ShortcutsDialog.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -5295,7 +5295,7 @@ export default function ShortcutsDialog($$anchor, $$props) {
 
 					$.add_svelte_meta(
 						() => $.each(div_5, 21, () => Object.entries($.get(groupedShortcuts)()), ([category, items]) => category, ($$anchor, $$item) => {
-							var $$array = $.derived(() => $.to_array($.get($$item), 2));
+							let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 							let category = () => $.get($$array)[0];
 
 							category();
@@ -29447,7 +29447,7 @@ $.delegate(['click']);
     }
   }
 
-=== 22584 src/lib/components/tools/DHCPOption43Generator.svelte	js
+=== 22595 src/lib/components/tools/DHCPOption43Generator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -29715,7 +29715,7 @@ export default function DHCPOption43Generator($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(select, 21, () => Object.entries(VENDOR_INFO), ([value, info]) => value, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let value = () => $.get($$array)[0];
 
 			value();
@@ -30634,7 +30634,7 @@ $.delegate(['change', 'click']);
     }
   }
 
-=== 31984 src/lib/components/tools/DHCPOption60Builder.svelte	js
+=== 31995 src/lib/components/tools/DHCPOption60Builder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -31025,7 +31025,7 @@ export default function DHCPOption60Builder($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(select, 21, () => Object.entries(VENDOR_PRESETS), ([value, info]) => value, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let value = () => $.get($$array)[0];
 
 			value();
@@ -38920,7 +38920,7 @@ $.delegate(['click']);
     }
   }
 
-=== 37451 src/lib/components/tools/DMARCBuilder.svelte	js
+=== 37462 src/lib/components/tools/DMARCBuilder.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -39574,7 +39574,7 @@ export default function DMARCBuilder($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_27, 21, () => Object.entries(failureOptionDescriptions), ([option, description]) => option, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let option = () => $.get($$array)[0];
 
 			option();
@@ -81111,7 +81111,7 @@ $.delegate(['click']);
     word-break: normal;
   }
 
-=== 24557 src/lib/components/tools/LeaseTimeCalculator.svelte	js
+=== 24568 src/lib/components/tools/LeaseTimeCalculator.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -81356,7 +81356,7 @@ export default function LeaseTimeCalculator($$anchor, $$props) {
 
 				$.add_svelte_meta(
 					() => $.each(node_4, 17, () => Object.entries(NETWORK_TYPE_DEFAULTS), ([key, value]) => key, ($$anchor, $$item) => {
-						var $$array = $.derived(() => $.to_array($.get($$item), 2));
+						let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 						let key = () => $.get($$array)[0];
 
 						key();
@@ -85939,7 +85939,7 @@ $.delegate(['click', 'input']);
 	}
 ]
 
-=== 7088 src/lib/components/tools/NetworkClassesReference.svelte	js
+=== 7099 src/lib/components/tools/NetworkClassesReference.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -86054,7 +86054,7 @@ export default function NetworkClassesReference($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_1, 21, () => Object.entries(NETWORK_CLASSES), ([className, classInfo]) => className, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let className = () => $.get($$array)[0];
 
 			className();
@@ -97572,7 +97572,7 @@ $.delegate(['click', 'input']);
 	}
 ]
 
-=== 5370 src/lib/components/tools/ReservedRangesReference.svelte	js
+=== 5381 src/lib/components/tools/ReservedRangesReference.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -97653,7 +97653,7 @@ export default function ReservedRangesReference($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_1, 21, () => Object.entries(RESERVED_RANGES), ([rangeName, rangeInfo]) => rangeName, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let rangeName = () => $.get($$array)[0];
 
 			rangeName();
@@ -117757,7 +117757,7 @@ $.delegate(['click', 'input']);
     }
   }
 
-=== 29936 src/lib/components/tools/ZoneStats.svelte	js
+=== 29958 src/lib/components/tools/ZoneStats.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -118308,7 +118308,7 @@ sydney	IN	A	203.0.113.202`,
 
 			$.add_svelte_meta(
 				() => $.each(div_32, 21, () => Object.entries($.get(results).recordsByType).sort(([, a], [, b]) => b - a), ([type, count]) => type, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let type = () => $.get($$array)[0];
 
 					type();
@@ -118369,7 +118369,7 @@ sydney	IN	A	203.0.113.202`,
 
 			$.add_svelte_meta(
 				() => $.each(div_39, 21, () => Object.entries($.get(results).ttlDistribution).sort(([a], [b]) => parseInt(a) - parseInt(b)), ([ttl, count]) => ttl, ($$anchor, $$item) => {
-					var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let ttl = () => $.get($$array_1)[0];
 
 					ttl();
@@ -141589,7 +141589,7 @@ $.delegate(['click', 'change']);
     }
   }
 
-=== 19339 src/routes/diagnostics/http/compression/+page.svelte	js
+=== 19350 src/routes/diagnostics/http/compression/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -142205,7 +142205,7 @@ export default function _page($$anchor, $$props) {
 
 			$.add_svelte_meta(
 				() => $.each(div_40, 21, () => Object.entries(diagnosticState.results.headers), ([key, value]) => key, ($$anchor, $$item) => {
-					var $$array = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let key = () => $.get($$array)[0];
 
 					key();
@@ -154009,7 +154009,7 @@ $.delegate(['change', 'click']);
     }
   }
 
-=== 26889 src/routes/diagnostics/tls/banner/+page.svelte	js
+=== 26900 src/routes/diagnostics/tls/banner/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -154380,7 +154380,7 @@ export default function _page($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(select, 21, () => Object.entries(services), ([key, svc]) => key, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let key = () => $.get($$array)[0];
 
 			key();
@@ -158962,7 +158962,7 @@ $.delegate(['keydown', 'click']);
     background: var(--bg-tertiary);
   }
 
-=== 25978 src/routes/diagnostics/tls/handshake-analyzer/+page.svelte	js
+=== 25989 src/routes/diagnostics/tls/handshake-analyzer/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -159537,7 +159537,7 @@ export default function _page($$anchor, $$props) {
 
 							$.add_svelte_meta(
 								() => $.each(div_36, 21, () => Object.entries($.get(phase).details), ([key, value]) => key, ($$anchor, $$item) => {
-									var $$array = $.derived(() => $.to_array($.get($$item), 2));
+									let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 									let key = () => $.get($$array)[0];
 
 									key();
@@ -172978,7 +172978,7 @@ export default function _page($$anchor, $$props) {
 
 	return $.pop($$exports);
 }
-=== 30808 src/routes/reference/ipv6-privacy-addresses/+page.svelte	js
+=== 30819 src/routes/reference/ipv6-privacy-addresses/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -173457,7 +173457,7 @@ export default function _page($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(node_1, 17, () => Object.entries(ipv6PrivacyContent.osImplementations), ([key, os]) => key, ($$anchor, $$item) => {
-			var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let key = () => $.get($$array_1)[0];
 
 			key();
@@ -176155,7 +176155,7 @@ export default function _page($$anchor, $$props) {
     color: var(--text-secondary);
   }
 
-=== 4040 src/routes/reference/network-classes/+page.svelte	js
+=== 4051 src/routes/reference/network-classes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -176196,7 +176196,7 @@ export default function _page($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_1, 21, () => Object.entries(NETWORK_CLASSES), ([className, classInfo]) => className, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let className = () => $.get($$array)[0];
 
 			className();
@@ -177542,7 +177542,7 @@ export default function _page($$anchor, $$props) {
     color: var(--color-success-light);
   }
 
-=== 3659 src/routes/reference/reserved-ranges/+page.svelte	js
+=== 3670 src/routes/reference/reserved-ranges/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 
@@ -177574,7 +177574,7 @@ export default function _page($$anchor, $$props) {
 
 	$.add_svelte_meta(
 		() => $.each(div_1, 21, () => Object.entries(RESERVED_RANGES), ([rangeName, rangeInfo]) => rangeName, ($$anchor, $$item) => {
-			var $$array = $.derived(() => $.to_array($.get($$item), 2));
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 			let rangeName = () => $.get($$array)[0];
 
 			rangeName();

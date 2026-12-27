@@ -1,4 +1,4 @@
-# svelte.check/default: 35172 match
+# svelte.check/default: 35214 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	mismatch
@@ -614,6 +614,7 @@ svelte/rsvelte/errors/js_parse_error_bad_unicode_escape.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_class_expression_named_arguments.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_class_expression_named_eval.svelte	mismatch
 svelte/rsvelte/errors/js_parse_error_suggests_lang_ts.svelte	mismatch
+svelte/rsvelte/pattern/deep-runes-and-patterns/ts-deep.svelte	mismatch
 svelte/rsvelte/pattern/issues/3200-asi-reactive-block.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-fast-path-escape.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3201-template-fast-path-reserved.svelte	js-equivalent

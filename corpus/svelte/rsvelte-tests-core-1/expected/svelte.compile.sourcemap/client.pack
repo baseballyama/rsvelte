@@ -1451,83 +1451,83 @@
 === 86 bigint_constant_fold_3539/an_operation_on_a_bigint_folds_to_the_value_official_computes/f81dcf0aeddb1510.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC;oBAAD,CAAC;AADM,CAAC"}
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/09511e45c2f398d2.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,KAAK,EAAE;oBAAZ,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/0e3abc198418bc74.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,GAAG,GAAG,EAAE;oBAAX,CAAC;AADM,CAAC"}
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	error.txt
-Division by zero
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/1c753cd80489c8fb.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,EAAE;oBAAV,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/2618d0bc377704a3.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,IAAI,CAAC;oBAAV,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/42ac82a706464018.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 53 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	error.txt
-BigInts have no unsigned right shift, use >> instead
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/45399919d09d6ede.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,KAAK,EAAE;oBAAZ,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/5692964a76de3f52.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/66376f67124b4d81.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/68629d53c79fcf5a.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 127 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6974a5a87fbd5b68.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,IAAI,CAAC,GAAG,CAAC,CAAC,EAAE,CAAC;oBAAhB,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6a936932e986470d.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,IAAI;oBAAZ,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/6fd16479e929dc6d.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,IAAI;oBAAZ,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/85ddd8c637dd1099.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 17 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	error.txt
-Division by zero
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/87e34b3a689f9448.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,EAAE;oBAAV,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/966796ac4d297f6f.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 101 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/9de45e3b32fb9351.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,CAAC,EAAE;oBAAN,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a13c53ad2b76b622.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/a241a352683b3e49.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,IAAI,CAAC;oBAAV,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ab9c47ba37e79731.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,CAAC;oBAAT,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/ad07f339dcdf112d.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,GAAG;oBAAX,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 107 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d19c15ef72770620.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,GAAG,SAAS;oBAAjB,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/d53f03b5f885c454.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,IAAI,CAAC;oBAAV,CAAC;AADM,CAAC"}
 
-=== 60 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	error.txt
-Cannot mix BigInt and other types, use explicit conversions
+=== 106 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f33536cb7a64911a.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,CAAC,GAAG,EAAE;oBAAT,CAAC;AADM,CAAC"}
 
-=== 26 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	error.txt
-Exponent must be positive
+=== 111 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/f38d296e65efce2f.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,EAAE,IAAI,CAAC,EAAE;oBAAZ,CAAC;AADM,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 122 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/faf95531bc451aa2.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,IAAI,CAAC,KAAK,CAAC,EAAE,CAAC;oBAAjB,CAAC;AADM,CAAC"}
 
-=== 42 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	error.txt
-Cannot convert a BigInt value to a number
+=== 132 bigint_constant_fold_3539/an_operation_that_throws_at_runtime_never_folds/fb93c1f8400ba356.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC,eAAE,IAAI,CAAC,GAAG,CAAC,EAAE,EAAE,EAAE,CAAC;oBAAnB,CAAC;AADM,CAAC"}
 
 === 86 bigint_constant_fold_3539/the_non_bigint_folds_are_unchanged/019ac59230992ac1.svelte	js.map
 {"version":3,"mappings":";;;;;;mDAAA,CAAC;KAEA,CAAC;;CAAD,CAAC;oBAAD,CAAC;AADM,CAAC"}
@@ -3432,7 +3432,7 @@ Cannot convert a BigInt value to a number
 {"version":3,"mappings":";;;;MAAU,GAAG,cAAC,CAAC;KAAE,CAAC,qDAAG,CAAC;KAAE,CAAC,2DAAI,CAAA,CAAC,EAAE,CAAC,CAAA;;;;;;6CAC9B,CAAC,iBAAE,CAAC,gBAAE,CAAC;;;;;CAED,GAAG,iBAAC,CAAC;"}
 
 === 242 compiler/phases/phase3_transform/server/ast/tests/array_counter_is_shared_across_declarations/1414e5f08dacf868.svelte	js.map
-{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,OAAiB,CAAC,CAAC,EAAE,CAAC,CAAC;;EAArB,CAAC;EAAE,CAAC,8BAAmB;;CAC5B,GAAG,SAAiB,CAAC,CAAC,EAAE,CAAC,CAAC;;EAArB,CAAC;EAAE,CAAC,gCAAmB;;;;;;6CAG5B,CAAC,SAAE,CAAC,SAAE,CAAC,SAAE,CAAC;;AAFH,CAAC"}
+{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,OAAiB,CAAC,CAAC,EAAE,CAAC,CAAC;;EAArB,CAAC;EAAE,CAAC,uBAAmB;;CAC5B,GAAG,SAAiB,CAAC,CAAC,EAAE,CAAC,CAAC;;EAArB,CAAC;EAAE,CAAC,yBAAmB;;;;;;6CAG5B,CAAC,SAAE,CAAC,SAAE,CAAC,SAAE,CAAC;;AAFH,CAAC"}
 
 === 148 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_async_attribute_hoisting/4b0babdf7ad1ff34.svelte	js.map
 {"version":3,"mappings":";;;;;;;;;KAAC,GAAG;;oBAAH,GAAG,8BAAK,CAAA,EAAE,QAAQ,EAAE,AAAC,CAAA,YAAY,KAAK,CAAC,CAAC,CAAA,EAAG,EAAE,CAAA;oBAA7C,GAAG;;"}
@@ -3780,10 +3780,10 @@ Cannot convert a BigInt value to a number
 {"version":3,"mappings":";;;;;;;KAAC,CAAC;;oBAAD,CAAC;"}
 
 === 150 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/2dd4c947e55c7ea9.svelte	js.map
-{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,OAA0B,CAAC,EAAE,EAAE,OAAO,CAAC;;EAArC,KAAK;EAAE,MAAM,8BAAyB;;;;;;6CAG3C,KAAK,WAAI,MAAM;;AAFR,CAAC"}
+{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,OAA0B,CAAC,EAAE,EAAE,OAAO,CAAC;;EAArC,KAAK;EAAE,MAAM,uBAAyB;;;;;;6CAG3C,KAAK,WAAI,MAAM;;AAFR,CAAC"}
 
 === 278 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/844246b8689635e0.svelte	js.map
-{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,CAAC,KAAK,GAAG,CAAC,CAAC;;CACd,UAAU,IAAI,GAAE,CAAC;EAChB,KAAK,EAAE,IAAI,EAAE,CAAC;GACb,KAAK,CAAC,KAAK,EAAE,CAAC;EACf,CAAC;CACF,CAAC;;CACD,GAAG,OAAqB,IAAI,EAAE;;EAAzB,GAAG;EAAE,GAAG,8BAAkB;;;;;;6CAG/B,GAAG,WAAI,GAAG;;AAFH,CAAC"}
+{"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,CAAC,KAAK,GAAG,CAAC,CAAC;;CACd,UAAU,IAAI,GAAE,CAAC;EAChB,KAAK,EAAE,IAAI,EAAE,CAAC;GACb,KAAK,CAAC,KAAK,EAAE,CAAC;EACf,CAAC;CACF,CAAC;;CACD,GAAG,OAAqB,IAAI,EAAE;;EAAzB,GAAG;EAAE,GAAG,uBAAkB;;;;;;6CAG/B,GAAG,WAAI,GAAG;;AAFH,CAAC"}
 
 === 188 compiler/phases/phase3_transform/server/ast/tests/ast_matches_oracle_destructure_state_and_store_init/b95e85598a4951b2.svelte	js.map
 {"version":3,"mappings":";;;;mDAAA,CAAC;CACA,GAAG,OAAmB,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE;EAA9B,CAAC,eAAD,CAAC;EAAE,CAAC,eAAD,CAAC,EAA2B;;;;;;6CAErC,CAAC,SAAE,CAAC;;AADG,CAAC"}

@@ -5,10 +5,13 @@ use std::borrow::Cow;
 
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_svelte_syntax::names::is_component_name;
-use rsvelte_svelte_syntax::syntax_tree::{AttributeKind, Component, Range, TemplateNode};
+use rsvelte_svelte_syntax::syntax_tree::{
+    AttributeKind, AttributeValue, Component, Part, Range, TemplateNode,
+};
 
 use super::values::{self, is_valid_autocomplete};
 use super::{Element, Static, static_value, tables};
+use crate::evaluate::{Evaluator, Value};
 
 impl Element<'_, '_> {
     /// The element-specific checks; `true` when `<video>` ends the checks early.
@@ -89,7 +92,11 @@ impl Element<'_, '_> {
                     span,
                 );
             }
-            "video" => return self.video(),
+            "audio" => self.autoplay(),
+            "video" => {
+                self.autoplay();
+                return self.video();
+            }
             "figcaption" if !self.parent.is(&["figure"]) => self.warn(
                 "a11y_figcaption_parent",
                 "`<figcaption>` must be an immediate child of `<figure>`",
@@ -119,6 +126,51 @@ impl Element<'_, '_> {
         }
     }
 
+    /// `<audio>` and `<video>`: sound that starts by itself.
+    fn autoplay(&mut self) {
+        let a = &self.attributes;
+        let warns = |server| {
+            !a.spread
+                && self.media_attribute("autoplay", server)
+                && !(self.media_attribute("muted", server) || (a.binds(&["muted"]) && !server))
+        };
+        let warned = warns(self.server);
+        self.by_target |= warned != warns(!self.server);
+        if warned {
+            let message = format!(
+                "`<{}>` elements should not autoplay unless muted",
+                self.name
+            );
+            self.warn("a11y_autoplay", &message, self.span);
+        }
+    }
+
+    /// `has_media_attribute`: whether the attribute `name`, in any case, may turn its state on.
+    fn media_attribute(&self, name: &str, server: bool) -> bool {
+        let component = self.component;
+        self.attributes.list.iter().any(|attribute| {
+            let written = attribute.name.text(self.source);
+            if !written.eq_ignore_ascii_case(name) {
+                return false;
+            }
+            // An empty string turns on an attribute in markup, but not a DOM property.
+            if let AttributeValue::Parts(parts) = attribute.value
+                && let [Part::Expression { expression, .. }] = component.parts(parts)
+            {
+                let value = Evaluator::new(self.resolution)
+                    .evaluate(component.javascript.get_expression(*expression));
+                return !value.is_known
+                    || value.is_truthy()
+                    || (server && matches!(&value.value, Value::String(s) if s.is_empty()));
+            }
+            // The client sets even a static `muted` as a property.
+            server
+                || written != "muted"
+                || !matches!(static_value(component, self.source, attribute),
+                    Static::Text(text) if text.is_empty())
+        })
+    }
+
     /// `<video>`: a caption track; `true`, ending the checks, unless the video can need one.
     fn video(&mut self) -> bool {
         let a = &self.attributes;
@@ -127,25 +179,24 @@ impl Element<'_, '_> {
         }
         let component = self.component;
         let source = self.source;
-        let track =
+        let captioned =
             component
                 .children(self.children)
                 .iter()
-                .find_map(|&c| match *component.node(c) {
+                .any(|&c| match *component.node(c) {
                     TemplateNode::Element {
                         name, attributes, ..
-                    } if name.text(source) == "track" => Some(attributes),
-                    _ => None,
+                    } if name.text(source) == "track" => {
+                        component.attributes(attributes).iter().any(|a| {
+                            a.kind == AttributeKind::Spread
+                                || (a.kind == AttributeKind::Attribute
+                                    && a.name.text(source) == "kind"
+                                    && matches!(static_value(component, source, a),
+                                        Static::Text(t) if t.to_lowercase() == "captions"))
+                        })
+                    }
+                    _ => false,
                 });
-        let captioned = track.is_some_and(|attributes| {
-            component.attributes(attributes).iter().any(|a| {
-                a.kind == AttributeKind::Spread
-                    || (a.kind == AttributeKind::Attribute
-                        && a.name.text(source) == "kind"
-                        && matches!(static_value(component, source, a), Static::Text(t) if t == "c\
-                            aptions"))
-            })
-        });
         if !captioned {
             self.warn(
                 "a11y_media_has_caption",

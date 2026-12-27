@@ -1,10 +1,11 @@
-// svelte 5.62.0
+// svelte 5.63.0
 [
     "a11y_accesskey",
     "a11y_aria_activedescendant_has_tabindex",
     "a11y_aria_attributes",
     "a11y_autocomplete_valid",
     "a11y_autofocus",
+    "a11y_autoplay",
     "a11y_click_events_have_key_events",
     "a11y_consider_explicit_label",
     "a11y_distracting_elements",

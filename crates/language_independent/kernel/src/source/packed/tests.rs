@@ -28,6 +28,13 @@ fn contains_and_search_compare_whole_texts() {
 }
 
 #[test]
+fn a_comparison_ignoring_case_still_compares_whole_texts() {
+    assert!(STRINGS.is_ignoring_ascii_case(SORTED[1], "BETA"));
+    assert!(!STRINGS.is_ignoring_ascii_case(SORTED[1], "BET"));
+    assert!(!STRINGS.is_ignoring_ascii_case(SORTED[1], "BETAS"));
+}
+
+#[test]
 fn a_run_is_its_rows_of_the_table() {
     assert_eq!(Run::new(1, 2).of(SORTED), &SORTED[1..3]);
     assert_eq!(Run::EMPTY.of(SORTED), []);

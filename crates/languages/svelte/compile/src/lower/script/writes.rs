@@ -110,7 +110,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
         }
         let operator = assignment.operator;
         let proxy = !self.setter.primitive
-            && info.kind == BindingKind::State
+            && (info.kind == BindingKind::State || info.deep)
             && matches!(
                 operator,
                 AssignmentOperator::Assign

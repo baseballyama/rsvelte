@@ -2364,7 +2364,7 @@ $.delegate(['click', 'keydown']);
 		}
 	}
 
-=== 3952 src/lib/components/ResultPanel.svelte	js
+=== 3963 src/lib/components/ResultPanel.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -2414,7 +2414,7 @@ export default function ResultPanel($$anchor, $$props) {
 			let classes;
 
 			$.each(div, 21, () => [...$.get(groupedActions).entries()], $.index, ($$anchor, $$item, $$index_1, $$array) => {
-				var $$array_1 = $.derived(() => $.to_array($.get($$item), 2));
+				let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 				let groupName = () => $.get($$array_1)[0];
 				let groupActions = () => $.get($$array_1)[1];
 				var fragment_1 = root_1();

@@ -22,7 +22,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
             && self.res.symbol(identifier).is_none_or(|symbol| {
                 (self.res.scoping().symbol_flags(symbol)).contains(SymbolFlags::Ambient)
             })
-            && self.res.is_store_subscription(&identifier.name)
+            && self.res.subscribes(&identifier.name, identifier.span)
     }
 
     /// The store a subscription reads, as upstream's `build_getter` reads it at the top level.

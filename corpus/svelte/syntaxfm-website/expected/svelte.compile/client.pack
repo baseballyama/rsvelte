@@ -7004,7 +7004,7 @@ export default function TableOfContents($$anchor, $$props) {
 		color: var(--subtle-accent);
 	}
 
-=== 7929 src/lib/transcript/Transcript.svelte	js
+=== 7940 src/lib/transcript/Transcript.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -7143,7 +7143,7 @@ export default function Transcript($$anchor, $$props) {
 	var div = $.sibling(node, 2);
 
 	$.each(div, 21, () => Array.from(utterances_by_summary), $.index, ($$anchor, $$item, i) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let summary = () => $.get($$array)[0];
 		let utterances = () => $.get($$array)[1];
 		var section = root_1();
@@ -10605,7 +10605,7 @@ export default function _page($$anchor, $$props) {
 		min-width: 50px;
 	}
 
-=== 3824 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	js
+=== 3846 src/routes/(site)/admin/shows/[show_number]/Dump.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -10668,7 +10668,7 @@ export default function Dump_1($$anchor, $$props) {
 	var tbody = $.sibling(thead);
 
 	$.each(tbody, 21, () => entries, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let key = () => $.get($$array)[0];
 		let val = () => $.get($$array)[1];
 		var tr_1 = root_5();
@@ -10706,7 +10706,7 @@ export default function Dump_1($$anchor, $$props) {
 				var node_4 = $.first_child(fragment_2);
 
 				$.each(node_4, 17, () => Object.entries(val()), $.index, ($$anchor, $$item, $$index_1, $$array_1) => {
-					var $$array_2 = $.derived(() => $.to_array($.get($$item), 2));
+					let $$array_2 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 					let key = () => $.get($$array_2)[0];
 					let value = () => $.get($$array_2)[1];
 					var td_3 = root_4();
@@ -13581,7 +13581,7 @@ export default function _page($$anchor, $$props) {
 }
 
 $.delegate(['keydown', 'click']);
-=== 1355 src/routes/(site)/system/colors/colors-in-js.svelte	js
+=== 1366 src/routes/(site)/system/colors/colors-in-js.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
 import * as $ from 'svelte/internal/client';
@@ -13613,7 +13613,7 @@ export default function Colors_in_js($$anchor, $$props) {
 	var node = $.sibling($.child(div), 2);
 
 	$.each(node, 17, colors, $.index, ($$anchor, $$item) => {
-		var $$array = $.derived(() => $.to_array($.get($$item), 2));
+		let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
 		let val = () => $.get($$array)[0];
 		let key = () => $.get($$array)[1];
 		var p = root();
