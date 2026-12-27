@@ -1,4 +1,4 @@
-# ts.compile.comments/default: 9039 match
+# ts.compile.comments/default: 9041 match
 svelte/appwrite-console/e2e/steps/free-project.ts	missing
 svelte/appwrite-console/e2e/steps/pro-project.ts	missing
 svelte/appwrite-console/src/lib/commandCenter/searchers/topics.ts	missing
@@ -861,7 +861,6 @@ svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	skipped
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	skipped
-svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
 svelte/rsvelte/pattern/module-enum-namespace-comments.svelte.ts	missing
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	skipped
@@ -1411,7 +1410,6 @@ svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor5.svelte.ts	
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor7.svelte.ts	skipped
 svelte/typescript/decorators/class/accessor/decoratorOnClassAccessor8.svelte.ts	skipped
 svelte/typescript/decorators/class/constructableDecoratorOnClass01.svelte.ts	skipped
-svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	refused
 svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor4.svelte.ts	skipped
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter1.svelte.ts	skipped
 svelte/typescript/decorators/class/constructor/parameter/decoratorOnClassConstructorParameter5.svelte.ts	skipped

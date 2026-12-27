@@ -54,6 +54,10 @@ pub(crate) enum Of {
     MethodParameter,
     /// A parameter of a constructor, which TypeScript's emit makes a property with a modifier.
     ConstructorParameter,
+    /// An object literal's property with a value, or a shorthand one.
+    ObjectProperty,
+    /// An object literal's method, getter or setter.
+    ObjectMethod,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -428,6 +432,16 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
             after(&it.decorators, it.span.start),
             it.pattern.span(),
             (Of::Parameter, false, false),
+        ),
+        AstKind::ObjectProperty(it) => (
+            it.span.start,
+            it.key.span(),
+            (Of::ObjectProperty, false, false),
+        ),
+        AstKind::ObjectMethodProperty(it) => (
+            it.span.start,
+            it.key.span(),
+            (Of::ObjectMethod, false, false),
         ),
         _ => return None,
     };

@@ -540,6 +540,10 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_method_definition(&mut self, it: &mut MethodDefinition<'a>) {
+        // A decorator on a constructor is an error that TypeScript's emit drops.
+        if it.kind == MethodDefinitionKind::Constructor {
+            it.decorators.clear();
+        }
         it.r#type = MethodDefinitionType::MethodDefinition;
         it.accessibility = None;
         it.optional = false;
