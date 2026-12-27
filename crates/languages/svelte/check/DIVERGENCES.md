@@ -255,6 +255,22 @@ TS2304 for `n` in the markup and TS2306 at an import of the component.
 rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import.
 Matching the markers would take text-level svelte2tsx compatibility, which is a non-goal.
 
+## An `@import` tag that nothing uses
+
+In checked JavaScript, `/** @import C from "dep/C.svelte" */` can name a component that TypeScript
+does not load. In svelte-check, TS7016 appears for the tag only if a type in that file uses `C`:
+TypeScript 6 resolves the tag only then. TypeScript 7 reports each tag, and so does rsvelte.
+
+- Test: `typecheck_reports_an_untyped_import_of_a_javascript_file_where_it_is_checked` in the
+  command line crate's `tests/cli/typecheck_untyped_imports.rs` covers a tag that a type uses.
+
+## An untyped component that two ambient modules declare
+
+Two files can import one component as `~/C.svelte` and as `./C.svelte`. A project can declare both
+`declare module "~/*"` and `declare module "*.svelte"`. In svelte-check, each import then reads its
+own declaration. The run keeps one text for each component, so where the declarations differ, both
+imports are `any` in rsvelte.
+
 ## An unknown slot name before a `let:`
 
 In `<Parent><div slot="nope" let:item>{item}</div></Parent>`, where `Parent` has no slot named

@@ -112,10 +112,8 @@ fn typecheck_gives_an_untyped_import_the_type_of_its_ambient_module() {
     };
     for options in ["", r#","noImplicitAny":false"#] {
         let report = typecheck(options, "*.svelte");
-        let expected = ["src/P.svelte(5,4)", "src/use.ts(1,13)", "src/use.ts(2,14)"];
-        for line in expected {
-            let line = line.native();
-            assert!(report.contains(&line), "{options} {line}: {report}");
+        for line in ["P.svelte(5,4)", "use.ts(1,13)", "use.ts(2,14)"] {
+            assert!(report.contains(line), "{options} {line}: {report}");
         }
         assert!(
             report.contains("Found 3 errors in 2 files."),
@@ -155,7 +153,7 @@ fn typecheck_gives_every_reference_to_an_untyped_component_one_module() {
             ("app/src/env.d.ts", ENV),
             (
                 "app/src/P.svelte",
-                "<script lang=\"ts\">\n  let load: () => Promise<typeof import('dep/C.svelte')> =\n    \
+                "<script lang=\"ts\">\n  let load: () => Promise<typeof import('dep/C.svelte')> =\n\
                  () => import('dep/C.svelte');\n</script>\n\n\
                  <button onclick={() => (load = () => import('dep/C.svelte'))}>{load}</button>\n",
             ),
@@ -167,8 +165,8 @@ fn typecheck_gives_every_reference_to_an_untyped_component_one_module() {
             ("dep/package.json", r#"{"name":"dep","types":"index.d.ts"}"#),
             (
                 "dep/index.d.ts",
-                "export declare function take(\n  load: () => Promise<typeof import('./C.svelte')>,\n\
-                 ): void;\n",
+                "export declare function take(\n  \
+                 load: () => Promise<typeof import('./C.svelte')>,\n): void;\n",
             ),
             ("dep/C.svelte", PROPS),
         ],
@@ -179,4 +177,29 @@ fn typecheck_gives_every_reference_to_an_untyped_component_one_module() {
         "{report}"
     );
     assert!(report.contains("Found 1 error in 1 file."), "{report}");
+}
+
+/// A module that augments the component adds to what the ambient module declares, as in
+/// svelte-check 4.8.2.
+#[test]
+fn typecheck_adds_an_augmentation_to_the_ambient_module_of_an_untyped_component() {
+    let project = linked(
+        "",
+        &[
+            ("app/src/env.d.ts", ENV),
+            (
+                "app/src/use.ts",
+                "import C, { extra } from '../lib/C.svelte';\nexport const c: string = C;\n\
+                 export const x: string = extra;\ndeclare module '../lib/C.svelte' {\n  \
+                 export const extra: number;\n}\n",
+            ),
+            ("app/lib/C.svelte", PROPS),
+            ("dep/package.json", r#"{"name":"dep"}"#),
+        ],
+    );
+    let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+    for line in ["use.ts(2,14): error TS2322", "use.ts(3,14): error TS2322"] {
+        assert!(report.contains(line), "{line}: {report}");
+    }
+    assert!(report.contains("Found 2 errors in 1 file."), "{report}");
 }

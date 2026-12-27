@@ -299,7 +299,8 @@ impl Tsc {
                 })
             })
             .map(|found| {
-                found.map(|found| TypeScriptDiagnostic {
+                let found = untyped::augmented(found?, untyped);
+                Ok(TypeScriptDiagnostic {
                     message: declared::own_paths(found.message),
                     ..found
                 })
@@ -307,8 +308,8 @@ impl Tsc {
             .chain(
                 untyped
                     .iter()
-                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
-                    .filter_map(|import| import.finding(reported).map(Ok)),
+                    .filter(|import| reported && !unloaded[import.file] && !import.silenced(req))
+                    .filter_map(|import| import.finding().map(Ok)),
             )
             .collect()
     }

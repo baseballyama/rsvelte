@@ -67,11 +67,19 @@ pub(super) fn declared(
     let project = (session.open(&[&config_path], layer)?.into_iter().next())
         .ok_or("the checker opened no ambient probe")?;
     let modules = session.modules_at(&project, &probe, &positions)?;
-    // A file's module is named by its absolute path, an ambient module by its name.
-    let patterns: Vec<Option<PathBuf>> = (modules.into_iter())
-        .map(|module| module.filter(|module| module.is_relative()))
+    // A file's module is named by its absolute path, an ambient module by its name. One that is
+    // augmented by the specifier has the specifier as its name.
+    let ambient = |line: usize| modules[line].as_ref().filter(|module| module.is_relative());
+    let pattern =
+        |line: &usize| ambient(*line).is_some_and(|it| it.to_string_lossy().contains('*'));
+    let matched: Vec<Option<usize>> = (0..untyped.len())
+        .map(|index| {
+            let line = index * 2;
+            ambient(line)?;
+            Some([line, line + 1].into_iter().find(pattern).unwrap_or(line))
+        })
         .collect();
-    let found = if patterns.iter().any(Option::is_some) {
+    let found = if matched.iter().any(Option::is_some) {
         session.diagnostics(&project, DiagnosticKind::Semantic, Some(&[&probe]))?
     } else {
         Vec::new()
@@ -83,11 +91,15 @@ pub(super) fn declared(
                 && (found.start_position).is_some_and(|start| start.line as usize == line)
         })
     };
-    for (line, (untyped, pattern)) in untyped.iter_mut().zip(patterns).enumerate() {
-        untyped.declared = pattern.is_some();
+    for (untyped, matched) in untyped.iter_mut().zip(&matched) {
+        untyped.declared = matched.is_some();
         // `declare module '*.svelte';` lacks no name: each is `any`.
-        let face = (pattern.filter(|_| lacks(line, &NOT_EXPORTED)))
-            .and_then(|pattern| face(&pattern.to_string_lossy(), !lacks(line, &[NO_DEFAULT])));
+        let face = (matched.filter(|&line| lacks(line, &NOT_EXPORTED))).and_then(|line| {
+            face(
+                &ambient(line)?.to_string_lossy(),
+                !lacks(line, &[NO_DEFAULT]),
+            )
+        });
         (declared.entry(untyped.module.clone()))
             .and_modify(|known| {
                 if *known != face {
@@ -121,15 +133,28 @@ fn parents(specifier: &str) -> usize {
         .count()
 }
 
-/// The probe, one import a line of each specifier of `untyped`, and where the checker reads each
-/// specifier, in UTF-16 code units.
+/// `specifier` where no module augments it, with the same extension.
+fn unaugmented(specifier: &str) -> String {
+    let name = specifier.rfind('/').map_or(0, |slash| slash + 1);
+    let at = specifier[name..]
+        .find('.')
+        .map_or(specifier.len(), |dot| name + dot);
+    format!("{}{NOWHERE}{}", &specifier[..at], &specifier[at..])
+}
+
+/// The probe, with two lines for each of `untyped`, an import of its specifier and one of that
+/// `unaugmented`, and where the checker reads each specifier, in UTF-16 code units.
 fn probe_text(untyped: &[UntypedImport<'_>]) -> (String, Vec<u32>) {
     let mut text = String::new();
-    let mut positions = Vec::with_capacity(untyped.len());
+    let mut positions = Vec::with_capacity(untyped.len() * 2);
     let mut units = 0;
-    for untyped in untyped {
+    let specifiers = untyped.iter().flat_map(|untyped| {
+        let specifier = &untyped.import.specifier;
+        [specifier.clone(), unaugmented(specifier)]
+    });
+    for specifier in specifiers {
         let mut literal = StructuredDataWriter::new(false);
-        literal.write_string(&untyped.import.specifier);
+        literal.write_string(&specifier);
         let start = "import _, { __rsvelte_probe } from ";
         let line = format!("{start}{};\n", literal.finish());
         // Inside the string literal.

@@ -108,37 +108,52 @@ impl UntypedImport<'_> {
         self.import.silenced.is_some() || directive(req.files[self.file]) == Some(false)
     }
 
-    /// What TypeScript reports for the import: an augmentation is an error whether or not an
-    /// `implicit_any` is one.
-    pub(super) fn finding(&self, implicit_any: bool) -> Option<TypeScriptDiagnostic> {
-        if self.declared {
+    /// The TS7016 TypeScript reports for the import where an implicit `any` is an error.
+    pub(super) fn finding(&self) -> Option<TypeScriptDiagnostic> {
+        if self.declared || self.import.augments {
             return None;
         }
         let specifier = &self.import.specifier;
         let module = paths::typescript(&self.module);
-        let (code, message) = if self.import.augments {
-            let message = format!(
-                "Invalid module name in augmentation. Module '{specifier}' resolves to an untyped \
-                 module at '{module}', which cannot be augmented."
-            );
-            (AUGMENTATION, message)
-        } else if implicit_any {
-            let message = format!(
-                "Could not find a declaration file for module '{specifier}'. '{module}' implicitly \
-                 has an 'any' type."
-            );
-            (CODE, message)
-        } else {
-            return None;
-        };
+        let message = format!(
+            "Could not find a declaration file for module '{specifier}'. '{module}' implicitly has \
+             an 'any' type."
+        );
         Some(TypeScriptDiagnostic {
             file: self.file,
-            code,
+            code: CODE,
             message,
             span: Some(self.import.at),
             synthesized: None,
             syntactic: false,
         })
+    }
+}
+
+/// `found` as TypeScript reports it of a module it does not load, where the checker reports an
+/// augmentation of one of `untyped`.
+pub(super) fn augmented(
+    found: TypeScriptDiagnostic,
+    untyped: &[UntypedImport<'_>],
+) -> TypeScriptDiagnostic {
+    if found.code != ONE_VALUE_AUGMENTED {
+        return found;
+    }
+    let reads = |untyped: &&UntypedImport<'_>| {
+        untyped.file == found.file && found.span == Some(untyped.import.at)
+    };
+    let Some(untyped) = untyped.iter().find(reads) else {
+        return found;
+    };
+    let specifier = &untyped.import.specifier;
+    let module = paths::typescript(&untyped.module);
+    TypeScriptDiagnostic {
+        code: AUGMENTATION,
+        message: format!(
+            "Invalid module name in augmentation. Module '{specifier}' resolves to an untyped \
+             module at '{module}', which cannot be augmented."
+        ),
+        ..found
     }
 }
 
@@ -151,20 +166,38 @@ pub(super) fn modules(
     project: &Project,
     paths: &[PathBuf],
     file: usize,
-    javascript: &HashSet<PathBuf>,
+    javascript: Option<&HashSet<PathBuf>>,
 ) -> Result<Vec<Option<PathBuf>>, String> {
     let imports = &req.imports[file];
+    let path = &paths[file];
+    let script = || {
+        JAVASCRIPT
+            .iter()
+            .any(|js| path.to_string_lossy().ends_with(js))
+    };
     if imports.is_empty()
-        || javascript.contains(&paths[file])
+        || javascript.is_some_and(|javascript| javascript.contains(path) || script())
             && !directive(req.files[file]).unwrap_or(project.check_javascript)
     {
         return Ok(Vec::new());
     }
     let positions: Vec<u32> = imports.iter().map(|i| i.position).collect();
-    let modules = session.modules_at(project, &paths[file], &positions)?;
+    let modules = session.modules_at(project, path, &positions)?;
+    // The checker names an augmentation it cannot add to a module by its specifier.
+    let same = |import: &Import| {
+        (imports.iter().zip(&modules)).find_map(|(other, module)| {
+            let same = !other.import.augments && other.import.specifier == import.specifier;
+            module.clone().filter(|_| same)
+        })
+    };
     // A file that is not a module has no symbol to name it, so a relative import names it by path.
-    Ok((modules.into_iter().zip(imports))
-        .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
+    Ok((modules.iter().zip(imports))
+        .map(|(module, CheckedImport { import, .. })| {
+            (module.clone())
+                .filter(|module| !import.augments || module.is_absolute())
+                .or_else(|| same(import).filter(|_| import.augments))
+                .or_else(|| relative(path, import))
+        })
         .collect())
 }
 
@@ -212,11 +245,10 @@ pub(super) fn beyond_depth(
             continue;
         }
         if let Entry::Vacant(slot) = read.entry(file) {
-            let imported = (modules(req, session, project, paths, file, &HashSet::new())?
-                .into_iter())
-            .flatten()
-            .filter_map(|module| index.get(normalized(&module).as_path()).copied())
-            .collect();
+            let imported = (modules(req, session, project, paths, file, None)?.into_iter())
+                .flatten()
+                .filter_map(|module| index.get(normalized(&module).as_path()).copied())
+                .collect();
             slot.insert(imported);
         }
         for &next in &read[&file] {
@@ -275,61 +307,64 @@ pub(super) fn imports<'a>(
 
 /// `Unused '@ts-expect-error' directive.`
 const UNUSED_DIRECTIVE: u32 = 2578;
-/// `Value refers to a value, but is being used as a type here.`
-const VALUE_AS_TYPE: u32 = 2749;
-/// `File '{0}' is not a module.`
-const NOT_A_MODULE: u32 = 2306;
-
-/// `Module has no exported member`, alone, with a suggestion, or with a default to import.
-/// What an import reports of a module that lacks what it names: no such export, alone, with a
-/// suggestion or with a default to import instead; no default export.
+/// What a name reports that is read as a type or as a namespace and is none: `'{0}' refers to a
+/// value, but is being used as a type here.`, `'{0}' only refers to a type, but is being used as a
+/// namespace here.`, `Cannot find namespace '{0}'.`, alone or with a suggestion.
+const READ_AS_ANOTHER: [u32; 4] = [2749, 2702, 2503, 2833];
+/// What a declaration reports of a module that lacks what it names, alone, with a suggestion or
+/// with a default to import instead: no such export; no default export.
 const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
-/// `Property '{0}' does not exist on type '{1}'.`, alone or with a suggestion.
-const NO_PROPERTY: [u32; 2] = [2339, 2551];
+/// What `export *` reports of a module that is one value.
+const ONE_VALUE: u32 = 2498;
+/// `Cannot augment module '{0}' because it resolves to a non-module entity.`
+const ONE_VALUE_AUGMENTED: u32 = 2671;
+/// `Import declaration conflicts with local declaration of '{0}'.`
+const CONFLICT: u32 = 2440;
 
-/// Whether `found` is one TypeScript does not report on an import that is `any`: a read of a name
-/// one of `untyped` binds, as a type, or what its declaration says the module lacks or is not. The
-/// module it reads holds only what the component exports.
+/// The name an untyped component's module has in a message, where it is read as a type or as a
+/// namespace.
+const UNTYPED: &str = "__rsvelte_untyped";
+
+/// Whether `found` is one TypeScript does not report of a module that is `any`: a read of it or
+/// of a name one of `untyped` binds, or what a declaration that names it says it lacks.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     (untyped, reported): (&[UntypedImport<'_>], bool),
     req: &CheckRequest<'_>,
 ) -> bool {
+    if found.message.contains(&format!("'{UNTYPED}'")) {
+        return true;
+    }
     let Some(span) = found.span else {
         return false;
     };
-    let read = span.text(req.text(found.file));
     let mut untyped = untyped.iter().filter(|untyped| untyped.file == found.file);
     match found.code {
-        VALUE_AS_TYPE => {
+        code if READ_AS_ANOTHER.contains(&code) => {
+            let read = span.text(req.text(found.file));
             untyped.any(|untyped| untyped.import.names.iter().any(|name| name == read))
         }
         // The directive silences an error the checker does not know of.
         UNUSED_DIRECTIVE => untyped.any(|untyped| {
             untyped.import.silenced == Some(span)
                 && !untyped.declared
-                && (reported || untyped.import.augments)
+                && !untyped.import.augments
+                && reported
         }),
-        NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
+        CONFLICT => untyped.any(|untyped| {
+            let mut names = untyped.import.names.iter();
+            names.any(|name| found.message.contains(&format!("'{name}'")))
+        }),
+        ONE_VALUE => untyped.any(|untyped| untyped.import.at == span),
         code if NOT_EXPORTED.contains(&code) => {
             // The declaration that names it: the first specifier after the name.
             let declaration = (req.imports[found.file].iter())
                 .map(|checked| &checked.import)
                 .filter(|import| import.at.start_offset >= span.end_offset)
                 .min_by_key(|import| import.at.start_offset);
-            declaration.is_some_and(|import| {
-                let mut names = import.imported.iter().chain(&import.names);
-                names.any(|name| name == read)
-                    && untyped.any(|untyped| std::ptr::eq(untyped.import, import))
-            })
+            declaration
+                .is_some_and(|import| untyped.any(|untyped| std::ptr::eq(untyped.import, import)))
         }
-        // A namespace import holds what the module exports.
-        code if NO_PROPERTY.contains(&code) => untyped.any(|untyped| {
-            let module = paths::typescript(&untyped.module);
-            (found.message).contains(&format!(
-                "does not exist on type 'typeof import(\"{module}\")'"
-            ))
-        }),
         _ => false,
     }
 }

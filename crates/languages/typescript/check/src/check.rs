@@ -117,8 +117,6 @@ pub struct Import {
     pub at: Span,
     pub specifier: String,
     pub names: Vec<String>,
-    /// The exports the import names, such as `a` of `{ a as b }`.
-    pub imported: Vec<String>,
     /// Whether it is the name of a `declare module "…"` that augments the module.
     pub augments: bool,
     /// The `@ts-ignore` or `@ts-expect-error` comment that silences the errors of its line.
@@ -170,8 +168,6 @@ pub struct FileReader {
     pub is_javascript: fn(&str) -> bool,
     /// The modules its scripts name.
     pub imports: fn(&str) -> Vec<Import>,
-    /// The names it exports but the default.
-    pub exports: fn(&str) -> Vec<String>,
 }
 
 /// An extension has one reader.

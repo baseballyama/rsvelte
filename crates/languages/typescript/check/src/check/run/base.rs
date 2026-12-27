@@ -177,7 +177,7 @@ fn resolved(
         if !held(path) {
             return Ok(None);
         }
-        let read = untyped::modules(req, session, project, paths, file, javascript)?;
+        let read = untyped::modules(req, session, project, paths, file, Some(javascript))?;
         if !read.is_empty() {
             modules.push((file, read));
         }

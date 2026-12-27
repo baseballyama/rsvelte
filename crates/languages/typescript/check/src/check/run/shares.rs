@@ -259,7 +259,8 @@ impl<'a> Shares<'a> {
         }) = self.resolve
         {
             for &file in files.iter().filter_map(|file| index.get(file)) {
-                let resolved = untyped::modules(req, session, project, paths, file, javascript)?;
+                let resolved =
+                    untyped::modules(req, session, project, paths, file, Some(javascript))?;
                 if !resolved.is_empty() {
                     modules.push((file, resolved));
                 }

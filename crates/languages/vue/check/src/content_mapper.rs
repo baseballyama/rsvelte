@@ -31,16 +31,6 @@ pub(crate) fn imports(text: &str) -> Vec<rsvelte_typescript_check::Import> {
     )
 }
 
-/// The names a component with this text exports but the default.
-pub(crate) fn exports(text: &str) -> Vec<String> {
-    parse(text).map_or_else(
-        |_| Vec::new(),
-        |component| {
-            rsvelte_typescript_check::exports(component.javascript.get_program(component.program))
-        },
-    )
-}
-
 /// The projection of the component `source`, as the check stores one, or an `any` export where an
 /// import of it is `untyped`.
 pub fn write_transform(source: &str, untyped: bool, output: &mut StructuredDataWriter) {

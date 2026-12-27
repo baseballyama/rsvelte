@@ -7,9 +7,7 @@ pub use check::{
     TypeScriptEnv, TypeScriptStandIn, TypeScriptView, placement, reported_lines, write_report,
 };
 
-mod exports;
 mod extension;
-pub use exports::exports;
 mod imports;
 pub use imports::imports;
 mod kit;

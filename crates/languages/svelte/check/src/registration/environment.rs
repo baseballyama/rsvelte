@@ -58,7 +58,6 @@ pub(super) fn package_env(
                     |component| super::view::imports(&component, text),
                 )
             },
-            exports: |text| parse(text).map_or_else(|_| Vec::new(), |it| super::view::exports(&it)),
         }],
         // svelte-check's `adjustIfNecessary` for Svelte 5, in language-tools'
         // `packages/language-server/src/plugins/typescript/features/DiagnosticsProvider.ts`.
