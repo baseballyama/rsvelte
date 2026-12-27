@@ -106,6 +106,12 @@ impl ErasedComments {
             }
     }
 
+    /// The namespaces TypeScript emits, for the erasure that then removes the rest.
+    #[must_use]
+    pub fn into_instantiation(self) -> Instantiation {
+        self.instantiation
+    }
+
     /// Notes the tail of a call's or a `new`'s arguments, whose `)` ends the expression.
     fn arguments(&mut self, arguments: &[Argument<'_>], end: u32) {
         if let Some(last) = arguments.last() {
