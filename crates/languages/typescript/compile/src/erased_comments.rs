@@ -4,14 +4,18 @@ use oxc_ast::Comment;
 use oxc_ast::ast::{
     Argument, ArrayExpression, CallExpression, ClassBody, ClassElement, CommentNewlines,
     CommentPosition, FormalParameters, FunctionBody, NewExpression, ObjectExpression, Program,
-    Statement, StaticBlock, TSAsExpression, TSClassImplements, TSSatisfiesExpression,
-    TSThisParameter, TSTypeAnnotation, TSTypeAssertion, TSTypeParameterDeclaration,
-    TSTypeParameterInstantiation,
+    Statement, StaticBlock, TSAsExpression, TSClassImplements, TSEnumDeclaration,
+    TSNamespaceDeclaration, TSSatisfiesExpression, TSThisParameter, TSTypeAnnotation,
+    TSTypeAssertion, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, Span};
 
+use crate::instantiation::Instantiation;
 use crate::strip::{is_erased_statement, is_type_only_element};
+
+mod lowered;
+pub(crate) use lowered::LoweredComments;
 
 /// The comments TypeScript's emit removes.
 ///
@@ -39,12 +43,18 @@ pub struct ErasedComments {
     static_opens: Vec<(u32, u32)>,
     /// Per argument or parameter list, the end of its last item and the start of its `)`.
     list_tails: Vec<(u32, u32)>,
+    lowered: LoweredComments,
+    /// The namespaces TypeScript emits, whose comments stay as the erasure keeps their code.
+    instantiation: Instantiation,
 }
 
 impl ErasedComments {
     #[must_use]
     pub fn new(program: &Program<'_>) -> Self {
-        let mut erased = Self::default();
+        let mut erased = Self {
+            instantiation: Instantiation::new(program),
+            ..Self::default()
+        };
         if program.directives.is_empty() {
             erased.body(&program.body);
         }
@@ -55,6 +65,7 @@ impl ErasedComments {
         erased.class_ends.sort_unstable();
         erased.static_opens.sort_unstable();
         erased.list_tails.sort_unstable();
+        erased.lowered.sort();
         erased
     }
 
@@ -74,6 +85,7 @@ impl ErasedComments {
         let at = comment.attached_to;
         within(&self.declarations, comment.span)
             || within(&self.types, comment.span)
+            || self.lowered.leaves_out(comment)
             || match comment.position {
                 CommentPosition::Leading => {
                     self.starts(at)
@@ -94,6 +106,12 @@ impl ErasedComments {
             }
     }
 
+    /// The namespaces TypeScript emits, for the erasure that then removes the rest.
+    #[must_use]
+    pub fn into_instantiation(self) -> Instantiation {
+        self.instantiation
+    }
+
     /// Notes the tail of a call's or a `new`'s arguments, whose `)` ends the expression.
     fn arguments(&mut self, arguments: &[Argument<'_>], end: u32) {
         if let Some(last) = arguments.last() {
@@ -103,9 +121,14 @@ impl ErasedComments {
 
     /// Notes a body whose header TypeScript would keep: one that starts with an erased statement.
     fn body(&mut self, statements: &[Statement<'_>]) {
-        if let Some(first) = statements.first().filter(|s| is_erased_statement(s)) {
+        if let Some(first) = statements.first().filter(|s| self.erases_statement(s)) {
             self.bodies.push(first.span().start);
         }
+    }
+
+    /// Whether TypeScript's emit removes `statement`, as the module's erasure does.
+    fn erases_statement(&self, statement: &Statement<'_>) -> bool {
+        is_erased_statement(statement) && !self.instantiation.instantiates(statement)
     }
 
     fn starts(&self, at: u32) -> bool {
@@ -153,7 +176,7 @@ fn header(comments: &[Comment], text: &str, start: u32) -> Vec<Span> {
 
 impl<'a> Visit<'a> for ErasedComments {
     fn visit_statement(&mut self, it: &Statement<'a>) {
-        if is_erased_statement(it) {
+        if self.erases_statement(it) {
             self.declarations.push(it.span());
         } else {
             walk::walk_statement(self, it);
@@ -177,6 +200,16 @@ impl<'a> Visit<'a> for ErasedComments {
             self.opens.push(it.span.start + 1);
         }
         walk::walk_function_body(self, it);
+    }
+
+    fn visit_ts_enum_declaration(&mut self, it: &TSEnumDeclaration<'a>) {
+        self.lowered.enum_declaration(it);
+        walk::walk_ts_enum_declaration(self, it);
+    }
+
+    fn visit_ts_namespace_declaration(&mut self, it: &TSNamespaceDeclaration<'a>) {
+        self.lowered.namespace_declaration(it);
+        walk::walk_ts_namespace_declaration(self, it);
     }
 
     fn visit_class_body(&mut self, it: &ClassBody<'a>) {

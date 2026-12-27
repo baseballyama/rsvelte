@@ -30978,6 +30978,10 @@ Rule: "svelte/consistent-selector-style"
 === 49 pattern/module-duplicate-export-after-erasure.svelte.ts	lint.txt
 3:14 3:15 no-redeclare "'a' is already defined."
 
+=== 119 pattern/module-enum-namespace-comments.svelte.ts	lint.txt
+11:6 11:12 no-redeclare "'Merged' is already defined."
+28:11 28:16 no-unused-vars "'Types' is defined but never used."
+
 === 89 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	lint.txt
 1:1 - - "Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'."
 

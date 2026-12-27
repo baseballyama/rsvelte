@@ -166,21 +166,23 @@ impl std::fmt::Debug for ModuleErasure<'_> {
 }
 
 impl<'a> ModuleErasure<'a> {
+    /// An erasure of the module `instantiation` was decided on before anything went, since an
+    /// export list in a namespace is resolved against the declarations around it.
     #[must_use]
-    pub fn new(allocator: &'a Allocator) -> Self {
+    pub const fn new(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
         Self {
             allocator,
-            instantiation: Instantiation::default(),
+            instantiation,
             erased: None,
         }
     }
 
     /// An erasure that records the spans of what the emit removes.
     #[must_use]
-    pub fn recording(allocator: &'a Allocator) -> Self {
+    pub const fn recording(allocator: &'a Allocator, instantiation: Instantiation) -> Self {
         Self {
             allocator,
-            instantiation: Instantiation::default(),
+            instantiation,
             erased: Some(Vec::new()),
         }
     }
@@ -228,10 +230,7 @@ impl<'a> ModuleErasure<'a> {
 }
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
-    /// Which namespaces are emitted is decided before anything goes, since an export list in one
-    /// is resolved against the declarations around it.
     fn visit_program(&mut self, it: &mut Program<'a>) {
-        self.instantiation = Instantiation::new(it);
         walk_mut::walk_program(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }

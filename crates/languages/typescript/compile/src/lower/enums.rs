@@ -26,6 +26,7 @@ impl<'a> Lowering<'a> {
         let scope = declaration.body.scope_id();
         // An enum has no locals for TypeScript to rename its parameter after.
         let parameter = name;
+        let body_span = declaration.body.span;
         self.declare_object(name, at, declared, out);
         self.containers.push(Container {
             parameter,
@@ -35,7 +36,7 @@ impl<'a> Lowering<'a> {
         let members = declaration.body.members.take_in(&self.b);
         let statements = self.enum_members(members, scope, parameter);
         self.containers.pop();
-        let body = FunctionBody::boxed(SPAN, [], statements, &self.b);
+        let body = FunctionBody::boxed(body_span, [], statements, &self.b);
         out.push(self.call_with_object(name, parameter, at, (body, scope)));
     }
 
