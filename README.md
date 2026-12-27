@@ -8,10 +8,23 @@ only what it needs, one file per thread.
 
 All three lint [`shadcn-svelte`](https://github.com/huntabyte/shadcn-svelte). ESLint uses one thread by default.
 
-![Type check with `svelte-check --tsgo`, `rsvelte typecheck` with TypeScript 7 and `rsvelte typecheck` with `tsrs`, on a large open-source Svelte project: 9.1 s, 3.1 s and 2.0 s](.github/assets/typecheck.gif)
+![Format check of 1,681 components with the same options: `prettier` 12.04 s; `oxfmt` 60 ms; `tidy` 20 ms; `rsvelte format` 49 ms](.github/assets/format.gif)
 
-All three type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
+All four check the Svelte files of `shadcn-svelte`. [`tidy`](https://github.com/lukeed/tidy) is the fastest here. The npm command of rsvelte starts
+Node first: its binary alone takes 15 ms.
+
+![Type check with `svelte-check` and `rsvelte typecheck`, first both on TypeScript 7, then both on `tsrs`: 9.1 s and 3.1 s, then 8.3 s and 2.0 s](.github/assets/typecheck.gif)
+
+All four type check [`flowbite-svelte`](https://github.com/themesberg/flowbite-svelte). The time of `svelte-check` includes about 0.6 s
 to generate SvelteKit's types, which `rsvelte typecheck` reads as they are.
+
+![Compile 1,678 components with `svelte/compiler` and `@rsvelte/rsvelte/compiler`: 6.05 s and 1.02 s](.github/assets/compile.gif)
+
+One script calls the `compile` of each package for every component of `shadcn-svelte`, once for the browser and once for the server.
+
+![Build with Vite, first with `svelte/compiler`, then with `@rsvelte/rsvelte/compiler`: 4.90 s and 1.84 s](.github/assets/build.gif)
+
+Vite builds an app of 697 components of `shadcn-svelte`: those that need neither SvelteKit nor a package in legacy mode.
 
 Each command ran alone, and the videos play them in real time. The memory is the peak of all the processes that a command starts.
 
