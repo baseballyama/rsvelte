@@ -40,7 +40,7 @@ export function cargoInvocation(
 	};
 }
 
-/** A build whose cargo settings differ misses some 20,000 functions; a matching one, under 4,000. */
+/** A build whose cargo settings differ misses some 20,000 functions; a matching one, under 5,000. */
 const MISSING_LIMIT = 10_000;
 
 /** format, lint and typecheck exit with 1 or 2 for what they find in the corpus. */
@@ -52,6 +52,13 @@ const COUNT_FLOOR = 1e9;
 /** The "no profile data" warnings in a profile-use build's output. */
 export function missingProfiles(output: string): number {
 	return output.match(/no profile data available for function/g)?.length ?? 0;
+}
+
+/** A build's output without the warnings that `missingProfiles` counts, which would bury every other line. */
+export function withoutMissingProfiles(output: string): string {
+	return output
+		.replace(/^.*no profile data available for function.*\n\n?/gm, '')
+		.replace(/^.*warning.* generated \d+ warnings?.*\n/gm, '');
 }
 
 /** Runs a command and returns its stdout; an exit status above `accepted` is a failure. */
@@ -83,7 +90,7 @@ function cargo(which: Build, target: string, rustflags: string): string {
 		encoding: 'utf8',
 		maxBuffer: 1 << 30,
 	});
-	process.stderr.write(result.stderr);
+	process.stderr.write(withoutMissingProfiles(result.stderr));
 	if (result.status !== 0) throw new Error(`cargo build of the ${which} failed`);
 	return result.stderr;
 }
