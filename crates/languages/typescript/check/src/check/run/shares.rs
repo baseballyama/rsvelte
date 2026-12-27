@@ -2,7 +2,7 @@
 //! checker's API checks with one thread, so only more processes check in parallel, and each one
 //! builds the whole program again.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -25,9 +25,16 @@ pub(super) struct Checked {
     pub(super) modules: Modules,
 }
 
-/// The documents whose imports the processes resolve, at their paths, and which of those paths
-/// are JavaScript, whose imports cannot be untyped.
-pub(super) type Resolve<'r> = Option<(&'r CheckRequest<'r>, &'r [PathBuf], &'r HashSet<PathBuf>)>;
+/// The documents whose imports the processes resolve.
+#[derive(Clone, Copy)]
+pub(super) struct Resolving<'r> {
+    pub(super) req: &'r CheckRequest<'r>,
+    pub(super) paths: &'r [PathBuf],
+    /// The documents by path, of which the files checked are some.
+    pub(super) index: &'r HashMap<&'r Path, usize>,
+    /// The paths of the JavaScript ones, whose imports cannot be untyped.
+    pub(super) javascript: &'r HashSet<PathBuf>,
+}
 
 /// The checker processes a check may add to its own session, and when to start them.
 pub(super) struct Helpers {
@@ -76,7 +83,7 @@ pub(super) fn check_shares(
     (config, opened): (&Path, Option<(Project, Duration)>),
     layer: &Layer,
     files: &[&Path],
-    resolve: Resolve<'_>,
+    resolve: Option<Resolving<'_>>,
 ) -> Result<(Checked, Vec<Idle>), String> {
     let shares = Shares::new(files, helpers.most, resolve);
     let idle = &Mutex::new(std::mem::take(&mut helpers.idle));
@@ -161,11 +168,11 @@ struct Shares<'a> {
     /// The processes that take shares.
     processes: AtomicUsize,
     taken: Mutex<usize>,
-    resolve: Resolve<'a>,
+    resolve: Option<Resolving<'a>>,
 }
 
 impl<'a> Shares<'a> {
-    const fn new(files: &'a [&'a Path], processes: usize, resolve: Resolve<'a>) -> Self {
+    const fn new(files: &'a [&'a Path], processes: usize, resolve: Option<Resolving<'a>>) -> Self {
         Self {
             files,
             processes: AtomicUsize::new(processes),
@@ -237,16 +244,23 @@ impl<'a> Shares<'a> {
         found: &mut Found,
         modules: &mut Modules,
     ) -> Result<(), String> {
-        let files = &self.files[share.clone()];
+        let files = &self.files[share];
         found.extend(session.diagnostics(project, DiagnosticKind::Semantic, Some(files))?);
         // As `tsc` and the language service, which add them to the semantic findings.
         if project.emit_declarations {
             let kind = DiagnosticKind::Declaration;
             found.extend(session.diagnostics(project, kind, Some(files))?);
         }
-        if let Some((req, paths, javascript)) = self.resolve {
-            for file in share {
-                let resolved = untyped::modules(req, session, project, paths, file, javascript)?;
+        if let Some(Resolving {
+            req,
+            paths,
+            index,
+            javascript,
+        }) = self.resolve
+        {
+            for &file in files.iter().filter_map(|file| index.get(file)) {
+                let resolved =
+                    untyped::modules(req, session, project, paths, file, Some(javascript))?;
                 if !resolved.is_empty() {
                     modules.push((file, resolved));
                 }
