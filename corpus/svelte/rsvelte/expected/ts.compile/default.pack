@@ -356,6 +356,23 @@ export function raise() {
     state.level = Level.High;
 }
 
+=== 235 pattern/adversarial/typescript/ts-module-comments-the-emit-drops.svelte.ts	js
+export function read(value, other) {
+    // kept
+    return [value, other];
+}
+export class Store {
+    // open of a class
+    size = 1;
+    then(next) {
+        return next;
+    }
+}
+export const options = {
+    size: 1,
+};
+read(1, 2);
+
 === 124 pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	js
 function logged(value, context) {
     return value;

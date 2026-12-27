@@ -189,8 +189,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0
       '@rsvelte/cli':
-        specifier: 0.10.0
-        version: 0.10.0(tsrs@7.1.0)
+        specifier: 0.12.0
+        version: 0.12.0(tsrs@7.1.0)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1861,35 +1861,35 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@rsvelte/cli-darwin-arm64@0.10.0':
-    resolution: {integrity: sha512-oxj5fhoC+R+X4EEJXflSwIK80QffvKMkHcTHbiF1xxlVSot8CAh4q0iRxZpQjpOMdsa82pDdoanTa9tvmJJPmw==}
+  '@rsvelte/cli-darwin-arm64@0.12.0':
+    resolution: {integrity: sha512-Dfnxwk+o9XTXPXxkXj1zUOCt6E7Ssqms/pNdiXvjBDOnuDSKlCsYhghPd9dzMRBot43GpcEYubUcB3gStZ7Oyw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@rsvelte/cli-darwin-x64@0.10.0':
-    resolution: {integrity: sha512-x188vF/Y/FLCvEIk9K9r2RaQk4g4MAOc7tkUsONo/XoBey5keaT8dzyHYlhfD0Z1KOf98m/IwpgQ0JxNIW8XzA==}
+  '@rsvelte/cli-darwin-x64@0.12.0':
+    resolution: {integrity: sha512-2xCcXEHjZK1w3HD2i33x4mW9t8Um/YjzRIhlI3wZsW/1w7nCHdiGLeXogFR1BtreJocf7D7anA4PKxIJ6FDjwA==}
     cpu: [x64]
     os: [darwin]
 
-  '@rsvelte/cli-linux-arm64-gnu@0.10.0':
-    resolution: {integrity: sha512-HESnd4ZdhwRFXBmDgxNbFN4vgGBnsBs1qf6pDirRB8hWYvxSrAgkspVv4si9U7vUroEJhu53oK/QmyB0c9QJ4Q==}
+  '@rsvelte/cli-linux-arm64-gnu@0.12.0':
+    resolution: {integrity: sha512-GLED8hOr4/2Od8abRpUzrVNAfzT1tNt8elqWtC7RdnM0bS02Gyu3dTaRmInmyw3730dp4SRih4E41nAKVeA9jg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/cli-linux-x64-gnu@0.10.0':
-    resolution: {integrity: sha512-lT9X2BMFp800xMdYzw4MAvhAoH1om8R8Q5km2/wevlxWticZY8p+J1D3pBHSVhBG6hwxKAtFllkv+uqRss6aOQ==}
+  '@rsvelte/cli-linux-x64-gnu@0.12.0':
+    resolution: {integrity: sha512-cNM/eSjIIPJW+mE7hlUwZlgcZAYxX5gg2z+2TLJvD0EKfB4J/KSgEGnw5HerYVatd1r9A6C8NECIIu2LdGG+Ww==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/cli-win32-x64-msvc@0.10.0':
-    resolution: {integrity: sha512-93YAjGJk81fS0qYsjtlbncMUQu7P7VSC6MfL2+Xs4LB5aChBwgrOkhtQvFah1Ca1CBUY9raUWdJvQ6/v2sRvVA==}
+  '@rsvelte/cli-win32-x64-msvc@0.12.0':
+    resolution: {integrity: sha512-lvo+X3xcJZDa78g+zM106FdqrQdQcPu09p16xUHtuYU9ipriTHYfdzfWbIwyzd8Paqc2DnIjPtn4+Heh91MoeQ==}
     cpu: [x64]
     os: [win32]
 
-  '@rsvelte/cli@0.10.0':
-    resolution: {integrity: sha512-H9oKXOfML4suNG+jMrQj6Fvo63+5fwTJK62JJecrub7VLCctkz6np3EKGfR63DVApU/bSY4P0enJnGd+rM7fKw==}
+  '@rsvelte/cli@0.12.0':
+    resolution: {integrity: sha512-qn4O8zYVLpJh4M9lEHDGgGIZtXmsV+W3SeXDFUwc09WLAAZ3JeWVXsvzVddDpDhTDxYpjeSKzehthK/tYd2RkQ==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
@@ -7216,28 +7216,28 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@rsvelte/cli-darwin-arm64@0.10.0':
+  '@rsvelte/cli-darwin-arm64@0.12.0':
     optional: true
 
-  '@rsvelte/cli-darwin-x64@0.10.0':
+  '@rsvelte/cli-darwin-x64@0.12.0':
     optional: true
 
-  '@rsvelte/cli-linux-arm64-gnu@0.10.0':
+  '@rsvelte/cli-linux-arm64-gnu@0.12.0':
     optional: true
 
-  '@rsvelte/cli-linux-x64-gnu@0.10.0':
+  '@rsvelte/cli-linux-x64-gnu@0.12.0':
     optional: true
 
-  '@rsvelte/cli-win32-x64-msvc@0.10.0':
+  '@rsvelte/cli-win32-x64-msvc@0.12.0':
     optional: true
 
-  '@rsvelte/cli@0.10.0(tsrs@7.1.0)':
+  '@rsvelte/cli@0.12.0(tsrs@7.1.0)':
     optionalDependencies:
-      '@rsvelte/cli-darwin-arm64': 0.10.0
-      '@rsvelte/cli-darwin-x64': 0.10.0
-      '@rsvelte/cli-linux-arm64-gnu': 0.10.0
-      '@rsvelte/cli-linux-x64-gnu': 0.10.0
-      '@rsvelte/cli-win32-x64-msvc': 0.10.0
+      '@rsvelte/cli-darwin-arm64': 0.12.0
+      '@rsvelte/cli-darwin-x64': 0.12.0
+      '@rsvelte/cli-linux-arm64-gnu': 0.12.0
+      '@rsvelte/cli-linux-x64-gnu': 0.12.0
+      '@rsvelte/cli-win32-x64-msvc': 0.12.0
       tsrs: 7.1.0
 
   '@rsvelte/rsvelte-darwin-arm64@0.12.0':
