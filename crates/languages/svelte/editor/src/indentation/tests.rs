@@ -43,3 +43,10 @@ fn only_the_lines_an_insertion_starts_are_indented() {
         "\timport a from 'a';\n"
     );
 }
+
+#[test]
+fn a_components_lines_are_indented_as_its_first_indented_line() {
+    assert_eq!(of_lines("<ul>\n  \n  <li>\n    a\n  </li>\n</ul>\n"), "  ");
+    assert_eq!(of_lines("<ul>\n\t<li />\n</ul>\n"), "\t");
+    assert_eq!(of_lines("<p>a</p>\n"), "\t");
+}
