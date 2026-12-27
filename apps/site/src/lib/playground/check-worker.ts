@@ -4,6 +4,7 @@
 import declarations from '#generated/declarations.json';
 import type { Problem } from './problems.ts';
 import type { ProjectFile } from './project.ts';
+import { retrying } from './retry.ts';
 
 export type Request = {
 	/** The files that parse. */
@@ -19,6 +20,9 @@ export type Response =
 
 // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a worker's has no origin
 const send = (response: Response) => self.postMessage(response);
+
+// The packages fetch their WebAssembly with the global function.
+self.fetch = retrying(self.fetch);
 
 async function report(kind: Kind, run: () => Promise<Record<string, Problem[]>>) {
 	const start = performance.now();
