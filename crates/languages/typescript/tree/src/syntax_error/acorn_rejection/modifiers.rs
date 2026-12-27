@@ -52,10 +52,11 @@ impl<'t> Heads<'t> {
 pub(super) const fn rules(reader: TypeScriptReader) -> &'static [&'static str] {
     match reader {
         // The order and the pairs oxc checks; acorn-typescript checks fewer.
-        TypeScriptReader::AcornTypescript => &["1029", "1243"],
+        TypeScriptReader::AcornTypescript => &["1029", "1090", "1243", "1275", "18019"],
         // tsc's checker raises these, and its emit drops the TypeScript modifiers they are about.
         TypeScriptReader::Erasing => &[
-            "1024", "1028", "1029", "1030", "1090", "1243", "1248", "1274", "18010", "18019",
+            "1024", "1028", "1029", "1030", "1031", "1090", "1243", "1248", "1274", "18010",
+            "18019",
         ],
     }
 }
@@ -91,14 +92,31 @@ pub(super) fn accepted(
             // `readonly` without a type.
             let constant = words.contains(&Kind::Readonly) && !head.typed;
             let ambient_value = head.initialized && words.contains(&Kind::Declare) && !constant;
-            head.of != Of::Parameter && !ambient_value && acorn_typescript(&words, head.of)
+            match head.of {
+                // acorn reads a function's parameter without modifiers.
+                Of::Parameter => false,
+                Of::MethodParameter | Of::ConstructorParameter => {
+                    acorn_typescript(&words, head.of, is_parameter_modifier)
+                }
+                _ => !ambient_value && acorn_typescript(&words, head.of, is_member_modifier),
+            }
         }
         TypeScriptReader::Erasing => {
+            // TypeScript's emit makes a constructor's parameter with a modifier of its own a
+            // property, without any of its modifiers.
+            if head.of == Of::ConstructorParameter
+                && words.iter().any(|kind| is_parameter_modifier(*kind))
+            {
+                return true;
+            }
             words.retain(|kind| !is_typescript(*kind));
-            let words = match head.of {
-                Of::Parameter => return words.is_empty(),
-                _ => words.strip_prefix(&[Kind::Static]).unwrap_or(&words),
-            };
+            if matches!(
+                head.of,
+                Of::Parameter | Of::MethodParameter | Of::ConstructorParameter
+            ) {
+                return words.is_empty();
+            }
+            let words = words.strip_prefix(&[Kind::Static]).unwrap_or(&words);
             is_javascript_head(words, head.of)
         }
     }
@@ -129,16 +147,17 @@ const fn is_javascript_head(words: &[Kind], of: Of) -> bool {
             words,
             [] | [Kind::Async | Kind::Star | Kind::Get | Kind::Set] | [Kind::Async, Kind::Star]
         ),
-        Of::Field | Of::Parameter => words.is_empty(),
+        Of::Field | Of::Parameter | Of::MethodParameter | Of::ConstructorParameter => {
+            words.is_empty()
+        }
     }
 }
 
-/// Whether acorn-typescript's `parseClassElement` reads `words` before a class member's name: its
-/// `tsParseModifiers`, which checks its own order and pairs, then acorn's own words.
-fn acorn_typescript(words: &[Kind], of: Of) -> bool {
-    let read = words
-        .iter()
-        .take_while(|kind| is_acorn_typescript_modifier(**kind));
+/// Whether acorn-typescript reads `words` before a class member's name or a method parameter's
+/// pattern: its `tsParseModifiers` with the modifiers `is_modifier` allows, which checks its own
+/// order and pairs, then acorn's own words.
+fn acorn_typescript(words: &[Kind], of: Of, is_modifier: fn(Kind) -> bool) -> bool {
+    let read = words.iter().take_while(|kind| is_modifier(**kind));
     let mut seen: Vec<Kind> = Vec::new();
     for &kind in read {
         if seen.contains(&kind) || violates(kind, &seen) {
@@ -149,8 +168,16 @@ fn acorn_typescript(words: &[Kind], of: Of) -> bool {
     is_javascript_head(&words[seen.len()..], of)
 }
 
+/// The modifiers `parseAssignableListItem` asks `tsParseModifiers` for.
+const fn is_parameter_modifier(kind: Kind) -> bool {
+    matches!(
+        kind,
+        Kind::Public | Kind::Private | Kind::Protected | Kind::Override | Kind::Readonly
+    )
+}
+
 /// The modifiers `parseClassElement` asks `tsParseModifiers` for.
-const fn is_acorn_typescript_modifier(kind: Kind) -> bool {
+const fn is_member_modifier(kind: Kind) -> bool {
     matches!(
         kind,
         Kind::Declare

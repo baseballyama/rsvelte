@@ -25,6 +25,9 @@ pub struct Locator {
     pub(super) walked: bool,
     /// For [`Find::Heads`], every head of the tree.
     pub(super) heads: Vec<Head>,
+    /// For [`Find::Heads`], the parameter list of the method the walk last entered, and whether
+    /// the method is a constructor.
+    method_parameters: (oxc_span::Span, bool),
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -44,6 +47,10 @@ pub(crate) enum Of {
     Method,
     Field,
     Parameter,
+    /// A parameter of a class or object method, whose modifiers acorn-typescript reads.
+    MethodParameter,
+    /// A parameter of a constructor, which TypeScript's emit makes a property with a modifier.
+    ConstructorParameter,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -134,6 +141,7 @@ impl Locator {
             parameters_checked: None,
             walked: false,
             heads: Vec::new(),
+            method_parameters: (oxc_span::Span::new(0, 0), false),
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -208,7 +216,27 @@ impl Locator {
     }
 
     fn enter_head(&mut self, kind: AstKind<'_>) {
-        self.heads.extend(head(kind));
+        match kind {
+            AstKind::MethodDefinition(it) => {
+                let constructor = it.kind == oxc_ast::ast::MethodDefinitionKind::Constructor;
+                self.method_parameters = (it.value.params.span, constructor);
+            }
+            AstKind::ObjectMethodProperty(it) => {
+                self.method_parameters = (it.value.params.span, false);
+            }
+            _ => {}
+        }
+        let (parameters, constructor) = self.method_parameters;
+        self.heads.extend(head(kind).map(|mut head| {
+            if head.of == Of::Parameter && parameters.contains_inclusive(head.span) {
+                head.of = if constructor {
+                    Of::ConstructorParameter
+                } else {
+                    Of::MethodParameter
+                };
+            }
+            head
+        }));
     }
 
     fn enter_home(&mut self, kind: AstKind<'_>) {

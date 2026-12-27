@@ -28,6 +28,13 @@ fn acorn_typescript_reads_the_modifiers_in_the_orders_it_allows() {
         "declare accessor x: number;",
         "declare accessor readonly x = 1;",
         "accessor declare readonly x = 1;",
+        // acorn-typescript reads `accessor` before a method, and a private field's initializer.
+        "accessor m() {}",
+        "accessor static m() {}",
+        "declare #x = 1;",
+        // acorn-typescript reads the modifiers of any class method's parameter.
+        "m(public x) {}",
+        "set s(private readonly v) {}",
     ] {
         let text = format!("abstract class C {{ {member} }}");
         assert!(
@@ -53,6 +60,8 @@ fn acorn_typescript_rejects_the_modifiers_in_the_orders_it_does_not_allow() {
         "public declare accessor x = 1;",
         "static declare accessor x = 1;",
         "declare accessor readonly x: number = 1;",
+        "m(static x) {}",
+        "m(readonly public x) {}",
     ] {
         let text = format!("abstract class C extends B {{ {member} }}");
         assert!(
@@ -74,6 +83,10 @@ fn an_erasure_removes_the_typescript_modifiers_before_acorn_reads_the_rest() {
         "public public m() {}",
         "readonly m() {}",
         "constructor(readonly public x: number) { super(); }",
+        // TypeScript's emit drops every modifier of a parameter and `declare` from a method.
+        "constructor(public static x: number) { super(); }",
+        "m(declare x) {}",
+        "declare m() {}",
     ] {
         let text = format!("class C extends B {{ {member} }}");
         assert!(!rejects(TypeScriptReader::Erasing, &text), "{text:?}");
@@ -100,4 +113,42 @@ fn a_part_with_many_modifier_errors_is_walked_once() {
     let members = (0..20_000).map(|i| format!("static public m{i}() {{}}"));
     let text = format!("class C {{ {} }}", members.collect::<String>());
     assert!(!rejects(TypeScriptReader::Erasing, &text));
+}
+
+#[test]
+fn acorn_reads_no_modifier_on_a_function_s_parameter() {
+    // Svelte 5.63.0 rejects each in a component.
+    for text in ["function f(public x) {}", "const f = (public x) => 1;"] {
+        assert!(rejects(TypeScriptReader::AcornTypescript, text), "{text:?}");
+    }
+}
+
+#[test]
+fn an_erasure_keeps_an_abstract_method_s_body() {
+    // TypeScript 6.0.3's emit keeps the method without `abstract`.
+    let text = "abstract class C { abstract m() {} }";
+    assert!(!rejects(TypeScriptReader::Erasing, text));
+}
+
+#[test]
+fn acorn_typescript_reads_the_modifiers_of_an_object_method_s_parameter() {
+    // Svelte 5.63.0 compiles each in a component.
+    for text in [
+        "const o = { m(public x) {} };",
+        "const o = { set s(public v) {} };",
+    ] {
+        assert!(
+            !rejects(TypeScriptReader::AcornTypescript, text),
+            "{text:?}"
+        );
+    }
+}
+
+#[test]
+fn an_erasure_leaves_javascript_s_words_on_a_parameter_that_is_no_property() {
+    // TypeScript 6.0.3's emit keeps `static`, which svelte 5.63.0's `compileModule` rejects.
+    for member in ["m(static x) {}", "constructor(static x) {}"] {
+        let text = format!("class C {{ {member} }}");
+        assert!(rejects(TypeScriptReader::Erasing, &text), "{text:?}");
+    }
 }
