@@ -152,3 +152,45 @@ fn an_erasure_leaves_javascript_s_words_on_a_parameter_that_is_no_property() {
         assert!(rejects(TypeScriptReader::Erasing, &text), "{text:?}");
     }
 }
+
+#[test]
+fn acorn_reads_no_modifier_on_a_function_s_parameter_inside_a_method_s_parameters() {
+    // Svelte 5.63.0 rejects each in a component.
+    for text in [
+        "class C { m(x = (public y) => 1) {} }",
+        "class C { m(x = function (public y) {}) {} }",
+        "class C { constructor(x = (readonly y) => 1) {} }",
+        "class C { m(x: (public y: number) => void) {} }",
+        "const o = { m(x = (public y) => y) {} };",
+    ] {
+        assert!(rejects(TypeScriptReader::AcornTypescript, text), "{text:?}");
+    }
+}
+
+#[test]
+fn a_method_s_parameter_after_a_function_in_its_parameters_keeps_its_modifiers() {
+    // Svelte 5.63.0 compiles each in a component.
+    for text in [
+        "class C { m(a = (y) => 1, public z) {} }",
+        "class C { m(a = function (y) {}, readonly z) {} }",
+        "class C { constructor(a = (y) => 1, public z) {} }",
+    ] {
+        assert!(
+            !rejects(TypeScriptReader::AcornTypescript, text),
+            "{text:?}"
+        );
+    }
+}
+
+#[test]
+fn an_erasure_drops_every_modifier_of_a_parameter_with_typescript_s() {
+    // TypeScript 6.0.3's emit writes each parameter as its bare name.
+    for text in [
+        "class C { m(public static x) {} }",
+        "function f(public static x) {}",
+        "const f = (public static x) => x;",
+        "const o = { m(public async x) {} };",
+    ] {
+        assert!(!rejects(TypeScriptReader::Erasing, text), "{text:?}");
+    }
+}

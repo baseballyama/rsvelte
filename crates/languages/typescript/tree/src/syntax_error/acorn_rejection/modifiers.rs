@@ -102,18 +102,16 @@ pub(super) fn accepted(
             }
         }
         TypeScriptReader::Erasing => {
-            // TypeScript's emit makes a constructor's parameter with a modifier of its own a
-            // property, without any of its modifiers.
-            if head.of == Of::ConstructorParameter
-                && words.iter().any(|kind| is_parameter_modifier(*kind))
-            {
+            let parameter = matches!(
+                head.of,
+                Of::Parameter | Of::MethodParameter | Of::ConstructorParameter
+            );
+            // TypeScript's emit drops every modifier of a parameter with a modifier of its own.
+            if parameter && words.iter().any(|kind| is_parameter_modifier(*kind)) {
                 return true;
             }
             words.retain(|kind| !is_typescript(*kind));
-            if matches!(
-                head.of,
-                Of::Parameter | Of::MethodParameter | Of::ConstructorParameter
-            ) {
+            if parameter {
                 return words.is_empty();
             }
             let words = words.strip_prefix(&[Kind::Static]).unwrap_or(&words);
