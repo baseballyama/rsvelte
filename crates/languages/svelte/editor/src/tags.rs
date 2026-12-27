@@ -1,6 +1,7 @@
 //! What an editor offers and shows of Svelte's own syntax, as the official Svelte language server's
 //! Svelte part does: the blocks, the tags, the event modifiers and a component's documentation.
 
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_kernel::source::tokens::Token;
 use rsvelte_svelte_syntax::syntax_tree::{
@@ -396,6 +397,32 @@ fn component_documentation(component: &Component, text: &str, offset: u32) -> Op
                 .to_owned(),
         )),
         suggest_again: false,
+    })
+}
+
+/// Whether `offset` of `text` is in the start tag of an element of `component` where an
+/// attribute's name goes, past the tag's own and in no attribute.
+#[must_use]
+pub fn between_attributes(component: &Component, text: &str, offset: u32) -> bool {
+    let Some(before) = text.get(..offset as usize) else {
+        return false;
+    };
+    // A start tag left open ends before the whitespace after it.
+    let read = before.trim_end_matches(is_ecmascript_whitespace).len() as u32;
+    component.nodes.iter().any(|node| match node {
+        TemplateNode::Element {
+            name,
+            start_tag,
+            attributes,
+            ..
+        } => {
+            name.end_offset < offset
+                && (name.end_offset..=start_tag.end_offset).contains(&read)
+                && !(component.attributes(*attributes).iter()).any(|attribute| {
+                    attribute.span.start_offset < offset && offset < attribute.span.end_offset
+                })
+        }
+        _ => false,
     })
 }
 

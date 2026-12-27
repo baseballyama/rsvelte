@@ -248,6 +248,8 @@ pub(crate) enum Node {
         comments: Span,
         value: NodeIdentifier,
     },
+    /// The whitespace in a component's start tag where a prop goes, for an editor.
+    Gap(Span),
     Parenthesized(NodeIdentifier),
     /// The target of `target = value as T`, which svelte2tsx writes for a one-way binding to
     /// `target as T`: the assertion follows the value.
@@ -427,6 +429,8 @@ impl SyntaxTree {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Spelling {
     AsWritten,
+    /// As written, for an editor, which completes the name.
+    Typed,
     Lowercase,
     /// `on:` before the event's name, where svelte-check reports a finding on the name.
     Event,

@@ -7,6 +7,7 @@ use rsvelte_svelte_syntax::syntax_tree::{Attribute, AttributeKind, AttributeValu
 use rsvelte_typescript_semantic::number::string_to_number;
 
 use super::super::{Builder, Node, NodeIdentifier, SourceExpression};
+use super::{Host, Kind};
 use crate::syntax_tree::Spelling;
 
 /// svelte2tsx's `numberOnlyAttributes`: an element's static value for one of these is a number.
@@ -137,9 +138,9 @@ impl Builder<'_> {
         &mut self,
         attribute: &Attribute,
         intrinsic: bool,
-        custom_element: bool,
-        closes_at: Option<u32>,
+        host: &Host,
     ) -> NodeIdentifier {
+        let custom_element = matches!(host.kind, Kind::Element { custom: true });
         let parts = match attribute.value {
             AttributeValue::True => &[][..],
             AttributeValue::Parts(range) => self.component.parts(range),
@@ -170,6 +171,12 @@ impl Builder<'_> {
                     .any(|part| matches!(part, Part::Expression { .. }));
                 let start = self.scratch.len();
                 self.scratch.reserve(parts.len());
+                // `""`, where a person types the value next.
+                if self.editor && parts.is_empty() {
+                    let at = attribute.span.end_offset - 1;
+                    self.scratch
+                        .push(self.tree.push(Node::Text(Span::new(at, at))));
+                }
                 for part in parts {
                     let value = match *part {
                         Part::Text(span) => self.tree.push(Node::Text(span)),
@@ -207,8 +214,9 @@ impl Builder<'_> {
             _ if attribute.shorthand => Node::Shorthand(value),
             _ => Node::Property {
                 name: attribute.name,
-                spelling: if intrinsic
-                    && lowercased(attribute.name.text(self.source), custom_element)
+                spelling: if self.editor && host.is_component() {
+                    Spelling::Typed
+                } else if intrinsic && lowercased(attribute.name.text(self.source), custom_element)
                 {
                     Spelling::Lowercase
                 } else {
@@ -218,7 +226,7 @@ impl Builder<'_> {
                 end: match attribute.value {
                     // svelte-check ends a finding on a name without a value one character early
                     // where the start tag's `>` follows it.
-                    AttributeValue::True => (closes_at == Some(attribute.name.end_offset))
+                    AttributeValue::True => (host.closes_at == Some(attribute.name.end_offset))
                         .then(|| attribute.name.end_offset - 1),
                     AttributeValue::Parts(_) => Some(attribute.name.end_offset),
                 },

@@ -48,6 +48,10 @@ impl Printer<'_> {
         } else {
             &['"', '\\', '\n', '\r']
         };
+        if span.is_empty() {
+            self.output.atom("", span);
+            return;
+        }
         let text = span.text(self.source);
         if !text.contains(special) {
             self.output.copy(self.source, span);

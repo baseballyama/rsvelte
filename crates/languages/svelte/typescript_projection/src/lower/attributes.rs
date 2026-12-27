@@ -1,5 +1,6 @@
 //! The attributes and directives of one element, a component or a slot, before its call.
 
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{Attribute, AttributeKind, AttributeValue, Part, Range};
 
@@ -29,7 +30,7 @@ pub(super) struct Host {
 
 impl Host {
     /// svelte2tsx's `InlineComponent`; every other tag, a `<slot>` too, is its `Element`.
-    const fn is_component(&self) -> bool {
+    pub(super) const fn is_component(&self) -> bool {
         matches!(self.kind, Kind::Component)
     }
 
@@ -116,6 +117,7 @@ impl Builder<'_> {
         let mut after = host.name.end_offset;
         for attribute in self.component.attributes(attributes) {
             let previous = std::mem::replace(&mut after, attribute.span.end_offset);
+            self.gap(host, previous);
             match attribute.kind {
                 AttributeKind::Bind => {
                     directives.bindable.extend(self.bindable(host, attribute));
@@ -167,12 +169,7 @@ impl Builder<'_> {
                 // An attribute, or a `let:` that fills no slot, which svelte2tsx's `handleLet`
                 // writes as one.
                 _ => {
-                    let mut property = self.attribute(
-                        attribute,
-                        plain,
-                        matches!(host.kind, Kind::Element { custom: true }),
-                        host.closes_at,
-                    );
+                    let mut property = self.attribute(attribute, plain, host);
                     if let Some(wrapper) = self.wrapper(host, attribute) {
                         let properties = self.tree.list(&[property]);
                         let object = self.tree.push(Node::Object { properties });
@@ -191,7 +188,21 @@ impl Builder<'_> {
                 }
             }
         }
+        self.gap(host, after);
         Ok(bindings)
+    }
+
+    /// The whitespace from `after` on, where a component's next prop is typed.
+    fn gap(&mut self, host: &Host, after: u32) {
+        if !self.editor || !host.is_component() {
+            return;
+        }
+        let rest = &self.source[after as usize..];
+        let len = rest.len() - rest.trim_start_matches(is_ecmascript_whitespace).len();
+        if len != 0 {
+            let gap = Span::new(after, after + len as u32);
+            self.scratch.push(self.tree.push(Node::Gap(gap)));
+        }
     }
 }
 
