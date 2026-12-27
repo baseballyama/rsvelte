@@ -25,7 +25,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             DynamicTag::Expression(e) => self.expression(e),
         };
         // A development build reads the tag once, as it validates it and then renders it.
-        if self.dev {
+        if self.development.dev {
             if !matches!(tag, Expression::Identifier(_)) {
                 let name = self.names.generate("$$tag");
                 self.snippets.push(b.const_(&name, tag));
