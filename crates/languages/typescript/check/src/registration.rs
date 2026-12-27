@@ -35,7 +35,7 @@ pub fn register(registry: &mut Registry) {
                     kit::insertions(path, source, program, javascript, || {
                         kit::hooks_module(path)
                     }),
-                    crate::imports(program),
+                    crate::imports(program, source),
                 )
             },
         );

@@ -134,7 +134,10 @@ fn typescript_view(
         )
     })?;
     let imports = c.script.as_ref().map_or_else(Vec::new, |_| {
-        rsvelte_typescript_check::imports(c.javascript.get_program(c.program))
+        rsvelte_typescript_check::imports(
+            c.javascript.get_program(c.program),
+            &context.document.text,
+        )
     });
     Ok(TypeScriptDocument::Checked(Arc::new(CheckedDocument {
         map_back: Emitter::lookup_overlap,

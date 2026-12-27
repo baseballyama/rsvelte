@@ -119,6 +119,8 @@ pub struct Import {
     pub names: Vec<String>,
     /// The exports the import names, such as `a` of `{ a as b }`.
     pub imported: Vec<String>,
+    /// The `@ts-ignore` or `@ts-expect-error` comment that silences the errors of its line.
+    pub silenced: Option<Span>,
 }
 
 /// Findings svelte-check hides: of `codes`, or of any code when it is empty, that start in `at`
