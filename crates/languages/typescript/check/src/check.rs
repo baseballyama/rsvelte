@@ -4,6 +4,7 @@
 //! diagnostics. Content-mapped inputs receive them in original coordinates. Plain generated
 //! inputs use their language's mapping policy.
 
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -294,9 +295,6 @@ pub struct StandIn {
     /// reads it as JavaScript, which TypeScript can read as untyped, and the checker here reads
     /// its stand-in as TypeScript.
     pub javascript: bool,
-    /// The extension the checker maps the document's language by, so an import reaches the
-    /// stand-in where no document of the language is checked.
-    pub extension: Option<&'static str>,
 }
 
 /// What an import of a document reads when the document is not checked. `None`, or no provider:
@@ -355,7 +353,6 @@ impl FinishTask for Check {
                 stand_in: StandIn {
                     text: context.source_text().to_owned(),
                     javascript: false,
-                    extension: None,
                 },
                 env: None,
             }));
@@ -408,7 +405,12 @@ impl FinishTask for Check {
                 return;
             }
         }
-        check_projected(tsc, &env, &docs, stand_ins, outs);
+        // A component of a package is no document, so a language without documents counts too.
+        let mapped_extensions = merged
+            .iter()
+            .filter_map(|env| env.mapped_extension)
+            .collect();
+        check_projected(tsc, (&env, mapped_extensions), &docs, stand_ins, outs);
     }
 }
 
@@ -423,50 +425,47 @@ fn fail(outs: Vec<&mut TaskOutput>, msg: &str) {
 /// that fails is reported on every document.
 fn check_projected(
     tsc: &Tsc,
-    env: &TypeScriptEnv,
+    (env, mapped_extensions): (&TypeScriptEnv, BTreeSet<&'static str>),
     docs: &[Prepared],
     stand_ins: Vec<(String, StandIn)>,
     outs: Vec<&mut TaskOutput>,
 ) {
     let req = CheckRequest {
         stand_ins,
+        mapped_extensions,
         documents: docs.iter().map(|d| d.path.clone()).collect(),
         mapped_files: docs
             .iter()
             .map(|d| {
                 let bom = byte_order_mark(&d.source_text);
                 let document = &d.document;
-                document
-                    .env
-                    .mapped_extension
-                    .map(|extension| ContentMappedInput {
-                        source: d.source_text[bom as usize..].to_owned(),
-                        extension,
-                        generated_extension: document.extension,
-                        mappings: document
-                            .projection
-                            .mappings
-                            .iter()
-                            .filter(|m| m.source_text >= bom)
-                            .map(|m| Mapping {
-                                source_text: m.source_text - bom,
-                                ..*m
-                            })
-                            .collect(),
-                        atoms: document
-                            .projection
-                            .atoms
-                            .iter()
-                            .filter(|a| a.original.start_offset >= bom)
-                            .map(|a| Atom {
-                                original: Span::new(
-                                    a.original.start_offset - bom,
-                                    a.original.end_offset - bom,
-                                ),
-                                ..*a
-                            })
-                            .collect(),
-                    })
+                document.env.mapped_extension.map(|_| ContentMappedInput {
+                    source: d.source_text[bom as usize..].to_owned(),
+                    generated_extension: document.extension,
+                    mappings: document
+                        .projection
+                        .mappings
+                        .iter()
+                        .filter(|m| m.source_text >= bom)
+                        .map(|m| Mapping {
+                            source_text: m.source_text - bom,
+                            ..*m
+                        })
+                        .collect(),
+                    atoms: document
+                        .projection
+                        .atoms
+                        .iter()
+                        .filter(|a| a.original.start_offset >= bom)
+                        .map(|a| Atom {
+                            original: Span::new(
+                                a.original.start_offset - bom,
+                                a.original.end_offset - bom,
+                            ),
+                            ..*a
+                        })
+                        .collect(),
+                })
             })
             .collect(),
         env,
