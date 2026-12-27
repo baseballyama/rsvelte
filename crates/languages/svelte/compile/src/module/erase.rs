@@ -23,10 +23,11 @@ pub(super) fn erase<'a>(
         kept.binary_search_by_key(&comment.span.start, |s| s.start)
             .is_ok()
     });
+    let instantiation = erased.into_instantiation();
     let mut erasure = if record {
-        ModuleErasure::recording(allocator)
+        ModuleErasure::recording(allocator, instantiation)
     } else {
-        ModuleErasure::new(allocator)
+        ModuleErasure::new(allocator, instantiation)
     };
     AroundAssertions::new(allocator).visit_program(program);
     OriginalText::new(allocator).visit_program(program);
