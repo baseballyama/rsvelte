@@ -119,6 +119,8 @@ pub struct Import {
     pub names: Vec<String>,
     /// The exports the import names, such as `a` of `{ a as b }`.
     pub imported: Vec<String>,
+    /// Whether it is the name of a `declare module "…"` that augments the module.
+    pub augments: bool,
 }
 
 /// Findings svelte-check hides: of `codes`, or of any code when it is empty, that start in `at`

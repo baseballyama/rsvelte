@@ -29,6 +29,9 @@ const PROBE_CONFIG: &str = ".rsvelte.untyped-probe.json";
 
 /// `Could not find a declaration file for module '{0}'. '{1}' implicitly has an 'any' type.`
 pub(super) const CODE: u32 = 7016;
+/// `Invalid module name in augmentation. Module '{0}' resolves to an untyped module at '{1}',
+/// which cannot be augmented.`
+const AUGMENTATION: u32 = 2665;
 /// `Parameter '{0}' implicitly has an '{1}' type.`
 const IMPLICIT_ANY: u32 = 7006;
 
@@ -93,21 +96,34 @@ pub(super) struct UntypedImport<'a> {
 }
 
 impl UntypedImport<'_> {
-    /// The TS7016 TypeScript reports for the import.
-    pub(super) fn finding(&self) -> TypeScriptDiagnostic {
-        TypeScriptDiagnostic {
+    /// What TypeScript reports for the import: an augmentation is an error whether or not an
+    /// `implicit_any` is one.
+    pub(super) fn finding(&self, implicit_any: bool) -> Option<TypeScriptDiagnostic> {
+        let specifier = &self.import.specifier;
+        let module = paths::typescript(&self.module);
+        let (code, message) = if self.import.augments {
+            let message = format!(
+                "Invalid module name in augmentation. Module '{specifier}' resolves to an untyped \
+                 module at '{module}', which cannot be augmented."
+            );
+            (AUGMENTATION, message)
+        } else if implicit_any {
+            let message = format!(
+                "Could not find a declaration file for module '{specifier}'. '{module}' implicitly \
+                 has an 'any' type."
+            );
+            (CODE, message)
+        } else {
+            return None;
+        };
+        Some(TypeScriptDiagnostic {
             file: self.file,
-            code: CODE,
-            message: format!(
-                "Could not find a declaration file for module '{}'. '{}' implicitly has an 'any' \
-                 type.",
-                self.import.specifier,
-                paths::typescript(&self.module)
-            ),
+            code,
+            message,
             span: Some(self.import.at),
             synthesized: None,
             syntactic: false,
-        }
+        })
     }
 }
 

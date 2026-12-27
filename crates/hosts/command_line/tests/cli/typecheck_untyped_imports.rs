@@ -212,3 +212,24 @@ fn typecheck_reports_an_untyped_import_of_checked_javascript() {
         );
     }
 }
+
+/// An untyped module cannot be augmented, even where its import is no error. A file that is no
+/// module declares the module instead.
+#[test]
+fn typecheck_reports_the_augmentation_of_an_untyped_component() {
+    let augmentation = "declare module \"dep/C.svelte\" {\n\texport const extra: number;\n}\n";
+    let module = format!("import C from \"dep/C.svelte\";\nexport {{ C }};\n{augmentation}");
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let loose = r#","noImplicitAny":false"#;
+    for (options, script, codes) in [
+        ("", module.as_str(), ["TS7016", "TS2665"].as_slice()),
+        (loose, module.as_str(), &["TS2665"]),
+        ("", augmentation, &[]),
+    ] {
+        let (_project, report) = report_of(options, script, package);
+        assert_eq!(report.matches("error TS").count(), codes.len(), "{report}");
+        for code in codes {
+            assert!(report.contains(&format!("error {code}: ")), "{report}");
+        }
+    }
+}
