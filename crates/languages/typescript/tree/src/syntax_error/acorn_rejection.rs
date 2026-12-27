@@ -4,6 +4,7 @@ use oxc_ast::AstType;
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_parser::{Kind, Token};
 
+use super::Unchecked;
 use super::locator::{Find, Holder, Locator, Reading, locate};
 use super::word::{Home, home};
 use crate::TypeScriptReader;
@@ -24,7 +25,7 @@ use number::stops_after_number;
 /// TypeScript, where acorn reads the text oxc rejects.
 pub(crate) fn reported(
     error: &OxcDiagnostic,
-    unchecked: &[&str],
+    unchecked: Unchecked,
     reader: Option<TypeScriptReader>,
     heads: &Heads<'_>,
     visit: impl FnOnce(&mut Locator),
@@ -38,7 +39,7 @@ pub(crate) fn reported(
     number.is_none_or(|number| {
         let accepted =
             reader.is_some_and(|reader| acorn_accepts(error, number, reader, heads, visit));
-        !(unchecked.contains(&number) || accepted)
+        !(unchecked.contains(number) || accepted)
     })
 }
 

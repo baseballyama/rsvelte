@@ -4,7 +4,7 @@ use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::diagnostics::Unsupported;
 use rsvelte_kernel::source::document::Document;
-use rsvelte_typescript_tree::{Parsed, document_span};
+use rsvelte_typescript_tree::{Parsed, ParsedForEmit, document_span};
 
 use crate::features::{Feature, first_erasure_feature};
 
@@ -36,7 +36,10 @@ impl Task for Compile {
     }
 
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
-        let script = match context.get::<Parsed>() {
+        // TypeScript's emit stops only at its parser's errors, not at its checker's.
+        let parsed =
+            (context.get::<Parsed>().as_ref()).or_else(|_| context.get::<ParsedForEmit>().as_ref());
+        let script = match parsed {
             Ok(script) => script,
             Err(error) => {
                 out.diagnostics.push(error.clone());
