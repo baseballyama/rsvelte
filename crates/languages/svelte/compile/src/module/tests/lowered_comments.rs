@@ -55,3 +55,45 @@ fn the_function_an_enum_or_a_namespace_becomes_writes_its_comments_once() {
         assert_eq!(emitted(source), want, "{source:?}");
     }
 }
+
+#[test]
+fn an_enum_or_a_namespace_drops_the_comments_its_function_has_no_place_for() {
+    // TypeScript 6.0.3's `transpileModule`, then svelte 5.63.0's `compileModule`.
+    let enum_a = "var E;\n(function(E) {\n\tE[E[\"A\"] = 0] = \"A\";\n})(E || (E = {}));\nexport \
+                  const e = E.A;";
+    let namespace = "var N;\n(function(N) {\n\tN.x = 1;\n})(N || (N = {}));\nexport const y = N.x;";
+    for (source, want) in [
+        // Between the name and the body, and on the line of the `{`.
+        ("enum E /* x */ { A }\nexport const e = E.A;\n", enum_a),
+        ("enum E { // c\n\tA\n}\nexport const e = E.A;\n", enum_a),
+        (
+            "namespace N /* h */ {\n\texport const x = 1;\n}\nexport const y = N.x;\n",
+            namespace,
+        ),
+        (
+            "namespace N { /* c */ export const x = 1; }\nexport const y = N.x;\n",
+            namespace,
+        ),
+        // A declaration that merges into one before it, with no `var` of its own.
+        (
+            "enum E { A }\nenum E /* x */ { B = 2 }\nexport const e = E.B;\n",
+            "var E;\n(function(E) {\n\tE[E[\"A\"] = 0] = \"A\";\n})(E || (E = {}));\n(function(E) \
+             {\n\tE[E[\"B\"] = 2] = \"B\";\n})(E || (E = {}));\nexport const e = E.B;",
+        ),
+        // After a member's comma.
+        ("enum E {\n\tA, // a\n}\nexport const e = E.A;\n", enum_a),
+        // A comment on a line of its own, or before the comma, stays.
+        (
+            "enum E {\n\tA,\n\t// tail\n}\nexport const e = E.A;\n",
+            "var E;\n(function(E) {\n\tE[E[\"A\"] = 0] = \"A\";\n\n\t// tail\n})(E || (E = \
+             {}));\nexport const e = E.A;",
+        ),
+        (
+            "enum E { A /* a */, B }\nexport const e = E.A;\n",
+            "var E;\n(function(E) {\n\tE[E[\"A\"] = 0] = \"A\"; /* a */\n\tE[E[\"B\"] = 1] = \
+             \"B\";\n})(E || (E = {}));\nexport const e = E.A;",
+        ),
+    ] {
+        assert_eq!(emitted(source), want, "{source:?}");
+    }
+}
