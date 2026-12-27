@@ -84,7 +84,11 @@ fn markup_that_does_not_parse_yet_completes() {
 #[test]
 fn a_components_props_complete_by_name_and_by_value() {
     let root = project();
-    let props = "<script lang=\"ts\">\n  let { kind }: { kind: 'one' | 'two'; 'aria-label'?: string } = $props();\n</script>\n{kind}\n";
+    let props = concat!(
+        "<script lang=\"ts\">\n",
+        "  let { kind }: { kind: 'one' | 'two'; 'aria-label'?: string } = $props();\n",
+        "</script>\n",
+    );
     std::fs::write(root.join("src/Props.svelte"), props).expect("write");
     let (mut client, _) = Client::start(&root, false);
     let script = "<script lang=\"ts\">\n  import Props from './Props.svelte';\n</script>\n";
