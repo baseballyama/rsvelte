@@ -265,12 +265,10 @@ fn typecheck_reads_a_package_component_it_does_not_check_as_untyped() {
     );
 }
 
-/// A named or namespace import of a JavaScript component keeps the types of its generated text,
-/// where svelte-check 4.7.8 reports only the two TS7016 lines: TypeScript 7 types every file
-/// a content mapper maps (`DIVERGENCES.md`, "A named import of a JavaScript component without
-/// `allowJs`"). A name the component does not export is not reported at its import.
+/// Every name an import of a JavaScript component binds is `any`, exported or not, through a
+/// namespace too. svelte-check 4.8.2 reports only the two TS7016 lines.
 #[test]
-fn typecheck_types_a_named_import_of_a_javascript_component() {
+fn typecheck_reads_a_named_import_of_a_javascript_component_as_any() {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
     let project = Project::new(&[
         ("rsvelte.config.json", &config),
@@ -306,11 +304,7 @@ fn typecheck_types_a_named_import_of_a_javascript_component() {
         format!(
             "src/use.ts(1,25): {untyped}\n\
              src/use.ts(2,21): {untyped}\n\
-             src/use.ts(3,60): error TS2322: Type 'number' is not assignable to type 'string'.\n\
-             src/use.ts(3,63): error TS2322: Type 'number' is not assignable to type 'string'.\n\
-             src/use.ts(3,72): error TS2339: Property 'q' does not exist on type \
-             'typeof import(\"{component}\")'.\n\
-             \nFound 5 errors in 1 file.\n"
+             \nFound 2 errors in 1 file.\n"
         )
         .native()
     );

@@ -117,8 +117,6 @@ pub struct Import {
     pub at: Span,
     pub specifier: String,
     pub names: Vec<String>,
-    /// The exports the import names, such as `a` of `{ a as b }`.
-    pub imported: Vec<String>,
     /// Whether it is the name of a `declare module "…"` that augments the module.
     pub augments: bool,
     /// The `@ts-ignore` or `@ts-expect-error` comment that silences the errors of its line.
@@ -157,22 +155,37 @@ pub struct TypeScriptEnv {
     /// What the language's own checker appends to TypeScript's message of a code that contains a
     /// text (`""` for any message), by the code and the text.
     pub notes: Vec<((u32, &'static str), &'static str)>,
-    /// Whether the language's own checker reads a file of a mapped extension with a text as
-    /// JavaScript, by the extension: the run asks of a file that is no document, such as a
-    /// package's.
-    pub javascript: Vec<(&'static str, ReadsAsJavaScript)>,
-    /// What a file of a mapped extension with a text imports, by the extension, for the same
-    /// files.
-    pub imports: Vec<(&'static str, ReadsImports)>,
+    /// How the run reads the text of a file of a mapped extension.
+    pub readers: Vec<FileReader>,
 }
 
-/// Whether a language reads a file with this text as JavaScript.
-pub type ReadsAsJavaScript = fn(&str) -> bool;
+/// How the run reads the text of a file of a language, which need be no document, such as a
+/// component of a package.
+#[derive(Clone, Copy, Debug)]
+pub struct FileReader {
+    pub extension: &'static str,
+    /// Whether the language's own checker reads the file as JavaScript.
+    pub is_javascript: fn(&str) -> bool,
+    /// The modules its scripts name.
+    pub imports: fn(&str) -> Vec<Import>,
+}
 
-/// The modules the scripts of a file with this text name.
-pub type ReadsImports = fn(&str) -> Vec<Import>;
+/// An extension has one reader.
+impl PartialEq for FileReader {
+    fn eq(&self, other: &Self) -> bool {
+        self.extension == other.extension
+    }
+}
+
+impl Eq for FileReader {}
 
 impl TypeScriptEnv {
+    /// The reader of the file at `path`, if a language has one.
+    pub(crate) fn reader(&self, path: &Path) -> Option<&FileReader> {
+        let name = path.to_string_lossy();
+        (self.readers.iter()).find(|reader| name.ends_with(reader.extension))
+    }
+
     /// Whether an import of the file at `path` reads the declaration beside it instead.
     pub(crate) fn reads_declaration(&self, path: &Path) -> bool {
         let name = path.to_string_lossy();
@@ -210,18 +223,8 @@ impl TypeScriptEnv {
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
         merge_set(&mut self.declared, &other.declared);
-        merge_first(&mut self.javascript, &other.javascript);
-        merge_first(&mut self.imports, &other.imports);
+        merge_set(&mut self.readers, &other.readers);
         Ok(())
-    }
-}
-
-/// Adds each entry of `other` whose key `own` lacks.
-fn merge_first<V: Copy>(own: &mut Vec<(&'static str, V)>, other: &[(&'static str, V)]) {
-    for &(key, value) in other {
-        if !own.iter().any(|&(held, _)| held == key) {
-            own.push((key, value));
-        }
     }
 }
 

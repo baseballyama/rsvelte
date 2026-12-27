@@ -255,25 +255,22 @@ TS2304 for `n` in the markup and TS2306 at an import of the component.
 rsvelte reads the script as written: TS1161 at the `/`, and the component's props at an import.
 Matching the markers would take text-level svelte2tsx compatibility, which is a non-goal.
 
-## A named import of a JavaScript component without `allowJs`
+## An `@import` tag that nothing uses
 
-Without `allowJs`, svelte-check 4.7.8 reads a JavaScript component as a `.js` file that TypeScript
-does not load. Each import of it reports TS7016, and every name it imports is `any`. rsvelte reports
-the same TS7016 and types the default import as `any` (`untyped.rs` in the TypeScript check
-crate's `src/check/run/`). A named or namespace import keeps the types of the component's generated
-text. So a use of such a name can report an error that svelte-check does not, and a namespace
-read of a name the component does not export reports TS2339. rsvelte drops the TS2305, TS2614 or
-TS2724 of a named import such a component does not export, as TypeScript does for an `any` module.
+In checked JavaScript, `/** @import C from "dep/C.svelte" */` can name a component that TypeScript
+does not load. In svelte-check, TS7016 appears for the tag only if a type in that file uses `C`:
+TypeScript 6 resolves the tag only then. TypeScript 7 reports each tag, and so does rsvelte. The
+same holds for a type in an `@callback` or `@overload` tag that no code uses.
 
-rsvelte cannot make these names `any` from outside. TypeScript 7 loads and types every file a
-content mapper maps, whatever the extension of its generated text, and `allowJs` does not change
-that. The rule is
-[`ResolvedUsingExtraExtensions`](https://github.com/microsoft/TypeScript/blob/6161772c1370bdd4a82f808e6823bd755eb1870d/tsc/internal/module/util.go#L161-L163)
-at the pinned build of TypeScript 7. Item 185 of the
-[upstream bug list](https://github.com/baseballyama/rsvelte/issues/4939) records it.
+- Test: `typecheck_reports_an_untyped_import_of_a_javascript_file_where_it_is_checked` in the
+  command line crate's `tests/cli/typecheck_untyped_imports.rs` covers a tag that a type uses.
 
-- Test: `typecheck_types_a_named_import_of_a_javascript_component` in the command line crate's
-  `tests/cli/typecheck_untyped.rs`.
+## An untyped component that two ambient modules declare
+
+Two files can import one component as `~/C.svelte` and as `./C.svelte`. A project can declare both
+`declare module "~/*"` and `declare module "*.svelte"`. In svelte-check, each import then reads its
+own declaration. The run keeps one text for each component, so where the declarations differ, both
+imports are `any` in rsvelte.
 
 ## An unknown slot name before a `let:`
 
