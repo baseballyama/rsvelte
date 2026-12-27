@@ -12,6 +12,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_isomorphic<{ [x: string]: never }, {}, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});
 }
-export const NestedExport__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const NestedExport__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof NestedExport__SvelteComponent_>} NestedExport__SvelteComponent_ */
 export default NestedExport__SvelteComponent_;

@@ -8,7 +8,6 @@ fn a_style_sheet_error_does_not_stop_the_content_mapper() {
     write_transform(
         "/p/App.svelte",
         "<script>let a = 1;</script><style>a { b: c; </style>",
-        false,
         "",
         &mut output,
     );
@@ -27,7 +26,7 @@ fn markup_that_does_not_parse_projects_beside_its_error() {
     ] {
         let mut output = StructuredDataWriter::new(false);
         let source = format!("<script>let item = 1;</script>{markup}");
-        write_transform("/p/App.svelte", &source, false, "", &mut output);
+        write_transform("/p/App.svelte", &source, "", &mut output);
         let output = output.finish();
         assert!(output.contains("\"diagnostics\""), "{markup}: {output}");
         assert!(output.contains(projected), "{markup}: {output}");

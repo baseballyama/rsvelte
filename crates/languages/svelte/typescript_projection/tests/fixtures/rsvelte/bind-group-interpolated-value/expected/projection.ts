@@ -89,6 +89,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const BindGroupInterpolatedValue__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const BindGroupInterpolatedValue__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof BindGroupInterpolatedValue__SvelteComponent_>} BindGroupInterpolatedValue__SvelteComponent_ */
 export default BindGroupInterpolatedValue__SvelteComponent_;

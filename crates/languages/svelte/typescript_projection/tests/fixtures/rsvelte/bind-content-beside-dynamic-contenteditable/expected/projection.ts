@@ -20,6 +20,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<globalThis.Record<string, never>, {}, "">} */ (__rsvelte_export_component))();
 }
-export const BindContentBesideDynamicContenteditable__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const BindContentBesideDynamicContenteditable__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof BindContentBesideDynamicContenteditable__SvelteComponent_>} BindContentBesideDynamicContenteditable__SvelteComponent_ */
 export default BindContentBesideDynamicContenteditable__SvelteComponent_;

@@ -37,29 +37,19 @@ pub const DECLARATIONS: (&str, &str) = (
     ),
 );
 
-/// A stand-in whose type is wrapped in what `$open` and `$close` write.
-macro_rules! stand_in {
-    ($open:literal, $close:literal) => {
-        concat!(
-            "declare const __rsvelte_stand_in: ",
-            $open,
-            "{\n(internals: any, props: Record<string, any>): any;\nnew (options: any): any;\n}",
-            $close,
-            ";\ntype __rsvelte_stand_in = any;\nexport default __rsvelte_stand_in;\n"
-        )
-    };
-}
-
 /// What an import of a component that is not projected reads: a component of any props whose
 /// instance is `any`, since neither its props nor its exports are known.
 ///
 /// The props stay a record of `any`, so a callback passed to it reads its parameters as `any`
 /// rather than implicitly. Its name is the projection's own, so a module script before it binds
 /// none of it.
-pub const STAND_IN: &str = stand_in!("", "");
-
-/// [`STAND_IN`] for a JavaScript component, which is `any` where an import of it is untyped.
-const JAVASCRIPT_STAND_IN: &str = stand_in!("__rsvelte_javascript_export<", ">");
+pub const STAND_IN: &str = "declare const __rsvelte_stand_in: {
+(internals: any, props: Record<string, any>): any;
+new (options: any): any;
+};
+type __rsvelte_stand_in = any;
+export default __rsvelte_stand_in;
+";
 
 /// Why a component has no projection.
 #[derive(Clone, Copy, Debug)]
@@ -92,17 +82,10 @@ pub fn unprojected(source: &str, why: Unprojected<'_>) -> String {
             }
         }
         // The `;` ends a module whose last statement has none.
-        Unprojected::Unsupported(component) => {
-            let stand_in = if component.checked_as_typescript(source) {
-                STAND_IN
-            } else {
-                JAVASCRIPT_STAND_IN
-            };
-            component.module.as_ref().map_or_else(
-                || stand_in.to_owned(),
-                |module| format!("{}\n;\n{stand_in}", module.content.text(source)),
-            )
-        }
+        Unprojected::Unsupported(component) => component.module.as_ref().map_or_else(
+            || STAND_IN.to_owned(),
+            |module| format!("{}\n;\n{STAND_IN}", module.content.text(source)),
+        ),
     }
 }
 
