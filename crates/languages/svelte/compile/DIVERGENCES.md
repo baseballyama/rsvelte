@@ -45,6 +45,9 @@ a namespace export (`export as namespace N;`).
   with a different message and offset ([#5247](https://github.com/baseballyama/rsvelte/issues/5247)).
 - Inside a namespace both refuse the namespace with `typescript_invalid_feature`, so this entry is
   about the top level only.
+- An error svelte raises first still comes first. Its scopes do not read an import alias, so
+  `export { A }` of one in `<script module>` is `export_undefined` in both
+  (`binds_import_alias` in [`validation.rs`](src/lower/validation.rs)).
 - Tests: `tests/compile/official_parity/import_equals.rs`, and `namespaces.rs` for the namespace.
 - The upstream bug is item 178 of [#4939](https://github.com/baseballyama/rsvelte/issues/4939),
   and the decision is [#5218](https://github.com/baseballyama/rsvelte/issues/5218).

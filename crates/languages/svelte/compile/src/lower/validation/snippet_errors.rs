@@ -1,5 +1,6 @@
 //! Upstream's errors of `{#snippet}` and `{@render}`.
 
+use oxc_ast::AstKind;
 use oxc_ast::ast::{
     Argument, ExportSpecifier, IdentifierReference, ModuleExportName, Program, Statement,
 };
@@ -16,7 +17,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 mod const_references;
 
-use super::{raised_in_scopes_of, raised_in_walk};
+use super::{Unit, raised_in_scopes_of, raised_in_walk};
 use crate::input::CompileInput;
 use crate::lower::attributes::is_directive;
 use crate::lower::snippets::{is_runtime, render_call, snippet_name};
@@ -205,10 +206,12 @@ fn child_snippet_errors(
     }
 }
 
-/// The `export { … }` specifiers of `program` whose local name nothing at its top level declares.
+/// The `export { … }` specifiers of `program` whose local name nothing at its top level declares,
+/// by a binding `declares` accepts.
 pub(super) fn undefined_exports<'p, 'a>(
     program: &'p Program<'a>,
     scoping: &'p Scoping,
+    declares: impl Fn(SymbolId) -> bool + 'p,
 ) -> impl Iterator<Item = (&'p ExportSpecifier<'a>, &'p IdentifierReference<'a>)> {
     let exports = (program.body.iter()).filter_map(|statement| match statement {
         Statement::ExportNamedDeclaration(export) => Some(export),
@@ -218,9 +221,8 @@ pub(super) fn undefined_exports<'p, 'a>(
         .flat_map(|export| &export.specifiers)
         .filter_map(move |specifier| match &specifier.local {
             ModuleExportName::IdentifierReference(local)
-                if scoping
-                    .get_binding(scoping.root_scope_id(), local.name)
-                    .is_none() =>
+                if !(scoping.get_binding(scoping.root_scope_id(), local.name))
+                    .is_some_and(&declares) =>
             {
                 Some((specifier, local))
             }
@@ -235,6 +237,7 @@ pub(super) fn check_exports(
     input: &CompileInput<'_>,
     res: &Resolution,
     hoistable: &FxHashSet<SymbolId>,
+    unit: Unit,
 ) -> Result<(), Diagnostic> {
     let component = input.component;
     let Some(module) = component.module else {
@@ -244,7 +247,15 @@ pub(super) fn check_exports(
     let scoping = res.scoping();
     // Per snippet name: whether a top-level snippet of that name is hoisted.
     let mut snippets: Option<FxHashMap<&str, bool>> = None;
-    for (specifier, local) in undefined_exports(javascript.get_program(module), scoping) {
+    let nodes = res.semantic().nodes();
+    let declares = |symbol| {
+        unit.binds_import_alias()
+            || !matches!(
+                nodes.kind(scoping.symbol_declaration(symbol)),
+                AstKind::TSImportEqualsDeclaration(_)
+            )
+    };
+    for (specifier, local) in undefined_exports(javascript.get_program(module), scoping, declares) {
         let snippets = snippets.get_or_insert_with(|| {
             let mut snippets = FxHashMap::default();
             for (identifier, node) in tree.nodes.iter_enumerated() {

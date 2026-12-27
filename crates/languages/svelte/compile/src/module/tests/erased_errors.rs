@@ -60,6 +60,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // svelte 5.62.0 compiles each.
         "import type A = B.C;",
         "export import type A = B.C;",
+        // svelte 5.63.0 compiles each, as the emit drops the alias and keeps the namespace.
+        "namespace N { export import type A = B.C; }",
+        "namespace N { export import type A = require(\"x\"); }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -127,6 +130,11 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
         (
             "declare const a: number; export { a }; export const a = 1;",
             "Duplicate export 'a'",
+        ),
+        // The emit writes the alias as `export var A = B.C;`.
+        (
+            "export import A = B.C; export { A };",
+            "Duplicate export 'A'",
         ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));

@@ -239,13 +239,12 @@ impl<'a> Reader<'a> {
         Some(object)
     }
 
+    /// TypeScript reads an exported alias as a member even when it names a type or a module.
     fn alias(&mut self, import: &TSImportEqualsDeclaration<'a>, names: &mut Vec<&'a str>) {
-        if !import.import_kind.is_type() {
-            self.census
-                .exported_variables
-                .extend(import.id.symbol_id.get());
-            names.push(import.id.name.as_str());
-        }
+        self.census
+            .exported_variables
+            .extend(import.id.symbol_id.get());
+        names.push(import.id.name.as_str());
     }
 }
 

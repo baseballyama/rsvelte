@@ -4,6 +4,7 @@
 
 use oxc_ast::ast::{
     Declaration, ExportDefaultDeclarationKind, ExportSpecifier, Program, Statement,
+    TSModuleReference,
 };
 use oxc_span::GetSpan;
 use rsvelte_kernel::diagnostics::Diagnostic;
@@ -95,6 +96,16 @@ fn declared_values<'a>(declaration: &'a Declaration<'_>, export: &mut impl FnMut
             if let Some(id) = &class.id {
                 export(id.span.start, id.name.as_str());
             }
+        }
+        // The emit writes `export import A = B.C` as `export var A = B.C`.
+        Declaration::TSImportEqualsDeclaration(import)
+            if import.import_kind.is_value()
+                && !matches!(
+                    import.module_reference,
+                    TSModuleReference::ExternalModuleReference(_)
+                ) =>
+        {
+            export(import.id.span.start, import.id.name.as_str());
         }
         _ => {}
     }
