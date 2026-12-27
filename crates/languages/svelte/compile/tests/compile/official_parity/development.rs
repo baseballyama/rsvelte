@@ -179,3 +179,27 @@ fn an_injected_stylesheet_carries_its_source_map() {
         expected
     );
 }
+
+#[test]
+fn hot_replacement_keeps_the_server_anchor_of_a_lone_component() {
+    // From svelte 5.63.0: only a component is replaced, so a lone render tag still needs no anchor.
+    let imported = "<script>import B from './B.svelte'; let { p } = $props();</script>";
+    let lone = "B($$renderer,{});";
+    for (markup, call, anchored) in [
+        ("<B />", lone, true),
+        ("{#if p}<B />{/if}", lone, true),
+        (
+            "{#snippet s()}x{/snippet}{@render s()}",
+            "s($$renderer);",
+            false,
+        ),
+    ] {
+        let source = format!("{imported}{markup}");
+        let hot = component(&source, Target::Server, Development::HMR);
+        let anchor = format!("{call}$$renderer.push(`<!---->`);");
+        assert!(hot.contains(call), "{markup}: {hot}");
+        assert_eq!(hot.contains(&anchor), anchored, "{markup}: {hot}");
+        let cold = component(&source, Target::Server, Development::DEV);
+        assert!(!cold.contains(&anchor), "{markup}: {cold}");
+    }
+}

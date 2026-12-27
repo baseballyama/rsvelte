@@ -4,7 +4,8 @@
 //! diagnostics. Content-mapped inputs receive them in original coordinates. Plain generated
 //! inputs use their language's mapping policy.
 
-use std::path::PathBuf;
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rsvelte_kernel::computation::database::{ArtifactRegistry, DocumentContext, Facet};
@@ -14,6 +15,7 @@ use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
 use rsvelte_kernel::output::emitter::{Atom, Emitter, Mapping};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_typescript_content_mapper::declaration_beside;
 
 use crate::type_checker::TypeChecker;
 
@@ -145,6 +147,9 @@ pub struct TypeScriptEnv {
     /// Suffixes, such as `.svelte`, that an import of `x<suffix>` also reaches as the script
     /// `x<suffix>.ts` when no such document exists, as the language's own checker resolves it.
     pub script_modules: Vec<&'static str>,
+    /// The extensions, such as `.svelte`, whose files an import reads by the declaration beside
+    /// them, such as `C.svelte.d.ts`, as the language's own checker resolves it.
+    pub declared: Vec<&'static str>,
     /// What the language's own checker appends to TypeScript's message of a code that contains a
     /// text (`""` for any message), by the code and the text.
     pub notes: Vec<((u32, &'static str), &'static str)>,
@@ -158,6 +163,12 @@ pub struct TypeScriptEnv {
 pub type ReadsAsJavaScript = fn(&str) -> bool;
 
 impl TypeScriptEnv {
+    /// Whether an import of the file at `path` reads the declaration beside it instead.
+    pub(crate) fn reads_declaration(&self, path: &Path) -> bool {
+        let name = path.to_string_lossy();
+        self.declared.iter().any(|e| name.ends_with(e)) && declaration_beside(path).is_some()
+    }
+
     /// Adds `other`'s entries.
     ///
     /// # Errors
@@ -188,6 +199,7 @@ impl TypeScriptEnv {
         })?;
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
+        merge_set(&mut self.declared, &other.declared);
         for &(extension, reads) in &other.javascript {
             if !self.javascript.iter().any(|&(held, _)| held == extension) {
                 self.javascript.push((extension, reads));
@@ -294,9 +306,6 @@ pub struct StandIn {
     /// reads it as JavaScript, which TypeScript can read as untyped, and the checker here reads
     /// its stand-in as TypeScript.
     pub javascript: bool,
-    /// The extension the checker maps the document's language by, so an import reaches the
-    /// stand-in where no document of the language is checked.
-    pub extension: Option<&'static str>,
 }
 
 /// What an import of a document reads when the document is not checked. `None`, or no provider:
@@ -355,7 +364,6 @@ impl FinishTask for Check {
                 stand_in: StandIn {
                     text: context.source_text().to_owned(),
                     javascript: false,
-                    extension: None,
                 },
                 env: None,
             }));
@@ -408,7 +416,12 @@ impl FinishTask for Check {
                 return;
             }
         }
-        check_projected(tsc, &env, &docs, stand_ins, outs);
+        // A component of a package is no document, so a language without documents counts too.
+        let mapped_extensions = merged
+            .iter()
+            .filter_map(|env| env.mapped_extension)
+            .collect();
+        check_projected(tsc, (&env, mapped_extensions), &docs, stand_ins, outs);
     }
 }
 
@@ -423,50 +436,47 @@ fn fail(outs: Vec<&mut TaskOutput>, msg: &str) {
 /// that fails is reported on every document.
 fn check_projected(
     tsc: &Tsc,
-    env: &TypeScriptEnv,
+    (env, mapped_extensions): (&TypeScriptEnv, BTreeSet<&'static str>),
     docs: &[Prepared],
     stand_ins: Vec<(String, StandIn)>,
     outs: Vec<&mut TaskOutput>,
 ) {
     let req = CheckRequest {
         stand_ins,
+        mapped_extensions,
         documents: docs.iter().map(|d| d.path.clone()).collect(),
         mapped_files: docs
             .iter()
             .map(|d| {
                 let bom = byte_order_mark(&d.source_text);
                 let document = &d.document;
-                document
-                    .env
-                    .mapped_extension
-                    .map(|extension| ContentMappedInput {
-                        source: d.source_text[bom as usize..].to_owned(),
-                        extension,
-                        generated_extension: document.extension,
-                        mappings: document
-                            .projection
-                            .mappings
-                            .iter()
-                            .filter(|m| m.source_text >= bom)
-                            .map(|m| Mapping {
-                                source_text: m.source_text - bom,
-                                ..*m
-                            })
-                            .collect(),
-                        atoms: document
-                            .projection
-                            .atoms
-                            .iter()
-                            .filter(|a| a.original.start_offset >= bom)
-                            .map(|a| Atom {
-                                original: Span::new(
-                                    a.original.start_offset - bom,
-                                    a.original.end_offset - bom,
-                                ),
-                                ..*a
-                            })
-                            .collect(),
-                    })
+                document.env.mapped_extension.map(|_| ContentMappedInput {
+                    source: d.source_text[bom as usize..].to_owned(),
+                    generated_extension: document.extension,
+                    mappings: document
+                        .projection
+                        .mappings
+                        .iter()
+                        .filter(|m| m.source_text >= bom)
+                        .map(|m| Mapping {
+                            source_text: m.source_text - bom,
+                            ..*m
+                        })
+                        .collect(),
+                    atoms: document
+                        .projection
+                        .atoms
+                        .iter()
+                        .filter(|a| a.original.start_offset >= bom)
+                        .map(|a| Atom {
+                            original: Span::new(
+                                a.original.start_offset - bom,
+                                a.original.end_offset - bom,
+                            ),
+                            ..*a
+                        })
+                        .collect(),
+                })
             })
             .collect(),
         env,

@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use rsvelte_typescript_api::{Layer, Project, Session};
 
+use super::declared;
 use super::selection::{self, Selected};
 use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
@@ -49,14 +50,17 @@ pub(super) fn base_project(
         return Ok(BaseProject::default());
     };
     let root = base.parent().ok_or("a tsconfig has a directory")?;
-    let selection = selection::config(req, root, base, store);
+    let selection = selection::config(req, root, base, store, None);
     layer.files.extend([selection.clone()]);
     let probe = (!javascript.is_empty()).then(|| untyped::probe(root, overlay, base));
     layer.files.extend(probe.iter().flatten().cloned());
     let mut configs = vec![selection.0.as_path()];
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     // One snapshot holds both projects.
-    let mut projects = session.open(&configs, layer)?.into_iter();
+    let declared = |path: &Path| req.env.reads_declaration(path);
+    let with_files = |files: &[PathBuf]| selection::config(req, root, base, store, Some(files)).1;
+    let mut projects =
+        declared::open(session, &configs, layer, &declared, &with_files)?.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
     let untyped = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,

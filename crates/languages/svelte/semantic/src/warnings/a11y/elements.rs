@@ -43,7 +43,7 @@ impl Element<'_, '_> {
                 let image = a.text("type").as_deref() == Some("image");
                 let required = ["alt", "aria-label", "aria-labelledby"];
                 if image && !a.spread && !required.iter().any(|r| a.has(r)) {
-                    self.missing("input type=\"image\"", &required);
+                    self.missing("input type=\"image\"", required.into_iter());
                 }
                 let a = &self.attributes;
                 if a.has("type")
@@ -122,7 +122,7 @@ impl Element<'_, '_> {
                 self.warn("a11y_invalid_attribute", &message, href.span);
             }
         } else if !a.spread && !a.truthy("id") && !a.truthy("name") && !a.is_true("aria-disabled") {
-            self.missing(self.name, &["href"]);
+            self.missing(self.name, std::iter::once("href"));
         }
     }
 
@@ -240,19 +240,24 @@ impl Element<'_, '_> {
     }
 
     /// `warn_missing_attribute`.
-    pub(super) fn missing(&mut self, name: &str, attributes: &[&str]) {
-        let first = attributes[0];
-        let article = if first.starts_with(['a', 'e', 'i', 'o', 'u']) || first == "href" {
-            "an"
-        } else {
-            "a"
-        };
-        let sequence = match attributes {
-            [only] => (*only).to_owned(),
-            [init @ .., last] => format!("{} or {last}", init.join(", ")),
-            [] => unreachable!("an element requires at least one attribute"),
-        };
-        let message = format!("`<{name}>` element should have {article} {sequence} attribute");
+    pub(super) fn missing<'t>(
+        &mut self,
+        name: &str,
+        attributes: impl ExactSizeIterator<Item = &'t str>,
+    ) {
+        let count = attributes.len();
+        let mut message = format!("`<{name}>` element should have ");
+        for (index, attribute) in attributes.enumerate() {
+            message.push_str(if index > 0 {
+                if index + 1 == count { " or " } else { ", " }
+            } else if attribute.starts_with(['a', 'e', 'i', 'o', 'u']) || attribute == "href" {
+                "an "
+            } else {
+                "a "
+            });
+            message.push_str(attribute);
+        }
+        message.push_str(" attribute");
         self.warn("a11y_missing_attribute", &message, self.span);
     }
 }
@@ -307,7 +312,7 @@ fn has_input_child(component: &Component, source: &str, children: Range) -> bool
                 let control = name == "svelte:element"
                     || name == "slot"
                     || is_component_name(name)
-                    || tables::LABELABLE.contains(&name);
+                    || tables::LABELABLE.contains(name);
                 control || has_input_child(component, source, children)
             }
             TemplateNode::If {

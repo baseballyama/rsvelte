@@ -173,6 +173,35 @@ fn a_component_of_a_package_reads_through_the_content_mapper() {
     }
 }
 
+/// The same where the project has no component of its own.
+#[test]
+fn a_component_of_a_package_is_found_without_a_component_in_the_project() {
+    for (component, expected) in [
+        (TYPESCRIPT, not_a_string()),
+        (
+            JAVASCRIPT,
+            untyped("dep/Comp.vue", "node_modules/dep/Comp.vue"),
+        ),
+    ] {
+        let project = project(
+            "dep/Comp.vue",
+            "",
+            &[
+                (
+                    "node_modules/dep/package.json",
+                    r#"{"name":"dep","type":"module"}"#,
+                ),
+                ("node_modules/dep/Comp.vue", component),
+            ],
+        );
+        assert_eq!(
+            findings_of_use(&project, &["check"]),
+            expected,
+            "{component}"
+        );
+    }
+}
+
 /// `rsvelte typecheck` checks the components of a project that installs `vue`, with nothing
 /// configuring `vue.check`, and prints vue-tsc's line for an import of a JavaScript one.
 #[test]

@@ -81,7 +81,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let b = self.b;
         let mut body = self.fragment(snippet.body)?;
         let mut declarations = Vec::new();
-        if self.dev {
+        if self.development.dev {
             let validate = b.runtime("validate_snippet_args", [b.id("$$renderer")]);
             body.insert(0, b.statement(validate));
             let name = b.id(self.snippet_name(snippet));
@@ -122,7 +122,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let mut callee = self
             .rewrite()
             .expression(call.callee.get_inner_expression());
-        if self.dev && is_dynamic_render(self.res, call) {
+        if self.development.dev && is_dynamic_render(self.res, call) {
             let mut validated = vec![callee];
             validated.extend(optional.then(|| b.boolean(true)));
             callee = b.runtime("validate_snippet", validated);
