@@ -259,6 +259,29 @@ fn a_style_sheet_error_does_not_stop_the_content_mapper() {
 }
 
 #[test]
+fn an_editors_projection_marks_the_end_of_each_word_of_the_markup() {
+    let source = "<p title={first}>{second}</p>\n<Third />\n";
+    let (tree, _) = project(source);
+    let output = crate::emit::emit_for_editor(&tree, source, "/p/App.svelte");
+    for word in ["first", "second", "Third"] {
+        let copied = (output.out.find(word).expect("the word is copied") + word.len()) as u32;
+        let original = (source.find(word).expect("the word") + word.len()) as u32;
+        let point = |atom: &rsvelte_kernel::output::emitter::Atom| {
+            (atom.generated, atom.original)
+                == (Span::new(copied, copied), Span::new(original, original))
+        };
+        assert!(output.atoms.iter().any(point), "{word}");
+    }
+    // The checker finds a segment by its start, so no two may share one.
+    let copies = output.mappings.iter().filter(|copy| copy.len > 0);
+    let mut starts: Vec<u32> = (copies.map(|copy| copy.generated))
+        .chain(output.atoms.iter().map(|atom| atom.generated.start_offset))
+        .collect();
+    starts.sort_unstable();
+    assert!(starts.is_sorted_by(|a, b| a < b), "{starts:?}");
+}
+
+#[test]
 fn a_typed_each_context_drops_its_annotation_as_svelte2tsx_does() {
     let source = "<script lang=\"ts\">let letters = ['a'];</script>\
                   {#each letters as letter: string, i}<span>{i}{letter}</span>{/each}";
