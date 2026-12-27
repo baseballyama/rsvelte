@@ -9,8 +9,8 @@ use rsvelte_typescript_compile::strip::{ErasedComments, ModuleErasure};
 
 /// Removes from a `.svelte.ts` module what TypeScript's emit, which upstream reads instead of the
 /// module, does not keep, and writes its numbers and optional chains as that emit does, which is
-/// what the module's checks then read. When `record` is true, it returns the spans of what it
-/// removed. The lowered module is emitted later.
+/// what the module's checks then read. When `record` is true, it returns the spans of what the
+/// emit removes. The lowered module is emitted later.
 pub(super) fn erase<'a>(
     allocator: &'a Allocator,
     program: &mut Program<'a>,

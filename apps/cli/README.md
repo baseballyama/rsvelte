@@ -68,6 +68,11 @@ modules, oxlint's rules read the runes, such as `$state`, as globals.
 Comments such as `// oxlint-disable-next-line` turn off a Svelte rule as they turn off one of
 oxlint's. In the markup, write them as HTML comments: `<!-- oxlint-disable-next-line -->`.
 
+A comment in a `<script>` covers only that `<script>`, as in oxlint. This differs from ESLint, where
+`/* eslint-disable */` in a `<script>` also covers the markup below it. To turn a rule off in the
+markup, write a comment such as `<!-- eslint-disable svelte/no-at-html-tags -->` above it. Both
+`rsvelte lint` and eslint-plugin-svelte read the `eslint-` form.
+
 `lint` runs oxlint's [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins), such as
 ESLint plugins, that `jsPlugins` names. It starts `node`, version 20.19, 22.12 or later, for them. They read
 the files oxlint lints and the scripts of a `.svelte` file, but not its markup. What a plugin logs
