@@ -322,7 +322,12 @@ impl Tsc {
                     ..found
                 })
             })
-            .chain((untyped.iter().filter(|_| reported)).map(|import| Ok(import.finding())))
+            .chain(
+                untyped
+                    .iter()
+                    .filter(|import| reported && !unloaded[import.file])
+                    .map(|import| Ok(import.finding())),
+            )
             .collect()
     }
 
