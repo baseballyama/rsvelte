@@ -10,7 +10,7 @@
 	},
 	"devDependencies": {
 		"@typescript-eslint/scope-manager": "8.75.0",
-		"ajv": "6.14.0",
+		"ajv": "8.20.0",
 		"esbuild": "0.28.2",
 		"eslint": "10.12.0",
 		"esquery": "1.7.0"
