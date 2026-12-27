@@ -29,7 +29,7 @@ impl<'a> Lowering<'a> {
             TSNamespaceDeclarationBody::TSModuleBlock(block) => block.span,
             TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => inner.span,
         };
-        self.declare_object(name, at, declared, out);
+        let has_var = self.declare_object(name, at, declared, out);
         self.containers.push(Container {
             parameter,
             scope,
@@ -52,7 +52,12 @@ impl<'a> Lowering<'a> {
             }
         };
         self.containers.pop();
-        out.push(self.call_with_object(name, parameter, call_span(at, body_span), (body, scope)));
+        out.push(self.call_with_object(
+            name,
+            parameter,
+            call_span(at, body_span, has_var),
+            (body, scope),
+        ));
     }
 
     /// `declaration`, exported from the namespace whose parameter is `parameter`.

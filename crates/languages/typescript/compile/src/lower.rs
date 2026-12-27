@@ -248,17 +248,19 @@ impl<'a> Lowering<'a> {
     }
 
     /// The `var` or `let` TypeScript declares before the first emitted declaration of `name` in a
-    /// statement list.
+    /// statement list, if this is the first. It has no width at the declaration's start: its
+    /// comments are those before the declaration, since TypeScript writes it on a line of its own.
     fn declare_object(
         &self,
         name: &'a str,
         (span, export): (Span, Export<'a>),
         declared: &mut FxHashSet<&'a str>,
         out: &mut ArenaVec<'a, Statement<'a>>,
-    ) {
+    ) -> bool {
         if !declared.insert(name) {
-            return;
+            return false;
         }
+        let span = Span::empty(span.start);
         let declarator = self.b.declarator(self.b.binding(name), None);
         let declaration = Declaration::new_variable_declaration(
             span,
@@ -271,6 +273,7 @@ impl<'a> Lowering<'a> {
             Export::Module => Statement::new_export_declaration(span, declaration, &self.b),
             Export::No | Export::Namespace(_) => Statement::from(declaration),
         });
+        true
     }
 
     /// The call TypeScript runs a body in, which merges into the object `name` already holds; the
@@ -353,10 +356,17 @@ impl<'a> Lowering<'a> {
 /// Records the name `declaration` declares at runtime, which TypeScript's first `var` of a merged
 /// enum or namespace then does not declare again.
 /// The span of the call TypeScript runs the body at `body` of the declaration at `span` in: from
-/// the body on, so that a comment after the declaration on its line trails the call, while
-/// `var N;` keeps the whole declaration's.
-const fn call_span((span, export): (Span, Export<'_>), body: Span) -> (Span, Export<'_>) {
-    (Span::new(body.start, span.end), export)
+/// the body on when a `var N;` before it holds the comments before the declaration, else all of it.
+const fn call_span(
+    (span, export): (Span, Export<'_>),
+    body: Span,
+    declared: bool,
+) -> (Span, Export<'_>) {
+    if declared {
+        (Span::new(body.start, span.end), export)
+    } else {
+        (span, export)
+    }
 }
 
 fn record<'a>(declaration: &Declaration<'a>, declared: &mut FxHashSet<&'a str>) {
