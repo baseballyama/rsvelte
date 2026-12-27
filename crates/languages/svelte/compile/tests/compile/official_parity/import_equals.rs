@@ -62,6 +62,28 @@ fn a_module_script_s_export_of_an_import_alias_is_undefined() {
 }
 
 #[test]
+fn a_module_script_s_type_export_looks_up_no_value() {
+    // Svelte 5.63.0 compiles each, and rsvelte refuses only the alias.
+    for (script, code) in [
+        ("export type { Q };", None),
+        ("import A = B.C; export type { A };", Some("unsupported")),
+        ("import A = B.C; export { type A };", Some("unsupported")),
+        (
+            "import A = B.C; export type { A as Z };",
+            Some("unsupported"),
+        ),
+        (
+            "import A = require(\"x\"); export type { A };",
+            Some("unsupported"),
+        ),
+    ] {
+        let source = format!("<script module lang=\"ts\">{script}</script>");
+        let raised = super::compile(&source, Target::Client).err();
+        assert_eq!(raised.as_deref(), code, "{source}");
+    }
+}
+
+#[test]
 fn a_namespace_export_is_erased_where_svelte_prints_it() {
     for script in [
         "export as namespace N;",

@@ -213,12 +213,14 @@ pub(super) fn undefined_exports<'p, 'a>(
     scoping: &'p Scoping,
     declares: impl Fn(SymbolId) -> bool + 'p,
 ) -> impl Iterator<Item = (&'p ExportSpecifier<'a>, &'p IdentifierReference<'a>)> {
+    // A type's export has no value to look up, and upstream's stripping removes it first.
     let exports = (program.body.iter()).filter_map(|statement| match statement {
-        Statement::ExportNamedDeclaration(export) => Some(export),
+        Statement::ExportNamedDeclaration(export) if export.export_kind.is_value() => Some(export),
         _ => None,
     });
     exports
         .flat_map(|export| &export.specifiers)
+        .filter(|specifier| specifier.export_kind.is_value())
         .filter_map(move |specifier| match &specifier.local {
             ModuleExportName::IdentifierReference(local)
                 if !(scoping.get_binding(scoping.root_scope_id(), local.name))
