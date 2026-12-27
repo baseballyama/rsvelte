@@ -68,14 +68,17 @@ jobs:
             echo "release=true" >> "$GITHUB_OUTPUT"
           fi
 
+  # The programs and the addon take two builds each, so each has a job of its own.
   build:
+    name: build (${{ matrix.platform.target }}, ${{ matrix.build }})
     needs: plan
     if: needs.plan.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
     strategy:
       # A hand-run build shows every target's result; a release stops at the first failure.
       fail-fast: ${{ github.event_name != 'workflow_dispatch' }}
       matrix:
-        include:
+        build: [programs, addon]
+        platform:
           - { target: aarch64-apple-darwin, runner: macos-15, node: arm64 }
           # Rosetta runs the training, so Node.js is x64 to load the x64 addon.
           - { target: x86_64-apple-darwin, runner: macos-15, node: x64 }
@@ -83,9 +86,9 @@ jobs:
           - { target: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm, node: arm64 }
           - { target: x86_64-unknown-linux-gnu, runner: ubuntu-22.04, node: x64 }
           - { target: x86_64-pc-windows-msvc, runner: windows-2025, node: x64 }
-    runs-on: ${{ matrix.runner }}
-    # Profile-guided optimization builds everything twice and trains in between.
-    timeout-minutes: 120
+    runs-on: ${{ matrix.platform.runner }}
+    # Profile-guided optimization builds twice and trains in between.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,7 +96,7 @@ jobs:
       # Releases are rare; their caches would only evict the ones CI restores on every push.
       - uses: ./.github/actions/rust
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.platform.target }}
           save: false
       # The oxc checkout that cargo makes has paths past Windows' 260 characters.
       - if: runner.os == 'Windows'
@@ -103,20 +106,22 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.1
-          architecture: ${{ matrix.node }}
+          architecture: ${{ matrix.platform.node }}
           package-manager-cache: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # Svelte and TypeScript for the training's typecheck project.
       - run: pnpm install --frozen-lockfile --filter @rsvelte-experimental/workspace
       # The training reads corpus/svelte/*/inputs.pack, plain files of this checkout.
-      - name: Build the programs and the Node.js addon with profile-guided optimization
+      - name: Build with profile-guided optimization
         shell: bash
         env:
-          TARGET: ${{ matrix.target }}
-        run: node tools/release/pgo.ts build --target "$TARGET"
-      - shell: bash
+          TARGET: ${{ matrix.platform.target }}
+          BUILD: ${{ matrix.build }}
+        run: node tools/release/pgo.ts "$BUILD" --target "$TARGET"
+      - if: matrix.build == 'programs'
+        shell: bash
         env:
-          TARGET: ${{ matrix.target }}
+          TARGET: ${{ matrix.platform.target }}
         run: |
           extension=""
           if [ "$RUNNER_OS" = Windows ]; then extension=.exe; fi
@@ -125,9 +130,10 @@ jobs:
             cp "target/$TARGET/dist/$program$extension" "artifacts/$TARGET/"
           done
           "artifacts/$TARGET/rsvelte$extension" --version
-      - shell: bash
+      - if: matrix.build == 'addon'
+        shell: bash
         env:
-          TARGET: ${{ matrix.target }}
+          TARGET: ${{ matrix.platform.target }}
         run: |
           case "$TARGET" in
             *windows*) addon=rsvelte_node.dll ;;
@@ -143,14 +149,16 @@ jobs:
               node apps/rsvelte/bin.js --version
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.build == 'programs'
         with:
-          name: rsvelte-${{ matrix.target }}
+          name: rsvelte-${{ matrix.platform.target }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.build == 'addon'
         with:
-          name: binding-${{ matrix.target }}
+          name: binding-${{ matrix.platform.target }}
           path: bindings/
           if-no-files-found: error
           retention-days: 7

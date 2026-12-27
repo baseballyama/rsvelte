@@ -1,8 +1,8 @@
-// Builds a platform's release programs and addon with profile-guided optimization: an instrumented
+// Builds a platform's release programs or addon with profile-guided optimization: an instrumented
 // build runs format, lint and typecheck over the corpus sources in pgo-training.json, and the
 // release build reads the merged profile.
 //
-//   node tools/release/pgo.ts build --target <triple>
+//   node tools/release/pgo.ts <programs|addon> --target <triple>
 //
 // The profile matches a function only when both builds compile it identically, so the two builds
 // share one argument list and one environment, and differ in RUSTFLAGS alone.
@@ -31,9 +31,13 @@ export function cargoInvocation(
 	const packages =
 		which === 'programs'
 			? ['-p', 'rsvelte_command_line', '-p', 'rsvelte_content_mapper']
-			: ['-p', 'rsvelte_node', '--lib'];
-	const binaries =
-		which === 'programs' ? ['--bin', 'rsvelte', '--bin', 'rsvelte-content-mapper'] : [];
+			: ['-p', 'rsvelte_node', '-p', 'rsvelte_content_mapper', '--lib'];
+	// The addon's training starts the content mapper beside it.
+	const binaries = [
+		...(which === 'programs' ? ['--bin', 'rsvelte'] : []),
+		'--bin',
+		'rsvelte-content-mapper',
+	];
 	return {
 		args: ['build', '--profile', 'dist', '--locked', '--target', target, ...packages, ...binaries],
 		env: { ...environment, RUSTFLAGS: rustflags },
@@ -126,24 +130,27 @@ function writeTraining(directory: string): void {
 		);
 }
 
-function train(directory: string, programs: string, addon: string): void {
-	const commands = [
-		['format', '--threads=1', '--check', 'files'],
-		['format', '--threads=1', '--check', '-c', 'options.json', 'files'],
-		['lint', '--threads', '1', 'files'],
-	];
-	const rsvelte = path.join(programs, process.platform === 'win32' ? 'rsvelte.exe' : 'rsvelte');
-	const quiet = { cwd: directory, stdio: 'ignore' } as const;
-	for (const command of commands) run(rsvelte, command, quiet, FOUND);
-	run(rsvelte, ['typecheck'], { ...quiet, cwd: path.join(directory, 'typecheck') }, FOUND);
-	const env = { ...process.env, RSVELTE_BINDING: addon };
-	for (const command of commands)
-		run(
-			process.execPath,
-			[path.join(ROOT, 'apps/rsvelte/bin.js'), ...command],
-			{ ...quiet, env },
-			FOUND,
-		);
+/** The command and leading arguments that run a build's `rsvelte`, and the addon it loads. */
+function program(which: Build, target: string): { command: string[]; env: NodeJS.ProcessEnv } {
+	const built = path.join(ROOT, 'target', target, 'dist');
+	if (which === 'addon')
+		return {
+			command: [process.execPath, path.join(ROOT, 'apps/rsvelte/bin.js')],
+			env: { ...process.env, RSVELTE_BINDING: path.join(built, addonFile(target)) },
+		};
+	const name = process.platform === 'win32' ? 'rsvelte.exe' : 'rsvelte';
+	return { command: [path.join(built, name)], env: process.env };
+}
+
+function train(directory: string, which: Build, target: string): void {
+	const { command, env } = program(which, target);
+	const [executable, ...leading] = command;
+	const rsvelte = (args: string[], cwd: string) =>
+		run(executable!, [...leading, ...args], { cwd, env, stdio: 'ignore' }, FOUND);
+	rsvelte(['format', '--threads=1', '--check', 'files'], directory);
+	rsvelte(['format', '--threads=1', '--check', '-c', 'options.json', 'files'], directory);
+	rsvelte(['lint', '--threads', '1', 'files'], directory);
+	rsvelte(['typecheck'], path.join(directory, 'typecheck'));
 }
 
 function addonFile(target: string): string {
@@ -151,16 +158,15 @@ function addonFile(target: string): string {
 	return target.includes('apple') ? 'librsvelte_node.dylib' : 'librsvelte_node.so';
 }
 
-function buildWithProfile(target: string): void {
+function buildWithProfile(which: Build, target: string): void {
 	const raw = path.join(WORK, 'raw');
 	const profile = path.join(WORK, 'merged.profdata');
 	fs.rmSync(raw, { recursive: true, force: true });
 	// Outside the repository, so that neither its ignore files nor its configuration apply.
 	const training = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvelte-pgo-'));
 	writeTraining(training);
-	for (const b of ['programs', 'addon'] as const) cargo(b, target, `-Cprofile-generate=${raw}`);
-	const programs = path.join(ROOT, 'target', target, 'dist');
-	train(training, programs, path.join(programs, addonFile(target)));
+	cargo(which, target, `-Cprofile-generate=${raw}`);
+	train(training, which, target);
 	fs.rmSync(training, { recursive: true });
 	const sysroot = run('rustc', ['--print', 'sysroot']).trim();
 	const host = /host: (\S+)/.exec(run('rustc', ['-vV']))![1]!;
@@ -173,17 +179,17 @@ function buildWithProfile(target: string): void {
 	console.error(`profile: ${count} counted blocks`);
 	if (count < COUNT_FLOOR)
 		throw new Error(`the training ran almost nothing (${count} counted blocks)`);
-	for (const b of ['programs', 'addon'] as const) {
-		const output = cargo(
-			b,
-			target,
-			`-Cprofile-use=${profile} -Cllvm-args=-pgo-warn-missing-function`,
+	const output = cargo(
+		which,
+		target,
+		`-Cprofile-use=${profile} -Cllvm-args=-pgo-warn-missing-function`,
+	);
+	const missing = missingProfiles(output);
+	console.error(`${which}: ${missing} functions without a profile`);
+	if (missing > MISSING_LIMIT)
+		throw new Error(
+			`${which}: the profile does not match the build (${missing} functions miss it)`,
 		);
-		const missing = missingProfiles(output);
-		console.error(`${b}: ${missing} functions without a profile`);
-		if (missing > MISSING_LIMIT)
-			throw new Error(`${b}: the profile does not match the build (${missing} functions miss it)`);
-	}
 }
 
 if (import.meta.main) {
@@ -191,9 +197,10 @@ if (import.meta.main) {
 		allowPositionals: true,
 		options: { target: { type: 'string' } },
 	});
-	if (positionals[0] !== 'build' || !values.target) {
-		console.error('usage: node tools/release/pgo.ts build --target <triple>');
+	const [which] = positionals;
+	if ((which !== 'programs' && which !== 'addon') || !values.target) {
+		console.error('usage: node tools/release/pgo.ts <programs|addon> --target <triple>');
 		process.exit(2);
 	}
-	buildWithProfile(values.target);
+	buildWithProfile(which, values.target);
 }
