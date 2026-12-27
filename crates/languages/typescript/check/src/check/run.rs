@@ -284,9 +284,9 @@ impl Tsc {
         Ok((session, Left { open, check: None }, own))
     }
 
-    /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import where it is `reported`, but none in a document TypeScript does not
-    /// load.
+    /// The errors of `checked`, at the lines of the documents `index` names, with what
+    /// TypeScript says of each `untyped` import where TS7016 is `reported`, but none in a document
+    /// TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
@@ -325,8 +325,8 @@ impl Tsc {
             .chain(
                 untyped
                     .iter()
-                    .filter(|import| reported && !unloaded[import.file] && !import.silenced(req))
-                    .map(|import| Ok(import.finding())),
+                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
+                    .filter_map(|import| import.finding(reported).map(Ok)),
             )
             .collect()
     }

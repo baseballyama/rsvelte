@@ -119,6 +119,8 @@ pub struct Import {
     pub names: Vec<String>,
     /// The exports the import names, such as `a` of `{ a as b }`.
     pub imported: Vec<String>,
+    /// Whether it is the name of a `declare module "…"` that augments the module.
+    pub augments: bool,
     /// The `@ts-ignore` or `@ts-expect-error` comment that silences the errors of its line.
     pub silenced: Option<Span>,
 }
