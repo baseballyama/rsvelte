@@ -12,7 +12,7 @@ use crate::lower::validation::Unit;
 impl<'o> ServerCompilationContext<'_, 'o> {
     pub(super) fn rewrite(&self) -> ScriptRewrite<'_, 'o> {
         ScriptRewrite {
-            dev: self.dev,
+            dev: self.development.dev,
             tracker: Some(self.tracker),
             ..ScriptRewrite::new(self.b, Target::Server, self.res, Unit::Component)
         }

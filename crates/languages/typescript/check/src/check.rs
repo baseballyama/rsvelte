@@ -5,7 +5,7 @@
 //! inputs use their language's mapping policy.
 
 use std::collections::BTreeSet;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rsvelte_kernel::computation::database::{ArtifactRegistry, DocumentContext, Facet};
@@ -15,6 +15,7 @@ use rsvelte_kernel::diagnostics::{Diagnostic, Finding};
 use rsvelte_kernel::output::emitter::{Atom, Emitter, Mapping};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_typescript_content_mapper::declaration_beside;
 
 use crate::type_checker::TypeChecker;
 
@@ -146,6 +147,9 @@ pub struct TypeScriptEnv {
     /// Suffixes, such as `.svelte`, that an import of `x<suffix>` also reaches as the script
     /// `x<suffix>.ts` when no such document exists, as the language's own checker resolves it.
     pub script_modules: Vec<&'static str>,
+    /// The extensions, such as `.svelte`, whose files an import reads by the declaration beside
+    /// them, such as `C.svelte.d.ts`, as the language's own checker resolves it.
+    pub declared: Vec<&'static str>,
     /// What the language's own checker appends to TypeScript's message of a code that contains a
     /// text (`""` for any message), by the code and the text.
     pub notes: Vec<((u32, &'static str), &'static str)>,
@@ -159,6 +163,12 @@ pub struct TypeScriptEnv {
 pub type ReadsAsJavaScript = fn(&str) -> bool;
 
 impl TypeScriptEnv {
+    /// Whether an import of the file at `path` reads the declaration beside it instead.
+    pub(crate) fn reads_declaration(&self, path: &Path) -> bool {
+        let name = path.to_string_lossy();
+        self.declared.iter().any(|e| name.ends_with(e)) && declaration_beside(path).is_some()
+    }
+
     /// Adds `other`'s entries.
     ///
     /// # Errors
@@ -189,6 +199,7 @@ impl TypeScriptEnv {
         })?;
         merge_set(&mut self.include, &other.include);
         merge_set(&mut self.script_modules, &other.script_modules);
+        merge_set(&mut self.declared, &other.declared);
         for &(extension, reads) in &other.javascript {
             if !self.javascript.iter().any(|&(held, _)| held == extension) {
                 self.javascript.push((extension, reads));

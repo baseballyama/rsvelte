@@ -37,6 +37,7 @@ mod typecheck_component_values;
 mod typecheck_config_dir;
 mod typecheck_content_mappers;
 mod typecheck_declarations;
+mod typecheck_declared_components;
 mod typecheck_each;
 mod typecheck_events;
 // Only outside Windows can a file name hold a `\`.

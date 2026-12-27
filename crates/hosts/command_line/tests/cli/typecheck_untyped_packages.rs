@@ -452,8 +452,8 @@ fn typecheck_does_not_check_a_javascript_component_beyond_the_node_module_javasc
 }
 
 /// A package that ships `Icon.svelte.d.ts` beside its JavaScript component: an import that reaches
-/// the declaration is typed, also where the program holds the component, here because the page
-/// imports it by its path. The checker names the modules of both files alike.
+/// either file is typed, and neither is untyped JavaScript. The checker names the modules of both
+/// files alike. svelte-check finds no module where an export names the component itself.
 #[test]
 fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
@@ -481,20 +481,16 @@ fn typecheck_reads_a_package_component_by_the_declaration_its_import_reaches() {
         ),
         (
             "node_modules/icons/dist/Icon.svelte.d.ts",
-            "export declare const size: number;\n",
+            "import { SvelteComponent } from \"svelte\";\nexport declare const size: number;\n\
+             export default class Icon extends SvelteComponent<{ size: string }> {}\n",
         ),
     ]);
     let output = project.rsvelte_in("", &["typecheck"]);
-    let component = project.0.join("node_modules/icons/dist/Icon.svelte");
     assert_eq!(
         format!("{}{}", text(&output.stdout), text(&output.stderr)),
-        format!(
-            "src/Page.svelte(3,24): error TS7016: Could not find a declaration file for module \
-             'icons/component'. '{}' implicitly has an 'any' type.\n\
-             src/Page.svelte(4,8): error TS2322: Type 'number' is not assignable to type \
-             'string'.\n\nFound 2 errors in 1 file.\n",
-            typescript(&component)
-        )
-        .native()
+        "src/Page.svelte(4,8): error TS2322: Type 'number' is not assignable to type 'string'.\n\
+         src/Page.svelte(7,15): error TS2322: Type 'number' is not assignable to type \
+         'string'.\n\nFound 2 errors in 1 file.\n"
+            .native()
     );
 }

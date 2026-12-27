@@ -230,6 +230,9 @@ fn read_message(input: &mut impl BufRead) -> Result<Option<Vec<u8>>, Box<dyn std
     Ok(Some(body))
 }
 
+mod declaration;
+pub use declaration::declaration_beside;
+
 mod mappings;
 pub use mappings::write_mappings;
 
