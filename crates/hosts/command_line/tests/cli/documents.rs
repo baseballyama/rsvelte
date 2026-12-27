@@ -177,7 +177,7 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
         );
         assert_eq!(output.files[0].text, compiled, "{source}");
     }
-    // A `!` or type arguments end the tag's optional chain, which tsc prints in parentheses.
+    // tsc prints in parentheses a tag's optional chain it erased any type from, and only that.
     for (source, compiled) in [
         ("a?.b!`c`;", "(a?.b) `c`;"),
         ("a?.b<T>`c`;", "(a?.b) `c`;"),
@@ -186,6 +186,15 @@ fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
         ("a?.b()!`c`;", "(a?.b()) `c`;"),
         ("a?.b!.c`d`;", "(a?.b.c) `d`;"),
         ("a?.b!\n`c`;", "(a?.b) `c`;"),
+        ("a?.b<T>()`c`;", "(a?.b()) `c`;"),
+        ("a?.b<T>(1)`c`;", "(a?.b(1)) `c`;"),
+        ("a?.b.c<T>()`d`;", "(a?.b.c()) `d`;"),
+        ("a?.[0]<T>()`c`;", "(a?.[0]()) `c`;"),
+        ("a?.<T>()`c`;", "(a?.()) `c`;"),
+        ("a?.b?.<T>()`c`;", "(a?.b?.()) `c`;"),
+        ("a?.b<T>().c`d`;", "(a?.b().c) `d`;"),
+        ("a?.b(x as any)`c`;", "(a?.b(x)) `c`;"),
+        ("a?.b`c`;", "a?.b `c`;"),
     ] {
         let output = task(source, "ts.compile/default");
         assert!(
