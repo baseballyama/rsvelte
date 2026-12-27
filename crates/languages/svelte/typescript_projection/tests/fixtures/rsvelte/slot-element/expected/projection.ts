@@ -54,6 +54,6 @@ function $$render() {
     },
   });
 }
-export const SlotElement__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const SlotElement__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof SlotElement__SvelteComponent_>} SlotElement__SvelteComponent_ */
 export default SlotElement__SvelteComponent_;

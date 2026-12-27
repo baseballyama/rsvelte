@@ -39,6 +39,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<globalThis.Record<string, never>, {}, "">} */ (__rsvelte_export_component))();
 }
-export const AttachEach__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const AttachEach__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof AttachEach__SvelteComponent_>} AttachEach__SvelteComponent_ */
 export default AttachEach__SvelteComponent_;

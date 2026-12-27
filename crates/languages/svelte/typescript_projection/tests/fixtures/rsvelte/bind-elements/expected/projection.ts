@@ -226,6 +226,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "open" | "w">} */ (__rsvelte_export_component))();
 }
-export const BindElements__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const BindElements__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof BindElements__SvelteComponent_>} BindElements__SvelteComponent_ */
 export default BindElements__SvelteComponent_;

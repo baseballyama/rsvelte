@@ -51,6 +51,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const StoreSubscriptions__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const StoreSubscriptions__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof StoreSubscriptions__SvelteComponent_>} StoreSubscriptions__SvelteComponent_ */
 export default StoreSubscriptions__SvelteComponent_;

@@ -15,6 +15,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "10">} */ (__rsvelte_export_component))();
 }
-export const PropsBigintKey__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const PropsBigintKey__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof PropsBigintKey__SvelteComponent_>} PropsBigintKey__SvelteComponent_ */
 export default PropsBigintKey__SvelteComponent_;
