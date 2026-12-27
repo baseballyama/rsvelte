@@ -36318,6 +36318,13 @@ export const y = N.b;
   {@render body(labelled)}
 {/if}
 
+=== 69 pattern/ambient-accessor-initializer.svelte	svelte	runes	rejected
+<script lang="ts">
+	declare class C {
+		accessor x = 1;
+	}
+</script>
+
 === 59 pattern/bind-dashed-name.svelte	svelte	runes	rejected
 <script>
 	let a = $state(0);

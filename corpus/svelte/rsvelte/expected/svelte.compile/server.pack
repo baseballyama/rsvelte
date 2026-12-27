@@ -58078,6 +58078,22 @@ export default function Type_only_imports_and_exports($$renderer, $$props) {
 		if ($$store_subs) $.unsubscribe_stores($$store_subs);
 	});
 }
+=== 256 pattern/ambient-accessor-initializer.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Initializers are not allowed in ambient contexts.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	}
+}
+
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",

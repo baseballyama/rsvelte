@@ -3842,6 +3842,7 @@ svelte/rsvelte/pattern/adversarial/runes/rejected-static-state-field.svelte	offi
 svelte/rsvelte/pattern/adversarial/snippets/rejected-slot-snippet-conflict.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/special-elements/rejected-root-svelte-fragment.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	official-rejected
+svelte/rsvelte/pattern/ambient-accessor-initializer.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dashed-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-member-name.svelte	official-rejected
