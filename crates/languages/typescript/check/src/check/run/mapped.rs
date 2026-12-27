@@ -1,11 +1,10 @@
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::emitter::{Atom, Mapping};
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
 
-use super::untyped::Texts;
 use super::{CheckRequest, declared};
 use crate::check::StandIn;
 
@@ -28,7 +27,7 @@ impl CheckRequest<'_> {
     /// imports read the declaration beside it has a path that no import names, since the mapper
     /// serves the declaration at its own.
     pub(super) fn checked_path(&self, root: &Path, index: usize) -> PathBuf {
-        let path = normalized(&root.join(&self.documents[index]));
+        let path = self.own_path(root, index);
         if self.mapped(index).is_some() && self.env.reads_declaration(&path) {
             declared::source_path(&path)
         } else if self.checked_at_own_path(&path, index) {
@@ -38,6 +37,11 @@ impl CheckRequest<'_> {
             name.push(".ts");
             name.into()
         }
+    }
+
+    /// Document `index`'s absolute path.
+    pub(super) fn own_path(&self, root: &Path, index: usize) -> PathBuf {
+        normalized(&root.join(&self.documents[index]))
     }
 
     fn checked_at_own_path(&self, path: &Path, index: usize) -> bool {
@@ -51,7 +55,7 @@ impl CheckRequest<'_> {
     /// Whether the checker reads document `index` at its own path with the text the disk holds
     /// there, which the host read from it.
     pub(super) fn checked_as_on_disk(&self, root: &Path, index: usize) -> bool {
-        let path = normalized(&root.join(&self.documents[index]));
+        let path = self.own_path(root, index);
         self.on_disk[index] && self.checked_path(root, index) == path
     }
 
@@ -139,23 +143,12 @@ pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
     output.key("contentMappers").begin_array().end_array();
 }
 
-/// The projection of an untyped JavaScript document: an `any` export and no import, as
-/// TypeScript reads a JavaScript file it does not load, so nothing only the document imports is
-/// loaded either.
-const UNTYPED: &str = "export const untyped = /** @type {any} */ (0);\n\
-    /** @typedef {any} untyped */\nexport default untyped;\n";
+/// What an import of each JavaScript component TypeScript does not load reads, by its path.
+pub(super) type Faces = BTreeMap<PathBuf, String>;
 
-/// The precomputed mapper's store: each content-mapped document's projection by checked path,
-/// with those in `texts` in place of their own, by document, and those at the paths of `untyped`
-/// read as untyped JavaScript, and the sorted `packaged`
-/// components, which are no documents, that the mapper projects with an `any` default export.
-fn store_json(
-    req: &CheckRequest<'_>,
-    root: &Path,
-    paths: &[PathBuf],
-    (untyped, packaged): (&HashSet<PathBuf>, &[&Path]),
-    texts: &BTreeMap<usize, Texts>,
-) -> String {
+/// The precomputed mapper's store: each content-mapped document's projection by checked path, and
+/// the `faces` at theirs. A face at a document's own path is all the checker reads there.
+fn store_json(req: &CheckRequest<'_>, root: &Path, paths: &[PathBuf], faces: &Faces) -> String {
     let mut output = StructuredDataWriter::new(false);
     output.begin_object().key("files").begin_object();
     let mut entry = |path: &Path, [source, text, extension]: [&str; 3], mappings, atoms| {
@@ -171,71 +164,55 @@ fn store_json(
         rsvelte_typescript_content_mapper::write_mappings(mappings, atoms, &mut output);
         output.end_object();
     };
+    let mut others: BTreeMap<&Path, &str> = (faces.iter())
+        .map(|(path, face)| (path.as_path(), face.as_str()))
+        .collect();
     for (index, path) in paths.iter().enumerate() {
         let Some(file) = req.mapped(index) else {
             continue;
         };
-        let own = (file.source.as_str(), req.files[index]);
-        let (source, text) = texts.get(&index).map_or(own, |texts| {
-            let source = texts.source.as_deref().unwrap_or(own.0);
-            (source, texts.projection.as_str())
-        });
-        if untyped.contains(path) {
-            entry(path, [source, UNTYPED, ".js"], &[], &[]);
-            continue;
+        let own = req.own_path(root, index);
+        if let Some(face) = others.remove(own.as_path()) {
+            entry(&own, [&file.source, face, ".ts"], &[], &[]);
+            if own == *path {
+                continue;
+            }
         }
-        let strings = [source, text, file.generated_extension];
+        let strings = [
+            file.source.as_str(),
+            req.files[index],
+            file.generated_extension,
+        ];
         entry(path, strings, &file.mappings, &file.atoms);
     }
     // A stand-in reads as the script it is.
     for (path, StandIn { text, .. }) in req.stand_ins(root) {
-        if packaged.binary_search(&path.as_path()).is_err() {
-            entry(&path, [text, text, ".ts"], &[], &[]);
+        let face = others.remove(path.as_path()).unwrap_or(text);
+        entry(&path, [text, face, ".ts"], &[], &[]);
+    }
+    // A component of a package is no document.
+    for (path, face) in others {
+        if let Ok(text) = std::fs::read_to_string(path) {
+            let source = text.strip_prefix('\u{feff}').unwrap_or(&text);
+            entry(path, [source, face, ".ts"], &[], &[]);
         }
     }
-    output.end_object().key("untyped").begin_array();
-    for path in packaged {
-        output.write_string(&paths::typescript(path));
-    }
-    output.end_array().end_object();
+    output.end_object().end_object();
     output.finish()
 }
 
-/// The store to read where the components at the paths of `untyped` read as untyped JavaScript:
-/// `store` where it already says so, else one beside it whose projections of the documents among
-/// them are [`UNTYPED`] and which reads `texts` in place of the projections of their documents.
-/// Where `all` JavaScript is untyped, the run declares it to the projections of the components that
-/// are no documents. The mapper reads a store once per options, so this one has a name of its own.
-pub(super) fn untyped_store(
+/// Writes the store with `faces` beside `store`. The mapper reads a store once per options, so
+/// the store of each `pass` has a name of its own.
+pub(super) fn write_faces(
     req: &CheckRequest<'_>,
     root: &Path,
     paths: &[PathBuf],
-    (untyped, all): (&HashSet<PathBuf>, bool),
-    texts: &BTreeMap<usize, Texts>,
-    store: PathBuf,
+    faces: &Faces,
+    (store, pass): (&Path, u32),
 ) -> Result<PathBuf, String> {
-    let mut packaged: Vec<&Path> = Vec::new();
-    if !all && !untyped.is_empty() {
-        let documents: HashSet<&PathBuf> = paths.iter().collect();
-        packaged.extend(
-            (untyped.iter())
-                .filter(|path| !documents.contains(path))
-                .map(PathBuf::as_path),
-        );
-        packaged.sort_unstable();
-    }
-    if packaged.is_empty()
-        && !paths.iter().any(|path| untyped.contains(path))
-        && !texts.keys().any(|&file| req.mapped(file).is_some())
-    {
-        return Ok(store);
-    }
-    let path = store.with_file_name("projections-untyped.json");
-    std::fs::write(
-        &path,
-        store_json(req, root, paths, (untyped, &packaged), texts),
-    )
-    .map_err(|e| format!("{}: {e}", path.display()))?;
+    let path = store.with_file_name(format!("projections-{pass}.json"));
+    std::fs::write(&path, store_json(req, root, paths, faces))
+        .map_err(|e| format!("{}: {e}", path.display()))?;
     Ok(path)
 }
 
@@ -249,11 +226,8 @@ pub(super) fn write_mapper(
     root: &Path,
     paths: &[PathBuf],
 ) -> Result<PathBuf, String> {
-    std::fs::write(
-        store,
-        store_json(req, root, paths, (&HashSet::new(), &[]), &BTreeMap::new()),
-    )
-    .map_err(|e| format!("{}: {e}", store.display()))?;
+    std::fs::write(store, store_json(req, root, paths, &Faces::new()))
+        .map_err(|e| format!("{}: {e}", store.display()))?;
     let package = support.join(super::MAPPER_PACKAGE);
     std::fs::create_dir_all(&package).map_err(|e| e.to_string())?;
     std::fs::write(

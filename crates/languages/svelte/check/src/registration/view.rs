@@ -203,6 +203,15 @@ pub(super) fn imports(component: &Component, source: &str) -> Vec<Import> {
         .collect()
 }
 
+/// Each name an import of the component may take but the default.
+pub(super) fn exports(component: &Component) -> Vec<String> {
+    (component.module.iter())
+        .flat_map(|script| {
+            rsvelte_typescript_check::exports(component.javascript.get_program(script.program))
+        })
+        .collect()
+}
+
 fn env_of(
     env: Option<&Result<Arc<TypeScriptEnv>, String>>,
 ) -> Result<&Arc<TypeScriptEnv>, Diagnostic> {

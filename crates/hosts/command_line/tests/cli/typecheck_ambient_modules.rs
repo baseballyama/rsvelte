@@ -143,3 +143,40 @@ fn typecheck_reports_a_missing_component_in_a_project_without_components() {
             .native()
     );
 }
+
+/// Every reference to one component reads the same module: an import of a script, one of the
+/// markup, and one of a package's declarations. svelte-check 4.8.2 reports only the last line of
+/// `use.ts`.
+#[test]
+fn typecheck_gives_every_reference_to_an_untyped_component_one_module() {
+    let project = linked(
+        "",
+        &[
+            ("app/src/env.d.ts", ENV),
+            (
+                "app/src/P.svelte",
+                "<script lang=\"ts\">\n  let load: () => Promise<typeof import('dep/C.svelte')> =\n    \
+                 () => import('dep/C.svelte');\n</script>\n\n\
+                 <button onclick={() => (load = () => import('dep/C.svelte'))}>{load}</button>\n",
+            ),
+            (
+                "app/src/use.ts",
+                "import { take } from 'dep';\ntake(() => import('dep/C.svelte'));\n\
+                 take(() => import('dep'));\n",
+            ),
+            ("dep/package.json", r#"{"name":"dep","types":"index.d.ts"}"#),
+            (
+                "dep/index.d.ts",
+                "export declare function take(\n  load: () => Promise<typeof import('./C.svelte')>,\n\
+                 ): void;\n",
+            ),
+            ("dep/C.svelte", PROPS),
+        ],
+    );
+    let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+    assert!(
+        report.starts_with(&"src/use.ts(3,12): error TS2322".native()),
+        "{report}"
+    );
+    assert!(report.contains("Found 1 error in 1 file."), "{report}");
+}

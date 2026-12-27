@@ -7,7 +7,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::emitter::Emitter;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_check::{
-    Check, CheckedDocument, Documents, MappedLanguage, MappedLanguages, TypeCheckers,
+    Check, CheckedDocument, Documents, FileReader, MappedLanguage, MappedLanguages, TypeCheckers,
     TypeScriptDocument, TypeScriptEnv, TypeScriptStandIn, TypeScriptView,
 };
 use rsvelte_vue_semantic::Resolved;
@@ -95,8 +95,12 @@ fn typescript_env(vue: &std::path::Path, content_mapper: &std::path::Path) -> Ty
         // extensions cannot say.
         declared: Vec::new(),
         notes: Vec::new(),
-        javascript: vec![(EXTENSION, crate::content_mapper::reads_as_javascript)],
-        imports: vec![(EXTENSION, crate::content_mapper::imports)],
+        readers: vec![FileReader {
+            extension: EXTENSION,
+            is_javascript: crate::content_mapper::reads_as_javascript,
+            imports: crate::content_mapper::imports,
+            exports: crate::content_mapper::exports,
+        }],
         paths: vec![
             ("vue".to_owned(), vue.join("dist/vue.d.mts")),
             (

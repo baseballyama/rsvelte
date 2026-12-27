@@ -57,10 +57,8 @@ fn imports_of(req: &CheckRequest<'_>, path: &Path) -> Vec<Import> {
     let Ok(text) = std::fs::read_to_string(path) else {
         return Vec::new();
     };
-    let name = path.to_string_lossy();
-    let mut languages = req.env.imports.iter();
-    if let Some((_, imports)) = languages.find(|(extension, _)| name.ends_with(extension)) {
-        return imports(&text);
+    if let Some(reader) = req.env.reader(path) {
+        return (reader.imports)(&text);
     }
     let Ok(source_type) = SourceType::from_path(path) else {
         return Vec::new();

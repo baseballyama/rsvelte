@@ -3,4 +3,4 @@
 '@rsvelte/cli': patch
 ---
 
-`typecheck` gives an import of a JavaScript component the type your `declare module '*.svelte'` declares, where TypeScript does not load the component.
+`typecheck` gives a JavaScript component that TypeScript does not load the type your `declare module '*.svelte'` declares. Without such a declaration, every name you import from the component is `any`.

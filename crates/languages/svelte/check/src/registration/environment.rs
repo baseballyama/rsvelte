@@ -3,7 +3,8 @@
 
 use std::path::PathBuf;
 
-use rsvelte_typescript_check::TypeScriptEnv;
+use rsvelte_svelte_syntax::parse::parse;
+use rsvelte_typescript_check::{FileReader, TypeScriptEnv};
 
 /// What svelte-check adds to the project of the `svelte` package on the disk.
 pub(super) fn typescript_env(
@@ -48,15 +49,17 @@ pub(super) fn package_env(
         script_modules: vec![".svelte"],
         declared: vec![".svelte"],
         // svelte-check reads a component as JavaScript unless a script is TypeScript.
-        javascript: vec![(".svelte", |text| {
-            !rsvelte_svelte_syntax::parse::checked_scripts(text).typescript
-        })],
-        imports: vec![(".svelte", |text| {
-            rsvelte_svelte_syntax::parse::parse(text).map_or_else(
-                |_| Vec::new(),
-                |component| super::view::imports(&component, text),
-            )
-        })],
+        readers: vec![FileReader {
+            extension: ".svelte",
+            is_javascript: |text| !rsvelte_svelte_syntax::parse::checked_scripts(text).typescript,
+            imports: |text| {
+                parse(text).map_or_else(
+                    |_| Vec::new(),
+                    |component| super::view::imports(&component, text),
+                )
+            },
+            exports: |text| parse(text).map_or_else(|_| Vec::new(), |it| super::view::exports(&it)),
+        }],
         // svelte-check's `adjustIfNecessary` for Svelte 5, in language-tools'
         // `packages/language-server/src/plugins/typescript/features/DiagnosticsProvider.ts`.
         notes: vec![

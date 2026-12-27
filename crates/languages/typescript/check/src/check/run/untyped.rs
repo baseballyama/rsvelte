@@ -43,8 +43,6 @@ pub(crate) struct CheckedImport {
     pub import: Import,
     /// Where the checker reads the specifier, in UTF-16 code units of the projection.
     pub position: u32,
-    /// The same place, in bytes.
-    pub generated: u32,
 }
 
 /// `document`'s imports as the run reads them; `source` is the document's text.
@@ -88,7 +86,6 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
             CheckedImport {
                 import,
                 position: units,
-                generated: inside,
             }
         })
         .collect()
@@ -101,8 +98,8 @@ pub(super) struct UntypedImport<'a> {
     pub import: &'a Import,
     /// The document it reads, as the checker names it.
     pub module: PathBuf,
-    /// Where the checker's text of the importing document has the specifier, in bytes.
-    pub generated: u32,
+    /// Whether an ambient module declares it, so that TypeScript reports nothing of it.
+    pub declared: bool,
 }
 
 impl UntypedImport<'_> {
@@ -114,6 +111,9 @@ impl UntypedImport<'_> {
     /// What TypeScript reports for the import: an augmentation is an error whether or not an
     /// `implicit_any` is one.
     pub(super) fn finding(&self, implicit_any: bool) -> Option<TypeScriptDiagnostic> {
+        if self.declared {
+            return None;
+        }
         let specifier = &self.import.specifier;
         let module = paths::typescript(&self.module);
         let (code, message) = if self.import.augments {
@@ -265,7 +265,7 @@ pub(super) fn imports<'a>(
                     file: *file,
                     import: &checked.import,
                     module,
-                    generated: checked.generated,
+                    declared: false,
                 });
             }
         }
@@ -284,11 +284,12 @@ const NOT_A_MODULE: u32 = 2306;
 /// What an import reports of a module that lacks what it names: no such export, alone, with a
 /// suggestion or with a default to import instead; no default export.
 const NOT_EXPORTED: [u32; 4] = [2305, 2724, 2614, 1192];
+/// `Property '{0}' does not exist on type '{1}'.`, alone or with a suggestion.
+const NO_PROPERTY: [u32; 2] = [2339, 2551];
 
 /// Whether `found` is one TypeScript does not report on an import that is `any`: a read of a name
 /// one of `untyped` binds, as a type, or what its declaration says the module lacks or is not. The
-/// projection's export of a JavaScript component is a value only, and a stand-in may export less
-/// than the component or be no module.
+/// module it reads holds only what the component exports.
 pub(super) fn hides(
     found: &TypeScriptDiagnostic,
     (untyped, reported): (&[UntypedImport<'_>], bool),
@@ -305,7 +306,9 @@ pub(super) fn hides(
         }
         // The directive silences an error the checker does not know of.
         UNUSED_DIRECTIVE => untyped.any(|untyped| {
-            (reported || untyped.import.augments) && untyped.import.silenced == Some(span)
+            untyped.import.silenced == Some(span)
+                && !untyped.declared
+                && (reported || untyped.import.augments)
         }),
         NOT_A_MODULE => untyped.any(|untyped| untyped.import.at == span),
         code if NOT_EXPORTED.contains(&code) => {
@@ -320,6 +323,13 @@ pub(super) fn hides(
                     && untyped.any(|untyped| std::ptr::eq(untyped.import, import))
             })
         }
+        // A namespace import holds what the module exports.
+        code if NO_PROPERTY.contains(&code) => untyped.any(|untyped| {
+            let module = paths::typescript(&untyped.module);
+            (found.message).contains(&format!(
+                "does not exist on type 'typeof import(\"{module}\")'"
+            ))
+        }),
         _ => false,
     }
 }
@@ -352,10 +362,8 @@ pub(super) fn packaged(
     javascript: &HashSet<PathBuf>,
 ) -> Vec<PathBuf> {
     let reads = |path: &Path| {
-        let name = path.to_string_lossy();
-        let mut languages = req.env.javascript.iter();
-        languages.any(|&(extension, reads)| {
-            name.ends_with(extension) && std::fs::read_to_string(path).is_ok_and(|t| reads(&t))
+        req.env.reader(path).is_some_and(|reader| {
+            std::fs::read_to_string(path).is_ok_and(|text| (reader.is_javascript)(&text))
         })
     };
     (reached.iter())
@@ -438,6 +446,7 @@ pub(super) enum UntypedJavaScript {
 /// ones, which TypeScript does not load.
 pub(super) struct UntypedDocuments {
     pub(super) kind: UntypedJavaScript,
+    /// At their own paths, and at those the checker reads their sources at.
     pub(super) javascript: HashSet<PathBuf>,
     pub(super) external: HashSet<PathBuf>,
 }
@@ -445,20 +454,14 @@ pub(super) struct UntypedDocuments {
 impl UntypedDocuments {
     /// Whether an import may be untyped.
     pub(super) fn any(&self) -> bool {
-        self.kind == UntypedJavaScript::All || !self.external.is_empty()
+        self.kind == UntypedJavaScript::All && !self.javascript.is_empty()
+            || !self.external.is_empty()
     }
 
     /// Whether an import of `path` is untyped.
     fn is(&self, path: &Path) -> bool {
         self.external.contains(path)
-            || (self.kind == UntypedJavaScript::All) && self.javascript.contains(path)
-    }
-
-    /// Whether TypeScript would not load `path`: it loads no untyped JavaScript file the tsconfig
-    /// does not select, whatever imports it, as the project `reached` only through an import, nor
-    /// a component a search of `node_modules` finds beyond `maxNodeModuleJsDepth`.
-    pub(super) fn unloaded(&self, path: &Path, reached: &HashSet<PathBuf>) -> bool {
-        self.is(path) && (reached.contains(path) || self.external.contains(path))
+            || self.kind == UntypedJavaScript::All && self.javascript.contains(path)
     }
 }
 
@@ -492,17 +495,7 @@ pub(super) fn reported(
     Ok((untyped, package.contains(&IMPLICIT_ANY)))
 }
 
-/// Tells a projection that an import of a JavaScript document is untyped, as TypeScript reads a
-/// JavaScript file it does not include: `__rsvelte_check_options` gains `untypedJavaScript`.
-pub(super) fn options_declaration(overlay: &Path) -> (PathBuf, String) {
-    (
-        overlay.join("check-options.d.ts"),
-        "interface __rsvelte_check_options {\n\tuntypedJavaScript: true;\n}\n".to_owned(),
-    )
-}
-
 mod ambient;
 mod loaded;
 pub(super) mod reread;
-pub(super) use ambient::Texts;
 pub(super) use loaded::drop_imported;
