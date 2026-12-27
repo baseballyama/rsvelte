@@ -11,6 +11,7 @@ use oxc_ast::ast::{
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, Span};
 
+use crate::instantiation::Instantiation;
 use crate::strip::{is_erased_statement, is_type_only_element};
 
 /// The comments TypeScript's emit removes.
@@ -39,12 +40,17 @@ pub struct ErasedComments {
     static_opens: Vec<(u32, u32)>,
     /// Per argument or parameter list, the end of its last item and the start of its `)`.
     list_tails: Vec<(u32, u32)>,
+    /// The namespaces TypeScript emits, whose comments stay as the erasure keeps their code.
+    instantiation: Instantiation,
 }
 
 impl ErasedComments {
     #[must_use]
     pub fn new(program: &Program<'_>) -> Self {
-        let mut erased = Self::default();
+        let mut erased = Self {
+            instantiation: Instantiation::new(program),
+            ..Self::default()
+        };
         if program.directives.is_empty() {
             erased.body(&program.body);
         }
@@ -103,9 +109,14 @@ impl ErasedComments {
 
     /// Notes a body whose header TypeScript would keep: one that starts with an erased statement.
     fn body(&mut self, statements: &[Statement<'_>]) {
-        if let Some(first) = statements.first().filter(|s| is_erased_statement(s)) {
+        if let Some(first) = statements.first().filter(|s| self.erases_statement(s)) {
             self.bodies.push(first.span().start);
         }
+    }
+
+    /// Whether TypeScript's emit removes `statement`, as the module's erasure does.
+    fn erases_statement(&self, statement: &Statement<'_>) -> bool {
+        is_erased_statement(statement) && !self.instantiation.instantiates(statement)
     }
 
     fn starts(&self, at: u32) -> bool {
@@ -153,7 +164,7 @@ fn header(comments: &[Comment], text: &str, start: u32) -> Vec<Span> {
 
 impl<'a> Visit<'a> for ErasedComments {
     fn visit_statement(&mut self, it: &Statement<'a>) {
-        if is_erased_statement(it) {
+        if self.erases_statement(it) {
             self.declarations.push(it.span());
         } else {
             walk::walk_statement(self, it);
