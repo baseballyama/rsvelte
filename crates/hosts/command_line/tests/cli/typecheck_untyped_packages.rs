@@ -310,6 +310,57 @@ fn typecheck_reads_a_javascript_component_inside_node_modules_as_untyped() {
     }
 }
 
+/// A script imports a component of a package in a project that has no component of its own. The
+/// expected lines are svelte-check 4.8.2's.
+#[test]
+fn typecheck_finds_a_package_component_in_a_project_without_components() {
+    let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
+    for (component, typed) in [
+        (
+            "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n",
+            false,
+        ),
+        (
+            "<script lang=\"ts\">\n\tlet { n }: { n: number } = $props();\n</script>\n\n{n}\n",
+            true,
+        ),
+    ] {
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            (
+                "tsconfig.json",
+                r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[]},"include":["src"]}"#,
+            ),
+            (
+                "src/use.ts",
+                "import C from \"dep/C.svelte\";\nexport const c: string = C;\n",
+            ),
+            (
+                "node_modules/dep/package.json",
+                r#"{"name":"dep","type":"module"}"#,
+            ),
+            ("node_modules/dep/C.svelte", component),
+        ]);
+        let output = project.rsvelte(&["typecheck"]);
+        let line = if typed {
+            "src/use.ts(2,14): error TS2322: Type 'Component<$$ComponentProps, {}, \"\">' is not \
+             assignable to type 'string'."
+                .to_owned()
+        } else {
+            format!(
+                "src/use.ts(1,15): error TS7016: Could not find a declaration file for module \
+                 'dep/C.svelte'. '{}' implicitly has an 'any' type.",
+                typescript(&project.0.join("node_modules/dep/C.svelte"))
+            )
+        };
+        assert_eq!(
+            format!("{}{}", text(&output.stdout), text(&output.stderr)),
+            format!("{line}\n\nFound 1 error in 1 file.\n").native()
+        );
+    }
+}
+
 /// TypeScript never loads the package's JavaScript component, so it never reaches the TypeScript
 /// component only that one imports, which is not checked. svelte-check 4.7.8 reports only the
 /// TS7016.

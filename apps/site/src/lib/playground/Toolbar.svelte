@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { examples } from './examples.ts';
-	import type { ProjectFile } from './project.ts';
+	import { examples, type Example } from './examples.ts';
 
 	let {
 		view = $bindable(),
+		opened,
+		edited,
 		ready,
 		onopen,
 		onformat,
@@ -11,27 +12,35 @@
 	}: {
 		/** The pane a narrow window shows. */
 		view: 'left' | 'right';
-		/** Whether the formatter has loaded. */
+		/** The example on show, unless the project came from a link. */
+		opened: Example | undefined;
+		/** Whether the project differs from the example. */
+		edited: boolean;
+		/** Whether the compiler has loaded. */
 		ready: boolean;
-		onopen: (files: ProjectFile[]) => void;
+		onopen: (example: Example) => void;
 		onformat: () => void;
 		onshare: () => void;
 	} = $props();
 
-	function open(event: Event & { currentTarget: HTMLSelectElement }) {
-		const example = examples[Number(event.currentTarget.value)];
-		event.currentTarget.value = '';
-		if (example) onopen(example.files);
-	}
+	/** What the project is when it is not one of the examples as they come. */
+	const other = $derived(
+		opened ? (edited ? `${opened.label} (edited)` : undefined) : 'Project from the link',
+	);
 </script>
 
 <div class="toolbar">
 	<div class="examples">
-		<select aria-label="Open an example" onchange={open}>
-			<option value="">Examples</option>
-			{#each examples as example, i (example.label)}
-				<option value={i}>{example.label}</option>
-			{/each}
+		<select
+			aria-label="Example"
+			bind:value={() => (other ? undefined : opened), (example) => example && onopen(example)}
+		>
+			{#if other}<option value={undefined}>{other}</option>{/if}
+			<optgroup label="Examples">
+				{#each examples as example (example.label)}
+					<option value={example}>{example.label}</option>
+				{/each}
+			</optgroup>
 		</select>
 		<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" /></svg>
 	</div>
@@ -103,7 +112,8 @@
 		select {
 			/* The browser's own arrow and inset do not match the buttons. */
 			appearance: none;
-			width: 7.5rem;
+			width: 15rem;
+			max-width: 40vw;
 			margin: 0;
 			padding-right: 2rem;
 			line-height: 1;

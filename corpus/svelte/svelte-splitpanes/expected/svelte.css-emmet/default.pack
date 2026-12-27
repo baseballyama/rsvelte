@@ -1,0 +1,79 @@
+# rsvelte pack 1
+=== 0 example/src/routes/+page.svelte	emmet.txt
+
+=== 77 src/lib/Splitpanes.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
+=== 0 src/lib/internal/GatheringRound.svelte	emmet.txt
+
+=== 0 src/routes/+layout.svelte	emmet.txt
+
+=== 0 src/routes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/add-remove-panes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/change-orientation/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/change-orientation/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/default-size/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/default-size/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/disable-dbl-click/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/disable-dbl-click/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/listen-to-events/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/listen-to-events/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/lock-layout/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/lock-layout/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/min-max/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/min-max/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/prog-resize/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/prog-resize/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/push-other-panes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/push-other-panes/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/reordering-panes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/reordering-panes/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/middle/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/middle/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/min-max/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/min-max/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/simple/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/snap/simple/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/styling/app-layout/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/styling/app-layout/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/styling/splitters/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/styling/splitters/code.svelte	emmet.txt
+
+=== 0 src/routes/examples/toggle-panes/+page.svelte	emmet.txt
+
+=== 0 src/routes/examples/toggle-panes/code.svelte	emmet.txt
+
+=== 0 src/routes/minified-size/+page.svelte	emmet.txt
+
+=== 0 src/routes/test/+page.svelte	emmet.txt
+

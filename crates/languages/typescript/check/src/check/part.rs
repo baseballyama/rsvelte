@@ -97,11 +97,7 @@ impl Check {
             .or_else(|| self.stand_in.map(str::to_owned))?;
         Some(Box::new(StandInPart {
             path: context.document.file_path().to_string_lossy().into_owned(),
-            stand_in: StandIn {
-                text,
-                javascript,
-                extension: env.and_then(|env| env.mapped_extension),
-            },
+            stand_in: StandIn { text, javascript },
             env: env.cloned(),
         }))
     }

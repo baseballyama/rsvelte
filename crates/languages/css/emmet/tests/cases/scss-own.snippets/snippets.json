@@ -1,0 +1,14 @@
+{
+	"css": {
+		"snippets": {
+			"brand": "color: var(--brand)",
+			"mycenter": "display: flex;\n\tplace-items: ${1:center};",
+			"gutter": "gap:1rem|2rem|normal"
+		}
+	},
+	"scss": {
+		"snippets": {
+			"mixi": "@include ${1:name};${0}"
+		}
+	}
+}
