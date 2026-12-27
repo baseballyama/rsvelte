@@ -290,7 +290,8 @@ fn a_vite_config_without_a_svelte_plugin_leaves_the_configuration_missing() {
     for (source, missing) in [
         ("export default { plugins: [] };", true),
         (
-            "import { svelte } from '@sveltejs/vite-plugin-svelte';\nexport default make(svelte());",
+            "import { svelte } from '@sveltejs/vite-plugin-svelte';\n\
+             export default make(svelte());",
             false,
         ),
     ] {
