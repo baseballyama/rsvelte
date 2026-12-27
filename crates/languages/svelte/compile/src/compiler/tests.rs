@@ -290,12 +290,12 @@ fn compile_module_has_stack_for_a_deep_expression() {
 fn a_compile_does_not_see_the_options_of_the_one_before() {
     let source = "<p>  a  <b>b</b></p><style>p { color: red; }</style>";
     let hash = Function::<CssHash>::new(|_| Ok("own-hash".to_owned()));
-    let output = |preserve_whitespace, inject_stylesheet, css_hash| {
+    let output = |preserve_whitespace, inject_stylesheet, stylesheet_hash| {
         let options = CompileOptions {
             filename: "App.svelte".to_owned(),
             preserve_whitespace,
             inject_stylesheet,
-            css_hash,
+            css_hash: stylesheet_hash,
             ..CompileOptions::default()
         };
         let result = compile(source, &options).expect("compiles");
@@ -306,10 +306,10 @@ fn a_compile_does_not_see_the_options_of_the_one_before() {
         let mut outputs = Vec::new();
         for preserve_whitespace in [false, true] {
             for inject_stylesheet in [false, true] {
-                for css_hash in [None, Some(hash.clone())] {
-                    let own_hash = css_hash.is_some();
+                for stylesheet_hash in [None, Some(hash.clone())] {
+                    let own_hash = stylesheet_hash.is_some();
                     let (code, stylesheet) =
-                        output(preserve_whitespace, inject_stylesheet, css_hash);
+                        output(preserve_whitespace, inject_stylesheet, stylesheet_hash);
                     assert_eq!(code.contains("  a  "), preserve_whitespace, "{code}");
                     assert_eq!(stylesheet.is_none(), inject_stylesheet, "{code}");
                     assert_eq!(code.contains("own-hash"), own_hash, "{code}");

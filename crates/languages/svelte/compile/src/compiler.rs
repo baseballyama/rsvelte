@@ -116,8 +116,13 @@ pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, 
 fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
     let (preserve_whitespace, inject_stylesheet) =
         (options.preserve_whitespace, options.inject_stylesheet);
-    let own = (options.css_hash.clone())
-        .map(|css_hash| registry(Some(css_hash), preserve_whitespace, inject_stylesheet));
+    let own = (options.css_hash.clone()).map(|stylesheet_hash| {
+        registry(
+            Some(stylesheet_hash),
+            preserve_whitespace,
+            inject_stylesheet,
+        )
+    });
     let registry = own
         .as_ref()
         .unwrap_or_else(|| shared_registry(preserve_whitespace, inject_stylesheet));
@@ -153,14 +158,14 @@ fn shared_registry(preserve_whitespace: bool, inject_stylesheet: bool) -> &'stat
 }
 
 fn registry(
-    css_hash: Option<Function<CssHash>>,
+    stylesheet_hash: Option<Function<CssHash>>,
     preserve_whitespace: bool,
     inject_stylesheet: bool,
 ) -> Registry {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let configuration = Arc::new(Configuration {
-        css_hash,
+        css_hash: stylesheet_hash,
         preserve_whitespace,
         stylesheet: if inject_stylesheet {
             crate::StylesheetPlacement::Injected
