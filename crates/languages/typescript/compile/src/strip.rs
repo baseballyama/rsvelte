@@ -26,9 +26,8 @@ use chain::{holds_types, links_optionally};
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
     allocator: &'a Allocator,
-    /// Whether it erases as TypeScript's emit does: an import or export of types only stays,
-    /// emptied, as `verbatimModuleSyntax` keeps it, and a `static` method named `constructor` may
-    /// become the constructor.
+    /// Whether an import or export of types only stays, emptied, as `verbatimModuleSyntax` keeps
+    /// it.
     verbatim: bool,
 }
 
@@ -47,8 +46,8 @@ impl<'a> Strip<'a> {
         }
     }
 
-    /// A [`Strip`] that erases as TypeScript's emit does under `verbatimModuleSyntax`: it keeps an
-    /// import or export of types only, without its specifiers.
+    /// A [`Strip`] that keeps an import or export of types only as TypeScript's emit does under
+    /// `verbatimModuleSyntax`, without its specifiers.
     #[must_use]
     pub const fn verbatim(allocator: &'a Allocator) -> Self {
         Self {
@@ -240,6 +239,17 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     fn visit_function_body(&mut self, it: &mut FunctionBody<'a>) {
         walk_mut::walk_function_body(self, it);
         self.open_prologue(&mut it.directives, &mut it.statements);
+    }
+
+    /// The emit makes a constructor of a `static` method named `constructor`, as ts.compile does.
+    fn visit_class(&mut self, it: &mut Class<'a>) {
+        let erased = &mut self.erased;
+        constructor::retype_static_constructors(it, self.allocator, |span| {
+            if let Some(erased) = erased.as_mut() {
+                erased.push(span);
+            }
+        });
+        walk_mut::walk_class(self, it);
     }
 
     /// A namespace's body becomes a function's in the emit.
@@ -527,9 +537,6 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_class(&mut self, it: &mut Class<'a>) {
-        if self.verbatim {
-            constructor::retype_static_constructors(it, self.allocator);
-        }
         it.type_parameters = None;
         it.implements.clear();
         it.r#abstract = false;

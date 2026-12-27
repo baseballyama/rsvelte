@@ -259,6 +259,30 @@ fn compilation_reads_a_static_method_named_constructor_as_tsc_does() {
             "class C { static constructor() {} x: number = 1; }",
             "\tconstructor() {}\n\tx = 1;\n",
         ),
+        // TypeScript anywhere in the class counts, down to its method bodies.
+        (
+            "class C { static constructor() {} m(a?) {} }",
+            "\tconstructor() {}\n\tm(a) {}\n",
+        ),
+        (
+            "class C { static constructor() { type T = 1; } }",
+            "\tconstructor() {}\n",
+        ),
+        (
+            "class C { static constructor() { enum E { A } } }",
+            concat!(
+                "\tconstructor() {\n\t\tlet E;\n\t\t(function(E) {\n",
+                "\t\t\tE[E[\"A\"] = 0] = \"A\";\n\t\t})(E || (E = {}));\n\t}\n",
+            ),
+        ),
+        (
+            "class C { static constructor() { declare let x; } }",
+            "\tconstructor() {}\n",
+        ),
+        (
+            "class C { static constructor() { function f(); function f() {} } }",
+            "\tconstructor() {\n\t\tfunction f() {}\n\t}\n",
+        ),
         // A class without TypeScript, and a generator, it leaves as they are.
         (
             "class C { static constructor() {} }",
