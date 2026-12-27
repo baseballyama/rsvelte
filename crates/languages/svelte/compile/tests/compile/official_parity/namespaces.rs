@@ -58,6 +58,15 @@ const CASES: &[(&str, Option<(&str, u32)>)] = &[
         "declare global { export import A = B.C; }",
         Some(("typescript_invalid_feature", 0)),
     ),
+    // Upstream keeps a type-only import alias, which TypeScript's emit removes.
+    (
+        "namespace N { import type A = require(\"x\"); }",
+        Some(("typescript_invalid_feature", 0)),
+    ),
+    (
+        "namespace N { export import type A = require(\"x\"); }",
+        Some(("typescript_invalid_feature", 0)),
+    ),
     (
         "namespace N { export import A = B.C; }",
         Some(("typescript_invalid_feature", 0)),

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mergeProblems, readCompile, readPipeline, restoreLines } from './problems.ts';
+import { mergeProblems, readCompile, readLint, restoreLines } from './problems.ts';
 
 const finding = {
 	rule: 'no-unused-vars',
@@ -9,52 +9,51 @@ const finding = {
 	end: { line: 3, column: 13 },
 };
 
-test('reads lint findings and diagnostics as problems, and other files as files', () => {
-	const { files, problems } = readPipeline(
-		JSON.stringify({
-			ok: true,
-			steps: [
-				{
-					files: [
-						{ name: 'lint.json', text: JSON.stringify({ findings: [finding] }) },
-						{ name: 'js', text: 'export {}' },
-					],
-					diagnostics: [
-						{
-							code: 'parse_error',
-							message: 'oops',
-							severity: 'error',
-							start: { line: 1, column: 2 },
-							end: { line: 1, column: 3 },
-						},
-					],
-				},
-			],
-		}),
+const diagnostic = (code: string, offset: number, length: number) => ({
+	message: 'oops',
+	code,
+	severity: 'warning' as const,
+	filename: 'App.svelte',
+	labels: [{ span: { offset, length, line: null, column: null } }],
+});
+
+test('places a lint finding by its byte offsets, and names its rule as a configuration does', () => {
+	const problems = readLint(
+		[diagnostic('eslint(no-unused-vars)', 10, 1), diagnostic('svelte(button-has-type)', 4, 3)],
+		'<a>\nあ x\ny',
 	);
-	assert.deepEqual([...files], [['js', 'export {}']]);
-	assert.deepEqual(problems, [
-		{
-			start: { line: 1, column: 2 },
-			end: { line: 1, column: 3 },
-			rule: 'parse_error',
-			message: 'oops',
-			severity: 'error',
-		},
-		{ ...finding, severity: 'warning' },
-	]);
+	assert.deepEqual(
+		problems.map(({ rule, start, end }) => ({ rule, start, end })),
+		[
+			{ rule: 'no-unused-vars', start: { line: 3, column: 1 }, end: { line: 3, column: 2 } },
+			{
+				rule: 'svelte/button-has-type',
+				start: { line: 2, column: 1 },
+				end: { line: 2, column: 2 },
+			},
+		],
+	);
 });
 
 test('counts the columns of a compile error from 1', () => {
 	const report = {
 		code: 'expected_token',
-		message: 'Expected token }',
 		start: { line: 2, column: 0, character: 9 },
 		end: { line: 2, column: 1, character: 10 },
 	};
-	const [problem] = readCompile(JSON.stringify({ error: report })).problems;
+	const [problem] = readCompile(() => {
+		throw Object.assign(new Error('Expected token }'), report);
+	}).problems;
 	assert.deepEqual(problem?.start, { line: 2, column: 1 });
 	assert.equal(problem?.severity, 'error');
+});
+
+test('passes on an error that is no report about the source', () => {
+	assert.throws(() =>
+		readCompile(() => {
+			throw new WebAssembly.RuntimeError('unreachable');
+		}),
+	);
 });
 
 test('merges what two tools both report, in source order', () => {

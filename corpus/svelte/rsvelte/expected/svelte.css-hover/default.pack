@@ -6434,6 +6434,8 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/bind-member-name.svelte	hover.txt
 
+=== 0 pattern/class-abstract-modifier-orders.svelte	hover.txt
+
 === 0 pattern/class-member-name.svelte	hover.txt
 
 === 72 pattern/css/a-markup-comment-in-a-block.svelte	hover.txt
