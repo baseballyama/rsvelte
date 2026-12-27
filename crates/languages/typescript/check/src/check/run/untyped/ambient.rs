@@ -4,6 +4,7 @@
 //! content-mapped document, so a probe imports each specifier again in the project without its
 //! content mappers, from a directory where no relative specifier reaches a file.
 
+use std::collections::BTreeSet;
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
@@ -25,7 +26,7 @@ pub(in crate::check::run) fn drop_matched(
     session: &mut Session,
     layer: &mut Layer,
     overlay: &Path,
-    (roots, extensions): (&[PathBuf], &[&str]),
+    (roots, extensions): (&[PathBuf], &BTreeSet<&str>),
     config: &dyn Fn(&[PathBuf]) -> String,
     untyped: &mut Vec<UntypedImport<'_>>,
 ) -> Result<(), String> {

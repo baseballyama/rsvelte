@@ -1,4 +1,4 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::HashSet;
 use std::path::{Component, Path, PathBuf};
 
 use rsvelte_kernel::output::emitter::{Atom, Mapping};
@@ -11,7 +11,6 @@ use crate::check::StandIn;
 #[derive(Debug)]
 pub(crate) struct ContentMappedInput {
     pub source: String,
-    pub extension: &'static str,
     /// The extension the checker reads the projection as.
     pub generated_extension: &'static str,
     pub mappings: Vec<Mapping>,
@@ -73,16 +72,7 @@ impl CheckRequest<'_> {
             .map(move |(path, stand_in)| (normalized(&root.join(path)), stand_in))
     }
 
-    /// The extensions of the content-mapped documents and of the stand-ins, each once.
-    pub(super) fn mapped_extensions(&self) -> Vec<&'static str> {
-        let extensions: BTreeSet<_> = (self.mapped_files.iter().flatten())
-            .map(|file| file.extension)
-            .chain(self.stand_ins.iter().filter_map(|(_, s)| s.extension))
-            .collect();
-        extensions.into_iter().collect()
-    }
-
-    /// The mapper of `package` for the extensions of the documents, in place of those the tsconfig
+    /// The mapper of `package` for the extensions of the languages, in place of those the tsconfig
     /// names.
     pub(super) fn write_mapper_config(
         &self,
@@ -90,8 +80,7 @@ impl CheckRequest<'_> {
         package: &str,
         store: &Path,
     ) {
-        let extensions = self.mapped_extensions();
-        if self.env.content_mapper.is_none() || extensions.is_empty() {
+        if self.env.content_mapper.is_none() || self.mapped_extensions.is_empty() {
             write_no_mappers(output);
             return;
         }
@@ -103,7 +92,7 @@ impl CheckRequest<'_> {
             .write_string(package)
             .key("extensions")
             .begin_array();
-        for extension in extensions {
+        for extension in &self.mapped_extensions {
             output.write_string(extension);
         }
         output
