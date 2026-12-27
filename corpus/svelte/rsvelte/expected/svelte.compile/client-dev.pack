@@ -116908,6 +116908,38 @@ export default function Class_member_name($$anchor, $$props) {
 	}
 ]
 
+=== 911 pattern/component-pure-mark-as-comment.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Component_pure_mark_as_comment[$.FILENAME] = 'pattern/component-pure-mark-as-comment.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { h } from "./h.js";
+
+var root = $.add_locations($.from_html(`<p> </p>`), Component_pure_mark_as_comment[$.FILENAME], [[13, 0]]);
+
+export default function Component_pure_mark_as_comment($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Component_pure_mark_as_comment);
+
+	const dropped = /* @__PURE__ */ h();
+
+	function local() {
+		return (/* @__PURE__ */ h());
+	}
+
+	const kept = /* @__PURE__ */ local();
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${dropped ?? ''}${kept ?? ''}`));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
 === 2845 pattern/const-read-by-a-snippet-in-component-content.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
