@@ -1,11 +1,12 @@
 //! What upstream's loose parser, for an editor, reads where the compiler's raises an error.
 
+use oxc_ast::ast::Expression;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 
 use super::{Close, Parser};
 use crate::syntax_tree::TokenType;
 
-impl Parser<'_, '_> {
+impl<'a> Parser<'a, '_> {
     /// An element or block that ends here, at its own tag.
     pub(super) const fn close_here(&self) -> Close {
         Close {
@@ -37,6 +38,15 @@ impl Parser<'_, '_> {
             end,
             left_open: false,
         })
+    }
+
+    /// The loose parser's expression from `start` to the space before a keyword, at `end`, which
+    /// the expression first took in.
+    pub(super) fn unread_before(&self, start: u32, end: u32) -> Expression<'a> {
+        // Upstream's starts after its end where nothing is before the keyword.
+        let start = if self.editor() { start.min(end) } else { start };
+        let span = oxc_span::Span::new(start, end);
+        Expression::new_identifier(span, "", &self.builder.nodes())
     }
 
     /// Reads past a `{#…`, `{:…`, `{/…` or `{@…` here whose word is still being typed, for an

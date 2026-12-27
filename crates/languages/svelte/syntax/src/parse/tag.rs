@@ -172,7 +172,8 @@ impl Parser<'_, '_> {
                 }
                 _ => false,
             };
-            if !call {
+            // An editor reads the snippet's name before its call is typed.
+            if !call && !self.editor() {
                 let at = expression.span();
                 return Self::err_at(
                     document_span(at),

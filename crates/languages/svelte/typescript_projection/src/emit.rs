@@ -494,6 +494,11 @@ impl Printer<'_> {
     }
 
     fn source_expression(&mut self, expression: SourceExpression) {
+        // Only an editor's reading has an empty one, `{}`, where a person types next.
+        if expression.span.is_empty() {
+            self.output.atom("", expression.span);
+            return;
+        }
         self.output.copy(self.source, expression.span);
         self.output.mark(expression.end);
     }
