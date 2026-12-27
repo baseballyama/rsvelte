@@ -6,11 +6,21 @@ use std::ops::Range;
 pub mod configuration;
 pub mod stops;
 mod vendor {
+    // Printed by `oracle.ts emmet-data`, one row a line.
+    #[rustfmt::skip]
     pub(crate) mod data;
 }
 
 /// The element names an abbreviation of markup starts with, and one of a style sheet does not.
-pub use vendor::data::TAGS;
+pub fn tags() -> impl ExactSizeIterator<Item = &'static str> + Clone {
+    vendor::data::STRINGS.iter(vendor::data::TAGS)
+}
+
+/// Whether `name` is one of the [`tags`].
+#[must_use]
+pub fn is_tag(name: &str) -> bool {
+    vendor::data::STRINGS.contains(vendor::data::TAGS, name)
+}
 
 /// An expansion an editor offers.
 #[derive(Clone, Debug, PartialEq, Eq)]
