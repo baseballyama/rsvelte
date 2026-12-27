@@ -80,6 +80,8 @@ pub struct Input<'a> {
     pub content: &'a str,
     /// The JSON of `contentMappers[].options` in the file's project, if any.
     pub options: Option<&'a str>,
+    /// The lines that go before the file's projection.
+    pub header: &'a str,
 }
 
 /// Serves the protocol on `input` and `output` until the checker closes `input`; `transform`
@@ -115,6 +117,7 @@ fn serve_on(
                 file_name,
                 content,
                 options: options.as_deref().map(RawValue::get),
+                header: "",
             };
             if let Err(message) = transform(input, &mut response) {
                 response = response_to(&request.id);
@@ -234,7 +237,7 @@ mod declaration;
 pub use declaration::declaration_beside;
 
 mod mappings;
-pub use mappings::write_mappings;
+pub use mappings::{write_mappings, write_mappings_after};
 
 mod precomputed;
 pub use precomputed::{serve_precomputed, serve_precomputed_or};

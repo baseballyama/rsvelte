@@ -138,4 +138,19 @@ fn copies_and_atoms_are_written_in_generated_order_with_their_kinds() {
             [20, 2, 12, 2, 0]
         ]
     );
+    let mut output = StructuredDataWriter::new(false);
+    output.begin_object();
+    super::write_mappings_after(100, &mappings, &atoms, &mut output);
+    output.end_object();
+    let written: Written = serde_json::from_str(&output.finish()).expect("JSON");
+    // A header moves only the generated text.
+    assert_eq!(
+        written.mappings,
+        [
+            [100, 3, 4, 3, 0],
+            [108, 8, 7, 0, 1],
+            [117, 0, 11, 0, 0],
+            [120, 2, 12, 2, 0]
+        ]
+    );
 }
