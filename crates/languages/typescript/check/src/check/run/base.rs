@@ -110,7 +110,8 @@ pub(super) fn base_project(
     ) {
         let loaded = selected.reached.difference(&selected.external);
         let loaded = loaded.chain(&project.root_files).cloned().collect();
-        untyped::drop_imported(req, paths, loaded, &mut selected.external);
+        let resolver = Some((&mut *session, &project));
+        untyped::drop_imported(req, resolver, paths, loaded, &mut selected.external)?;
     }
     let resolve = (req, paths, javascript);
     // Where all JavaScript is untyped, a document with imports is rarely one of its importers, so

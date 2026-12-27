@@ -60,7 +60,7 @@ impl<'a> Rereading<'a> {
                 untyped.kind,
                 UntypedJavaScript::None | UntypedJavaScript::Packages
             ) {
-                drop_loaded(self.req, self.paths, modules, &mut untyped.external);
+                drop_loaded(self.req, self.paths, modules, &mut untyped.external)?;
             }
             found = imports(self.req, modules, untyped);
             let (overlay, probed) = (self.overlay, self.probed);
@@ -158,7 +158,7 @@ fn drop_loaded(
     paths: &[PathBuf],
     modules: &[(usize, Vec<Option<PathBuf>>)],
     external: &mut HashSet<PathBuf>,
-) {
+) -> Result<(), String> {
     let mut loaded = Vec::new();
     for (file, modules) in modules {
         for (CheckedImport { import, .. }, module) in req.imports[*file].iter().zip(modules) {
@@ -170,7 +170,7 @@ fn drop_loaded(
             }
         }
     }
-    drop_imported(req, paths, loaded, external);
+    drop_imported(req, None, paths, loaded, external)
 }
 
 /// Whether TypeScript reads an import of `specifier` that reaches `module` as a search of

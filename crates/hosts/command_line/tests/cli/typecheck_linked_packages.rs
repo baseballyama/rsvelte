@@ -124,3 +124,54 @@ fn typecheck_reports_a_linked_package_component_as_svelte_check_does() {
         );
     }
 }
+
+/// With `allowJs`, TypeScript loads a JavaScript component that a file of its package imports
+/// without a search of `node_modules`. svelte-check 4.8.2 gives the same types.
+#[test]
+fn typecheck_loads_a_component_its_linked_package_imports_by_another_name() {
+    let paths = r#","allowJs":true,"paths":{"~dep/*":["../dep/*"]}"#;
+    let allowed = r#","allowJs":true"#;
+    let imports = r##""imports":{"#c":"./C.svelte"}"##;
+    let exports = r#""exports":{".":"./index.ts","./C.svelte":"./C.svelte"}"#;
+    let alias = r#""exports":{".":"./index.ts","./c":"./C.svelte","./C.svelte":"./C.svelte"}"#;
+    // A pattern without a file leaves the search, which finds the package's link.
+    let fallback = r#","allowJs":true,"paths":{"*":["./types/*"]}"#;
+    let exports_none = r#""version":"1.0.0""#;
+    for (options, manifest, specifier, loaded) in [
+        (allowed, imports, "#c", true),
+        (paths, imports, "~dep/C.svelte", true),
+        (allowed, exports, "dep/C.svelte", true),
+        (allowed, alias, "dep/c", true),
+        ("", imports, "#c", false),
+        (fallback, exports_none, "dep/C.svelte", false),
+    ] {
+        let manifest = format!(r#"{{"name":"dep","type":"module","types":"index.ts",{manifest}}}"#);
+        let index = format!("/* é😀 */ export {{ default as C }} from '{specifier}';\n");
+        let files = [
+            ("dep/package.json", manifest.as_str()),
+            ("dep/index.ts", index.as_str()),
+            (
+                "dep/C.svelte",
+                "<script>\n\tlet { n } = $props();\n</script>\n\n{n}\n",
+            ),
+            (
+                "app/src/use.ts",
+                "import { C } from 'dep';\nexport const c: string = C;\n",
+            ),
+        ];
+        let project = linked(options, &files);
+        std::fs::create_dir_all(project.0.join("dep/node_modules")).expect("node_modules");
+        link("../../dep", project.0.join("dep/node_modules/dep"));
+        let report = text(&project.rsvelte_in("app", &["typecheck"]).stdout);
+        assert_eq!(
+            report.contains("use.ts(2,14): error TS2322"),
+            loaded,
+            "{specifier}\n{report}"
+        );
+        assert_eq!(
+            report.contains("error TS7016"),
+            !loaded,
+            "{specifier}\n{report}"
+        );
+    }
+}
