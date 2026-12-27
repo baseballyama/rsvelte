@@ -5997,6 +5997,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	emmet.txt
 
+=== 0 pattern/module-script-export-of-erased-type.svelte	emmet.txt
+
 === 0 pattern/nested-derived-shadows-prop.svelte	emmet.txt
 
 === 0 pattern/optional-chain-type-boundary.svelte	emmet.txt

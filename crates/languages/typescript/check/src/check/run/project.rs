@@ -15,6 +15,7 @@ use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_typescript_api::{Layer, Session};
 
 use super::mapped::{normalized, package_json, write_declared, write_files, write_no_mappers};
+use super::package_imports::{self, Reading, WriteOptions};
 use super::selection::Selected;
 use super::{BaseProject, OVERLAY_CONFIG, declared, in_temporary_directory, untyped};
 use crate::check::{MappedLanguage, Tsc, TypeScriptEnv};
@@ -84,14 +85,25 @@ fn root_files(
     let mut session = tsc.checker.session(root)?;
     let opening = Instant::now();
     // One snapshot holds both projects.
-    let mut projects = declared::open(
+    let configs = [overlay_path.as_path(), &check_path];
+    let opened = declared::open(
         &mut session,
-        &[overlay_path.as_path(), &check_path],
+        &configs,
         &mut layer,
         &|path| reads_declaration(path, languages),
-        &|files| overlay_config(config, languages, Some(files)),
-    )?
-    .into_iter();
+        &|files| overlay_config(config, languages, Some((files, &|_| ()))),
+    )?;
+    let envs = || {
+        languages
+            .iter()
+            .filter_map(|language| language.env.as_ref())
+    };
+    let reading = Reading {
+        reader: &|file| envs().find_map(|env| env.reader(file).copied()),
+        config: &|files, options| overlay_config(config, languages, Some((files, options))),
+    };
+    let (opened, _) = package_imports::open(&mut session, &configs, &mut layer, opened, &reading)?;
+    let mut projects = opened.into_iter();
     let open = opening.elapsed();
     let (Some(project), Some(check)) = (projects.next(), projects.next()) else {
         return Err("the checker opened no project".to_owned());
@@ -143,19 +155,23 @@ fn mapper_package(index: usize) -> String {
     format!("rsvelte-project-mapper-{index}")
 }
 
-/// The tsconfig that lists the project of `config` with the files of `languages`; its roots are
-/// `files` where given.
+/// The tsconfig that lists the project of `config` with the files of `languages`, or with the
+/// `given` root files and options over its own.
 fn overlay_config(
     config: &Path,
     languages: &[MappedLanguage],
-    files: Option<&[PathBuf]>,
+    given: Option<(&[PathBuf], WriteOptions<'_>)>,
 ) -> String {
     let mut w = StructuredDataWriter::new(false);
     w.begin_object()
         .key("extends")
-        .write_string(&rsvelte_kernel::source::paths::typescript(config))
-        .key("contentMappers")
-        .begin_array();
+        .write_string(&rsvelte_kernel::source::paths::typescript(config));
+    if let Some((_, options)) = given {
+        w.key("compilerOptions").begin_object();
+        options(&mut w);
+        w.end_object();
+    }
+    w.key("contentMappers").begin_array();
     for (i, language) in languages.iter().enumerate() {
         w.begin_object()
             .key("package")
@@ -172,7 +188,7 @@ fn overlay_config(
         w.end_object();
     }
     w.end_array();
-    if let Some(files) = files {
+    if let Some((files, _)) = given {
         write_files(&mut w, files);
     }
     w.end_object();

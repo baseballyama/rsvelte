@@ -3926,6 +3926,7 @@ svelte/rsvelte/pattern/issues/scss-line-comment-error-position.svelte	official-r
 svelte/rsvelte/pattern/issues/type-import-value-redeclaration.svelte	official-rejected
 svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	official-rejected
 svelte/rsvelte/pattern/javascript-name-escape-of-a-space.svelte	official-rejected
+svelte/rsvelte/pattern/module-script-export-of-erased-type.svelte	official-rejected
 svelte/rsvelte/pattern/script-top-level-return-ts.svelte	official-rejected
 svelte/rsvelte/pattern/script-top-level-return.svelte	official-rejected
 svelte/rsvelte/pattern/select-dynamic-multiple-size-binding.svelte	official-rejected

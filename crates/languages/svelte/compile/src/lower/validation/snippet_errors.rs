@@ -4,7 +4,7 @@ use oxc_ast::AstKind;
 use oxc_ast::ast::{
     Argument, ExportSpecifier, IdentifierReference, ModuleExportName, Program, Statement,
 };
-use oxc_semantic::{ScopeId, Scoping, SymbolId};
+use oxc_semantic::{ScopeId, Scoping, SymbolFlags, SymbolId};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -232,6 +232,20 @@ pub(super) fn undefined_exports<'p, 'a>(
         })
 }
 
+/// Whether the declaration `kind` of a top-level name, with `flags`, keeps a value through
+/// upstream's stripping, which removes a type, an ambient declaration, a type-only import and a
+/// function without a body. A component keeps no namespace: one with a value is refused first.
+fn keeps_value(flags: SymbolFlags, kind: AstKind<'_>, unit: Unit) -> bool {
+    flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
+        && !flags.contains(SymbolFlags::Ambient)
+        && match kind {
+            AstKind::TSImportEqualsDeclaration(_) => unit.binds_import_alias(),
+            AstKind::Function(function) => function.body.is_some(),
+            AstKind::TSNamespaceDeclaration(_) => unit == Unit::Module,
+            _ => true,
+        }
+}
+
 /// Upstream `snippet_invalid_export` and `export_undefined`, which it raises after the template's
 /// walk: the module script exports a snippet that is not hoisted beside it, or a name nothing
 /// declares.
@@ -250,12 +264,17 @@ pub(super) fn check_exports(
     // Per snippet name: whether a top-level snippet of that name is hoisted.
     let mut snippets: Option<FxHashMap<&str, bool>> = None;
     let nodes = res.semantic().nodes();
+    // A name declares a value if one of its declarations keeps one; a redeclared symbol lists
+    // every declaration with its own flags.
     let declares = |symbol| {
-        unit.binds_import_alias()
-            || !matches!(
-                nodes.kind(scoping.symbol_declaration(symbol)),
-                AstKind::TSImportEqualsDeclaration(_)
-            )
+        let keeps = |flags, node| keeps_value(flags, nodes.kind(node), unit);
+        match scoping.symbol_redeclarations(symbol) {
+            [] => keeps(
+                scoping.symbol_flags(symbol),
+                scoping.symbol_declaration(symbol),
+            ),
+            all => all.iter().any(|it| keeps(it.flags, it.declaration)),
+        }
     };
     for (specifier, local) in undefined_exports(javascript.get_program(module), scoping, declares) {
         let snippets = snippets.get_or_insert_with(|| {

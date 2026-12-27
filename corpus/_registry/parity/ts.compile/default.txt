@@ -1,4 +1,4 @@
-# ts.compile/default: 10213 match
+# ts.compile/default: 10218 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -274,7 +274,7 @@ svelte/networking-toolbox/tests/fixtures/nav-data.ts	mismatch
 svelte/networking-toolbox/tests/unit/utils/ip-family-conversions.test.ts	mismatch
 svelte/originui-svelte/src/lib/data/api/helpers/RequestClient.ts	refused
 svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
-svelte/rsvelte/pattern/adversarial/typescript/ts-module-constructor-decorator.svelte.ts	refused
+svelte/rsvelte/pattern/module-parameter-property-duplicate-field.svelte.ts	refused
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/active-element/active-element.test.svelte.ts	mismatch
@@ -445,7 +445,6 @@ svelte/threlte/packages/core/src/lib/context/fragments/renderer.svelte.ts	mismat
 svelte/threlte/packages/core/src/lib/frame-scheduling/DAG.ts	mismatch
 svelte/threlte/packages/extras/src/lib/components/InstancedSprite/instancedSpriteUtils.ts	mismatch
 svelte/threlte/packages/xr/src/lib/internal/setupInputSources.ts	mismatch
-svelte/typescript/ambient/ambientErrors.svelte.ts	mismatch
 svelte/typescript/async/es2017/await_incorrectThisType.svelte.ts	refused
 svelte/typescript/async/es6/asyncInterface_es6.svelte.ts	refused
 svelte/typescript/async/es6/asyncModule_es6.svelte.ts	refused
@@ -473,7 +472,6 @@ svelte/typescript/classes/members/constructorFunctionTypes/classWithStaticMember
 svelte/typescript/classes/members/instanceAndStaticMembers/typeOfThisInStaticMembers5.svelte.ts	refused
 svelte/typescript/classes/propertyMemberDeclarations/defineProperty.svelte.ts	refused
 svelte/typescript/declarationEmit/declarationEmitWorkWithInlineComments.svelte.ts	refused
-svelte/typescript/decorators/class/constructor/decoratorOnClassConstructor1.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnEnum.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnFunctionDeclaration.svelte.ts	refused
 svelte/typescript/decorators/invalid/decoratorOnImportEquals1.svelte.ts	refused

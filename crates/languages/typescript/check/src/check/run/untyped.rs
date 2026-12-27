@@ -540,4 +540,4 @@ pub(super) fn reported(
 mod ambient;
 mod loaded;
 pub(super) mod reread;
-pub(super) use loaded::drop_imported;
+pub(super) use loaded::{drop_imported, matched};

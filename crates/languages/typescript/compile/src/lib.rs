@@ -40,11 +40,19 @@ pub fn emit(program: &Program<'_>) -> String {
     // The tree read the same text, and let pass only what tsc's checker reports.
     debug_assert!(!parsed.fatal_error, "the tree read the same text");
     let mut program = parsed.program;
+    // The printer writes every comment it meets, and TypeScript's function for an enum or a
+    // namespace has no place for some.
+    let lowered = erased_comments::LoweredComments::new(&program);
+    program
+        .comments
+        .retain(|comment| !lowered.leaves_out(comment));
     // Before the types go: an `import type` still makes the file a module.
     let module = prologue::is_external_module(&program);
     prologue::ensure_use_strict(&allocator, &mut program);
     parentheses::AroundAssertions::new(&allocator).visit_program(&mut program);
     OriginalText::new(&allocator).visit_program(&mut program);
+    // Before the lowering, which turns the TypeScript that decides it into JavaScript.
+    strip::constructor::StaticConstructors::new(&allocator).visit_program(&mut program);
     // The erasure below reads no scoping, so the lowering's goes unused.
     drop(lower::lower(&allocator, &mut program));
     Strip::verbatim(&allocator).visit_program(&mut program);

@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use rsvelte_typescript_api::{Layer, Project, Session};
 
 use super::declared;
+use super::package_imports::{self, Reading, WriteOptions};
 use super::selection::{self, Selected};
 use super::shares::Modules;
 use super::untyped::{self, UntypedJavaScript};
@@ -59,9 +60,18 @@ pub(super) fn base_project(
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     // One snapshot holds both projects.
     let declared = |path: &Path| req.env.reads_declaration(path);
-    let with_files = |files: &[PathBuf]| selection::config(req, root, base, store, Some(files)).1;
-    let mut projects =
-        declared::open(session, &configs, layer, &declared, &with_files)?.into_iter();
+    let config = |files: &[PathBuf], options: WriteOptions<'_>| {
+        selection::config(req, root, base, store, Some((files, options))).1
+    };
+    let opened = declared::open(session, &configs, layer, &declared, &|files| {
+        config(files, &|_| ())
+    })?;
+    let reading = Reading {
+        reader: &|file| req.env.reader(file).copied(),
+        config: &config,
+    };
+    let (opened, crossing) = package_imports::open(session, &configs, layer, opened, &reading)?;
+    let mut projects = opened.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
     let (untyped, reports_untyped) = match projects.next() {
         Some(probe) => untyped::reported(session, &probe, overlay)?,
@@ -108,6 +118,10 @@ pub(super) fn base_project(
         untyped,
         UntypedJavaScript::None | UntypedJavaScript::Packages
     ) {
+        // An import by `imports` is no search of `node_modules`.
+        for path in &crossing {
+            selected.external.remove(path);
+        }
         let loaded = selected.reached.difference(&selected.external);
         let loaded = loaded.chain(&project.root_files).cloned().collect();
         let resolver = Some((&mut *session, &project));

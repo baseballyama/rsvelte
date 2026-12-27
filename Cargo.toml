@@ -69,28 +69,28 @@ rsvelte_vue_compile = { path = "crates/languages/vue/compile" }
 # `ExpressionRoot::without_parent`, `SemanticBuilder::build_with_host` and oxfmt's
 # `HostFormatters` merge.
 # Every oxc crate stays on one revision; `oxc_formatter` is not on crates.io.
-oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_ast = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_data_structures = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_estree = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_linter = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxlint = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413", default-features = false }
-oxc_ast_visit = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_codegen = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_diagnostics = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_formatter = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_formatter_core = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_formatter_css = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_formatter_json = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_parser = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_semantic = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_span = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_str = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_syntax = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_transformer = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxfmt = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413", default-features = false }
-oxc_napi = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
-oxc_language_server = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
+oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_ast = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_data_structures = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_estree = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_linter = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxlint = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a", default-features = false }
+oxc_ast_visit = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_codegen = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_diagnostics = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_formatter = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_formatter_core = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_formatter_css = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_formatter_json = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_parser = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_semantic = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_span = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_str = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_syntax = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_transformer = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxfmt = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a", default-features = false }
+oxc_napi = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
+oxc_language_server = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
 tower-lsp-server = "0.24.0-rc.1"
 tower = { version = "0.5.3", default-features = false, features = ["util"] }
 tokio = { version = "1.52.3", default-features = false, features = ["rt-multi-thread"] }
@@ -233,7 +233,7 @@ unescaped_backticks = "deny"
 # oxc's CSS parser comes from crates.io and allocates in `oxc_allocator`'s arena, which must be
 # the one the rest of oxc uses.
 [patch.crates-io]
-oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "e16018e89ca0885308329d0bd8ce357d0710e413" }
+oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "88fb8e26a1db2a2f72cfa232af2e9c8aa4fa822a" }
 # Unreleased: an `include` inherited through `extends` is anchored where it is written.
 oxc_resolver = { git = "https://github.com/oxc-project/oxc-resolver", rev = "f5d7a5c119042553815ca161dee4cfe888eae0dd" }
 
