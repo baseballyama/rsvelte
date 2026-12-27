@@ -31,14 +31,8 @@ pub(crate) fn imports(text: &str) -> Vec<rsvelte_typescript_check::Import> {
     )
 }
 
-/// The projection of the component `source`, as the check stores one, or an `any` export where an
-/// import of it is `untyped`.
-pub fn write_transform(source: &str, untyped: bool, output: &mut StructuredDataWriter) {
-    if untyped {
-        output.begin_object().key("extension").write_string(".js");
-        output.key("text").write_string(UNTYPED).end_object();
-        return;
-    }
+/// The projection of the component `source`, as the check stores one.
+pub fn write_transform(source: &str, output: &mut StructuredDataWriter) {
     let component = match parse(source) {
         Ok(component) => component,
         Err(error) => {

@@ -46,6 +46,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const ReadsBeforeTransform__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const ReadsBeforeTransform__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof ReadsBeforeTransform__SvelteComponent_>} ReadsBeforeTransform__SvelteComponent_ */
 export default ReadsBeforeTransform__SvelteComponent_;

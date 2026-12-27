@@ -214,8 +214,8 @@ fn nested_output_is_readable_and_copied_literals_keep_their_bytes() {
             "  return (/** @type {typeof __rsvelte_export_isomorphic<{ [x: string]: never }, ",
             "{}, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});\n",
             "}\n",
-            "export const $$Component = /** @type {__rsvelte_javascript_export<",
-            "Awaited<ReturnType<typeof $$render>>>} */ ($$render());\n",
+            "export const $$Component = /** @type {",
+            "Awaited<ReturnType<typeof $$render>>} */ ($$render());\n",
             "/** @typedef {InstanceType<typeof $$Component>} $$Component */\n",
             "export default $$Component;\n",
         )

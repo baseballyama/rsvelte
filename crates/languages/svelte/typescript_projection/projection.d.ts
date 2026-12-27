@@ -43,8 +43,5 @@ declare function __rsvelte_value<T>(): T;
 declare function __rsvelte_export_generic<Props extends Record<string, any>, Exports extends Record<string, any>, Bindings>(): <Events extends Record<string, any>, Slots>(events: Events, slots: Slots) => import('svelte').Component<Props, Exports, any> & { __rsvelte_bindings?: Bindings; __rsvelte_exports?: Exports; __rsvelte_events?: Events; __rsvelte_slots?: Slots };
 declare function __rsvelte_untyped_prop(): any;
 type __rsvelte_props_with_children<Props> = Props extends Record<string, never> ? any : Props & { children?: any };
-// The run declares `untypedJavaScript` where an import of a JavaScript component is untyped.
-interface __rsvelte_check_options {}
-type __rsvelte_javascript_export<T> = __rsvelte_check_options extends { untypedJavaScript: true } ? any : T;
 declare function __rsvelte_get_set<T>(get: (() => T) | null | undefined, set: (value: T) => void): T;
 declare function __rsvelte_ensure_snippet(value: ReturnType<import('svelte').Snippet> | undefined | null): any;

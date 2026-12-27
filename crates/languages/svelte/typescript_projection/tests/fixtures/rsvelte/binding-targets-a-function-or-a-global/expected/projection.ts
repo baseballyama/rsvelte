@@ -45,6 +45,6 @@ function $$render() {
     a: typeof a;
   }, string>} */ (__rsvelte_export_isomorphic))()(__rsvelte_any_event({}), {});
 }
-export const BindingTargetsAFunctionOrAGlobal__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const BindingTargetsAFunctionOrAGlobal__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {InstanceType<typeof BindingTargetsAFunctionOrAGlobal__SvelteComponent_>} BindingTargetsAFunctionOrAGlobal__SvelteComponent_ */
 export default BindingTargetsAFunctionOrAGlobal__SvelteComponent_;

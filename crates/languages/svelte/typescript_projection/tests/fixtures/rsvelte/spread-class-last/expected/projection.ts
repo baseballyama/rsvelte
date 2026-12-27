@@ -42,6 +42,6 @@ function $$render() {
   };
   return (/** @type {typeof __rsvelte_export_component<$$ComponentProps, {}, "">} */ (__rsvelte_export_component))();
 }
-export const SpreadClassLast__SvelteComponent_ = /** @type {__rsvelte_javascript_export<Awaited<ReturnType<typeof $$render>>>} */ ($$render());
+export const SpreadClassLast__SvelteComponent_ = /** @type {Awaited<ReturnType<typeof $$render>>} */ ($$render());
 /** @typedef {ReturnType<typeof SpreadClassLast__SvelteComponent_>} SpreadClassLast__SvelteComponent_ */
 export default SpreadClassLast__SvelteComponent_;
