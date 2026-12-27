@@ -951,6 +951,7 @@ name = "rsvelte_markup_syntax"
 version = "0.12.0"
 dependencies = [
  "memchr",
+ "rsvelte_kernel",
 ]
 
 [[package]]
