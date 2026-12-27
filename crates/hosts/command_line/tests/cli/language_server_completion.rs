@@ -80,3 +80,48 @@ fn markup_that_does_not_parse_yet_completes() {
     }
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn a_components_props_complete_by_name_and_by_value() {
+    let root = project();
+    let props = concat!(
+        "<script lang=\"ts\">\n",
+        "  let { kind }: { kind: 'one' | 'two'; 'aria-label'?: string } = $props();\n",
+        "</script>\n",
+    );
+    std::fs::write(root.join("src/Props.svelte"), props).expect("write");
+    let (mut client, _) = Client::start(&root, false);
+    let script = "<script lang=\"ts\">\n  import Props from './Props.svelte';\n</script>\n";
+    for (index, (markup, labels)) in [
+        ("<Props ^ />", &["kind", "aria-label?"][..]),
+        ("<Props ^", &["kind", "aria-label?"]),
+        ("<Props ki^ />", &["kind", "aria-label"]),
+        ("<Props aria-l^></Props>", &["kind", "aria-label"]),
+        ("<Props kind=\"one\" ^ />", &["aria-label?"]),
+        ("<Props kind=\"^\" />", &["one", "two"]),
+        ("<Props kind=\"o^\" />", &["one", "two"]),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let file = root.join(format!("src/Uses{index}.svelte"));
+        let text = format!("{script}{}\n", markup.replace('^', ""));
+        std::fs::write(&file, &text).expect("write the component");
+        client.open(&file, &text);
+        let cursor = markup.find('^').expect("a cursor") as u64;
+        let list = client.request(
+            "textDocument/completion",
+            &json!({ "textDocument": { "uri": uri(&file) },
+                     "position": { "line": 3, "character": cursor } }),
+        );
+        let found: Vec<_> = (list["items"].as_array().into_iter().flatten())
+            .filter_map(|item| item["label"].as_str())
+            .collect();
+        assert_eq!(found, labels, "{markup}: {list}");
+        for item in list["items"].as_array().into_iter().flatten() {
+            let typed = item["insertText"].as_str().unwrap_or("");
+            assert!(!typed.contains(['"', '\'']), "{markup}: {item}");
+        }
+    }
+    assert_eq!(client.exit(), Some(0));
+}

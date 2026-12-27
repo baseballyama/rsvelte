@@ -146,6 +146,7 @@ impl Printer<'_> {
         self.output.push("\"");
         match spelling {
             Spelling::AsWritten => self.output.push(name.text(self.source)),
+            Spelling::Typed => self.output.copy(self.source, name),
             Spelling::Lowercase => {
                 for c in name.text(self.source).chars().flat_map(char::to_lowercase) {
                     self.output.push_char(c);
@@ -157,12 +158,14 @@ impl Printer<'_> {
             }
         }
         self.output.push("\"");
-        // An `end` inside the name shortens what a finding on it covers.
-        let original = match end {
-            Some(end) if end < name.end_offset => Span::new(name.start_offset, end),
-            _ => name,
-        };
-        self.output.atom_since(start, original);
+        if spelling != Spelling::Typed {
+            // An `end` inside the name shortens what a finding on it covers.
+            let original = match end {
+                Some(end) if end < name.end_offset => Span::new(name.start_offset, end),
+                _ => name,
+            };
+            self.output.atom_since(start, original);
+        }
         if let Some(end) = end {
             self.output.mark(end);
         }
@@ -269,6 +272,10 @@ impl Printer<'_> {
                 self.output.push(",\n");
             }
             Node::UnmappedSource(span) => self.output.push(span.text(self.source)),
+            Node::Gap(span) => {
+                self.output.copy(self.source, span);
+                self.output.push("\n");
+            }
             Node::Commented { comments, value } => self.commented(comments, value),
             Node::IgnoredRange(value) => self.ignored_range(value),
             Node::Ignored(statement) => self.ignored(statement),

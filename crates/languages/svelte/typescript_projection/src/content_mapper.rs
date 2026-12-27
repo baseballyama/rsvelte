@@ -82,7 +82,7 @@ fn project(
     path: &str,
     source: &str,
 ) -> Result<(&'static str, Emitter), crate::Refusal> {
-    let tree = crate::lower_alone(component, source, path)?;
+    let tree = crate::lower::lower_for_editor(component, source, path)?;
     Ok((
         tree.extension(),
         crate::emit::emit_for_editor(&tree, source, path),
