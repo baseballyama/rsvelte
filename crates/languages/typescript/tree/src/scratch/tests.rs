@@ -18,6 +18,21 @@ fn a_second_call_reuses_the_first_calls_chunk() {
 }
 
 #[test]
+fn a_component_fits_in_the_first_chunk() {
+    // A new thread has no arena yet, so this one is new.
+    let grew = std::thread::spawn(|| {
+        with_scratch_arena(|allocator| {
+            let before = allocator.capacity();
+            for _ in 0..200 {
+                allocator.alloc_str(&"x".repeat(1 << 10));
+            }
+            allocator.capacity() - before
+        })
+    });
+    assert_eq!(grew.join().expect("the thread ends"), 0);
+}
+
+#[test]
 fn a_nested_call_gets_its_own_arena() {
     with_scratch_arena(|outer| {
         let kept = outer.alloc_str("outer");

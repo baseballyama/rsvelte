@@ -85,7 +85,10 @@ pub(super) fn base_project(
     };
     // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
     // it, as the probe says.
-    if untyped == UntypedJavaScript::Unselected {
+    if matches!(
+        untyped,
+        UntypedJavaScript::Unselected | UntypedJavaScript::All
+    ) {
         let reached = |path: &&PathBuf| selected.reached.contains(*path);
         let unselected = javascript.iter().chain(&packaged).filter(reached).cloned();
         selected.external = unselected.collect();
@@ -107,10 +110,13 @@ pub(super) fn base_project(
     ) {
         let loaded = selected.reached.difference(&selected.external);
         let loaded = loaded.chain(&project.root_files).cloned().collect();
-        untyped::drop_imported(req, paths, loaded, &mut selected.external);
+        let resolver = Some((&mut *session, &project));
+        untyped::drop_imported(req, resolver, paths, loaded, &mut selected.external)?;
     }
     let resolve = (req, paths, javascript);
-    let modules = if selected.external.is_empty() {
+    // Where all JavaScript is untyped, a document with imports is rarely one of its importers, so
+    // the check resolves them as it goes.
+    let modules = if selected.external.is_empty() || untyped == UntypedJavaScript::All {
         None
     } else {
         resolved(session, &project, &selected, resolve)?
@@ -172,7 +178,7 @@ fn resolved(
         if !held(path) {
             return Ok(None);
         }
-        let read = untyped::modules(req, session, project, paths, file, javascript)?;
+        let read = untyped::modules(req, session, project, paths, file, Some(javascript))?;
         if !read.is_empty() {
             modules.push((file, read));
         }

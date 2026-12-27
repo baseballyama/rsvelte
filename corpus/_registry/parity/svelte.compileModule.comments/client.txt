@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/client: 5416 match
+# svelte.compileModule.comments/client: 5418 match
 svelte/layerchart/packages/layerchart/src/lib/components/Circle/Circle.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Group/Group.shared.svelte.ts	mismatch
@@ -794,7 +794,6 @@ svelte/typescript/parser/ecmascript5/ComputedPropertyNames/parserES5ComputedProp
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration10.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration11.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration3.svelte.ts	official-rejected
-svelte/typescript/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration4.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/EnumDeclarations/parserEnum1.svelte.ts	skipped
 svelte/typescript/parser/ecmascript5/EnumDeclarations/parserEnum2.svelte.ts	skipped
 svelte/typescript/parser/ecmascript5/EnumDeclarations/parserEnum3.svelte.ts	skipped
@@ -833,7 +832,6 @@ svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAcce
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration16.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration18.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration4.svelte.ts	official-rejected
-svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration5.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclarationAmbiguities1.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/MemberVariableDeclarations/parserMemberVariableDeclaration4.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/ModuleDeclarations/parserModule1.svelte.ts	skipped

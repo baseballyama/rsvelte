@@ -19,6 +19,9 @@ use oxc_syntax::scope::ScopeFlags;
 pub use crate::erased_comments::ErasedComments;
 use crate::instantiation::Instantiation;
 
+mod chain;
+use chain::{holds_types, links_optionally};
+
 /// Erases the types of every node it visits.
 pub struct Strip<'a> {
     allocator: &'a Allocator,
@@ -152,7 +155,7 @@ pub fn is_erased_module_syntax(statement: &Statement<'_>) -> bool {
 pub struct ModuleErasure<'a> {
     allocator: &'a Allocator,
     instantiation: Instantiation,
-    /// The spans of the statements and the class members it removed, when it records them.
+    /// The spans of the statements and the class members the emit removes, when it records them.
     erased: Option<Vec<Span>>,
 }
 
@@ -172,7 +175,7 @@ impl<'a> ModuleErasure<'a> {
         }
     }
 
-    /// An erasure that records the spans of what it removes.
+    /// An erasure that records the spans of what the emit removes.
     #[must_use]
     pub fn recording(allocator: &'a Allocator) -> Self {
         Self {
@@ -182,7 +185,7 @@ impl<'a> ModuleErasure<'a> {
         }
     }
 
-    /// The spans of what it removed, in the order it removed them, if it recorded them.
+    /// The spans of what the emit removes, in the order it met them, if it recorded them.
     #[must_use]
     pub fn erased(self) -> Vec<Span> {
         self.erased.unwrap_or_default()
@@ -250,7 +253,10 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
         let erased = &mut self.erased;
         it.retain(|s| {
             let kept = !is_erased_statement(s) || instantiation.instantiates(s);
-            if let (false, Some(erased)) = (kept, erased.as_mut()) {
+            // A type-only alias that instantiates a namespace stays for the lowering, which drops
+            // it as the emit does.
+            let dropped = !kept || is_type_only_import_alias(s);
+            if let (true, Some(erased)) = (dropped, erased.as_mut()) {
                 erased.push(s.span());
             }
             kept
@@ -281,6 +287,12 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
             }
             kept
         });
+        // An abstract method with a body stays, as a method, in TypeScript's emit.
+        for element in &mut it.body {
+            if let ClassElement::MethodDefinition(method) = element {
+                method.r#type = MethodDefinitionType::MethodDefinition;
+            }
+        }
         walk_mut::walk_class_body(self, it);
     }
 
@@ -456,8 +468,23 @@ impl<'a> VisitMut<'a> for Strip<'a> {
     }
 
     fn visit_tagged_template_expression(&mut self, it: &mut TaggedTemplateExpression<'a>) {
+        // tsc prints in parentheses a tag's optional chain once it erased any type from the
+        // tagged template.
+        let erased = it.type_arguments.is_some()
+            || holds_types(&it.tag)
+            || it.quasi.expressions.iter().any(holds_types);
         it.type_arguments = None;
         walk_mut::walk_tagged_template_expression(self, it);
+        if erased && links_optionally(&it.tag) {
+            let tag = it.tag.take_in(&self.allocator);
+            let span = tag.span();
+            let element = match tag {
+                Expression::CallExpression(call) => ChainElement::CallExpression(call),
+                e => e.into_member_expression().into(),
+            };
+            let b = DummyAstBuilder::new(self.allocator);
+            it.tag = Expression::new_chain_expression(span, element, &b);
+        }
     }
 
     fn visit_variable_declarator(&mut self, it: &mut VariableDeclarator<'a>) {

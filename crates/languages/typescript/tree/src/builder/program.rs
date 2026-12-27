@@ -10,7 +10,9 @@ use rsvelte_kernel::source::positions::Span;
 use super::{Part, TreeBuilder, parentheses};
 use crate::ProgramIdentifier;
 use crate::acorn_grammar::{lexed, read_before_stopping, rejection};
-use crate::syntax_error::{SyntaxError, acorn_stop, syntax_error, typescript_eslint_at};
+use crate::syntax_error::{
+    SyntaxError, TypescriptEslintAt, acorn_stop, syntax_error, typescript_eslint_at,
+};
 
 impl<'a> TreeBuilder<'a> {
     /// Parses `range` of the document as a program, such as the body of a `<script>` element.
@@ -82,8 +84,8 @@ impl<'a> TreeBuilder<'a> {
             .map_err(|rejected| {
                 let program = (rejected.recovered).map(|program| &self.programs[program].0);
                 let errors = rejected.diagnostics.into_iter().map(|e| {
-                    let at = program.and_then(|program| {
-                        typescript_eslint_at(&e, |locator| Part::Program(program).walk(locator))
+                    let at = program.map_or_else(TypescriptEslintAt::default, |program| {
+                        typescript_eslint_at(&e, |locator| Part::Program(program).walk(locator), 0)
                     });
                     let mut error = syntax_error([e], text, &[], start, 0);
                     error.typescript_eslint_at = at;
@@ -205,7 +207,7 @@ impl<'a> TreeBuilder<'a> {
             .parse();
         if parsed.fatal_error {
             let stops_at = (parsed.diagnostics.first())
-                .and_then(|first| acorn_stop(first, text, (&parsed.tokens, None), |_| {}));
+                .and_then(|first| acorn_stop(first, text, (&parsed.tokens, None)));
             let mut error = syntax_error(parsed.diagnostics.iter().cloned(), text, &[], start, 0);
             error.acorn_stops_at = stops_at;
             let stop = (self.as_acorn.is_some())

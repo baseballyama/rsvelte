@@ -60,6 +60,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // svelte 5.62.0 compiles each.
         "import type A = B.C;",
         "export import type A = B.C;",
+        // svelte 5.63.0 compiles each, as the emit drops the alias and keeps the namespace.
+        "namespace N { export import type A = B.C; }",
+        "namespace N { export import type A = require(\"x\"); }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -128,6 +131,11 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
             "declare const a: number; export { a }; export const a = 1;",
             "Duplicate export 'a'",
         ),
+        // The emit writes the alias as `export var A = B.C;`.
+        (
+            "export import A = B.C; export { A };",
+            "Duplicate export 'A'",
+        ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
@@ -186,5 +194,22 @@ fn a_typescript_module_rejects_the_decorators_and_accessors_its_emit_keeps() {
         "function d(a: any, b: any) {}\nexport class C { @d m(): void; m() {} }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
+    }
+}
+
+#[test]
+fn a_typescript_module_keeps_what_its_emit_keeps_past_a_modifier_error() {
+    // TypeScript 6.0.3's emit, then svelte 5.63.0's `compileModule`, keeps each method or property.
+    for (source, kept) in [
+        (
+            "class C { constructor(public static x: number) {} }",
+            "this.x = x",
+        ),
+        ("class C { declare m() {} }", "m() {}"),
+        ("abstract class C { abstract m() {} }", "m() {}"),
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+        let compiled = compile("a.svelte.ts", source, Target::Client);
+        assert!(compiled.contains(kept), "{source:?}: {compiled}");
     }
 }

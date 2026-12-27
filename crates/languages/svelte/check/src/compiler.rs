@@ -7,11 +7,13 @@ use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
 use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_svelte_compile::Erasure;
 use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig, Warning};
 use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 use rsvelte_svelte_syntax::parse::{Languages, checked_scripts};
+use rsvelte_svelte_syntax::syntax_tree::Script;
 
 /// What svelte-check reports of a compile: the error that stops it, else the warnings it shows.
 #[derive(Debug)]
@@ -28,7 +30,7 @@ impl Artifact for Compiled {
             .document
             .file
             .as_deref()
-            .map_or_else(SvelteConfig::default, |file| {
+            .map_or_else(SvelteConfig::missing, |file| {
                 config_near(context.files(), file)
             });
         // Svelte validates its options before it parses the component.
@@ -65,16 +67,32 @@ impl Artifact for Compiled {
                 server: false,
             },
         );
+        let languages = checked_scripts(source).languages;
+        // The preprocessors take a script only by this name of the language.
+        let takes = |script: Option<&Script>| {
+            script.is_some_and(|script| {
+                (script.attributes.iter()).any(|(name, value)| {
+                    name.text(source) == "lang" && value.is_some_and(|it| it.text(source) == "ts")
+                })
+            })
+        };
+        let erasure = if config.transpiles_typescript {
+            Erasure::Preprocessor {
+                module: takes(component.module.as_ref()),
+                instance: takes(component.instance.as_ref()),
+            }
+        } else {
+            Erasure::Svelte
+        };
         // A style sheet that does not parse stops the compile before analysis.
         let first_error = component.style_error().cloned().or_else(|| {
-            let others = rsvelte_svelte_compile::compile_errors(context, found.runes);
+            let others = rsvelte_svelte_compile::compile_errors(context, found.runes, erasure);
             (found.first_error_with(component, experimental_async, &others.raised))
                 .or(others.after_analysis)
         });
         if let Some(error) = first_error {
             return thrown(source, &error);
         }
-        let languages = checked_scripts(source).languages;
         // `compile` drops what the config's `warningFilter` rejects.
         let kept = |warning: &Diagnostic| {
             config.on_warning.as_ref().is_none_or(|filter| {
@@ -96,16 +114,17 @@ impl Artifact for Compiled {
 }
 
 /// The configuration nearest above the component, as svelte-check loads it, read without
-/// running it; the default without one or when it does not parse, as svelte-check falls back.
+/// running it, or [`SvelteConfig::missing`], also when it does not parse, as svelte-check falls
+/// back.
 fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
     let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
     (file.ancestors().skip(1))
         .find_map(|directory| (*files.get::<ConfigFile>(directory)).clone())
-        .unwrap_or_default()
+        .unwrap_or_else(SvelteConfig::missing)
 }
 
 /// The configuration of a directory: the Svelte options its `vite.config.*` passes a plugin, else
-/// its `svelte.config.js`, `.cjs` or `.mjs`, in those orders; `None` without either file.
+/// its `svelte.config.*`, in those orders; `None` without either file.
 struct ConfigFile;
 
 impl FileFact for ConfigFile {
@@ -115,7 +134,7 @@ impl FileFact for ConfigFile {
 
     fn read(path: &Path) -> Self::Output {
         svelte_config::in_directory(path, |file| std::fs::read_to_string(file).ok())
-            .map(Result::unwrap_or_default)
+            .map(|config| config.unwrap_or_else(|_| SvelteConfig::missing()))
     }
 }
 

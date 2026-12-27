@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Function};
+use oxc_ast::ast::{Declaration, Expression, Function};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -25,6 +25,12 @@ pub struct Locator {
     pub(super) walked: bool,
     /// For [`Find::Heads`], every head of the tree.
     pub(super) heads: Vec<Head>,
+    /// For [`Find::Heads`], the parameter list of the method the walk last entered, and whether
+    /// the method is a constructor.
+    method_parameters: (oxc_span::Span, bool),
+    /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
+    /// last, with what a parameter of each is.
+    parameter_lists: Vec<(oxc_span::Span, Of)>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -44,6 +50,10 @@ pub(crate) enum Of {
     Method,
     Field,
     Parameter,
+    /// A parameter of a class or object method, whose modifiers acorn-typescript reads.
+    MethodParameter,
+    /// A parameter of a constructor, which TypeScript's emit makes a property with a modifier.
+    ConstructorParameter,
 }
 
 /// The span of a class member's key, where it is a public name.
@@ -85,8 +95,6 @@ pub(super) enum Holder {
 
 #[derive(Clone, Copy, Debug)]
 pub(super) enum Find {
-    /// The end of the operand of the type assertion that is the label.
-    OperandEnd,
     /// What decides how acorn reads the rest element whose `?` is the label.
     OptionalRest,
     /// The class accessor without a body whose key is the label.
@@ -100,6 +108,8 @@ pub(super) enum Find {
     Implementation,
     /// The initializer of the class field or accessor whose key is the label.
     Initializer,
+    /// The tagged template whose template is the label, when its tag is an optional chain.
+    OptionalTag,
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
@@ -134,6 +144,8 @@ impl Locator {
             parameters_checked: None,
             walked: false,
             heads: Vec::new(),
+            method_parameters: (oxc_span::Span::new(0, 0), false),
+            parameter_lists: Vec::new(),
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -208,7 +220,47 @@ impl Locator {
     }
 
     fn enter_head(&mut self, kind: AstKind<'_>) {
-        self.heads.extend(head(kind));
+        match kind {
+            AstKind::MethodDefinition(it) => {
+                let constructor = it.kind == oxc_ast::ast::MethodDefinitionKind::Constructor;
+                self.method_parameters = (it.value.params.span, constructor);
+            }
+            AstKind::ObjectMethodProperty(it) => {
+                self.method_parameters = (it.value.params.span, false);
+            }
+            AstKind::FormalParameters(it) => {
+                let of = match self.method_parameters {
+                    (method, true) if method == it.span => Of::ConstructorParameter,
+                    (method, false) if method == it.span => Of::MethodParameter,
+                    _ => Of::Parameter,
+                };
+                self.close_parameter_lists(it.span);
+                self.parameter_lists.push((it.span, of));
+            }
+            _ => {}
+        }
+        let Some(mut head) = head(kind) else { return };
+        // A parameter belongs to the innermost list around it, not to a method's around that.
+        if head.of == Of::Parameter {
+            self.close_parameter_lists(head.span);
+            head.of = self
+                .parameter_lists
+                .last()
+                .map_or(Of::Parameter, |list| list.1);
+        }
+        self.heads.push(head);
+    }
+
+    /// Forgets the parameter lists that end before `span`, which the walk, outer nodes first, has
+    /// left.
+    fn close_parameter_lists(&mut self, span: oxc_span::Span) {
+        while self
+            .parameter_lists
+            .last()
+            .is_some_and(|list| !list.0.contains_inclusive(span))
+        {
+            self.parameter_lists.pop();
+        }
     }
 
     fn enter_home(&mut self, kind: AstKind<'_>) {
@@ -299,12 +351,6 @@ impl Locator {
             return;
         }
         let found = match (self.find, kind) {
-            (Find::OperandEnd, AstKind::TSAsExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
-            (Find::OperandEnd, AstKind::TSSatisfiesExpression(it)) if it.span == self.label => {
-                it.expression.span().end
-            }
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))
                 if it.key.span() == self.label
                     && it.kind.is_accessor()
@@ -330,6 +376,11 @@ impl Locator {
                         .value
                         .as_ref()
                         .is_some_and(|value| value.span() == self.label) =>
+            {
+                it.span.start
+            }
+            (Find::OptionalTag, AstKind::TaggedTemplateExpression(it))
+                if it.quasi.span == self.label && optional_chain(&it.tag) =>
             {
                 it.span.start
             }
@@ -386,6 +437,32 @@ fn head(kind: AstKind<'_>) -> Option<Head> {
         initialized,
         typed,
     })
+}
+
+/// Whether `tag` is an optional chain: a member or a call with `?.` in it. A `!` that is the tag
+/// itself ends the chain; a member or a call after a `!` goes on with it.
+fn optional_chain(tag: &Expression<'_>) -> bool {
+    if matches!(
+        tag,
+        Expression::TSNonNullExpression(_) | Expression::TSInstantiationExpression(_)
+    ) {
+        return false;
+    }
+    let mut link = tag;
+    loop {
+        link = match link {
+            Expression::StaticMemberExpression(it) if !it.optional => &it.object,
+            Expression::ComputedMemberExpression(it) if !it.optional => &it.object,
+            Expression::PrivateFieldExpression(it) if !it.optional => &it.object,
+            Expression::CallExpression(it) if !it.optional => &it.callee,
+            Expression::TSNonNullExpression(it) => &it.expression,
+            Expression::StaticMemberExpression(_)
+            | Expression::ComputedMemberExpression(_)
+            | Expression::PrivateFieldExpression(_)
+            | Expression::CallExpression(_) => return true,
+            _ => return false,
+        };
+    }
 }
 
 /// The type `kind` holds whose names acorn-typescript reads without a check, where it holds one.

@@ -24,6 +24,9 @@ use rsvelte_svelte_typescript_projection::EmittedProjection;
 use rsvelte_test_harness::NodePackages;
 use rsvelte_typescript_check::{Tsc, TypeChecker, TypeScriptDocument, TypeScriptView};
 
+#[global_allocator]
+static ALLOCATOR: rsvelte_command_line::Allocator = rsvelte_command_line::Allocator;
+
 #[derive(Debug, Default)]
 struct Coverage {
     parse_errors: AtomicUsize,

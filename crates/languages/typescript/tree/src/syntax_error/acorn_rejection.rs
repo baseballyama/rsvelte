@@ -2,7 +2,7 @@
 
 use oxc_ast::AstType;
 use oxc_diagnostics::OxcDiagnostic;
-use oxc_parser::{Kind, Token};
+use oxc_parser::Token;
 
 use super::Unchecked;
 use super::locator::{Find, Holder, Locator, Reading, locate};
@@ -58,6 +58,8 @@ fn acorn_accepts(
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
+        // TypeScript's emit keeps an abstract method's body and drops `abstract`.
+        "1245" => reader == TypeScriptReader::Erasing,
         // A reserved word that names a type, or a type parameter the emit erases.
         "1212" => {
             let parameters = reader == TypeScriptReader::Erasing;
@@ -125,16 +127,14 @@ fn acorn_accepts(
 }
 
 /// Where acorn stops for `error`, in the part whose text is `text` and whose tokens are `tokens`,
-/// followed by the token after the part that ended it, and whose tree `visit` walks: at the
-/// keyword of a type assertion, which acorn does not read, or after a number it reads shorter, so
-/// that the expression before ends there. `None` for any other error, which oxc reports in its
-/// own words.
+/// followed by the token after the part that ended it: at the keyword of a type assertion, which
+/// acorn does not read, or after a number it reads shorter, so that the expression before ends
+/// there. `None` for any other error, which oxc reports in its own words.
 #[cold]
 pub(crate) fn acorn_stop(
     error: &OxcDiagnostic,
     text: &str,
     (tokens, next): (&[Token], Option<Token>),
-    visit: impl FnOnce(&mut Locator),
 ) -> Option<u32> {
     let label = error.labels.first()?;
     let (start, end) = (label.offset(), label.offset() + label.len());
@@ -142,18 +142,13 @@ pub(crate) fn acorn_stop(
     if error.code.scope.as_deref() != Some("TS") {
         return stops_after_number(error, text, start, read());
     }
-    let keyword = match error.code.number.as_deref()? {
+    match error.code.number.as_deref()? {
         // tsc labels a statement's lone name that a token follows; acorn stops at the token.
-        "1434" | "1435" => return read().find(|token| token.start() >= end).map(|t| t.start()),
-        "8016" => Kind::As,
-        "8037" => Kind::Satisfies,
-        _ => return None,
-    };
-    // oxc labels the whole assertion, and the operand's span leaves out its parentheses.
-    let operand_end = locate(start, end, Find::OperandEnd, visit)?.0;
-    read()
-        .find(|token| token.start() >= operand_end && token.kind() == keyword)
-        .map(|token| token.start())
+        "1434" | "1435" => read().find(|token| token.start() >= end).map(|t| t.start()),
+        // oxc labels a type assertion's keyword, which acorn does not read.
+        "8016" | "8037" => Some(start),
+        _ => None,
+    }
 }
 
 /// Whether acorn reads the rest element whose `?` is `question..end` as an optional one.

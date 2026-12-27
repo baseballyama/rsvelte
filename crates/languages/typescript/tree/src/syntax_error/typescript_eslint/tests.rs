@@ -4,7 +4,7 @@ use rsvelte_kernel::source::positions::Span;
 use crate::Tree;
 
 fn thrown_at(error: &crate::SyntaxError) -> u32 {
-    (error.typescript_eslint_at).unwrap_or(error.diagnostic.span.start_offset)
+    error.typescript_eslint_offset()
 }
 
 /// What typescript-eslint throws for `text`, a TypeScript program, and at which byte.
