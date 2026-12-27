@@ -116,6 +116,42 @@ impl SyntaxError {
     }
 }
 
+/// The grammar rules a host's parser does not check, whose errors the trees let pass.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Unchecked {
+    /// The rules with these codes.
+    Rules(&'static &'static [&'static str]),
+    /// Every rule TypeScript's parser does not check, which only its checker reports.
+    Checker,
+}
+
+impl Unchecked {
+    pub(crate) fn contains(self, number: &str) -> bool {
+        match self {
+            Self::Rules(codes) => codes.contains(&number),
+            Self::Checker => number
+                .parse()
+                .is_ok_and(|code| !TYPESCRIPT_PARSER_CODES.contains(&code)),
+        }
+    }
+}
+
+/// The codes of TypeScript 6.0.3's parser and scanner: the errors `transpileModule` reports, and
+/// whose first typescript-eslint throws before it checks anything itself.
+/// Not 2427 and 2457: tsc's parser raises them only for a missing name, oxc only for a reserved
+/// one, which tsc's checker reports.
+pub(crate) const TYPESCRIPT_PARSER_CODES: [u32; 139] = [
+    1002, 1003, 1005, 1007, 1010, 1011, 1012, 1034, 1068, 1069, 1109, 1110, 1121, 1124, 1125, 1126,
+    1127, 1128, 1129, 1130, 1131, 1132, 1134, 1135, 1136, 1137, 1138, 1139, 1140, 1142, 1144, 1145,
+    1146, 1160, 1161, 1177, 1178, 1179, 1180, 1181, 1198, 1199, 1209, 1223, 1228, 1260, 1351, 1352,
+    1353, 1357, 1359, 1369, 1381, 1382, 1385, 1386, 1387, 1388, 1389, 1390, 1433, 1434, 1435, 1436,
+    1437, 1438, 1439, 1440, 1441, 1442, 1443, 1472, 1477, 1478, 1487, 1488, 1489, 1490, 1499, 1500,
+    1501, 1502, 1503, 1504, 1505, 1506, 1507, 1508, 1509, 1510, 1511, 1512, 1513, 1514, 1515, 1516,
+    1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1531, 1532,
+    1533, 1534, 1535, 1536, 1537, 1538, 2657, 2754, 2809, 2819, 6188, 6189, 8033, 8034, 8039,
+    17002, 17006, 17007, 17008, 17014, 17015, 17021, 18009, 18016, 18026, 18029, 18030,
+];
+
 mod acorn_rejection;
 pub(crate) use acorn_rejection::{Heads, acorn_stop, lexer_failure, reported, shorter_number};
 mod locator;

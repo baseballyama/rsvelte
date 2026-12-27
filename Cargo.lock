@@ -2429,6 +2429,7 @@ dependencies = [
 name = "rsvelte_emmet"
 version = "0.13.0"
 dependencies = [
+ "rsvelte_kernel",
  "serde",
 ]
 
@@ -2468,6 +2469,7 @@ version = "0.13.0"
 dependencies = [
  "regress",
  "rsvelte_emmet",
+ "rsvelte_kernel",
  "serde",
  "serde_json",
 ]
@@ -2546,6 +2548,7 @@ name = "rsvelte_stylesheet_emmet"
 version = "0.13.0"
 dependencies = [
  "rsvelte_emmet",
+ "rsvelte_kernel",
  "serde",
  "serde_json",
 ]

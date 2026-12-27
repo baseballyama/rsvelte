@@ -116,45 +116,65 @@ fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
     assert!(report.contains("use.ts(2,14): error TS2322"), "{report}");
 }
 
-/// A linked package's component is in the project's directory, which the check reads whole.
+/// With `allowJs` a linked package's component is `any` unless a file beside it loads it. The
+/// component is in the project's directory, which the check reads whole.
 #[test]
-fn typecheck_reads_a_stand_in_of_a_linked_package_as_any() {
+fn typecheck_reads_a_linked_package_component_as_any_unless_a_file_loads_it() {
     let config = typecheck_config(&rsvelte_test_harness::shipped_content_mapper());
-    let project = Project::new(&[
-        ("rsvelte.config.json", &config),
+    for (declarations, code) in [
+        ("export {};\n", "(1,15): error TS7016"),
         (
-            "tsconfig.json",
-            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+            "export { default as C } from \"./C.svelte\";\n",
+            "(3,14): error TS2322",
+        ),
+        // Through a component it loads.
+        (
+            "export { default as W } from \"./W.svelte\";\n",
+            "(3,14): error TS2322",
+        ),
+    ] {
+        let project = Project::new(&[
+            ("rsvelte.config.json", &config),
+            (
+                "tsconfig.json",
+                r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
 "types":[],"allowJs":true},"include":["src"]}"#,
-        ),
-        (
-            "src/use.ts",
-            "import C from \"dep/C.svelte\";\nexport const c: string = C;\n",
-        ),
-        (
-            "packages/dep/package.json",
-            r#"{"name":"dep","type":"module"}"#,
-        ),
-        ("packages/dep/C.svelte", LEGACY),
-    ]);
-    std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
-    link("../packages/dep", project.0.join("node_modules/dep"));
-    let report = text(&project.rsvelte(&["typecheck"]).stdout);
-    assert!(report.contains("use.ts(1,15): error TS7016"), "{report}");
-    assert!(report.contains("Found 1 error in 1 file."), "{report}");
+            ),
+            (
+                "src/use.ts",
+                "import C from \"dep/C.svelte\";\nimport \"dep\";\nexport const c: string = C;\n",
+            ),
+            (
+                "packages/dep/package.json",
+                r#"{"name":"dep","type":"module","types":"index.d.ts"}"#,
+            ),
+            ("packages/dep/index.d.ts", declarations),
+            ("packages/dep/C.svelte", LEGACY),
+            (
+                "packages/dep/W.svelte",
+                "<script>\n\timport C from \"./C.svelte\";\n</script>\n\n<C n={1} />\n",
+            ),
+        ]);
+        std::fs::create_dir_all(project.0.join("node_modules")).expect("node_modules");
+        link("../packages/dep", project.0.join("node_modules/dep"));
+        let report = text(&project.rsvelte(&["typecheck"]).stdout);
+        assert!(report.contains(code), "{report}");
+        assert!(report.contains("Found 1 error in 1 file."), "{report}");
+    }
 }
 
-/// Without `noImplicitAny` TypeScript reads a package's JavaScript as `any` and says nothing, and
-/// loads the project's own.
+/// Without `noImplicitAny` TypeScript reads the JavaScript it does not load as `any` and says
+/// nothing. It loads what the tsconfig selects and, with `allowJs`, what the project imports.
 #[test]
-fn typecheck_reads_a_package_component_as_any_without_no_implicit_any() {
+fn typecheck_reads_unloaded_javascript_as_any_without_no_implicit_any() {
     let package = ("dep/C.svelte", "node_modules/dep/C.svelte");
     let local = ("./C.svelte", "src/C.svelte");
+    let unselected = ("../lib/C.svelte", "lib/C.svelte");
     let loose = r#","noImplicitAny":false"#;
     let both = r#","noImplicitAny":false,"allowJs":true"#;
-    for options in [loose, both] {
+    for (options, loaded) in [(loose, 0), (both, 1)] {
         for component in [RUNES, LEGACY] {
-            for ((specifier, file), errors) in [(package, 0), (local, 1)] {
+            for ((specifier, file), errors) in [(package, 0), (local, 1), (unselected, loaded)] {
                 let script =
                     format!("import C from \"{specifier}\";\nexport const c: string = C;\n");
                 let (_project, report) = report_of(options, &script, (file, component));
@@ -213,6 +233,29 @@ fn typecheck_reports_an_untyped_import_of_checked_javascript() {
     }
 }
 
+/// An untyped module cannot be augmented, even where its import is no error. A file that is no
+/// module declares the module instead.
+#[test]
+fn typecheck_reports_the_augmentation_of_an_untyped_component() {
+    let augmentation = "declare module \"dep/C.svelte\" {\n\texport const extra: number;\n}\n";
+    let module = format!("import C from \"dep/C.svelte\";\nexport {{ C }};\n{augmentation}");
+    let silenced = module.replace("declare", "// @ts-expect-error\ndeclare");
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let loose = r#","noImplicitAny":false"#;
+    for (options, script, codes) in [
+        ("", module.as_str(), ["TS7016", "TS2665"].as_slice()),
+        (loose, module.as_str(), &["TS2665"]),
+        ("", augmentation, &[]),
+        (loose, &silenced, &[]),
+    ] {
+        let (_project, report) = report_of(options, script, package);
+        assert_eq!(report.matches("error TS").count(), codes.len(), "{report}");
+        for code in codes {
+            assert!(report.contains(&format!("error {code}: ")), "{report}");
+        }
+    }
+}
+
 /// The directives that silence what the checker finds silence an untyped import too.
 #[test]
 fn typecheck_silences_an_untyped_import_where_a_directive_does() {
@@ -252,4 +295,23 @@ fn typecheck_silences_an_untyped_import_where_a_directive_does() {
     let script = format!("// why\n// @ts-nocheck\n{import}\nexport {{ C }};\n");
     let (_project, report) = report_of("", &script, package);
     assert!(!report.contains("error TS"), "{report}");
+}
+
+/// A component TypeScript does not load is `any` as a type too.
+#[test]
+fn typecheck_reads_unloaded_javascript_as_a_type() {
+    let script = "export type C = import(\"../lib/C.svelte\").default;\n";
+    let options = r#","noImplicitAny":false"#;
+    let (_project, report) = report_of(options, script, ("lib/C.svelte", RUNES));
+    assert!(!report.contains("error"), "{report}");
+}
+
+/// A package's component is `any` beyond `maxNodeModuleJsDepth`, whatever else the options report.
+#[test]
+fn typecheck_reads_a_package_component_as_any_under_unused_parameter_checks() {
+    let script = "import C from \"dep/C.svelte\";\nexport const c: string = C;\n";
+    let options = r#","allowJs":true,"noImplicitAny":false,"noUnusedParameters":true"#;
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let (_project, report) = report_of(options, script, package);
+    assert!(!report.contains("error"), "{report}");
 }

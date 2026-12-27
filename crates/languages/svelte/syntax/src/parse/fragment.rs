@@ -87,6 +87,7 @@ impl Parser<'_, '_> {
                         None => continue,
                     }
                 }
+                b'{' if self.unfinished_tag() => continue,
                 b'{' if self.at_block_continuation() => {
                     // The loose parser ends a regular element at an ancestor block's closing tag.
                     let closes = match end {
@@ -96,6 +97,10 @@ impl Parser<'_, '_> {
                         }
                         End::Eof => false,
                     };
+                    if !closes && self.editor() {
+                        self.pass_tag();
+                        continue;
+                    }
                     if !closes {
                         return self.stray_block_continuation();
                     }
@@ -185,7 +190,7 @@ impl Parser<'_, '_> {
     }
 
     /// The text from the sigil of the tag here.
-    fn block_sigil(&self) -> Option<&str> {
+    pub(super) fn block_sigil(&self) -> Option<&str> {
         let after = self.rest().strip_prefix('{')?;
         Some(super::whitespace::trim_whitespace_start(after))
     }
@@ -213,6 +218,14 @@ impl Parser<'_, '_> {
                 return self.unexpected_eof();
             }
             self.position = self.source_text.len();
+            if self.editor() {
+                self.token(TokenType::MarkupComment, start_offset);
+                let end = self.position as u32;
+                return Ok(self.push_node(TemplateNode::Comment {
+                    span: Span::new(start_offset as u32, end),
+                    data: Span::new(data_start as u32, end),
+                }));
+            }
             return self.expected_token("-->");
         };
         let data = Span::new(data_start as u32, (data_start + len) as u32);

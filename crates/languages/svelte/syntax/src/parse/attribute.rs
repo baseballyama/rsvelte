@@ -93,6 +93,12 @@ impl Parser<'_, '_> {
                 }
                 // Upstream ends the attributes at a `/` and then requires the `>` right after it.
                 None | Some(b'/') => None,
+                Some(b'{')
+                    if self.block_sigil().is_some_and(|tag| tag.starts_with('@'))
+                        && self.unfinished_tag() =>
+                {
+                    continue;
+                }
                 Some(b'{') => self.brace_attribute()?,
                 Some(_) => self.attribute()?,
             };

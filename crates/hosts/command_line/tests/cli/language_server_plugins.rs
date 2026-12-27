@@ -99,6 +99,8 @@ fn each_switch_turns_its_feature_off_and_on_again() {
             "textDocument/selectionRange",
             (10, 9),
         ),
+        ("svelte", "hover", "textDocument/hover", (5, 3)),
+        ("svelte", "completions", "textDocument/completion", (5, 3)),
         (
             "svelte",
             "selectionRange",
@@ -113,10 +115,10 @@ fn each_switch_turns_its_feature_off_and_on_again() {
         ),
     ] {
         // An end tag to write needs an element without one.
-        let text = if feature == "tagComplete" {
-            APP.replace("</p>\n", "\n")
-        } else {
-            APP.to_owned()
+        let text = match (part, feature) {
+            (_, "tagComplete") => APP.replace("</p>\n", "\n"),
+            ("svelte", "hover" | "completions") => APP.replace("{a}", "{#if a}{/if}"),
+            _ => APP.to_owned(),
         };
         client.notify(
             "textDocument/didChange",

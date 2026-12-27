@@ -87,7 +87,7 @@ struct Trees<'a> {
     /// Boxed, so that a document with neither costs one pointer in every tree.
     rare: Option<Box<Rare>>,
     /// Behind a reference, so that it and the errors below take the place of one slice.
-    unchecked: &'static &'static [&'static str],
+    unchecked: syntax_error::Unchecked,
     /// The errors oxc reported in the parts that the host lets pass, in order; boxed, as almost no
     /// document has one.
     #[expect(
@@ -384,7 +384,7 @@ impl Tree {
 }
 
 mod computation;
-pub use computation::{Parsed, Script, is_jsx, is_typescript, matches, register};
+pub use computation::{Parsed, ParsedForEmit, Script, is_jsx, is_typescript, matches, register};
 
 /// The document span of an oxc node, whose offsets are already the document's.
 #[must_use]

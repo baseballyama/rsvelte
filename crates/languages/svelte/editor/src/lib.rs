@@ -23,6 +23,7 @@ pub mod stylesheet;
 pub mod sveltekit_files;
 pub mod symbols;
 pub mod tag_close;
+pub mod tags;
 
 static PLUGIN: Plugin = Plugin {
     identifier: "svelte.editor",

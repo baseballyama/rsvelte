@@ -1,6 +1,9 @@
 //! What upstream's loose parser, for an editor, reads where the compiler's raises an error.
 
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
+
 use super::{Close, Parser};
+use crate::syntax_tree::TokenType;
 
 impl Parser<'_, '_> {
     /// An element or block that ends here, at its own tag.
@@ -35,7 +38,67 @@ impl Parser<'_, '_> {
             left_open: false,
         })
     }
+
+    /// Reads past a `{#…`, `{:…`, `{/…` or `{@…` here whose word is still being typed, for an
+    /// editor.
+    pub(super) fn unfinished_tag(&mut self) -> bool {
+        if !self.editor() {
+            return false;
+        }
+        let Some(inner) = self.block_sigil() else {
+            return false;
+        };
+        let Some((_, words)) = WORDS
+            .iter()
+            .find(|(sigil, _)| inner.as_bytes().first() == Some(sigil))
+        else {
+            return false;
+        };
+        let after = &inner[1..];
+        let word = &after[..word_len(after)];
+        let next = after[word.len()..].chars().next();
+        // A `/*` or `//` is a comment in an expression.
+        let comment = inner.starts_with('/') && matches!(next, Some('/' | '*')) && word.is_empty();
+        let ended = match next {
+            // These take nothing after their word.
+            Some('}') => inner.starts_with([':', '/']) || word == "debug",
+            Some(c) => is_ecmascript_whitespace(c),
+            None => false,
+        };
+        if comment || (ended && words.contains(&word)) {
+            return false;
+        }
+        self.pass_tag();
+        true
+    }
+
+    /// Reads past the `{`, the sigil and the word here, and a `}` after them.
+    pub(super) fn pass_tag(&mut self) {
+        let sigil = self.sigil().start_offset as usize;
+        let end = sigil + 1 + word_len(&self.source_text[sigil + 1..]);
+        if sigil > self.position + 1 {
+            self.eat_token(TokenType::MustacheOpen, 1);
+            self.skip_ws();
+        }
+        self.eat_token(TokenType::BlockOpen, end - self.position);
+        if super::whitespace::trim_whitespace_start(self.rest()).starts_with('}') {
+            self.skip_ws();
+            self.eat_token(TokenType::MustacheClose, 1);
+        }
+    }
 }
+
+fn word_len(text: &str) -> usize {
+    (text.bytes()).take_while(u8::is_ascii_alphanumeric).count()
+}
+
+/// The words that go on from each sigil of a block or a tag.
+const WORDS: [(u8, &[&str]); 4] = [
+    (b'#', &["if", "each", "await", "key", "snippet"]),
+    (b':', &["else", "then", "catch"]),
+    (b'/', &["if", "each", "await", "key", "snippet"]),
+    (b'@', &["html", "render", "const", "debug", "attach"]),
+];
 
 /// Upstream's `find_matching_bracket`: the bracket that closes `open`, from `start` on, past
 /// strings, comments and regular expressions. Brackets of other kinds do not count.

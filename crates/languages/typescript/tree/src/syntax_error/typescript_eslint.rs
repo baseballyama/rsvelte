@@ -6,7 +6,10 @@ use std::borrow::Cow;
 
 use oxc_diagnostics::OxcDiagnostic;
 
-use super::{Find, Locator, SyntaxError, TypescriptEslintAt, locate, typescript_code};
+use super::{
+    Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, TypescriptEslintAt, locate,
+    typescript_code,
+};
 
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
@@ -103,21 +106,7 @@ const MESSAGES: [(u32, &str); 38] = [
 pub const TYPESCRIPT_ESLINT_UNCHECKED: &[&str] = &[
     "1015", "1016", "1021", "1029", "1038", "1039", "1047", "1049", "1051", "1093", "1094", "1095",
     "1096", "1108", "1147", "1194", "1232", "1233", "1243", "1257", "1267", "1276", "1308", "2304",
-    "2368", "2371", "2390", "2391", "2681", "5085", "18010",
-];
-
-/// The codes of TypeScript 6.0.3's parser and scanner, whose first error typescript-eslint throws
-/// before it checks anything itself.
-const PARSER_CODES: [u32; 141] = [
-    1002, 1003, 1005, 1007, 1010, 1011, 1012, 1034, 1068, 1069, 1109, 1110, 1121, 1124, 1125, 1126,
-    1127, 1128, 1129, 1130, 1131, 1132, 1134, 1135, 1136, 1137, 1138, 1139, 1140, 1142, 1144, 1145,
-    1146, 1160, 1161, 1177, 1178, 1179, 1180, 1181, 1198, 1199, 1209, 1223, 1228, 1260, 1351, 1352,
-    1353, 1357, 1359, 1369, 1381, 1382, 1385, 1386, 1387, 1388, 1389, 1390, 1433, 1434, 1435, 1436,
-    1437, 1438, 1439, 1440, 1441, 1442, 1443, 1472, 1477, 1478, 1487, 1488, 1489, 1490, 1499, 1500,
-    1501, 1502, 1503, 1504, 1505, 1506, 1507, 1508, 1509, 1510, 1511, 1512, 1513, 1514, 1515, 1516,
-    1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1531, 1532,
-    1533, 1534, 1535, 1536, 1537, 1538, 2427, 2457, 2657, 2754, 2809, 2819, 6188, 6189, 8033, 8034,
-    8039, 17002, 17006, 17007, 17008, 17014, 17015, 17021, 18009, 18016, 18026, 18029, 18030,
+    "2368", "2371", "2390", "2391", "2414", "2427", "2431", "2457", "2681", "5085", "18010",
 ];
 
 /// oxc's message for a missing semicolon, the one 1005 that quotes no token.
@@ -185,7 +174,8 @@ pub fn typescript_eslint_error(errors: &[SyntaxError]) -> Option<&SyntaxError> {
             .filter(|error| error.typescript_code.is_some_and(keep))
             .min_by_key(at)
     };
-    let thrown = first(&|code| PARSER_CODES.contains(&code)).or_else(|| first(&has_message));
+    let thrown =
+        first(&|code| TYPESCRIPT_PARSER_CODES.contains(&code)).or_else(|| first(&has_message));
     let unknown = errors
         .iter()
         .filter(|error| error.typescript_code.is_none())
@@ -200,7 +190,7 @@ pub fn typescript_eslint_error(errors: &[SyntaxError]) -> Option<&SyntaxError> {
 /// Whether typescript-eslint throws an error of `code`: tsc's parser reports it, or
 /// typescript-eslint checks it with these words.
 pub(crate) fn thrown(code: u32) -> bool {
-    PARSER_CODES.contains(&code) || has_message(code)
+    TYPESCRIPT_PARSER_CODES.contains(&code) || has_message(code)
 }
 
 fn has_message(code: u32) -> bool {

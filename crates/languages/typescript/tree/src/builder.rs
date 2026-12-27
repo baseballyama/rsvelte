@@ -25,7 +25,7 @@ pub use recorded::{Part as RecordedPart, Recorded};
 const NOTHING: &[&str] = &[];
 
 use crate::acorn_grammar::Stop;
-use crate::syntax_error::{SyntaxError, TypescriptEslintAt};
+use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unchecked};
 use crate::{
     DeclarationIdentifier, ExpressionIdentifier, ParametersIdentifier, PatternIdentifier,
     ProgramIdentifier, Trees, TypeParametersIdentifier,
@@ -54,7 +54,7 @@ pub struct TreeBuilder<'a> {
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
-    unchecked: &'static &'static [&'static str],
+    unchecked: Unchecked,
     unchecked_errors: Vec<SyntaxError>,
     as_acorn: Option<TypeScriptReader>,
     acorn_rejection: Option<Stop>,
@@ -111,7 +111,7 @@ impl<'a> TreeBuilder<'a> {
                 comments: &[],
                 shift: 0,
             },
-            unchecked: &NOTHING,
+            unchecked: Unchecked::Rules(&NOTHING),
             unchecked_errors: Vec::new(),
             as_acorn: None,
             acorn_rejection: None,
@@ -126,7 +126,13 @@ impl<'a> TreeBuilder<'a> {
     /// Lets the parts break the TypeScript grammar rules with these error codes, which oxc checks
     /// and the host's own parser does not.
     pub const fn leave_unchecked(&mut self, codes: &'static &'static [&'static str]) {
-        self.unchecked = codes;
+        self.unchecked = Unchecked::Rules(codes);
+    }
+
+    /// Lets the parts break every TypeScript rule that only tsc's checker reports, as
+    /// `transpileModule` reads a file.
+    pub const fn leave_checker_unchecked(&mut self) {
+        self.unchecked = Unchecked::Checker;
     }
 
     /// Reads the parts as acorn, which the host's compiler parses with, after `typescript` reads a

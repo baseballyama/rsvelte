@@ -135,7 +135,7 @@ impl Tsc {
             (&overlay, &mut layer),
         );
         let mut external = std::mem::take(&mut own.selected.external);
-        let documents = (root.as_path(), paths.as_slice(), all_untyped);
+        let documents = (root.as_path(), paths.as_slice(), own.untyped);
         // Where the selection resolved the imports, the components a search of `node_modules`
         // finds read as untyped in the one check.
         let resolved = own.modules.take();
@@ -284,9 +284,9 @@ impl Tsc {
         Ok((session, Left { open, check: None }, own))
     }
 
-    /// The errors of `checked`, at the lines of the documents `index` names, with the TS7016 of
-    /// each `untyped` import where it is `reported`, but none in a document TypeScript does not
-    /// load.
+    /// The errors of `checked`, at the lines of the documents `index` names, with what
+    /// TypeScript says of each `untyped` import where TS7016 is `reported`, but none in a document
+    /// TypeScript does not load.
     fn findings(
         &self,
         req: &CheckRequest<'_>,
@@ -325,8 +325,8 @@ impl Tsc {
             .chain(
                 untyped
                     .iter()
-                    .filter(|import| reported && !unloaded[import.file] && !import.silenced(req))
-                    .map(|import| Ok(import.finding())),
+                    .filter(|import| !unloaded[import.file] && !import.silenced(req))
+                    .filter_map(|import| import.finding(reported).map(Ok)),
             )
             .collect()
     }
@@ -508,15 +508,18 @@ pub(super) fn located(
 
 /// Drops from `external` each component an import of a typed document loads, as `modules` say,
 /// and the store in which those left read as untyped JavaScript, where `store` does not say so;
-/// `all` JavaScript may be untyped.
+/// `kind` says which JavaScript is untyped.
 fn untyped_store(
     req: &CheckRequest<'_>,
-    (root, paths, all): (&Path, &[PathBuf], bool),
+    (root, paths, kind): (&Path, &[PathBuf], UntypedJavaScript),
     modules: &Modules,
     external: &mut HashSet<PathBuf>,
     store: &Path,
 ) -> Result<Option<PathBuf>, String> {
-    untyped::drop_loaded(req, modules, external);
+    if kind != UntypedJavaScript::Unselected {
+        untyped::drop_loaded(req, paths, modules, external);
+    }
+    let all = kind == UntypedJavaScript::All;
     let untyped = mapped::untyped_store(req, root, paths, (external, all), store.to_owned())?;
     Ok((untyped != store).then_some(untyped))
 }

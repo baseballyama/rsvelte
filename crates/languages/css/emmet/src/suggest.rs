@@ -1,6 +1,6 @@
 //! What an editor offers for the abbreviation being typed.
 
-use rsvelte_emmet::{Completion, TAGS, stops};
+use rsvelte_emmet::{Completion, is_tag, stops};
 
 use crate::settings::Settings;
 use crate::vendor::data;
@@ -19,8 +19,8 @@ pub fn complete(line: &str, offset: usize, place: Place, settings: &Settings) ->
     };
     // A long one that starts a property's name is that name being typed.
     if abbreviation.len() > 4
-        && data::PROPERTIES
-            .iter()
+        && data::STRINGS
+            .iter(data::PROPERTIES)
             .any(|name| name.starts_with(abbreviation))
     {
         return Vec::new();
@@ -77,7 +77,7 @@ fn is_abbreviation(text: &str) -> bool {
             && color.bytes().all(|byte| byte.is_ascii_hexdigit());
     }
     if let Some((name, _)) = text.split_once('#')
-        && (name == "lorem" || TAGS.contains(&name))
+        && (name == "lorem" || is_tag(name))
     {
         return false;
     }

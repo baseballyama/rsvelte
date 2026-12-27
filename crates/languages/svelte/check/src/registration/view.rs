@@ -192,7 +192,7 @@ fn rejected(
 }
 
 /// Each module the scripts name.
-fn imports(component: &Component, source: &str) -> Vec<Import> {
+pub(super) fn imports(component: &Component, source: &str) -> Vec<Import> {
     (component.instance.iter().chain(&component.module))
         .flat_map(|script| {
             rsvelte_typescript_check::imports(

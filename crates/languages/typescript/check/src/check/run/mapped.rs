@@ -141,7 +141,8 @@ pub(super) fn write_no_mappers(output: &mut StructuredDataWriter) {
 /// The projection of an untyped JavaScript document: an `any` export and no import, as
 /// TypeScript reads a JavaScript file it does not load, so nothing only the document imports is
 /// loaded either.
-const UNTYPED: &str = "export default /** @type {any} */ (0);\n";
+const UNTYPED: &str = "export const untyped = /** @type {any} */ (0);\n\
+    /** @typedef {any} untyped */\nexport default untyped;\n";
 
 /// The precomputed mapper's store: each content-mapped document's projection by checked path,
 /// with those at the paths of `untyped` read as untyped JavaScript, and the sorted `packaged`

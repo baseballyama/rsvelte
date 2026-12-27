@@ -156,12 +156,18 @@ impl<'a> Visit<'a> for Finder {
         }
     }
 
+    // TypeScript's emit keeps a decorator and an accessor as JavaScript has them.
     fn visit_decorator(&mut self, it: &Decorator<'a>) {
-        self.found(Feature::Decorator, it.span);
+        if self.host != Host::Erasure {
+            self.found(Feature::Decorator, it.span);
+        }
     }
 
     // A `declare` accessor is an error TypeScript's emit erases with the member.
     fn visit_accessor_property(&mut self, it: &AccessorProperty<'a>) {
+        if self.host == Host::Erasure {
+            return;
+        }
         // Upstream's own stripping refuses an accessor, ambient or not.
         if !it.declare || self.host == Host::Svelte {
             self.found(Feature::Accessor, it.span);
