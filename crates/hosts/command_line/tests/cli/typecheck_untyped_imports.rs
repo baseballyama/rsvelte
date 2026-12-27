@@ -185,3 +185,30 @@ fn typecheck_reports_an_untyped_import_in_a_type() {
         assert!(report.contains("Found 2 errors in 1 file."), "{report}");
     }
 }
+
+/// Where TypeScript checks a JavaScript component, its untyped imports are errors too.
+#[test]
+fn typecheck_reports_an_untyped_import_of_checked_javascript() {
+    let package = ("node_modules/dep/C.svelte", RUNES);
+    let checked = r#","checkJs":true"#;
+    let cells = [
+        (checked, "", 1),
+        (checked, "// @ts-nocheck\n", 0),
+        (ALLOWED, "", 0),
+        (ALLOWED, "// @ts-check\n", 1),
+    ];
+    for (options, directive, errors) in cells {
+        let (project, _) = report_of(options, "export {};\n", package);
+        let page = format!(
+            "<script>\n{directive}\timport C from \"dep/C.svelte\";\n</script>\n\n<C n={{1}} />\n"
+        );
+        std::fs::write(project.0.join("src/Page.svelte"), page).expect("a page");
+        let report = text(&project.rsvelte(&["typecheck"]).stdout);
+        let count = |name: &str| report.matches(name).count();
+        assert_eq!(
+            (count("error TS7016"), count("error TS")),
+            (errors, errors),
+            "{options} {directive}\n{report}"
+        );
+    }
+}

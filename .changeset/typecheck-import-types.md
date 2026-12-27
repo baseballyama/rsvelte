@@ -3,4 +3,4 @@
 '@rsvelte/cli': patch
 ---
 
-`typecheck` reports TS7016 for an `import("…")` type of an untyped component, as svelte-check does.
+`typecheck` reports TS7016 where a type names an untyped component with `import("…")`, as svelte-check does.

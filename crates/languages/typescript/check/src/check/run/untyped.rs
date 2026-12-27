@@ -83,7 +83,7 @@ pub(crate) fn checked_imports(document: &CheckedDocument, source: &str) -> Vec<C
         .collect()
 }
 
-/// An import of a typed document that reads an untyped JavaScript document.
+/// An import of a checked document that reads an untyped JavaScript document.
 pub(super) struct UntypedImport<'a> {
     /// The importing document.
     pub file: usize,
@@ -112,18 +112,19 @@ impl UntypedImport<'_> {
 }
 
 /// The modules each import of document `file` reads, as the checker resolves them, in the order of
-/// [`CheckRequest::imports`]; empty unless the document is `typed`, since only those imports can
-/// be untyped.
+/// [`CheckRequest::imports`]; empty for one of the `javascript` documents whose errors TypeScript
+/// does not report.
 pub(super) fn modules(
     req: &CheckRequest<'_>,
     session: &mut Session,
     project: &Project,
     paths: &[PathBuf],
     file: usize,
-    typed: bool,
+    javascript: &HashSet<PathBuf>,
 ) -> Result<Vec<Option<PathBuf>>, String> {
     let imports = &req.imports[file];
-    if imports.is_empty() || !typed {
+    if imports.is_empty() || javascript.contains(&paths[file]) && !checked(req.files[file], project)
+    {
         return Ok(Vec::new());
     }
     let positions: Vec<u32> = imports.iter().map(|i| i.position).collect();
@@ -132,6 +133,16 @@ pub(super) fn modules(
     Ok((modules.into_iter().zip(imports))
         .map(|(module, checked)| module.or_else(|| relative(&paths[file], &checked.import)))
         .collect())
+}
+
+/// Whether TypeScript reports the errors of the JavaScript projection `text` in `project`. The
+/// directive of a component is the projection's first line.
+fn checked(text: &str, project: &Project) -> bool {
+    match text.lines().next() {
+        Some("// @ts-check") => true,
+        Some("// @ts-nocheck") => false,
+        _ => project.check_javascript,
+    }
 }
 
 /// The JavaScript documents of packages among `external` that TypeScript finds only deeper than
@@ -163,10 +174,11 @@ pub(super) fn beyond_depth(
             continue;
         }
         if let Entry::Vacant(slot) = read.entry(file) {
-            let imported = (modules(req, session, project, paths, file, true)?.into_iter())
-                .flatten()
-                .filter_map(|module| index.get(normalized(&module).as_path()).copied())
-                .collect();
+            let imported = (modules(req, session, project, paths, file, &HashSet::new())?
+                .into_iter())
+            .flatten()
+            .filter_map(|module| index.get(normalized(&module).as_path()).copied())
+            .collect();
             slot.insert(imported);
         }
         for &next in &read[&file] {
@@ -198,7 +210,7 @@ fn relative(importer: &Path, import: &Import) -> Option<PathBuf> {
     relative.then_some(normalized(&importer.parent()?.join(specifier)))
 }
 
-/// Each import of a typed document that `modules` resolves to one of `untyped_documents`.
+/// Each import of a checked document that `modules` resolves to one of `untyped_documents`.
 pub(super) fn imports<'a>(
     req: &'a CheckRequest<'_>,
     modules: &[(usize, Vec<Option<PathBuf>>)],
