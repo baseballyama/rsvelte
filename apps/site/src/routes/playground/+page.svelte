@@ -7,26 +7,35 @@
 	import Preview from '#lib/playground/Preview.svelte';
 	import ProblemList from '#lib/playground/ProblemList.svelte';
 	import Split from '#lib/playground/Split.svelte';
+	import Spinner from '#lib/playground/Spinner.svelte';
 	import StatusBar from '#lib/playground/StatusBar.svelte';
+	import SyntaxTree from '#lib/playground/SyntaxTree.svelte';
 	import Toolbar from '#lib/playground/Toolbar.svelte';
 	import { Checker, type Report } from '#lib/playground/checker.ts';
 	import { Compiler } from '#lib/playground/compiler.ts';
-	import { examples } from '#lib/playground/examples.ts';
+	import { examples, type Example } from '#lib/playground/examples.ts';
 	import type { FrameInput } from '#lib/playground/frame.ts';
 	import type { Runtime } from '#lib/playground/link.ts';
 	import { mergeProblems, type Position, type Problem } from '#lib/playground/problems.ts';
-	import { ENTRY, type Build, type ProjectFile } from '#lib/playground/project.ts';
+	import { ENTRY, kindOf, type Build, type ProjectFile } from '#lib/playground/project.ts';
 	import { decodeProject, encodeProject } from '#lib/playground/share.ts';
+	import type { SourceRange } from '#lib/playground/syntax-tree.ts';
 
 	const outputs = [
 		{ id: 'preview', label: 'Preview' },
 		{ id: 'client', label: 'Client JS' },
 		{ id: 'server', label: 'Server JS' },
 		{ id: 'stylesheet', label: 'CSS' },
+		{ id: 'tree', label: 'AST' },
 	] as const;
 
 	const copy = (files: ProjectFile[]) => files.map((file) => ({ ...file }));
 
+	const same = (a: ProjectFile[], b: ProjectFile[]) =>
+		a.length === b.length &&
+		a.every(({ name, text }, i) => name === b[i]!.name && text === b[i]!.text);
+
+	let opened: Example | undefined = $state.raw(examples[0]);
 	let files = $state(copy(examples[0]!.files));
 	let current = $state(ENTRY);
 	/** Counts the opened projects, so each one starts with a fresh editor. */
@@ -41,10 +50,14 @@
 	let checker: Checker | undefined;
 	let reports: { lint?: Report; types?: Report } = $state.raw({});
 	let input: FrameInput | undefined = $state.raw();
-	let pulse = $state(0);
 	let failure = $state('');
 	let checkFailure = $state('');
 	let notice: { text: string; undo?: () => void } | undefined = $state();
+
+	/** The syntax tree of one text of a file; without a root, the text has a syntax error. */
+	let parsed: (ProjectFile & { root?: object }) | undefined = $state.raw();
+	let selection: SourceRange | undefined = $state.raw();
+	let pointed: SourceRange | undefined = $state.raw();
 
 	let editor: Code | undefined = $state();
 	let preview: Preview | undefined = $state();
@@ -80,7 +93,18 @@
 	);
 	/** What the tools found in the text the editor shows. */
 	const marked = $derived(result?.text === file.text ? problemsOf(current, file.text) : undefined);
-	const outputText = $derived(output === 'preview' ? undefined : result?.[output]);
+	const outputText = $derived(
+		output === 'preview' || output === 'tree' ? undefined : result?.[output],
+	);
+	const edited = $derived(opened !== undefined && !same(files, opened.files));
+	/** Whether the syntax tree on show belongs to the text in the editor. */
+	const treeIsCurrent = $derived(parsed?.name === file.name && parsed.text === file.text);
+
+	/** The time of a check, or that its first result is due; a check does not run after an error. */
+	function activity(report: Report | undefined, blocked: boolean) {
+		if (blocked || failure || checkFailure) return undefined;
+		return report?.time ?? 'starting';
+	}
 
 	onMount(() => {
 		const started = new Compiler();
@@ -111,6 +135,7 @@
 	const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 	function open(next: ProjectFile[]) {
+		opened = examples.find((example) => same(example.files, next));
 		files = copy(next);
 		current = ENTRY;
 		reports = {};
@@ -128,7 +153,7 @@
 		else notice = { text: 'This link is damaged, so the playground opened an example.' };
 	}
 
-	async function openExample(next: ProjectFile[]) {
+	async function openExample({ files: next }: Example) {
 		address = await encodeProject(next);
 		// A new history entry, so Back returns to the project before.
 		await goto(resolve(`/playground#${address}`), { shallow: true });
@@ -166,13 +191,32 @@
 		};
 	});
 
+	$effect(() => {
+		const target = compiler;
+		if (output !== 'tree' || !target || kindOf(file.name) !== 'component') return;
+		const source = $state.snapshot(file);
+		let stale = false;
+		const timer = setTimeout(async () => {
+			let root: object | undefined;
+			try {
+				root = await target.parse(source);
+			} catch {
+				// The build reports the error.
+			}
+			if (!stale) parsed = { ...source, root };
+		}, 120);
+		return () => {
+			stale = true;
+			clearTimeout(timer);
+		};
+	});
+
 	function run(modules: Record<string, string>) {
 		const { runtime } = loaded!;
 		const next = { names: runtime.entries, modules: { ...runtime.modules, ...modules } };
 		// A new comment or a space can leave the output as it was.
 		if (JSON.stringify(next) === JSON.stringify(input)) return;
 		input = next;
-		pulse++;
 	}
 
 	// The address holds the project, so a reload and a copied link both open it.
@@ -207,6 +251,7 @@
 		const target = file;
 		if (!compiler || !/\.(svelte|js|ts)$/.test(target.name)) return;
 		const before = target.text;
+		notice = { text: `Formatting ${target.name}…` };
 		try {
 			const formatted = await compiler.format($state.snapshot(target));
 			// Typing during the run wins.
@@ -270,6 +315,8 @@
 
 	<Toolbar
 		bind:view
+		{opened}
+		{edited}
 		ready={compiler !== undefined}
 		onopen={openExample}
 		onformat={format}
@@ -277,14 +324,13 @@
 	/>
 
 	<div class="workspace">
-		<Split {view} {pulse} bind:dragging>
+		<Split {view} bind:dragging>
 			{#snippet left()}
 				<div class="column">
 					<div class="bar">
 						<FileTabs
 							names={files.map(({ name }) => name)}
 							bind:current
-							{problems}
 							oncreate={(name) => {
 								files.push({ name, text: '' });
 								current = name;
@@ -305,6 +351,8 @@
 								file={file.name}
 								label="Source of {file.name}"
 								problems={marked}
+								pointed={output === 'tree' && treeIsCurrent ? pointed : undefined}
+								bind:selection
 							/>
 						{/key}
 					</div>
@@ -366,10 +414,38 @@
 									</button>
 								</div>
 							{:else if !input && !failure}
-								<p class="empty">Loading rsvelte…</p>
+								<div class="starting" role="status">
+									<strong>
+										<Spinner />
+										{compiler ? 'Compiling the project…' : 'Starting rsvelte…'}
+									</strong>
+									<p>
+										The tools run in this page, so they download first. The preview appears as soon
+										as the compiler is ready. Lint and the type check follow.
+									</p>
+								</div>
 							{/if}
 						</div>
-						{#if output !== 'preview'}
+						{#if output === 'tree'}
+							{#if kindOf(current) !== 'component'}
+								<p class="empty">{current} is not a component, so it has no Svelte syntax tree.</p>
+							{:else if parsed?.name !== current}
+								<p class="empty">Parsing {current}…</p>
+							{:else if !parsed.root}
+								<p class="empty">Fix the error in {current} to see its syntax tree.</p>
+							{:else}
+								<SyntaxTree
+									root={parsed.root}
+									selection={treeIsCurrent ? selection : undefined}
+									onpoint={(range) => (pointed = range)}
+									onselect={(range) => {
+										view = 'left';
+										// After a narrow window shows the editor.
+										setTimeout(() => editor?.select(range));
+									}}
+								/>
+							{/if}
+						{:else if output !== 'preview'}
 							{#if outputText === undefined}
 								<p class="empty">
 									{#if result?.problems.some(({ severity }) => severity === 'error')}
@@ -398,9 +474,9 @@
 	<StatusBar
 		failure={failure || checkFailure}
 		{notice}
-		{build}
-		lintTime={reports.lint?.time}
-		typeTime={reports.types?.time}
+		compile={failure ? undefined : (build?.compileTime ?? 'starting')}
+		lint={activity(reports.lint, hasError(result?.problems ?? []))}
+		types={activity(reports.types, build !== undefined && !build.modules)}
 		version={loaded?.version}
 	/>
 </div>
@@ -535,6 +611,30 @@
 			gap: 0 0.75rem;
 			padding: 0;
 			text-align: left;
+		}
+	}
+
+	.starting {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		padding: 1.5rem;
+		text-align: center;
+
+		strong {
+			display: flex;
+			gap: 0.6rem;
+			align-items: center;
+		}
+
+		p {
+			max-width: 26rem;
+			margin: 0.5rem 0 0;
+			color: var(--muted);
+			font-size: 0.85rem;
+			line-height: 1.6;
 		}
 	}
 
