@@ -18,6 +18,7 @@ use oxc_syntax::scope::ScopeFlags;
 pub use crate::erased_comments::ErasedComments;
 
 mod chain;
+pub(crate) mod constructor;
 mod module_erasure;
 use chain::{holds_types, links_optionally};
 pub use module_erasure::ModuleErasure;
