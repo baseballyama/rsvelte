@@ -7593,6 +7593,8 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/class-member-name.svelte	highlight.txt
 
+=== 0 pattern/component-pure-mark-as-comment.svelte	highlight.txt
+
 === 0 pattern/const-read-by-a-snippet-in-component-content.svelte	highlight.txt
 
 === 46 pattern/css/a-markup-comment-in-a-block.svelte	highlight.txt

@@ -58158,6 +58158,23 @@ export default function Class_member_name($$renderer) {
 	}
 ]
 
+=== 405 pattern/component-pure-mark-as-comment.svelte	js
+import * as $ from 'svelte/internal/server';
+import { h } from "./h.js";
+
+export default function Component_pure_mark_as_comment($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const dropped = /* @__PURE__ */ h();
+
+		function local() {
+			return (/* @__PURE__ */ h());
+		}
+
+		const kept = /* @__PURE__ */ local();
+
+		$$renderer.push(`<p>${$.escape(dropped)}${$.escape(kept)}</p>`);
+	});
+}
 === 914 pattern/const-read-by-a-snippet-in-component-content.svelte	js
 import * as $ from 'svelte/internal/server';
 
