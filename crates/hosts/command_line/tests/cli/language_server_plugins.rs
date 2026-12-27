@@ -410,3 +410,45 @@ fn abbreviations_expand_in_a_style_sheet_that_does_not_parse_yet() {
     assert!(labels(&list).contains(&"color".to_owned()), "{list}");
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn the_custom_properties_of_the_global_style_sheets_complete() {
+    let root = Scratch::new(&[
+        ("src/App.svelte", ""),
+        ("src/app.css", ":root { --one: 1px }\n"),
+        ("src/theme/deep/dark.css", ":root { --two: 2px }\n"),
+        ("src/other.css", ":root { --three: 3px }\n"),
+    ]);
+    let file = root.join("src/App.svelte");
+    let files = "src/app.css, ./src/theme/**/*.css, src/missing.css";
+    let mut client = editor(&root, &json!({ "css": { "globals": files } }));
+    client.open(&file, "");
+    let variables = |client: &mut Client| -> Vec<(Value, Value)> {
+        let text = "<style>p { width: \n}</style>";
+        let list = offered(client, &file, text, None);
+        (list["items"].as_array().into_iter().flatten())
+            .filter(|item| (item["label"].as_str()).is_some_and(|l| l.starts_with("var(--")))
+            .map(|item| (item["label"].clone(), item["detail"].clone()))
+            .collect()
+    };
+    let dark = (json!("var(--two)"), json!("src/theme/deep/dark.css"));
+    assert_eq!(
+        variables(&mut client),
+        [(json!("var(--one)"), json!("src/app.css")), dark.clone()]
+    );
+    // A changed file is read again.
+    std::fs::write(root.join("src/app.css"), ":root { --first: 1px }\n").expect("write");
+    let later = std::time::SystemTime::now() + std::time::Duration::from_secs(2);
+    (std::fs::File::options()
+        .write(true)
+        .open(root.join("src/app.css")))
+    .and_then(|file| file.set_modified(later))
+    .expect("set the time");
+    assert_eq!(
+        variables(&mut client),
+        [(json!("var(--first)"), json!("src/app.css")), dark]
+    );
+    change(&mut client, &json!({}));
+    assert_eq!(variables(&mut client), []);
+    assert_eq!(client.exit(), Some(0));
+}
