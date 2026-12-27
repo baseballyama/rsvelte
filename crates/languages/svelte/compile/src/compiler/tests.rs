@@ -256,3 +256,32 @@ fn an_injected_stylesheet_is_in_the_module_and_no_file() {
         Err("`css` is \"external\" or \"injected\", not \"none\"".to_owned())
     );
 }
+
+/// Nested as deeply as the default stack of a thread does not hold.
+const DEEP: usize = 1_000;
+
+/// `f` on a thread with Rust's default stack, whatever `RUST_MIN_STACK` says.
+fn on_a_small_stack(f: impl FnOnce() + Send + 'static) {
+    std::thread::Builder::new()
+        .stack_size(2 << 20)
+        .spawn(f)
+        .expect("a thread")
+        .join()
+        .expect("no panic");
+}
+
+#[test]
+fn compile_has_stack_for_deep_markup() {
+    on_a_small_stack(|| {
+        let source = format!("{}{}", "<div>".repeat(DEEP), "</div>".repeat(DEEP));
+        compile(&source, &CompileOptions::default()).expect("compiles");
+    });
+}
+
+#[test]
+fn compile_module_has_stack_for_a_deep_expression() {
+    on_a_small_stack(|| {
+        let source = format!("export const a = {}{};", "[".repeat(DEEP), "]".repeat(DEEP));
+        compile_module(&source, &ModuleCompileOptions::default()).expect("compiles");
+    });
+}

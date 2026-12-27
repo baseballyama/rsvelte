@@ -154,6 +154,78 @@ fn compilation_stops_only_where_typescripts_parser_does() {
 }
 
 #[test]
+fn compilation_emits_past_the_checker_errors_oxc_gives_tsc_codes() {
+    // TypeScript 6.0.3's transpileModule emits each and reports nothing.
+    for (source, compiled) in [
+        ("readonly let x = 1;", "\"use strict\";\nlet x = 1;\n"),
+        (
+            "function f(...a,) {}",
+            "\"use strict\";\nfunction f(...a) {}\n",
+        ),
+        ("let f = ()\n=> 1;", "\"use strict\";\nlet f = () => 1;\n"),
+        ("a?.`c`;", "\"use strict\";\na `c`;\n"),
+        (
+            "class C { set a(...b) {} }",
+            "\"use strict\";\nclass C {\n\tset a(...b) {}\n}\n",
+        ),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    // tsc prints in parentheses a tag's optional chain it erased any type from, and only that.
+    for (source, compiled) in [
+        ("a?.b!`c`;", "(a?.b) `c`;"),
+        ("a?.b<T>`c`;", "(a?.b) `c`;"),
+        ("a?.b!!`c`;", "(a?.b) `c`;"),
+        ("a?.[0]!`c`;", "(a?.[0]) `c`;"),
+        ("a?.b()!`c`;", "(a?.b()) `c`;"),
+        ("a?.b!.c`d`;", "(a?.b.c) `d`;"),
+        ("a?.b!\n`c`;", "(a?.b) `c`;"),
+        ("a?.b<T>()`c`;", "(a?.b()) `c`;"),
+        ("a?.b<T>(1)`c`;", "(a?.b(1)) `c`;"),
+        ("a?.b.c<T>()`d`;", "(a?.b.c()) `d`;"),
+        ("a?.[0]<T>()`c`;", "(a?.[0]()) `c`;"),
+        ("a?.<T>()`c`;", "(a?.()) `c`;"),
+        ("a?.b?.<T>()`c`;", "(a?.b?.()) `c`;"),
+        ("a?.b<T>().c`d`;", "(a?.b().c) `d`;"),
+        ("a?.b(x as any)`c`;", "(a?.b(x)) `c`;"),
+        ("a?.b`${x as any}`;", "(a?.b) `${x}`;"),
+        ("a?.b`${x!}`;", "(a?.b) `${x}`;"),
+        ("a?.b`${(y: T) => y}`;", "(a?.b) `${(y) => y}`;"),
+        ("a?.b(x)`${x as any}`;", "(a?.b(x)) `${x}`;"),
+        ("a?.b.c`${x as any}`;", "(a?.b.c) `${x}`;"),
+        ("a?.b`c`;", "a?.b `c`;"),
+        ("a?.b`${x}`;", "a?.b `${x}`;"),
+        ("a?.b()`c`;", "a?.b() `c`;"),
+        ("a?.b(x)`c`;", "a?.b(x) `c`;"),
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(
+            output.diagnostics.is_empty(),
+            "{source}: {:?}",
+            output.diagnostics
+        );
+        let compiled = format!("\"use strict\";\n{compiled}\n");
+        assert_eq!(output.files[0].text, compiled, "{source}");
+    }
+    // tsc keeps the `static` and drops the decorator, which oxc's trees drop and keep.
+    for source in [
+        "({ static m() {} });",
+        "static let x = 1;",
+        "class C { @d constructor() {} }",
+        "class C { static accessor constructor = 1; }",
+    ] {
+        let output = task(source, "ts.compile/default");
+        assert!(output.files.is_empty(), "{source}: {:?}", output.files);
+    }
+}
+
+#[test]
 fn compilation_refuses_an_assignment_target_oxc_recovers_without_its_text() {
     // oxc recovers each with a member that has no name, which would print text the file lacks.
     for source in [

@@ -12,7 +12,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 
 use crate::TypeScriptReader;
-use crate::syntax_error::{SyntaxError, Unreserved, UnreservedWords};
+use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unreserved, UnreservedWords};
 
 mod ambient;
 mod names;
@@ -180,6 +180,17 @@ fn stop(
                 ClassElement::StaticBlock(_) | ClassElement::TSIndexSignature(_) => false,
             })
             .map(|member| (member.span().start, Rejection::Override)),
+        // A statement `type as …` or `type satisfies …`: acorn-typescript reads the name `type`
+        // and the operator, then a type, and stops at the token after the alias's name.
+        AstKind::TSTypeAliasDeclaration(alias)
+            if rules
+                && !alias.declare
+                && matches!(alias.id.name.as_str(), "as" | "satisfies")
+                && previous_token(tokens, alias.span.start) != Some(Kind::Export) =>
+        {
+            let after = tokens.partition_point(|token| token.start() < alias.id.span.end);
+            unexpected(tokens.get(after).map(Token::start))
+        }
         AstKind::ExportDeclaration(export) if rules => match &export.declaration {
             Declaration::TSGlobalDeclaration(global) if global.declare => {
                 Some((global.global_span.start, Rejection::ExportedGlobal))
@@ -198,6 +209,12 @@ fn stop(
                 }),
         ),
     }
+}
+
+/// The kind of the token of `tokens` before `at`.
+fn previous_token(tokens: &[Token], at: u32) -> Option<Kind> {
+    let before = tokens.partition_point(|token| token.start() < at);
+    Some(tokens[before.checked_sub(1)?].kind())
 }
 
 /// Where acorn's lexer rejects the literal `kind` in strict code, which oxc can read without a
@@ -482,7 +499,7 @@ pub(crate) fn rejection(Stop { at, why }: Stop) -> SyntaxError {
         acorn_stops_at: None,
         typescript_code: None,
         redeclared_at: None,
-        typescript_eslint_at: None,
+        typescript_eslint_at: TypescriptEslintAt::Label,
     }
 }
 
