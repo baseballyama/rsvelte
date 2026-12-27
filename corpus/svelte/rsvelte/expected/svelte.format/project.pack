@@ -33354,6 +33354,21 @@ let a = $state({ b: true });
 
 <div class:a.b>x</div>
 
+=== 199 pattern/component-pure-mark-as-comment.svelte	svelte
+<script>
+import { h } from './h.js';
+
+const dropped = /* @__PURE__ */ h();
+
+function local() {
+	return /* @__PURE__ */ h();
+}
+
+const kept = /* @__PURE__ */ local();
+</script>
+
+<p>{dropped}{kept}</p>
+
 === 232 pattern/const-read-by-a-snippet-in-component-content.svelte	svelte
 <script>
 let { C, v } = $props();

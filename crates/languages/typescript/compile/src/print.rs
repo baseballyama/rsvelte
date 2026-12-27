@@ -7,7 +7,7 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{ExpressionStatement, Program};
 pub use oxc_codegen::Expansion;
 use oxc_codegen::{
-    Codegen, CodegenOptions, CommentOptions, DirectiveStatements, LegalComment, StatementExpansion,
+    Codegen, CodegenOptions, CommentOptions, DirectiveStatements, StatementExpansion,
 };
 use rsvelte_kernel::output::emitter::{Emitter, Mapping};
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex};
@@ -62,27 +62,22 @@ fn codegen<'a>(program: &Program<'a>, options: CodegenOptions, layout: Layout<'a
     let Layout::Esrap(directives) = layout else {
         return Codegen::new().with_options(options);
     };
+    // The cursor writes every comment: esrap knows no annotation, so a `@__PURE__` mark is placed
+    // or dropped like any other comment.
     let options = CodegenOptions {
         esrap_precedence: true,
+        comments: CommentOptions::disabled(),
         ..options
     };
-    let codegen = Codegen::new().with_directive_statements(directives.0);
+    let codegen = Codegen::new()
+        .with_directive_statements(directives.0)
+        .with_options(options);
     // Without comments the cursor would only cost allocations.
     if program.comments.is_empty() {
-        return codegen.with_options(options);
+        return codegen;
     }
     let cursor = CommentCursor::new(program.source_text, &program.comments);
-    codegen
-        .with_options(CodegenOptions {
-            comments: CommentOptions {
-                normal: false,
-                jsdoc: false,
-                legal: LegalComment::None,
-                ..CommentOptions::default()
-            },
-            ..options
-        })
-        .with_comment_hook(Box::new(cursor))
+    codegen.with_comment_hook(Box::new(cursor))
 }
 
 thread_local! {

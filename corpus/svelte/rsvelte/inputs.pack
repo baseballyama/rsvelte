@@ -36358,6 +36358,21 @@ export const y = N.b;
 
 <div class:a.b>x</div>
 
+=== 205 pattern/component-pure-mark-as-comment.svelte	svelte	runes	neutral
+<script>
+	import { h } from "./h.js";
+
+	const dropped = /* @__PURE__ */ h();
+
+	function local() {
+		return /* @__PURE__ */ h();
+	}
+
+	const kept = /* @__PURE__ */ local();
+</script>
+
+<p>{dropped}{kept}</p>
+
 === 233 pattern/const-read-by-a-snippet-in-component-content.svelte	svelte	runes	runes
 <script>
 	let { C, v } = $props();
@@ -49882,6 +49897,17 @@ console.log(a);
 "other";
 import { x } from "y";
 export const a = $state(x);
+
+=== 170 pattern/module-pure-mark-as-comment.svelte.js	svelte-module-js	runes	-
+import { h } from "./h.js";
+
+export const dropped = /* @__PURE__ */ h();
+
+function local() {
+	return /* @__PURE__ */ h();
+}
+
+export const kept = /* @__PURE__ */ local();
 
 === 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
 let x: number = 1;
