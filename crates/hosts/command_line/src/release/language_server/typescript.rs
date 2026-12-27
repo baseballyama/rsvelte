@@ -26,6 +26,7 @@ use self::projected::Projected;
 pub(super) use self::scripts::scripts;
 use self::scripts::{Scripts, Wanted};
 use self::settings::{Route, Settings};
+use self::sveltekit::SvelteKit;
 use super::folders::{Folder, folders};
 use super::rpc::{self, Message};
 use crate::configuration;
@@ -37,6 +38,7 @@ mod documents;
 mod projected;
 mod scripts;
 mod settings;
+mod sveltekit;
 
 /// The requests the checker answers for the editor.
 pub(super) const METHODS: &[&str] = &[
@@ -153,7 +155,17 @@ pub(super) async fn serve(
             let (Some(stdin), Some(stdout)) = (child.stdin.take(), child.stdout.take()) else {
                 return;
             };
-            let (checker, writing) = rpc::writer(stdin);
+            let (written, writing) = rpc::writer(stdin);
+            let sveltekit = Arc::new(SvelteKit::default());
+            let (checker, mut messages) = mpsc::unbounded_channel();
+            let typed = Arc::clone(&sveltekit);
+            tokio::spawn(async move {
+                while let Some(message) = messages.recv().await {
+                    if written.send(typed.to_checker(message)).is_err() {
+                        return;
+                    }
+                }
+            });
             let documents = Arc::new(Documents::default());
             let asks = Arc::new(Asks::default());
             let wanted = Wanted::read(in_scripts, initialize.parameters.as_deref());
@@ -168,6 +180,7 @@ pub(super) async fn serve(
                 asks,
                 code_actions: CodeActions::new(Arc::clone(&documents)),
                 projected: Projected::default(),
+                sveltekit,
                 documents,
             });
             let answering =
@@ -228,6 +241,7 @@ struct Proxy {
     scripts: Scripts,
     code_actions: CodeActions,
     projected: Projected,
+    sveltekit: Arc<SvelteKit>,
 }
 
 /// Hands the router's messages to the checker: `initialize` as the checker needs it, after
@@ -329,6 +343,7 @@ async fn from_checker(
     let settings = &proxy.settings;
     let mut output = BufReader::new(output);
     while let Some(message) = next(&mut output).await {
+        let message = proxy.sveltekit.to_editor(message);
         match (&message.id, message.method.as_deref()) {
             (Some(_), None) => {
                 if let Some(answer) = proxy.asks.answered(message) {

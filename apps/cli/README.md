@@ -147,8 +147,9 @@ reports the errors `typecheck` finds in every file of the project, with the unsa
 components it offers TypeScript's features from the checker `typecheck` runs: hover and completion,
 references and renames, inlay hints and code lenses, semantic tokens and more. With
 `--no-typescript` it leaves them to another server. With `--typescript-files` it offers them in
-TypeScript and JavaScript files too, where an imported component has its props' types. Use it in an
-editor that runs no other TypeScript server. The checker reads the editor's TypeScript
+TypeScript and JavaScript files too, where an imported component has its props' types. There,
+the exports of a SvelteKit route file have the types `typecheck` gives them. Use it in an editor
+that runs no other TypeScript server. The checker reads the editor's TypeScript
 settings. A code lens that counts places runs the command the editor names in the initialization
 option `codeLensShowLocationsCommandName`. It folds the markup
 of components, lists its elements as symbols and shows the documentation of its elements,
