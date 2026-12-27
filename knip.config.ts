@@ -48,6 +48,10 @@ export default {
 			// What oxlint's JavaScript imports, bundled from the fork's checkout.
 			ignoreDependencies: ['@typescript-eslint/scope-manager', 'ajv', 'eslint', 'esquery'],
 		},
+		'tools/release': {
+			// pgo.ts runs it in a child process, whose exit writes the profile.
+			entry: ['compile-training.ts'],
+		},
 		'tools/writing': {
 			// The spelling rule loads the dictionary by its language name.
 			ignoreDependencies: ['dictionary-en'],
