@@ -5,7 +5,7 @@ use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::{Analyzed, component_input};
 
-use crate::lower::{CompileErrors, UNSUPPORTED};
+use crate::lower::{CompileErrors, Erasure, TYPESCRIPT_FEATURE, UNSUPPORTED};
 
 #[derive(Debug)]
 pub struct Planned;
@@ -204,10 +204,16 @@ impl Artifact for Validated {
     }
 }
 
-/// The errors `compile` raises for the component that this port knows, without what it does not
-/// lower yet; without `runes`, those upstream raises only in runes mode are left out.
+/// The errors `compile` raises for the component once `erasure` erased its TypeScript.
+///
+/// These are the ones this port knows, without what it does not lower yet; without `runes`, those
+/// upstream raises only in runes mode are left out.
 #[must_use]
-pub fn compile_errors(context: &DocumentContext<'_>, runes: bool) -> CompileErrors {
+pub fn compile_errors(
+    context: &DocumentContext<'_>,
+    runes: bool,
+    erasure: Erasure,
+) -> CompileErrors {
     // A style sheet that does not parse leaves no input, though lint may strip that style.
     let (Some(input), Some(res)) = (
         component_input(context),
@@ -221,7 +227,15 @@ pub fn compile_errors(context: &DocumentContext<'_>, runes: bool) -> CompileErro
             && !GENERATED.contains(&&*error.code)
             && (runes || !RUNES_ONLY.contains(&&*error.code))
     };
-    match context.get::<Validated>() {
+    let transpiled;
+    let validated = match context.get::<Validated>() {
+        Err(error) if erasure == Erasure::Preprocessor && error.code == TYPESCRIPT_FEATURE => {
+            transpiled = crate::lower::validate_transpiled(&input.into(), res);
+            &transpiled
+        }
+        validated => validated,
+    };
+    match validated {
         Ok(options) => {
             let raised = crate::lower::rune_error(&input.into(), res, options)
                 .filter(|(_, error)| lint_raises(error))
@@ -241,7 +255,7 @@ pub fn compile_errors(context: &DocumentContext<'_>, runes: bool) -> CompileErro
         // The checks after it still run.
         Err(_) => {}
     }
-    let mut errors = crate::lower::mode_independent_errors(&input.into(), res);
+    let mut errors = crate::lower::mode_independent_errors(&input.into(), res, erasure);
     errors.raised.retain(|(_, error)| error.code != UNSUPPORTED);
     errors.after_analysis = errors
         .after_analysis

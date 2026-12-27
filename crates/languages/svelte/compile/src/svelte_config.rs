@@ -31,6 +31,7 @@ use rsvelte_typescript_tree::Tree;
 use serde::Deserialize;
 
 mod directory;
+mod preprocess;
 #[cfg(test)]
 mod tests;
 mod vite;
@@ -65,6 +66,8 @@ pub struct SvelteConfig {
     /// from the file, it is a `warningFilter` that tests the warning's code and message against
     /// literals.
     pub on_warning: Option<WarningHandler>,
+    /// Whether `preprocess` transpiles a `lang="ts"` script before Svelte compiles it.
+    pub transpiles_typescript: bool,
 }
 
 /// `compilerOptions.experimental.async`, which Svelte's `compile` takes only as a boolean.
@@ -94,6 +97,18 @@ impl ExperimentalAsync {
                  specified",
                 Span::new(0, 0),
             )),
+        }
+    }
+}
+
+impl SvelteConfig {
+    /// What svelte-check uses where a component has no configuration: its own preprocessor
+    /// transpiles TypeScript.
+    #[must_use]
+    pub fn missing() -> Self {
+        Self {
+            transpiles_typescript: true,
+            ..Self::default()
         }
     }
 }
@@ -151,7 +166,7 @@ fn read(source: &str, source_type: SourceType, find: Options) -> Result<Option<R
         Options::DefaultExport => evaluator.default_export(program),
         Options::VitePlugin => evaluator.vite_plugin_options(program),
     };
-    Ok(config.map(|config| evaluator.config(config)))
+    Ok(config.map(|config| evaluator.config(program, config)))
 }
 
 /// The options one file sets; `None` for one it leaves unset or sets with code.
@@ -161,6 +176,7 @@ struct Read {
     kit: Option<Kit>,
     experimental_async: Option<ExperimentalAsync>,
     on_warning: Option<WarningHandler>,
+    transpiles_typescript: Option<bool>,
 }
 
 impl Read {
@@ -171,6 +187,7 @@ impl Read {
             kit: self.kit.or(base.kit),
             experimental_async: self.experimental_async.or(base.experimental_async),
             on_warning: self.on_warning.or(base.on_warning),
+            transpiles_typescript: self.transpiles_typescript.or(base.transpiles_typescript),
         }
     }
 
@@ -180,6 +197,7 @@ impl Read {
             kit: self.kit,
             experimental_async: self.experimental_async.unwrap_or_default(),
             on_warning: self.on_warning,
+            transpiles_typescript: self.transpiles_typescript.unwrap_or_default(),
         }
     }
 }
@@ -249,7 +267,7 @@ impl<'a> Evaluator<'a> {
     }
 
     /// The options of a configuration object, in a `svelte.config.*` or a plugin's argument.
-    fn config(&self, config: &'a ObjectExpression<'a>) -> Read {
+    fn config(&self, program: &'a Program<'a>, config: &'a ObjectExpression<'a>) -> Read {
         let options = match self.property(config, "compilerOptions", 0) {
             Some(Evaluated::Object(options)) => Some(options),
             _ => None,
@@ -290,6 +308,8 @@ impl<'a> Evaluator<'a> {
             kit,
             experimental_async,
             on_warning,
+            transpiles_typescript: (self.function(config, "preprocess"))
+                .map(|preprocess| self.transpiles_typescript(program, preprocess)),
         }
     }
 

@@ -95,7 +95,36 @@ pub(crate) fn validate(
     input: &CompileInput<'_>,
     res: &Resolution,
 ) -> Result<Validation, Diagnostic> {
-    validate_unit(input, res, Unit::Component)
+    validate_unit(input, res, Unit::Component, Erasure::Svelte)
+}
+
+/// [`validate`] for a component a preprocessor transpiled.
+pub(crate) fn validate_transpiled(
+    input: &CompileInput<'_>,
+    res: &Resolution,
+) -> Result<Validation, Diagnostic> {
+    validate_unit(input, res, Unit::Component, Erasure::Preprocessor)
+}
+
+/// What erases a component's TypeScript.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Erasure {
+    /// Svelte, which refuses each feature with a runtime value.
+    Svelte,
+    /// A preprocessor, which transpiles all but the features `ESNext` may get.
+    Preprocessor,
+}
+
+impl Erasure {
+    /// The features Svelte refuses once this has erased the rest.
+    const fn refused(self) -> fn(Feature) -> bool {
+        match self {
+            Self::Svelte => |feature| !port_refuses(feature),
+            Self::Preprocessor => {
+                |feature| matches!(feature, Feature::Decorator | Feature::Accessor)
+            }
+        }
+    }
 }
 
 /// What upstream compiles, which decides the checks only a component gets.
@@ -143,6 +172,7 @@ pub(crate) fn validate_unit(
     input: &CompileInput<'_>,
     res: &Resolution,
     unit: Unit,
+    erasure: Erasure,
 ) -> Result<Validation, Diagnostic> {
     // Acorn rejects at parse time what oxc's semantic checker finds after the parser.
     if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(res) {
@@ -161,7 +191,7 @@ pub(crate) fn validate_unit(
     let typescript = unit == Unit::Component && has_typescript_feature(input);
     // Upstream erases the types right after it parses, before it analyzes.
     if typescript {
-        check_typescript(input)?;
+        check_typescript(input, erasure)?;
     }
     let names = stores::StoreSubscriptions::new(input, res);
     let mut errors = snippet_errors::errors(input, res);
@@ -217,7 +247,11 @@ pub(crate) fn rune_error(
 /// The errors of [`validate`] that upstream raises in legacy mode too, with when it raises each:
 /// the scripts' syntax and `<svelte:options>` as it parses, then the first of the template walk.
 /// Apart, a TypeScript feature with a runtime meaning, which it refuses after the analysis.
-pub(crate) fn mode_independent_errors(input: &CompileInput<'_>, res: &Resolution) -> CompileErrors {
+pub(crate) fn mode_independent_errors(
+    input: &CompileInput<'_>,
+    res: &Resolution,
+    erasure: Erasure,
+) -> CompileErrors {
     let parse = |error| (raised_in_parse(), error);
     let mut raised = Vec::new();
     if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(res) {
@@ -229,7 +263,7 @@ pub(crate) fn mode_independent_errors(input: &CompileInput<'_>, res: &Resolution
     raised.extend(template_error(input).map(|(at, error)| (raised_in_walk(at), error)));
     CompileErrors {
         raised,
-        after_analysis: (check_typescript(input))
+        after_analysis: (check_typescript(input, erasure))
             .and_then(|()| refuse_typescript(input))
             .err(),
     }
@@ -375,10 +409,13 @@ pub(super) fn has_typescript_feature(input: &CompileInput<'_>) -> bool {
     first_typescript_feature(input, |_| true).is_err()
 }
 
-/// Upstream's refusal of a TypeScript feature with a runtime value, which it raises as it erases
-/// the types, before it analyzes.
-pub(super) fn check_typescript(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
-    first_typescript_feature(input, |feature| !port_refuses(feature))
+/// Upstream's refusal of a TypeScript feature with a runtime value that `erasure` leaves, which it
+/// raises as it erases the types, before it analyzes.
+pub(super) fn check_typescript(
+    input: &CompileInput<'_>,
+    erasure: Erasure,
+) -> Result<(), Diagnostic> {
+    first_typescript_feature(input, erasure.refused())
 }
 
 /// This port's refusal of a TypeScript feature upstream keeps and prints, which waits for every
@@ -409,6 +446,9 @@ fn first_typescript_feature(
     }
 }
 
+/// Upstream's code for a TypeScript feature with a runtime value.
+pub(crate) const TYPESCRIPT_FEATURE: &str = "typescript_invalid_feature";
+
 /// Upstream `remove_typescript_nodes` erases types and refuses what has a runtime value; what it
 /// keeps for esrap to print, this compiler does not lower.
 fn typescript_invalid_feature(feature: Feature, span: Span) -> Diagnostic {
@@ -434,7 +474,7 @@ fn typescript_invalid_feature(feature: Feature, span: Span) -> Diagnostic {
         }
     };
     crate::lower::error(
-        "typescript_invalid_feature",
+        TYPESCRIPT_FEATURE,
         format!(
             "TypeScript language features like {feature} are not natively supported, and their \
              use is generally discouraged. Outside of `<script>` tags, these features are not \

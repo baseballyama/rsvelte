@@ -256,3 +256,48 @@ fn a_svelte_config_that_does_not_parse_names_its_file() {
     let error = config.expect("a config file").expect_err("does not parse");
     assert!(error.contains("svelte.config.js"), "{error}");
 }
+
+#[test]
+fn a_preprocessor_that_transpiles_typescript_is_known_by_its_import() {
+    let vite = "import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';";
+    let svelte = "import { sveltePreprocess as pre } from 'svelte-preprocess';";
+    for (imports, preprocess, expected) in [
+        (vite, "vitePreprocess({ script: true })", true),
+        (vite, "[vitePreprocess({ script: true })]", true),
+        (vite, "vitePreprocess()", false),
+        (vite, "vitePreprocess({ script: false })", false),
+        ("", "vitePreprocess({ script: true })", false),
+        (svelte, "pre()", true),
+        (svelte, "[{ name: 'x' }, pre({ postcss: true })]", true),
+        (svelte, "pre({ typescript: false })", false),
+        ("import pre from 'svelte-preprocess';", "pre()", true),
+        ("import pre from 'mdsvex';", "pre()", false),
+    ] {
+        let direct = format!("{imports}\nexport default {{ preprocess: {preprocess} }};");
+        let named = format!(
+            "{imports}\nconst preprocess = {preprocess};\nconst config = {{ preprocess }};\n\
+             export default config;"
+        );
+        for source in [direct, named] {
+            let config = parse(&source).expect("the file parses");
+            assert_eq!(config.transpiles_typescript, expected, "{source}");
+        }
+    }
+}
+
+#[test]
+fn a_vite_config_without_a_svelte_plugin_leaves_the_configuration_missing() {
+    for (source, missing) in [
+        ("export default { plugins: [] };", true),
+        (
+            "import { svelte } from '@sveltejs/vite-plugin-svelte';\nexport default make(svelte());",
+            false,
+        ),
+    ] {
+        let config = super::in_directory(std::path::Path::new("/d"), |file| {
+            (file.file_name()? == "vite.config.js").then(|| source.to_owned())
+        });
+        let config = config.expect("a config file").expect("a default");
+        assert_eq!(config.transpiles_typescript, missing, "{source}");
+    }
+}

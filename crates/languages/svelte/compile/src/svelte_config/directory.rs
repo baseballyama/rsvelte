@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::{SvelteConfig, parse, parse_vite};
+use super::{SvelteConfig, parse, parse_vite, vite};
 
 const VITE_EXTENSIONS: [&str; 6] = ["js", "mjs", "ts", "cjs", "mts", "cts"];
 const SVELTE_EXTENSIONS: [&str; 3] = ["js", "cjs", "mjs"];
@@ -32,6 +32,13 @@ pub fn in_directory(
     }
     match svelte {
         Some((file, text)) => Some(parse(&text).map_err(|e| format!("{}: {e}", file.display()))),
-        None => vite.map(|_| Ok(SvelteConfig::default())),
+        // Without the plugin the file configures no Svelte.
+        None => vite.map(|(file, text)| {
+            Ok(if vite::imports_plugin(&file, &text) {
+                SvelteConfig::default()
+            } else {
+                SvelteConfig::missing()
+            })
+        }),
     }
 }

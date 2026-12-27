@@ -1,10 +1,12 @@
 //! The Svelte options a `vite.config.*` passes the `SvelteKit` or Svelte plugin, which svelte-check
 //! takes from Vite, read without running the file.
 
+use oxc_allocator::Allocator;
 use oxc_ast::ast::{
     ArrayExpressionElement, CallExpression, Expression, IdentifierReference,
     ImportDeclarationSpecifier, ObjectExpression, Program, Statement,
 };
+use oxc_parser::Parser;
 use oxc_span::SourceType;
 
 use super::{Evaluated, Evaluator, MAX_DEPTH, Options, SvelteConfig, read};
@@ -35,6 +37,17 @@ pub fn parse_vite(
         .flatten()
         .unwrap_or_default();
     Some(inline.over(base).config())
+}
+
+/// Whether the `vite.config.*` at `path` imports a plugin that configures Svelte.
+pub(super) fn imports_plugin(path: &std::path::Path, source: &str) -> bool {
+    let source_type = SourceType::from_path(path).unwrap_or_else(|_| SourceType::mjs());
+    let allocator = Allocator::default();
+    let program = Parser::new(&allocator, source, source_type).parse().program;
+    program.body.iter().any(|statement| {
+        matches!(statement, Statement::ImportDeclaration(import)
+            if VITE_PLUGINS.iter().any(|(module, _)| import.source.value == *module))
+    })
 }
 
 impl<'a> Evaluator<'a> {
@@ -74,7 +87,11 @@ impl<'a> Evaluator<'a> {
     }
 
     /// The calls in a `plugins` array, which Vite flattens, nested arrays and spreads included.
-    fn calls(node: &'a Expression<'a>, out: &mut Vec<&'a CallExpression<'a>>, depth: usize) {
+    pub(super) fn calls(
+        node: &'a Expression<'a>,
+        out: &mut Vec<&'a CallExpression<'a>>,
+        depth: usize,
+    ) {
         if depth > MAX_DEPTH {
             return;
         }
@@ -98,8 +115,9 @@ impl<'a> Evaluator<'a> {
         }
     }
 
-    /// Whether `name` is the binding of `import { export } from 'module'` in `program`.
-    fn imports(
+    /// Whether `name` is the binding of `import { export } from 'module'` in `program`, or of
+    /// `import name from 'module'` for the export `default`.
+    pub(super) fn imports(
         &self,
         program: &'a Program<'a>,
         name: &IdentifierReference<'a>,
@@ -120,9 +138,16 @@ impl<'a> Evaluator<'a> {
             };
             import.source.value == module
                 && import.specifiers.iter().flatten().any(|specifier| {
-                    matches!(specifier, ImportDeclarationSpecifier::ImportSpecifier(specifier)
-                        if specifier.imported.name() == export
-                            && specifier.local.symbol_id.get() == Some(symbol))
+                    let imported = match specifier {
+                        ImportDeclarationSpecifier::ImportSpecifier(specifier) => {
+                            specifier.imported.name() == export
+                        }
+                        ImportDeclarationSpecifier::ImportDefaultSpecifier(_) => {
+                            export == "default"
+                        }
+                        ImportDeclarationSpecifier::ImportNamespaceSpecifier(_) => false,
+                    };
+                    imported && specifier.local().symbol_id.get() == Some(symbol)
                 })
         })
     }

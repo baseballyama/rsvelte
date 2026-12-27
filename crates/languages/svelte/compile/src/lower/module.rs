@@ -14,7 +14,7 @@ use rsvelte_svelte_semantic::resolve::Resolution;
 use rsvelte_typescript_tree::document_span;
 
 use super::validation::check_runes;
-use super::{Builder, Unit, builder, prepare, script, validate_unit};
+use super::{Builder, Erasure, Unit, builder, prepare, script, validate_unit};
 use crate::input::{CompileInput, Target};
 
 /// The module of one target, in `allocator`; its spans index the module's text.
@@ -29,7 +29,7 @@ pub(crate) fn lower_module<'o>(
     dev: bool,
     allocator: &'o Allocator,
 ) -> Result<super::Output<'o>, Diagnostic> {
-    let validated = validate_unit(input, res, Unit::Module)?;
+    let validated = validate_unit(input, res, Unit::Module, Erasure::Svelte)?;
     check_runes(input, res, Unit::Module, (target, dev), false)?;
     let component = &input.component;
     let program = component
