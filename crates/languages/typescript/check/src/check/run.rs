@@ -1,7 +1,7 @@
 //! One run of the type checker over a batch of projections: the file layer, the overlay
 //! tsconfig and the mapper's store go in, findings located in each document come out.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
@@ -25,6 +25,9 @@ pub(crate) struct CheckRequest<'a> {
     /// Generated TypeScript, one per document.
     pub files: Vec<&'a str>,
     pub mapped_files: Vec<Option<ContentMappedInput>>,
+    /// The extensions of the languages the checker reads through the content mapper, with or
+    /// without a document of theirs.
+    pub mapped_extensions: BTreeSet<&'static str>,
     /// What the documents' languages add to the project.
     pub env: &'a TypeScriptEnv,
     /// Documents the run does not check, by path, with what an import of each one reads.
@@ -189,9 +192,8 @@ impl Tsc {
             external,
         };
         let mut untyped = untyped::imports(req, &checked.modules, &untyped_documents);
-        let extensions = req.mapped_extensions();
         let config = |roots: &[PathBuf]| tsconfig_json(base.as_deref(), req, &own, roots, None);
-        let probed = (roots.as_slice(), extensions.as_slice());
+        let probed = (roots.as_slice(), &req.mapped_extensions);
         ambient::drop_matched(
             &mut session,
             &mut layer,
@@ -263,7 +265,7 @@ impl Tsc {
             check,
         } = listed;
         // Where no document is mapped, the listing's project is the tsconfig's own.
-        let unmapped = req.mapped_extensions().is_empty() && javascript.is_empty();
+        let unmapped = req.mapped_files.iter().all(Option::is_none) && req.stand_ins.is_empty();
         let open = Some(open);
         if let Some(own) = known.filter(|_| unmapped && base.is_some()) {
             return Ok((session, Left { open, check }, own));
@@ -306,6 +308,12 @@ impl Tsc {
                 !found
                     .as_ref()
                     .is_ok_and(|found| unloaded[found.file] || untyped::hides(found, untyped, req))
+            })
+            .map(|found| {
+                found.map(|found| TypeScriptDiagnostic {
+                    message: declared::own_paths(found.message),
+                    ..found
+                })
             })
             .chain(untyped.iter().map(|import| Ok(import.finding())))
             .collect()
@@ -549,6 +557,7 @@ fn unlocated(checker: &TypeChecker, d: &rsvelte_typescript_api::Diagnostic) -> S
 }
 
 mod base;
+mod declared;
 mod mapped;
 mod overlay;
 mod project;

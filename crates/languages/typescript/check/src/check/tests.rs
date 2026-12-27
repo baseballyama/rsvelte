@@ -1,3 +1,5 @@
+use std::collections::BTreeSet;
+
 use super::*;
 use crate::type_checker::CONTRACT;
 
@@ -7,6 +9,7 @@ fn empty(env: &TypeScriptEnv) -> CheckRequest<'_> {
     CheckRequest {
         documents: Vec::new(),
         files: Vec::new(),
+        mapped_extensions: BTreeSet::new(),
         mapped_files: Vec::new(),
         env,
         stand_ins: Vec::new(),

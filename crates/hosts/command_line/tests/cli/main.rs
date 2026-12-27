@@ -22,6 +22,7 @@ mod language_server_snippets;
 mod language_server_svelte;
 mod language_server_typecheck;
 mod language_server_typescript;
+mod language_server_typescript_types;
 mod lint;
 mod lint_globals;
 mod lint_javascript_plugins;
@@ -37,6 +38,7 @@ mod typecheck_component_values;
 mod typecheck_config_dir;
 mod typecheck_content_mappers;
 mod typecheck_declarations;
+mod typecheck_declared_components;
 mod typecheck_each;
 mod typecheck_events;
 // Only outside Windows can a file name hold a `\`.

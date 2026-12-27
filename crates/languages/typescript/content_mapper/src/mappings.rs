@@ -7,12 +7,22 @@ const ATOM: u32 = 1;
 /// Copies as verbatim segments and atoms as atom segments, in generated order, as native
 /// TypeScript's span map requires. An empty atom of an empty original is a point.
 pub fn write_mappings(mappings: &[Mapping], atoms: &[Atom], output: &mut StructuredDataWriter) {
+    write_mappings_after(0, mappings, atoms, output);
+}
+
+/// [`write_mappings`], where the generated text follows a header of `header` bytes.
+pub fn write_mappings_after(
+    header: u32,
+    mappings: &[Mapping],
+    atoms: &[Atom],
+    output: &mut StructuredDataWriter,
+) {
     output.key("mappings").begin_array();
     // Point mappings have no range and cannot make generated helpers appear source-authored.
     let copies = mappings
         .iter()
         .filter(|mapping| mapping.len > 0)
-        .map(|m| [m.generated, m.len, m.source_text, m.len, VERBATIM]);
+        .map(|m| [header + m.generated, m.len, m.source_text, m.len, VERBATIM]);
     let atoms = atoms.iter().map(|a| {
         // Native TypeScript maps a position, such as where a fix inserts, only from a verbatim
         // span.
@@ -22,7 +32,7 @@ pub fn write_mappings(mappings: &[Mapping], atoms: &[Atom], output: &mut Structu
             ATOM
         };
         [
-            a.generated.start_offset,
+            header + a.generated.start_offset,
             a.generated.len(),
             a.original.start_offset,
             a.original.len(),
