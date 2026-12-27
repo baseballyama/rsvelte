@@ -10,9 +10,9 @@ use oxc_ast::ast::{
     AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BlockStatement,
     Declaration, ExportDefaultDeclarationKind, Expression, Function, FunctionBody, FunctionType,
     IdentifierReference, LogicalOperator, ObjectProperty, Program, PropertyKey,
-    SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSModuleReference,
-    TSNamespaceDeclaration, TSNamespaceDeclarationBody, TSType, TSTypeAnnotation, TSTypeName,
-    TSTypeParameterDeclaration, TSTypeParameterInstantiation, VariableDeclarationKind,
+    SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSNamespaceDeclaration, TSType,
+    TSTypeAnnotation, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
+    VariableDeclarationKind,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{Scoping, SemanticBuilder};
@@ -27,6 +27,7 @@ use crate::build::Builder;
 mod census;
 mod enums;
 mod evaluate;
+mod namespaces;
 #[cfg(test)]
 mod tests;
 
@@ -246,127 +247,6 @@ impl<'a> Lowering<'a> {
         }
     }
 
-    /// `declaration`, exported from the namespace whose parameter is `parameter`.
-    fn export_member(
-        &mut self,
-        declaration: Declaration<'a>,
-        span: Span,
-        parameter: &'a str,
-        declared: &mut FxHashSet<&'a str>,
-        out: &mut ArenaVec<'a, Statement<'a>>,
-    ) {
-        match declaration {
-            Declaration::VariableDeclaration(mut variables) if !variables.declare => {
-                // A destructured name keeps its own binding, read once into the object.
-                let mut assignments = Vec::new();
-                let mut kept = Vec::new();
-                for mut declarator in variables.declarations.take_in(&self.b) {
-                    let Some(mut init) = declarator.init.take() else {
-                        continue;
-                    };
-                    self.visit_expression(&mut init);
-                    if let Some(name) = declarator.id.get_binding_identifier() {
-                        let target = self.b.member(self.b.id(parameter), &name.name);
-                        assignments.push(self.b.assign_member(target, init));
-                    } else {
-                        // Its defaults and computed keys read what the namespace exports too.
-                        self.visit_binding_pattern(&mut declarator.id);
-                        for name in declarator.id.get_binding_identifiers() {
-                            let target = self.b.member(self.b.id(parameter), &name.name);
-                            let value = self.b.id(&name.name);
-                            assignments.push(self.b.assign_member(target, value));
-                        }
-                        declarator.type_annotation = None;
-                        declarator.init = Some(init);
-                        kept.push(declarator);
-                    }
-                }
-                if !kept.is_empty() {
-                    variables.declarations = self.b.vec(kept);
-                    out.push(Statement::VariableDeclaration(variables));
-                }
-                if !assignments.is_empty() {
-                    // At the declaration's span, so its comments print before it as TypeScript's
-                    // `setTextRange` keeps them.
-                    let assignments = self.b.comma_list(assignments);
-                    out.push(Statement::new_expression_statement(
-                        span,
-                        assignments,
-                        &self.b,
-                    ));
-                }
-            }
-            Declaration::FunctionDeclaration(mut function)
-                if !function.declare && function.body.is_some() =>
-            {
-                let name = function.id.as_ref().map(|id| id.name.as_str());
-                let name = self
-                    .b
-                    .str(name.expect("a function in a namespace is named"));
-                declared.insert(name);
-                self.visit_function(&mut function, ScopeFlags::Function);
-                out.push(Statement::FunctionDeclaration(function));
-                out.push(self.member_assignment(parameter, name));
-            }
-            Declaration::ClassDeclaration(mut class) if !class.declare => {
-                let name = class.id.as_ref().map(|id| id.name.as_str());
-                let name = self.b.str(name.expect("a class in a namespace is named"));
-                declared.insert(name);
-                self.visit_class(&mut class);
-                out.push(Statement::ClassDeclaration(class));
-                out.push(self.member_assignment(parameter, name));
-            }
-            Declaration::TSImportEqualsDeclaration(import) => {
-                let import = import.unbox();
-                if let Some(value) =
-                    self.alias_value(import.import_kind.is_type(), import.module_reference)
-                {
-                    let target = self.b.member(self.b.id(parameter), &import.id.name);
-                    out.push(self.b.statement(self.b.assign_member(target, value)));
-                }
-            }
-            // Types, ambient declarations, and namespaces TypeScript does not emit.
-            _ => {}
-        }
-    }
-
-    fn member_assignment(&self, parameter: &str, name: &str) -> Statement<'a> {
-        let target = self.b.member(self.b.id(parameter), name);
-        self.b
-            .statement(self.b.assign_member(target, self.b.id(name)))
-    }
-
-    /// What `import A = B.C` gives `A`; nothing for a type or for `require`, which an ES module
-    /// does not have.
-    fn alias_value(
-        &mut self,
-        type_only: bool,
-        reference: TSModuleReference<'a>,
-    ) -> Option<Expression<'a>> {
-        if type_only {
-            return None;
-        }
-        let mut value = match reference {
-            TSModuleReference::ExternalModuleReference(_) => return None,
-            TSModuleReference::IdentifierReference(id) => Expression::Identifier(id),
-            TSModuleReference::QualifiedName(name) => self.entity(TSTypeName::QualifiedName(name)),
-        };
-        self.visit_expression(&mut value);
-        Some(value)
-    }
-
-    fn entity(&self, name: TSTypeName<'a>) -> Expression<'a> {
-        match name {
-            TSTypeName::IdentifierReference(id) => Expression::Identifier(id),
-            TSTypeName::QualifiedName(name) => {
-                let name = name.unbox();
-                let object = self.entity(name.left);
-                self.b.member(object, &name.right.name)
-            }
-            TSTypeName::ThisExpression(this) => Expression::ThisExpression(this),
-        }
-    }
-
     /// The `var` or `let` TypeScript declares before the first emitted declaration of `name` in a
     /// statement list.
     fn declare_object(
@@ -436,68 +316,6 @@ impl<'a> Lowering<'a> {
             .b
             .parenthesized(Expression::FunctionExpression(function));
         Statement::new_expression_statement(span, self.b.call(callee, [object]), &self.b)
-    }
-
-    fn lower_namespace(
-        &mut self,
-        namespace: ArenaBox<'a, TSNamespaceDeclaration<'a>>,
-        at: (Span, Export<'a>),
-        declared: &mut FxHashSet<&'a str>,
-        out: &mut ArenaVec<'a, Statement<'a>>,
-    ) {
-        let namespace = namespace.unbox();
-        let name = self.b.str(&namespace.id.name);
-        let scope = namespace.scope_id();
-        let parameter = (self.census.renamed(scope)).map_or(name, |renamed| self.b.str(renamed));
-        self.declare_object(name, at, declared, out);
-        self.containers.push(Container {
-            parameter,
-            scope,
-            is_enum: false,
-        });
-        let body = match namespace.body {
-            TSNamespaceDeclarationBody::TSModuleBlock(block) => {
-                let mut block = block.unbox();
-                let let_ = VariableDeclarationKind::Let;
-                self.lower_list(&mut block.body, let_, Some(parameter));
-                FunctionBody::boxed(SPAN, block.directives, block.body, &self.b)
-            }
-            // The inner names of `namespace A.B` are declared as the outer one is.
-            TSNamespaceDeclarationBody::TSNamespaceDeclaration(inner) => {
-                let mut statements = ArenaVec::new_in(&self.b);
-                let mut inner_declared = FxHashSet::default();
-                let at = (inner.span, Export::Namespace(parameter));
-                self.lower_namespace(inner, at, &mut inner_declared, &mut statements);
-                FunctionBody::boxed(SPAN, [], statements, &self.b)
-            }
-        };
-        self.containers.pop();
-        out.push(self.call_with_object(name, parameter, at, (body, scope)));
-    }
-
-    fn lower_enum(
-        &mut self,
-        declaration: ArenaBox<'a, TSEnumDeclaration<'a>>,
-        at: (Span, Export<'a>),
-        declared: &mut FxHashSet<&'a str>,
-        out: &mut ArenaVec<'a, Statement<'a>>,
-    ) {
-        let mut declaration = declaration.unbox();
-        let name = self.b.str(&declaration.id.name);
-        let scope = declaration.body.scope_id();
-        // An enum has no locals for TypeScript to rename its parameter after.
-        let parameter = name;
-        self.declare_object(name, at, declared, out);
-        self.containers.push(Container {
-            parameter,
-            scope,
-            is_enum: true,
-        });
-        let members = declaration.body.members.take_in(&self.b);
-        let statements = self.enum_members(members, scope, parameter);
-        self.containers.pop();
-        let body = FunctionBody::boxed(SPAN, [], statements, &self.b);
-        out.push(self.call_with_object(name, parameter, at, (body, scope)));
     }
 
     /// The object TypeScript reads `id` through, if `id` names what an enum or a namespace around

@@ -1,15 +1,44 @@
-//! An enum's members, as TypeScript's `transformEnumMember` writes them.
+//! An enum as the function TypeScript runs its members in, each written as `transformEnumMember`
+//! writes it.
 
-use oxc_allocator::ArenaVec;
-use oxc_ast::ast::{Expression, Statement, TSEnumMember, UnaryOperator};
+use oxc_allocator::{ArenaBox, ArenaVec, TakeIn};
+use oxc_ast::ast::{
+    Expression, FunctionBody, Statement, TSEnumDeclaration, TSEnumMember, UnaryOperator,
+};
 use oxc_ast_visit::VisitMut;
-use oxc_span::SPAN;
+use oxc_span::{SPAN, Span};
 use oxc_syntax::scope::ScopeId;
+use rustc_hash::FxHashSet;
 
-use super::Lowering;
 use super::evaluate::Constant;
+use super::{Container, Export, Lowering};
 
 impl<'a> Lowering<'a> {
+    pub(super) fn lower_enum(
+        &mut self,
+        declaration: ArenaBox<'a, TSEnumDeclaration<'a>>,
+        at: (Span, Export<'a>),
+        declared: &mut FxHashSet<&'a str>,
+        out: &mut ArenaVec<'a, Statement<'a>>,
+    ) {
+        let mut declaration = declaration.unbox();
+        let name = self.b.str(&declaration.id.name);
+        let scope = declaration.body.scope_id();
+        // An enum has no locals for TypeScript to rename its parameter after.
+        let parameter = name;
+        self.declare_object(name, at, declared, out);
+        self.containers.push(Container {
+            parameter,
+            scope,
+            is_enum: true,
+        });
+        let members = declaration.body.members.take_in(&self.b);
+        let statements = self.enum_members(members, scope, parameter);
+        self.containers.pop();
+        let body = FunctionBody::boxed(SPAN, [], statements, &self.b);
+        out.push(self.call_with_object(name, parameter, at, (body, scope)));
+    }
+
     /// `E[E["A"] = 0] = "A";` for each member, or `E["A"] = "a";` for one whose value is a string.
     pub(super) fn enum_members(
         &mut self,
