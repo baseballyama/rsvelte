@@ -400,6 +400,9 @@ const EVERY_KIND: [AstType; 193] = [
     AstType::JSDocUnknownType,
 ];
 
+// A kind added after the last one must join the list too.
+const _: () = assert!(EVERY_KIND.len() == AstType::JSDocUnknownType as usize + 1);
+
 #[test]
 fn typescript_kinds_start_at_the_first_typescript_kind() {
     for ty in EVERY_KIND {
