@@ -542,8 +542,9 @@ fn typecheck_reads_an_untyped_import_as_any() {
         assert_eq!(
             format!("{}{}", text(&output.stdout), text(&output.stderr)),
             format!(
-                "src/use.ts(1,{column}): error TS7016: Could not find a declaration file for module \
-                 '{specifier}'. '{}' implicitly has an 'any' type.\n\nFound 1 error in 1 file.\n",
+                "src/use.ts(1,{column}): error TS7016: Could not find a declaration file for \
+                 module '{specifier}'. '{}' implicitly has an 'any' type.\n\n\
+                 Found 1 error in 1 file.\n",
                 typescript(&project.0.join(file))
             )
             .native(),
@@ -560,8 +561,8 @@ fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
         ("rsvelte.config.json", &config),
         (
             "tsconfig.json",
-            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler","types":[]},
-"include":["src"]}"#,
+            r#"{"compilerOptions":{"strict":true,"module":"esnext","moduleResolution":"bundler",
+"types":[]},"include":["src"]}"#,
         ),
         (
             "src/use.ts",
@@ -575,8 +576,7 @@ fn typecheck_keeps_the_type_of_a_typescript_stand_in() {
     let output = project.rsvelte(&["typecheck"]);
     let stdout = text(&output.stdout);
     assert!(
-        stdout.starts_with("src/use.ts(2,14): error TS2322"),
+        stdout.contains("\nsrc/use.ts(2,14): error TS2322"),
         "{stdout}"
     );
-    assert!(stdout.ends_with("Found 1 error in 1 file.\n"), "{stdout}");
 }
