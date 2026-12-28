@@ -39,9 +39,9 @@ impl ModuleErasure<'_> {
 
     /// Records `statement` when the emit drops it.
     fn record(&mut self, statement: &Statement<'_>, kept: bool) {
-        // A type-only alias that instantiates a namespace stays for the lowering, which drops it
-        // as the emit does.
-        let dropped = !kept || is_type_only_import_alias(statement);
+        // A type-only alias or an ambient declaration that instantiates a namespace stays for the
+        // lowering, which drops it as the emit does.
+        let dropped = !kept || is_type_only_import_alias(statement) || is_ambient(statement);
         if let (true, Some(erased)) = (dropped, self.erased.as_mut()) {
             erased.push(statement.span());
         }
@@ -269,4 +269,12 @@ fn is_bodiless_accessor(method: &MethodDefinition<'_>) -> bool {
         MethodDefinitionKind::Get | MethodDefinitionKind::Set
     ) && method.value.body.is_none()
         && !method.r#type.is_abstract()
+}
+
+/// Whether `statement` declares something ambient, exported or not.
+fn is_ambient(statement: &Statement<'_>) -> bool {
+    match statement {
+        Statement::ExportDeclaration(export) => export.declaration.declare(),
+        statement => statement.as_declaration().is_some_and(Declaration::declare),
+    }
 }

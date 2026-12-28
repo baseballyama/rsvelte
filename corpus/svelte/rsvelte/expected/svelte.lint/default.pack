@@ -31030,6 +31030,9 @@ Rule: "svelte/consistent-selector-style"
 === 89 pattern/module-legacy-octal-escape-in-a-script.svelte.ts	lint.txt
 1:1 - - "Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'."
 
+=== 63 pattern/module-namespace-ambient-class.svelte.ts	lint.txt
+2:16 2:22 no-unused-vars "'Native' is defined but never used."
+
 === 258 pattern/module-nested-namespaces.svelte.ts	lint.txt
 11:28 11:32 no-unused-vars "'Dark' is defined but never used."
 18:12 18:17 no-unused-vars "'Local' is defined but never used."

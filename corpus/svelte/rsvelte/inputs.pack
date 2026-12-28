@@ -49989,6 +49989,14 @@ export const z = Merged.Z;
 let a: number = 1;
 console.log(a);
 
+=== 94 pattern/module-namespace-ambient-class.svelte.ts	svelte-module-ts	runes	-
+export namespace Shapes {
+	declare class Native {
+		sides = 0;
+	}
+	export const square = 4;
+}
+
 === 443 pattern/module-nested-namespaces.svelte.ts	svelte-module-ts	runes	-
 declare const settings: { theme: { dark: boolean } };
 
