@@ -4239,6 +4239,8 @@
 [{"startLine":0,"endLine":5}]
 === 2 pattern/deferred-interface-body-error.svelte	folding.json
 []
+=== 30 pattern/derived-of-a-call-keeps-its-callback.svelte	folding.json
+[{"startLine":0,"endLine":26}]
 === 30 pattern/destructure-iife-comment-cursor.svelte	folding.json
 [{"startLine":0,"endLine":11}]
 === 29 pattern/each-comment-without-as.svelte	folding.json

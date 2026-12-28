@@ -8227,6 +8227,9 @@
 	}
 ]
 
+=== 3 pattern/derived-of-a-call-keeps-its-callback.svelte	json
+[]
+
 === 3 pattern/destructure-iife-comment-cursor.svelte	json
 []
 

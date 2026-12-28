@@ -11739,6 +11739,11 @@
 
 === 0 pattern/deferred-interface-body-error.svelte	tag-close.txt
 
+=== 40 pattern/derived-of-a-call-keeps-its-callback.svelte	tag-close.txt
+0:8 $0</script>
+29:3 $0</p>
+30:3 $0</p>
+
 === 16 pattern/destructure-iife-comment-cursor.svelte	tag-close.txt
 0:8 $0</script>
 

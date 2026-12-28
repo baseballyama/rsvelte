@@ -153,25 +153,19 @@ fn a_module_exports_no_derived_and_no_state_it_reassigns() {
 fn a_functions_destructured_derived_is_split_as_at_the_top_level() {
     let source = "export function f(x) {\n\tconst { a, b: [c] } = $derived(x());\n\tconst { d } = \
                   $derived(x), e = $derived(1);\n\treturn () => a + c + d + e;\n}\n";
-    let compiled = compile("a.svelte.js", source, Target::Client);
-    assert!(
-        compiled.contains(
-            "const $$d = $.derived(x), $$array = $.derived(() => $.to_array($.get($$d).b, 1)), a = \
-             $.derived(() => $.get($$d).a), c = $.derived(() => $.get($$array)[0]);\n\tconst d = \
-             $.derived(() => x.d), e = $.derived(() => 1);\n\treturn () => $.get(a) + $.get(c) + \
-             $.get(d) + $.get(e);"
-        ),
-        "{compiled}"
-    );
-    let compiled = compile("a.svelte.js", source, Target::Server);
-    assert!(
-        compiled.contains(
-            "const $$d = $.derived(x), $$derived_array = $.derived(() => $.to_array($$d().b, 1)), \
-             a = $.derived(() => $$d().a), c = $.derived(() => $$derived_array()[0]);\n\tconst d = \
-             $.derived(() => x.d), e = $.derived(() => 1);\n\treturn () => a() + c() + d() + e();"
-        ),
-        "{compiled}"
-    );
+    let client = "const $$d = $.derived(() => x()), $$array = $.derived(() => \
+                  $.to_array($.get($$d).b, 1)), a = $.derived(() => $.get($$d).a), c = \
+                  $.derived(() => $.get($$array)[0]);\n\tconst d = $.derived(() => x.d), e = \
+                  $.derived(() => 1);\n\treturn () => $.get(a) + $.get(c) + $.get(d) + \
+                  $.get(e);";
+    let server = "const $$d = $.derived(() => x()), $$derived_array = $.derived(() => \
+                  $.to_array($$d().b, 1)), a = $.derived(() => $$d().a), c = $.derived(() => \
+                  $$derived_array()[0]);\n\tconst d = $.derived(() => x.d), e = $.derived(() => \
+                  1);\n\treturn () => a() + c() + d() + e();";
+    for (target, expected) in [(Target::Client, client), (Target::Server, server)] {
+        let compiled = compile("a.svelte.js", source, target);
+        assert!(compiled.contains(expected), "{compiled}");
+    }
 }
 
 #[test]

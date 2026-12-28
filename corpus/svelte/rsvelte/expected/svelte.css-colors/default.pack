@@ -4596,6 +4596,8 @@
 
 === 0 pattern/deferred-interface-body-error.svelte	colors.txt
 
+=== 0 pattern/derived-of-a-call-keeps-its-callback.svelte	colors.txt
+
 === 0 pattern/destructure-iife-comment-cursor.svelte	colors.txt
 
 === 0 pattern/each-comment-without-as.svelte	colors.txt
