@@ -4,7 +4,7 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{Declaration, Statement, TSNamespaceDeclarationBody};
-use oxc_semantic::SymbolFlags;
+use oxc_semantic::{NodeId, ScopeId, SymbolFlags};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{SyntaxError, TypescriptEslintAt};
@@ -96,13 +96,31 @@ impl Semantic {
     }
 
     /// Where acorn meets `global` a second time, where a `global` block TypeScript's emit declares
-    /// as a namespace named `global` shares its scope with a binding of that name, which oxc
-    /// does not see as one.
+    /// as a namespace named `global` shares a scope with a binding of that name, which oxc does
+    /// not see as one.
     fn global_redeclared(&self) -> Option<u32> {
         if !self.tree().erases_typescript() {
             return None;
         }
         let scoping = self.scoping();
+        let declarations: Vec<_> = (scoping.symbol_ids())
+            .filter(|&symbol| scoping.symbol_name(symbol) == "global")
+            .flat_map(|symbol| {
+                let redeclarations = scoping.symbol_redeclarations(symbol);
+                if redeclarations.is_empty() {
+                    let flags = scoping.symbol_flags(symbol);
+                    let node = scoping.symbol_declaration(symbol);
+                    vec![(flags, node, scoping.symbol_span(symbol))]
+                } else {
+                    (redeclarations.iter())
+                        .map(|it| (it.flags, it.declaration, it.span))
+                        .collect()
+                }
+            })
+            .collect();
+        if declarations.is_empty() {
+            return None;
+        }
         self.nodes().iter().find_map(|node| {
             let AstKind::TSGlobalDeclaration(global) = node.kind() else {
                 return None;
@@ -111,49 +129,59 @@ impl Semantic {
                 return None;
             }
             let scope = node.scope_id();
-            // The emit declares it with `var` at the top level and `let` elsewhere.
-            let top = scope == scoping.root_scope_id();
-            let symbol = scoping.get_binding(scope, "global".into())?;
-            let declarations = scoping.symbol_redeclarations(symbol);
-            let spans = if declarations.is_empty() {
-                vec![(
-                    scoping.symbol_flags(symbol),
-                    scoping.symbol_declaration(symbol),
-                    scoping.symbol_span(symbol),
-                )]
-            } else {
-                (declarations.iter())
-                    .map(|it| (it.flags, it.declaration, it.span))
-                    .collect()
+            let at = global.global_span.start;
+            let in_scope = |&&(_, declaration, _): &&(SymbolFlags, NodeId, oxc_span::Span)| {
+                self.nodes().get_node(declaration).scope_id() == scope
             };
             // The emit merges it into a class, a function or an enum declared before it.
-            let merged = |&(flags, _, span): &(SymbolFlags, _, oxc_span::Span)| {
-                !flags.contains(SymbolFlags::Ambient)
-                    && flags.intersects(MERGED_INTO)
-                    && span.start < global.global_span.start
-            };
-            if spans.iter().any(merged) {
+            let merged = (declarations.iter())
+                .filter(in_scope)
+                .any(|&(flags, _, span)| {
+                    !flags.contains(SymbolFlags::Ambient)
+                        && flags.intersects(MERGED_INTO)
+                        && span.start < at
+                });
+            if merged {
                 return None;
             }
-            spans.into_iter().find_map(|(flags, declaration, span)| {
-                let twice = match self.binding(flags, declaration, false) {
-                    Binding::Lexical => true,
-                    Binding::Var => !top,
-                    Binding::None => false,
-                };
-                twice.then(|| span.start.max(global.global_span.start))
-            })
+            (declarations.iter())
+                .find(|&&(flags, declaration, _)| self.clashes(scope, flags, declaration))
+                .map(|&(_, _, span)| span.start.max(at))
         })
+    }
+
+    /// Whether the namespace TypeScript's emit declares in `scope`, with `var` at the top level
+    /// and `let` elsewhere, declares again a name `declaration` binds.
+    fn clashes(&self, scope: ScopeId, flags: SymbolFlags, declaration: NodeId) -> bool {
+        let scoping = self.scoping();
+        let declared_in = self.nodes().get_node(declaration).scope_id();
+        // A catch clause's parameter is in the scope of its body.
+        if flags.contains(SymbolFlags::CatchVariable) {
+            return declared_in == scope || scoping.scope_parent_id(scope) == Some(declared_in);
+        }
+        match self.binding(flags, declaration, false) {
+            Binding::Lexical => declared_in == scope,
+            // A `var` is declared in each scope from where it is written up to its function's.
+            Binding::Var if scope != scoping.root_scope_id() => {
+                let mut current = Some(declared_in);
+                while let Some(at) = current {
+                    if at == scope {
+                        return true;
+                    }
+                    if scoping.scope_flags(at).is_var() {
+                        return false;
+                    }
+                    current = scoping.scope_parent_id(at);
+                }
+                false
+            }
+            Binding::Var | Binding::None => false,
+        }
     }
 
     /// How acorn binds `declaration`, given whether a value an enum or a namespace merges into
     /// was declared before it.
-    fn binding(
-        &self,
-        flags: SymbolFlags,
-        declaration: oxc_semantic::NodeId,
-        after_value: bool,
-    ) -> Binding {
+    fn binding(&self, flags: SymbolFlags, declaration: NodeId, after_value: bool) -> Binding {
         if flags.contains(SymbolFlags::Ambient) {
             Binding::None
         } else if flags.intersects(SymbolFlags::Enum | SymbolFlags::ValueModule) {

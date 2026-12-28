@@ -105,10 +105,6 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         // Only TypeScript's checker refuses a `global` block without `declare`.
         "global { const a = 1; }",
         "global { interface X {} }",
-        "var global: any = {}; global { export const a = 7; }",
-        "class global {} global { export const a = 7; }",
-        "let global: any = {}; global { interface X {} }",
-        "let global: any = {}; declare global { const a: number; }",
         "const a = await 1;\nnamespace N { export const b = 1; }",
         "namespace N { export async function f() { for await (const x of []) {} } }",
         "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
@@ -122,23 +118,6 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
     // svelte 5.59.1's `compileModule` of TypeScript 6.0.3's emit raises each.
     for (source, message) in [
         ("let a; let a;", "Identifier 'a' has already been declared"),
-        // The emit declares a `global` block with values as a namespace named `global`.
-        (
-            "let global: any = {}; global { export const a = 7; }",
-            "Identifier 'global' has already been declared",
-        ),
-        (
-            "global { export const a = 7; } const global = 1;",
-            "Identifier 'global' has already been declared",
-        ),
-        (
-            "namespace N { var global = 1; global { export const a = 7; } }",
-            "Identifier 'global' has already been declared",
-        ),
-        (
-            "global { export const a = 7; } class global {}",
-            "Identifier 'global' has already been declared",
-        ),
         (
             "namespace N { declare class C { x = 1 } let a; let a; }",
             "Identifier 'a' has already been declared",
@@ -417,6 +396,42 @@ fn an_import_of_a_module_below_the_top_level_stays_for_acorn_to_refuse() {
     for source in [
         "import X = require('y');",
         "namespace N { import X = require('y'); }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+    }
+}
+
+#[test]
+fn a_global_block_with_values_declares_global_as_a_namespace_would() {
+    // TypeScript 6.0.3's emit declares it with `var` at the top level and `let` elsewhere, which
+    // svelte 5.63.0's `compileModule` refuses where a binding of `global` is in that scope.
+    for source in [
+        "let global: any = {}; global { export const a = 7; }",
+        "global { export const a = 7; } const global = 1;",
+        "namespace N { var global = 1; global { export const a = 7; } }",
+        "global { export const a = 7; } class global {}",
+        "{ var global: any = {}; global { export const a = 7; } }",
+        "try {} catch (global) { global { export const a = 1; } }",
+        "function f(global: any) { global { export const a = 1; } }",
+        "function f() { global { export const a = 1; } { var global = 1; } }",
+    ] {
+        let error = first_error(source).map(|(_, message)| message);
+        assert_eq!(
+            error.as_deref(),
+            Some("Identifier 'global' has already been declared"),
+            "{source:?}"
+        );
+    }
+    // A merge into a class before it, or a binding outside its scope, declares nothing twice.
+    for source in [
+        "var global: any = {}; global { export const a = 7; }",
+        "class global {} global { export const a = 7; }",
+        "var global: any = {}; { global { export const a = 7; } }",
+        "{ var global: any = {}; } { global { export const a = 7; } }",
+        "try {} catch (global) { { global { export const a = 1; } } }",
+        "function f(global: any) { { global { export const a = 1; } } }",
+        "let global: any = {}; global { interface X {} }",
+        "let global: any = {}; declare global { const a: number; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
