@@ -441,7 +441,8 @@ fn lint_reads_the_scripts_of_a_component_as_svelte_does() {
 #[cfg(target_os = "linux")]
 #[test]
 fn the_child_that_frees_a_runs_memory_ends_when_it_runs_late() {
-    let program = std::fs::canonicalize(env!("CARGO_BIN_EXE_rsvelte")).expect("the program");
+    let program = rsvelte_kernel::source::paths::canonicalize(env!("CARGO_BIN_EXE_rsvelte"))
+        .expect("the program");
     for _ in 0..3_000 {
         let status = std::process::Command::new(&program)
             .arg("--version")
