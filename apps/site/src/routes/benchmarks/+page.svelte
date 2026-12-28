@@ -102,8 +102,8 @@
 				<code>svelte-check</code> 4.8.2, on TypeScript 7.1.2 and <code>tsrs</code> 7.1.0
 			</td>
 		</tr>
-		<tr><td>Compile</td><td>0.13.0</td><td>Svelte 5.63.0</td></tr>
-		<tr><td>Vite build</td><td>0.13.0</td><td>Svelte 5.63.0, both on Vite 8.1.5</td></tr>
+		<tr><td>Compile</td><td>0.14.1</td><td>Svelte 5.63.0</td></tr>
+		<tr><td>Vite build</td><td>0.14.1</td><td>Svelte 5.63.0, both on Vite 8.1.5</td></tr>
 	</tbody>
 </table>
 
@@ -119,8 +119,8 @@
 		<strong>Compile:</strong> the time is that of the compile alone, without the start of Node and
 		the reading of files. Each component compiles once for the browser and once for the server.
 		JavaScript runs on one thread, so <code>svelte/compiler</code> does too. rsvelte uses all 16
-		cores, through 16 workers of Node. On one thread, as Vite calls it, rsvelte takes 708 ms and 38
-		MB, and is 7.4 times as fast.
+		cores, through 16 workers of Node. On one thread, as Vite calls it, rsvelte takes 553 ms and 36
+		MB, and is 9.6 times as fast.
 	</li>
 	<li>
 		<strong>Type check and Vite build:</strong> both sides also run the type checker or Vite itself,

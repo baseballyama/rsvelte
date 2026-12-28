@@ -122,6 +122,14 @@ const MISSING_SEMICOLON: &str =
     "Expected a semicolon or an implicit semicolon after a statement, but found none";
 
 impl SyntaxError {
+    /// Whether typescript-eslint throws this error from its check of the parsed tree, which any
+    /// error tsc reports as it parses comes before.
+    #[must_use]
+    pub fn is_typescript_eslint_check(&self) -> bool {
+        self.typescript_code
+            .is_some_and(|code| !TYPESCRIPT_PARSER_CODES.contains(&code))
+    }
+
     /// typescript-eslint's message for this error, which it reports where oxc labels it; `None`
     /// for an error it does not throw on, or whose message this does not know.
     #[must_use]

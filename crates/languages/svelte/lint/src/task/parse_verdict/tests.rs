@@ -411,6 +411,18 @@ fn a_legacy_octal_before_a_parser_error_fails_the_parse_first() {
     }
 }
 
+/// typescript-eslint checks the tree after tsc's parse, so a legacy octal wins over its check
+/// wherever it is.
+#[test]
+fn a_legacy_octal_after_a_check_of_the_tree_fails_the_parse_first() {
+    assert_parse_error(
+        "<script lang=\"ts\">\nlet d: any;\nclass C { @d m(): void; m() {} }\nlet y = 08;\n\
+         </script>\n",
+        "Parsing error: Decimals with leading zeros are not allowed.",
+        (4, 8),
+    );
+}
+
 /// typescript-eslint 8.73.0 throws on a decorator of a method without a body, which tsc's checker
 /// reports and Svelte's parser lets pass, at the decorator.
 #[test]
@@ -491,6 +503,23 @@ fn a_plain_script_with_types_gets_the_checks_of_the_tree() {
             &format!("<script>\n{class}\n</script>\n"),
             message,
             (2, column),
+        );
+    }
+}
+
+/// tsc reports a private name in an optional chain as it parses, in source order with its
+/// scanner's errors and before typescript-eslint's checks of the tree.
+#[test]
+fn a_private_name_in_an_optional_chain_fails_the_parse_in_source_order() {
+    let chain = "class C6 { #p = 1; m(o: any) { return o?.#p; } }";
+    for (before, after, line) in [
+        ("", "let o = 08;", 3),
+        ("class C1 { @d m(): void; m() {} }\n", "", 4),
+    ] {
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\nlet d: any;\n{before}{chain}\n{after}\n</script>\n"),
+            "Parsing error: An optional chain cannot contain private identifiers.",
+            (line, 41),
         );
     }
 }

@@ -11,6 +11,7 @@ use oxc_ast::ast::{
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::{GetSpan, Span};
+use rsvelte_typescript_tree::Erased;
 
 use super::{
     constructor, is_erased_statement, is_type_export, is_type_import, is_type_only_element,
@@ -29,6 +30,8 @@ pub struct ModuleErasure<'a> {
     instantiation: Instantiation,
     /// The spans of the statements and the class members the emit removes, when it records them.
     erased: Option<Vec<Span>>,
+    /// The spans of what the emit removes that stays in the tree for the lowering.
+    left: Vec<Span>,
 }
 
 impl ModuleErasure<'_> {
@@ -41,8 +44,9 @@ impl ModuleErasure<'_> {
     fn record(&mut self, statement: &Statement<'_>, kept: bool) {
         // A type-only alias or an ambient declaration that instantiates a namespace stays for the
         // lowering, which drops it as the emit does.
-        let dropped = !kept || is_type_only_import_alias(statement) || is_ambient(statement);
-        if let (true, Some(erased)) = (dropped, self.erased.as_mut()) {
+        if kept && (is_type_only_import_alias(statement) || is_ambient(statement)) {
+            self.left.push(statement.span());
+        } else if let (false, Some(erased)) = (kept, self.erased.as_mut()) {
             erased.push(statement.span());
         }
     }
@@ -63,6 +67,7 @@ impl<'a> ModuleErasure<'a> {
             allocator,
             instantiation,
             erased: None,
+            left: Vec::new(),
         }
     }
 
@@ -73,13 +78,18 @@ impl<'a> ModuleErasure<'a> {
             allocator,
             instantiation,
             erased: Some(Vec::new()),
+            left: Vec::new(),
         }
     }
 
-    /// The spans of what the emit removes, in the order it met them, if it recorded them.
+    /// The spans of what the emit removes, in the order it met them: what the erasure took out of
+    /// the tree, if it recorded it, and what it left there for the lowering.
     #[must_use]
-    pub fn erased(self) -> Vec<Span> {
-        self.erased.unwrap_or_default()
+    pub fn erased(self) -> Erased {
+        Erased {
+            removed: self.erased.unwrap_or_default(),
+            kept: self.left,
+        }
     }
 }
 
