@@ -157,27 +157,7 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
             self.record(s, kept);
             kept
         });
-        // What the list keeps stays, so only a statement's body reaches `visit_statement`.
-        for statement in it.iter_mut() {
-            walk_mut::walk_statement(self, statement);
-        }
-    }
-
-    /// A statement's body the emit removes, as in `if (a) type T = 1;`, leaves an empty one. The
-    /// emit keeps an import alias there, which acorn then refuses, and the instantiation of a
-    /// namespace there is not known, so the error that refuses one stays.
-    fn visit_statement(&mut self, it: &mut Statement<'a>) {
-        let undecided = match it {
-            Statement::TSImportEqualsDeclaration(_) => true,
-            Statement::TSNamespaceDeclaration(namespace) => !namespace.declare,
-            _ => false,
-        };
-        if undecided || self.keeps(it) {
-            return walk_mut::walk_statement(self, it);
-        }
-        self.record(it, false);
-        let b = DummyAstBuilder::new(self.allocator);
-        *it = Statement::new_empty_statement(it.span(), &b);
+        walk_mut::walk_statements(self, it);
     }
 
     /// An import of types only is still an import.
