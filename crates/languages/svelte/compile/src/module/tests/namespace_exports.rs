@@ -237,3 +237,71 @@ fn a_namespace_numbers_its_own_default_classes_before_the_namespaces_in_it() {
         }
     }
 }
+
+#[test]
+fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
+    // TypeScript 6.0.3's emit, then svelte 5.63.0's `compileModule`, on both targets: the
+    // redeclaration is only an error of TypeScript's checker.
+    for (source, want) in [
+        (
+            "namespace N { export const a = 1; export const a = 2; }",
+            "varN;(function(N){N.a=1;N.a=2;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export var a = 1; export let a = 2; }",
+            "varN;(function(N){N.a=1;N.a=2;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export let a = 1; let a = 2; console.log(a); }",
+            "varN;(function(N){N.a=1;leta=2;console.log(N.a);})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export function a() {} export const a = 1; console.log(a); }",
+            "varN;(function(N){functiona(){}N.a=a;N.a=1;console.log(N.a);})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export const a = 1; export const { b: [a] } = { b: [2] }; }",
+            "varN;(function(N){N.a=1;const{b:{0:a}}={b:[2]};N.a=a;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export const a = 1; class a {} }",
+            "varN;(function(N){N.a=1;classa{}})(N||(N={}));export{};",
+        ),
+        // A namespace of only types declares no value, so nothing is declared twice.
+        (
+            "namespace N { export const a = 1; namespace a { type T = 1; } console.log(a); }",
+            "varN;(function(N){N.a=1;console.log(N.a);})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { namespace M { export const a = 1; export const a = 2; } }",
+            "varN;(function(N){letM;(function(M){M.a=1;M.a=2;})(M||(M={}));})(N||(N={}));export{};",
+        ),
+    ] {
+        let source = format!("{source}\nexport {{}};\n");
+        for target in [Target::Client, Target::Server] {
+            assert_eq!(body(&source, target), want, "{source:?}");
+        }
+    }
+    // A redeclaration the emit keeps is still refused.
+    for source in [
+        "namespace N { let a = 1; let a = 2; }",
+        "namespace N { export class K {} export class K {} }",
+        "export const a = 1; export const a = 2;",
+        // TypeScript binds `a` to the local declared first, which rsvelte does not model yet.
+        "namespace N { const a = 1; export const a = 2; console.log(a); }",
+        "namespace N { function a() {} export const a = 2; }",
+        // rsvelte keeps the binding of each destructured name, which acorn sees declared twice.
+        "namespace N { export const [a] = [1]; export const [a] = [2]; }",
+        "namespace N { export const { a } = { a: 1 }; let a = 2; }",
+        // Only a later variable or class was compared with TypeScript's emit: a function, an enum,
+        // or a namespace with values binds the name anew.
+        "namespace N { export const a = 2; console.log(a); function a() { return 1; } }",
+        "namespace N { console.log(a); export const a = 2; function a() {} }",
+        "namespace N { export const a = 1; export function a() {} }",
+        "namespace N { export const a = 1; console.log(typeof a); enum a { X } }",
+        "namespace N { export const a = 1; typeof a; namespace a { export const x = 1; } }",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        assert!(!output.diagnostics.is_empty(), "{source:?}");
+    }
+}

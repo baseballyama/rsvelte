@@ -60533,6 +60533,22 @@ export default function Event_directive_named_class($$renderer, $$props) {
 	}
 ]
 
+=== 223 pattern/generic-accessor-parameters.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Generic_accessor_parameters($$renderer) {
+	class B {}
+
+	class C extends B {
+		set m(v) {}
+
+		get n() {
+			return 1;
+		}
+	}
+
+	const o = { set m(v) {} };
+}
 === 309 pattern/generic-method-declare.svelte	js
 import * as $ from 'svelte/internal/server';
 

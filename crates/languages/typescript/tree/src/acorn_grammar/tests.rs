@@ -6,9 +6,20 @@ use crate::{Tree, TypeScriptReader};
 /// Where acorn stops in `text`, a module read as acorn reads it: at a syntax error the part
 /// reports, or where the tree shows syntax acorn rejects.
 fn acorn_stops_at(text: &str, source_type: SourceType) -> Option<(String, u32)> {
+    static CHECKED: &[&str] = &[];
+    acorn_stops_leaving(text, source_type, &CHECKED)
+}
+
+/// Where acorn stops in `text` when the rules with the codes in `unchecked` are left to it.
+fn acorn_stops_leaving(
+    text: &str,
+    source_type: SourceType,
+    unchecked: &'static &'static [&'static str],
+) -> Option<(String, u32)> {
     let mut failed = None;
     let built = Tree::build(text, |builder| {
         builder.read_as_acorn(TypeScriptReader::AcornTypescript);
+        builder.leave_unchecked(unchecked);
         let range = Span::new(0, text.len() as u32);
         builder
             .program(range, source_type)
@@ -144,5 +155,31 @@ fn acorn_typescript_reads_a_type_alias_named_as_or_satisfies_as_an_operator() {
         "type T<satisfies> = satisfies;",
     ] {
         assert_eq!(acorn_stops_at(text, SourceType::ts()), None, "{text:?}");
+    }
+}
+
+#[test]
+fn acorn_counts_the_parameters_of_an_accessor_with_type_parameters() {
+    const GET: &str = "getter should have no params";
+    const SET: &str = "setter should have exactly one param";
+    const REST: &str = "Setter cannot use rest params";
+    for (text, expected) in [
+        ("class C { set m<T>() {} }", Some((SET, 18))),
+        ("class C { set m<T>(a, b) {} }", Some((SET, 18))),
+        ("class C { get m<T>(a) { return 1; } }", Some((GET, 18))),
+        ("class C { static set m<T>() {} }", Some((SET, 25))),
+        ("class C { set m<T>(...a) {} }", Some((REST, 19))),
+        ("const o = { set m<T>() {} };", Some((SET, 20))),
+        ("const o = { get m<T>(a) { return 1; } };", Some((GET, 20))),
+        ("class C { set m<T>(v) {} }", None),
+        ("class C { get m<T>() { return 1; } }", None),
+        ("class C { set m<T>(a = 1) {} }", None),
+        ("const o = { set m<T>(v) {} };", None),
+    ] {
+        // Svelte leaves an accessor's type parameters to acorn-typescript, which reads them.
+        static TYPE_PARAMETERS: &[&str] = &["1094"];
+        let found = acorn_stops_leaving(text, SourceType::ts(), &TYPE_PARAMETERS);
+        let expected = expected.map(|(message, at)| (message.to_owned(), at));
+        assert_eq!(found, expected, "{text:?}");
     }
 }
