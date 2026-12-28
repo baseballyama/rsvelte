@@ -52801,6 +52801,22 @@ Probe.render = function () {
 };
 
 export default Probe;
+=== 726 pattern/abstract-and-accessor-members.svelte	error.json
+{
+	"code": "typescript_invalid_feature",
+	"message": "TypeScript language features like accessor fields (related TSC proposal is not stage 4 yet) are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 107
+	},
+	"end": {
+		"line": 5,
+		"column": 34,
+		"character": 139
+	}
+}
+
 === 1653 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	js
 Aria_and_data_attribute_names[$.FILENAME] = 'pattern/adversarial/attributes/aria-and-data-attribute-names.svelte';
 
