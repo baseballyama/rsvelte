@@ -627,6 +627,7 @@ svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	js-equivalent
 svelte/rsvelte/pattern/module-abstract-member-body.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-declare-function-body-semicolon.svelte.ts	refused
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	mismatch
+svelte/rsvelte/pattern/module-nested-namespaces.svelte.ts	refused
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
 svelte/rsvelte/pattern/script-top-level-return-ts.svelte	js-equivalent
 svelte/rsvelte/pattern/script-top-level-return.svelte	js-equivalent

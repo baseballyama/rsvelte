@@ -1,4 +1,4 @@
-# svelte.format/project: 38383 match
+# svelte.format/project: 38386 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -80,9 +80,7 @@ svelte/rsvelte-format-boundary/shapes/assert-clause/head.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/assert-clause/if.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/async-function-as-body/head.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/async-function-as-body/if.svelte	mismatch
-svelte/rsvelte-format-boundary/shapes/class-and-namespace/template-ts.svelte	refused
 svelte/rsvelte-format-boundary/shapes/declare-and-let/template-ts.svelte	refused
-svelte/rsvelte-format-boundary/shapes/function-and-namespace/template-ts.svelte	refused
 svelte/rsvelte-format-boundary/shapes/generic-arrow/template-ts.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/html-comment/head.svelte	refused
 svelte/rsvelte-format-boundary/shapes/html-comment/if.svelte	refused
@@ -91,7 +89,6 @@ svelte/rsvelte-format-boundary/shapes/html-comment/script.svelte	refused
 svelte/rsvelte-format-boundary/shapes/html-comment/ts.svelte	refused
 svelte/rsvelte-format-boundary/shapes/label-twice/head.svelte	mismatch
 svelte/rsvelte-format-boundary/shapes/label-twice/if.svelte	mismatch
-svelte/rsvelte-format-boundary/shapes/namespace/template-ts.svelte	refused
 svelte/rsvelte-format-boundary/shapes/new-target/head.svelte	refused
 svelte/rsvelte-format-boundary/shapes/new-target/if.svelte	refused
 svelte/rsvelte-format-boundary/shapes/new-target/module.svelte	refused
