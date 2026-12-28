@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/server: 5288 match
+# svelte.compileModule.comments/server: 5289 match
 svelte/layerchart/packages/layerchart/src/lib/components/Circle/Circle.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Group/Group.shared.svelte.ts	mismatch
@@ -966,7 +966,6 @@ svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespa
 svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespace02.svelte.ts	mismatch
 svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespace05.svelte.ts	skipped
 svelte/typescript/internalModules/moduleDeclarations/instantiatedModule.svelte.ts	skipped
-svelte/typescript/internalModules/moduleDeclarations/invalidInstantiatedModule.svelte.ts	refused
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
