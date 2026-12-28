@@ -44,6 +44,30 @@ fn check_lists_the_files_to_format_and_writes_nothing() {
     assert_eq!(project.read("src/A.svelte"), UNFORMATTED);
 }
 
+/// `rsvelte` works in a forked child and exits once the child reports: the code and the whole
+/// output are those of a run in one process.
+#[test]
+fn a_run_in_a_child_reports_the_code_and_output_of_a_run_in_one_process() {
+    let project = Project::new();
+    let run = |fork: bool| {
+        let mut command = crate::rsvelte(&project.0);
+        command.args(["format", "--check"]);
+        if !fork {
+            command.env("RSVELTE_NO_FORK", "1");
+        }
+        command.output().expect("run CLI")
+    };
+    let (forked, single) = (run(true), run(false));
+    assert_eq!(forked.status.code(), Some(1));
+    assert_eq!(forked.status.code(), single.status.code());
+    assert_eq!(
+        String::from_utf8_lossy(&forked.stdout),
+        "[warn] src/A.svelte\n[warn] 1 of 2 files need formatting.\n"
+    );
+    assert_eq!(forked.stdout, single.stdout);
+    assert_eq!(forked.stderr, single.stderr);
+}
+
 #[test]
 fn format_writes_the_files_that_change_and_skips_node_modules() {
     let project = Project::new();
