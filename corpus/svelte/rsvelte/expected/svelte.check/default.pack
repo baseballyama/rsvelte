@@ -8320,6 +8320,46 @@
 === 3 pattern/event-directive-named-class.svelte	json
 []
 
+=== 576 pattern/generic-accessor-parameters.svelte	json
+[
+	{
+		"code": 1024,
+		"message": "'readonly' modifier can only appear on a property declaration or index signature.",
+		"start": {
+			"line": 3,
+			"character": 2
+		},
+		"end": {
+			"line": 3,
+			"character": 10
+		}
+	},
+	{
+		"code": 1094,
+		"message": "An accessor cannot have type parameters.",
+		"start": {
+			"line": 4,
+			"character": 6
+		},
+		"end": {
+			"line": 4,
+			"character": 7
+		}
+	},
+	{
+		"code": 1094,
+		"message": "An accessor cannot have type parameters.",
+		"start": {
+			"line": 9,
+			"character": 6
+		},
+		"end": {
+			"line": 9,
+			"character": 7
+		}
+	}
+]
+
 === 400 pattern/generic-method-declare.svelte	json
 [
 	{

@@ -7914,6 +7914,8 @@ https://svelte.dev/e/expected_token
 10:9 10:9-10:12 2
 10:12 10:9-10:12 2
 
+=== 0 pattern/generic-accessor-parameters.svelte	highlight.txt
+
 === 0 pattern/generic-method-declare.svelte	highlight.txt
 
 === 0 pattern/global-focused-bindings.svelte	highlight.txt

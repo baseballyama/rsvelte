@@ -1045,6 +1045,7 @@ svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-decorator-and-modifiers.svelte	mismatch
 svelte/rsvelte/pattern/ambient-accessor-initializer.svelte	js-equivalent
 svelte/rsvelte/pattern/class-abstract-modifier-orders.svelte	mismatch
+svelte/rsvelte/pattern/generic-accessor-parameters.svelte	mismatch
 svelte/rsvelte/pattern/generic-method-declare.svelte	mismatch
 svelte/rsvelte/pattern/issues/3126-escaped-selector-prune.svelte	mismatch
 svelte/rsvelte/pattern/issues/3129-comment-between-compounds.svelte	unexpected

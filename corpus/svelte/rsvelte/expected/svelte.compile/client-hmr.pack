@@ -142106,6 +142106,45 @@ export default Event_directive_named_class;
 	}
 ]
 
+=== 807 pattern/generic-accessor-parameters.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic_accessor_parameters[$.FILENAME] = 'pattern/generic-accessor-parameters.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Generic_accessor_parameters($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic_accessor_parameters);
+
+	class B {}
+
+	class C extends B {
+		set m(v) {}
+
+		get n() {
+			return 1;
+		}
+	}
+
+	const o = { set m(v) {} };
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Generic_accessor_parameters = $.hmr(Generic_accessor_parameters);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Generic_accessor_parameters[$.HMR].update(module.default);
+	});
+}
+
+export default Generic_accessor_parameters;
 === 1013 pattern/generic-method-declare.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
