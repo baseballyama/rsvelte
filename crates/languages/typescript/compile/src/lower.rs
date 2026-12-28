@@ -144,8 +144,17 @@ impl<'a> Lowering<'a> {
         match declaration {
             Declaration::TSEnumDeclaration(e) => !e.declare,
             Declaration::TSNamespaceDeclaration(n) => self.emits(n),
+            // Anywhere in a namespace, an alias is written as its namespace writes one.
+            Declaration::TSImportEqualsDeclaration(_) => self.namespace().is_some(),
             _ => false,
         }
+    }
+
+    /// The parameter of the innermost namespace being lowered.
+    fn namespace(&self) -> Option<&'a str> {
+        (self.containers.iter().rev())
+            .find(|container| !container.is_enum)
+            .map(|c| c.parameter)
     }
 
     /// The statements of `list` lowered, `exports_to` the parameter of the namespace whose body it
@@ -196,6 +205,12 @@ impl<'a> Lowering<'a> {
                     Declaration::TSNamespaceDeclaration(n) if self.emits(&n) => {
                         self.lower_namespace(n, (export.span, to), declared, out);
                     }
+                    // An alias exported from a block exports to the namespace around it.
+                    declaration @ Declaration::TSImportEqualsDeclaration(_)
+                        if let Some(parameter) = exports_to.or_else(|| self.namespace()) =>
+                    {
+                        self.export_member(declaration, export.span, parameter, declared, out);
+                    }
                     declaration => match exports_to {
                         None => {
                             record(&declaration, declared);
@@ -241,7 +256,7 @@ impl<'a> Lowering<'a> {
                 let declaration = Declaration::ClassDeclaration(class);
                 self.export_member(declaration, export.span, parameter, declared, out);
             }
-            Statement::TSImportEqualsDeclaration(import) if exports_to.is_some() => {
+            Statement::TSImportEqualsDeclaration(import) if self.namespace().is_some() => {
                 let import = import.unbox();
                 if let Some(value) =
                     self.alias_value(import.import_kind.is_type(), import.module_reference)
