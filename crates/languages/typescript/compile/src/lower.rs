@@ -7,9 +7,9 @@
 
 use oxc_allocator::{Allocator, ArenaBox, ArenaVec, TakeIn};
 use oxc_ast::ast::{
-    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BlockStatement,
-    Declaration, ExportDefaultDeclarationKind, Expression, Function, FunctionBody, FunctionType,
-    IdentifierReference, LogicalOperator, ObjectProperty, Program, PropertyKey,
+    AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BindingIdentifier,
+    BlockStatement, Declaration, ExportDefaultDeclarationKind, Expression, Function, FunctionBody,
+    FunctionType, IdentifierReference, LogicalOperator, ObjectProperty, Program, PropertyKey,
     SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSNamespaceDeclaration, TSType,
     TSTypeAnnotation, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
     VariableDeclarationKind,
@@ -219,6 +219,28 @@ impl<'a> Lowering<'a> {
             | Statement::ExportAllDeclaration(_)
             | Statement::ImportDeclaration(_)
                 if exports_to.is_some() => {}
+            // TypeScript exports a class a namespace exports as its default under the class's
+            // name, or a name it makes for one without.
+            Statement::ExportDefaultDeclaration(export)
+                if let Some(parameter) = exports_to
+                    && matches!(
+                        export.declaration,
+                        ExportDefaultDeclarationKind::ClassDeclaration(_)
+                    ) =>
+            {
+                let export = export.unbox();
+                let ExportDefaultDeclarationKind::ClassDeclaration(mut class) = export.declaration
+                else {
+                    unreachable!("matched as a class");
+                };
+                if class.id.is_none()
+                    && let Some(name) = self.census.default_name(&class)
+                {
+                    class.id = Some(BindingIdentifier::new(SPAN, self.b.str(name), &self.b));
+                }
+                let declaration = Declaration::ClassDeclaration(class);
+                self.export_member(declaration, export.span, parameter, declared, out);
+            }
             Statement::TSImportEqualsDeclaration(import) if exports_to.is_some() => {
                 let import = import.unbox();
                 if let Some(value) =

@@ -91,7 +91,7 @@ struct Facts<'a> {
     counts: Counts,
     /// The instance calls `$props()` (upstream `needs_props`).
     uses_props: bool,
-    /// Some script or template expression holds an `await`.
+    /// Some script or template expression holds an `await`, a `for await` or an `await using`.
     awaits: bool,
     /// The rune names that subscribe to a store instead, such as `$state` beside a `state`.
     subscribed: runes::Subscriptions,
@@ -208,8 +208,12 @@ fn resolve_scripts(
             instance.is_some_and(|p| has_props_rune(semantic, &subscribed, tree.get_program(p)));
         // The nodes hold the scripts and the template's expressions in one flat list, which is
         // cheaper to scan than to walk.
-        let awaits = (semantic.nodes().iter())
-            .any(|node| matches!(node.kind(), AstKind::AwaitExpression(_)));
+        let awaits = (semantic.nodes().iter()).any(|node| match node.kind() {
+            AstKind::AwaitExpression(_) => true,
+            AstKind::ForOfStatement(it) => it.r#await,
+            AstKind::VariableDeclaration(it) => it.kind == VariableDeclarationKind::AwaitUsing,
+            _ => false,
+        });
         Facts {
             bindings,
             counts,
