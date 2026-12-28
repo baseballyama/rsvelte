@@ -40,6 +40,11 @@ struct Note {
     ends_line: bool,
 }
 
+thread_local! {
+    /// One stack of body ends per thread, so that a program does not allocate its own.
+    static BODIES: std::cell::RefCell<Vec<u32>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
 pub(super) struct CommentCursor<'a> {
     text: &'a str,
     /// The comments the cursor writes, in source order.
@@ -78,7 +83,7 @@ impl<'a> CommentCursor<'a> {
             next: 0,
             depth: 0,
             casts: Vec::new(),
-            bodies: Vec::new(),
+            bodies: BODIES.with_borrow_mut(std::mem::take),
         }
     }
 
@@ -124,6 +129,14 @@ impl<'a> CommentCursor<'a> {
             self.next += 1;
         }
         casts
+    }
+}
+
+impl Drop for CommentCursor<'_> {
+    fn drop(&mut self) {
+        let mut bodies = std::mem::take(&mut self.bodies);
+        bodies.clear();
+        BODIES.with_borrow_mut(|b| *b = bodies);
     }
 }
 
