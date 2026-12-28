@@ -520,3 +520,33 @@ fn a_string_or_a_template_left_open_fails_the_parse_where_it_stops() {
         assert_parse_error(source, message, at);
     }
 }
+
+/// tsc's parser rejects an instantiation expression before a property access, which
+/// typescript-eslint 8.73.0 throws at the type arguments; an element access and parentheses are
+/// fine.
+#[test]
+fn an_instantiation_expression_before_a_property_access_fails_the_parse() {
+    let message =
+        "Parsing error: An instantiation expression cannot be followed by a property access.";
+    for (script, column) in [
+        ("a<number>.c;", 1),
+        ("a?.b<number>.c`d`;", 4),
+        ("new a<number>.c;", 5),
+    ] {
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\nlet a: any;\n{script}\n</script>\n"),
+            message,
+            (3, column),
+        );
+    }
+    for script in ["a<number>[0];", "(a<number>).c;"] {
+        let source = format!("<script lang=\"ts\">\nlet a: any;\n{script}\n</script>\n");
+        let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
+        let (json, _) = lint_with("svelte/no-svelte-internal", &document, |_| {});
+        assert_eq!(
+            json["findings"].as_array().map(Vec::len),
+            Some(0),
+            "{script}: {json}"
+        );
+    }
+}

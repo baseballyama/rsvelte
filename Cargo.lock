@@ -2829,6 +2829,7 @@ dependencies = [
 name = "rsvelte_typescript_compile"
 version = "0.14.1"
 dependencies = [
+ "memchr",
  "oxc_allocator",
  "oxc_ast",
  "oxc_ast_visit",

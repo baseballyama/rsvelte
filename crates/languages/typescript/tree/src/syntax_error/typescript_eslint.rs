@@ -15,7 +15,7 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 41] = [
+const MESSAGES: [(u32, &str); 42] = [
     (1002, "Unterminated string literal."),
     (1005, "'{0}' expected."),
     (1010, "'*/' expected."),
@@ -77,6 +77,10 @@ const MESSAGES: [(u32, &str); 41] = [
     (
         1450,
         "Dynamic import requires exactly one or two arguments.",
+    ),
+    (
+        1477,
+        "An instantiation expression cannot be followed by a property access.",
     ),
     (1489, "Decimals with leading zeros are not allowed."),
     (
@@ -142,8 +146,9 @@ impl SyntaxError {
 
 /// Where typescript-eslint throws `error`, of `text`, in the tree `visit` walks if oxc recovered
 /// one, which labels sit `shift` bytes before the document's: it reports an abstract field's
-/// initializer, an optional chain's tagged template as a whole, and a string, a template or a
-/// comment left open where it stops, before the line break that ends a string.
+/// initializer, an optional chain's tagged template as a whole, an instantiation expression before
+/// a property access at its type arguments, and a string, a template or a comment left open where
+/// it stops, before the line break that ends a string.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
     text: &str,
@@ -164,6 +169,7 @@ pub(crate) fn typescript_eslint_at(
         }
         Some(1267) => Find::Initializer,
         Some(1358) => Find::OptionalTag,
+        Some(1477) => Find::InstantiationArguments,
         _ => return TypescriptEslintAt::Label,
     };
     let (Some(label), Some(visit)) = (error.labels.first(), visit) else {
