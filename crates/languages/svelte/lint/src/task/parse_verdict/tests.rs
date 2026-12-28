@@ -506,3 +506,20 @@ fn a_plain_script_with_types_gets_the_checks_of_the_tree() {
         );
     }
 }
+
+/// tsc reports a private name in an optional chain as it parses, in source order with its
+/// scanner's errors and before typescript-eslint's checks of the tree.
+#[test]
+fn a_private_name_in_an_optional_chain_fails_the_parse_in_source_order() {
+    let chain = "class C6 { #p = 1; m(o: any) { return o?.#p; } }";
+    for (before, after, line) in [
+        ("", "let o = 08;", 3),
+        ("class C1 { @d m(): void; m() {} }\n", "", 4),
+    ] {
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\nlet d: any;\n{before}{chain}\n{after}\n</script>\n"),
+            "Parsing error: An optional chain cannot contain private identifiers.",
+            (line, 41),
+        );
+    }
+}
