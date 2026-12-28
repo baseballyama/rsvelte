@@ -85584,6 +85584,31 @@ export default function Type_only_imports_and_exports($$anchor, $$props) {
 	}
 }
 
+=== 582 pattern/ambient-names/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<canvas></canvas>`);
+
+export default function Chart($$anchor, $$props) {
+	$.push($$props, true);
+
+	// A chart library loaded from a script tag, typed here.
+	let canvas;
+
+	$.user_effect(() => {
+		const chart = new window.Chart(canvas, { type: 'bar' });
+
+		return () => chart.destroy();
+	});
+
+	var canvas_1 = root();
+
+	$.bind_this(canvas_1, ($$value) => canvas = $$value, () => canvas);
+	$.append($$anchor, canvas_1);
+	$.pop();
+}
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",

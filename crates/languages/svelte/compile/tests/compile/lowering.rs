@@ -280,3 +280,28 @@ fn an_each_fallback_with_nothing_to_render_is_left_out() {
         .code;
     assert!(code.contains("}, ($$anchor) => {"), "{code}");
 }
+
+#[test]
+fn a_name_an_ambient_declaration_declares_is_free_for_the_component() {
+    let options = rsvelte_svelte_compile::CompileOptions {
+        filename: "A.svelte".to_owned(),
+        ..rsvelte_svelte_compile::CompileOptions::default()
+    };
+    let compiled = |script: &str| {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        (rsvelte_svelte_compile::compile(&source, &options).expect("compiles"))
+            .js
+            .code
+    };
+    for script in [
+        "declare class A {}",
+        "declare const A: number;",
+        "declare function A(): void;",
+        "namespace X { export declare enum E { A } }",
+    ] {
+        let code = compiled(script);
+        assert!(code.contains("function A($$anchor"), "{script}\n{code}");
+    }
+    let code = compiled("const A = 1;");
+    assert!(code.contains("function A_1($$anchor"), "{code}");
+}

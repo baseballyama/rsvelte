@@ -97854,6 +97854,31 @@ export default Type_only_imports_and_exports;
 	}
 }
 
+=== 652 pattern/ambient-names/Chart.svelte	js
+Chart[$.FILENAME] = 'pattern/ambient-names/Chart.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Chart($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// A chart library loaded from a script tag, typed here.
+			let canvas;
+
+			$$renderer.push(`<canvas>`);
+			$.push_element($$renderer, 'canvas', 16, 0);
+			$$renderer.push(`</canvas>`);
+			$.pop_element();
+		},
+		Chart
+	);
+}
+
+Chart.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Chart;
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",

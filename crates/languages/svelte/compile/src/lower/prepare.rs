@@ -103,7 +103,9 @@ pub(super) fn names(res: &Resolution) -> names::Names<'_> {
         .symbol_ids()
         .filter(|&s| {
             let flags = scoping.symbol_flags(s);
-            flags.intersects(SymbolFlags::Value | SymbolFlags::Import) && !declared_in_type(res, s)
+            flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
+                && !declared_in_type(res, s)
+                && !ambient(res, s)
         })
         .map(|s| scoping.symbol_name(s));
     let referenced = scoping
@@ -153,6 +155,30 @@ fn each_index_names(
         &mut out,
     );
     out
+}
+
+/// A name an ambient declaration declares, such as `declare class`, which erasing types removes
+/// with the declaration.
+fn ambient(res: &Resolution, symbol: SymbolId) -> bool {
+    let nodes = res.semantic().nodes();
+    let declaration = res.scoping().symbol_declaration(symbol);
+    for kind in std::iter::once(nodes.kind(declaration)).chain(nodes.ancestor_kinds(declaration)) {
+        match kind {
+            AstKind::VariableDeclaration(it) if it.declare => return true,
+            AstKind::Class(it) if it.declare => return true,
+            AstKind::Function(it) if it.declare => return true,
+            AstKind::TSEnumDeclaration(it) if it.declare => return true,
+            AstKind::TSNamespaceDeclaration(it) if it.declare => return true,
+            AstKind::TSGlobalDeclaration(_) => return true,
+            // An ambient declaration holds no body, so a name inside one is not in one.
+            AstKind::Function(_)
+            | AstKind::ArrowFunctionExpression(_)
+            | AstKind::StaticBlock(_)
+            | AstKind::Program(_) => return false,
+            _ => {}
+        }
+    }
+    false
 }
 
 /// A name a type declares, such as a function type's parameter, which erasing types removes.

@@ -36325,6 +36325,24 @@ export const y = N.b;
 	}
 </script>
 
+=== 384 pattern/ambient-names/Chart.svelte	svelte	runes	runes
+<script lang="ts">
+	// A chart library loaded from a script tag, typed here.
+	declare class Chart {
+		constructor(canvas: HTMLCanvasElement, config: object);
+		destroy(): void;
+	}
+
+	let canvas: HTMLCanvasElement;
+
+	$effect(() => {
+		const chart = new (window as any).Chart(canvas, { type: 'bar' });
+		return () => chart.destroy();
+	});
+</script>
+
+<canvas bind:this={canvas}></canvas>
+
 === 59 pattern/bind-dashed-name.svelte	svelte	runes	rejected
 <script>
 	let a = $state(0);

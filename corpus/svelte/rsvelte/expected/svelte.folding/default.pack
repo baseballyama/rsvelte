@@ -4107,6 +4107,8 @@
 [{"startLine":0,"endLine":27}]
 === 29 pattern/ambient-accessor-initializer.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 30 pattern/ambient-names/Chart.svelte	folding.json
+[{"startLine":0,"endLine":12}]
 === 29 pattern/bind-dashed-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/bind-dollar-store-member-name.svelte	folding.json
