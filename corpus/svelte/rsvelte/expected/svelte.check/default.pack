@@ -7674,6 +7674,22 @@
 	}
 ]
 
+=== 254 pattern/ambient-names/Chart.svelte	json
+[
+	{
+		"code": 1184,
+		"message": "Modifiers cannot appear here.\nIf this is a declare statement, move it into <script context=\"module\">..</script>",
+		"start": {
+			"line": 2,
+			"character": 1
+		},
+		"end": {
+			"line": 2,
+			"character": 8
+		}
+	}
+]
+
 === 3 pattern/bind-dashed-name.svelte	json
 []
 

@@ -60139,6 +60139,14 @@ https://svelte.dev/e/typescript_invalid_feature
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
 
+=== 142 pattern/ambient-names/Chart.svelte	selection.txt
+13:9 13:9-15:0
+15:0 13:9-15:0
+15:8 15:8-15:26 15:0-15:36
+15:19 15:19-15:25 15:8-15:26 15:0-15:36
+15:26 15:8-15:26 15:0-15:36
+15:36 15:0-15:36
+
 === 73 pattern/bind-dashed-name.svelte	error.txt
 `bind:a-b` is not a valid binding
 https://svelte.dev/e/bind_invalid_name
