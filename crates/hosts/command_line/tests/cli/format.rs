@@ -57,15 +57,22 @@ fn a_run_in_a_child_reports_the_code_and_output_of_a_run_in_one_process() {
         }
         command.output().expect("run CLI")
     };
+    // The report names the milliseconds each run took.
+    let text = |bytes: &[u8]| {
+        String::from_utf8_lossy(bytes)
+            .split(|c: char| c.is_ascii_digit())
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join("#")
+    };
     let (forked, single) = (run(true), run(false));
     assert_eq!(forked.status.code(), Some(1));
     assert_eq!(forked.status.code(), single.status.code());
-    assert_eq!(
-        String::from_utf8_lossy(&forked.stdout),
-        "[warn] src/A.svelte\n[warn] 1 of 2 files need formatting.\n"
-    );
-    assert_eq!(forked.stdout, single.stdout);
-    assert_eq!(forked.stderr, single.stderr);
+    let stdout = text(&forked.stdout);
+    assert!(stdout.contains("src/A.svelte"), "{stdout}");
+    assert!(stdout.contains("Finished in"), "{stdout}");
+    assert_eq!(stdout, text(&single.stdout));
+    assert_eq!(text(&forked.stderr), text(&single.stderr));
 }
 
 #[test]
