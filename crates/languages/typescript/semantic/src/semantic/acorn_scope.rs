@@ -1,5 +1,6 @@
 //! The names acorn declares twice where oxc follows TypeScript, which lets a type-only import
-//! share a name with a value and a function have many declarations.
+//! share a name with a value, a function have many declarations, and a namespace merge with a
+//! class or a function.
 
 use oxc_ast::AstKind;
 use oxc_semantic::SymbolFlags;
@@ -18,6 +19,12 @@ enum Binding {
     None,
 }
 
+/// What TypeScript's emit merges an enum or a namespace into instead of declaring it.
+const MERGED_INTO: SymbolFlags = SymbolFlags::Class
+    .union(SymbolFlags::Function)
+    .union(SymbolFlags::Enum)
+    .union(SymbolFlags::ValueModule);
+
 impl Semantic {
     /// acorn's error at the first name it declares twice that oxc lets TypeScript declare
     /// again, for a host whose compiler parses with acorn.
@@ -30,9 +37,9 @@ impl Semantic {
             if declarations.is_empty() {
                 continue;
             }
-            let (mut lexical, mut var) = (false, false);
+            let (mut lexical, mut var, mut value) = (false, false, false);
             for declaration in declarations {
-                let binding = self.binding(declaration.flags, declaration.declaration);
+                let binding = self.binding(declaration.flags, declaration.declaration, value);
                 let twice = match binding {
                     Binding::Lexical => lexical || var,
                     Binding::Var => lexical,
@@ -47,6 +54,8 @@ impl Semantic {
                 }
                 lexical |= binding == Binding::Lexical;
                 var |= binding == Binding::Var;
+                value |= !declaration.flags.contains(SymbolFlags::Ambient)
+                    && declaration.flags.intersects(MERGED_INTO);
             }
         }
         first.map(|(at, name)| {
@@ -80,9 +89,25 @@ impl Semantic {
         })
     }
 
-    fn binding(&self, flags: SymbolFlags, declaration: oxc_semantic::NodeId) -> Binding {
+    /// How acorn binds `declaration`, given whether a value an enum or a namespace merges into
+    /// was declared before it.
+    fn binding(
+        &self,
+        flags: SymbolFlags,
+        declaration: oxc_semantic::NodeId,
+        after_value: bool,
+    ) -> Binding {
         if flags.contains(SymbolFlags::Ambient) {
             Binding::None
+        } else if flags.intersects(SymbolFlags::Enum | SymbolFlags::ValueModule) {
+            // TypeScript's emit declares an enum or a namespace with `var` at the top level and
+            // `let` elsewhere, unless it merges into a value declared before it.
+            let declared_in = self.nodes().get_node(declaration).scope_id();
+            match (self.tree().erases_typescript() && !after_value, declared_in) {
+                (false, _) => Binding::None,
+                (true, scope) if scope == self.scoping().root_scope_id() => Binding::Var,
+                (true, _) => Binding::Lexical,
+            }
         } else if flags.intersects(
             SymbolFlags::BlockScopedVariable
                 | SymbolFlags::Class

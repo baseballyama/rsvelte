@@ -3,7 +3,7 @@
 
 use oxc_ast::ast::{
     AccessorProperty, ArrowFunctionExpression, AwaitExpression, Expression, Function,
-    PropertyDefinition,
+    PropertyDefinition, TSModuleBlock,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::GetSpan;
@@ -25,6 +25,8 @@ enum Context {
 
 struct Awaits {
     context: Context,
+    /// Whether a namespace's body is a function, as in TypeScript's emit acorn reads.
+    lowers_namespaces: bool,
     error: Option<Diagnostic>,
 }
 
@@ -37,6 +39,7 @@ pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), Diagnostic
     let javascript = input.component.javascript;
     let mut walk = Awaits {
         context: Context::Async,
+        lowers_namespaces: javascript.erases_typescript(),
         error: None,
     };
     // The parts do not overlap, so the part that starts first holds the first error.
@@ -100,6 +103,14 @@ impl<'a> Visit<'a> for Awaits {
             Context::Function
         };
         self.within(context, |w| walk::walk_arrow_function_expression(w, it));
+    }
+
+    fn visit_ts_module_block(&mut self, it: &TSModuleBlock<'a>) {
+        if self.lowers_namespaces {
+            self.within(Context::Function, |w| walk::walk_ts_module_block(w, it));
+        } else {
+            walk::walk_ts_module_block(self, it);
+        }
     }
 
     // Acorn reads a field's initializer as the body of a method that is not async.
