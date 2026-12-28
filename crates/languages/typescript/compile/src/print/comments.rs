@@ -49,6 +49,8 @@ pub(super) struct CommentCursor<'a> {
     depth: usize,
     /// The depth of each node that opened `JSDoc` casts, with how many.
     casts: Vec<(usize, usize)>,
+    /// Where each body the printer is in ends, the innermost last.
+    bodies: Vec<u32>,
 }
 
 impl<'a> CommentCursor<'a> {
@@ -76,6 +78,7 @@ impl<'a> CommentCursor<'a> {
             next: 0,
             depth: 0,
             casts: Vec::new(),
+            bodies: Vec::new(),
         }
     }
 
@@ -100,19 +103,13 @@ impl<'a> CommentCursor<'a> {
     fn flush_until(
         &mut self,
         out: &mut CommentWriter<'_, '_>,
-        from: Option<u32>,
         to: u32,
         pad: bool,
         expression: bool,
     ) -> usize {
-        let mut first = true;
         let mut casts = 0;
         while let Some(&comment) = self.comments.get(self.next).filter(|c| c.span.start < to) {
             let ends_line = comment.shape.breaks_line() || self.later_line(comment.span.end, to);
-            if first && from.is_some_and(|from| self.later_line(from, comment.span.start)) {
-                out.newline();
-            }
-            first = false;
             self.write(out, &comment);
             let cast = expression && comment.jsdoc_type;
             if cast {
@@ -134,7 +131,7 @@ impl CommentHook for CommentCursor<'_> {
     fn before(&mut self, out: &mut CommentWriter<'_, '_>, span: Option<Span>, expression: bool) {
         self.depth += 1;
         let casts = span.map_or(0, |span| {
-            self.flush_until(out, None, span.start, true, expression)
+            self.flush_until(out, span.start, true, expression)
         });
         if casts > 0 {
             self.casts.push((self.depth, casts));
@@ -160,6 +157,8 @@ impl CommentHook for CommentCursor<'_> {
             self.next = self.comments.len();
             return;
         };
+        self.leave_bodies(owner.start);
+        self.bodies.push(owner.end);
         let here = self
             .comments
             .get(self.next)
@@ -196,10 +195,22 @@ impl CommentHook for CommentCursor<'_> {
         }
     }
 
+    /// esrap ends a body's last line before the comments that close it, so one on a later line
+    /// follows a blank line there, and only a line break in other lists.
     fn until(&mut self, out: &mut CommentWriter<'_, '_>, from: Option<u32>, to: Option<u32>) {
-        if let Some(to) = to {
-            self.flush_until(out, from, to, false, false);
+        let Some(to) = to else { return };
+        let first = self.comments.get(self.next).filter(|c| c.span.start < to);
+        if let (Some(from), Some(first)) = (from, first)
+            && self.later_line(from, first.span.start)
+        {
+            self.leave_bodies(to);
+            if self.bodies.last() == Some(&to) {
+                out.blank_line();
+            } else {
+                out.newline();
+            }
         }
+        self.flush_until(out, to, false, false);
     }
 
     /// A body can find the comments again, so a cursor past the last keeps statement lines open.
@@ -243,6 +254,13 @@ impl CommentHook for CommentCursor<'_> {
 }
 
 impl CommentCursor<'_> {
+    /// Forgets the bodies that end before `at`, which the printer has left.
+    fn leave_bodies(&mut self, at: u32) {
+        while self.bodies.last().is_some_and(|&end| end < at) {
+            self.bodies.pop();
+        }
+    }
+
     /// Whether `comment` is on the line where an item ended at `end`, and ends by `next`.
     fn trails_at(&self, comment: &Note, end: u32, next: Option<u32>) -> bool {
         next.is_none_or(|next| comment.span.end <= next)

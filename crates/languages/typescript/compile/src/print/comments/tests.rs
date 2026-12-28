@@ -74,3 +74,30 @@ fn a_comment_a_body_finds_again_stays_on_its_statements_line() {
         assert_eq!(print_with(&program, layout), expected, "{source:?}");
     }
 }
+
+/// esrap leaves a blank line before a comment that closes a body.
+#[test]
+fn a_comment_that_closes_a_body_follows_a_blank_line() {
+    let allocator = Allocator::default();
+    for (source, expected) in [
+        (
+            "function f() {\n\ta();\n\t// tail\n}\nlet b;\n",
+            "function f() {\n\ta();\n\n\t// tail\n}\nlet b;\n",
+        ),
+        (
+            "class A {\n\tx = 1;\n\t// tail\n}\n",
+            "class A {\n\tx = 1;\n\n\t// tail\n}\n",
+        ),
+    ] {
+        for unspanned in [false, true] {
+            let mut program = Parser::new(&allocator, source, SourceType::mjs())
+                .parse()
+                .program;
+            if unspanned {
+                program.span = oxc_span::SPAN;
+            }
+            let layout = Layout::Esrap(Directives::new(&allocator, &[]));
+            assert_eq!(print_with(&program, layout), expected, "{source:?}");
+        }
+    }
+}
