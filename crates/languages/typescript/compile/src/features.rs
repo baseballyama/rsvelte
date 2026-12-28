@@ -1,14 +1,14 @@
 //! The TypeScript that has a runtime value, which erasing types cannot compile.
 
 use oxc_ast::ast::{
-    AccessorProperty, Decorator, ExportDeclaration, ExportDefaultDeclaration, Expression,
-    FormalParameter, FormalParameters, MethodDefinition, MethodDefinitionKind, Program, Statement,
+    AccessorProperty, ArrowFunctionExpression, Class, Decorator, ExportDeclaration,
+    ExportDefaultDeclaration, Function, MethodDefinition, MethodDefinitionKind, Program, Statement,
     TSEnumDeclaration, TSExportAssignment, TSExternalModuleDeclaration, TSGlobalDeclaration,
     TSImportEqualsDeclaration, TSModuleBlock, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
-    VariableDeclaration,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
+use oxc_syntax::scope::ScopeFlags;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Feature {
@@ -47,20 +47,21 @@ pub fn first_svelte_runtime_feature_where(
     find(program, Host::Svelte, wanted)
 }
 
-/// A part of a component's template, which Svelte's `remove_typescript_nodes` walks as it walks
-/// the scripts.
+/// A function or a class in a component's template.
+///
+/// Svelte's `remove_typescript_nodes` walks the template as it walks the scripts, and every
+/// feature it refuses is a statement or a class member, so only these can hold one there.
 #[derive(Clone, Copy, Debug)]
-pub enum TemplatePart<'p, 'a> {
-    Expression(&'p Expression<'a>),
-    Declaration(&'p VariableDeclaration<'a>),
-    Pattern(&'p FormalParameter<'a>),
-    Parameters(&'p FormalParameters<'a>),
+pub enum TemplateBody<'p, 'a> {
+    Function(&'p Function<'a>),
+    Arrow(&'p ArrowFunctionExpression<'a>),
+    Class(&'p Class<'a>),
 }
 
-/// [`first_svelte_runtime_feature_where`] in a part of a component's template.
+/// [`first_svelte_runtime_feature_where`] in a function or a class of a component's template.
 #[must_use]
 pub fn first_svelte_template_feature_where(
-    part: TemplatePart<'_, '_>,
+    body: TemplateBody<'_, '_>,
     wanted: fn(Feature) -> bool,
 ) -> Option<(Feature, Span)> {
     let mut finder = Finder {
@@ -69,11 +70,10 @@ pub fn first_svelte_template_feature_where(
         namespaces: 0,
         wanted,
     };
-    match part {
-        TemplatePart::Expression(it) => finder.visit_expression(it),
-        TemplatePart::Declaration(it) => finder.visit_variable_declaration(it),
-        TemplatePart::Pattern(it) => finder.visit_formal_parameter(it),
-        TemplatePart::Parameters(it) => finder.visit_formal_parameters(it),
+    match body {
+        TemplateBody::Function(it) => finder.visit_function(it, ScopeFlags::Function),
+        TemplateBody::Arrow(it) => finder.visit_arrow_function_expression(it),
+        TemplateBody::Class(it) => finder.visit_class(it),
     }
     finder.found
 }

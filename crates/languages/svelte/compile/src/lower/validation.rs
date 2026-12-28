@@ -1,10 +1,11 @@
+use oxc_ast::AstKind;
 use oxc_ast::ast::ClassElement;
 use oxc_semantic::SymbolId;
 use rsvelte_svelte_semantic::warnings::{
     Phase, Raised, Section, dollar_name_errors, rest_prop_member_errors,
 };
 use rsvelte_typescript_compile::features::{
-    Feature, TemplatePart, first_svelte_runtime_feature_where, first_svelte_template_feature_where,
+    Feature, TemplateBody, first_svelte_runtime_feature_where, first_svelte_template_feature_where,
 };
 use rsvelte_typescript_tree::{document_span, node_span};
 use rustc_hash::FxHashSet;
@@ -208,10 +209,10 @@ pub(crate) fn validate_unit(
         custom_element,
         stylesheet_injected,
     } = special_elements::parse_time_checks(input)?;
-    let typescript = unit == Unit::Component && has_typescript_feature(input);
+    let typescript = unit == Unit::Component && has_typescript_feature(input, res);
     // Upstream erases the types right after it parses, before it analyzes.
     if typescript {
-        check_typescript(input, erasure)?;
+        check_typescript(input, res, erasure)?;
     }
     let names = stores::StoreSubscriptions::new(input, res);
     let mut errors = snippet_errors::errors(input, res);
@@ -224,7 +225,7 @@ pub(crate) fn validate_unit(
     const_cycles::check(input, res)?;
     // A refusal waits for the scripts' errors, which the rune checks raise only later.
     let refused = (if typescript {
-        refuse_typescript(input)
+        refuse_typescript(input, res)
     } else {
         Ok(())
     })
@@ -283,8 +284,8 @@ pub(crate) fn mode_independent_errors(
     raised.extend(template_error(input).map(|(at, error)| (raised_in_walk(at), error)));
     CompileErrors {
         raised,
-        after_analysis: (check_typescript(input, erasure))
-            .and_then(|()| refuse_typescript(input))
+        after_analysis: (check_typescript(input, res, erasure))
+            .and_then(|()| refuse_typescript(input, res))
             .err(),
     }
 }
@@ -425,23 +426,27 @@ fn state_invalid_placement<T>(rune: &str, span: Span) -> Result<T, Diagnostic> {
 
 /// Whether the scripts hold any feature [`check_typescript`] or [`refuse_typescript`] looks for,
 /// so that a component without one is walked once instead of once for each.
-pub(super) fn has_typescript_feature(input: &CompileInput<'_>) -> bool {
-    first_typescript_feature(input, |_| |_| true).is_err()
+pub(super) fn has_typescript_feature(input: &CompileInput<'_>, res: &Resolution) -> bool {
+    first_typescript_feature(input, res, |_| |_| true).is_err()
 }
 
 /// Upstream's refusal of a TypeScript feature with a runtime value that `erasure` leaves, which it
 /// raises as it erases the types, before it analyzes.
 pub(super) fn check_typescript(
     input: &CompileInput<'_>,
+    res: &Resolution,
     erasure: Erasure,
 ) -> Result<(), Diagnostic> {
-    first_typescript_feature(input, |of_module| erasure.refused(of_module))
+    first_typescript_feature(input, res, |of_module| erasure.refused(of_module))
 }
 
 /// This port's refusal of a TypeScript feature upstream keeps and prints, which waits for every
 /// error upstream raises.
-pub(super) fn refuse_typescript(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
-    first_typescript_feature(input, |_| port_refuses)
+pub(super) fn refuse_typescript(
+    input: &CompileInput<'_>,
+    res: &Resolution,
+) -> Result<(), Diagnostic> {
+    first_typescript_feature(input, res, |_| port_refuses)
 }
 
 /// What upstream keeps as it is and this compiler does not lower.
@@ -451,6 +456,7 @@ const fn port_refuses(feature: Feature) -> bool {
 
 fn first_typescript_feature(
     input: &CompileInput<'_>,
+    res: &Resolution,
     wanted: impl Fn(bool) -> fn(Feature) -> bool,
 ) -> Result<(), Diagnostic> {
     let javascript = input.component.javascript;
@@ -463,10 +469,11 @@ fn first_typescript_feature(
     programs.sort_by_key(|p| p.map(|(_, p)| p.span.start));
     // The template is TypeScript only in a component whose scripts are.
     let typescript = (programs.iter().flatten()).any(|(_, p)| p.source_type.is_typescript());
+    let scripts = programs.map(|p| p.map(|(_, p)| p.span));
     let in_scripts = (programs.into_iter().flatten()).find_map(|(of_module, program)| {
         first_svelte_runtime_feature_where(program, wanted(of_module))
     });
-    let in_template = || typescript.then(|| first_template_feature(javascript, wanted(false)));
+    let in_template = || typescript.then(|| first_template_feature(&scripts, res, wanted(false)));
     match in_scripts.or_else(|| in_template().flatten()) {
         Some((feature, span)) => Err(typescript_invalid_feature(feature, document_span(span))),
         None => Ok(()),
@@ -474,32 +481,34 @@ fn first_typescript_feature(
 }
 
 /// The first feature `wanted` keeps in the template's code, which upstream walks after the
-/// scripts.
+/// scripts: only its outermost functions and classes can hold one.
 fn first_template_feature(
-    javascript: &rsvelte_typescript_tree::Tree,
+    scripts: &[Option<oxc_span::Span>],
+    res: &Resolution,
     wanted: fn(Feature) -> bool,
 ) -> Option<(Feature, oxc_span::Span)> {
-    let parts = (javascript
-        .expressions()
-        .map(|(_, it)| TemplatePart::Expression(it)))
-    .chain(
-        javascript
-            .declarations()
-            .map(|(_, it)| TemplatePart::Declaration(it)),
-    )
-    .chain(
-        javascript
-            .patterns()
-            .map(|(_, it)| TemplatePart::Pattern(it)),
-    )
-    .chain(
-        javascript
-            .parameters()
-            .map(|(_, it)| TemplatePart::Parameters(it)),
-    );
-    parts
-        .filter_map(|part| first_svelte_template_feature_where(part, wanted))
-        .min_by_key(|(_, span)| span.start)
+    let (scoping, nodes) = (res.scoping(), res.semantic().nodes());
+    let in_scripts =
+        |span: oxc_span::Span| scripts.iter().flatten().any(|s| s.contains_inclusive(span));
+    let mut bodies: Vec<_> = (scoping.scope_descendants_from_root())
+        .filter_map(|scope| match nodes.kind(scoping.get_node_id(scope)) {
+            AstKind::Function(it) => Some((it.span, TemplateBody::Function(it))),
+            AstKind::ArrowFunctionExpression(it) => Some((it.span, TemplateBody::Arrow(it))),
+            AstKind::Class(it) => Some((it.span, TemplateBody::Class(it))),
+            _ => None,
+        })
+        .filter(|(span, _)| !in_scripts(*span))
+        .collect();
+    bodies.sort_unstable_by_key(|(span, _)| span.start);
+    let mut end = 0;
+    let mut outermost = bodies.into_iter().filter(|(span, _)| {
+        let outer = span.start >= end;
+        if outer {
+            end = span.end;
+        }
+        outer
+    });
+    outermost.find_map(|(_, body)| first_svelte_template_feature_where(body, wanted))
 }
 
 /// Upstream's code for a TypeScript feature with a runtime value.
