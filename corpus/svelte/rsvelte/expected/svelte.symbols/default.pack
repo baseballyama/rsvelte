@@ -5755,6 +5755,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 224 pattern/nested-derived-shadows-prop.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":18,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":27}}}]
+=== 112 pattern/nested-if-without-else.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}}]
 === 563 pattern/nested-rules-of-an-element-outside-the-component.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Box","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":52}}},{"name":"span.x","containerName":"Box","range":{"start":{"line":4,"character":5},"end":{"line":4,"character":46}}},{"name":"i.y","containerName":"span.x","range":{"start":{"line":4,"character":21},"end":{"line":4,"character":39}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":71,"character":8}}}]
 === 222 pattern/optional-chain-type-boundary.svelte	symbols.json
