@@ -317,3 +317,43 @@ fn the_semicolon_after_a_declare_function_with_a_body_stays() {
         );
     }
 }
+
+#[test]
+fn the_erasure_refuses_what_a_default_export_holds_as_it_refuses_it_elsewhere() {
+    // ts.compile refuses a parameter property, which it does not lower yet, wherever it stands.
+    for (typescript, feature, at) in [
+        (
+            "export default class C { constructor(public r: number) {} }",
+            Feature::ParameterProperty,
+            "public r: number",
+        ),
+        (
+            "export default class { constructor(private r: number) {} }",
+            Feature::ParameterProperty,
+            "private r: number",
+        ),
+        (
+            "namespace N { export default class C { constructor(public r: number) {} } }",
+            Feature::ParameterProperty,
+            "public r: number",
+        ),
+    ] {
+        assert_eq!(
+            erasure_feature(typescript),
+            Some((feature, at.to_owned())),
+            "{typescript}"
+        );
+    }
+    // It keeps an accessor, here as anywhere.
+    for typescript in [
+        "export default class C { m() {} }",
+        "export default class C { accessor a = 1; }",
+    ] {
+        assert_eq!(erasure_feature(typescript), None, "{typescript}");
+    }
+    // Upstream keeps a default export as it is.
+    assert_eq!(
+        svelte_feature("export default class C { constructor(public r: number) {} }"),
+        None
+    );
+}

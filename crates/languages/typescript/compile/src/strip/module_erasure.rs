@@ -32,6 +32,9 @@ pub struct ModuleErasure<'a> {
     erased: Option<Vec<Span>>,
     /// The spans of what the emit removes that stays in the tree for the lowering.
     left: Vec<Span>,
+    /// Whether the statement list visited next is the module's or a namespace's, where the emit
+    /// removes an import of a module.
+    top: bool,
 }
 
 impl ModuleErasure<'_> {
@@ -68,6 +71,7 @@ impl<'a> ModuleErasure<'a> {
             instantiation,
             erased: None,
             left: Vec::new(),
+            top: false,
         }
     }
 
@@ -79,6 +83,7 @@ impl<'a> ModuleErasure<'a> {
             instantiation,
             erased: Some(Vec::new()),
             left: Vec::new(),
+            top: false,
         }
     }
 
@@ -130,6 +135,7 @@ impl<'a> ModuleErasure<'a> {
 
 impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     fn visit_program(&mut self, it: &mut Program<'a>) {
+        self.top = true;
         walk_mut::walk_program(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }
@@ -158,14 +164,17 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
                 erased.push(span);
             }
         });
+        self.top = true;
         walk_mut::walk_ts_module_block(self, it);
         self.open_prologue(&mut it.directives, &mut it.body);
     }
 
     /// What makes an emitted namespace emitted stays in it, so that the lowering emits it too.
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
+        // Below them the emit keeps an import of a module as it is, which acorn then refuses.
+        let top = std::mem::take(&mut self.top);
         it.retain(|s| {
-            let kept = self.keeps(s);
+            let kept = self.keeps(s) || (!top && imports_module(s));
             self.record(s, kept);
             kept
         });
@@ -179,12 +188,12 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     /// emit keeps an alias of a name there as a `var`, and one of a module as it is, which acorn
     /// then refuses.
     fn visit_statement(&mut self, it: &mut Statement<'a>) {
+        if imports_module(it) {
+            return;
+        }
         if let Statement::TSImportEqualsDeclaration(import) = it
             && !import.import_kind.is_type()
         {
-            if let TSModuleReference::ExternalModuleReference(_) = import.module_reference {
-                return;
-            }
             let b = Builder::new(self.allocator);
             let Statement::TSImportEqualsDeclaration(import) = it.take_in(&b) else {
                 unreachable!("matched as an alias");
@@ -287,4 +296,17 @@ fn is_ambient(statement: &Statement<'_>) -> bool {
         Statement::ExportDeclaration(export) => export.declaration.declare(),
         statement => statement.as_declaration().is_some_and(Declaration::declare),
     }
+}
+
+/// Whether `statement` is `import A = require("a")`, exported or not, of types only or not.
+fn imports_module(statement: &Statement<'_>) -> bool {
+    let declaration = match statement {
+        Statement::ExportDeclaration(export) => Some(&export.declaration),
+        statement => statement.as_declaration(),
+    };
+    matches!(
+        declaration,
+        Some(Declaration::TSImportEqualsDeclaration(import))
+            if matches!(import.module_reference, TSModuleReference::ExternalModuleReference(_))
+    )
 }

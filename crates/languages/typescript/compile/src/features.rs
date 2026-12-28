@@ -149,8 +149,13 @@ impl<'a> Visit<'a> for Finder {
         }
     }
 
-    // Upstream's visitor keeps a default export as it is, without visiting what it holds.
-    fn visit_export_default_declaration(&mut self, _: &ExportDefaultDeclaration<'a>) {}
+    // Upstream's visitor keeps a default export as it is, without visiting what it holds; the
+    // erasure strips a default export's class as it strips any other.
+    fn visit_export_default_declaration(&mut self, it: &ExportDefaultDeclaration<'a>) {
+        if self.host == Host::Erasure {
+            walk::walk_export_default_declaration(self, it);
+        }
+    }
 
     // Svelte's `remove_typescript_nodes` refuses any enum.
     fn visit_ts_enum_declaration(&mut self, it: &TSEnumDeclaration<'a>) {
