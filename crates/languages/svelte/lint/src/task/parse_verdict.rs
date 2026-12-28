@@ -78,12 +78,10 @@ fn tree_rejection<'e>(
     }
     let tree = &component.javascript;
     let programs = grammar::module_first_programs(component);
-    (rsvelte_typescript_tree::typescript_eslint_check(tree, errors, programs))
-        .or_else(|| {
-            let message = "Decorators are not valid here.";
-            grammar::misplaced_parameter_decorator(component).map(|at| (message, at))
-        })
-        .map(|(message, at)| (Cow::Borrowed(message), at))
+    (rsvelte_typescript_tree::typescript_eslint_check(tree, errors, programs)).or_else(|| {
+        let message = "Decorators are not valid here.";
+        grammar::misplaced_parameter_decorator(component).map(|at| (Cow::Borrowed(message), at))
+    })
 }
 
 /// The first, by position, of what tsc's scanner and parser report as they read the scripts and
@@ -289,12 +287,11 @@ fn module_rejection<'a>(context: &'a DocumentContext<'_>) -> Option<(Cow<'a, str
     let errors = match context.get::<ModuleAsTypeScript>() {
         Ok(module) => {
             let tree = &module.tree;
-            let (message, at) = rsvelte_typescript_tree::typescript_eslint_check(
+            return rsvelte_typescript_tree::typescript_eslint_check(
                 tree,
                 tree.unchecked_errors(),
                 [module.root],
-            )?;
-            return Some((Cow::Borrowed(message), at));
+            );
         }
         Err(errors) => errors,
     };

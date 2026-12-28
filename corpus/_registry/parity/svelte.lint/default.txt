@@ -1,4 +1,4 @@
-# svelte.lint/default: 41299 match
+# svelte.lint/default: 41301 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -612,7 +612,6 @@ svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/css/lone-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/declare-function-as-body.svelte.ts	refused
-svelte/rsvelte/pattern/generic-method-declare.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte	js-equivalent

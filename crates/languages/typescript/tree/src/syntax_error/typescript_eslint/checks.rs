@@ -1,6 +1,8 @@
 //! The grammar errors that typescript-eslint throws from its own check of the tree, which tsc
 //! reports from its checker and a host may let pass.
 
+use std::borrow::Cow;
+
 use oxc_ast::ast::{
     AccessorProperty, Function, MethodDefinition, MethodDefinitionKind, PropertyDefinition,
     VariableDeclaration, VariableDeclarationKind, VariableDeclarator,
@@ -34,6 +36,10 @@ pub(crate) const CHECKS: [(u32, &str); 7] = [
     (1267, "Abstract property cannot have an initializer."),
 ];
 
+/// The modifier errors typescript-eslint throws as it converts the tree, in tsc's words and where
+/// oxc labels the modifier: 1024 and 1031.
+const MODIFIER_CHECKS: [u32; 2] = [1024, 1031];
+
 /// What typescript-eslint throws instead of 1249 for a decorator on an accessor without a body.
 const DECORATOR_NOT_VALID: &str = "Decorators are not valid here.";
 
@@ -43,20 +49,30 @@ pub(crate) fn checks(code: u32) -> bool {
 }
 
 /// What typescript-eslint throws for the first such error of `errors` in `programs` of `tree`, and
-/// where: at the node it checks, where oxc points at the `!`, the `*` or the name.
+/// where: at the node it checks, where oxc points at the `!`, the `*` or the name, or at a
+/// modifier.
 pub fn typescript_eslint_check<'e>(
     tree: &Tree,
     errors: impl IntoIterator<Item = &'e SyntaxError>,
     programs: impl IntoIterator<Item = ProgramIdentifier>,
-) -> Option<(&'static str, u32)> {
+) -> Option<(Cow<'static, str>, u32)> {
     let (error, message) = (errors.into_iter())
         .filter_map(|error| {
             let code = error.typescript_code?;
+            if MODIFIER_CHECKS.contains(&code) {
+                return Some((error, error.typescript_eslint_message()?));
+            }
             let (_, message) = CHECKS.iter().find(|(number, _)| *number == code)?;
-            Some((error, *message))
+            Some((error, Cow::Borrowed(*message)))
         })
         .min_by_key(|(error, _)| error.diagnostic.span.start_offset)?;
     let at = error.diagnostic.span.start_offset;
+    if error
+        .typescript_code
+        .is_some_and(|code| MODIFIER_CHECKS.contains(&code))
+    {
+        return Some((message, at));
+    }
     let program = (programs
         .into_iter()
         .map(|program| tree.get_program(program)))
@@ -75,7 +91,7 @@ pub fn typescript_eslint_check<'e>(
     };
     node.visit_program(program);
     let message = if node.accessor {
-        DECORATOR_NOT_VALID
+        Cow::Borrowed(DECORATOR_NOT_VALID)
     } else {
         message
     };

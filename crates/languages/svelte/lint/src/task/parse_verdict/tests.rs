@@ -536,3 +536,32 @@ fn an_optional_chain_after_new_fails_the_parse() {
         );
     }
 }
+
+/// typescript-eslint throws a method's `declare` or `readonly`, which Svelte's parser reads before
+/// type parameters, at the modifier.
+#[test]
+fn a_modifier_svelte_reads_on_a_generic_method_fails_the_parse() {
+    for (member, message) in [
+        (
+            "readonly set m<T>(v: T) {}",
+            "'readonly' modifier can only appear on a property declaration or index signature.",
+        ),
+        (
+            "readonly get m<T>() { return 1; }",
+            "'readonly' modifier can only appear on a property declaration or index signature.",
+        ),
+        (
+            "declare m<T>() {}",
+            "'declare' modifier cannot appear on class elements of this kind.",
+        ),
+    ] {
+        assert_parse_error(
+            &format!(
+                "<script lang=\"ts\">\n\tclass B {{}}\n\texport class C extends B {{\n\
+                 \t\t{member}\n\t}}\n</script>\n"
+            ),
+            &format!("Parsing error: {message}"),
+            (4, 2),
+        );
+    }
+}
