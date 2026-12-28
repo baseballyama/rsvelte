@@ -1,6 +1,6 @@
 // Builds a platform's release programs or addon with profile-guided optimization: an instrumented
-// build runs format, lint and typecheck over the corpus sources in pgo-training.json, and the
-// release build reads the merged profile.
+// build runs format, lint and typecheck over the corpus sources in pgo-training.json, the addon
+// also compile, and the release build reads the merged profile.
 //
 //   node tools/release/pgo.ts <programs|addon> --target <triple>
 //
@@ -153,6 +153,23 @@ function train(directory: string, which: Build, target: string): void {
 	rsvelte(['typecheck'], path.join(directory, 'typecheck'));
 }
 
+function trainCompile(directory: string, target: string): void {
+	const { env } = program('addon', target);
+	const script = path.join(import.meta.dirname, 'compile-training.ts');
+	run(process.execPath, [script, path.join(directory, 'files')], { env });
+}
+
+/** Merges the profiles in `raw` into `profile`, and returns how many blocks they counted. */
+function merge(raw: string, profile: string): number {
+	const sysroot = run('rustc', ['--print', 'sysroot']).trim();
+	const host = /host: (\S+)/.exec(run('rustc', ['-vV']))![1]!;
+	const profdata = path.join(sysroot, 'lib/rustlib', host, 'bin', 'llvm-profdata');
+	const profiles = fs.readdirSync(raw).map((f) => path.join(raw, f));
+	// The type checker can end a content mapper while it writes its profile. The merge skips that one.
+	run(profdata, ['merge', '--failure-mode=all', '-o', profile, ...profiles]);
+	return Number(/Total count: (\d+)/.exec(run(profdata, ['show', profile]))![1]);
+}
+
 function addonFile(target: string): string {
 	if (target.includes('windows')) return 'rsvelte_node.dll';
 	return target.includes('apple') ? 'librsvelte_node.dylib' : 'librsvelte_node.so';
@@ -167,18 +184,17 @@ function buildWithProfile(which: Build, target: string): void {
 	writeTraining(training);
 	cargo(which, target, `-Cprofile-generate=${raw}`);
 	train(training, which, target);
-	fs.rmSync(training, { recursive: true });
-	const sysroot = run('rustc', ['--print', 'sysroot']).trim();
-	const host = /host: (\S+)/.exec(run('rustc', ['-vV']))![1]!;
-	const profdata = path.join(sysroot, 'lib/rustlib', host, 'bin', 'llvm-profdata');
-	const profiles = fs.readdirSync(raw).map((f) => path.join(raw, f));
-	// The type checker can end a content mapper while it writes its profile. The merge skips that one.
-	run(profdata, ['merge', '--failure-mode=all', '-o', profile, ...profiles]);
-	const summary = run(profdata, ['show', profile]);
-	const count = Number(/Total count: (\d+)/.exec(summary)![1]);
+	const count = merge(raw, profile);
 	console.error(`profile: ${count} counted blocks`);
 	if (count < COUNT_FLOOR)
 		throw new Error(`the training ran almost nothing (${count} counted blocks)`);
+	// The programs have no compile command. Compile counts enough blocks to pass the floor alone, so
+	// it runs after that check.
+	if (which === 'addon') {
+		trainCompile(training, target);
+		console.error(`profile with compile: ${merge(raw, profile)} counted blocks`);
+	}
+	fs.rmSync(training, { recursive: true });
 	const output = cargo(
 		which,
 		target,

@@ -83,14 +83,15 @@ the workflow's `npm publish` fails with 403.
 Each platform builds its programs and its addon in two jobs, with `node tools/release/pgo.ts
 <programs|addon> --target <triple>`. The script first builds an instrumented version. That runs
 `rsvelte format` twice (default and other options) and `rsvelte lint` over the corpus sources in
-[`pgo-training.json`](pgo-training.json), and `rsvelte typecheck` over a generated project. Last,
-it merges the profiles and builds again with them. Measure speed on the sources that list leaves
-out. On x86_64 macOS the training runs under Rosetta.
+[`pgo-training.json`](pgo-training.json), and `rsvelte typecheck` over a generated project. The
+addon also compiles the components of those sources (`compile-training.ts`). Last, the script
+merges the profiles and builds again with them. Measure speed on the sources that list leaves out.
+On x86_64 macOS the training runs under Rosetta.
 
 The addon's job also builds the content mapper, which `rsvelte typecheck` starts from the addon's
 directory. The release ships the one from the programs' job.
 
 The second build uses the profile only where it compiles a function exactly as the first did, so
-the two builds differ in `RUSTFLAGS` alone (`pgo.test.ts`). The script fails when the training
-counted almost nothing. It also fails when the second build finds no profile for more than 10,000
+the two builds differ in `RUSTFLAGS` alone (`pgo.test.ts`). The script fails when format, lint
+and typecheck counted almost nothing, or when no component compiles. It also fails when the second build finds no profile for more than 10,000
 functions, which a change to one build's cargo settings causes.

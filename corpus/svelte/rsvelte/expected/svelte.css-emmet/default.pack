@@ -5997,11 +5997,18 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	emmet.txt
 
+=== 0 pattern/module-script-export-of-erased-type.svelte	emmet.txt
+
 === 0 pattern/nested-derived-shadows-prop.svelte	emmet.txt
+
+=== 24 pattern/nested-rules-of-an-element-outside-the-component.svelte	emmet.txt
+43:3 1 0705d053c607d2a3
 
 === 0 pattern/optional-chain-type-boundary.svelte	emmet.txt
 
 === 0 pattern/reactive-new-callee.svelte	emmet.txt
+
+=== 0 pattern/rules-of-an-element-around-a-snippet.svelte	emmet.txt
 
 === 0 pattern/script-directive-escapes.svelte	emmet.txt
 

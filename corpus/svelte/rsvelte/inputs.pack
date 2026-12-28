@@ -49922,6 +49922,12 @@ export const a = [
 	1 .toString(),
 ];
 
+=== 65 pattern/module-parameter-property-duplicate-field.svelte.ts	svelte-module-ts	runes	-
+export class C {
+	constructor(public x: number) {}
+	x: number;
+}
+
 === 31 pattern/module-prologue-script.svelte.js	svelte-module-js	runes	-
 'use strict'
 let a = $state(1)
@@ -49947,6 +49953,12 @@ function local() {
 }
 
 export const kept = /* @__PURE__ */ local();
+
+=== 67 pattern/module-script-export-of-erased-type.svelte	svelte	runes	rejected
+<script module lang="ts">
+	interface Q {}
+	export { Q };
+</script>
 
 === 29 pattern/module-script-is-strict-module-code.svelte.ts	svelte-module-ts	runes	-
 let x: number = 1;
@@ -49996,6 +50008,80 @@ export const x = 1;
 
 <div bind:this={ref}></div>
 
+=== 853 pattern/nested-rules-of-an-element-outside-the-component.svelte	svelte	runes	neutral
+<script>
+	import Box from './Box.svelte';
+</script>
+
+<Box><span class="x"><i class="y">a</i></span></Box>
+
+<style>
+	:global(.box) {
+		& > .x {
+			color: red;
+		}
+		& + .x {
+			color: red;
+		}
+		& ~ .x {
+			color: red;
+		}
+		&:hover > .x > .y {
+			color: red;
+		}
+		:is(&) > .x {
+			color: red;
+		}
+		:where(&, .absent) + .x {
+			color: red;
+		}
+		:is(:global(.theme)) > .x {
+			color: red;
+		}
+		& & > .x {
+			color: red;
+		}
+		:global(.theme) & > .x {
+			color: red;
+		}
+		& > .absent {
+			color: red;
+		}
+		&:hover {
+			& > .x {
+				color: red;
+			}
+		}
+		@media print {
+			& > .x {
+				color: red;
+			}
+		}
+	}
+	:global(.box),
+	.absent {
+		& > .x {
+			color: red;
+		}
+		& .x {
+			color: red;
+		}
+	}
+	:is(:global(.box)) {
+		& > .x {
+			color: red;
+		}
+	}
+	.absent {
+		& > .x {
+			color: red;
+		}
+		:global(.theme) + .x {
+			color: red;
+		}
+	}
+</style>
+
 === 277 pattern/optional-chain-type-boundary.svelte	svelte	runes	runes
 <script lang="ts">
 	interface Selection {
@@ -50034,6 +50120,35 @@ export function pin(then) {
 		(...args) => then(...args)
 	);
 }
+
+=== 375 pattern/rules-of-an-element-around-a-snippet.svelte	svelte	runes	neutral
+{#snippet item()}
+	<span class="x">a</span>
+{/snippet}
+
+<div class="list">{@render item()}</div>
+<p class="local">a</p>
+<span class="y">b</span>
+
+<style>
+	:global(.box) + .x {
+		color: red;
+	}
+	:global(.box) {
+		& ~ .x {
+			color: red;
+		}
+		& + .y {
+			color: red;
+		}
+	}
+	:global(.theme).local + .y {
+		color: red;
+	}
+	:global(.theme).list > .x {
+		color: red;
+	}
+</style>
 
 === 173 pattern/script-directive-escapes.svelte	svelte	runes	runes
 <script module>

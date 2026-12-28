@@ -216,3 +216,26 @@ fn a_typescript_module_keeps_what_its_emit_keeps_past_a_modifier_error() {
         assert!(compiled.contains(kept), "{source:?}: {compiled}");
     }
 }
+
+#[test]
+fn a_parameter_property_declares_its_field_before_the_class_members() {
+    // TypeScript 6.0.3's emit writes `x;` first, then svelte 5.63.0's `compileModule` reads it.
+    let duplicate = Some((
+        "duplicate_class_field".to_owned(),
+        "`x` has already been declared".to_owned(),
+    ));
+    for source in [
+        "export class C { constructor(public x: number) {} x: number; }",
+        "export class C { x: number; constructor(public x: number) {} }",
+        "export class C { constructor(readonly x: number) {} x() {} }",
+        "export class C { get x() { return 1; } constructor(private x: number) {} }",
+    ] {
+        assert_eq!(first_error(source), duplicate, "{source:?}");
+    }
+    for source in [
+        "export class C { a = 1; constructor(public x: number) {} b; }",
+        "export class C { constructor(x: number) {} x: number; }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+    }
+}

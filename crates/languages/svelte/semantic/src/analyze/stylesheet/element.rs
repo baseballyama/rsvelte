@@ -1,7 +1,7 @@
 use rsvelte_stylesheet_semantic::matcher::{self, Element, Match};
 use rsvelte_stylesheet_syntax::syntax_tree::{RuleIdentifier, RuleKind};
 
-use super::El;
+use super::{El, is_dom};
 use crate::compiler_syntax_tree::{self, AttributeValue, NodeKind};
 
 impl El<'_> {
@@ -96,7 +96,14 @@ impl Element for El<'_> {
         self.sheet.text(span, source)
     }
 
-    fn nesting(&self, rule: RuleIdentifier) -> Match {
+    fn rule_reaches_outside(&self, rule: RuleIdentifier) -> bool {
+        self.facts.outside[rule]
+    }
+
+    fn nesting(&self, rule: RuleIdentifier) -> bool {
+        if self.facts.outside[rule] {
+            return true;
+        }
         let key = (rule, self.identifier);
         if let Some(matched) = self.nesting.borrow().get(&key).copied() {
             return matched;
@@ -105,20 +112,9 @@ impl Element for El<'_> {
         let RuleKind::Style { selectors, .. } = &rule.kind else {
             unreachable!("only style rules are indexed")
         };
-        let matched = if selectors.iter().all(|s| {
-            s.parts
-                .iter()
-                .all(|p| matcher::is_global(self.source_text, p))
-        }) {
-            Match::Maybe
-        } else if selectors
+        let matched = selectors
             .iter()
-            .any(|s| matcher::matches(self.source_text, s, *self))
-        {
-            Match::Yes
-        } else {
-            Match::No
-        };
+            .any(|s| matcher::matches(self.source_text, s, *self));
         self.nesting.borrow_mut().insert(key, matched);
         matched
     }
@@ -215,12 +211,15 @@ impl Element for El<'_> {
 
     /// Blocks are transparent for CSS: the parent is the enclosing element.
     fn parent(&self) -> Option<Self> {
-        self.facts.topology().links[self.identifier]
-            .parent
-            .map(|identifier| Self {
-                identifier,
-                ..*self
-            })
+        let tree = self.compiler_syntax_tree;
+        std::iter::successors(tree.node(self.identifier).parent, |&at| {
+            tree.node(at).parent
+        })
+        .find(|&at| matches!(&tree.node(at).kind, NodeKind::Element(el) if is_dom(el)))
+        .map(|identifier| Self {
+            identifier,
+            ..*self
+        })
     }
 
     fn parents(&self) -> impl Iterator<Item = Self> {

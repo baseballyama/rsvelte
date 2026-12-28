@@ -5751,12 +5751,18 @@
 [{"startLine":1,"endLine":6},{"startLine":0,"endLine":7}]
 === 2 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	folding.json
 []
+=== 29 pattern/module-script-export-of-erased-type.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 30 pattern/nested-derived-shadows-prop.svelte	folding.json
 [{"startLine":0,"endLine":17}]
+=== 58 pattern/nested-rules-of-an-element-outside-the-component.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":6,"endLine":70}]
 === 30 pattern/optional-chain-type-boundary.svelte	folding.json
 [{"startLine":0,"endLine":10}]
 === 29 pattern/reactive-new-callee.svelte	folding.json
 [{"startLine":0,"endLine":9}]
+=== 30 pattern/rules-of-an-element-around-a-snippet.svelte	folding.json
+[{"startLine":8,"endLine":25}]
 === 58 pattern/script-directive-escapes.svelte	folding.json
 [{"startLine":0,"endLine":4},{"startLine":7,"endLine":12}]
 === 29 pattern/script-top-level-return-ts.svelte	folding.json

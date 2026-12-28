@@ -1,4 +1,4 @@
-# svelte.selection/default: 34716 match
+# svelte.selection/default: 34718 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	unexpected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	unexpected
@@ -1344,6 +1344,7 @@ svelte/rsvelte/pattern/issues/async-derived-ignore-comment-continuation-indent.s
 svelte/rsvelte/pattern/issues/class-member-modifier-field-set.svelte	unexpected
 svelte/rsvelte/pattern/issues/script-data-lang-ts-strips.svelte	refused
 svelte/rsvelte/pattern/issues/type-import-value-redeclaration.svelte	unexpected
+svelte/rsvelte/pattern/module-script-export-of-erased-type.svelte	unexpected
 svelte/rsvelte/pattern/select-dynamic-multiple-size-binding.svelte	unexpected
 svelte/svelte-eslint-parser/tests/fixtures/integrations/type-info-tests/$derived2-input.svelte	unexpected
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/docs/template-syntax/04-comments/02-input.svelte	unexpected
