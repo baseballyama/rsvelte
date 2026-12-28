@@ -2,9 +2,10 @@
 
 use oxc_ast::ast::{
     AccessorProperty, ArrowFunctionExpression, Class, Decorator, ExportDeclaration,
-    ExportDefaultDeclaration, Function, MethodDefinition, MethodDefinitionKind, Program, Statement,
-    TSEnumDeclaration, TSExportAssignment, TSExternalModuleDeclaration, TSGlobalDeclaration,
-    TSImportEqualsDeclaration, TSModuleBlock, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    ExportDefaultDeclaration, FormalParameter, Function, MethodDefinition, MethodDefinitionKind,
+    Program, Statement, TSEnumDeclaration, TSExportAssignment, TSExternalModuleDeclaration,
+    TSGlobalDeclaration, TSImportEqualsDeclaration, TSModuleBlock, TSNamespaceDeclaration,
+    TSNamespaceDeclarationBody,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
@@ -216,10 +217,14 @@ impl<'a> Visit<'a> for Finder {
     fn visit_method_definition(&mut self, it: &MethodDefinition<'a>) {
         let constructor = it.kind == MethodDefinitionKind::Constructor
             || (self.host == Host::Erasure && crate::strip::constructor::read_as_constructor(it));
-        if constructor
-            && let Some(parameter) =
-                (it.value.params.items.iter()).find(|p| p.readonly || p.accessibility.is_some())
-        {
+        // Svelte refuses only `readonly` and an accessibility, and strips `override`; the erasure
+        // would drop the property that any of them declares.
+        let host = self.host;
+        let property = |p: &&FormalParameter<'_>| match host {
+            Host::Svelte => p.readonly || p.accessibility.is_some(),
+            Host::Erasure | Host::Printer => p.has_modifier(),
+        };
+        if constructor && let Some(parameter) = (it.value.params.items.iter()).find(property) {
             self.found(Feature::ParameterProperty, parameter.span);
         }
         walk::walk_method_definition(self, it);
