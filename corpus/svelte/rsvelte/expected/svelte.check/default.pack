@@ -7811,6 +7811,58 @@
 === 3 pattern/css/value-ends-outside-strings-and-urls.svelte	json
 []
 
+=== 948 pattern/declare-function-as-body.svelte	json
+[
+	{
+		"code": 1184,
+		"message": "Modifiers cannot appear here.\nIf this is a declare statement, move it into <script context=\"module\">..</script>",
+		"start": {
+			"line": 2,
+			"character": 8
+		},
+		"end": {
+			"line": 2,
+			"character": 15
+		}
+	},
+	{
+		"code": 1184,
+		"message": "Modifiers cannot appear here.\nIf this is a declare statement, move it into <script context=\"module\">..</script>",
+		"start": {
+			"line": 3,
+			"character": 6
+		},
+		"end": {
+			"line": 3,
+			"character": 13
+		}
+	},
+	{
+		"code": 1184,
+		"message": "Modifiers cannot appear here.\nIf this is a declare statement, move it into <script context=\"module\">..</script>",
+		"start": {
+			"line": 4,
+			"character": 15
+		},
+		"end": {
+			"line": 4,
+			"character": 22
+		}
+	},
+	{
+		"code": 1221,
+		"message": "Generators are not allowed in an ambient context.",
+		"start": {
+			"line": 4,
+			"character": 31
+		},
+		"end": {
+			"line": 4,
+			"character": 32
+		}
+	}
+]
+
 === 628 pattern/declared-legacy-props.svelte	json
 [
 	{

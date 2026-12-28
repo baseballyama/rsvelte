@@ -55,6 +55,17 @@ fn a_function_declared_as_a_statement_body_stops_acorn_in_module_code() {
 }
 
 #[test]
+fn a_declared_function_as_a_body_is_read() {
+    for text in [
+        "if (1) declare function f();",
+        "if (1) ; else declare function f();",
+        "label: declare function f();",
+    ] {
+        assert_eq!(acorn_stops_at(text, SourceType::ts()), None, "{text:?}");
+    }
+}
+
+#[test]
 fn a_function_declared_in_a_block_is_read() {
     for text in ["if (true) { function g() {} }", "lbl: { function g() {} }"] {
         assert_eq!(acorn_stops_at(text, SourceType::mjs()), None, "{text:?}");

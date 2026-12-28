@@ -58523,6 +58523,50 @@ import * as $ from 'svelte/internal/server';
 export default function Value_ends_outside_strings_and_urls($$renderer) {
 	$$renderer.push(`<p class="a svelte-12z6sm3">x</p>`);
 }
+=== 189 pattern/declare-function-as-body.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Declare_function_as_body($$renderer) {
+	let n = 0;
+
+	if (n) ; else ;
+
+	while (n < 0) ;
+
+	$$renderer.push(`<p>0</p>`);
+}
+=== 703 pattern/declare-function-as-body.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 44
+		},
+		"end": {
+			"line": 3,
+			"column": 6,
+			"character": 45
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 117
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 118
+		}
+	}
+]
+
 === 252 pattern/declared-legacy-props.svelte	error.json
 {
 	"code": "legacy_props_invalid",
