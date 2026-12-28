@@ -202,8 +202,10 @@ impl CommentHook for CommentCursor<'_> {
         }
     }
 
+    /// A body can find the comments again, so a cursor past the last keeps statement lines open.
     fn next_comment(&self) -> Option<u32> {
-        self.comments.get(self.next).map(|c| c.span.start)
+        let start = self.comments.get(self.next).map(|c| c.span.start);
+        Some(start.unwrap_or(u32::MAX))
     }
 
     /// esrap breaks a list over lines when a comment in it writes a line break: a line comment, a

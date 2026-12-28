@@ -50,3 +50,27 @@ fn list_items_and_class_members_keep_their_comments() {
         "f(a,b/*last*/);let[c,/*hole*/,d]=e;"
     );
 }
+
+/// In a program without a position, a comment a body finds again ends its statement's line.
+#[test]
+fn a_comment_a_body_finds_again_stays_on_its_statements_line() {
+    let allocator = Allocator::default();
+    for (source, expected) in [
+        (
+            "f(() => {\n\treturn 1;\n}); // t\nlet e = 1;\n",
+            "f(() => {\n\treturn 1;\n}); // t\nlet e = 1;\n",
+        ),
+        (
+            "if (a) {\n\tb();\n} // t\nlet c;\n",
+            "if (a) {\n\tb();\n} // t\nlet c;\n",
+        ),
+        ("f(1); // t\nlet e = 1;\n", "f(1);\nlet e = 1;\n"),
+    ] {
+        let mut program = Parser::new(&allocator, source, SourceType::mjs())
+            .parse()
+            .program;
+        program.span = oxc_span::SPAN;
+        let layout = Layout::Esrap(Directives::new(&allocator, &[]));
+        assert_eq!(print_with(&program, layout), expected, "{source:?}");
+    }
+}
