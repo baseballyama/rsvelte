@@ -99,7 +99,8 @@ impl<'a> Lowering<'a> {
     }
 
     /// An object pattern with a rest, read in one destructuring so that the rest leaves out each
-    /// key once: `({ a: _b, ...N.r } = o)`, then each property's own pattern from its name.
+    /// key once: `({ a: _b, ..._c } = o)`, then each property's own pattern from its name and the
+    /// rest last.
     fn flatten_with_rest(
         &mut self,
         properties: oxc_allocator::ArenaVec<'a, BindingProperty<'a>>,
@@ -108,6 +109,7 @@ impl<'a> Lowering<'a> {
         parameter: &'a str,
         out: &mut Flattened<'a>,
     ) {
+        let rest_argument = rest.unbox().argument;
         let mut targets = Vec::new();
         let mut held = Vec::new();
         for property in properties {
@@ -125,12 +127,10 @@ impl<'a> Lowering<'a> {
             );
             held.push((property.value, name));
         }
-        let rest = match rest.unbox().argument {
-            BindingPattern::BindingIdentifier(id) => self.b.member(self.b.id(parameter), &id.name),
-            _ => unreachable!("an object's rest binds a name"),
-        };
+        let rest_name = self.temporary(out);
         let rest =
-            AssignmentTarget::from(SimpleAssignmentTarget::from(rest.into_member_expression()));
+            SimpleAssignmentTarget::new_assignment_target_identifier(SPAN, rest_name, &self.b);
+        let rest = AssignmentTarget::from(rest);
         let rest = ArenaBox::new_in(AssignmentTargetRest::new(SPAN, rest, &self.b), &self.b);
         let pattern = AssignmentTarget::new_object_assignment_target(
             SPAN,
@@ -143,6 +143,8 @@ impl<'a> Lowering<'a> {
         for (pattern, name) in held {
             self.flatten(pattern, self.b.id(name), parameter, out);
         }
+        // Assigned last, as TypeScript assigns what its `__rest` returns.
+        self.flatten(rest_argument, self.b.id(rest_name), parameter, out);
     }
 
     /// What `object[key]` reads, as `object.key` where the key is a name; a computed key that
@@ -176,15 +178,16 @@ impl<'a> Lowering<'a> {
         reads: usize,
         out: &mut Flattened<'a>,
     ) -> Source<'a> {
+        if reads == 0 {
+            // Nothing reads it, but TypeScript still assigns it to a new name.
+            let name = self.temporary(out);
+            out.assignments.push(self.b.assign_name(name, value));
+            return Source::Once(None);
+        }
         if let Expression::Identifier(name) = &value {
             return Source::Name(self.b.str(&name.name));
         }
         match reads {
-            // Nothing reads it, but it still runs.
-            0 => {
-                out.assignments.push(value);
-                Source::Once(None)
-            }
             1 => Source::Once(Some(value)),
             _ => Source::Name(self.hold(value, out)),
         }

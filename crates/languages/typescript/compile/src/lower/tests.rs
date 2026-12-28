@@ -475,8 +475,13 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
         // where TypeScript calls its `__rest` helper last.
         (
             "namespace N { export const { k: [m, ...n], ...x } = o; }",
-            "\"use strict\"; var N; (function (N) { var _a; ({ k: _a, ...N.x } = o), N.m = _a[0], \
-                N.n = _a.slice(1); })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a, _b; ({ k: _a, ..._b } = o), N.m = \
+                _a[0], N.n = _a.slice(1), N.x = _b; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const [] = o, {} = f(); }",
+            "\"use strict\"; var N; (function (N) { var _a, _b; _a = o, _b = f(); })(N || (N = \
+                {}));",
         ),
     ]);
 }
