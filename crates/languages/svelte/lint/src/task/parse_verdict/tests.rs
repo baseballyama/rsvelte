@@ -411,6 +411,17 @@ fn a_legacy_octal_before_a_parser_error_fails_the_parse_first() {
     }
 }
 
+/// typescript-eslint checks the tree after tsc's parse, so a legacy octal wins over its check
+/// wherever it is.
+#[test]
+fn a_legacy_octal_after_a_check_of_the_tree_fails_the_parse_first() {
+    assert_parse_error(
+        "<script lang=\"ts\">\nlet d: any;\nclass C { @d m(): void; m() {} }\nlet y = 08;\n</script>\n",
+        "Parsing error: Decimals with leading zeros are not allowed.",
+        (4, 8),
+    );
+}
+
 /// typescript-eslint 8.73.0 throws on a decorator of a method without a body, which tsc's checker
 /// reports and Svelte's parser lets pass, at the decorator.
 #[test]

@@ -255,6 +255,10 @@ fn adds_code(component: &Component) -> bool {
 
 /// What typescript-eslint throws from its check of the scripts read as TypeScript.
 fn grammar_verdict<'a>(component: &Component) -> TypescriptEslint<'a> {
+    // tsc's scanner rejects as it parses, before typescript-eslint checks the tree.
+    if let Some((message, at)) = grammar::scanner_rejection(component) {
+        return TypescriptEslint::Throws(Cow::Owned(message), at);
+    }
     let errors =
         (component.script_typescript_errors.iter()).chain(component.javascript.unchecked_errors());
     tree_rejection(component, errors).map_or(TypescriptEslint::Parses, |(message, at)| {
