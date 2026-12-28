@@ -2,8 +2,9 @@
 //! for the compiler to raise.
 
 use oxc_ast::ast::{
-    AccessorProperty, ArrowFunctionExpression, AwaitExpression, Expression, Function,
-    PropertyDefinition, TSModuleBlock,
+    AccessorProperty, ArrowFunctionExpression, AwaitExpression, Expression, ForOfStatement,
+    Function, PropertyDefinition, TSEnumBody, TSModuleBlock, VariableDeclaration,
+    VariableDeclarationKind,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::GetSpan;
@@ -25,8 +26,9 @@ enum Context {
 
 struct Awaits {
     context: Context,
-    /// Whether a namespace's body is a function, as in TypeScript's emit acorn reads.
-    lowers_namespaces: bool,
+    /// Whether an enum's or a namespace's body is a function, as in TypeScript's emit acorn
+    /// reads.
+    lowers: bool,
     error: Option<Diagnostic>,
 }
 
@@ -39,7 +41,7 @@ pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), Diagnostic
     let javascript = input.component.javascript;
     let mut walk = Awaits {
         context: Context::Async,
-        lowers_namespaces: javascript.erases_typescript(),
+        lowers: javascript.erases_typescript(),
         error: None,
     };
     // The parts do not overlap, so the part that starts first holds the first error.
@@ -73,6 +75,16 @@ pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), Diagnostic
 }
 
 impl Awaits {
+    fn raise(&mut self, message: &str, at: u32) {
+        if self.error.is_none() {
+            self.error = Some(crate::lower::error(
+                "js_parse_error",
+                message,
+                Span::new(at, at),
+            ));
+        }
+    }
+
     fn within(&mut self, context: Context, visit: impl FnOnce(&mut Self)) {
         let outer = std::mem::replace(&mut self.context, context);
         visit(self);
@@ -106,11 +118,39 @@ impl<'a> Visit<'a> for Awaits {
     }
 
     fn visit_ts_module_block(&mut self, it: &TSModuleBlock<'a>) {
-        if self.lowers_namespaces {
-            self.within(Context::Function, |w| walk::walk_ts_module_block(w, it));
+        let context = if self.lowers {
+            Context::Function
         } else {
-            walk::walk_ts_module_block(self, it);
+            self.context
+        };
+        self.within(context, |w| walk::walk_ts_module_block(w, it));
+    }
+
+    fn visit_ts_enum_body(&mut self, it: &TSEnumBody<'a>) {
+        let context = if self.lowers {
+            Context::Function
+        } else {
+            self.context
+        };
+        self.within(context, |w| walk::walk_ts_enum_body(w, it));
+    }
+
+    fn visit_for_of_statement(&mut self, it: &ForOfStatement<'a>) {
+        // The loop is the nearest place the tree knows for the `await` acorn stops at.
+        if it.r#await && self.context == Context::Function {
+            self.raise("Unexpected token", it.span.start);
         }
+        walk::walk_for_of_statement(self, it);
+    }
+
+    fn visit_variable_declaration(&mut self, it: &VariableDeclaration<'a>) {
+        if it.kind == VariableDeclarationKind::AwaitUsing && self.context == Context::Function {
+            self.raise(
+                "Cannot use keyword 'await' outside an async function",
+                it.span.start,
+            );
+        }
+        walk::walk_variable_declaration(self, it);
     }
 
     // Acorn reads a field's initializer as the body of a method that is not async.
@@ -135,13 +175,9 @@ impl<'a> Visit<'a> for Awaits {
         if self.context != Context::Function {
             return walk::walk_await_expression(self, it);
         }
-        if self.error.is_none() {
-            let at = it.span.start;
-            self.error = Some(crate::lower::error(
-                "js_parse_error",
-                "Cannot use keyword 'await' outside an async function",
-                Span::new(at, at),
-            ));
-        }
+        self.raise(
+            "Cannot use keyword 'await' outside an async function",
+            it.span.start,
+        );
     }
 }

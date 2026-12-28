@@ -90,6 +90,8 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace N { export const f = async () => await 1; }",
         "namespace N { export async function f() { await 1; } }",
         "const a = await 1;\nnamespace N { export const b = 1; }",
+        "declare const y: any;\nnamespace N { export const f = async () => { for await (const x of y) {} }; }",
+        "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -221,6 +223,26 @@ fn a_lowered_namespace_reports_what_acorn_raises_in_its_emit() {
         (
             "import N from 'x'; namespace N { export const a = 1; }",
             "Identifier 'N' has already been declared",
+        ),
+        (
+            "declare const y: any;\nnamespace N { for await (const x of y) {} }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { L: for await (const x of y) {} }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { if (y) { for await (const x of y) {} } }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { await using x = y; }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "enum E { A = await 1 }",
+            "Cannot use keyword 'await' outside an async function",
         ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
