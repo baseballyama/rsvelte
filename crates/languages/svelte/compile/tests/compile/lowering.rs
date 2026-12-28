@@ -305,3 +305,24 @@ fn a_name_an_ambient_declaration_declares_is_free_for_the_component() {
     let code = compiled("const A = 1;");
     assert!(code.contains("function A_1($$anchor"), "{code}");
 }
+
+#[test]
+fn a_name_an_ambient_declaration_declares_and_the_code_reads_is_a_global() {
+    let options = rsvelte_svelte_compile::CompileOptions {
+        filename: "A.svelte".to_owned(),
+        ..rsvelte_svelte_compile::CompileOptions::default()
+    };
+    for (script, markup) in [
+        ("declare const A: number;", "<p>{A}</p>"),
+        ("declare const A: number; console.log(A);", ""),
+        ("declare function A(): void; A();", ""),
+        ("declare class A {} new A();", ""),
+        ("declare const A: number; const B = A;", "<p>{B}</p>"),
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>{markup}");
+        let code = (rsvelte_svelte_compile::compile(&source, &options).expect("compiles"))
+            .js
+            .code;
+        assert!(code.contains("function A_1($$anchor"), "{script}\n{code}");
+    }
+}

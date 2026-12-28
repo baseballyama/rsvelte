@@ -1,5 +1,5 @@
 use oxc_ast::AstKind;
-use oxc_semantic::SymbolId;
+use oxc_semantic::{ReferenceId, SymbolId};
 use oxc_syntax::symbol::SymbolFlags;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -98,25 +98,27 @@ pub(super) fn prepare<'c, 'o>(
 /// The names the source declares or reads, which a generated name avoids.
 pub(super) fn names(res: &Resolution) -> names::Names<'_> {
     let scoping = res.scoping();
-    // Upstream erases types before it builds scopes, so a type's name is free.
-    let declared = scoping
-        .symbol_ids()
-        .filter(|&s| {
+    let reads_value = |references: &[ReferenceId]| {
+        (references.iter()).any(|&r| scoping.get_reference(r).flags().is_value())
+    };
+    let values = || {
+        scoping.symbol_ids().filter(|&s| {
             let flags = scoping.symbol_flags(s);
             flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
-                && !declared_in_type(res, s)
-                && !ambient(res, s)
         })
+    };
+    // Upstream erases types before it builds scopes, so a type's name is free.
+    let declared = values()
+        .filter(|&s| !declared_in_type(res, s) && !ambient(res, s))
         .map(|s| scoping.symbol_name(s));
-    let referenced = scoping
-        .root_unresolved_references()
-        .iter()
-        .filter(|(_, references)| {
-            references
-                .iter()
-                .any(|&r| scoping.get_reference(r).flags().is_value())
-        })
-        .map(|(name, _)| name.as_str());
+    // With its ambient declaration erased, a name the code reads is a global to upstream.
+    let ambient_reads = values()
+        .filter(|&s| ambient(res, s) && reads_value(scoping.get_resolved_reference_ids(s)))
+        .map(|s| scoping.symbol_name(s));
+    let referenced = (scoping.root_unresolved_references().iter())
+        .filter(|(_, references)| reads_value(references))
+        .map(|(name, _)| name.as_str())
+        .chain(ambient_reads);
     names::Names::new(declared, referenced)
 }
 
