@@ -182,7 +182,7 @@ impl Semantic {
     /// How acorn binds `declaration`, given whether a value an enum or a namespace merges into
     /// was declared before it.
     fn binding(&self, flags: SymbolFlags, declaration: NodeId, after_value: bool) -> Binding {
-        if flags.contains(SymbolFlags::Ambient) {
+        if flags.contains(SymbolFlags::Ambient) || self.namespace_export(declaration) {
             Binding::None
         } else if flags.intersects(SymbolFlags::Enum | SymbolFlags::ValueModule) {
             // TypeScript's emit declares an enum or a namespace with `var` at the top level and
@@ -248,6 +248,33 @@ fn instantiates(statements: &[Statement<'_>]) -> bool {
             _ => false,
         }
     })
+}
+
+impl Semantic {
+    /// Whether `declaration` declares a variable a namespace exports by its name, which
+    /// TypeScript's emit, that acorn reads in place of the module, assigns to the namespace instead
+    /// of declaring; a destructured one keeps its binding in rsvelte's emit.
+    fn namespace_export(&self, declaration: NodeId) -> bool {
+        if !self.tree().erases_typescript() {
+            return false;
+        }
+        let nodes = self.nodes();
+        let AstKind::VariableDeclarator(declarator) = nodes.kind(declaration) else {
+            return false;
+        };
+        if !declarator.id.is_binding_identifier() {
+            return false;
+        }
+        let mut parents = nodes.ancestor_kinds(declaration);
+        matches!(
+            (parents.next(), parents.next(), parents.next()),
+            (
+                Some(AstKind::VariableDeclaration(_)),
+                Some(AstKind::ExportDeclaration(_)),
+                Some(AstKind::TSModuleBlock(_))
+            )
+        )
+    }
 }
 
 #[cfg(test)]

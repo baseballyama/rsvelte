@@ -434,3 +434,51 @@ fn lint_reads_the_scripts_of_a_component_as_svelte_does() {
         assert!(report.contains(position), "{position}: {report}");
     }
 }
+
+/// The child that frees a run's memory sometimes first runs after the run has exited; it must
+/// still end instead of keeping the memory. Without that, about 1 run in 400 left a child on a
+/// 16-core Linux machine, so this many runs miss it about once in 2,500 times.
+#[cfg(target_os = "linux")]
+#[test]
+fn the_child_that_frees_a_runs_memory_ends_when_it_runs_late() {
+    let program = rsvelte_kernel::source::paths::canonicalize(env!("CARGO_BIN_EXE_rsvelte"))
+        .expect("the program");
+    for _ in 0..3_000 {
+        let status = std::process::Command::new(&program)
+            .arg("--version")
+            .stdout(std::process::Stdio::null())
+            .status()
+            .expect("run the program");
+        assert!(status.success());
+    }
+    // A child of a run of another test may be between its parent's death and its own.
+    let left = || -> std::collections::BTreeSet<u32> {
+        let mut left = std::collections::BTreeSet::new();
+        for entry in std::fs::read_dir("/proc").expect("/proc") {
+            let path = entry.expect("an entry of /proc").path();
+            let Some(pid) = path.file_name().and_then(|n| n.to_str()?.parse().ok()) else {
+                continue;
+            };
+            let Ok(stat) = std::fs::read_to_string(path.join("stat")) else {
+                continue;
+            };
+            let parent = stat
+                .rsplit(')')
+                .next()
+                .and_then(|s| s.split_whitespace().nth(1));
+            let mine = parent.is_some_and(|p| p == std::process::id().to_string());
+            if !mine && std::fs::read_link(path.join("exe")).is_ok_and(|exe| exe == program) {
+                left.insert(pid);
+            }
+        }
+        left
+    };
+    let first = left();
+    std::thread::sleep(std::time::Duration::from_secs(1));
+    let stayed: Vec<u32> = left().intersection(&first).copied().collect();
+    assert_eq!(
+        stayed,
+        Vec::<u32>::new(),
+        "processes of {program:?} that outlived their runs"
+    );
+}
