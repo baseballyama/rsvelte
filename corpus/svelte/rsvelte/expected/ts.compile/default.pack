@@ -535,6 +535,27 @@ export var Shapes;
     Shapes.square = 4;
 })(Shapes || (Shapes = {}));
 
+=== 448 pattern/module-namespace-default-class.svelte.ts	js
+export var Shapes;
+(function (Shapes) {
+    class Circle {
+        radius;
+        constructor(radius) {
+            this.radius = radius;
+        }
+    }
+    Shapes.Circle = Circle;
+    Shapes.unit = new Circle(1);
+})(Shapes || (Shapes = {}));
+var Anonymous;
+(function (Anonymous) {
+    class default_1 {
+        name = 'anonymous';
+    }
+    Anonymous.default_1 = default_1;
+})(Anonymous || (Anonymous = {}));
+export const anonymous = Anonymous;
+
 === 570 pattern/module-nested-namespaces.svelte.ts	js
 export function create(count) {
     let Counter;

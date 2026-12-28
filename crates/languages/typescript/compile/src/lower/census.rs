@@ -1,12 +1,14 @@
 //! What the lowering reads from the whole file before it rewrites any of it.
 
 use oxc_ast::ast::{
-    BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration, Function, FunctionType,
-    IdentifierName, IdentifierReference, LabelIdentifier, Program, Statement, TSEnumDeclaration,
-    TSImportEqualsDeclaration, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration,
+    ExportDefaultDeclarationKind, Function, FunctionType, IdentifierName, IdentifierReference,
+    LabelIdentifier, Program, Statement, TSEnumDeclaration, TSImportEqualsDeclaration,
+    TSNamespaceDeclaration, TSNamespaceDeclarationBody,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::Scoping;
+use oxc_span::Span;
 use oxc_syntax::scope::{ScopeFlags, ScopeId};
 use oxc_syntax::symbol::{SymbolFlags, SymbolId};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -67,6 +69,8 @@ pub(super) struct Census<'a> {
     merged: FxHashMap<Object, FxHashSet<&'a str>>,
     /// The parameter of each namespace body that declares the namespace's own name inside.
     renamed: FxHashMap<ScopeId, String>,
+    /// The name of each class without one that a namespace exports as its default, by its span.
+    default_names: FxHashMap<Span, String>,
 }
 
 impl<'a> Census<'a> {
@@ -82,6 +86,7 @@ impl<'a> Census<'a> {
             objects: FxHashMap::default(),
             merged: FxHashMap::default(),
             renamed: FxHashMap::default(),
+            default_names: FxHashMap::default(),
         };
         let mut reader = Reader {
             census,
@@ -92,6 +97,7 @@ impl<'a> Census<'a> {
             namespaces: Vec::new(),
             enclosing: Vec::new(),
             exported: false,
+            anonymous_defaults: Vec::new(),
         };
         reader.visit_program(program);
         let Reader {
@@ -99,12 +105,18 @@ impl<'a> Census<'a> {
             declarations,
             namespaces,
             expression_names,
+            anonymous_defaults,
             ..
         } = reader;
         census
             .merged
             .retain(|object, _| declarations.get(object).is_some_and(|&n| n > 1));
-        census.rename(scoping, program, &namespaces, &expression_names);
+        census.rename(
+            scoping,
+            program,
+            (&namespaces, &expression_names),
+            &anonymous_defaults,
+        );
         census
     }
 
@@ -127,6 +139,12 @@ impl<'a> Census<'a> {
         self.merged.get(self.objects.get(&scope)?)
     }
 
+    /// The name TypeScript gives `class`, a class without one that a namespace exports as its
+    /// default.
+    pub(super) fn default_name(&self, class: &Class<'_>) -> Option<&str> {
+        self.default_names.get(&class.span).map(String::as_str)
+    }
+
     /// The parameter TypeScript names a namespace's body with, if not the namespace's name.
     pub(super) fn renamed(&self, scope: ScopeId) -> Option<&str> {
         self.renamed.get(&scope).map(String::as_str)
@@ -135,16 +153,17 @@ impl<'a> Census<'a> {
     /// TypeScript's `generateNameForModuleOrEnum`: a namespace whose body declares a local value of
     /// its own name gets `N_1`, the first such name no identifier in the file has. An enum
     /// declares no locals, so it keeps its name; nor are an enum's members or the name of a
-    /// function or class expression locals.
+    /// function or class expression locals. A class a namespace exports as its default without a
+    /// name gets `default_1`, from the same names.
     fn rename(
         &mut self,
         scoping: &Scoping,
         program: &Program<'a>,
-        namespaces: &[Namespace<'a>],
-        expression_names: &FxHashSet<SymbolId>,
+        (namespaces, expression_names): (&[Namespace<'a>], &FxHashSet<SymbolId>),
+        anonymous_defaults: &[Span],
     ) {
         let names: FxHashSet<&str> = namespaces.iter().map(|n| n.name).collect();
-        if names.is_empty() {
+        if names.is_empty() && anonymous_defaults.is_empty() {
             return;
         }
         let mut same_name: FxHashMap<&str, Vec<SymbolId>> = FxHashMap::default();
@@ -168,11 +187,7 @@ impl<'a> Census<'a> {
             if !shadowed {
                 continue;
             }
-            let identifiers = identifiers.get_or_insert_with(|| {
-                let mut collector = Identifiers::default();
-                collector.visit_program(program);
-                collector.names
-            });
+            let identifiers = identifiers.get_or_insert_with(|| Identifiers::of(program));
             // `makeUniqueName` adds no `_` after one.
             let separator = if namespace.name.ends_with('_') {
                 ""
@@ -189,6 +204,19 @@ impl<'a> Census<'a> {
             };
             generated.insert(name.clone());
             self.renamed.insert(namespace.scope, name);
+        }
+        for &span in anonymous_defaults {
+            let identifiers = identifiers.get_or_insert_with(|| Identifiers::of(program));
+            let mut suffix = 1;
+            let name = loop {
+                let name = format!("default_{suffix}");
+                if !identifiers.contains(name.as_str()) && !generated.contains(&name) {
+                    break name;
+                }
+                suffix += 1;
+            };
+            generated.insert(name.clone());
+            self.default_names.insert(span, name);
         }
     }
 }
@@ -217,6 +245,8 @@ struct Reader<'a> {
     enclosing: Vec<Object>,
     /// Whether the enum or namespace visited next is exported from the one around it.
     exported: bool,
+    /// The classes without a name the emitted namespaces export as their default, in order.
+    anonymous_defaults: Vec<Span>,
 }
 
 impl<'a> Reader<'a> {
@@ -261,6 +291,14 @@ impl<'a> Visit<'a> for Reader<'a> {
         let mut names = Vec::new();
         if let TSNamespaceDeclarationBody::TSModuleBlock(block) = &it.body {
             for statement in &block.body {
+                // TypeScript numbers a body's own default classes before the namespaces in it.
+                if let Statement::ExportDefaultDeclaration(export) = statement
+                    && let ExportDefaultDeclarationKind::ClassDeclaration(class) =
+                        &export.declaration
+                    && class.id.is_none()
+                {
+                    self.anonymous_defaults.push(class.span);
+                }
                 let Statement::ExportDeclaration(export) = statement else {
                     continue;
                 };
@@ -342,6 +380,14 @@ impl<'a> Visit<'a> for Reader<'a> {
 #[derive(Default)]
 struct Identifiers<'a> {
     names: FxHashSet<&'a str>,
+}
+
+impl<'a> Identifiers<'a> {
+    fn of(program: &Program<'a>) -> FxHashSet<&'a str> {
+        let mut collector = Self::default();
+        collector.visit_program(program);
+        collector.names
+    }
 }
 
 impl<'a> Visit<'a> for Identifiers<'a> {
