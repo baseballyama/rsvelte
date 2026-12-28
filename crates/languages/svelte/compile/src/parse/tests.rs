@@ -87,3 +87,23 @@ fn parse_has_stack_for_deep_markup() {
     let thread = std::thread::Builder::new().stack_size(2 << 20).spawn(deep);
     thread.expect("a thread").join().expect("no panic");
 }
+
+#[test]
+fn an_abstract_or_accessor_member_is_a_plain_member_with_its_modifier() {
+    let source = "<script lang=\"ts\">abstract class A { abstract m(): void; abstract p: number; \
+                  accessor q = 1; abstract accessor r: string; }</script>";
+    let tree: serde_json::Value = serde_json::from_str(&syntax_tree(source)).expect("JSON");
+    let members = &tree["instance"]["content"]["body"][0]["body"]["body"];
+    let shape = |index: usize| {
+        let member = &members[index];
+        (
+            member["type"].as_str().expect("a type"),
+            member.get("abstract").is_some(),
+            member.get("accessor").is_some(),
+        )
+    };
+    assert_eq!(shape(0), ("MethodDefinition", true, false));
+    assert_eq!(shape(1), ("PropertyDefinition", true, false));
+    assert_eq!(shape(2), ("PropertyDefinition", false, true));
+    assert_eq!(shape(3), ("PropertyDefinition", true, true));
+}
