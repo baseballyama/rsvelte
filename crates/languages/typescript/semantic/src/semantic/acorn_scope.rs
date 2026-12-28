@@ -81,7 +81,7 @@ impl Semantic {
     }
 
     fn binding(&self, flags: SymbolFlags, declaration: oxc_semantic::NodeId) -> Binding {
-        if flags.contains(SymbolFlags::Ambient) {
+        if flags.contains(SymbolFlags::Ambient) || self.namespace_export(declaration) {
             Binding::None
         } else if flags.intersects(
             SymbolFlags::BlockScopedVariable
@@ -104,6 +104,29 @@ impl Semantic {
         } else {
             Binding::None
         }
+    }
+}
+
+impl Semantic {
+    /// Whether `declaration` declares a variable a namespace exports, which TypeScript's emit,
+    /// that acorn reads in place of the module, assigns to the namespace instead of declaring.
+    fn namespace_export(&self, declaration: oxc_semantic::NodeId) -> bool {
+        if !self.tree().erases_typescript() {
+            return false;
+        }
+        let nodes = self.nodes();
+        if !matches!(nodes.kind(declaration), AstKind::VariableDeclarator(_)) {
+            return false;
+        }
+        let mut parents = nodes.ancestor_kinds(declaration);
+        matches!(
+            (parents.next(), parents.next(), parents.next()),
+            (
+                Some(AstKind::VariableDeclaration(_)),
+                Some(AstKind::ExportDeclaration(_)),
+                Some(AstKind::TSModuleBlock(_))
+            )
+        )
     }
 }
 

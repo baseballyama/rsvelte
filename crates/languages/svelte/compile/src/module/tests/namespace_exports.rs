@@ -127,3 +127,49 @@ fn a_rune_a_namespace_exports_is_misplaced_as_in_typescripts_emit() {
             .is_empty()
     );
 }
+
+#[test]
+fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
+    // TypeScript 6.0.3's emit, then svelte 5.63.0's `compileModule`, on both targets: the
+    // redeclaration is only an error of TypeScript's checker.
+    for (source, want) in [
+        (
+            "namespace N { export const a = 1; export const a = 2; }",
+            "varN;(function(N){N.a=1;N.a=2;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export var a = 1; export let a = 2; }",
+            "varN;(function(N){N.a=1;N.a=2;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export let a = 1; let a = 2; console.log(a); }",
+            "varN;(function(N){N.a=1;leta=2;console.log(N.a);})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { const a = 1; export const a = 2; }",
+            "varN;(function(N){consta=1;N.a=2;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export const a = 1; export function a() {} }",
+            "varN;(function(N){N.a=1;functiona(){}N.a=a;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { namespace M { export const a = 1; export const a = 2; } }",
+            "varN;(function(N){letM;(function(M){M.a=1;M.a=2;})(M||(M={}));})(N||(N={}));export{};",
+        ),
+    ] {
+        let source = format!("{source}\nexport {{}};\n");
+        for target in [Target::Client, Target::Server] {
+            assert_eq!(body(&source, target), want, "{source:?}");
+        }
+    }
+    // A redeclaration the emit keeps is still refused.
+    for source in [
+        "namespace N { let a = 1; let a = 2; }",
+        "namespace N { export class K {} export class K {} }",
+        "export const a = 1; export const a = 2;",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        assert!(!output.diagnostics.is_empty(), "{source:?}");
+    }
+}

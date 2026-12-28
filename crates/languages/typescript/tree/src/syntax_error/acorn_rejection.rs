@@ -134,6 +134,9 @@ fn acorn_accepts(
             };
             let second = (second.offset(), second.offset() + second.len());
             let locator = redeclared((start, end), second, visit);
+            if locator.namespace_export && reader == TypeScriptReader::Erasing {
+                return true;
+            }
             match locator.found {
                 Some((
                     _,

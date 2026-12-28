@@ -1,6 +1,9 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind, TSModuleReference};
+use oxc_ast::ast::{
+    Declaration, Expression, Function, MethodDefinitionKind, Statement, TSModuleBlock,
+    TSModuleReference,
+};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -19,6 +22,9 @@ pub struct Locator {
     pub(super) rest: AroundRest,
     /// For [`Find::Redeclared`], whether the first declaration is a type alias or an interface.
     pub(super) first_is_type: bool,
+    /// For [`Find::Redeclared`], whether either declaration is a variable a namespace exports,
+    /// which TypeScript's emit assigns to the namespace instead of declaring.
+    pub(super) namespace_export: bool,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
     /// For [`Find::UncheckedName`], whether acorn checks the names of the innermost parameter
@@ -159,6 +165,7 @@ impl Locator {
             find,
             found: None,
             first_is_type: false,
+            namespace_export: false,
             home: None,
             parameters_checked: None,
             walked: false,
@@ -218,6 +225,11 @@ impl Locator {
         // one that has a body.
         if let Some(checked) = parameters_checked(kind).filter(|_| around) {
             self.found = (!checked).then(|| (kind.span().start, kind.ty()));
+        }
+        if let AstKind::TSModuleBlock(block) = kind {
+            self.namespace_export |=
+                exports_variable(block, self.label) || exports_variable(block, first);
+            return;
         }
         let name = match kind {
             AstKind::FormalParameters(it) if around && self.found.is_none() => {
@@ -549,4 +561,17 @@ pub(super) fn locate(
 /// Whether the body of `function` is `label`.
 fn implements(function: &Function<'_>, label: oxc_span::Span) -> bool {
     (function.body.as_ref()).is_some_and(|body| body.span.start == label.start)
+}
+
+/// Whether `block` exports a variable whose name is at `name`.
+fn exports_variable(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
+    (block.body.iter()).any(|statement| match statement {
+        Statement::ExportDeclaration(export) => match &export.declaration {
+            Declaration::VariableDeclaration(variables) => (variables.declarations.iter())
+                .flat_map(|declarator| declarator.id.get_binding_identifiers())
+                .any(|id| id.span == name),
+            _ => false,
+        },
+        _ => false,
+    })
 }
