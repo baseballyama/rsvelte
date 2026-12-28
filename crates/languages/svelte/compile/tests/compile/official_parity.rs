@@ -24,6 +24,7 @@ mod lexer_order;
 mod lone_surrogates;
 mod method_modifiers;
 mod namespaces;
+mod nested_namespaces;
 mod outcomes;
 mod patterns;
 mod props;
