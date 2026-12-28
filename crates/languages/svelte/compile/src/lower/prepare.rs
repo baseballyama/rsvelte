@@ -1,5 +1,6 @@
 use oxc_ast::AstKind;
 use oxc_semantic::{ReferenceId, SymbolId};
+use oxc_syntax::scope::ScopeFlags;
 use oxc_syntax::symbol::SymbolFlags;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -162,8 +163,18 @@ fn each_index_names(
 /// A name an ambient declaration declares, such as `declare class`, which erasing types removes
 /// with the declaration.
 fn ambient(res: &Resolution, symbol: SymbolId) -> bool {
+    let scoping = res.scoping();
+    if scoping.symbol_flags(symbol).contains(SymbolFlags::Ambient) {
+        return true;
+    }
+    // A name declared without `declare` is ambient only inside an ambient enum or namespace,
+    // never in the top scope or a function's.
+    let scope = scoping.scope_flags(scoping.symbol_scope_id(symbol));
+    if scope.intersects(ScopeFlags::Top | ScopeFlags::Function) {
+        return false;
+    }
     let nodes = res.semantic().nodes();
-    let declaration = res.scoping().symbol_declaration(symbol);
+    let declaration = scoping.symbol_declaration(symbol);
     for kind in std::iter::once(nodes.kind(declaration)).chain(nodes.ancestor_kinds(declaration)) {
         match kind {
             AstKind::VariableDeclaration(it) if it.declare => return true,
