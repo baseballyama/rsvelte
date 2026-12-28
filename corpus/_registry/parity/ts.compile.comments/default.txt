@@ -1,4 +1,4 @@
-# ts.compile.comments/default: 9044 match
+# ts.compile.comments/default: 9040 match
 svelte/appwrite-console/e2e/steps/free-project.ts	missing
 svelte/appwrite-console/e2e/steps/pro-project.ts	missing
 svelte/appwrite-console/src/lib/commandCenter/searchers/topics.ts	missing
@@ -420,6 +420,7 @@ svelte/language-tools/packages/svelte-check/src/index.ts	refused
 svelte/language-tools/packages/svelte-check/src/options.ts	missing
 svelte/language-tools/packages/svelte-check/src/writers.ts	refused
 svelte/language-tools/packages/svelte-check/test-error/src/routes/+page.ts	missing
+svelte/language-tools/packages/svelte-vscode/src/CompiledCodeContentProvider.ts	refused
 svelte/language-tools/packages/svelte-vscode/src/extension.ts	missing
 svelte/language-tools/packages/svelte-vscode/test/sveltekit/utils.spec.ts	missing
 svelte/language-tools/packages/svelte2tsx/src/emitDts.ts	mismatch
@@ -1198,27 +1199,29 @@ svelte/svelteui/packages/svelteui-core/src/internal/utils/environment.ts	missing
 svelte/svelteui/packages/svelteui-core/src/internal/utils/forwarding/forward-actions.ts	missing
 svelte/svelteui/packages/svelteui-core/src/internal/utils/forwarding/forward-events.ts	missing
 svelte/svelteui/packages/svelteui-core/src/styles/engine/create-styles.ts	missing
-svelte/svelthree/src/lib/ani/SvelthreeAnimationManager.ts	mismatch
-svelte/svelthree/src/lib/ani/SvelthreeAnimationObjectFactory.ts	missing
+svelte/svelthree/src/lib/ani/SvelthreeAni.ts	refused
+svelte/svelthree/src/lib/ani/SvelthreeAnimationManager.ts	refused
+svelte/svelthree/src/lib/ani/SvelthreeAnimationObjectFactory.ts	refused
 svelte/svelthree/src/lib/constants/ExposedPropKeys.ts	missing
 svelte/svelthree/src/lib/constants/Interaction.ts	missing
 svelte/svelthree/src/lib/logic/if$/if$_instance_change.ts	missing
 svelte/svelthree/src/lib/logic/shared/remove.ts	missing
 svelte/svelthree/src/lib/utils/PropUtils.ts	mismatch
 svelte/svelthree/src/lib/utils/Propeller.ts	missing
+svelte/svelthree/src/lib/utils/SvelthreeGLTF.ts	refused
 svelte/svelthree/src/lib/utils/SvelthreeProps.ts	missing
 svelte/svelthree/src/lib/utils/SvelthreeStoreArray.ts	refused
-svelte/svelthree/src/lib/utils/props/PropArray2X.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropArray3X.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropColorX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropEulerArrayX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropEulerX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropMatrix4ArrayX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropMatrix4X.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropQuaternionArrayX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropQuaternionX.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropVector2X.ts	mismatch
-svelte/svelthree/src/lib/utils/props/PropVector3X.ts	mismatch
+svelte/svelthree/src/lib/utils/props/PropArray2X.ts	refused
+svelte/svelthree/src/lib/utils/props/PropArray3X.ts	refused
+svelte/svelthree/src/lib/utils/props/PropColorX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropEulerArrayX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropEulerX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropMatrix4ArrayX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropMatrix4X.ts	refused
+svelte/svelthree/src/lib/utils/props/PropQuaternionArrayX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropQuaternionX.ts	refused
+svelte/svelthree/src/lib/utils/props/PropVector2X.ts	refused
+svelte/svelthree/src/lib/utils/props/PropVector3X.ts	refused
 svelte/syntaxfm-website/src/actions/anchor.ts	missing
 svelte/syntaxfm-website/src/actions/click_outside.ts	missing
 svelte/syntaxfm-website/src/const.ts	missing
@@ -1250,6 +1253,7 @@ svelte/syntaxfm-website/src/utilities/markdown.ts	missing
 svelte/syntaxfm-website/tests/player.test.ts	missing
 svelte/threlte/apps/docs/src/components/Hero/materials/shaders.ts	mismatch
 svelte/threlte/apps/docs/src/examples/extras/html/phone/RoundedPlaneGeometry.ts	missing
+svelte/threlte/apps/docs/src/examples/extras/instanced-mesh/colors/BallInstance.svelte.ts	refused
 svelte/threlte/apps/docs/src/examples/geometry/random-placement/variable-poisson-random/sampling.ts	missing
 svelte/threlte/apps/docs/src/examples/marching-cubes/lava-lamp/MarchingCube.ts	refused
 svelte/threlte/apps/docs/src/examples/marching-cubes/lava-lamp/MarchingPlane.ts	refused
