@@ -1,4 +1,4 @@
-# svelte.css-emmet/default: 35666 match
+# svelte.css-emmet/default: 35667 match
 svelte/appwrite-console/src/lib/components/code.svelte	refused
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	refused
 svelte/appwrite-console/src/lib/components/csvExportBox.svelte	refused
