@@ -1,4 +1,4 @@
-# svelte.check/default: 35228 match
+# svelte.check/default: 35230 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/messaging/providers/create.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-input.svelte	mismatch
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-decorator01-output.svelte	mismatch
@@ -626,7 +626,6 @@ svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-generics06-complex-type
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-store01-input.svelte	mismatch
 svelte/svelte-eslint-parser/tests/fixtures/parser/ast/ts-store01-type-output.svelte	mismatch
 svelte/svelte-eslint-parser/tests/fixtures/parser/error/shorthand01-input.svelte	mismatch
-svelte/svelte-lexical/packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/illegal-expression/main.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/parser-modern/samples/loose-declaration-tag/input.svelte	js-equivalent
@@ -635,7 +634,6 @@ svelte/svelte/packages/svelte/tests/preprocess/samples/comments/output.svelte	mi
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/preprocess/samples/script-multiple/output.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/action-on-component/input.svelte	mismatch
-svelte/svelte/packages/svelte/tests/validator/samples/binding-import-component/input.svelte	mismatch
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-destructured-object-rest-comma-after/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-invalid-context-destructured-object/input.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/validator/samples/each-block-invalid-context-destructured/input.svelte	js-equivalent
