@@ -4,11 +4,12 @@
 use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     AccessorProperty, ArrowFunctionExpression, CallExpression, CatchParameter, ChainElement, Class,
-    ClassElement, Declaration, ExportDeclaration, ExportDefaultDeclarationKind, ExportSpecifier,
-    Expression, FormalParameter, FormalParameterRest, Function, ImportDeclarationSpecifier,
+    ClassElement, Declaration, DoWhileStatement, ExportDeclaration, ExportDefaultDeclarationKind,
+    ExportSpecifier, Expression, ForInStatement, ForOfStatement, ForStatement, FormalParameter,
+    FormalParameterRest, Function, IfStatement, ImportDeclarationSpecifier, LabeledStatement,
     MethodDefinition, MethodDefinitionKind, MethodDefinitionType, NewExpression,
     PropertyDefinition, PropertyDefinitionType, SimpleAssignmentTarget, Statement,
-    TSModuleReference, TaggedTemplateExpression, VariableDeclarator,
+    TSModuleReference, TaggedTemplateExpression, VariableDeclarator, WhileStatement, WithStatement,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -215,7 +216,7 @@ pub fn strips(statement: &Statement<'_>) -> bool {
     is_type_only(statement) || is_ambient_enum(statement)
 }
 
-impl Strip<'_> {
+impl<'a> Strip<'a> {
     /// Whether it removes `statement`.
     fn removes(&self, statement: &Statement<'_>) -> bool {
         if self.verbatim {
@@ -224,24 +225,68 @@ impl Strip<'_> {
             strips(statement)
         }
     }
-}
-
-impl<'a> VisitMut<'a> for Strip<'a> {
-    fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        it.retain(|s| !self.removes(s));
-        // What the list keeps stays, so only a statement's body reaches `visit_statement`.
-        for statement in it.iter_mut() {
-            walk_mut::walk_statement(self, statement);
-        }
-    }
 
     /// A statement's body it removes, as in `if (a) type T = 1;`, leaves an empty one.
-    fn visit_statement(&mut self, it: &mut Statement<'a>) {
-        if !self.removes(it) {
-            return walk_mut::walk_statement(self, it);
+    fn empty_removed(&self, body: &mut Statement<'a>) {
+        if self.removes(body) {
+            let b = DummyAstBuilder::new(self.allocator);
+            *body = Statement::new_empty_statement(body.span(), &b);
         }
-        let b = DummyAstBuilder::new(self.allocator);
-        *it = Statement::new_empty_statement(it.span(), &b);
+    }
+}
+
+// The bodies are emptied in their parents, so that a statement in a list pays for no check twice.
+impl<'a> VisitMut<'a> for Strip<'a> {
+    fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
+        if self.verbatim {
+            it.retain(|s| !is_type_declaration(s) && !is_ambient_enum(s));
+        } else {
+            it.retain(|s| !strips(s));
+        }
+        walk_mut::walk_statements(self, it);
+    }
+
+    fn visit_if_statement(&mut self, it: &mut IfStatement<'a>) {
+        self.empty_removed(&mut it.consequent);
+        if let Some(alternate) = &mut it.alternate {
+            self.empty_removed(alternate);
+        }
+        walk_mut::walk_if_statement(self, it);
+    }
+
+    fn visit_for_statement(&mut self, it: &mut ForStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_for_statement(self, it);
+    }
+
+    fn visit_for_in_statement(&mut self, it: &mut ForInStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_for_in_statement(self, it);
+    }
+
+    fn visit_for_of_statement(&mut self, it: &mut ForOfStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_for_of_statement(self, it);
+    }
+
+    fn visit_while_statement(&mut self, it: &mut WhileStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_while_statement(self, it);
+    }
+
+    fn visit_do_while_statement(&mut self, it: &mut DoWhileStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_do_while_statement(self, it);
+    }
+
+    fn visit_labeled_statement(&mut self, it: &mut LabeledStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_labeled_statement(self, it);
+    }
+
+    fn visit_with_statement(&mut self, it: &mut WithStatement<'a>) {
+        self.empty_removed(&mut it.body);
+        walk_mut::walk_with_statement(self, it);
     }
 
     fn visit_import_declaration_specifiers(
