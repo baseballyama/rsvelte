@@ -8,6 +8,7 @@ use rsvelte_typescript_check::{TypeScriptDocument, TypeScriptView};
 use rsvelte_typescript_semantic::Resolved;
 use rsvelte_typescript_tree::Parsed;
 
+mod legacy_octals;
 mod static_constructors;
 
 fn registry() -> Registry {
