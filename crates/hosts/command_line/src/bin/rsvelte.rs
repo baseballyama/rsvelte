@@ -47,19 +47,21 @@ mod memory_handoff {
     pub(super) fn hand_off() {
         let stack = Box::leak(vec![0u8; STACK].into_boxed_slice());
         let top = stack.as_mut_ptr_range().end.cast::<c_void>();
+        // The child may first run after this process has exited, when it can no longer ask
+        // which process was its parent.
+        let parent = std::ptr::without_provenance_mut(std::process::id() as usize);
         // SAFETY: the child shares this memory, runs only `outlive` on its own stack, and
         // touches no memory but that stack; it has no exit signal, as nothing waits for it.
         unsafe {
-            libc::clone(outlive, top, libc::CLONE_VM, std::ptr::null_mut());
+            libc::clone(outlive, top, libc::CLONE_VM, parent);
         }
     }
 
     /// The child: closes its copy of the descriptors, so that readers of the output see its end,
     /// and dies with the parent.
-    extern "C" fn outlive(_: *mut c_void) -> libc::c_int {
+    extern "C" fn outlive(parent: *mut c_void) -> libc::c_int {
+        let parent = libc::pid_t::try_from(parent.addr()).unwrap_or(-1);
         // SAFETY: each call only reads or sets this process's own state.
-        let parent = unsafe { libc::getppid() };
-        // SAFETY: as above.
         unsafe { libc::syscall(libc::SYS_close_range, 0, libc::c_uint::MAX, 0) };
         // SAFETY: as above.
         unsafe { libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) };
@@ -68,7 +70,8 @@ mod memory_handoff {
             // SAFETY: as above; the death signal ends the wait.
             unsafe { libc::pause() };
         }
-        // SAFETY: as above; the parent died before the death signal was set.
+        // SAFETY: as above; the parent died before the death signal was set, or before the child
+        // ran.
         unsafe { libc::syscall(libc::SYS_exit, 0) };
         0
     }

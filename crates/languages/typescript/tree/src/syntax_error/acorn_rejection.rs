@@ -100,14 +100,13 @@ fn acorn_accepts(
             locate(start, end, Find::NameAlias, visit).is_some()
         }
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
-        // acorn-typescript refuses `declare` on a getter in its own words. A setter stays
-        // refused: oxc does not count its parameters once it has type parameters, and acorn does.
+        // acorn-typescript refuses `declare` on an accessor in its own words.
         "1024" | "1031"
             if reader == TypeScriptReader::AcornTypescript
                 && matches!(heads.word_at(start), Some(Kind::Declare | Kind::Readonly)) =>
         {
-            let getter = heads.word_at(start) == Some(Kind::Readonly);
-            locate(start, end, Find::GenericMethodModifier { getter }, visit)
+            let accessor = heads.word_at(start) == Some(Kind::Readonly);
+            locate(start, end, Find::GenericMethodModifier { accessor }, visit)
                 .is_some_and(|(head, _)| heads.modifier_at(head, start))
         }
         // acorn reads a default value in the parameters of a function without a body, and
@@ -136,6 +135,10 @@ fn acorn_accepts(
             };
             let second = (second.offset(), second.offset() + second.len());
             let locator = redeclared((start, end), second, visit);
+            // The redeclarations of what the emit rewrites are left to acorn's scope.
+            if locator.rewritten == Some(true) && reader == TypeScriptReader::Erasing {
+                return true;
+            }
             match locator.found {
                 Some((
                     _,

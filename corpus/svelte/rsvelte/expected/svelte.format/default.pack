@@ -34793,6 +34793,20 @@ https://svelte.dev/e/expected_token
   }
 </style>
 
+=== 172 pattern/generic-accessor-parameters.svelte	svelte
+<script lang="ts">
+	class B {}
+	class C extends B {
+		readonly set m<T>(v: T) {}
+		get n<T>(): number {
+			return 1;
+		}
+	}
+	const o = {
+		set m<T>(v: T) {},
+	};
+</script>
+
 === 168 pattern/generic-method-declare.svelte	svelte
 <script lang="ts">
 	class Box {
@@ -47487,6 +47501,23 @@ b`;
 </script>
 
 <div bind:this={ref}></div>
+
+=== 263 pattern/nested-if-without-else.svelte	svelte
+<script>
+  let c = $state(1);
+  const f = () => {};
+  if (c) if (c) f();
+  if (c) for (;;) if (c) f();
+  if (c) while (c) if (c) f();
+  if (c) l: if (c) f();
+  if (c)
+    if (c) f();
+    else f();
+  if (c)
+    for (;;)
+      if (c) f();
+      else f();
+</script>
 
 === 996 pattern/nested-rules-of-an-element-outside-the-component.svelte	svelte
 <script>

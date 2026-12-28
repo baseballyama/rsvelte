@@ -23188,6 +23188,9 @@ Rule: "svelte/consistent-selector-style"
 7:17 7:32 svelte/max-attributes-per-line "'style:color' should be on a new line."
 7:17 7:32 svelte/sort-attributes "Attribute 'style:color' should go before 'on:style'."
 
+=== 107 pattern/generic-accessor-parameters.svelte	lint.txt
+4:2 - - "Parsing error: 'readonly' modifier can only appear on a property declaration or index signature."
+
 === 90 pattern/generic-method-declare.svelte	lint.txt
 3:2 - - "Parsing error: 'declare' modifier cannot appear on class elements of this kind."
 
@@ -31102,6 +31105,34 @@ Rule: "svelte/consistent-selector-style"
 15:1 15:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 3580 pattern/nested-if-without-else.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:6 2:7 svelte/prefer-const "'c' is never reassigned. Use 'const' instead."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+4:6 4:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+4:13 4:14 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:6 5:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+5:22 5:23 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:6 6:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:16 6:17 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+6:23 6:24 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:6 7:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+7:9 7:10 no-unused-labels "'l:' is defined but never used."
+7:16 7:17 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+8:6 8:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+8:13 8:14 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:6 9:7 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+9:22 9:23 svelte/valid-compile "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
+
+=== 59 pattern/nested-if-without-else.svelte.ts	lint.txt
+5:8 5:9 no-unused-labels "'l:' is defined but never used."
 
 === 2875 pattern/nested-rules-of-an-element-outside-the-component.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

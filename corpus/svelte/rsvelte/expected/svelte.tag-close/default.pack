@@ -11761,6 +11761,9 @@
 0:8 $0</script>
 8:7 $0</style>
 
+=== 17 pattern/generic-accessor-parameters.svelte	tag-close.txt
+0:18 $0</script>
+
 === 28 pattern/generic-method-declare.svelte	tag-close.txt
 0:18 $0</script>
 9:3 $0</p>
@@ -15548,6 +15551,9 @@
 0:25 $0</script>
 
 === 16 pattern/nested-derived-shadows-prop.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/nested-if-without-else.svelte	tag-close.txt
 0:8 $0</script>
 
 === 92 pattern/nested-rules-of-an-element-outside-the-component.svelte	tag-close.txt
