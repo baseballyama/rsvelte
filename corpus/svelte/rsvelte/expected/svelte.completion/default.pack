@@ -26162,6 +26162,15 @@ https://svelte.dev/e/attribute_duplicate
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
 
+=== 193 pattern/ambient-names/Chart.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+15:1 131 0 3da99992acf8cf7b
+15:8 251 0 cdee412327ba3442
+15:29 127 0 e0b61894177e11a1
+
 === 108 pattern/bind-dashed-name.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 2:2 127 0 74e7c4816e86ba72
