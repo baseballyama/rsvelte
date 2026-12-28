@@ -97838,6 +97838,22 @@ Type_only_imports_and_exports.render = function () {
 };
 
 export default Type_only_imports_and_exports;
+=== 256 pattern/ambient-accessor-initializer.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Initializers are not allowed in ambient contexts.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	}
+}
+
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",
@@ -100907,6 +100923,67 @@ export default Ts_deep;
 	}
 }
 
+=== 2128 pattern/derived-of-a-call-keeps-its-callback.svelte	js
+Derived_of_a_call_keeps_its_callback[$.FILENAME] = 'pattern/derived-of-a-call-keeps-its-callback.svelte';
+
+import * as $ from 'svelte/internal/server';
+import fallback, { read } from './read.js';
+import * as namespace from './read.js';
+
+function Derived_of_a_call_keeps_its_callback($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { load, make = () => ({ first: 1, rest: [2] }) } = $$props;
+			const local = () => 1;
+
+			function declared() {
+				return { first: 1 };
+			}
+
+			const imported = $.derived(() => read());
+			const defaulted = $.derived(() => fallback());
+			const member = $.derived(() => namespace.read());
+			const global = $.derived(() => structuredClone());
+			const constant = $.derived(() => local());
+			const property = $.derived(() => load());
+			const deep = $.derived(() => read());
+			const by = $.derived(read);
+
+			const $$d = $.derived(() => declared()),
+				first = $.derived(() => $$d().first);
+
+			const $$d_1 = $.derived(() => make()),
+				$$derived_array = $.derived(() => $.to_array($$d_1().rest, 1)),
+				second = $.derived(() => $$derived_array()[0]);
+
+			const again = $.derived(() => imported());
+
+			function nested() {
+				const inner = $.derived(() => read());
+
+				return () => inner();
+			}
+
+			const inner = nested();
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 30, 0);
+			$$renderer.push(`${$.escape(imported())}${$.escape(defaulted())}${$.escape(member())}${$.escape(global())}${$.escape(constant())}${$.escape(property())}${$.escape(deep())}${$.escape(by())}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 31, 0);
+			$$renderer.push(`${$.escape(first())}${$.escape(second())}${$.escape(again())}${$.escape(inner())}</p>`);
+			$.pop_element();
+		},
+		Derived_of_a_call_keeps_its_callback
+	);
+}
+
+Derived_of_a_call_keeps_its_callback.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Derived_of_a_call_keeps_its_callback;
 === 1118 pattern/destructure-iife-comment-cursor.svelte	js
 Destructure_iife_comment_cursor[$.FILENAME] = 'pattern/destructure-iife-comment-cursor.svelte';
 

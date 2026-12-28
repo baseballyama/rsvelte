@@ -1,4 +1,4 @@
-# svelte.parse/modern: 35009 match
+# svelte.parse/modern: 35010 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/id.svelte	mismatch
 svelte/appwrite-console/src/lib/components/loadingDots.svelte	mismatch
@@ -1043,6 +1043,7 @@ svelte/rsvelte/pattern/adversarial/typescript/declaration-forms.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/generic-component-usage.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-decorator-and-modifiers.svelte	mismatch
+svelte/rsvelte/pattern/ambient-accessor-initializer.svelte	js-equivalent
 svelte/rsvelte/pattern/class-abstract-modifier-orders.svelte	mismatch
 svelte/rsvelte/pattern/issues/3126-escaped-selector-prune.svelte	mismatch
 svelte/rsvelte/pattern/issues/3129-comment-between-compounds.svelte	unexpected

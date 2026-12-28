@@ -6,7 +6,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, Node
 
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::builder::Runtime;
-use crate::lower::derived::{Created, callback};
+use crate::lower::derived::callback;
 use crate::lower::snippets::{
     Place, is_dynamic_render, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
@@ -112,7 +112,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let value = self.rewrite(argument);
             let value = if metadata[index].has_call {
                 let name = format!("${}", statements.len());
-                let value = callback(b, self.res, Some(argument), value, Created::Template);
+                let value = callback(b, self.res, Some(argument), value);
                 statements.push(b.let_(&name, Some(b.runtime("derived", [value]))));
                 b.runtime("get", [b.id(&name)])
             } else {

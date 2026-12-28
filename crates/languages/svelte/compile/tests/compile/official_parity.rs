@@ -30,6 +30,7 @@ mod radix_numbers;
 mod redeclarations;
 mod runes;
 mod signatures;
+mod single_statements;
 mod strict_names;
 mod transitions;
 
@@ -183,14 +184,14 @@ fn a_keyframe_step_scopes_no_element() {
 }
 
 #[test]
-fn a_derived_keeps_its_arrow_only_when_the_callee_may_change() {
+fn only_a_memoized_prop_passes_its_callee_to_a_derived() {
     let source = "<script>import A from './A.svelte'; const g = () => 1; let f = () => 1; function \
         swap() { f = () => 2; } let d = $derived(g()); let e = $derived(f()); let l = \
         $derived(h()); const h = () => 3;</script><A a={f()} b={g()} t={$effect.tracking()} {d} \
         {e} {l} {swap} />";
     let client = squashed(source, Target::Client);
     for expected in [
-        "letd=$.derived(g);",
+        "letd=$.derived(()=>g());",
         "lete=$.derived(()=>f());",
         "letl=$.derived(()=>h());",
         "let$0=$.derived(()=>f());",
@@ -201,7 +202,7 @@ fn a_derived_keeps_its_arrow_only_when_the_callee_may_change() {
     }
     let server = squashed(source, Target::Server);
     for expected in [
-        "letd=$.derived(g);",
+        "letd=$.derived(()=>g());",
         "lete=$.derived(()=>f());",
         "letl=$.derived(()=>h());",
     ] {

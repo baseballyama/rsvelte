@@ -4115,6 +4115,8 @@
 []
 === 2 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	folding.json
 []
+=== 2 pattern/ambient-accessor-initializer.svelte	folding.json
+[]
 === 2 pattern/bind-dashed-name.svelte	folding.json
 []
 === 2 pattern/bind-dollar-store-member-name.svelte	folding.json
@@ -4246,6 +4248,8 @@
 === 2 pattern/deep-runes-and-patterns/ts-deep.svelte	folding.json
 []
 === 2 pattern/deferred-interface-body-error.svelte	folding.json
+[]
+=== 2 pattern/derived-of-a-call-keeps-its-callback.svelte	folding.json
 []
 === 2 pattern/destructure-iife-comment-cursor.svelte	folding.json
 []

@@ -4449,6 +4449,8 @@
 
 === 0 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	colors.txt
 
+=== 0 pattern/ambient-accessor-initializer.svelte	colors.txt
+
 === 0 pattern/bind-dashed-name.svelte	colors.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	colors.txt
@@ -4593,6 +4595,8 @@
 === 0 pattern/deep-runes-and-patterns/ts-deep.svelte	colors.txt
 
 === 0 pattern/deferred-interface-body-error.svelte	colors.txt
+
+=== 0 pattern/derived-of-a-call-keeps-its-callback.svelte	colors.txt
 
 === 0 pattern/destructure-iife-comment-cursor.svelte	colors.txt
 

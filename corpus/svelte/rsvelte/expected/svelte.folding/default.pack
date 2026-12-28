@@ -4105,6 +4105,8 @@
 [{"startLine":0,"endLine":9}]
 === 30 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	folding.json
 [{"startLine":0,"endLine":27}]
+=== 29 pattern/ambient-accessor-initializer.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 pattern/bind-dashed-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/bind-dollar-store-member-name.svelte	folding.json
@@ -4237,6 +4239,8 @@
 [{"startLine":0,"endLine":5}]
 === 2 pattern/deferred-interface-body-error.svelte	folding.json
 []
+=== 30 pattern/derived-of-a-call-keeps-its-callback.svelte	folding.json
+[{"startLine":0,"endLine":26}]
 === 30 pattern/destructure-iife-comment-cursor.svelte	folding.json
 [{"startLine":0,"endLine":11}]
 === 29 pattern/each-comment-without-as.svelte	folding.json

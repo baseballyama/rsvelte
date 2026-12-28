@@ -6498,6 +6498,22 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 === 65 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	ast.sha256
 516ee9fbc0220143481b218f47fdfe182d76360e84b52b05fe2ab615565ee1ac
 
+=== 256 pattern/ambient-accessor-initializer.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Initializers are not allowed in ambient contexts.\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 51
+	}
+}
+
 === 65 pattern/bind-dashed-name.svelte	ast.sha256
 66242278d54d08bcde79007916bf078a93e9b3493be8ab1c874362e8fd33f9df
 
@@ -6760,6 +6776,9 @@ f2edf2d5641653c7a614e1ea246954e73e5bf9fae785cb8052577e91512464db
 		"character": 31
 	}
 }
+
+=== 65 pattern/derived-of-a-call-keeps-its-callback.svelte	ast.sha256
+83e8869323d9a99d4fd568f15faf8fcbce4b8387af2009ba8eeb706f2f62165c
 
 === 65 pattern/destructure-iife-comment-cursor.svelte	ast.sha256
 bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
