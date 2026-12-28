@@ -83,7 +83,12 @@ pub fn syntax_error(
             .then(|| error.labels.get(1).map(|label| label.offset() + shift))
             .flatten(),
         // Where it stands without the tree; a caller with the tree places it again.
-        typescript_eslint_at: typescript_eslint_at(&error, text, None::<fn(&mut Locator)>, shift),
+        typescript_eslint_at: typescript_eslint_at(
+            &error,
+            (text, tokens),
+            None::<fn(&mut Locator)>,
+            shift,
+        ),
     }
 }
 
