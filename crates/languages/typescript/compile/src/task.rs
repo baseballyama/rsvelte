@@ -4,11 +4,9 @@ use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
 use rsvelte_kernel::source::document::Document;
-use rsvelte_typescript_tree::{Parsed, ParsedForEmit, document_span};
+use rsvelte_typescript_tree::{Parsed, ParsedForEmit, document_span, first_legacy_octal};
 
 use crate::features::{Feature, first_erasure_feature};
-
-mod legacy_octals;
 
 pub(crate) static PLUGIN: Plugin = Plugin {
     identifier: "typescript.compile",
@@ -49,7 +47,7 @@ impl Task for Compile {
             }
         };
         let program = script.tree.get_program(script.root);
-        if let Some((message, span)) = legacy_octals::first_legacy_octal(program) {
+        if let Some((message, span)) = first_legacy_octal(program) {
             let error = Diagnostic::error("parse_error", message, document_span(span));
             out.diagnostics.push(error);
             return;
