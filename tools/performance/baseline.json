@@ -33,7 +33,7 @@
 		]
 	},
 	"allocs": 54267860,
-	"alloc_bytes": 13401216603,
+	"alloc_bytes": 13402491684,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -44,7 +44,7 @@
 		"js.print": {
 			"calls": 248702,
 			"allocs": 1726183,
-			"alloc_bytes": 1087716350
+			"alloc_bytes": 1088991431
 		},
 		"no-unused-vars": {
 			"calls": 35558,
@@ -463,10 +463,10 @@
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5861308991
+		"arm64-linux": 5862135409
 	},
 	"load_instructions": {
-		"arm64-linux": 201222865
+		"arm64-linux": 201226549
 	},
 	"instruction_sample": {
 		"every": 20,
