@@ -101151,6 +101151,36 @@ export default Event_directive_named_class;
 	}
 ]
 
+=== 772 pattern/generic-method-declare.svelte	js
+Generic_method_declare[$.FILENAME] = 'pattern/generic-method-declare.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Generic_method_declare($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Box {
+				map(f) {
+					return f(1);
+				}
+			}
+
+			const value = new Box().map((x) => x + 1);
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 10, 0);
+			$$renderer.push(`${$.escape(value)}</p>`);
+			$.pop_element();
+		},
+		Generic_method_declare
+	);
+}
+
+Generic_method_declare.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Generic_method_declare;
 === 660 pattern/global-focused-bindings.svelte	js
 Global_focused_bindings[$.FILENAME] = 'pattern/global-focused-bindings.svelte';
 

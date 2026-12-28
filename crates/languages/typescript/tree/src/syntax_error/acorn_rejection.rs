@@ -2,7 +2,7 @@
 
 use oxc_ast::AstType;
 use oxc_diagnostics::OxcDiagnostic;
-use oxc_parser::Token;
+use oxc_parser::{Kind, Token};
 
 use super::Unchecked;
 use super::locator::{Find, Holder, Locator, Reading, locate};
@@ -75,8 +75,10 @@ fn acorn_accepts(
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
-        // TypeScript's emit keeps an abstract method's body and drops `abstract`.
-        "1245" => reader == TypeScriptReader::Erasing,
+        // TypeScript's emit keeps an abstract member's body and drops `abstract`, also on a
+        // private name that oxc labels instead of the modifier, and lowers a parameter property
+        // with a binding pattern as a plain parameter.
+        "1187" | "1242" | "1245" | "1318" | "18019" if reader == TypeScriptReader::Erasing => true,
         // A reserved word that names a type, or a type parameter the emit erases.
         "1212" => {
             let parameters = reader == TypeScriptReader::Erasing;
@@ -90,6 +92,16 @@ fn acorn_accepts(
         // the emit erases such declarations, or keeps a class or an enum as JavaScript.
         "1036" | "2368" | "2414" | "2427" | "2431" | "2457" => true,
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
+        // acorn-typescript refuses `declare` on a getter in its own words. A setter stays
+        // refused: oxc does not count its parameters once it has type parameters, and acorn does.
+        "1024" | "1031"
+            if reader == TypeScriptReader::AcornTypescript
+                && matches!(heads.word_at(start), Some(Kind::Declare | Kind::Readonly)) =>
+        {
+            let getter = heads.word_at(start) == Some(Kind::Readonly);
+            locate(start, end, Find::GenericMethodModifier { getter }, visit)
+                .is_some_and(|(head, _)| heads.modifier_at(head, start))
+        }
         // acorn reads a default value in the parameters of a function without a body, and
         // rejects one in a signature in its own words.
         "2371" => locate(start, end, Find::BodilessParameter, visit).is_some(),
