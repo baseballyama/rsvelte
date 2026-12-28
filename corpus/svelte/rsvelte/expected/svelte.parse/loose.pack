@@ -6798,6 +6798,9 @@ bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 === 65 pattern/event-directive-named-class.svelte	ast.sha256
 0b3a09f99a172d8659967a55519c07c8495489c78245b79c568134165f6b52d7
 
+=== 65 pattern/generic-accessor-parameters.svelte	ast.sha256
+ad69150deba8ec6aaa9307261e32744d8f6c911579627abac526faa6c2c5f868
+
 === 65 pattern/generic-method-declare.svelte	ast.sha256
 52abebe9ec13c3446472a3809028d8f6cfb2c290b4ac81993d8067e58fcd6e8a
 

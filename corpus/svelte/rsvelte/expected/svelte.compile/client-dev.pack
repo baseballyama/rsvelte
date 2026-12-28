@@ -120687,6 +120687,33 @@ export default function Event_directive_named_class($$anchor, $$props) {
 	}
 ]
 
+=== 555 pattern/generic-accessor-parameters.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic_accessor_parameters[$.FILENAME] = 'pattern/generic-accessor-parameters.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+export default function Generic_accessor_parameters($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic_accessor_parameters);
+
+	class B {}
+
+	class C extends B {
+		set m(v) {}
+
+		get n() {
+			return 1;
+		}
+	}
+
+	const o = { set m(v) {} };
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
 === 781 pattern/generic-method-declare.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

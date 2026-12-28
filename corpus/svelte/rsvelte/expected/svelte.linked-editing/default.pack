@@ -18947,6 +18947,10 @@
 8:1 8:6 8:1-8:6 12:2-12:7
 12:2 12:7 8:1-8:6 12:2-12:7
 
+=== 54 pattern/generic-accessor-parameters.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
+
 === 102 pattern/generic-method-declare.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 7:2-7:8
 7:2 7:8 0:1-0:7 7:2-7:8
