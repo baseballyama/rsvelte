@@ -1,11 +1,14 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
 
 use super::word::Home;
+
+mod members;
+use members::{field, generic_head, head, public_value};
 
 /// What acorn reports about a node around oxc's label, found as the tree is walked.
 #[derive(Debug)]
@@ -103,6 +106,10 @@ pub(super) enum Find {
     OptionalRest,
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
+    /// The head, after its decorators, of the class method with type parameters whose modifier
+    /// is the label, a getter too where `getter`: acorn-typescript rejects a method's `declare`
+    /// or `readonly` only where a `(` follows its name.
+    GenericMethodModifier { getter: bool },
     /// The node that declares the label as a name acorn reads without checking it: a type
     /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
     /// a body.
@@ -114,6 +121,9 @@ pub(super) enum Find {
     Initializer,
     /// The tagged template whose template is the label, when its tag is an optional chain.
     OptionalTag,
+    /// The type arguments of the instantiation expression the label starts with, which also holds
+    /// the `.` after it.
+    InstantiationArguments,
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
@@ -228,7 +238,7 @@ impl Locator {
     fn enter_head(&mut self, kind: AstKind<'_>) {
         match kind {
             AstKind::MethodDefinition(it) => {
-                let constructor = it.kind == oxc_ast::ast::MethodDefinitionKind::Constructor;
+                let constructor = it.kind == MethodDefinitionKind::Constructor;
                 self.method_parameters = (it.value.params.span, constructor);
             }
             AstKind::ObjectMethodProperty(it) => {
@@ -364,6 +374,11 @@ impl Locator {
             {
                 it.span.start
             }
+            (Find::GenericMethodModifier { getter }, AstKind::MethodDefinition(it))
+                if let Some(head) = generic_head(it, self.label, getter) =>
+            {
+                head
+            }
             (Find::Implementation, AstKind::ExportDeclaration(it))
                 if let Declaration::FunctionDeclaration(function) = &it.declaration
                     && function.declare
@@ -386,82 +401,22 @@ impl Locator {
             {
                 it.span.start
             }
+            (Find::InstantiationArguments, AstKind::TSInstantiationExpression(it))
+                if it.span.start == self.label.start && it.span.end <= self.label.end =>
+            {
+                it.type_arguments.span.start
+            }
             (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
                 it.span.start
             }
-            (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {
-                let Some(value) = &it.value else { return };
-                value.span().start
-            }
-            (Find::Initializer, AstKind::AccessorProperty(it)) if it.key.span() == self.label => {
-                let Some(value) = &it.value else { return };
-                value.span().start
-            }
+            (Find::Initializer, _) => match field(kind) {
+                Some((key, Some(value))) if key.span() == self.label => value.span().start,
+                _ => return,
+            },
             _ => return,
         };
         self.found = Some((found, kind.ty()));
     }
-}
-
-/// The initializer of `kind`, where it is a class field or accessor with a public name.
-fn public_value(kind: AstKind<'_>) -> Option<&Expression<'_>> {
-    let (key, value) = match kind {
-        AstKind::PropertyDefinition(it) => (&it.key, &it.value),
-        AstKind::AccessorProperty(it) => (&it.key, &it.value),
-        _ => return None,
-    };
-    value.as_ref().filter(|_| !key.is_private_identifier())
-}
-
-/// The head of `kind`, where it is a class member with a name or a parameter.
-fn head(kind: AstKind<'_>) -> Option<Head> {
-    let after = |decorators: &[oxc_ast::ast::Decorator<'_>], start: u32| {
-        decorators
-            .last()
-            .map_or(start, |decorator| decorator.span.end)
-    };
-    let field = |key: &oxc_ast::ast::PropertyKey<'_>, value: bool, typed: bool| {
-        (Of::Field, value && !key.is_private_identifier(), typed)
-    };
-    let (start, end, (of, initialized, typed)) = match kind {
-        AstKind::MethodDefinition(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            (Of::Method, false, false),
-        ),
-        AstKind::PropertyDefinition(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
-        ),
-        AstKind::AccessorProperty(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
-        ),
-        AstKind::FormalParameter(it) => (
-            after(&it.decorators, it.span.start),
-            it.pattern.span(),
-            (Of::Parameter, false, false),
-        ),
-        AstKind::ObjectProperty(it) => (
-            it.span.start,
-            it.key.span(),
-            (Of::ObjectProperty, false, false),
-        ),
-        AstKind::ObjectMethodProperty(it) => (
-            it.span.start,
-            it.key.span(),
-            (Of::ObjectMethod, false, false),
-        ),
-        _ => return None,
-    };
-    Some(Head {
-        span: oxc_span::Span::new(start, end.start),
-        of,
-        initialized,
-        typed,
-    })
 }
 
 /// Whether `tag` is an optional chain: a member or a call with `?.` in it. A `!` that is the tag

@@ -18935,6 +18935,12 @@
 8:1 8:6 8:1-8:6 12:2-12:7
 12:2 12:7 8:1-8:6 12:2-12:7
 
+=== 102 pattern/generic-method-declare.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 7:2-7:8
+7:2 7:8 0:1-0:7 7:2-7:8
+9:1 9:2 9:1-9:2 9:12-9:13
+9:12 9:13 9:1-9:2 9:12-9:13
+
 === 48 pattern/global-focused-bindings.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8

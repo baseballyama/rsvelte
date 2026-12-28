@@ -5282,6 +5282,9 @@
 === 119 pattern/event-directive-named-class.svelte	js.map
 {"version":3,"mappings":";;yEAAA,CAAC;CACA,GAAG,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE,WAAY;;yDAGG,CAAC,4EAEA,CAAC;AAJtB,CAAC"}
 
+=== 288 pattern/generic-method-declare.svelte	js.map
+{"version":3,"mappings":";;;sCAAA,CAAC;EACA,MAAM,GAAG,CAAC,CAAC;GACV,AAAQ,GAAG,CAAI,CAAmB,EAAK,CAAC;IACvC,MAAM,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC;GACb,CAAC;EACF,CAAC;;EACD,KAAK,CAAC,KAAK,GAAG,GAAG,CAAC,GAAG,EAAE,CAAC,GAAG,CAAC,CAAC,CAAC,KAAK,CAAC,GAAG,CAAC,CAAC,CAAC;;iCAGvC,KAAK;CAFD,CAAC;"}
+
 === 88 pattern/global-focused-bindings.svelte	js.map
 {"version":3,"mappings":";;4DAAA,CAAC;CACA,GAAG,CAAC,OAAO,GAAU,KAAK,CAAE;;;AACrB,CAAC"}
 
