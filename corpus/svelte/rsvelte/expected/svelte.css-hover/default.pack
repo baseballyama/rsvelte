@@ -3370,6 +3370,8 @@ https://svelte.dev/e/expected_token
 
 === 0 lsp/Probe.svelte	hover.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	hover.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	hover.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	hover.txt
@@ -6432,6 +6434,8 @@ https://svelte.dev/e/attribute_duplicate
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
 
+=== 0 pattern/ambient-names/Chart.svelte	hover.txt
+
 === 0 pattern/bind-dashed-name.svelte	hover.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	hover.txt
@@ -6658,6 +6662,8 @@ https://svelte.dev/e/expected_token
 9:3 9:1-9:3 marked 1df57b30f13dda1c
 10:2 10:2-10:12 markdown 8e6072be2336815a
 10:7 10:2-10:12 markdown 8e6072be2336815a
+
+=== 0 pattern/generic-accessor-parameters.svelte	hover.txt
 
 === 0 pattern/generic-method-declare.svelte	hover.txt
 
@@ -9878,6 +9884,8 @@ https://svelte.dev/e/js_parse_error
 === 0 pattern/module-script-export-of-erased-type.svelte	hover.txt
 
 === 0 pattern/nested-derived-shadows-prop.svelte	hover.txt
+
+=== 0 pattern/nested-if-without-else.svelte	hover.txt
 
 === 3183 pattern/nested-rules-of-an-element-outside-the-component.svelte	hover.txt
 7:1 7:1-7:14 marked df05b1e1374b868f

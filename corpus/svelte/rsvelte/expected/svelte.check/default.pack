@@ -5622,6 +5622,9 @@
 === 3 lsp/Probe.svelte	json
 []
 
+=== 3 pattern/abstract-and-accessor-members.svelte	json
+[]
+
 === 3 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	json
 []
 
@@ -7674,6 +7677,22 @@
 	}
 ]
 
+=== 254 pattern/ambient-names/Chart.svelte	json
+[
+	{
+		"code": 1184,
+		"message": "Modifiers cannot appear here.\nIf this is a declare statement, move it into <script context=\"module\">..</script>",
+		"start": {
+			"line": 2,
+			"character": 1
+		},
+		"end": {
+			"line": 2,
+			"character": 8
+		}
+	}
+]
+
 === 3 pattern/bind-dashed-name.svelte	json
 []
 
@@ -8319,6 +8338,46 @@
 
 === 3 pattern/event-directive-named-class.svelte	json
 []
+
+=== 576 pattern/generic-accessor-parameters.svelte	json
+[
+	{
+		"code": 1024,
+		"message": "'readonly' modifier can only appear on a property declaration or index signature.",
+		"start": {
+			"line": 3,
+			"character": 2
+		},
+		"end": {
+			"line": 3,
+			"character": 10
+		}
+	},
+	{
+		"code": 1094,
+		"message": "An accessor cannot have type parameters.",
+		"start": {
+			"line": 4,
+			"character": 6
+		},
+		"end": {
+			"line": 4,
+			"character": 7
+		}
+	},
+	{
+		"code": 1094,
+		"message": "An accessor cannot have type parameters.",
+		"start": {
+			"line": 9,
+			"character": 6
+		},
+		"end": {
+			"line": 9,
+			"character": 7
+		}
+	}
+]
 
 === 400 pattern/generic-method-declare.svelte	json
 [
@@ -12035,6 +12094,9 @@
 []
 
 === 3 pattern/nested-derived-shadows-prop.svelte	json
+[]
+
+=== 3 pattern/nested-if-without-else.svelte	json
 []
 
 === 3 pattern/nested-rules-of-an-element-outside-the-component.svelte	json

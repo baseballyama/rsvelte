@@ -4509,6 +4509,9 @@ a5dadc7ffb00039313b3a1e9ecfd990ab0e7d3fb4d5c4965cf408c4be33541b5
 === 65 lsp/Probe.svelte	ast.sha256
 5ba6ef3ffcde306350172a8d1c81eaeb46e4bbcee8776f2c7ccd92704b8b4a7f
 
+=== 65 pattern/abstract-and-accessor-members.svelte	ast.sha256
+3b0b5403ed347d889788147ec887d1460657d69fcfe09efffb8b360d86bf0328
+
 === 65 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	ast.sha256
 c52df85365aacab4e1f98b1fc93711b4cea26d64d53730dc17eb9e41dec7d874
 
@@ -6514,6 +6517,9 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 	}
 }
 
+=== 65 pattern/ambient-names/Chart.svelte	ast.sha256
+621d68cce1ed3a9a529b7f5df7f89ed51efd9901900496c1a54d3d4cbec4fb2b
+
 === 65 pattern/bind-dashed-name.svelte	ast.sha256
 66242278d54d08bcde79007916bf078a93e9b3493be8ab1c874362e8fd33f9df
 
@@ -6820,6 +6826,9 @@ bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 
 === 65 pattern/event-directive-named-class.svelte	ast.sha256
 0b3a09f99a172d8659967a55519c07c8495489c78245b79c568134165f6b52d7
+
+=== 65 pattern/generic-accessor-parameters.svelte	ast.sha256
+ad69150deba8ec6aaa9307261e32744d8f6c911579627abac526faa6c2c5f868
 
 === 65 pattern/generic-method-declare.svelte	ast.sha256
 52abebe9ec13c3446472a3809028d8f6cfb2c290b4ac81993d8067e58fcd6e8a
@@ -10079,6 +10088,9 @@ d9da6aae405be4177aeb8cedc0256267bceb04e5a53275818ad0063cef845692
 
 === 65 pattern/nested-derived-shadows-prop.svelte	ast.sha256
 f9e7a581eb3cd0ba1f901bdbe0b6d0ea6fca4939fce99d0d79d7992065ed186f
+
+=== 65 pattern/nested-if-without-else.svelte	ast.sha256
+9ab0c02ee069325d7646505531c94d025ae04ad5da761b435ac383a687e853f8
 
 === 65 pattern/nested-rules-of-an-element-outside-the-component.svelte	ast.sha256
 6ae8507d3a1c71194977ef398d544f1470fae2b5f55297f890878ebefc83ba1b

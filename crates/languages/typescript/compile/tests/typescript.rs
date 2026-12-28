@@ -357,3 +357,52 @@ fn the_erasure_refuses_what_a_default_export_holds_as_it_refuses_it_elsewhere() 
         None
     );
 }
+
+/// An alias exported from below a namespace's body is a name of the namespace whose other reads
+/// the lowering does not write through it, so the erasure refuses it.
+#[test]
+fn an_alias_exported_below_a_namespaces_body_is_refused() {
+    for typescript in [
+        "namespace N { { export import X = A.B; } }",
+        "namespace N { if (A) export import X = A.B; }",
+    ] {
+        assert_eq!(
+            erasure_feature(typescript),
+            Some((Feature::ImportEquals, "export import X = A.B;".to_owned())),
+            "{typescript}"
+        );
+    }
+    for typescript in [
+        "namespace N { export import X = A.B; }",
+        "namespace N { { import X = A.B; } }",
+        "namespace N { { export import type X = A.B; } }",
+    ] {
+        assert_eq!(erasure_feature(typescript), None, "{typescript}");
+    }
+}
+
+#[test]
+fn a_parameter_with_only_override_is_a_parameter_property() {
+    // Svelte strips `override` and declares no field.
+    assert_eq!(
+        svelte_feature("class B {} class C extends B { constructor(override x) { super(); } }"),
+        None
+    );
+    // TypeScript lowers it as it lowers one with `public` or `readonly`.
+    for (typescript, at) in [
+        (
+            "class B {} class C extends B { constructor(override x) { super(); } }",
+            "override x",
+        ),
+        (
+            "class B {} class C extends B { constructor(override readonly x: T) { super(); } }",
+            "override readonly x: T",
+        ),
+    ] {
+        assert_eq!(
+            erasure_feature(typescript),
+            Some((Feature::ParameterProperty, at.to_owned())),
+            "{typescript}"
+        );
+    }
+}

@@ -2809,6 +2809,8 @@
 [{"startLine":0,"endLine":6}]
 === 29 lsp/Probe.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 30 pattern/abstract-and-accessor-members.svelte	folding.json
+[{"startLine":0,"endLine":18}]
 === 88 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	folding.json
 [{"startLine":0,"endLine":2},{"startLine":5,"endLine":17},{"startLine":23,"endLine":33}]
 === 89 pattern/adversarial/attributes/arrow-values-with-braces.svelte	folding.json
@@ -4107,6 +4109,8 @@
 [{"startLine":0,"endLine":27}]
 === 29 pattern/ambient-accessor-initializer.svelte	folding.json
 [{"startLine":0,"endLine":3}]
+=== 30 pattern/ambient-names/Chart.svelte	folding.json
+[{"startLine":0,"endLine":12}]
 === 29 pattern/bind-dashed-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/bind-dollar-store-member-name.svelte	folding.json
@@ -4251,6 +4255,8 @@
 [{"startLine":0,"endLine":1}]
 === 58 pattern/event-directive-named-class.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":8,"endLine":11}]
+=== 30 pattern/generic-accessor-parameters.svelte	folding.json
+[{"startLine":0,"endLine":10}]
 === 29 pattern/generic-method-declare.svelte	folding.json
 [{"startLine":0,"endLine":6}]
 === 30 pattern/generic-method-type-parameters.svelte	folding.json
@@ -5765,6 +5771,8 @@
 [{"startLine":0,"endLine":2}]
 === 30 pattern/nested-derived-shadows-prop.svelte	folding.json
 [{"startLine":0,"endLine":17}]
+=== 29 pattern/nested-if-without-else.svelte	folding.json
+[{"startLine":0,"endLine":8}]
 === 58 pattern/nested-rules-of-an-element-outside-the-component.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":6,"endLine":70}]
 === 30 pattern/optional-chain-type-boundary.svelte	folding.json

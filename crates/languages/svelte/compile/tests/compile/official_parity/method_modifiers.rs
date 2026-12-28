@@ -66,6 +66,8 @@ const ACCEPTED: &[&str] = &[
     "override readonly m<T>() {}",
     "static declare m<T>() {}",
     "static readonly get m<T>() { return 1; }",
+    "readonly set m<T>(v) {}",
+    "static readonly set m<T>(v?) {}",
 ];
 
 /// Members svelte 5.63.0 rejects: after `async` the word is the method's name, `declare` is not
@@ -79,6 +81,9 @@ const REJECTED: &[&str] = &[
     "public async readonly m<T>() {}",
     "declare get m<T>() { return 1; }",
     "readonly set m<T>() {}",
+    "readonly set m<T>(a, b) {}",
+    "readonly get m<T>(a) { return 1; }",
+    "declare set m<T>(v) {}",
 ];
 
 /// Members where a `static` ends its line, and the class body each compiles to. TypeScript reads

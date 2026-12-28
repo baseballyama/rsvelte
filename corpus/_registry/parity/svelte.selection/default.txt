@@ -1,4 +1,4 @@
-# svelte.selection/default: 34723 match
+# svelte.selection/default: 34726 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	unexpected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/each01-input.svelte	unexpected
@@ -1260,6 +1260,7 @@ svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/05-module-decoy/+page.svelte	unexpected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/08-computed-rest/+page.svelte	unexpected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/09-nested-fn/+page.svelte	unexpected
+svelte/rsvelte/pattern/abstract-and-accessor-members.svelte	unexpected
 svelte/rsvelte/pattern/adversarial/components/rejected-self-placement.svelte	unexpected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-mid-selector.svelte	unexpected
 svelte/rsvelte/pattern/adversarial/events-actions-transitions/rejected-animate-placement.svelte	unexpected

@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31975 match
+# svelte.compile.sourcemap/client: 31978 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -3770,6 +3770,7 @@ svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/05-module-decoy/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/08-computed-rest/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/09-nested-fn/+page.svelte	official-rejected
+svelte/rsvelte/pattern/abstract-and-accessor-members.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/components/rejected-self-placement.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-keyframes-selector.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-mid-selector.svelte	official-rejected

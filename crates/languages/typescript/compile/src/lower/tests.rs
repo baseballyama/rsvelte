@@ -10,6 +10,21 @@ fn emitted(written: &str) -> String {
     crate::emit(&parsed.program)
 }
 
+/// `ts.compile`'s output for `written`, whose only errors are of an alias or an export below the
+/// top level of a namespace, which only TypeScript's checker reports.
+fn emitted_below_the_top_level(written: &str) -> String {
+    let allocator = Allocator::default();
+    let parsed = Parser::new(&allocator, written, SourceType::ts()).parse();
+    for diagnostic in &parsed.diagnostics {
+        let message = diagnostic.message.as_ref();
+        assert!(
+            message.ends_with("can only be used at the top level of a module"),
+            "{message}"
+        );
+    }
+    crate::emit(&parsed.program)
+}
+
 /// TypeScript's output, through the same printer and nothing else, since the printer lays code
 /// out in its own way.
 fn printed(javascript: &str) -> String {
@@ -477,5 +492,78 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
             "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, \
                 N.n = n, N.x = x; })(N || (N = {}));",
         ),
+    ]);
+}
+
+/// TypeScript writes an alias in a block of a namespace as it writes one in the namespace's body:
+/// a `var`, also where it is a statement's body.
+#[test]
+fn an_alias_in_a_block_of_a_namespace_is_written_as_one_in_its_body() {
+    for (typescript, javascript) in [
+        (
+            "namespace N { { import X = A.B; console.log(X); } }",
+            "\"use strict\"; var N; \
+                (function (N) { { var X = A.B; console.log(X); } })(N || (N = {}));",
+        ),
+        (
+            "namespace N { if (A) import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { if (A) var X = A.B; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { while (0) import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { while (0) var X = A.B; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { l: import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { l: var X = A.B; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { if (A) { import X = A; console.log(X); } }",
+            "\"use strict\"; var N; \
+                (function (N) { if (A) { var X = A; console.log(X); } })(N || (N = {}));",
+        ),
+        (
+            "namespace N { function f() { { import X = A.B; return X; } } }",
+            "\"use strict\"; var N; \
+                (function (N) { function f() { { var X = A.B; return X; } } })(N || (N = \
+                {}));",
+        ),
+    ] {
+        assert_eq!(
+            emitted_below_the_top_level(typescript),
+            printed(javascript),
+            "{typescript}"
+        );
+    }
+}
+
+/// An alias of a module stays as TypeScript keeps it below a namespace's body.
+#[test]
+fn an_alias_of_a_module_below_a_namespaces_body_stays() {
+    for typescript in [
+        "namespace N { { import X = require('y'); } }",
+        "namespace N { function f() { import X = require('y'); } }",
+    ] {
+        let emitted = emitted_below_the_top_level(typescript);
+        assert!(emitted.contains("import X = require(\"y\");"), "{emitted}");
+    }
+}
+
+/// TypeScript's parser reads `global {}` without `declare`, and its emit lowers one with values as
+/// a namespace named `global`; only its checker refuses it.
+#[test]
+fn a_global_block_without_declare_lowers_as_a_namespace() {
+    assert_emits(&[
+        (
+            "global { export const a = 1; }",
+            "\"use strict\"; var global; (function (global) { global.a = 1; })(global || (global = \
+                {}));",
+        ),
+        (
+            "function f() { global { const a = 1; } }",
+            "\"use strict\"; function f() { let global; (function (global) { const a = 1; \
+                })(global || (global = {})); }",
+        ),
+        ("global { interface X {} }", "\"use strict\";"),
     ]);
 }

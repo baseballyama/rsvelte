@@ -6539,6 +6539,10 @@
 === 17 lsp/Probe.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 29 pattern/abstract-and-accessor-members.svelte	tag-close.txt
+0:18 $0</script>
+21:3 $0</p>
+
 === 77 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	tag-close.txt
 0:8 $0</script>
 16:1 $0</button>
@@ -11512,6 +11516,9 @@
 === 17 pattern/ambient-accessor-initializer.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 17 pattern/ambient-names/Chart.svelte	tag-close.txt
+0:18 $0</script>
+
 === 16 pattern/bind-dashed-name.svelte	tag-close.txt
 0:8 $0</script>
 
@@ -11760,6 +11767,9 @@
 === 31 pattern/event-directive-named-class.svelte	tag-close.txt
 0:8 $0</script>
 8:7 $0</style>
+
+=== 17 pattern/generic-accessor-parameters.svelte	tag-close.txt
+0:18 $0</script>
 
 === 28 pattern/generic-method-declare.svelte	tag-close.txt
 0:18 $0</script>
@@ -15552,6 +15562,9 @@
 0:25 $0</script>
 
 === 16 pattern/nested-derived-shadows-prop.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/nested-if-without-else.svelte	tag-close.txt
 0:8 $0</script>
 
 === 92 pattern/nested-rules-of-an-element-outside-the-component.svelte	tag-close.txt

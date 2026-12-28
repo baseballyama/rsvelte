@@ -11728,6 +11728,13 @@ https://svelte.dev/e/expected_token
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 3:2 3:2-3:8 markdown a8665280a436c6a6
 
+=== 203 pattern/abstract-and-accessor-members.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+19:2 19:2-19:8 markdown a8665280a436c6a6
+21:1 21:1-21:2 markdown d23d57b2c55694f8
+21:26 21:26-21:27 markdown d23d57b2c55694f8
+
 === 988 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 3:2 3:2-3:8 markdown a8665280a436c6a6
@@ -21149,6 +21156,14 @@ https://svelte.dev/e/attribute_duplicate
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
 
+=== 245 pattern/ambient-names/Chart.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+13:2 13:2-13:8 markdown a8665280a436c6a6
+15:1 15:1-15:7 markdown 063c37eadb22b208
+15:8 15:8-15:17 markdown fa2b1504bc7351b0
+15:29 15:29-15:35 markdown 063c37eadb22b208
+
 === 114 pattern/bind-dashed-name.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
@@ -21703,6 +21718,11 @@ https://svelte.dev/e/expected_token
 6:34 6:34-6:35 markdown d23d57b2c55694f8
 8:1 8:1-8:6 markdown d347c7749687dae8
 12:2 12:2-12:7 markdown d347c7749687dae8
+
+=== 118 pattern/generic-accessor-parameters.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+11:2 11:2-11:8 markdown a8665280a436c6a6
 
 === 194 pattern/generic-method-declare.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -28094,6 +28114,10 @@ https://svelte.dev/e/js_parse_error
 20:1 20:1-20:4 markdown 4a87e9ccd6f2c172
 20:5 20:5-20:14 markdown fa2b1504bc7351b0
 20:23 20:23-20:26 markdown 4a87e9ccd6f2c172
+
+=== 76 pattern/nested-if-without-else.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
 
 === 399 pattern/nested-rules-of-an-element-outside-the-component.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

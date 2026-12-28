@@ -1,4 +1,4 @@
-# svelte.compile.comments/server: 31891 match
+# svelte.compile.comments/server: 31894 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -3822,6 +3822,7 @@ svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/05-module-decoy/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/08-computed-rest/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/09-nested-fn/+page.svelte	official-rejected
+svelte/rsvelte/pattern/abstract-and-accessor-members.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/components/rejected-self-placement.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-keyframes-selector.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-mid-selector.svelte	official-rejected

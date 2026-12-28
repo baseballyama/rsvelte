@@ -10321,6 +10321,12 @@
 0:1 0:7 0:1-0:7 3:2-3:8
 3:2 3:8 0:1-0:7 3:2-3:8
 
+=== 120 pattern/abstract-and-accessor-members.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 19:2-19:8
+19:2 19:8 0:1-0:7 19:2-19:8
+21:1 21:2 21:1-21:2 21:26-21:27
+21:26 21:27 21:1-21:2 21:26-21:27
+
 === 294 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 3:2-3:8
 3:2 3:8 0:1-0:7 3:2-3:8
@@ -18489,6 +18495,12 @@
 0:1 0:7 0:1-0:7 4:2-4:8
 4:2 4:8 0:1-0:7 4:2-4:8
 
+=== 120 pattern/ambient-names/Chart.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+15:1 15:7 15:1-15:7 15:29-15:35
+15:29 15:35 15:1-15:7 15:29-15:35
+
 === 48 pattern/bind-dashed-name.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
@@ -18940,6 +18952,10 @@
 6:34 6:35 6:1-6:2 6:34-6:35
 8:1 8:6 8:1-8:6 12:2-12:7
 12:2 12:7 8:1-8:6 12:2-12:7
+
+=== 54 pattern/generic-accessor-parameters.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 11:2-11:8
+11:2 11:8 0:1-0:7 11:2-11:8
 
 === 102 pattern/generic-method-declare.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 7:2-7:8
@@ -24972,6 +24988,10 @@
 18:2 18:8 0:1-0:7 18:2-18:8
 20:1 20:4 20:1-20:4 20:23-20:26
 20:23 20:26 20:1-20:4 20:23-20:26
+
+=== 48 pattern/nested-if-without-else.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
 
 === 273 pattern/nested-rules-of-an-element-outside-the-component.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8

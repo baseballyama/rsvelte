@@ -7,6 +7,7 @@ use oxc_span::GetSpan;
 
 use super::word::Home;
 
+mod exported;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -19,6 +20,10 @@ pub struct Locator {
     pub(super) rest: AroundRest,
     /// For [`Find::Redeclared`], whether the first declaration is a type alias or an interface.
     pub(super) first_is_type: bool,
+    /// For [`Find::Redeclared`], whether a declaration is one TypeScript's emit rewrites: either
+    /// one an enum or a namespace, or the first a value a namespace exports, whose name it reads
+    /// from the namespace. The outermost node that decides wins.
+    pub(super) rewritten: Option<bool>,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
     /// For [`Find::UncheckedName`], whether acorn checks the names of the innermost parameter
@@ -107,9 +112,9 @@ pub(super) enum Find {
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
     /// The head, after its decorators, of the class method with type parameters whose modifier
-    /// is the label, a getter too where `getter`: acorn-typescript rejects a method's `declare`
-    /// or `readonly` only where a `(` follows its name.
-    GenericMethodModifier { getter: bool },
+    /// is the label, an accessor too where `accessor`: acorn-typescript rejects a method's
+    /// `declare` or `readonly` only where a `(` follows its name.
+    GenericMethodModifier { accessor: bool },
     /// The node that declares the label as a name acorn reads without checking it: a type
     /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
     /// a body.
@@ -156,6 +161,7 @@ impl Locator {
             find,
             found: None,
             first_is_type: false,
+            rewritten: None,
             home: None,
             parameters_checked: None,
             walked: false,
@@ -215,6 +221,22 @@ impl Locator {
         // one that has a body.
         if let Some(checked) = parameters_checked(kind).filter(|_| around) {
             self.found = (!checked).then(|| (kind.span().start, kind.ty()));
+        }
+        let rewritten = match kind {
+            // TypeScript binds the name to its first declaration, so the emit reads the namespace's
+            // property only where that one is exported and nothing after it binds the name anew.
+            AstKind::TSModuleBlock(block) => exported::rewritten(block, first),
+            AstKind::TSEnumDeclaration(it) => {
+                (it.id.span == self.label || it.id.span == first).then_some(true)
+            }
+            AstKind::TSNamespaceDeclaration(it) => {
+                (it.id.span == self.label || it.id.span == first).then_some(true)
+            }
+            _ => None,
+        };
+        self.rewritten = self.rewritten.or(rewritten);
+        if rewritten == Some(true) {
+            return;
         }
         let name = match kind {
             AstKind::FormalParameters(it) if around && self.found.is_none() => {
@@ -380,8 +402,8 @@ impl Locator {
             {
                 it.span.start
             }
-            (Find::GenericMethodModifier { getter }, AstKind::MethodDefinition(it))
-                if let Some(head) = generic_head(it, self.label, getter) =>
+            (Find::GenericMethodModifier { accessor }, AstKind::MethodDefinition(it))
+                if let Some(head) = generic_head(it, self.label, accessor) =>
             {
                 head
             }

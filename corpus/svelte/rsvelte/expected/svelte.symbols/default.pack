@@ -2801,6 +2801,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":8,"character":13}}}]
 === 112 lsp/Probe.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
+=== 222 pattern/abstract-and-accessor-members.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":19,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":21,"character":28}}}]
 === 562 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}},{"name":"button","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":18,"character":9}}},{"name":"div#panel","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":75}}},{"name":"div","containerName":"","range":{"start":{"line":21,"character":0},"end":{"line":21,"character":62}}},{"name":"div","containerName":"","range":{"start":{"line":23,"character":0},"end":{"line":34,"character":6}}}]
 === 887 pattern/adversarial/attributes/arrow-values-with-braces.svelte	symbols.json
@@ -4099,6 +4101,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":28,"character":9}}},{"name":"b","containerName":"","range":{"start":{"line":30,"character":0},"end":{"line":30,"character":44}}},{"name":"b","containerName":"","range":{"start":{"line":31,"character":0},"end":{"line":31,"character":20}}}]
 === 112 pattern/ambient-accessor-initializer.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 227 pattern/ambient-names/Chart.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}},{"name":"canvas","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":36}}}]
 === 223 pattern/bind-dashed-name.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":18}}}]
 === 223 pattern/bind-dollar-store-member-name.svelte	symbols.json
@@ -4243,6 +4247,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}}]
 === 548 pattern/event-directive-named-class.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"span","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":38}}},{"name":"em","containerName":"","range":{"start":{"line":5,"character":0},"end":{"line":5,"character":22}}},{"name":"p","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":6,"character":36}}},{"name":"style","containerName":"","range":{"start":{"line":8,"character":0},"end":{"line":12,"character":8}}}]
+=== 113 pattern/generic-accessor-parameters.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":11,"character":9}}}]
 === 219 pattern/generic-method-declare.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":9,"character":0},"end":{"line":9,"character":14}}}]
 === 222 pattern/generic-method-type-parameters.svelte	symbols.json
@@ -5757,6 +5763,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":3,"character":9}}}]
 === 224 pattern/nested-derived-shadows-prop.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":18,"character":9}}},{"name":"div","containerName":"","range":{"start":{"line":20,"character":0},"end":{"line":20,"character":27}}}]
+=== 112 pattern/nested-if-without-else.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":9,"character":9}}}]
 === 563 pattern/nested-rules-of-an-element-outside-the-component.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"Box","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":52}}},{"name":"span.x","containerName":"Box","range":{"start":{"line":4,"character":5},"end":{"line":4,"character":46}}},{"name":"i.y","containerName":"span.x","range":{"start":{"line":4,"character":21},"end":{"line":4,"character":39}}},{"name":"style","containerName":"","range":{"start":{"line":6,"character":0},"end":{"line":71,"character":8}}}]
 === 222 pattern/optional-chain-type-boundary.svelte	symbols.json

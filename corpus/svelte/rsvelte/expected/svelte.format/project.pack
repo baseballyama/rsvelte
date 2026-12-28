@@ -16705,6 +16705,30 @@ const parityProbe: number = 1;
 parityProbe;
 </script>
 
+=== 385 pattern/abstract-and-accessor-members.svelte	svelte
+<script lang="ts">
+abstract class Shape {
+	abstract area(): number;
+	protected abstract name: string;
+	abstract accessor label: string;
+	abstract get sides(): number;
+	accessor scale = 1;
+	static accessor count: number;
+}
+class Square extends Shape {
+	name = 'square';
+	label = 'Square';
+	area() {
+		return 1;
+	}
+	get sides() {
+		return 4;
+	}
+}
+</script>
+
+<p>{new Square().area()}</p>
+
 === 617 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	svelte
 <script>
 let expanded = $state(false);
@@ -33321,6 +33345,24 @@ declare class C {
 }
 </script>
 
+=== 374 pattern/ambient-names/Chart.svelte	svelte
+<script lang="ts">
+// A chart library loaded from a script tag, typed here.
+declare class Chart {
+	constructor(canvas: HTMLCanvasElement, config: object);
+	destroy(): void;
+}
+
+let canvas: HTMLCanvasElement;
+
+$effect(() => {
+	const chart = new (window as any).Chart(canvas, { type: 'bar' });
+	return () => chart.destroy();
+});
+</script>
+
+<canvas bind:this={canvas}></canvas>
+
 === 58 pattern/bind-dashed-name.svelte	svelte
 <script>
 let a = $state(0);
@@ -34149,6 +34191,20 @@ em {
 	color: red;
 }
 </style>
+
+=== 172 pattern/generic-accessor-parameters.svelte	svelte
+<script lang="ts">
+	class B {}
+	class C extends B {
+		readonly set m<T>(v: T) {}
+		get n<T>(): number {
+			return 1;
+		}
+	}
+	const o = {
+		set m<T>(v: T) {},
+	};
+</script>
 
 === 168 pattern/generic-method-declare.svelte	svelte
 <script lang="ts">
@@ -46807,6 +46863,23 @@ setup(1);
 </script>
 
 <div bind:this={ref}></div>
+
+=== 230 pattern/nested-if-without-else.svelte	svelte
+<script>
+let c = $state(1);
+const f = () => {};
+if (c) if (c) f();
+if (c) for (;;) if (c) f();
+if (c) while (c) if (c) f();
+if (c) l: if (c) f();
+if (c)
+	if (c) f();
+	else f();
+if (c)
+	for (;;)
+		if (c) f();
+		else f();
+</script>
 
 === 788 pattern/nested-rules-of-an-element-outside-the-component.svelte	svelte
 <script>

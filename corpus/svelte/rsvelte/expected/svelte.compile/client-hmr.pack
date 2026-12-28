@@ -71865,6 +71865,22 @@ if (import.meta.hot) {
 }
 
 export default Probe;
+=== 726 pattern/abstract-and-accessor-members.svelte	error.json
+{
+	"code": "typescript_invalid_feature",
+	"message": "TypeScript language features like accessor fields (related TSC proposal is not stage 4 yet) are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 107
+	},
+	"end": {
+		"line": 5,
+		"column": 34,
+		"character": 139
+	}
+}
+
 === 1700 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -137689,6 +137705,50 @@ export default Type_only_imports_and_exports;
 	}
 }
 
+=== 988 pattern/ambient-names/Chart.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Chart[$.FILENAME] = 'pattern/ambient-names/Chart.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<canvas></canvas>`), Chart[$.FILENAME], [[16, 0]]);
+
+function Chart($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Chart);
+
+	// A chart library loaded from a script tag, typed here.
+	let canvas;
+
+	$.user_effect(() => {
+		const chart = new window.Chart(canvas, { type: 'bar' });
+
+		return () => chart.destroy();
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var canvas_1 = root();
+
+	$.bind_this(canvas_1, ($$value) => canvas = $$value, () => canvas);
+	root.hydrate_assign_locations(canvas_1);
+	$.append($$anchor, canvas_1);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Chart = $.hmr(Chart);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Chart[$.HMR].update(module.default);
+	});
+}
+
+export default Chart;
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",
@@ -142106,6 +142166,45 @@ export default Event_directive_named_class;
 	}
 ]
 
+=== 807 pattern/generic-accessor-parameters.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic_accessor_parameters[$.FILENAME] = 'pattern/generic-accessor-parameters.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Generic_accessor_parameters($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic_accessor_parameters);
+
+	class B {}
+
+	class C extends B {
+		set m(v) {}
+
+		get n() {
+			return 1;
+		}
+	}
+
+	const o = { set m(v) {} };
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Generic_accessor_parameters = $.hmr(Generic_accessor_parameters);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Generic_accessor_parameters[$.HMR].update(module.default);
+	});
+}
+
+export default Generic_accessor_parameters;
 === 1013 pattern/generic-method-declare.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -186818,6 +186917,230 @@ if (import.meta.hot) {
 }
 
 export default Nested_derived_shadows_prop;
+=== 867 pattern/nested-if-without-else.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Nested_if_without_else[$.FILENAME] = 'pattern/nested-if-without-else.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+function Nested_if_without_else($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Nested_if_without_else);
+
+	let c = 1;
+	const f = () => {};
+
+	if (c) if (c) f();
+	if (c) for (; ; ) if (c) f();
+	if (c) while (c) if (c) f();
+	if (c) l: if (c) f();
+	if (c) if (c) f(); else f();
+	if (c) for (; ; ) if (c) f(); else f();
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Nested_if_without_else = $.hmr(Nested_if_without_else);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Nested_if_without_else[$.HMR].update(module.default);
+	});
+}
+
+export default Nested_if_without_else;
+=== 4572 pattern/nested-if-without-else.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 55
+		},
+		"end": {
+			"line": 4,
+			"column": 6,
+			"character": 56
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 12,
+			"character": 62
+		},
+		"end": {
+			"line": 4,
+			"column": 13,
+			"character": 63
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 75
+		},
+		"end": {
+			"line": 5,
+			"column": 6,
+			"character": 76
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 21,
+			"character": 91
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 92
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 104
+		},
+		"end": {
+			"line": 6,
+			"column": 6,
+			"character": 105
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 15,
+			"character": 114
+		},
+		"end": {
+			"line": 6,
+			"column": 16,
+			"character": 115
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 22,
+			"character": 121
+		},
+		"end": {
+			"line": 6,
+			"column": 23,
+			"character": 122
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 5,
+			"character": 134
+		},
+		"end": {
+			"line": 7,
+			"column": 6,
+			"character": 135
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 15,
+			"character": 144
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 145
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 157
+		},
+		"end": {
+			"line": 8,
+			"column": 6,
+			"character": 158
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 8,
+			"column": 12,
+			"character": 164
+		},
+		"end": {
+			"line": 8,
+			"column": 13,
+			"character": 165
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 187
+		},
+		"end": {
+			"line": 9,
+			"column": 6,
+			"character": 188
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 21,
+			"character": 203
+		},
+		"end": {
+			"line": 9,
+			"column": 22,
+			"character": 204
+		}
+	}
+]
+
 === 989 pattern/nested-rules-of-an-element-outside-the-component.svelte	css
 
 	.box {

@@ -97,7 +97,8 @@ impl StructSerializer for Node<'_, '_> {
         let writer = &mut *self.writer;
         if key == "type" {
             value.serialize(&mut *writer);
-            self.kind = writer.types.acorn(writer.out.staged());
+            let (kind, modifiers) = writer.types.acorn(writer.out.staged());
+            self.kind = kind;
             writer.out.discard_staged();
             self.index = Some(writer.seen);
             if std::mem::take(&mut writer.hoist) {
@@ -109,6 +110,9 @@ impl StructSerializer for Node<'_, '_> {
                 writer.opened(self.at);
             }
             writer.key("type").kind(self.kind);
+            for &modifier in modifiers {
+                writer.key(modifier).boolean(true);
+            }
             return;
         }
         writer.slot = (key, None);
@@ -282,17 +286,20 @@ impl SequenceSerializer for List<'_, '_> {
 
 /// The `type`s of the nodes written, by the JSON text oxc writes of each, one slot each: there
 /// are a few hundred, and every node asks.
-pub(in crate::parse) struct Types([(&'static str, &'static str); TYPES]);
+pub(in crate::parse) struct Types([(&'static str, Acorn); TYPES]);
+
+/// acorn's name of a type, and the modifiers acorn-typescript writes as fields instead.
+type Acorn = (&'static str, &'static [&'static str]);
 
 const TYPES: usize = 64;
 
 impl Types {
     pub(in crate::parse) const fn new() -> Self {
-        Self([("", ""); TYPES])
+        Self([("", ("", &[])); TYPES])
     }
 
-    /// acorn's name of the type oxc writes as `json`.
-    fn acorn(&mut self, json: &str) -> &'static str {
+    /// acorn's name of the type oxc writes as `json`, and the modifiers it stands for.
+    fn acorn(&mut self, json: &str) -> Acorn {
         let bytes = json.as_bytes();
         let at = |index: usize| usize::from(bytes.get(index).copied().unwrap_or(0));
         let slot = (bytes.len() ^ (at(1) << 2) ^ (at(bytes.len().wrapping_sub(2)) << 4)) % TYPES;
@@ -301,7 +308,7 @@ impl Types {
             return name;
         }
         let oxc = json.trim_matches('"');
-        let name = acorn_type(oxc).unwrap_or_else(|| leak(oxc));
+        let name = acorn_type(oxc).unwrap_or_else(|| (leak(oxc), &[]));
         self.0[slot] = (leak(json), name);
         name
     }
@@ -340,11 +347,16 @@ fn intern(names: &mut rustc_hash::FxHashSet<&'static str>, name: &str) -> &'stat
     })
 }
 
-/// The `type` acorn-typescript gives the node oxc calls `oxc`, where the two differ.
-fn acorn_type(oxc: &str) -> Option<&'static str> {
+/// The `type` acorn-typescript gives the node oxc calls `oxc`, where the two differ, with the
+/// modifiers it writes as fields where oxc's type names them.
+fn acorn_type(oxc: &str) -> Option<Acorn> {
     Some(match oxc {
-        "TSInterfaceHeritage" | "TSClassImplements" => "TSExpressionWithTypeArguments",
-        "TSEmptyBodyFunctionExpression" => "TSDeclareMethod",
+        "TSInterfaceHeritage" | "TSClassImplements" => ("TSExpressionWithTypeArguments", &[]),
+        "TSEmptyBodyFunctionExpression" => ("TSDeclareMethod", &[]),
+        "TSAbstractMethodDefinition" => ("MethodDefinition", &["abstract"]),
+        "TSAbstractPropertyDefinition" => ("PropertyDefinition", &["abstract"]),
+        "AccessorProperty" => ("PropertyDefinition", &["accessor"]),
+        "TSAbstractAccessorProperty" => ("PropertyDefinition", &["abstract", "accessor"]),
         _ => return None,
     })
 }

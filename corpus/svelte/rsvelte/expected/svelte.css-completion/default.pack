@@ -3634,6 +3634,8 @@ https://svelte.dev/e/expected_token
 
 === 0 lsp/Probe.svelte	completion.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	completion.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	completion.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	completion.txt
@@ -7587,6 +7589,8 @@ https://svelte.dev/e/attribute_duplicate
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
 
+=== 0 pattern/ambient-names/Chart.svelte	completion.txt
+
 === 0 pattern/bind-dashed-name.svelte	completion.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	completion.txt
@@ -7913,6 +7917,8 @@ https://svelte.dev/e/expected_token
 10:7 888 0 2dc9b879dc607dd8
 10:9 180 0 6dee4e9a68a104cb
 10:12 180 0 6dee4e9a68a104cb
+
+=== 0 pattern/generic-accessor-parameters.svelte	completion.txt
 
 === 0 pattern/generic-method-declare.svelte	completion.txt
 
@@ -11771,6 +11777,8 @@ https://svelte.dev/e/js_parse_error
 === 0 pattern/module-script-export-of-erased-type.svelte	completion.txt
 
 === 0 pattern/nested-derived-shadows-prop.svelte	completion.txt
+
+=== 0 pattern/nested-if-without-else.svelte	completion.txt
 
 === 2304 pattern/nested-rules-of-an-element-outside-the-component.svelte	completion.txt
 7:1 380 0 d24abd4a98c4cf8d
