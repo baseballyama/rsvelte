@@ -9,9 +9,7 @@ use rsvelte_kernel::source::positions::Span;
 
 use super::{Part, TreeBuilder, parentheses, static_fields};
 use crate::acorn_grammar::{lexed, read_before_stopping, rejection};
-use crate::syntax_error::{
-    SyntaxError, TypescriptEslintAt, acorn_stop, syntax_error, typescript_eslint_at,
-};
+use crate::syntax_error::{Locator, SyntaxError, acorn_stop, syntax_error, typescript_eslint_at};
 use crate::{ProgramIdentifier, TypeScriptReader};
 
 impl<'a> TreeBuilder<'a> {
@@ -84,9 +82,10 @@ impl<'a> TreeBuilder<'a> {
             .map_err(|rejected| {
                 let program = (rejected.recovered).map(|program| &self.programs[program].0);
                 let errors = rejected.diagnostics.into_iter().map(|e| {
-                    let at = program.map_or_else(TypescriptEslintAt::default, |program| {
-                        typescript_eslint_at(&e, |locator| Part::Program(program).walk(locator), 0)
+                    let walk = program.map(|program| {
+                        move |locator: &mut Locator| Part::Program(program).walk(locator)
                     });
+                    let at = typescript_eslint_at(&e, text, walk, 0);
                     let mut error = syntax_error([e], text, &[], start, 0);
                     error.typescript_eslint_at = at;
                     error
