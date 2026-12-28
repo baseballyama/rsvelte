@@ -32,6 +32,7 @@ mod redeclarations;
 mod runes;
 mod signatures;
 mod single_statements;
+mod static_line_breaks;
 mod strict_names;
 mod transitions;
 

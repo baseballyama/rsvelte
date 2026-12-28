@@ -208,6 +208,9 @@ fn parse_as(
     let parsed = Tree::build_keeping_parts(source_text, |builder| {
         builder.leave_unchecked(&ACORN_UNCHECKED_TYPESCRIPT_RULES);
         builder.read_as_acorn(TypeScriptReader::AcornTypescript);
+        if scripts == Scripts::Read {
+            builder.read_static_line_breaks_as_fields();
+        }
         let mut parser = Parser {
             // Upstream parses the component without its trailing whitespace, so that is where
             // the input ends; offsets into it are offsets into the document.

@@ -81,17 +81,11 @@ const REJECTED: &[&str] = &[
     "readonly set m<T>() {}",
 ];
 
-/// Members where a `static` ends its line, which acorn-typescript reads as a field named
-/// `static` before the method: svelte 5.63.0 compiles `static\ndeclare m<T>() {}` to
-/// `static; m() {}`. oxc reads the `static` as a modifier, so rsvelte refuses them rather than
-/// compile another class.
-const STATIC_FIELDS: &[&str] = &[
-    "static\ndeclare m<T>() {}",
-    "static\r\ndeclare m<T>() {}",
-    "static\nreadonly m<T>() {}",
-    "static\r\nreadonly m<T>() {}",
+/// Members where modifiers come before a `static` that ends its line, so acorn-typescript gives
+/// them to a field named `static`: svelte 5.63.0 compiles `declare static\nm<T>() {}` to
+/// `m() {}`. oxc checks them as the method's, and rsvelte refuses them.
+const BEFORE_STATIC_FIELDS: &[&str] = &[
     "declare static\nm<T>() {}",
-    "static\nreadonly get m<T>() { return 1; }",
     "readonly static\nget m<T>() { return 1; }",
 ];
 
@@ -113,8 +107,8 @@ fn a_method_s_declare_or_readonly_is_a_modifier_only_where_acorn_typescript_read
 }
 
 #[test]
-fn a_static_that_ends_its_line_is_refused_rather_than_read_as_a_modifier() {
-    for member in STATIC_FIELDS {
+fn a_method_modifier_before_a_static_that_ends_its_line_is_refused() {
+    for member in BEFORE_STATIC_FIELDS {
         let source =
             format!("<script lang=\"ts\">class P {{}}\nclass C extends P {{ {member} }}</script>");
         let outcome = rsvelte_svelte_compile::compile(&source, &CompileOptions::default());

@@ -18,6 +18,7 @@ mod number;
 mod parentheses;
 mod program;
 mod recorded;
+mod static_fields;
 pub use program::{Holes, Rejected, WithHoles};
 pub use recorded::{Part as RecordedPart, Recorded};
 
@@ -57,6 +58,8 @@ pub struct TreeBuilder<'a> {
     unchecked: Unchecked,
     unchecked_errors: Vec<SyntaxError>,
     as_acorn: Option<TypeScriptReader>,
+    /// Whether a `static` that ends its line in a TypeScript class body is a field.
+    static_line_break_fields: bool,
     acorn_rejection: Option<Stop>,
     acorn_rejection_outside_programs: Option<Stop>,
     /// Whether the part read now is one the host keeps as text and never gives acorn.
@@ -114,6 +117,7 @@ impl<'a> TreeBuilder<'a> {
             unchecked: Unchecked::Rules(&NOTHING),
             unchecked_errors: Vec::new(),
             as_acorn: None,
+            static_line_break_fields: false,
             acorn_rejection: None,
             acorn_rejection_outside_programs: None,
             unread_by_acorn: false,
@@ -141,6 +145,13 @@ impl<'a> TreeBuilder<'a> {
     /// [`crate::Tree::acorn_rejection_outside_programs`] read.
     pub const fn read_as_acorn(&mut self, typescript: TypeScriptReader) {
         self.as_acorn = Some(typescript);
+    }
+
+    /// Reads a `static` that ends its line in a class body read as acorn-typescript as that
+    /// parser does, as a field named `static`, for a host that compiles as svelte does; a linter
+    /// reads it as a modifier, as typescript-eslint does.
+    pub const fn read_static_line_breaks_as_fields(&mut self) {
+        self.static_line_break_fields = true;
     }
 
     /// Reads with `read` a part the host keeps as text and never gives acorn, such as a script's

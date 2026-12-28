@@ -7,12 +7,12 @@ use oxc_parser::{Kind, Parser};
 use oxc_span::SourceType;
 use rsvelte_kernel::source::positions::Span;
 
-use super::{Part, TreeBuilder, parentheses};
-use crate::ProgramIdentifier;
+use super::{Part, TreeBuilder, parentheses, static_fields};
 use crate::acorn_grammar::{lexed, read_before_stopping, rejection};
 use crate::syntax_error::{
     SyntaxError, TypescriptEslintAt, acorn_stop, syntax_error, typescript_eslint_at,
 };
+use crate::{ProgramIdentifier, TypeScriptReader};
 
 impl<'a> TreeBuilder<'a> {
     /// Parses `range` of the document as a program, such as the body of a `<script>` element.
@@ -227,6 +227,11 @@ impl<'a> TreeBuilder<'a> {
             }));
         }
         let mut program = parsed.program;
+        if self.static_line_break_fields
+            && self.typescript_reader(source_type) == Some(TypeScriptReader::AcornTypescript)
+        {
+            static_fields::split(self.allocator, &mut program, &parsed.tokens);
+        }
         let erased = erase(self.allocator, &mut program, !parsed.diagnostics.is_empty());
         if !erased.is_empty() {
             parsed.diagnostics.retain(|error| !in_spans(error, &erased));
