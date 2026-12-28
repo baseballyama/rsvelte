@@ -31033,6 +31033,8 @@ Rule: "svelte/consistent-selector-style"
 === 63 pattern/module-namespace-ambient-class.svelte.ts	lint.txt
 2:16 2:22 no-unused-vars "'Native' is defined but never used."
 
+=== 0 pattern/module-namespace-default-class.svelte.ts	lint.txt
+
 === 0 pattern/module-optional-chain-assertion.svelte.ts	lint.txt
 
 === 0 pattern/module-parameter-property-duplicate-field.svelte.ts	lint.txt

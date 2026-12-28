@@ -49997,6 +49997,27 @@ export namespace Shapes {
 	export const square = 4;
 }
 
+=== 290 pattern/module-namespace-default-class.svelte.ts	svelte-module-ts	runes	-
+export namespace Shapes {
+	export default class Circle {
+		radius: number;
+
+		constructor(radius: number) {
+			this.radius = radius;
+		}
+	}
+
+	export const unit = new Circle(1);
+}
+
+namespace Anonymous {
+	export default class {
+		name = 'anonymous';
+	}
+}
+
+export const anonymous = Anonymous;
+
 === 191 pattern/module-optional-chain-assertion.svelte.ts	svelte-module-ts	runes	-
 declare const x: any;
 export const a = [
