@@ -101236,6 +101236,35 @@ export default Event_directive_named_class;
 	}
 ]
 
+=== 687 pattern/generic-accessor-parameters.svelte	js
+Generic_accessor_parameters[$.FILENAME] = 'pattern/generic-accessor-parameters.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Generic_accessor_parameters($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class B {}
+
+			class C extends B {
+				set m(v) {}
+
+				get n() {
+					return 1;
+				}
+			}
+
+			const o = { set m(v) {} };
+		},
+		Generic_accessor_parameters
+	);
+}
+
+Generic_accessor_parameters.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Generic_accessor_parameters;
 === 772 pattern/generic-method-declare.svelte	js
 Generic_method_declare[$.FILENAME] = 'pattern/generic-method-declare.svelte';
 

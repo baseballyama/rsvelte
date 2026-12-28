@@ -4343,6 +4343,8 @@ https://svelte.dev/e/expected_token
 
 === 0 pattern/event-directive-named-class.svelte	emmet.txt
 
+=== 0 pattern/generic-accessor-parameters.svelte	emmet.txt
+
 === 0 pattern/generic-method-declare.svelte	emmet.txt
 
 === 0 pattern/global-focused-bindings.svelte	emmet.txt

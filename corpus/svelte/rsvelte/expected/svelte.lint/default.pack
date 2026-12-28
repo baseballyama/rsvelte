@@ -23205,6 +23205,9 @@ Rule: "svelte/consistent-selector-style"
 7:17 7:32 svelte/max-attributes-per-line "'style:color' should be on a new line."
 7:17 7:32 svelte/sort-attributes "Attribute 'style:color' should go before 'on:style'."
 
+=== 107 pattern/generic-accessor-parameters.svelte	lint.txt
+4:2 - - "Parsing error: 'readonly' modifier can only appear on a property declaration or index signature."
+
 === 90 pattern/generic-method-declare.svelte	lint.txt
 3:2 - - "Parsing error: 'declare' modifier cannot appear on class elements of this kind."
 

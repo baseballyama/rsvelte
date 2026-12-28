@@ -93,21 +93,21 @@ fn acorn_accepts(
         // Nor does it check a declaration's name against the type keywords, such as `class any {}`;
         // the emit erases such declarations, or keeps a class or an enum as JavaScript. It reads
         // a namespace or a module declaration in any statement position, where the emit keeps one
-        // with values.
-        "1036" | "1234" | "1235" | "2368" | "2414" | "2427" | "2431" | "2457" => true,
+        // with values. It reads `global {}` without `declare` too, which the emit lowers as a
+        // namespace named `global`.
+        "1036" | "1234" | "1235" | "2368" | "2414" | "2427" | "2431" | "2457" | "2670" => true,
         // The emit keeps an import alias of a name in any statement list as a `var`.
         "1232" if reader == TypeScriptReader::Erasing => {
             locate(start, end, Find::NameAlias, visit).is_some()
         }
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
-        // acorn-typescript refuses `declare` on a getter in its own words. A setter stays
-        // refused: oxc does not count its parameters once it has type parameters, and acorn does.
+        // acorn-typescript refuses `declare` on an accessor in its own words.
         "1024" | "1031"
             if reader == TypeScriptReader::AcornTypescript
                 && matches!(heads.word_at(start), Some(Kind::Declare | Kind::Readonly)) =>
         {
-            let getter = heads.word_at(start) == Some(Kind::Readonly);
-            locate(start, end, Find::GenericMethodModifier { getter }, visit)
+            let accessor = heads.word_at(start) == Some(Kind::Readonly);
+            locate(start, end, Find::GenericMethodModifier { accessor }, visit)
                 .is_some_and(|(head, _)| heads.modifier_at(head, start))
         }
         // acorn reads a default value in the parameters of a function without a body, and

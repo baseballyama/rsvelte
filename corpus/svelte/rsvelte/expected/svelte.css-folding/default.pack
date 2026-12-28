@@ -4263,6 +4263,8 @@
 []
 === 30 pattern/event-directive-named-class.svelte	folding.json
 [{"startLine":9,"endLine":10}]
+=== 2 pattern/generic-accessor-parameters.svelte	folding.json
+[]
 === 2 pattern/generic-method-declare.svelte	folding.json
 []
 === 2 pattern/global-focused-bindings.svelte	folding.json

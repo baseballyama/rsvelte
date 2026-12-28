@@ -3,7 +3,8 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    ClassElement, Declaration, Statement, VariableDeclarationKind, WithClauseKeyword,
+    ClassElement, Declaration, Function, MethodDefinitionKind, ObjectMethodKind, Statement,
+    VariableDeclarationKind, WithClauseKeyword,
 };
 use oxc_ast_visit::Visit;
 use oxc_parser::{Kind, Token};
@@ -51,6 +52,8 @@ pub(crate) enum Rejection {
     Lexed(&'static str),
     /// A `#` that no name follows: acorn names the character after it.
     Character(char),
+    /// An accessor's parameters that acorn counts as it parses, in its words.
+    AccessorParameters(&'static str),
 }
 
 impl Rejection {
@@ -73,7 +76,7 @@ impl Rejection {
                 "A 'const' initializer in an ambient context must be a string or numeric literal ",
                 "or literal enum reference."
             ),
-            Self::Lexed(message) => message,
+            Self::Lexed(message) | Self::AccessorParameters(message) => message,
             Self::Character(character) => {
                 return std::borrow::Cow::Owned(format!("Unexpected character '{character}'"));
             }
@@ -191,6 +194,16 @@ fn stop(
             let after = tokens.partition_point(|token| token.start() < alias.id.span.end);
             unexpected(tokens.get(after).map(Token::start))
         }
+        AstKind::MethodDefinition(method) if rules => match method.kind {
+            MethodDefinitionKind::Get => accessor_parameters(&method.value, 0),
+            MethodDefinitionKind::Set => accessor_parameters(&method.value, 1),
+            MethodDefinitionKind::Constructor | MethodDefinitionKind::Method => None,
+        },
+        AstKind::ObjectMethodProperty(property) if rules => match property.kind {
+            ObjectMethodKind::Get => accessor_parameters(&property.value, 0),
+            ObjectMethodKind::Set => accessor_parameters(&property.value, 1),
+            ObjectMethodKind::Method => None,
+        },
         AstKind::ExportDeclaration(export) if rules => match &export.declaration {
             Declaration::TSGlobalDeclaration(global) if global.declare => {
                 Some((global.global_span.start, Rejection::ExportedGlobal))
@@ -214,6 +227,28 @@ fn stop(
                 }),
         ),
     }
+}
+
+/// Where acorn rejects the parameters of an accessor that takes `expected` of them, when it has
+/// type parameters: oxc reports those and leaves the parameters unchecked, as tsc does. A rest
+/// parameter counts, and TypeScript's `this` is not a parameter.
+fn accessor_parameters(function: &Function<'_>, expected: usize) -> Option<(u32, Rejection)> {
+    function.type_parameters.as_ref()?;
+    let parameters = &function.params;
+    let message = match (expected, parameters.parameters_count()) {
+        (0, 0) => return None,
+        (0, _) => "getter should have no params",
+        (_, 1) => {
+            let rest = parameters.rest.as_ref()?;
+            let message = "Setter cannot use rest params";
+            return Some((rest.span.start, Rejection::AccessorParameters(message)));
+        }
+        _ => "setter should have exactly one param",
+    };
+    Some((
+        parameters.span.start,
+        Rejection::AccessorParameters(message),
+    ))
 }
 
 /// The kind of the token of `tokens` before `at`.
@@ -360,11 +395,7 @@ impl<'a> Visit<'a> for Unsupported<'_> {
         self.types -= 1;
     }
 
-    fn visit_function(
-        &mut self,
-        it: &oxc_ast::ast::Function<'a>,
-        flags: oxc_syntax::scope::ScopeFlags,
-    ) {
+    fn visit_function(&mut self, it: &Function<'a>, flags: oxc_syntax::scope::ScopeFlags) {
         let declared = u32::from(it.declare);
         self.ambient += declared;
         oxc_ast_visit::walk::walk_function(self, it, flags);

@@ -639,3 +639,14 @@ if (c)
     else
         f();
 
+=== 112 pattern/override-parameter-property.ts	js
+class B {
+}
+export class C extends B {
+    x;
+    constructor(x) {
+        super();
+        this.x = x;
+    }
+}
+

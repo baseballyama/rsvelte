@@ -37028,6 +37028,20 @@ export function constant() {
 	}
 </style>
 
+=== 172 pattern/generic-accessor-parameters.svelte	svelte	runes	neutral
+<script lang="ts">
+	class B {}
+	class C extends B {
+		readonly set m<T>(v: T) {}
+		get n<T>(): number {
+			return 1;
+		}
+	}
+	const o = {
+		set m<T>(v: T) {},
+	};
+</script>
+
 === 168 pattern/generic-method-declare.svelte	svelte	runes	neutral
 <script lang="ts">
 	class Box {
@@ -50285,6 +50299,14 @@ if (c) if (c) f(); else f();
 </script>
 
 <p>{selected()}</p>
+
+=== 89 pattern/override-parameter-property.ts	ts	module	-
+class B {}
+export class C extends B {
+	constructor(override x: number) {
+		super();
+	}
+}
 
 === 308 pattern/reactive-new-callee.svelte	svelte	runes	runes
 <script>

@@ -11764,6 +11764,9 @@
 0:8 $0</script>
 8:7 $0</style>
 
+=== 17 pattern/generic-accessor-parameters.svelte	tag-close.txt
+0:18 $0</script>
+
 === 28 pattern/generic-method-declare.svelte	tag-close.txt
 0:18 $0</script>
 9:3 $0</p>
