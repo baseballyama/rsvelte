@@ -7,7 +7,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Children, CompilerNodeIdentifier, CompilerSyntaxTree, NodeKind,
 };
 use rsvelte_svelte_semantic::resolve::Resolution;
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::validation::{Unit, check_runes};
 use super::{Builder, Prepared, names, script};
@@ -102,24 +102,27 @@ pub(super) fn names(res: &Resolution) -> names::Names<'_> {
     let reads_value = |references: &[ReferenceId]| {
         (references.iter()).any(|&r| scoping.get_reference(r).flags().is_value())
     };
-    let values = || {
-        scoping.symbol_ids().filter(|&s| {
-            let flags = scoping.symbol_flags(s);
-            flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
-        })
-    };
-    // Upstream erases types before it builds scopes, so a type's name is free.
-    let declared = values()
-        .filter(|&s| !declared_in_type(res, s) && !ambient(res, s))
-        .map(|s| scoping.symbol_name(s));
-    // With its ambient declaration erased, a name the code reads is a global to upstream.
-    let ambient_reads = values()
-        .filter(|&s| ambient(res, s) && reads_value(scoping.get_resolved_reference_ids(s)))
-        .map(|s| scoping.symbol_name(s));
-    let referenced = (scoping.root_unresolved_references().iter())
+    let mut referenced: FxHashSet<&str> = (scoping.root_unresolved_references().iter())
         .filter(|(_, references)| reads_value(references))
         .map(|(name, _)| name.as_str())
-        .chain(ambient_reads);
+        .collect();
+    let mut declared = FxHashSet::default();
+    for symbol in scoping.symbol_ids() {
+        let flags = scoping.symbol_flags(symbol);
+        if !flags.intersects(SymbolFlags::Value | SymbolFlags::Import) {
+            continue;
+        }
+        let name = scoping.symbol_name(symbol);
+        if ambient(res, symbol) {
+            // With its ambient declaration erased, a name the code reads is a global to upstream.
+            if reads_value(scoping.get_resolved_reference_ids(symbol)) {
+                referenced.insert(name);
+            }
+        } else if !declared_in_type(res, symbol) {
+            // Upstream erases types before it builds scopes, so a type's name is free.
+            declared.insert(name);
+        }
+    }
     names::Names::new(declared, referenced)
 }
 
