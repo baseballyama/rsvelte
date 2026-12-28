@@ -29,6 +29,8 @@ pub use syntax_error::{
     typescript_eslint_error, typescript_estree_throws,
 };
 
+mod legacy_octals;
+pub use legacy_octals::first_legacy_octal;
 pub mod javascript_string;
 pub use javascript_string::JavaScriptString;
 
