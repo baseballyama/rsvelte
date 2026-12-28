@@ -96,12 +96,14 @@ impl<'a> Visit<'a> for Resolver<'a> {
 
 impl<'a> Resolver<'a> {
     /// Records what in `list` instantiates: every statement when `members` (`list` is a
-    /// namespace's body), otherwise only a namespace that no `declare` makes ambient.
+    /// namespace's body), otherwise only a namespace or a `global` block that no `declare` makes
+    /// ambient.
     fn record(&mut self, list: &'a [Statement<'a>], members: bool) {
         let scopes = std::mem::take(&mut self.scopes);
         for statement in list {
             let namespace = namespace(statement);
-            if !(members || namespace.is_some_and(|n| !n.declare)) {
+            let global = matches!(statement, Statement::TSGlobalDeclaration(g) if !g.declare);
+            if !(members || global || namespace.is_some_and(|n| !n.declare)) {
                 continue;
             }
             // Each decision starts from an empty map, so a state settled inside another
