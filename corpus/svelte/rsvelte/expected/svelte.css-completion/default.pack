@@ -11947,6 +11947,8 @@ https://svelte.dev/e/block_unclosed
 
 === 0 pattern/ts-class-generator-method-signature.svelte	completion.txt
 
+=== 0 pattern/ts-class-static-line-break.svelte	completion.txt
+
 === 0 pattern/type-keyword-declaration-names.svelte	completion.txt
 
 === 0 pattern/typescript-assertion-write-targets.svelte	completion.txt

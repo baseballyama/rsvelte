@@ -77443,6 +77443,14 @@ https://svelte.dev/e/block_unclosed
 
 === 0 pattern/ts-class-generator-method-signature.svelte	selection.txt
 
+=== 150 pattern/ts-class-static-line-break.svelte	selection.txt
+37:9 37:9-39:0
+39:0 37:9-39:0
+39:3 39:3-39:12 39:0-39:16
+39:4 39:4-39:9 39:4-39:11 39:3-39:12 39:0-39:16
+39:12 39:3-39:12 39:0-39:16
+39:16 39:0-39:16
+
 === 0 pattern/type-keyword-declaration-names.svelte	selection.txt
 
 === 305 pattern/typescript-assertion-write-targets.svelte	selection.txt

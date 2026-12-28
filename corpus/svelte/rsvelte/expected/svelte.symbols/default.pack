@@ -5799,6 +5799,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":8,"character":9}}}]
 === 112 pattern/ts-class-generator-method-signature.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":5,"character":9}}}]
+=== 222 pattern/ts-class-static-line-break.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":37,"character":9}}},{"name":"p","containerName":"","range":{"start":{"line":39,"character":0},"end":{"line":39,"character":16}}}]
 === 112 pattern/type-keyword-declaration-names.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":7,"character":9}}}]
 === 227 pattern/typescript-assertion-write-targets.svelte	symbols.json

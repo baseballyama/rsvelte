@@ -12153,6 +12153,22 @@
 	}
 ]
 
+=== 248 pattern/ts-class-static-line-break.svelte	json
+[
+	{
+		"code": 2576,
+		"message": "Property 'x' does not exist on type 'Field'. Did you mean to access the static member 'Field.x' instead?",
+		"start": {
+			"line": 39,
+			"character": 10
+		},
+		"end": {
+			"line": 39,
+			"character": 11
+		}
+	}
+]
+
 === 861 pattern/type-keyword-declaration-names.svelte	json
 [
 	{

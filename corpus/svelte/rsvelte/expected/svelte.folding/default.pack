@@ -5807,6 +5807,8 @@
 [{"startLine":0,"endLine":7}]
 === 29 pattern/ts-class-generator-method-signature.svelte	folding.json
 [{"startLine":0,"endLine":4}]
+=== 30 pattern/ts-class-static-line-break.svelte	folding.json
+[{"startLine":0,"endLine":36}]
 === 29 pattern/type-keyword-declaration-names.svelte	folding.json
 [{"startLine":0,"endLine":6}]
 === 30 pattern/typescript-assertion-write-targets.svelte	folding.json

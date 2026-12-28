@@ -28300,6 +28300,13 @@ https://svelte.dev/e/block_unclosed
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
 5:2 5:2-5:8 markdown a8665280a436c6a6
 
+=== 203 pattern/ts-class-static-line-break.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+37:2 37:2-37:8 markdown a8665280a436c6a6
+39:1 39:1-39:2 markdown d23d57b2c55694f8
+39:14 39:14-39:15 markdown d23d57b2c55694f8
+
 === 115 pattern/type-keyword-declaration-names.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b

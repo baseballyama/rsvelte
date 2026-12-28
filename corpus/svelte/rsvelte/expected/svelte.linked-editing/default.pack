@@ -25151,6 +25151,12 @@
 0:1 0:7 0:1-0:7 5:2-5:8
 5:2 5:8 0:1-0:7 5:2-5:8
 
+=== 120 pattern/ts-class-static-line-break.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 37:2-37:8
+37:2 37:8 0:1-0:7 37:2-37:8
+39:1 39:2 39:1-39:2 39:14-39:15
+39:14 39:15 39:1-39:2 39:14-39:15
+
 === 48 pattern/type-keyword-declaration-names.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 7:2-7:8
 7:2 7:8 0:1-0:7 7:2-7:8
