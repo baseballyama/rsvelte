@@ -73,6 +73,14 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "if (1) declare namespace N {}",
         "if (1) declare module \"m\" {}",
         "if (1) enum E {}",
+        // svelte 5.63.0 compiles each, as the emit drops the ambient class and keeps the
+        // namespace it instantiates.
+        "namespace N { declare class C { x = 1 } }",
+        "export namespace N { declare class C { x = 1 } }",
+        "namespace N { export declare class C { x = 1 } }",
+        "namespace N.M { declare class C { x = 1 } }",
+        "namespace N { namespace M { declare class C { x = 1 } } }",
+        "namespace N { declare class C { x = 1 } export const a = 1; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -83,6 +91,15 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
     // svelte 5.59.1's `compileModule` of TypeScript 6.0.3's emit raises each.
     for (source, message) in [
         ("let a; let a;", "Identifier 'a' has already been declared"),
+        (
+            "namespace N { declare class C { x = 1 } let a; let a; }",
+            "Identifier 'a' has already been declared",
+        ),
+        // The emit keeps an export assignment in a namespace, which acorn refuses.
+        (
+            "namespace M { declare class C { x = 1 } export = A; }",
+            "'import' and 'export' may only appear at the top level",
+        ),
         (
             "declare namespace N {} let a = 1; let a = 2;",
             "Identifier 'a' has already been declared",
