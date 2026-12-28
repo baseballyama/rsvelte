@@ -444,3 +444,38 @@ fn an_enum_or_a_namespace_drops_the_comments_its_function_has_no_place_for() {
         ),
     ]);
 }
+
+/// TypeScript reads an exported array pattern by index and its rest by `slice`, where a
+/// destructuring would iterate, so a `Set` or a generator gives each name what TypeScript gives.
+#[test]
+fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
+    assert_emits(&[
+        (
+            "namespace N { export const [a, , b] = o; }",
+            "\"use strict\"; var N; (function (N) { const { 0: a, 2: b } = o; N.a = a, N.b = b; \
+                })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const [a = 1, [b] = [], { d }] = o; }",
+            "\"use strict\"; var N; (function (N) { const { 0: a = 1, 1: { 0: b } = [], 2: { d } } \
+                = o; N.a = a, N.b = b, N.d = d; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const [a, ...r] = f(); }",
+            "\"use strict\"; var N; (function (N) { const _a = f(), { 0: a } = _a, r = \
+                _a.slice(1); N.a = a, N.r = r; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { const _a = 1; export const { k: [m, ...n] = [], z = g() } = o; }",
+            "\"use strict\"; var N; (function (N) { const _a = 1; const _b = o.k, _c = _b === \
+                void 0 ? [] : _b, { 0: m } = _c, n = _c.slice(1), { z = g() } = o; N.m = m, N.n = \
+                n, N.z = z; })(N || (N = {}));",
+        ),
+        // An object's rest leaves out each key before it, so that pattern stays whole.
+        (
+            "namespace N { export const { k: [m, ...n], ...x } = o; }",
+            "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, \
+                N.n = n, N.x = x; })(N || (N = {}));",
+        ),
+    ]);
+}
