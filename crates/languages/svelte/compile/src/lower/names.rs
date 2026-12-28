@@ -28,13 +28,10 @@ struct Taken {
 }
 
 impl<'r> Names<'r> {
-    pub(super) fn new(
-        declared: impl Iterator<Item = &'r str>,
-        source_reads: impl Iterator<Item = &'r str>,
-    ) -> Self {
+    pub(super) fn new(declared: FxHashSet<&'r str>, source_reads: FxHashSet<&'r str>) -> Self {
         Self {
-            declared: declared.collect(),
-            references: source_reads.collect(),
+            declared,
+            references: source_reads,
             taken: RefCell::default(),
         }
     }
