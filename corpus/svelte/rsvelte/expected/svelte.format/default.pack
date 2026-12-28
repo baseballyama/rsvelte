@@ -33950,6 +33950,13 @@ plain text with no script, no markup elements and no expressions
   {@render body(labelled)}
 {/if}
 
+=== 73 pattern/ambient-accessor-initializer.svelte	svelte
+<script lang="ts">
+  declare class C {
+    accessor x = 1;
+  }
+</script>
+
 === 60 pattern/bind-dashed-name.svelte	svelte
 <script>
   let a = $state(0);

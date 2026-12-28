@@ -138,6 +138,32 @@ const CASES: &[(&str, Option<(&str, u32)>)] = &[
         "declare const a = f(), eval: number;",
         Some(("Binding eval in strict mode", 23)),
     ),
+    // svelte 5.63.0: acorn-typescript checks an accessor's initializer as a field's.
+    (
+        "declare class C { x = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 20)),
+    ),
+    (
+        "declare class C { accessor x = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 29)),
+    ),
+    (
+        "declare class C { @d accessor x = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 32)),
+    ),
+    (
+        "declare class C { static accessor x = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 36)),
+    ),
+    (
+        "declare class C { accessor \"x\" = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 31)),
+    ),
+    (
+        "declare class C { accessor [k] = 1; }",
+        Some(("Initializers are not allowed in ambient contexts.", 31)),
+    ),
+    ("declare class C { accessor #x = 1; }", None),
 ];
 
 #[test]

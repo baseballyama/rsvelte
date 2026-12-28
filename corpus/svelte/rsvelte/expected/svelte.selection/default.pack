@@ -60135,6 +60135,10 @@ https://svelte.dev/e/typescript_invalid_feature
 34:0 32:0-34:5
 34:5 32:0-34:5
 
+=== 86 pattern/ambient-accessor-initializer.svelte	error.txt
+Initializers are not allowed in ambient contexts.
+https://svelte.dev/e/js_parse_error
+
 === 73 pattern/bind-dashed-name.svelte	error.txt
 `bind:a-b` is not a valid binding
 https://svelte.dev/e/bind_invalid_name

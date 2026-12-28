@@ -26158,6 +26158,10 @@ https://svelte.dev/e/attribute_duplicate
 31:1 131 0 01b60d55325512cf
 31:18 127 0 1283287c2fa71dc5
 
+=== 86 pattern/ambient-accessor-initializer.svelte	error.txt
+Initializers are not allowed in ambient contexts.
+https://svelte.dev/e/js_parse_error
+
 === 108 pattern/bind-dashed-name.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 2:2 127 0 74e7c4816e86ba72
