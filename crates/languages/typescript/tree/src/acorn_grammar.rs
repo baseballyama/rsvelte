@@ -198,13 +198,18 @@ fn stop(
             _ => None,
         },
         // A function declared as the body of a statement: acorn reads module code, which is
-        // strict, and stops at the declaration.
+        // strict, and stops at the declaration. acorn-typescript reads a `declare`d one as a
+        // TypeScript declaration, unless it is `async`.
         _ => unexpected(
             bodies(kind)
                 .into_iter()
                 .flatten()
                 .find_map(|body| match body {
-                    Statement::FunctionDeclaration(function) => Some(function.span.start),
+                    Statement::FunctionDeclaration(function)
+                        if !function.declare || function.r#async =>
+                    {
+                        Some(function.span.start)
+                    }
                     _ => None,
                 }),
         ),

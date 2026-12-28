@@ -11607,6 +11607,10 @@
 0:13 $0</p>
 2:7 $0</style>
 
+=== 28 pattern/declare-function-as-body.svelte	tag-close.txt
+0:18 $0</script>
+7:3 $0</p>
+
 === 28 pattern/declared-legacy-props.svelte	tag-close.txt
 0:18 $0</script>
 4:3 $0</p>

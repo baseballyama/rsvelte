@@ -36569,6 +36569,21 @@ export const y = N.b;
 	}
 </style>
 
+=== 180 pattern/declare-function-as-body.svelte	svelte	runes	runes
+<script lang="ts">
+	let n = $state(0);
+	if (n) declare function f(): void;
+	else declare function g(): void;
+	while (n < 0) declare function* k(): Generator;
+</script>
+
+<p>{n}</p>
+
+=== 106 pattern/declare-function-as-body.svelte.ts	svelte-module-ts	runes	-
+if (Math.random() > 2) declare function f(): void;
+label: declare function g(): void;
+export const x = 1;
+
 === 76 pattern/declared-legacy-props.svelte	svelte	runes	rejected
 <script lang="ts">
 	declare let $$props: any;

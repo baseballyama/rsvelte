@@ -18631,6 +18631,12 @@
 2:1 2:6 2:1-2:6 10:2-10:7
 10:2 10:7 2:1-2:6 10:2-10:7
 
+=== 96 pattern/declare-function-as-body.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 5:2-5:8
+5:2 5:8 0:1-0:7 5:2-5:8
+7:1 7:2 7:1-7:2 7:8-7:9
+7:8 7:9 7:1-7:2 7:8-7:9
+
 === 102 pattern/declared-legacy-props.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8

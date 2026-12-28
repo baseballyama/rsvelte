@@ -4159,6 +4159,8 @@
 []
 === 29 pattern/css/value-ends-outside-strings-and-urls.svelte	folding.json
 [{"startLine":3,"endLine":8}]
+=== 2 pattern/declare-function-as-body.svelte	folding.json
+[]
 === 2 pattern/declared-legacy-props.svelte	folding.json
 []
 === 2 pattern/deep-runes-and-patterns/assign-pattern.svelte	folding.json
