@@ -9856,6 +9856,9 @@ d9da6aae405be4177aeb8cedc0256267bceb04e5a53275818ad0063cef845692
 === 65 pattern/nested-derived-shadows-prop.svelte	ast.sha256
 f9e7a581eb3cd0ba1f901bdbe0b6d0ea6fca4939fce99d0d79d7992065ed186f
 
+=== 65 pattern/nested-if-without-else.svelte	ast.sha256
+9ab0c02ee069325d7646505531c94d025ae04ad5da761b435ac383a687e853f8
+
 === 65 pattern/nested-rules-of-an-element-outside-the-component.svelte	ast.sha256
 6ae8507d3a1c71194977ef398d544f1470fae2b5f55297f890878ebefc83ba1b
 
