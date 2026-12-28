@@ -535,6 +535,34 @@ export var Shapes;
     Shapes.square = 4;
 })(Shapes || (Shapes = {}));
 
+=== 570 pattern/module-nested-namespaces.svelte.ts	js
+export function create(count) {
+    let Counter;
+    (function (Counter) {
+        Counter.value = count;
+        function increment() {
+            Counter.value++;
+        }
+        Counter.increment = increment;
+    })(Counter || (Counter = {}));
+    var Theme = settings.theme;
+    if (Theme.dark) {
+        let Dark;
+        (function (Dark) {
+            Dark.enabled = true;
+        })(Dark || (Dark = {}));
+    }
+    return Counter;
+}
+{
+}
+outer: {
+    var Labeled;
+    (function (Labeled) {
+        Labeled.name = 'labeled';
+    })(Labeled || (Labeled = {}));
+}
+
 === 124 pattern/module-optional-chain-assertion.svelte.ts	js
 export const a = [
     x?.y?.(),

@@ -276,6 +276,7 @@ svelte/originui-svelte/src/lib/data/api/helpers/RequestClient.ts	refused
 svelte/primo/src/lib/builder/components/CodeEditor/theme.ts	mismatch
 svelte/rsvelte/pattern/declare-function-as-body.svelte.ts	refused
 svelte/rsvelte/pattern/module-abstract-member-body.svelte.ts	refused
+svelte/rsvelte/pattern/module-nested-namespaces.svelte.ts	refused
 svelte/rsvelte/pattern/module-parameter-property-duplicate-field.svelte.ts	refused
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
