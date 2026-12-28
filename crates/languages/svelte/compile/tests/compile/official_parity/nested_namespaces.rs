@@ -32,11 +32,60 @@ const CASES: &[(&str, Option<(&str, u32)>)] = &[
     ("{ declare module \"m\" {} }", None),
 ];
 
+/// Template code, and the code and offset in it of what svelte 5.63.0 raises in runes mode, or
+/// `None` where it compiles: upstream walks the template as it walks the scripts.
+const TEMPLATE_CASES: &[(&str, Option<(&str, u32)>)] = &[
+    (
+        "{(() => { namespace N { export const a = 1; } return N.a; })()}",
+        Some(("typescript_invalid_feature", 10)),
+    ),
+    (
+        "{(() => { if (1) namespace N { export const a = 1; } })()}",
+        Some(("typescript_invalid_feature", 17)),
+    ),
+    (
+        "<p title={(() => { namespace N { export const a = 1; } return N.a; })()}></p>",
+        Some(("typescript_invalid_feature", 19)),
+    ),
+    (
+        "{@const f = () => { namespace N { export const a = 1; } }}",
+        Some(("typescript_invalid_feature", 20)),
+    ),
+    (
+        "{(() => { enum E { A } return E.A; })()}",
+        Some(("typescript_invalid_feature", 10)),
+    ),
+    ("{(() => { namespace N {} return 1; })()}", None),
+    (
+        "{(() => { namespace N { export type T = 1; } return 1; })()}",
+        None,
+    ),
+];
+
 #[test]
 fn acorn_typescript_reads_a_namespace_below_the_top_level() {
     let open = "<script lang=\"ts\">";
     for &(script, expected) in CASES {
         let source = format!("{open}{script}</script>");
+        let raised = compile(&source, &CompileOptions::default())
+            .err()
+            .map(|error| {
+                let (code, _, at) = super::outcomes::raised(&error);
+                (code, at)
+            });
+        let expected = expected.map(|(code, at)| {
+            let (code, _, at) = super::outcomes::official(code, "", at + open.len() as u32);
+            (code, at)
+        });
+        assert_eq!(raised, expected, "{source}");
+    }
+}
+
+#[test]
+fn upstream_refuses_a_namespace_with_values_in_the_template() {
+    let open = "<script lang=\"ts\"></script>\n";
+    for &(template, expected) in TEMPLATE_CASES {
+        let source = format!("{open}{template}");
         let raised = compile(&source, &CompileOptions::default())
             .err()
             .map(|error| {

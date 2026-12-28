@@ -3,7 +3,9 @@ use oxc_semantic::SymbolId;
 use rsvelte_svelte_semantic::warnings::{
     Phase, Raised, Section, dollar_name_errors, rest_prop_member_errors,
 };
-use rsvelte_typescript_compile::features::{Feature, first_svelte_runtime_feature_where};
+use rsvelte_typescript_compile::features::{
+    Feature, TemplatePart, first_svelte_runtime_feature_where, first_svelte_template_feature_where,
+};
 use rsvelte_typescript_tree::{document_span, node_span};
 use rustc_hash::FxHashSet;
 
@@ -459,12 +461,45 @@ fn first_typescript_feature(
     .map(|(of_module, p)| p.map(|p| (of_module, javascript.get_program(p))));
     // The parser met the scripts in document order.
     programs.sort_by_key(|p| p.map(|(_, p)| p.span.start));
-    match (programs.into_iter().flatten()).find_map(|(of_module, program)| {
+    // The template is TypeScript only in a component whose scripts are.
+    let typescript = (programs.iter().flatten()).any(|(_, p)| p.source_type.is_typescript());
+    let in_scripts = (programs.into_iter().flatten()).find_map(|(of_module, program)| {
         first_svelte_runtime_feature_where(program, wanted(of_module))
-    }) {
+    });
+    let in_template = || typescript.then(|| first_template_feature(javascript, wanted(false)));
+    match in_scripts.or_else(|| in_template().flatten()) {
         Some((feature, span)) => Err(typescript_invalid_feature(feature, document_span(span))),
         None => Ok(()),
     }
+}
+
+/// The first feature `wanted` keeps in the template's code, which upstream walks after the
+/// scripts.
+fn first_template_feature(
+    javascript: &rsvelte_typescript_tree::Tree,
+    wanted: fn(Feature) -> bool,
+) -> Option<(Feature, oxc_span::Span)> {
+    let parts = (javascript
+        .expressions()
+        .map(|(_, it)| TemplatePart::Expression(it)))
+    .chain(
+        javascript
+            .declarations()
+            .map(|(_, it)| TemplatePart::Declaration(it)),
+    )
+    .chain(
+        javascript
+            .patterns()
+            .map(|(_, it)| TemplatePart::Pattern(it)),
+    )
+    .chain(
+        javascript
+            .parameters()
+            .map(|(_, it)| TemplatePart::Parameters(it)),
+    );
+    parts
+        .filter_map(|part| first_svelte_template_feature_where(part, wanted))
+        .min_by_key(|(_, span)| span.start)
 }
 
 /// Upstream's code for a TypeScript feature with a runtime value.

@@ -1,10 +1,11 @@
 //! The TypeScript that has a runtime value, which erasing types cannot compile.
 
 use oxc_ast::ast::{
-    AccessorProperty, Decorator, ExportDeclaration, ExportDefaultDeclaration, MethodDefinition,
-    MethodDefinitionKind, Program, Statement, TSEnumDeclaration, TSExportAssignment,
-    TSExternalModuleDeclaration, TSGlobalDeclaration, TSImportEqualsDeclaration, TSModuleBlock,
-    TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    AccessorProperty, Decorator, ExportDeclaration, ExportDefaultDeclaration, Expression,
+    FormalParameter, FormalParameters, MethodDefinition, MethodDefinitionKind, Program, Statement,
+    TSEnumDeclaration, TSExportAssignment, TSExternalModuleDeclaration, TSGlobalDeclaration,
+    TSImportEqualsDeclaration, TSModuleBlock, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    VariableDeclaration,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
@@ -44,6 +45,37 @@ pub fn first_svelte_runtime_feature_where(
     wanted: fn(Feature) -> bool,
 ) -> Option<(Feature, Span)> {
     find(program, Host::Svelte, wanted)
+}
+
+/// A part of a component's template, which Svelte's `remove_typescript_nodes` walks as it walks
+/// the scripts.
+#[derive(Clone, Copy, Debug)]
+pub enum TemplatePart<'p, 'a> {
+    Expression(&'p Expression<'a>),
+    Declaration(&'p VariableDeclaration<'a>),
+    Pattern(&'p FormalParameter<'a>),
+    Parameters(&'p FormalParameters<'a>),
+}
+
+/// [`first_svelte_runtime_feature_where`] in a part of a component's template.
+#[must_use]
+pub fn first_svelte_template_feature_where(
+    part: TemplatePart<'_, '_>,
+    wanted: fn(Feature) -> bool,
+) -> Option<(Feature, Span)> {
+    let mut finder = Finder {
+        found: None,
+        host: Host::Svelte,
+        namespaces: 0,
+        wanted,
+    };
+    match part {
+        TemplatePart::Expression(it) => finder.visit_expression(it),
+        TemplatePart::Declaration(it) => finder.visit_variable_declaration(it),
+        TemplatePart::Pattern(it) => finder.visit_formal_parameter(it),
+        TemplatePart::Parameters(it) => finder.visit_formal_parameters(it),
+    }
+    finder.found
 }
 
 /// What reads the program once the finder accepts it.
