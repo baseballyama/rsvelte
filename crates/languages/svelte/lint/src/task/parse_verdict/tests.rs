@@ -523,3 +523,16 @@ fn a_private_name_in_an_optional_chain_fails_the_parse_in_source_order() {
         );
     }
 }
+
+/// tsc rejects an optional chain in the callee of `new` as it parses, before the template's code.
+#[test]
+fn an_optional_chain_after_new_fails_the_parse() {
+    for open in ["<script>", "<script lang=\"ts\">"] {
+        assert_parse_error(
+            &format!("{open}\nlet a: any;\nnew a?.b!`c`;\n</script>\n<p>{{a}}</p>\n"),
+            "Parsing error: Invalid optional chain from new expression. Did you mean to call \
+             'a()'?",
+            (3, 5),
+        );
+    }
+}
