@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind, TSModuleReference};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -138,6 +138,9 @@ pub(super) enum Find {
     Home,
     /// The class declaration the label is, which TypeScript's emit keeps as JavaScript.
     KeptClass,
+    /// The import alias of a name whose `import` is the label, which TypeScript's emit keeps as
+    /// a `var` wherever it stands.
+    NameAlias,
     /// The heads of every class member with a name and every parameter; it needs no label.
     Heads,
     /// The type around the label that acorn-typescript reads without checking its names: an
@@ -311,6 +314,26 @@ impl Locator {
         }
     }
 
+    fn enter_block_pattern(&mut self, kind: AstKind<'_>, around: bool) {
+        let holds = match kind {
+            AstKind::FormalParameters(_) => true,
+            AstKind::FormalParameter(_) => self.found.is_none(),
+            _ => false,
+        };
+        if around && holds {
+            self.found = Some((kind.span().start, kind.ty()));
+        }
+    }
+
+    fn enter_bodiless_parameter(&mut self, kind: AstKind<'_>) {
+        if let Some((parameters, _)) = parameter_list(kind)
+            && parameters.contains_inclusive(self.label)
+        {
+            let bodiless = matches!(kind, AstKind::Function(it) if it.body.is_none());
+            self.found = bodiless.then(|| (kind.span().start, kind.ty()));
+        }
+    }
+
     /// Takes in a node of the walk, outer nodes before inner ones.
     pub fn enter(&mut self, kind: AstKind<'_>) {
         self.walked = true;
@@ -344,24 +367,10 @@ impl Locator {
             return;
         }
         if matches!(self.find, Find::BlockPattern) {
-            let holds = match kind {
-                AstKind::FormalParameters(_) => true,
-                AstKind::FormalParameter(_) => self.found.is_none(),
-                _ => false,
-            };
-            if around && holds {
-                self.found = Some((kind.span().start, kind.ty()));
-            }
-            return;
+            return self.enter_block_pattern(kind, around);
         }
         if matches!(self.find, Find::BodilessParameter) {
-            if let Some((parameters, _)) = parameter_list(kind)
-                && parameters.contains_inclusive(self.label)
-            {
-                let bodiless = matches!(kind, AstKind::Function(it) if it.body.is_none());
-                self.found = bodiless.then(|| (kind.span().start, kind.ty()));
-            }
-            return;
+            return self.enter_bodiless_parameter(kind);
         }
         let found = match (self.find, kind) {
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))
@@ -399,6 +408,15 @@ impl Locator {
                 it.span.start
             }
             (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
+                it.span.start
+            }
+            (Find::NameAlias, AstKind::TSImportEqualsDeclaration(it))
+                if it.span.start == self.label.start
+                    && !matches!(
+                        it.module_reference,
+                        TSModuleReference::ExternalModuleReference(_)
+                    ) =>
+            {
                 it.span.start
             }
             (Find::Initializer, _) => match field(kind) {
