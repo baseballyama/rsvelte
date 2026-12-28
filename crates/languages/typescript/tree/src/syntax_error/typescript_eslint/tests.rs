@@ -239,6 +239,9 @@ fn an_instantiation_expression_before_a_property_access_is_thrown_at_its_type_ar
         ("a?.b<number>.c`d`;", 4),
         ("new a<number>.c;", 5),
         ("a<number>\n.c();", 1),
+        ("a<b<number>.c>.d;", 3),
+        ("f<typeof a<number>.c>();", 10),
+        ("a<number>.c;\nimport();", 1),
     ] {
         assert_eq!(thrown(text), Some((message.to_owned(), at)), "{text:?}");
     }

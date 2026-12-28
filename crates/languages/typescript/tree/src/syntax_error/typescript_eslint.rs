@@ -171,16 +171,33 @@ pub(crate) fn typescript_eslint_at(
         Some(1477) => Find::InstantiationArguments,
         _ => return TypescriptEslintAt::Label,
     };
-    let (Some(label), Some(visit)) = (error.labels.first(), visit) else {
+    let Some(label) = error.labels.first() else {
         return TypescriptEslintAt::Label;
     };
-    let end = label.offset() + label.len();
-    match locate(label.offset(), end, find, visit) {
+    let (start, end) = (label.offset(), label.offset() + label.len());
+    let Some(visit) = visit else {
+        return first_type_arguments(find, text, start, end)
+            .map_or(TypescriptEslintAt::Label, |at| {
+                TypescriptEslintAt::Offset(at + shift)
+            });
+    };
+    match locate(start, end, find, visit) {
         Some((at, _)) => TypescriptEslintAt::Offset(at + shift),
         // It checks a tag in an optional chain, not a template right after `?.`.
         None if matches!(find, Find::OptionalTag) => TypescriptEslintAt::Through,
-        None => TypescriptEslintAt::Label,
+        None => first_type_arguments(find, text, start, end)
+            .map_or(TypescriptEslintAt::Label, |at| {
+                TypescriptEslintAt::Offset(at + shift)
+            }),
     }
+}
+
+/// Where tsc's parser reports an instantiation expression it reads in its own way, or without a
+/// tree: at the first `<` of oxc's label.
+fn first_type_arguments(find: Find, text: &str, start: u32, end: u32) -> Option<u32> {
+    let read = text.get(start as usize..end as usize)?;
+    let at = matches!(find, Find::InstantiationArguments).then(|| read.find('<'))??;
+    u32::try_from(at).ok().map(|at| start + at)
 }
 
 /// The length of the line break that ends the string oxc read as `read`, which its label holds;
