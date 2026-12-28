@@ -227,7 +227,11 @@ impl Locator {
         let rewritten = match kind {
             // TypeScript binds the name to its first declaration, so the emit reads the namespace's
             // property only where that one is exported.
-            AstKind::TSModuleBlock(block) => exports_value(block, first),
+            // A function declaration hoists its name over the export, and TypeScript binds it
+            // there.
+            AstKind::TSModuleBlock(block) => {
+                exports_value(block, first) && !declares_function(block, self.label)
+            }
             AstKind::TSEnumDeclaration(it) => it.id.span == self.label || it.id.span == first,
             AstKind::TSNamespaceDeclaration(it) => it.id.span == self.label || it.id.span == first,
             _ => false,
@@ -560,6 +564,14 @@ pub(super) fn locate(
 /// Whether the body of `function` is `label`.
 fn implements(function: &Function<'_>, label: oxc_span::Span) -> bool {
     (function.body.as_ref()).is_some_and(|body| body.span.start == label.start)
+}
+
+/// Whether `block` declares a function whose name is at `name`, without exporting it.
+fn declares_function(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
+    (block.body.iter()).any(|statement| {
+        matches!(statement, Statement::FunctionDeclaration(function)
+            if function.id.as_ref().is_some_and(|id| id.span == name))
+    })
 }
 
 /// Whether `block` exports a variable, a function or a class whose name is at `name`.

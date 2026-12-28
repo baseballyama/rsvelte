@@ -288,6 +288,9 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
         // rsvelte keeps the binding of each destructured name, which acorn sees declared twice.
         "namespace N { export const [a] = [1]; export const [a] = [2]; }",
         "namespace N { export const { a } = { a: 1 }; let a = 2; }",
+        // A function declaration hoists its name, which TypeScript then reads as the function.
+        "namespace N { export const a = 2; console.log(a); function a() { return 1; } }",
+        "namespace N { console.log(a); export const a = 2; function a() {} }",
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         assert!(!output.diagnostics.is_empty(), "{source:?}");
