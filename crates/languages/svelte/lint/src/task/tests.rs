@@ -524,3 +524,26 @@ fn an_instantiation_expression_before_a_property_access_fails_the_parse() {
         );
     }
 }
+
+/// The lint task reads a legacy octal as ts.compile does, in TypeScript's words.
+#[test]
+fn a_legacy_octal_fails_the_parse_in_typescript_s_words() {
+    for (script, message, column) in [
+        (
+            "let o = 00010;",
+            "Octal literals are not allowed. Use the syntax '0o10'.",
+            8,
+        ),
+        (
+            "let o = - 010;",
+            "Octal literals are not allowed. Use the syntax '-0o10'.",
+            9,
+        ),
+    ] {
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\nlet a: any;\n{script}\n</script>\n"),
+            &format!("Parsing error: {message}"),
+            (3, column),
+        );
+    }
+}
