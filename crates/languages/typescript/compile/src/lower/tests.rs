@@ -295,8 +295,8 @@ fn a_namespace_keeps_its_name_beside_a_name_that_is_no_local_of_it() {
     ]);
 }
 
-/// TypeScript lowers the destructuring itself (`_a = {}.a, N.a = _a === void 0 ? N.v : _a`);
-/// the binding that stays gives each name the same value.
+/// TypeScript flattens an exported destructuring, assigning each name to the object as it reads
+/// it, so a default reads what the namespace exports by then.
 #[test]
 fn an_exported_destructuring_reads_what_its_namespace_exports() {
     assert_eq!(
@@ -304,9 +304,9 @@ fn an_exported_destructuring_reads_what_its_namespace_exports() {
             "namespace N { export const v = 1; export const { a = v, [v]: b = v } = {} as any; }"
         ),
         printed(
-            "\"use strict\"; \
-             var N; (function (N) { N.v = 1; const { a = N.v, [N.v]: b = N.v } = {}; \
-                N.a = a, N.b = b; })(N || (N = {}));"
+            "\"use strict\"; var N; (function (N) { var _a, _b, _c, _d; N.v = 1; _a = {}, _b = \
+                _a.a, N.a = _b === void 0 ? N.v : _b, _c = N.v, _d = _a[_c], N.b = _d === void 0 \
+                ? N.v : _d; })(N || (N = {}));"
         ),
     );
 }
@@ -452,53 +452,64 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
     assert_emits(&[
         (
             "namespace N { export const [a, , b] = o; }",
-            "\"use strict\"; var N; (function (N) { const { 0: a, 2: b } = o; N.a = a, N.b = b; \
-                })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { N.a = o[0], N.b = o[2]; })(N || (N = {}));",
         ),
         (
             "namespace N { export const [a = 1, [b] = [], { d }] = o; }",
-            "\"use strict\"; var N; (function (N) { const { 0: a = 1, 1: { 0: b } = [], 2: { d } } \
-                = o; N.a = a, N.b = b, N.d = d; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a, _b, _c; _a = o[0], N.a = _a === void 0 \
+                ? 1 : _a, _b = o[1], _c = _b === void 0 ? [] : _b, N.b = _c[0], N.d = o[2].d; })(N \
+                || (N = {}));",
         ),
         (
             "namespace N { export const [a, ...r] = f(); }",
-            "\"use strict\"; var N; (function (N) { const _a = f(), { 0: a } = _a, r = \
-                _a.slice(1); N.a = a, N.r = r; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a; _a = f(), N.a = _a[0], N.r = \
+                _a.slice(1); })(N || (N = {}));",
         ),
         (
             "namespace N { const _a = 1; export const { k: [m, ...n] = [], z = g() } = o; }",
-            "\"use strict\"; var N; (function (N) { const _a = 1; const _b = o.k, _c = _b === \
-                void 0 ? [] : _b, { 0: m } = _c, n = _c.slice(1), { z = g() } = o; N.m = m, N.n = \
-                n, N.z = z; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _b, _c, _d; const _a = 1; _b = o.k, _c = \
+                _b === void 0 ? [] : _b, N.m = _c[0], N.n = _c.slice(1), _d = o.z, N.z = _d === \
+                void 0 ? g() : _d; })(N || (N = {}));",
         ),
-        // An object's rest leaves out each key before it, so that pattern stays whole.
+        // An object's rest leaves out each key before it, so it reads in one destructuring
+        // where TypeScript calls its `__rest` helper last.
         (
             "namespace N { export const { k: [m, ...n], ...x } = o; }",
-            "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, \
-                N.n = n, N.x = x; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a; ({ k: _a, ...N.x } = o), N.m = _a[0], \
+                N.n = _a.slice(1); })(N || (N = {}));",
         ),
     ]);
 }
 
-/// TypeScript assigns each exported name as it reads it, so a default after a name reads its value;
-/// a name bound later is still unassigned, as in TypeScript's emit.
+/// TypeScript assigns each exported name as it reads it, so a default after a name, or a function
+/// that runs later, reads what the namespace holds then.
 #[test]
-fn an_exported_pattern_reads_a_name_bound_before_it_in_the_declaration() {
+fn an_exported_pattern_reads_a_name_through_the_namespace_as_it_is_assigned() {
     assert_emits(&[
         (
             "namespace N { export const [a, b = a] = [1]; }",
-            "\"use strict\"; var N; (function (N) { const { 0: a, 1: b = a } = [1]; N.a = a, \
-                N.b = b; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a, _b; _a = [1], N.a = _a[0], _b = _a[1], \
+                N.b = _b === void 0 ? N.a : _b; })(N || (N = {}));",
         ),
         (
             "namespace N { export const a = 1, [b = a] = o; }",
-            "\"use strict\"; var N; (function (N) { N.a = 1; const { 0: b = N.a } = o; N.b = b; \
-                })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a; N.a = 1, _a = o[0], N.b = _a === void \
+                0 ? N.a : _a; })(N || (N = {}));",
         ),
         (
             "namespace N { export const { x = y, y } = o; }",
-            "\"use strict\"; var N; (function (N) { const { x = N.y, y } = o; N.x = x, N.y = y; \
-                })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { var _a; _a = o.x, N.x = _a === void 0 ? N.y : \
+                _a, N.y = o.y; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export let [a, b = () => a] = [1]; a = 5; }",
+            "\"use strict\"; var N; (function (N) { var _a, _b; _a = [1], N.a = _a[0], _b = _a[1], \
+                N.b = _b === void 0 ? () => N.a : _b; N.a = 5; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const [a] = [1], f = () => a; }",
+            "\"use strict\"; var N; (function (N) { N.a = [1][0], N.f = () => N.a; })(N || (N = \
+                {}));",
         ),
     ]);
 }
