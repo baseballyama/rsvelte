@@ -90,7 +90,7 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace N { export const f = async () => await 1; }",
         "namespace N { export async function f() { await 1; } }",
         "const a = await 1;\nnamespace N { export const b = 1; }",
-        "declare const y: any;\nnamespace N { export const f = async () => { for await (const x of y) {} }; }",
+        "namespace N { export async function f() { for await (const x of []) {} } }",
         "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
