@@ -106,6 +106,9 @@ pub(super) fn names(res: &Resolution) -> names::Names<'_> {
         .filter(|(_, references)| reads_value(references))
         .map(|(name, _)| name.as_str())
         .collect();
+    // A name is ambient only in a `declare` declaration or inside one, which oxc flags.
+    let any_ambient = (scoping.symbol_ids())
+        .any(|symbol| scoping.symbol_flags(symbol).contains(SymbolFlags::Ambient));
     let mut declared = FxHashSet::default();
     for symbol in scoping.symbol_ids() {
         let flags = scoping.symbol_flags(symbol);
@@ -113,7 +116,7 @@ pub(super) fn names(res: &Resolution) -> names::Names<'_> {
             continue;
         }
         let name = scoping.symbol_name(symbol);
-        if ambient(res, symbol) {
+        if any_ambient && ambient(res, symbol) {
             // With its ambient declaration erased, a name the code reads is a global to upstream.
             if reads_value(scoping.get_resolved_reference_ids(symbol)) {
                 referenced.insert(name);
