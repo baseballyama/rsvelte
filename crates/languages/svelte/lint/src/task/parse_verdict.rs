@@ -6,6 +6,7 @@ use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::characters::{is_ecmascript_line_terminator, is_ecmascript_whitespace};
 use rsvelte_svelte_syntax::syntax_tree::Component;
+use rsvelte_typescript_tree::SyntaxError;
 
 use crate::computation::{ModuleAsTypeScript, read_as_svelte_eslint_parser};
 
@@ -60,19 +61,29 @@ pub(super) fn parse_verdict<'a>(context: &'a DocumentContext<'_>) -> Verdict<'a>
 
 /// What typescript-eslint throws in a component Svelte's parser reads whole: what that lets pass.
 fn unchecked_verdict(component: &Component) -> Verdict<'static> {
+    tree_rejection(component, component.javascript.unchecked_errors())
+        .map_or(Verdict::Parses, |(message, at)| {
+            Verdict::Throws(Cow::Borrowed(message), at)
+        })
+}
+
+/// What typescript-eslint rejects in scripts it parses: its own check of `errors`, then what tsc's
+/// parser rejects and oxc reads.
+fn tree_rejection<'e>(
+    component: &Component,
+    errors: impl IntoIterator<Item = &'e SyntaxError>,
+) -> Option<(&'static str, u32)> {
     let tree = &component.javascript;
-    if let Some((message, at)) = rsvelte_typescript_tree::typescript_eslint_check(
-        tree,
-        tree.unchecked_errors(),
-        grammar::module_first_programs(component),
-    ) {
-        return Verdict::Throws(Cow::Borrowed(message), at);
-    }
-    if let Some(at) = grammar::optional_private_name(component) {
-        let message = "An optional chain cannot contain private identifiers.";
-        return Verdict::Throws(Cow::Borrowed(message), at);
-    }
-    Verdict::Parses
+    let programs = grammar::module_first_programs(component);
+    (rsvelte_typescript_tree::typescript_eslint_check(tree, errors, programs))
+        .or_else(|| {
+            let message = "An optional chain cannot contain private identifiers.";
+            grammar::optional_private_name(component).map(|at| (message, at))
+        })
+        .or_else(|| {
+            let message = "Decorators are not valid here.";
+            grammar::misplaced_parameter_decorator(component).map(|at| (message, at))
+        })
 }
 
 /// What typescript-eslint does with the scripts when the compiler rejects one.
@@ -146,7 +157,7 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
 fn missing_at_the_end(
     source_text: &str,
     component: &Component,
-    error: &rsvelte_typescript_tree::SyntaxError,
+    error: &SyntaxError,
     at: u32,
 ) -> Option<(Cow<'static, str>, u32)> {
     let last = component
