@@ -22538,6 +22538,14 @@ Rule: "svelte/valid-compile"
 1:1 29:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 22:8 22:17 no-unused-vars "'SelfProps' is defined but never used."
 
+=== 527 pattern/ambient-accessor-initializer.svelte	lint.txt
+1:1 5:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:16 2:17 no-unused-vars "'C' is defined but never used."
+3:1 3:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+3:14 3:14 svelte/valid-compile "Initializers are not allowed in ambient contexts.\nhttps://svelte.dev/e/js_parse_error(js_parse_error)"
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
 === 723 pattern/class-abstract-modifier-orders.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

@@ -33314,6 +33314,13 @@ function identity<T>(value: T): T {
 	{@render body(labelled)}
 {/if}
 
+=== 66 pattern/ambient-accessor-initializer.svelte	svelte
+<script lang="ts">
+declare class C {
+	accessor x = 1;
+}
+</script>
+
 === 58 pattern/bind-dashed-name.svelte	svelte
 <script>
 let a = $state(0);
