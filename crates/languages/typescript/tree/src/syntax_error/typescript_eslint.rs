@@ -14,8 +14,10 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 39] = [
+const MESSAGES: [(u32, &str); 42] = [
+    (1002, "Unterminated string literal."),
     (1005, "'{0}' expected."),
+    (1010, "'*/' expected."),
     (
         1024,
         "'readonly' modifier can only appear on a property declaration or index signature.",
@@ -42,6 +44,7 @@ const MESSAGES: [(u32, &str); 39] = [
     (1109, "Expression expected."),
     (1110, "Type expected."),
     (1127, "Invalid character."),
+    (1160, "Unterminated template literal."),
     (1161, "Unterminated regular expression literal."),
     (1172, "'extends' clause already seen."),
     (1173, "'extends' clause must precede 'implements' clause."),
@@ -140,22 +143,35 @@ impl SyntaxError {
     }
 }
 
-/// Where typescript-eslint throws `error`, in the tree `visit` walks, which labels sit `shift`
-/// bytes before the document's: it reports an abstract field's initializer, an optional chain's
-/// tagged template as a whole, and an instantiation expression before a property access at its
-/// type arguments.
+/// Where typescript-eslint throws `error`, of `text`, in the tree `visit` walks if oxc recovered
+/// one, which labels sit `shift` bytes before the document's: it reports an abstract field's
+/// initializer, an optional chain's tagged template as a whole, an instantiation expression before
+/// a property access at its type arguments, and a string, a template or a comment left open where
+/// it stops, before the line break that ends a string.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
-    visit: impl FnOnce(&mut Locator),
+    text: &str,
+    visit: Option<impl FnOnce(&mut Locator)>,
     shift: u32,
 ) -> TypescriptEslintAt {
     let find = match typescript_code(error) {
+        Some(code @ (1002 | 1010 | 1160)) => {
+            let Some(label) = error.labels.first() else {
+                return TypescriptEslintAt::Label;
+            };
+            let end = label.offset() + label.len();
+            let line_break = match text.get(..end as usize) {
+                Some(read) if code == 1002 => ending_line_break(read),
+                _ => 0,
+            };
+            return TypescriptEslintAt::Offset(end - line_break + shift);
+        }
         Some(1267) => Find::Initializer,
         Some(1358) => Find::OptionalTag,
         Some(1477) => Find::InstantiationArguments,
         _ => return TypescriptEslintAt::Label,
     };
-    let Some(label) = error.labels.first() else {
+    let (Some(label), Some(visit)) = (error.labels.first(), visit) else {
         return TypescriptEslintAt::Label;
     };
     let end = label.offset() + label.len();
@@ -164,6 +180,30 @@ pub(crate) fn typescript_eslint_at(
         // It checks a tag in an optional chain, not a template right after `?.`.
         None if matches!(find, Find::OptionalTag) => TypescriptEslintAt::Through,
         None => TypescriptEslintAt::Label,
+    }
+}
+
+/// The length of the line break that ends the string oxc read as `read`, which its label holds;
+/// none where a `\` escapes it and the string goes on. tsc's scanner ends a string only at a
+/// `\n` or a `\r`, not at U+2028 or U+2029.
+fn ending_line_break(read: &str) -> u32 {
+    let Some(last) = read
+        .chars()
+        .next_back()
+        .filter(|&c| matches!(c, '\n' | '\r'))
+    else {
+        return 0;
+    };
+    let before = &read[..read.len() - last.len_utf8()];
+    let before = match last {
+        '\n' => before.strip_suffix('\r').unwrap_or(before),
+        _ => before,
+    };
+    let escapes = before.bytes().rev().take_while(|&b| b == b'\\').count();
+    if escapes % 2 == 1 {
+        0
+    } else {
+        last.len_utf8() as u32
     }
 }
 
