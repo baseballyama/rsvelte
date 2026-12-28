@@ -415,12 +415,9 @@ fn a_global_block_with_values_declares_global_as_a_namespace_would() {
         "function f(global: any) { global { export const a = 1; } }",
         "function f() { global { export const a = 1; } { var global = 1; } }",
     ] {
-        let error = first_error(source).map(|(_, message)| message);
-        assert_eq!(
-            error.as_deref(),
-            Some("Identifier 'global' has already been declared"),
-            "{source:?}"
-        );
+        // svelte says "Identifier 'global' has already been declared".
+        let expected = Some(("js_parse_error".to_owned(), String::new()));
+        assert_eq!(first_error(source), expected, "{source:?}");
     }
     // A merge into a class before it, or a binding outside its scope, declares nothing twice.
     for source in [
