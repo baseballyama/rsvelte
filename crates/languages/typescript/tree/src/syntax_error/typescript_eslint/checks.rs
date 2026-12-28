@@ -2,8 +2,8 @@
 //! reports from its checker and a host may let pass.
 
 use oxc_ast::ast::{
-    AccessorProperty, Function, PropertyDefinition, VariableDeclaration, VariableDeclarationKind,
-    VariableDeclarator,
+    AccessorProperty, Function, MethodDefinition, MethodDefinitionKind, PropertyDefinition,
+    VariableDeclaration, VariableDeclarationKind, VariableDeclarator,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, Span};
@@ -12,7 +12,7 @@ use oxc_syntax::scope::ScopeFlags;
 use crate::{ProgramIdentifier, SyntaxError, Tree};
 
 /// The codes of these checks, with typescript-eslint's words.
-pub(crate) const CHECKS: [(u32, &str); 6] = [
+pub(crate) const CHECKS: [(u32, &str); 7] = [
     (1039, "Initializers are not permitted in ambient contexts."),
     (1221, "Generators are not allowed in an ambient context."),
     (
@@ -27,8 +27,15 @@ pub(crate) const CHECKS: [(u32, &str); 6] = [
         1264,
         "Declarations with definite assignment assertions must also have type annotations.",
     ),
+    (
+        1249,
+        "A decorator can only decorate a method implementation, not an overload.",
+    ),
     (1267, "Abstract property cannot have an initializer."),
 ];
+
+/// What typescript-eslint throws instead of 1249 for a decorator on an accessor without a body.
+const DECORATOR_NOT_VALID: &str = "Decorators are not valid here.";
 
 /// Whether typescript-eslint checks the errors of `code` itself.
 pub(crate) fn checks(code: u32) -> bool {
@@ -60,11 +67,18 @@ pub fn typescript_eslint_check<'e>(
             Some(1221 | 1222) => Kind::Function,
             Some(1267) => Kind::Initializer,
             Some(1039) => Kind::AmbientVariable,
+            Some(1249) => Kind::Decorator,
             _ => Kind::Declarator,
         },
         start: None,
+        accessor: false,
     };
     node.visit_program(program);
+    let message = if node.accessor {
+        DECORATOR_NOT_VALID
+    } else {
+        message
+    };
     Some((message, node.start?))
 }
 
@@ -77,6 +91,8 @@ enum Kind {
     Initializer,
     /// A `declare let` or `var`, or one with a type, that has an initializer; not a property's.
     AmbientVariable,
+    /// A decorator on a method without a body, where oxc labels it.
+    Decorator,
 }
 
 /// The start of the innermost node of the kind an error is about that holds `at`.
@@ -84,6 +100,8 @@ struct Node {
     at: u32,
     kind: Kind,
     start: Option<u32>,
+    /// Whether the method a [`Kind::Decorator`] decorates is a getter or a setter.
+    accessor: bool,
 }
 
 impl Node {
@@ -131,6 +149,19 @@ impl<'a> Visit<'a> for Node {
             self.enter(Kind::Initializer, it.span, value.span().start);
         }
         walk::walk_accessor_property(self, it);
+    }
+
+    fn visit_method_definition(&mut self, it: &MethodDefinition<'a>) {
+        if self.kind == Kind::Decorator
+            && let Some(decorator) = it.decorators.iter().find(|d| d.span.start == self.at)
+        {
+            self.start = Some(decorator.span.start);
+            self.accessor = matches!(
+                it.kind,
+                MethodDefinitionKind::Get | MethodDefinitionKind::Set
+            );
+        }
+        walk::walk_method_definition(self, it);
     }
 
     fn visit_function(&mut self, it: &Function<'a>, flags: ScopeFlags) {

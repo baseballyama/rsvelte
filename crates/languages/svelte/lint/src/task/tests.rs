@@ -524,3 +524,28 @@ fn an_instantiation_expression_before_a_property_access_fails_the_parse() {
         );
     }
 }
+
+/// typescript-eslint 8.73.0 throws on a decorator of a method without a body, which tsc's checker
+/// reports and Svelte's parser lets pass, at the decorator.
+#[test]
+fn a_decorator_on_a_method_without_a_body_fails_the_parse() {
+    let overload = "Parsing error: A decorator can only decorate a method implementation, not an \
+                    overload.";
+    let not_valid = "Parsing error: Decorators are not valid here.";
+    for (class, message) in [
+        ("class C { @d m(): void; m() {} }", overload),
+        ("abstract class C { @d abstract m(): void; }", overload),
+        ("declare class C { @d m(): void; }", overload),
+        ("class C { @d static m(): void; static m() {} }", overload),
+        ("const C = class { @d m(): void; m() {} };", overload),
+        ("class C { @d get x(): number; }", not_valid),
+        ("class C { @d set x(v: number); }", not_valid),
+    ] {
+        let column = class.find('@').expect("a decorator") as u64;
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\n{class}\n</script>\n<p>{{C}}</p>\n"),
+            message,
+            (2, column),
+        );
+    }
+}
