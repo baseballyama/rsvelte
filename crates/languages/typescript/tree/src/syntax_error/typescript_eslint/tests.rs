@@ -200,3 +200,19 @@ fn an_unclosed_jsx_tag_names_its_opening_tag() {
         ))
     );
 }
+
+#[test]
+fn an_instantiation_expression_before_a_property_access_is_thrown_at_its_type_arguments() {
+    // What typescript-eslint 8.73.0 throws, where tsc's parser reports it.
+    let message = "An instantiation expression cannot be followed by a property access.";
+    for (text, at) in [
+        ("a<number>.c;", 1),
+        ("a<number>?.c;", 1),
+        ("a.b<number>.c;", 3),
+        ("a?.b<number>.c`d`;", 4),
+        ("new a<number>.c;", 5),
+        ("a<number>\n.c();", 1),
+    ] {
+        assert_eq!(thrown(text), Some((message.to_owned(), at)), "{text:?}");
+    }
+}

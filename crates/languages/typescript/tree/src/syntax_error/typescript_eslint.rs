@@ -14,7 +14,7 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 38] = [
+const MESSAGES: [(u32, &str); 39] = [
     (1005, "'{0}' expected."),
     (
         1024,
@@ -73,6 +73,10 @@ const MESSAGES: [(u32, &str); 38] = [
     (
         1450,
         "Dynamic import requires exactly one or two arguments.",
+    ),
+    (
+        1477,
+        "An instantiation expression cannot be followed by a property access.",
     ),
     (1489, "Decimals with leading zeros are not allowed."),
     (
@@ -137,8 +141,9 @@ impl SyntaxError {
 }
 
 /// Where typescript-eslint throws `error`, in the tree `visit` walks, which labels sit `shift`
-/// bytes before the document's: it reports an abstract field's initializer, and an optional
-/// chain's tagged template as a whole.
+/// bytes before the document's: it reports an abstract field's initializer, an optional chain's
+/// tagged template as a whole, and an instantiation expression before a property access at its
+/// type arguments.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
     visit: impl FnOnce(&mut Locator),
@@ -147,6 +152,7 @@ pub(crate) fn typescript_eslint_at(
     let find = match typescript_code(error) {
         Some(1267) => Find::Initializer,
         Some(1358) => Find::OptionalTag,
+        Some(1477) => Find::InstantiationArguments,
         _ => return TypescriptEslintAt::Label,
     };
     let Some(label) = error.labels.first() else {
