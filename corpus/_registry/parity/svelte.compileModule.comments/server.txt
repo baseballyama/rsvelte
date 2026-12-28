@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/server: 5284 match
+# svelte.compileModule.comments/server: 5286 match
 svelte/layerchart/packages/layerchart/src/lib/components/Circle/Circle.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Group/Group.shared.svelte.ts	mismatch
@@ -707,7 +707,6 @@ svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration15_es6.svelte.ts	mismatch
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration2_es6.svelte.ts	official-rejected
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	official-rejected
-svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAccessor.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	official-rejected
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	official-rejected
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused

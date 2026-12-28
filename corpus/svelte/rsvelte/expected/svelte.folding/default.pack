@@ -4249,6 +4249,8 @@
 [{"startLine":0,"endLine":1}]
 === 58 pattern/event-directive-named-class.svelte	folding.json
 [{"startLine":0,"endLine":1},{"startLine":8,"endLine":11}]
+=== 29 pattern/generic-method-declare.svelte	folding.json
+[{"startLine":0,"endLine":6}]
 === 29 pattern/global-focused-bindings.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 58 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json

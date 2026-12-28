@@ -23180,6 +23180,9 @@ Rule: "svelte/consistent-selector-style"
 7:17 7:32 svelte/max-attributes-per-line "'style:color' should be on a new line."
 7:17 7:32 svelte/sort-attributes "Attribute 'style:color' should go before 'on:style'."
 
+=== 90 pattern/generic-method-declare.svelte	lint.txt
+3:2 - - "Parsing error: 'declare' modifier cannot appear on class elements of this kind."
+
 === 287 pattern/global-focused-bindings.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 5:8 5:30 svelte/shorthand-directive "Expected shorthand directive."
@@ -30995,6 +30998,9 @@ Rule: "svelte/consistent-selector-style"
 
 === 80 pattern/matrix/whitespace-comments/two-adjacent-root.svelte	lint.txt
 4:1 4:9 svelte/button-has-type "Missing an explicit type attribute for button."
+
+=== 78 pattern/module-abstract-member-body.svelte.ts	lint.txt
+2:14 - - "Parsing error: An abstract accessor cannot have an implementation."
 
 === 0 pattern/module-class-modifier-orders.svelte.ts	lint.txt
 

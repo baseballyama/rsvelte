@@ -22,6 +22,7 @@ mod keywords;
 mod lets;
 mod lexer_order;
 mod lone_surrogates;
+mod method_modifiers;
 mod namespaces;
 mod outcomes;
 mod patterns;

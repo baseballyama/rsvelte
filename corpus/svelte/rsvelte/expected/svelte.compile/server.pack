@@ -60489,6 +60489,22 @@ export default function Event_directive_named_class($$renderer, $$props) {
 	}
 ]
 
+=== 309 pattern/generic-method-declare.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Generic_method_declare($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		class Box {
+			map(f) {
+				return f(1);
+			}
+		}
+
+		const value = new Box().map((x) => x + 1);
+
+		$$renderer.push(`<p>${$.escape(value)}</p>`);
+	});
+}
 === 162 pattern/global-focused-bindings.svelte	js
 import * as $ from 'svelte/internal/server';
 

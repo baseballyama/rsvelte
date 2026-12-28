@@ -1,4 +1,4 @@
-# svelte.compileModule/server: 5673 match
+# svelte.compileModule/server: 5675 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -168,7 +168,6 @@ svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.svelte.ts	js-equivalent
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration2_es6.svelte.ts	js-equivalent
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	js-equivalent
-svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAccessor.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused

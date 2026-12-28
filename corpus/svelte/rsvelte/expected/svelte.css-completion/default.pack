@@ -7912,6 +7912,8 @@ https://svelte.dev/e/expected_token
 10:9 180 0 6dee4e9a68a104cb
 10:12 180 0 6dee4e9a68a104cb
 
+=== 0 pattern/generic-method-declare.svelte	completion.txt
+
 === 0 pattern/global-focused-bindings.svelte	completion.txt
 
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	completion.txt
