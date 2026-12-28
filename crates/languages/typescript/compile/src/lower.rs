@@ -10,9 +10,9 @@ use oxc_ast::ast::{
     AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, BindingIdentifier,
     BlockStatement, Declaration, ExportDefaultDeclarationKind, Expression, Function, FunctionBody,
     FunctionType, IdentifierReference, LogicalOperator, ObjectProperty, Program, PropertyKey,
-    SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSNamespaceDeclaration, TSType,
-    TSTypeAnnotation, TSTypeParameterDeclaration, TSTypeParameterInstantiation,
-    VariableDeclarationKind,
+    SimpleAssignmentTarget, Statement, TSEnumDeclaration, TSImportEqualsDeclaration,
+    TSModuleReference, TSNamespaceDeclaration, TSType, TSTypeAnnotation,
+    TSTypeParameterDeclaration, TSTypeParameterInstantiation, VariableDeclarationKind,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{Scoping, SemanticBuilder};
@@ -136,18 +136,31 @@ impl<'a> Lowering<'a> {
 
     /// Whether `statement` holds an enum or a namespace this lowering rewrites.
     fn lowers(&self, statement: &Statement<'a>) -> bool {
-        let declaration = match statement {
-            Statement::ExportDeclaration(export) => &export.declaration,
-            statement => match statement.as_declaration() {
-                Some(declaration) => declaration,
-                None => return false,
-            },
-        };
+        match statement {
+            Statement::ExportDeclaration(export) => self.lowers_declaration(&export.declaration),
+            statement => statement
+                .as_declaration()
+                .is_some_and(|it| self.lowers_declaration(it)),
+        }
+    }
+
+    fn lowers_declaration(&self, declaration: &Declaration<'a>) -> bool {
         match declaration {
             Declaration::TSEnumDeclaration(e) => !e.declare,
             Declaration::TSNamespaceDeclaration(n) => self.emits(n),
+            // Anywhere in a namespace, an alias of a name is written as its namespace writes one.
+            Declaration::TSImportEqualsDeclaration(import) => {
+                self.namespace().is_some() && aliases_name(import)
+            }
             _ => false,
         }
+    }
+
+    /// The parameter of the innermost namespace being lowered.
+    fn namespace(&self) -> Option<&'a str> {
+        (self.containers.iter().rev())
+            .find(|container| !container.is_enum)
+            .map(|c| c.parameter)
     }
 
     /// The statements of `list` lowered, `exports_to` the parameter of the namespace whose body it
@@ -198,6 +211,14 @@ impl<'a> Lowering<'a> {
                     Declaration::TSNamespaceDeclaration(n) if self.emits(&n) => {
                         self.lower_namespace(n, (export.span, to), declared, out);
                     }
+                    // An alias exported from a block exports to the namespace around it.
+                    declaration @ Declaration::TSImportEqualsDeclaration(_)
+                        if exports_to.is_none()
+                            && let Some(parameter) = self.namespace()
+                            && self.lowers_declaration(&declaration) =>
+                    {
+                        self.export_member(declaration, export.span, parameter, declared, out);
+                    }
                     declaration => match exports_to {
                         None => {
                             record(&declaration, declared);
@@ -243,7 +264,10 @@ impl<'a> Lowering<'a> {
                 let declaration = Declaration::ClassDeclaration(class);
                 self.export_member(declaration, export.span, parameter, declared, out);
             }
-            Statement::TSImportEqualsDeclaration(import) if exports_to.is_some() => {
+            Statement::TSImportEqualsDeclaration(import)
+                if exports_to.is_some()
+                    || (self.namespace().is_some() && aliases_name(&import)) =>
+            {
                 let import = import.unbox();
                 if let Some(value) =
                     self.alias_value(import.import_kind.is_type(), import.module_reference)
@@ -410,6 +434,26 @@ impl<'a> VisitMut<'a> for Lowering<'a> {
         if !self.lowers(it) {
             return walk_mut::walk_statement(self, it);
         }
+        // An alias stays the body, as the `var` or the assignment TypeScript writes for it.
+        let alias = match &*it {
+            Statement::ExportDeclaration(export) => {
+                matches!(
+                    export.declaration,
+                    Declaration::TSImportEqualsDeclaration(_)
+                )
+            }
+            statement => matches!(statement, Statement::TSImportEqualsDeclaration(_)),
+        };
+        if alias {
+            let statement = it.take_in(&self.b);
+            let mut body = ArenaVec::new_in(&self.b);
+            self.lower_statement(statement, None, &mut FxHashSet::default(), &mut body);
+            *it = body
+                .pop()
+                .unwrap_or_else(|| Statement::new_empty_statement(SPAN, &self.b));
+            debug_assert!(body.is_empty(), "an alias is written as one statement");
+            return;
+        }
         let block_scope = self.block_scope(it);
         let statement = it.take_in(&self.b);
         let mut body = ArenaVec::new_in(&self.b);
@@ -488,4 +532,12 @@ impl<'a> VisitMut<'a> for Lowering<'a> {
     fn visit_ts_type_parameter_declaration(&mut self, _: &mut TSTypeParameterDeclaration<'a>) {}
 
     fn visit_ts_type_parameter_instantiation(&mut self, _: &mut TSTypeParameterInstantiation<'a>) {}
+}
+
+/// Whether `import` aliases a name, which has a value, rather than a module.
+const fn aliases_name(import: &TSImportEqualsDeclaration<'_>) -> bool {
+    !matches!(
+        import.module_reference,
+        TSModuleReference::ExternalModuleReference(_)
+    )
 }
