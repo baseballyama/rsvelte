@@ -2,4 +2,4 @@
 '@rsvelte/cli': patch
 ---
 
-`svelte.compile` refuses a `get` or `set` accessor with type parameters and the wrong number of parameters, as Svelte does, and compiles `readonly` on a generic setter.
+`svelte.compile` refuses `get m<T>(a)` and `set m<T>()` as Svelte does, counting the parameters once type parameters are present, and compiles `readonly set m<T>(v)`.
