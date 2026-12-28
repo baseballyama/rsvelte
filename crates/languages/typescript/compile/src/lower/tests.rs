@@ -467,15 +467,15 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
         ),
         (
             "namespace N { const _a = 1; export const { k: [m, ...n] = [], z = g() } = o; }",
-            "\"use strict\"; var N; (function (N) { const _a = 1; const _b = o.k, _c = _b === void 0 \
-                ? [] : _b, { 0: m } = _c, n = _c.slice(1), { z = g() } = o; N.m = m, N.n = n, N.z = \
-                z; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { const _a = 1; const _b = o.k, _c = _b === \
+                void 0 ? [] : _b, { 0: m } = _c, n = _c.slice(1), { z = g() } = o; N.m = m, N.n = \
+                n, N.z = z; })(N || (N = {}));",
         ),
         // An object's rest leaves out each key before it, so that pattern stays whole.
         (
             "namespace N { export const { k: [m, ...n], ...x } = o; }",
-            "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, N.n = \
-                n, N.x = x; })(N || (N = {}));",
+            "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, \
+                N.n = n, N.x = x; })(N || (N = {}));",
         ),
     ]);
 }
