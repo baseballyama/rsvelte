@@ -344,6 +344,9 @@ fn an_instantiation_expression_before_a_property_access_fails_the_parse() {
         ("a<number>.c;", 1),
         ("a?.b<number>.c`d`;", 4),
         ("new a<number>.c;", 5),
+        ("a<b<number>.c>.d;", 3),
+        ("f<typeof a<number>.c>();", 10),
+        ("a<number>.c;\nimport();", 1),
     ] {
         assert_parse_error(
             &format!("<script lang=\"ts\">\nlet a: any;\n{script}\n</script>\n"),

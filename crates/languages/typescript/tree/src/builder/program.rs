@@ -10,7 +10,7 @@ use rsvelte_kernel::source::positions::Span;
 use super::{Part, TreeBuilder, parentheses};
 use crate::ProgramIdentifier;
 use crate::acorn_grammar::{lexed, read_before_stopping, rejection};
-use crate::syntax_error::{Locator, SyntaxError, acorn_stop, syntax_error, typescript_eslint_at};
+use crate::syntax_error::{Locator, SyntaxError, syntax_error, typescript_eslint_at};
 
 impl<'a> TreeBuilder<'a> {
     /// Parses `range` of the document as a program, such as the body of a `<script>` element.
@@ -85,7 +85,7 @@ impl<'a> TreeBuilder<'a> {
                     let walk = program.map(|program| {
                         move |locator: &mut Locator| Part::Program(program).walk(locator)
                     });
-                    let at = typescript_eslint_at(&e, text, walk, 0);
+                    let at = typescript_eslint_at(&e, (text, rejected.tokens), walk, 0);
                     let mut error = syntax_error([e], text, &[], start, 0);
                     error.typescript_eslint_at = at;
                     error
@@ -198,17 +198,16 @@ impl<'a> TreeBuilder<'a> {
         source_type: SourceType,
         keep_recovered: fn(&Diagnostics) -> bool,
         erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Vec<oxc_span::Span>,
-    ) -> Result<ProgramIdentifier, Box<Read>> {
+    ) -> Result<ProgramIdentifier, Box<Read<'a>>> {
         let mut parsed = Parser::new(self.allocator, text, source_type)
             .with_options(parentheses::options(false))
             .with_config(TokensParserConfig)
             .with_start(start)
             .parse();
         if parsed.fatal_error {
-            let stops_at = (parsed.diagnostics.first())
-                .and_then(|first| acorn_stop(first, text, (&parsed.tokens, None)));
-            let mut error = syntax_error(parsed.diagnostics.iter().cloned(), text, &[], start, 0);
-            error.acorn_stops_at = stops_at;
+            let tokens = &parsed.tokens;
+            let mut error =
+                syntax_error(parsed.diagnostics.iter().cloned(), text, tokens, start, 0);
             let stop = (self.as_acorn.is_some())
                 .then(|| {
                     let read = read_before_stopping(text, &parsed.tokens, &parsed.diagnostics);
@@ -222,6 +221,7 @@ impl<'a> TreeBuilder<'a> {
             return Err(Box::new(Read {
                 error,
                 diagnostics: parsed.diagnostics,
+                tokens: parsed.tokens.into_arena_slice(),
                 recovered: None,
             }));
         }
@@ -243,6 +243,7 @@ impl<'a> TreeBuilder<'a> {
                 return Err(Box::new(Read {
                     error,
                     diagnostics: parsed.diagnostics,
+                    tokens: parsed.tokens.into_arena_slice(),
                     recovered: None,
                 }));
             }
@@ -261,6 +262,7 @@ impl<'a> TreeBuilder<'a> {
             Some(error) => Err(Box::new(Read {
                 error,
                 diagnostics: parsed.diagnostics,
+                tokens,
                 recovered: Some(identifier),
             })),
         }
@@ -451,8 +453,10 @@ const fn is_typescript_white_space(c: char) -> bool {
 }
 
 /// [`TreeBuilder::read_program`]'s rejection.
-struct Read {
+struct Read<'a> {
     error: SyntaxError,
     diagnostics: Diagnostics,
+    /// The tokens oxc read.
+    tokens: &'a [oxc_parser::Token],
     recovered: Option<ProgramIdentifier>,
 }
