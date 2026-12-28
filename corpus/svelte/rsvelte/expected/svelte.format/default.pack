@@ -34164,6 +34164,16 @@ https://svelte.dev/e/element_invalid_closing_tag
 	<!--
 </style>
 
+=== 180 pattern/declare-function-as-body.svelte	svelte
+<script lang="ts">
+	let n = $state(0);
+	if (n) declare function f(): void;
+	else declare function g(): void;
+	while (n < 0) declare function* k(): Generator;
+</script>
+
+<p>{n}</p>
+
 === 77 pattern/declared-legacy-props.svelte	svelte
 <script lang="ts">
   declare let $$props: any;

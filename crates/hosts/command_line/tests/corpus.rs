@@ -147,7 +147,7 @@ impl Task for CountCoverage {
                         && !source_offsets(projection, &d.labels)
                             .any(|at| rejected.iter().any(|export| export.contains(&at)))
                         && !script_error(
-                            d.code.number.as_deref(),
+                            &diagnostic_key(d),
                             d.labels.first().map(oxc_span::LabeledSpan::offset),
                             &own,
                             &projection.mappings,
@@ -292,8 +292,17 @@ fn javascript_rejects(
     })
 }
 
-/// The tsc code and source offset of each error oxc reports in the component's scripts, read as
-/// the TypeScript the projection is.
+/// What tells an error apart: its tsc code, or its message where it has none.
+fn diagnostic_key(diagnostic: &oxc_diagnostics::OxcDiagnostic) -> String {
+    diagnostic
+        .code
+        .number
+        .as_deref()
+        .map_or_else(|| diagnostic.message.to_string(), ToOwned::to_owned)
+}
+
+/// The key and source offset of each error oxc reports in the component's scripts, read as the
+/// TypeScript the projection is.
 fn script_errors(
     component: &rsvelte_svelte_syntax::syntax_tree::Component,
     source: &str,
@@ -309,7 +318,7 @@ fn script_errors(
                 .filter_map(|d| {
                     let label = d.labels.first()?;
                     Some((
-                        d.code.number.as_deref()?.to_owned(),
+                        diagnostic_key(&d),
                         script.content.start_offset + label.offset(),
                     ))
                 })
@@ -318,15 +327,15 @@ fn script_errors(
         .collect()
 }
 
-/// Whether the projection's error with code `number` at `offset` is one of `own`, the scripts'
-/// own errors: it has the code of one and lies where the mappings copy that one's place.
+/// Whether the projection's error with `key` at `offset` is one of `own`, the scripts' own
+/// errors: it has the key of one and lies where the mappings copy that one's place.
 fn script_error(
-    number: Option<&str>,
+    key: &str,
     offset: Option<u32>,
     own: &[(String, u32)],
     mappings: &[rsvelte_kernel::output::emitter::Mapping],
 ) -> bool {
-    let Some((number, generated)) = number.zip(offset) else {
+    let Some(generated) = offset else {
         return false;
     };
     let Some(copy) = mappings
@@ -337,7 +346,7 @@ fn script_error(
     };
     let at = copy.source_text + (generated - copy.generated);
     own.iter()
-        .any(|(code, offset)| code == number && *offset == at)
+        .any(|(own_key, offset)| own_key == key && *offset == at)
 }
 
 /// Why the token table is not the source byte for byte, or a trivia token holds what its kind

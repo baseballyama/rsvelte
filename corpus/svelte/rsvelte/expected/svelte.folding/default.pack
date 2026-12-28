@@ -4149,6 +4149,8 @@
 [{"startLine":5,"endLine":7,"kind":"comment"},{"startLine":2,"endLine":5}]
 === 29 pattern/css/value-ends-outside-strings-and-urls.svelte	folding.json
 [{"startLine":2,"endLine":9}]
+=== 29 pattern/declare-function-as-body.svelte	folding.json
+[{"startLine":0,"endLine":4}]
 === 29 pattern/declared-legacy-props.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 30 pattern/deep-runes-and-patterns/assign-pattern.svelte	folding.json

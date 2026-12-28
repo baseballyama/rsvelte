@@ -861,6 +861,7 @@ svelte/primo/src/lib/builder/utils.ts	missing
 svelte/primo/src/lib/workers/Publish.svelte.ts	missing
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	skipped
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	skipped
+svelte/rsvelte/pattern/declare-function-as-body.svelte.ts	refused
 svelte/rsvelte/pattern/module-abstract-member-body.svelte.ts	refused
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	skipped
 svelte/rsvelte/pattern/module-enum-namespace-comments.svelte.ts	missing

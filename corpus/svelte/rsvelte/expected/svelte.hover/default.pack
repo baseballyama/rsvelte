@@ -21297,6 +21297,13 @@ https://svelte.dev/e/element_invalid_closing_tag
 2:1 2:1-2:6 markdown d347c7749687dae8
 10:2 10:2-10:7 markdown d347c7749687dae8
 
+=== 191 pattern/declare-function-as-body.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+5:2 5:2-5:8 markdown a8665280a436c6a6
+7:1 7:1-7:2 markdown d23d57b2c55694f8
+7:8 7:8-7:9 markdown d23d57b2c55694f8
+
 === 194 pattern/declared-legacy-props.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b

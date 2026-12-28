@@ -6603,6 +6603,9 @@ Cannot read properties of undefined (reading 'name')
 === 65 pattern/css/value-ends-outside-strings-and-urls.svelte	ast.sha256
 9074da26d5d74e7b1a30db4f46c55eaaac868936b18418ebbbc93fcb6e75e67f
 
+=== 65 pattern/declare-function-as-body.svelte	ast.sha256
+f141db5a68eb53780d11fef2d6c7a66b95a7b08ca1a140c1ec3f6101c9927c13
+
 === 65 pattern/declared-legacy-props.svelte	ast.sha256
 ba6c95ca8357bc18d0b3c0ccda99e0d1a63d33b6faa24314577db595d32094a2
 

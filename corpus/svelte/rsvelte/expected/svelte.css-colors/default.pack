@@ -4506,6 +4506,8 @@
 
 === 0 pattern/css/value-ends-outside-strings-and-urls.svelte	colors.txt
 
+=== 0 pattern/declare-function-as-body.svelte	colors.txt
+
 === 0 pattern/declared-legacy-props.svelte	colors.txt
 
 === 0 pattern/deep-runes-and-patterns/assign-pattern.svelte	colors.txt

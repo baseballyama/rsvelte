@@ -450,6 +450,12 @@ var O;
 })(O || (O = {}));
 export const y = N.b;
 
+=== 58 pattern/declare-function-as-body.svelte.ts	js
+if (Math.random() > 2)
+    ;
+label: ;
+export const x = 1;
+
 === 158 pattern/module-abstract-member-body.svelte.ts	js
 export class Shape {
     get area() {
