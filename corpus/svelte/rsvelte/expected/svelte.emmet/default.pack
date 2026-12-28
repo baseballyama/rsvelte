@@ -4437,6 +4437,9 @@ https://svelte.dev/e/js_parse_error
 === 8 lsp/Probe.svelte	emmet.txt
 0 words
 
+=== 8 pattern/abstract-and-accessor-members.svelte	emmet.txt
+0 words
+
 === 58 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	emmet.txt
 2 words
 17:3 20 301ffe29f0537e19
@@ -6467,6 +6470,9 @@ https://svelte.dev/e/attribute_duplicate
 === 86 pattern/ambient-accessor-initializer.svelte	error.txt
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
+
+=== 8 pattern/ambient-names/Chart.svelte	emmet.txt
+0 words
 
 === 8 pattern/bind-dashed-name.svelte	emmet.txt
 0 words

@@ -10321,6 +10321,12 @@
 0:1 0:7 0:1-0:7 3:2-3:8
 3:2 3:8 0:1-0:7 3:2-3:8
 
+=== 120 pattern/abstract-and-accessor-members.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 19:2-19:8
+19:2 19:8 0:1-0:7 19:2-19:8
+21:1 21:2 21:1-21:2 21:26-21:27
+21:26 21:27 21:1-21:2 21:26-21:27
+
 === 294 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 3:2-3:8
 3:2 3:8 0:1-0:7 3:2-3:8
@@ -18488,6 +18494,12 @@
 === 48 pattern/ambient-accessor-initializer.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 4:2-4:8
 4:2 4:8 0:1-0:7 4:2-4:8
+
+=== 120 pattern/ambient-names/Chart.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 13:2-13:8
+13:2 13:8 0:1-0:7 13:2-13:8
+15:1 15:7 15:1-15:7 15:29-15:35
+15:29 15:35 15:1-15:7 15:29-15:35
 
 === 48 pattern/bind-dashed-name.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8

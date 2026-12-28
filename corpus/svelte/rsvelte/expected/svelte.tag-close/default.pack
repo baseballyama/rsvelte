@@ -6539,6 +6539,10 @@
 === 17 lsp/Probe.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 29 pattern/abstract-and-accessor-members.svelte	tag-close.txt
+0:18 $0</script>
+21:3 $0</p>
+
 === 77 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	tag-close.txt
 0:8 $0</script>
 16:1 $0</button>
@@ -11510,6 +11514,9 @@
 31:3 $0</b>
 
 === 17 pattern/ambient-accessor-initializer.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 17 pattern/ambient-names/Chart.svelte	tag-close.txt
 0:18 $0</script>
 
 === 16 pattern/bind-dashed-name.svelte	tag-close.txt

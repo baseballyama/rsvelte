@@ -14136,6 +14136,14 @@ https://svelte.dev/e/expected_token
 0:14 0 0 e3b0c44298fc1c14
 3:2 127 0 b33a8b9185ae0ff7
 
+=== 165 pattern/abstract-and-accessor-members.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+19:2 127 0 40ebd8ac082fd04d
+21:1 131 0 678bc48bd2c45640
+21:26 127 0 a177bc69aab4c086
+
 === 1490 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 3:2 127 0 b33a8b9185ae0ff7
@@ -26161,6 +26169,15 @@ https://svelte.dev/e/attribute_duplicate
 === 86 pattern/ambient-accessor-initializer.svelte	error.txt
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
+
+=== 193 pattern/ambient-names/Chart.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+13:2 127 0 cb98c6b6d0a1a6db
+15:1 131 0 3da99992acf8cf7b
+15:8 251 0 cdee412327ba3442
+15:29 127 0 e0b61894177e11a1
 
 === 108 pattern/bind-dashed-name.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb

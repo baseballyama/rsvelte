@@ -1,11 +1,11 @@
 //! The TypeScript that has a runtime value, which erasing types cannot compile.
 
 use oxc_ast::ast::{
-    AccessorProperty, ArrowFunctionExpression, Class, Decorator, ExportDeclaration,
+    AccessorProperty, ArrowFunctionExpression, Class, Declaration, Decorator, ExportDeclaration,
     ExportDefaultDeclaration, FormalParameter, Function, MethodDefinition, MethodDefinitionKind,
     Program, Statement, TSEnumDeclaration, TSExportAssignment, TSExternalModuleDeclaration,
-    TSGlobalDeclaration, TSImportEqualsDeclaration, TSModuleBlock, TSNamespaceDeclaration,
-    TSNamespaceDeclarationBody,
+    TSGlobalDeclaration, TSImportEqualsDeclaration, TSModuleBlock, TSModuleReference,
+    TSNamespaceDeclaration, TSNamespaceDeclarationBody,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
@@ -69,6 +69,7 @@ pub fn first_svelte_template_feature_where(
         found: None,
         host: Host::Svelte,
         namespaces: 0,
+        body_aliases: Vec::new(),
         wanted,
     };
     match body {
@@ -95,6 +96,7 @@ fn find(program: &Program<'_>, host: Host, wanted: fn(Feature) -> bool) -> Optio
         found: None,
         host,
         namespaces: 0,
+        body_aliases: Vec::new(),
         wanted,
     };
     finder.visit_program(program);
@@ -106,6 +108,9 @@ struct Finder {
     host: Host,
     /// How many namespace bodies the walk is in.
     namespaces: u32,
+    /// Where the aliases the namespace bodies around the walk export start: one exported from a
+    /// block below a body is a name of the namespace the lowering does not read through it.
+    body_aliases: Vec<u32>,
     wanted: fn(Feature) -> bool,
 }
 
@@ -125,9 +130,19 @@ impl Finder {
         block: Option<&TSModuleBlock<'_>>,
         walk: impl FnOnce(&mut Self),
     ) {
+        let outer = self.body_aliases.len();
+        let exported = (block.into_iter()).flat_map(|block| block.body.iter());
+        self.body_aliases
+            .extend(exported.filter_map(|statement| match statement {
+                Statement::ExportDeclaration(export) if exports_alias(export) => {
+                    Some(export.span.start)
+                }
+                _ => None,
+            }));
         self.namespaces += 1;
         walk(self);
         self.namespaces -= 1;
+        self.body_aliases.truncate(outer);
         let value = |s: &Statement<'_>| !crate::strip::is_type_only(s);
         if self.host != Host::Erasure && block.is_some_and(|block| block.body.iter().any(value)) {
             self.found(Feature::NamespaceWithValues, span);
@@ -145,6 +160,9 @@ impl<'a> Visit<'a> for Finder {
     }
 
     fn visit_export_declaration(&mut self, it: &ExportDeclaration<'a>) {
+        if self.namespaces > 0 && exports_alias(it) && !self.body_aliases.contains(&it.span.start) {
+            self.found(Feature::ImportEquals, it.span);
+        }
         if !crate::strip::exports_only_types(it) {
             walk::walk_export_declaration(self, it);
         }
@@ -242,4 +260,11 @@ impl<'a> Visit<'a> for Finder {
     fn visit_ts_export_assignment(&mut self, it: &TSExportAssignment<'a>) {
         self.found(Feature::ExportAssignment, it.span);
     }
+}
+
+/// Whether `export` exports an alias of a name that has a value.
+fn exports_alias(export: &ExportDeclaration<'_>) -> bool {
+    matches!(&export.declaration, Declaration::TSImportEqualsDeclaration(import)
+        if !import.import_kind.is_type()
+            && !matches!(import.module_reference, TSModuleReference::ExternalModuleReference(_)))
 }
