@@ -11,8 +11,9 @@ use rsvelte_typescript_tree::ProgramIdentifier;
 /// The programs of `component`: `<script module>`, then `<script>`.
 pub(super) fn module_first_programs(
     component: &Component,
-) -> impl Iterator<Item = ProgramIdentifier> {
-    component.scripts().map(|script| script.program)
+) -> impl Iterator<Item = ProgramIdentifier> + Clone {
+    let scripts = component.module.iter().chain(&component.instance);
+    scripts.map(|script| script.program)
 }
 
 /// What tsc's scanner rejects first in the scripts that oxc and Svelte's parser read, as
