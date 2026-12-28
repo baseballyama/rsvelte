@@ -4,16 +4,16 @@
 #[global_allocator]
 static ALLOCATOR: rsvelte_command_line::Allocator = rsvelte_command_line::Allocator;
 
-use std::process::ExitCode;
-
-fn main() -> ExitCode {
+fn main() -> std::process::ExitCode {
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     share_heaps();
-    #[cfg(unix)]
-    if detaches() {
-        return detached::run(rsvelte_command_line::release);
+    let code = rsvelte_command_line::release();
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("RSVELTE_NO_HANDOFF").is_none() {
+        drop(std::io::Write::flush(&mut std::io::stdout()));
+        memory_handoff::hand_off();
     }
-    rsvelte_command_line::release()
+    code
 }
 
 /// Limits glibc to a heap for each worker and one for the main thread, so that the threads that
@@ -29,137 +29,47 @@ fn share_heaps() {
     }
 }
 
-/// Whether this run works in a child: the server `lsp` exits once, when its editor is gone.
-#[cfg(unix)]
-fn detaches() -> bool {
-    std::env::var_os("RSVELTE_NO_FORK").is_none()
-        && std::env::args_os()
-            .nth(1)
-            .is_none_or(|command| command != "lsp")
-}
-
-/// A run in a forked child, so that the kernel frees the child's memory after the shell has its
-/// exit code: freeing tens of megabytes one 4 KiB page at a time takes milliseconds.
-#[cfg(unix)]
+/// Hands this process's memory to a child that outlives it, so that the kernel frees the memory
+/// after the shell has the exit code: freeing tens of megabytes one 4 KiB page at a time takes
+/// milliseconds, and the last process that uses an address space frees it.
+#[cfg(target_os = "linux")]
 #[expect(
     unsafe_code,
-    reason = "fork, pipes and signals have no safe interface in std"
+    reason = "a process that shares this one's memory has no safe interface in std"
 )]
-mod detached {
-    use std::process::ExitCode;
+mod memory_handoff {
+    use std::ffi::c_void;
 
-    /// Runs `work` in a child and exits with its code as soon as the child has closed its output.
-    pub(super) fn run(work: fn() -> ExitCode) -> ExitCode {
-        let mut fds = [0; 2];
-        // SAFETY: `fds` has room for the two descriptors.
-        if unsafe { libc::pipe(fds.as_mut_ptr()) } != 0 {
-            return work();
-        }
-        let [read, write] = fds;
-        // SAFETY: no other thread runs yet, so the child may run anything.
-        match unsafe { libc::fork() } {
-            -1 => {
-                close(read);
-                close(write);
-                work()
-            }
-            0 => {
-                close(read);
-                child(work, write)
-            }
-            child => {
-                close(write);
-                parent(read, child)
-            }
-        }
-    }
+    /// The child's stack: it makes a few system calls and keeps no frame of its own.
+    const STACK: usize = 16 << 10;
 
-    fn child(work: fn() -> ExitCode, report: libc::c_int) -> ExitCode {
-        #[cfg(target_os = "linux")]
-        follow_parent();
-        let code = work();
-        let byte = (0..=u8::MAX)
-            .find(|&n| ExitCode::from(n) == code)
-            .unwrap_or(1);
-        drop(std::io::Write::flush(&mut std::io::stdout()));
-        // A reader of the output, such as `$(rsvelte format)`, sees its end before the teardown.
-        silence_output();
-        // SAFETY: `report` is the open write end of the pipe, and `byte` is one readable byte.
+    /// Starts the child; when it cannot, this process frees its own memory as before.
+    pub(super) fn hand_off() {
+        let stack = Box::leak(vec![0u8; STACK].into_boxed_slice());
+        let top = stack.as_mut_ptr_range().end.cast::<c_void>();
+        // SAFETY: the child shares this memory, runs only `outlive` on its own stack, and
+        // touches no memory but that stack; it has no exit signal, as nothing waits for it.
         unsafe {
-            libc::write(report, (&raw const byte).cast(), 1);
+            libc::clone(outlive, top, libc::CLONE_VM, std::ptr::null_mut());
         }
-        code
     }
 
-    /// Ends this child when the parent dies first, as when `timeout` kills the command's process.
-    #[cfg(target_os = "linux")]
-    fn follow_parent() {
+    /// The child: closes its copy of the descriptors, so that readers of the output see its end,
+    /// and dies with the parent.
+    extern "C" fn outlive(_: *mut c_void) -> libc::c_int {
         // SAFETY: each call only reads or sets this process's own state.
         let parent = unsafe { libc::getppid() };
         // SAFETY: as above.
+        unsafe { libc::syscall(libc::SYS_close_range, 0, libc::c_uint::MAX, 0) };
+        // SAFETY: as above.
         unsafe { libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) };
         // SAFETY: as above.
-        if unsafe { libc::getppid() } != parent {
-            // SAFETY: as above; the parent died before the signal was set.
-            unsafe { libc::_exit(1) };
+        while unsafe { libc::getppid() } == parent {
+            // SAFETY: as above; the death signal ends the wait.
+            unsafe { libc::pause() };
         }
-    }
-
-    fn silence_output() {
-        // SAFETY: the path is a C string.
-        let null = unsafe { libc::open(c"/dev/null".as_ptr(), libc::O_WRONLY) };
-        if null < 0 {
-            return;
-        }
-        for output in [libc::STDOUT_FILENO, libc::STDERR_FILENO] {
-            // SAFETY: both descriptors are this process's own.
-            unsafe { libc::dup2(null, output) };
-        }
-        close(null);
-    }
-
-    fn parent(report: libc::c_int, child: libc::pid_t) -> ExitCode {
-        let mut byte = 0u8;
-        let got = loop {
-            // SAFETY: `byte` has room for the one byte read.
-            let n = unsafe { libc::read(report, (&raw mut byte).cast(), 1) };
-            if n >= 0 || std::io::Error::last_os_error().kind() != std::io::ErrorKind::Interrupted {
-                break n;
-            }
-        };
-        if got == 1 {
-            return ExitCode::from(byte);
-        }
-        died(child)
-    }
-
-    /// The code of a child that ended without reporting one; a signal ends the parent too, so the
-    /// shell sees the crash.
-    fn died(child: libc::pid_t) -> ExitCode {
-        let mut status = 0;
-        // SAFETY: `child` is this process's child, and `status` has room for its status.
-        while unsafe { libc::waitpid(child, &raw mut status, 0) } == -1 {
-            if std::io::Error::last_os_error().kind() != std::io::ErrorKind::Interrupted {
-                return ExitCode::FAILURE;
-            }
-        }
-        if libc::WIFSIGNALED(status) {
-            let signal = libc::WTERMSIG(status);
-            // SAFETY: restoring the default action touches only this process.
-            unsafe { libc::signal(signal, libc::SIG_DFL) };
-            // SAFETY: raising a signal touches only this process.
-            unsafe { libc::raise(signal) };
-        }
-        if libc::WIFEXITED(status) {
-            return ExitCode::from(u8::try_from(libc::WEXITSTATUS(status)).unwrap_or(1));
-        }
-        ExitCode::FAILURE
-    }
-
-    fn close(fd: libc::c_int) {
-        // SAFETY: `fd` is a descriptor this process opened and no longer uses.
-        unsafe {
-            libc::close(fd);
-        }
+        // SAFETY: as above; the parent died before the death signal was set.
+        unsafe { libc::syscall(libc::SYS_exit, 0) };
+        0
     }
 }

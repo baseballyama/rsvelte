@@ -44,16 +44,16 @@ fn check_lists_the_files_to_format_and_writes_nothing() {
     assert_eq!(project.read("src/A.svelte"), UNFORMATTED);
 }
 
-/// `rsvelte` works in a forked child and exits once the child reports: the code and the whole
-/// output are those of a run in one process.
+/// `rsvelte` hands its memory to a child that frees it after the run has exited: the code and the
+/// whole output are those of a run that frees its own memory.
 #[test]
-fn a_run_in_a_child_reports_the_code_and_output_of_a_run_in_one_process() {
+fn a_run_that_hands_off_its_memory_reports_what_one_that_frees_it_does() {
     let project = Project::new();
-    let run = |fork: bool| {
+    let run = |hand_off: bool| {
         let mut command = crate::rsvelte(&project.0);
         command.args(["format", "--check"]);
-        if !fork {
-            command.env("RSVELTE_NO_FORK", "1");
+        if !hand_off {
+            command.env("RSVELTE_NO_HANDOFF", "1");
         }
         command.output().expect("run CLI")
     };
@@ -65,14 +65,14 @@ fn a_run_in_a_child_reports_the_code_and_output_of_a_run_in_one_process() {
             .collect::<Vec<_>>()
             .join("#")
     };
-    let (forked, single) = (run(true), run(false));
-    assert_eq!(forked.status.code(), Some(1));
-    assert_eq!(forked.status.code(), single.status.code());
-    let stdout = text(&forked.stdout);
+    let (handed, kept) = (run(true), run(false));
+    assert_eq!(handed.status.code(), Some(1));
+    assert_eq!(handed.status.code(), kept.status.code());
+    let stdout = text(&handed.stdout);
     assert!(stdout.contains("src/A.svelte"), "{stdout}");
     assert!(stdout.contains("Finished in"), "{stdout}");
-    assert_eq!(stdout, text(&single.stdout));
-    assert_eq!(text(&forked.stderr), text(&single.stderr));
+    assert_eq!(stdout, text(&kept.stdout));
+    assert_eq!(text(&handed.stderr), text(&kept.stderr));
 }
 
 #[test]
