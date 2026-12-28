@@ -92,6 +92,12 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "const a = await 1;\nnamespace N { export const b = 1; }",
         "namespace N { export async function f() { for await (const x of []) {} } }",
         "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
+        // The emit declares an enum or a namespace with `var`, which a `var` may repeat.
+        "const enum E { A } namespace E { export const a = 1; }",
+        "namespace E { export const a = 1; } const enum E { A }",
+        "var N; namespace N { export const a = 1; }",
+        "namespace N { export const a = 1; } var N;",
+        "enum E { A } var E;",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -243,6 +249,15 @@ fn a_lowered_namespace_reports_what_acorn_raises_in_its_emit() {
         (
             "enum E { A = await 1 }",
             "Cannot use keyword 'await' outside an async function",
+        ),
+        // The emit declares an enum or a namespace with `let` in a block.
+        (
+            "{ var N; namespace N { export const a = 1; } }",
+            "Identifier 'N' has already been declared",
+        ),
+        (
+            "enum E { A } let E = 1;",
+            "Identifier 'E' has already been declared",
         ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));

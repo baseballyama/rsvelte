@@ -22,9 +22,9 @@ pub struct Locator {
     pub(super) rest: AroundRest,
     /// For [`Find::Redeclared`], whether the first declaration is a type alias or an interface.
     pub(super) first_is_type: bool,
-    /// For [`Find::Redeclared`], whether either declaration is a variable a namespace exports,
-    /// which TypeScript's emit assigns to the namespace instead of declaring.
-    pub(super) namespace_export: bool,
+    /// For [`Find::Redeclared`], whether either declaration is one TypeScript's emit rewrites:
+    /// an enum, a namespace, or a variable a namespace exports, which it assigns instead.
+    pub(super) rewritten: bool,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
     /// For [`Find::UncheckedName`], whether acorn checks the names of the innermost parameter
@@ -162,7 +162,7 @@ impl Locator {
             find,
             found: None,
             first_is_type: false,
-            namespace_export: false,
+            rewritten: false,
             home: None,
             parameters_checked: None,
             walked: false,
@@ -223,10 +223,16 @@ impl Locator {
         if let Some(checked) = parameters_checked(kind).filter(|_| around) {
             self.found = (!checked).then(|| (kind.span().start, kind.ty()));
         }
-        if let AstKind::TSModuleBlock(block) = kind {
-            self.namespace_export |=
-                exports_variable(block, self.label) || exports_variable(block, first);
-            return;
+        let rewritten = match kind {
+            AstKind::TSModuleBlock(block) => {
+                exports_variable(block, self.label) || exports_variable(block, first)
+            }
+            AstKind::TSEnumDeclaration(it) => it.id.span == self.label || it.id.span == first,
+            AstKind::TSNamespaceDeclaration(it) => it.id.span == self.label || it.id.span == first,
+            _ => false,
+        };
+        if rewritten {
+            return self.rewritten = true;
         }
         let name = match kind {
             AstKind::FormalParameters(it) if around && self.found.is_none() => {

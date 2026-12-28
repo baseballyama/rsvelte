@@ -136,7 +136,8 @@ fn acorn_accepts(
             };
             let second = (second.offset(), second.offset() + second.len());
             let locator = redeclared((start, end), second, visit);
-            if locator.namespace_export && reader == TypeScriptReader::Erasing {
+            // The redeclarations of what the emit rewrites are left to acorn's scope.
+            if locator.rewritten && reader == TypeScriptReader::Erasing {
                 return true;
             }
             match locator.found {
