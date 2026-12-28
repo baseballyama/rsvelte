@@ -547,3 +547,25 @@ fn a_legacy_octal_fails_the_parse_in_typescript_s_words() {
         );
     }
 }
+
+/// typescript-eslint 8.73.0 throws the first error of tsc's scanner and parser, so a legacy octal
+/// that oxc reads wins over a later parser error.
+#[test]
+fn a_legacy_octal_before_a_parser_error_fails_the_parse_first() {
+    for (script, message) in [
+        (
+            "let y = 08;\na<number>.c;",
+            "Decimals with leading zeros are not allowed.",
+        ),
+        (
+            "let o = 0777;\na<number>.c;",
+            "Octal literals are not allowed. Use the syntax '0o777'.",
+        ),
+    ] {
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\nlet a: any;\n{script}\n</script>\n"),
+            &format!("Parsing error: {message}"),
+            (3, 8),
+        );
+    }
+}

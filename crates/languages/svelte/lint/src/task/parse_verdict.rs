@@ -103,6 +103,12 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
         return grammar_verdict(component);
     };
     let at = error.typescript_eslint_offset();
+    // tsc's scanner rejects what oxc reads, before its parser reaches a later error.
+    if let Some((message, first)) = grammar::scanner_rejection(component)
+        && first < at
+    {
+        return TypescriptEslint::Throws(Cow::Owned(message), first);
+    }
     // svelte-eslint-parser hands typescript-eslint the template's code after the script's, so
     // what it throws at the script's end depends on that code.
     let inside = component
