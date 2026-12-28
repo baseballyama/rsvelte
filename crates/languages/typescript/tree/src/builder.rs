@@ -18,7 +18,7 @@ mod number;
 mod parentheses;
 mod program;
 mod recorded;
-pub use program::{Holes, Rejected, WithHoles};
+pub use program::{Erased, Holes, Rejected, WithHoles};
 pub use recorded::{Part as RecordedPart, Recorded};
 
 /// No rule unchecked: the list a host starts with.
@@ -61,7 +61,8 @@ pub struct TreeBuilder<'a> {
     acorn_rejection_outside_programs: Option<Stop>,
     /// Whether the part read now is one the host keeps as text and never gives acorn.
     unread_by_acorn: bool,
-    /// The text of each part read so, as it was given to oxc.
+    /// The text of each part read so, as it was given to oxc, and what an erasure left in a
+    /// program for a later pass.
     unread_by_acorn_parts: Vec<oxc_span::Span>,
     parentheses: Vec<(oxc_span::Span, u8)>,
     non_ecmascript_whitespace: Vec<u32>,

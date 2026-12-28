@@ -63,27 +63,45 @@ pub(super) fn parse_verdict<'a>(context: &'a DocumentContext<'_>) -> Verdict<'a>
 fn unchecked_verdict(component: &Component) -> Verdict<'static> {
     tree_rejection(component, component.javascript.unchecked_errors())
         .map_or(Verdict::Parses, |(message, at)| {
-            Verdict::Throws(Cow::Borrowed(message), at)
+            Verdict::Throws(message, at)
         })
 }
 
-/// What typescript-eslint rejects in scripts it parses: its own check of `errors`, then what tsc's
-/// parser rejects and oxc reads.
+/// What typescript-eslint rejects in scripts it parses: what tsc reports as it parses and oxc
+/// reads, else its own checks of the parsed tree, of `errors` among them.
 fn tree_rejection<'e>(
     component: &Component,
     errors: impl IntoIterator<Item = &'e SyntaxError>,
-) -> Option<(&'static str, u32)> {
+) -> Option<(Cow<'static, str>, u32)> {
+    if let Some(rejection) = parse_rejection(component) {
+        return Some(rejection);
+    }
     let tree = &component.javascript;
     let programs = grammar::module_first_programs(component);
     (rsvelte_typescript_tree::typescript_eslint_check(tree, errors, programs))
         .or_else(|| {
-            let message = "An optional chain cannot contain private identifiers.";
-            grammar::optional_private_name(component).map(|at| (message, at))
-        })
-        .or_else(|| {
             let message = "Decorators are not valid here.";
             grammar::misplaced_parameter_decorator(component).map(|at| (message, at))
         })
+        .map(|(message, at)| (Cow::Borrowed(message), at))
+}
+
+/// The first, by position, of what tsc's scanner and parser report as they read the scripts and
+/// oxc reads: a scanner error, or a private name in an optional chain.
+fn parse_rejection(component: &Component) -> Option<(Cow<'static, str>, u32)> {
+    let scanner = grammar::scanner_rejection(component).map(|(message, at)| (message.into(), at));
+    let private_name = grammar::optional_private_name(component).map(|at| {
+        let message = "An optional chain cannot contain private identifiers.";
+        (Cow::Borrowed(message), at)
+    });
+    match (scanner, private_name) {
+        (Some(scanner), Some(private_name)) => Some(if private_name.1 < scanner.1 {
+            private_name
+        } else {
+            scanner
+        }),
+        (scanner, private_name) => scanner.or(private_name),
+    }
 }
 
 /// What typescript-eslint does with the scripts when the compiler rejects one.
@@ -114,11 +132,11 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
         return grammar_verdict(component);
     };
     let at = error.typescript_eslint_offset();
-    // tsc's scanner rejects what oxc reads, before its parser reaches a later error.
-    if let Some((message, first)) = grammar::scanner_rejection(component)
-        && first < at
+    // What tsc reports as it parses comes in source order, and before any check of the tree.
+    if let Some((message, first)) = parse_rejection(component)
+        && (first < at || error.is_typescript_eslint_check())
     {
-        return TypescriptEslint::Throws(Cow::Owned(message), first);
+        return TypescriptEslint::Throws(message, first);
     }
     // ESLint places a string that stops right after a line break where this port cannot tell once
     // template code follows.
@@ -258,7 +276,7 @@ fn grammar_verdict<'a>(component: &Component) -> TypescriptEslint<'a> {
     let errors =
         (component.script_typescript_errors.iter()).chain(component.javascript.unchecked_errors());
     tree_rejection(component, errors).map_or(TypescriptEslint::Parses, |(message, at)| {
-        TypescriptEslint::Throws(Cow::Borrowed(message), at)
+        TypescriptEslint::Throws(message, at)
     })
 }
 
