@@ -50,3 +50,46 @@ const CASES: &[(&str, Outcome<'_>)] = &[
 fn a_method_s_declare_or_readonly_before_type_parameters_compiles() {
     assert_component_outcomes(CASES);
 }
+
+/// Members of a subclass, compiled by svelte 5.63.0, where acorn-typescript reads `declare` or
+/// `readonly` as a modifier: before `async`, `*`, `get` or `set`.
+const ACCEPTED: &[&str] = &[
+    "static declare m<T>() {}",
+    "public declare m<T>() {}",
+    "declare public m<T>() {}",
+    "declare static m<T>() {}",
+    "declare async m<T>() {}",
+    "declare *m<T>() {}",
+    "readonly get m<T>() { return 1; }",
+    "override readonly m<T>() {}",
+];
+
+/// Members svelte 5.63.0 rejects: after `async` the word is the method's name, `declare` is not
+/// allowed on a getter, and a setter needs exactly one parameter.
+const REJECTED: &[&str] = &[
+    "async declare m<T>() {}",
+    "async declare m<T>(): void;",
+    "async readonly m<T>() {}",
+    "async readonly m<T>(): void;",
+    "static async declare m<T>() {}",
+    "public async readonly m<T>() {}",
+    "declare get m<T>() { return 1; }",
+    "readonly set m<T>() {}",
+];
+
+#[test]
+fn a_method_s_declare_or_readonly_is_a_modifier_only_before_async_star_get_or_set() {
+    let outcome = |member: &str, error: bool| {
+        let source =
+            format!("<script lang=\"ts\">class P {{}}\nclass C extends P {{ {member} }}</script>");
+        (source, error.then_some(("js_parse_error", "", 0)))
+    };
+    let cases: Vec<_> = (ACCEPTED.iter().map(|member| outcome(member, false)))
+        .chain(REJECTED.iter().map(|member| outcome(member, true)))
+        .collect();
+    let cases: Vec<_> = cases
+        .iter()
+        .map(|(source, expected)| (source.as_str(), *expected))
+        .collect();
+    assert_component_outcomes(&cases);
+}

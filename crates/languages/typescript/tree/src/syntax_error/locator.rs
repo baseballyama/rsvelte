@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinition};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinition, MethodDefinitionKind};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -103,9 +103,10 @@ pub(super) enum Find {
     OptionalRest,
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
-    /// The class method with type parameters whose modifier is the label: acorn-typescript
-    /// rejects a method's `declare` or `readonly` only where a `(` follows its name.
-    GenericMethodModifier,
+    /// The head, after its decorators, of the class method with type parameters whose modifier
+    /// is the label, a getter too where `getter`: acorn-typescript rejects a method's `declare`
+    /// or `readonly` only where a `(` follows its name.
+    GenericMethodModifier { getter: bool },
     /// The node that declares the label as a name acorn reads without checking it: a type
     /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
     /// a body.
@@ -231,7 +232,7 @@ impl Locator {
     fn enter_head(&mut self, kind: AstKind<'_>) {
         match kind {
             AstKind::MethodDefinition(it) => {
-                let constructor = it.kind == oxc_ast::ast::MethodDefinitionKind::Constructor;
+                let constructor = it.kind == MethodDefinitionKind::Constructor;
                 self.method_parameters = (it.value.params.span, constructor);
             }
             AstKind::ObjectMethodProperty(it) => {
@@ -367,10 +368,10 @@ impl Locator {
             {
                 it.span.start
             }
-            (Find::GenericMethodModifier, AstKind::MethodDefinition(it))
-                if modifies_generic(it, self.label) =>
+            (Find::GenericMethodModifier { getter }, AstKind::MethodDefinition(it))
+                if let Some(head) = generic_head(it, self.label, getter) =>
             {
-                it.span.start
+                head
             }
             (Find::Implementation, AstKind::ExportDeclaration(it))
                 if let Declaration::FunctionDeclaration(function) = &it.declaration
@@ -411,11 +412,14 @@ impl Locator {
     }
 }
 
-/// Whether `label` is in the head of `method`, before its name, and the method has type
-/// parameters.
-fn modifies_generic(method: &MethodDefinition<'_>, label: oxc_span::Span) -> bool {
-    let head = oxc_span::Span::new(method.span.start, method.key.span().start);
-    method.value.type_parameters.is_some() && head.contains_inclusive(label)
+/// Where the head of `method` starts after its decorators, when `label` is in it, before the
+/// name, and the method has type parameters and is a plain method, or a getter where `getter`.
+fn generic_head(method: &MethodDefinition<'_>, label: oxc_span::Span, getter: bool) -> Option<u32> {
+    let start = (method.decorators.last()).map_or(method.span.start, |last| last.span.end);
+    let head = oxc_span::Span::new(start, method.key.span().start);
+    let kind = method.kind == MethodDefinitionKind::Method || (getter && method.kind.is_get());
+    (kind && method.value.type_parameters.is_some() && head.contains_inclusive(label))
+        .then_some(start)
 }
 
 /// The initializer of `kind`, where it is a class field or accessor with a public name.

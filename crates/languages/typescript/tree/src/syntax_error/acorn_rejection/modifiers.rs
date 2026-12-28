@@ -27,6 +27,19 @@ impl<'t> Heads<'t> {
         }
     }
 
+    /// Whether acorn-typescript reads the word at `at`, in a member head from `head`, as a
+    /// modifier: only before `async`, `*`, `get` or `set`, after which it is the member's name.
+    pub(super) fn modifier_at(&self, head: u32, at: u32) -> bool {
+        let first = self.tokens.partition_point(|token| token.start() < head);
+        let last = self.tokens.partition_point(|token| token.start() < at);
+        !self.tokens[first..last].iter().any(|token| {
+            matches!(
+                token.kind(),
+                Kind::Async | Kind::Star | Kind::Get | Kind::Set
+            )
+        })
+    }
+
     /// The kind of the token that starts at `at`.
     pub(super) fn word_at(&self, at: u32) -> Option<Kind> {
         let index = self.tokens.partition_point(|token| token.start() < at);

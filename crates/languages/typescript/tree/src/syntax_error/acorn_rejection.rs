@@ -92,11 +92,15 @@ fn acorn_accepts(
         // the emit erases such declarations, or keeps a class or an enum as JavaScript.
         "1036" | "2368" | "2414" | "2427" | "2431" | "2457" => true,
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
+        // acorn-typescript refuses `declare` on a getter in its own words. A setter stays
+        // refused: oxc does not count its parameters once it has type parameters, and acorn does.
         "1024" | "1031"
             if reader == TypeScriptReader::AcornTypescript
                 && matches!(heads.word_at(start), Some(Kind::Declare | Kind::Readonly)) =>
         {
-            locate(start, end, Find::GenericMethodModifier, visit).is_some()
+            let getter = heads.word_at(start) == Some(Kind::Readonly);
+            locate(start, end, Find::GenericMethodModifier { getter }, visit)
+                .is_some_and(|(head, _)| heads.modifier_at(head, start))
         }
         // acorn reads a default value in the parameters of a function without a body, and
         // rejects one in a signature in its own words.
