@@ -103,10 +103,10 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
         return grammar_verdict(component);
     };
     let at = error.typescript_eslint_offset();
-    // ESLint places a string that stops right after an escaped line break where this port cannot
-    // tell once template code follows.
+    // ESLint places a string that stops right after a line break where this port cannot tell once
+    // template code follows.
     if (unterminated(error.typescript_code))
-        .is_some_and(|open| open.stops_after_escaped_line(context.source_text(), at))
+        .is_some_and(|open| open.stops_after_line_break(context.source_text(), at))
         && adds_code(component)
     {
         return TypescriptEslint::Unknown;
@@ -202,33 +202,23 @@ const fn unterminated(code: Option<u32>) -> Option<Unterminated> {
 }
 
 impl Unterminated {
-    /// Whether a string stops at `at` in `source_text` right after a line break that a `\`
-    /// escapes, so that its error sits at the start of a line.
-    fn stops_after_escaped_line(self, source_text: &str, at: u32) -> bool {
-        let Some(before) = source_text.get(..at as usize) else {
-            return false;
-        };
-        let Some(line_break) = before
-            .chars()
-            .next_back()
-            .filter(|&c| is_ecmascript_line_terminator(c))
-        else {
-            return false;
-        };
-        let before = &before[..before.len() - line_break.len_utf8()];
-        let before = before.strip_suffix('\r').unwrap_or(before);
-        let escapes = before.bytes().rev().take_while(|&b| b == b'\\').count();
-        matches!(self, Self::String) && escapes % 2 == 1
+    /// Whether a string stops at `at` in `source_text` right after a line break: one a `\`
+    /// escapes, or a U+2028 or U+2029, which does not end it.
+    fn stops_after_line_break(self, source_text: &str, at: u32) -> bool {
+        let before = source_text
+            .get(..at as usize)
+            .and_then(|before| before.chars().next_back());
+        matches!(self, Self::String) && before.is_some_and(is_ecmascript_line_terminator)
     }
 
     /// How far past the script it runs in `after`, the rest of the document. svelte-eslint-parser
     /// blanks the markup but keeps its line breaks, and puts template code on a line of its own
-    /// after the script, which a template would run into.
+    /// after the script, which a template would run into. A string ends at a `\n` or a `\r` only.
     fn end(self, after: &str, template_code: bool) -> Option<u32> {
         match (self, template_code) {
             (Self::String, true) => Some(0),
             (Self::String, false) => {
-                let line = after.find(['\n', '\r', '\u{2028}', '\u{2029}']);
+                let line = after.find(['\n', '\r']);
                 Some(line.unwrap_or(after.len()) as u32)
             }
             (Self::Template, true) => None,

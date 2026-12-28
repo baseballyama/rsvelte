@@ -216,6 +216,7 @@ fn a_string_a_template_or_a_comment_left_open_is_thrown_where_it_stops() {
         ),
         ("let y = `a\nlet z;", "Unterminated template literal.", 17),
         ("let y = `a\n", "Unterminated template literal.", 11),
+        ("let y = \"a\u{2029}", "Unterminated string literal.", 13),
         ("let y = 1; /* a\r\n", "'*/' expected.", 17),
         // A `\` before the line break continues the string.
         ("let y = \"a\\\n", "Unterminated string literal.", 12),

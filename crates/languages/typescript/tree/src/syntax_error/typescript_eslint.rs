@@ -5,7 +5,6 @@
 use std::borrow::Cow;
 
 use oxc_diagnostics::OxcDiagnostic;
-use oxc_syntax::line_terminator::is_line_terminator;
 
 use super::{
     Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, TypescriptEslintAt, locate,
@@ -185,9 +184,14 @@ pub(crate) fn typescript_eslint_at(
 }
 
 /// The length of the line break that ends the string oxc read as `read`, which its label holds;
-/// none where a `\` escapes it and the string goes on.
+/// none where a `\` escapes it and the string goes on. tsc's scanner ends a string only at a
+/// `\n` or a `\r`, not at U+2028 or U+2029.
 fn ending_line_break(read: &str) -> u32 {
-    let Some(last) = read.chars().next_back().filter(|&c| is_line_terminator(c)) else {
+    let Some(last) = read
+        .chars()
+        .next_back()
+        .filter(|&c| matches!(c, '\n' | '\r'))
+    else {
         return 0;
     };
     let before = &read[..read.len() - last.len_utf8()];

@@ -518,6 +518,11 @@ fn a_string_or_a_template_left_open_fails_the_parse_where_it_stops() {
         ),
         ("<script>let y = \"a\\\n</script>\n", string, (2, 9)),
         (
+            "<script lang=\"ts\">let y = \"a\u{2028}</script>\n",
+            string,
+            (2, 9),
+        ),
+        (
             "<script lang=\"ts\">let y = 1; /* a</script>",
             "Parsing error: '*/' expected.",
             (1, 42),
