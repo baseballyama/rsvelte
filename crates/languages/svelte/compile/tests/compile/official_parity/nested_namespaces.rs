@@ -99,3 +99,31 @@ fn upstream_refuses_a_namespace_with_values_in_the_template() {
         assert_eq!(raised, expected, "{source}");
     }
 }
+
+#[test]
+fn upstream_refuses_the_templates_feature_before_the_scripts() {
+    // svelte 5.63.0 raises each at the template's enum.
+    for (source, at) in [
+        (
+            "<script lang=\"ts\">enum S { A }</script>\n{(() => { enum E { A } })()}",
+            50,
+        ),
+        (
+            "<script lang=\"ts\" module>enum S { A }</script>\n{(() => { enum E { A } })()}",
+            57,
+        ),
+        (
+            "{(() => { enum E { A } })()}\n<script lang=\"ts\">enum S { A }</script>",
+            10,
+        ),
+    ] {
+        let raised = compile(source, &CompileOptions::default())
+            .err()
+            .map(|error| {
+                let (code, _, at) = super::outcomes::raised(&error);
+                (code, at)
+            });
+        let (code, _, at) = super::outcomes::official("typescript_invalid_feature", "", at);
+        assert_eq!(raised, Some((code, at)), "{source}");
+    }
+}

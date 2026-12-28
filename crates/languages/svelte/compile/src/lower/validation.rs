@@ -470,17 +470,22 @@ fn first_typescript_feature(
     // The template is TypeScript only in a component whose scripts are.
     let typescript = (programs.iter().flatten()).any(|(_, p)| p.source_type.is_typescript());
     let scripts = programs.map(|p| p.map(|(_, p)| p.span));
-    let in_scripts = (programs.into_iter().flatten()).find_map(|(of_module, program)| {
-        first_svelte_runtime_feature_where(program, wanted(of_module))
-    });
-    let in_template = || typescript.then(|| first_template_feature(&scripts, res, wanted(false)));
-    match in_scripts.or_else(|| in_template().flatten()) {
+    // Upstream walks the template before the scripts.
+    let in_template = typescript
+        .then(|| first_template_feature(&scripts, res, wanted(false)))
+        .flatten();
+    let in_scripts = || {
+        (programs.into_iter().flatten()).find_map(|(of_module, program)| {
+            first_svelte_runtime_feature_where(program, wanted(of_module))
+        })
+    };
+    match in_template.or_else(in_scripts) {
         Some((feature, span)) => Err(typescript_invalid_feature(feature, document_span(span))),
         None => Ok(()),
     }
 }
 
-/// The first feature `wanted` keeps in the template's code, which upstream walks after the
+/// The first feature `wanted` keeps in the template's code, which upstream walks before the
 /// scripts: only its outermost functions and classes can hold one.
 fn first_template_feature(
     scripts: &[Option<oxc_span::Span>],
