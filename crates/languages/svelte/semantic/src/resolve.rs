@@ -75,12 +75,17 @@ pub(crate) struct TemplateNames {
     pub(crate) lets: FxHashMap<AttributeIdentifier, Vec<SymbolId>>,
 }
 
-/// `symbol` unless only `declare` declarations make it: upstream strips them before its analysis.
+/// `symbol` unless only `declare` declarations, types or namespaces make it: upstream strips them
+/// before its analysis, and refuses a namespace it would have to keep.
 pub(crate) fn bound(scoping: &Scoping, symbol: Option<SymbolId>) -> Option<SymbolId> {
     let ambient = |flags: SymbolFlags| flags.contains(SymbolFlags::Ambient);
     symbol.filter(|&symbol| {
-        !ambient(scoping.symbol_flags(symbol))
-            || !(scoping.symbol_redeclarations(symbol).iter()).all(|r| ambient(r.flags))
+        let flags = scoping.symbol_flags(symbol);
+        let values = flags & (SymbolFlags::Value | SymbolFlags::Import);
+        !values.is_empty()
+            && values != SymbolFlags::ValueModule
+            && (!ambient(flags)
+                || !(scoping.symbol_redeclarations(symbol).iter()).all(|r| ambient(r.flags)))
     })
 }
 
