@@ -79,6 +79,8 @@ fn acorn_accepts(
         // private name that oxc labels instead of the modifier, and lowers a parameter property
         // with a binding pattern as a plain parameter.
         "1187" | "1242" | "1245" | "1318" | "18019" if reader == TypeScriptReader::Erasing => true,
+        // TypeScript's emit assigns a class a namespace exports as its default to the namespace.
+        "1319" if reader == TypeScriptReader::Erasing => heads.default_class_at(start),
         // A reserved word that names a type, or a type parameter the emit erases.
         "1212" => {
             let parameters = reader == TypeScriptReader::Erasing;

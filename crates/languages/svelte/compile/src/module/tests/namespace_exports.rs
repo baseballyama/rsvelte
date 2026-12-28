@@ -127,3 +127,50 @@ fn a_rune_a_namespace_exports_is_misplaced_as_in_typescripts_emit() {
             .is_empty()
     );
 }
+
+#[test]
+fn a_namespace_exports_its_default_class_under_the_class_s_name() {
+    // TypeScript 6.0.3's emit, then svelte 5.63.0's `compileModule`, on both targets.
+    for (source, want) in [
+        (
+            "namespace N { export default class C {} console.log(C); }",
+            "varN;(function(N){classC{}N.C=C;console.log(C);})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export default abstract class C {} }",
+            "varN;(function(N){classC{}N.C=C;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export default class {} }",
+            "varN;(function(N){classdefault_1{}N.default_1=default_1;})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { const default_1 = 1; export default class {} }",
+            concat!(
+                "varN;(function(N){constdefault_1=1;classdefault_2{}",
+                "N.default_2=default_2;})(N||(N={}));export{};"
+            ),
+        ),
+        (
+            "namespace A { export default class {} namespace B { export default class {} } }",
+            concat!(
+                "varA;(function(A){classdefault_1{}A.default_1=default_1;",
+                "letB;(function(B){classdefault_2{}B.default_2=default_2;})(B||(B={}));",
+                "})(A||(A={}));export{};"
+            ),
+        ),
+    ] {
+        let source = format!("{source}\nexport {{}};\n");
+        for target in [Target::Client, Target::Server] {
+            assert_eq!(body(&source, target), want, "{source:?}");
+        }
+    }
+    // TypeScript keeps a default function or value, which svelte then refuses.
+    for source in [
+        "namespace N { export default function f() {} }",
+        "namespace N { export default 1; }",
+    ] {
+        let output = output("a.svelte.ts", source, Target::Client);
+        assert!(!output.diagnostics.is_empty(), "{source:?}");
+    }
+}
