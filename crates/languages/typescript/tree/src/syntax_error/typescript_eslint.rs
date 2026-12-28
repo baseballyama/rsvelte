@@ -5,6 +5,7 @@
 use std::borrow::Cow;
 
 use oxc_diagnostics::OxcDiagnostic;
+use oxc_parser::{Kind, Token};
 
 use super::{
     Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, TypescriptEslintAt, locate,
@@ -143,14 +144,14 @@ impl SyntaxError {
     }
 }
 
-/// Where typescript-eslint throws `error`, of `text`, in the tree `visit` walks if oxc recovered
-/// one, which labels sit `shift` bytes before the document's: it reports an abstract field's
-/// initializer, an optional chain's tagged template as a whole, an instantiation expression before
-/// a property access at its type arguments, and a string, a template or a comment left open where
-/// it stops, before the line break that ends a string.
+/// Where typescript-eslint throws `error`, of `text`, which oxc read as `tokens`, in the tree
+/// `visit` walks if oxc recovered one, which labels sit `shift` bytes before the document's: it
+/// reports an abstract field's initializer, an optional chain's tagged template as a whole, an
+/// instantiation expression before a property access at its type arguments, and a string, a
+/// template or a comment left open where it stops, before the line break that ends a string.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
-    text: &str,
+    (text, tokens): (&str, &[Token]),
     visit: Option<impl FnOnce(&mut Locator)>,
     shift: u32,
 ) -> TypescriptEslintAt {
@@ -166,9 +167,16 @@ pub(crate) fn typescript_eslint_at(
             };
             return TypescriptEslintAt::Offset(end - line_break + shift);
         }
+        // oxc's label ends at the `>` that closes the type arguments, or at the `.` after it.
+        Some(1477) => {
+            let opening = (error.labels.first())
+                .and_then(|label| opening_angle(tokens, label.offset() + label.len()));
+            return opening.map_or(TypescriptEslintAt::Label, |at| {
+                TypescriptEslintAt::Offset(at + shift)
+            });
+        }
         Some(1267) => Find::Initializer,
         Some(1358) => Find::OptionalTag,
-        Some(1477) => Find::InstantiationArguments,
         _ => return TypescriptEslintAt::Label,
     };
     let (Some(label), Some(visit)) = (error.labels.first(), visit) else {
@@ -181,6 +189,38 @@ pub(crate) fn typescript_eslint_at(
         None if matches!(find, Find::OptionalTag) => TypescriptEslintAt::Through,
         None => TypescriptEslintAt::Label,
     }
+}
+
+/// The start of the `<` that the last `>` of `tokens` before `end`, or before a `.` there,
+/// closes, counting the angle brackets between them.
+fn opening_angle(tokens: &[Token], end: u32) -> Option<u32> {
+    let mut read = &tokens[..tokens.partition_point(|token| token.end() <= end)];
+    if let [rest @ .., last] = read
+        && matches!(last.kind(), Kind::Dot | Kind::QuestionDot)
+    {
+        read = rest;
+    }
+    let (closing, before) = read.split_last()?;
+    if closing.kind() != Kind::RAngle {
+        return None;
+    }
+    let mut depth = 1u32;
+    for token in before.iter().rev() {
+        let (opens, closes) = match token.kind() {
+            Kind::LAngle | Kind::LtEq => (1, 0),
+            Kind::ShiftLeft | Kind::ShiftLeftEq => (2, 0),
+            Kind::RAngle | Kind::GtEq => (0, 1),
+            Kind::ShiftRight | Kind::ShiftRightEq => (0, 2),
+            Kind::ShiftRight3 => (0, 3),
+            _ => (0, 0),
+        };
+        depth += closes;
+        if opens >= depth {
+            return Some(token.start() + opens - depth);
+        }
+        depth -= opens;
+    }
+    None
 }
 
 /// The length of the line break that ends the string oxc read as `read`, which its label holds;

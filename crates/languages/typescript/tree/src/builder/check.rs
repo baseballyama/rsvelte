@@ -72,7 +72,7 @@ impl<'a> TreeBuilder<'a> {
             let reported = (diagnostics, first, tokens);
             at_shorter_number(&mut error, reported, (text, shift), (reading, source_type));
             error.typescript_eslint_at =
-                typescript_eslint_at(&diagnostics[first], text, Some(visit), shift);
+                typescript_eslint_at(&diagnostics[first], (text, tokens), Some(visit), shift);
             // acorn throws where it stops first, before an error oxc reports later or at the same
             // place.
             return Err(match stop {
