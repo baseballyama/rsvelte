@@ -8,19 +8,18 @@ import remapping from '@jridgewell/remapping';
  * @param {unknown} preprocessed The `sourcemap` option: the preprocessor's map, or its JSON.
  */
 export function sourceMap(json, source, preprocessed) {
-	const own = JSON.parse(json);
+	const map = JSON.parse(json);
 	// Like the official map, it carries the source so that tools need not read the file.
-	const map = { ...own, sourcesContent: [source] };
+	map.sourcesContent = [source];
 	if (preprocessed)
 		Object.assign(
 			map,
-			merged(map, read(/** @type {string | object} */ (preprocessed), own.sources[0])),
+			merged(map, read(/** @type {string | object} */ (preprocessed), map.sources[0])),
 		);
-	return Object.defineProperties(map, {
-		toString: { value: () => JSON.stringify(map) },
-		toUrl: {
-			value: () => `data:application/json;charset=utf-8;base64,${base64(JSON.stringify(map))}`,
-		},
+	// Two calls cost less than one `defineProperties`.
+	Object.defineProperty(map, 'toString', { value: () => JSON.stringify(map) });
+	return Object.defineProperty(map, 'toUrl', {
+		value: () => `data:application/json;charset=utf-8;base64,${base64(JSON.stringify(map))}`,
 	});
 }
 

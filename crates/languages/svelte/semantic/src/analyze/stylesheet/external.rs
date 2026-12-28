@@ -1,54 +1,124 @@
-use rsvelte_stylesheet_semantic::matcher;
-use rsvelte_stylesheet_syntax::syntax_tree::{Rule, RuleKind};
+use rsvelte_kernel::index::IndexVector;
+use rsvelte_stylesheet_semantic::matcher::{
+    is_explicitly_global, is_global, is_unscoped_pseudo_class, reaches_outside,
+};
+use rsvelte_stylesheet_syntax::StyleSheet;
+use rsvelte_stylesheet_syntax::syntax_tree::{
+    ComplexSelector, RelativeSelector, Rule, RuleIdentifier, RuleKind, Simple,
+};
 
+/// Marks the selectors that are used whatever the component holds, and tells each parent rule that
+/// can select an element outside it; empty when no rule has another inside.
 pub(super) fn mark_external(
     source: &str,
-    rules: &[Rule],
-    parent_external: bool,
+    sheet: &StyleSheet,
     used: &mut [bool],
-) {
-    use rsvelte_stylesheet_syntax::syntax_tree::Simple;
-    for rule in rules {
-        let mut external = parent_external;
-        if let RuleKind::Style { selectors, .. } = &rule.kind {
-            let external_selector =
-                |selector: &rsvelte_stylesheet_syntax::syntax_tree::ComplexSelector| {
-                    selector.parts.iter().all(|part| {
-                        matcher::is_global(source, part)
-                            || parent_external
-                                && part.simple.iter().any(|s| matches!(s, Simple::Nesting(_)))
-                                && part.simple.iter().all(|s| match s {
-                                    Simple::Nesting(_)
-                                    | Simple::Attribute { .. }
-                                    | Simple::PseudoElement { .. } => true,
-                                    Simple::PseudoClass { .. } => {
-                                        !s.is_pseudo(source, &["is", "where", "has", "not"])
-                                    }
-                                    _ => false,
-                                })
-                    })
-                };
-            external = selectors.iter().all(external_selector);
+) -> IndexVector<RuleIdentifier, bool> {
+    let mut marks = External {
+        source,
+        used,
+        rule_count: sheet.rule_count,
+        outside: IndexVector::new(),
+    };
+    marks.rules(&sheet.rules, false);
+    marks.outside
+}
+
+struct External<'a> {
+    source: &'a str,
+    used: &'a mut [bool],
+    rule_count: usize,
+    outside: IndexVector<RuleIdentifier, bool>,
+}
+
+impl External<'_> {
+    /// `in_global`: whether a selector of the parent rule is a lone `:global(...)` compound.
+    fn rules(&mut self, rules: &[Rule], in_global: bool) {
+        let source = self.source;
+        for rule in rules {
+            let RuleKind::Style { selectors, .. } = &rule.kind else {
+                self.rules(&rule.children, in_global);
+                continue;
+            };
             for selector in selectors {
-                if external_selector(selector) {
-                    used[selector.id as usize] = true;
+                self.nested(&selector.parts, in_global);
+                if self.needs_no_element(selector, in_global) {
+                    self.used[selector.id as usize] = true;
                 }
-                // `:global:is(…)` opens a global block, so the selectors in its arguments are used.
-                for part in &selector.parts {
-                    if part.simple.first().is_global_block(source) {
-                        for simple in part.simple.iter().skip(1) {
-                            if let Simple::PseudoClass { selectors, .. } = simple {
-                                for inner in selectors {
-                                    used[inner.id as usize] = true;
-                                }
-                            }
+            }
+            if rule.children.is_empty() {
+                continue;
+            }
+            if self.outside.is_empty() {
+                self.outside = IndexVector::from_element_n(false, self.rule_count);
+            }
+            let rule_reaches = |rule| self.outside[rule];
+            let outside = selectors.iter().any(|selector| {
+                (selector.parts.iter()).all(|part| reaches_outside(source, part, &rule_reaches))
+            });
+            let identifier = rule.identifier.expect("a style rule has an identifier");
+            self.outside[identifier] = outside;
+            let global = selectors
+                .iter()
+                .any(|s| matches!(&*s.parts, [only] if is_explicitly_global(source, only)));
+            self.rules(&rule.children, global);
+        }
+    }
+
+    fn needs_no_element(&self, selector: &ComplexSelector, in_global: bool) -> bool {
+        let source = self.source;
+        let rule_reaches = |rule| self.outside[rule];
+        let Some(first) = selector.parts.first() else {
+            unreachable!("a complex selector has a compound")
+        };
+        let parent_reaches = first.parent_rule.is_some_and(rule_reaches);
+        if selector.parts.iter().all(|part| is_global(source, part)) {
+            return true;
+        }
+        if (parent_reaches || first.parent_rule.is_none() || !first.implicit_parent)
+            && (selector.parts.iter()).all(|part| reaches_outside(source, part, &rule_reaches))
+        {
+            return true;
+        }
+        let mut simple = first.simple.iter();
+        if !matches!(simple.next(), Some(Simple::Nesting(_))) {
+            return false;
+        }
+        // Svelte takes whatever follows the `&` of a `:global(...)` rule as used.
+        let unscoped = simple.next().is_none_or(|next| {
+            !matches!(next, Simple::PseudoClass { .. }) || is_unscoped_pseudo_class(source, next)
+        });
+        in_global && unscoped
+            || parent_reaches && selector.parts.len() == 1 && narrows_only(source, first)
+    }
+
+    /// Marks the selectors in the arguments of pseudo-classes; those of a global compound all count
+    /// as used.
+    fn nested(&mut self, parts: &[RelativeSelector], in_global: bool) {
+        for part in parts {
+            let inside_global = is_global(self.source, part);
+            for simple in &part.simple {
+                if let Simple::PseudoClass { selectors, .. } = simple {
+                    for inner in selectors {
+                        if inside_global || self.needs_no_element(inner, in_global) {
+                            self.used[inner.id as usize] = true;
                         }
+                        self.nested(&inner.parts, in_global);
                     }
                 }
             }
         }
-        mark_external(source, &rule.children, external, used);
     }
+}
+
+/// Whether a compound adds to its `&` only what an element outside the component can meet: an
+/// attribute, a state or a pseudo-element.
+fn narrows_only(source: &str, compound: &RelativeSelector) -> bool {
+    compound.simple.iter().all(|simple| match simple {
+        Simple::Nesting(_) | Simple::Attribute { .. } | Simple::PseudoElement { .. } => true,
+        Simple::PseudoClass { .. } => !simple.is_pseudo(source, &["is", "where", "has", "not"]),
+        _ => false,
+    })
 }
 
 /// Per selector: whether a rule nested in a `:global {…}` block holds it. Upstream's pruning never

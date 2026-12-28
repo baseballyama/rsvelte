@@ -60,3 +60,20 @@ test('compileModule ignores runes and never asks a function for it, as svelte do
 	}
 	assert.equal(asked, 0);
 });
+
+test('an option of another type stops the compiler and is named', () => {
+	const rsvelte = compiler(binding(VERSION), VERSION);
+	for (const [name, value, type] of [
+		['css', 1, 'string'],
+		['dev', 1, 'boolean'],
+		['generate', true, 'string'],
+		['hmr', 'yes', 'boolean'],
+		['preserveWhitespace', 0, 'boolean'],
+	] as const) {
+		const message = `rsvelte/compiler takes \`${name}\` only as a ${type}`;
+		assert.throws(() => rsvelte.compile('', { [name]: value }), { message });
+	}
+	assert.throws(() => rsvelte.compileModule('', { dev: 1 }), /takes `dev` only as a boolean/);
+	const absent = { css: null, dev: null, generate: undefined };
+	assert.throws(() => rsvelte.compile('', absent), /not compiled/);
+});

@@ -15534,6 +15534,15 @@
 === 16 pattern/nested-derived-shadows-prop.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 92 pattern/nested-rules-of-an-element-outside-the-component.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</Box>
+4:21 $0</span>
+4:34 $0</i>
+4:37 span>
+4:41 Box>
+6:7 $0</style>
+
 === 29 pattern/optional-chain-type-boundary.svelte	tag-close.txt
 0:18 $0</script>
 13:3 $0</p>
@@ -15541,6 +15550,13 @@
 === 28 pattern/reactive-new-callee.svelte	tag-close.txt
 0:8 $0</script>
 12:3 $0</p>
+
+=== 71 pattern/rules-of-an-element-around-a-snippet.svelte	tag-close.txt
+1:17 $0</span>
+4:18 $0</div>
+5:17 $0</p>
+6:16 $0</span>
+8:7 $0</style>
 
 === 45 pattern/script-directive-escapes.svelte	tag-close.txt
 0:15 $0</script>

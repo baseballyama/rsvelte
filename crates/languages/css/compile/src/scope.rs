@@ -363,11 +363,10 @@ impl Renderer<'_> {
                             self.selector(selector, inherited_bump, true);
                         }
                     }
-                    child_bump |= selectors.iter().any(|s| {
-                        s.parts
-                            .iter()
-                            .any(|p| self.scoped[p.id as usize] && !is_global(self.source, p))
-                    });
+                    // A selector that scopes something bumps the rules inside, even an unused one.
+                    child_bump |= selectors
+                        .iter()
+                        .any(|s| !s.parts.iter().all(|part| is_global(self.source, part)));
                 }
             }
             RuleKind::At {
