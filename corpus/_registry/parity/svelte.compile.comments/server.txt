@@ -1,4 +1,4 @@
-# svelte.compile.comments/server: 31886 match
+# svelte.compile.comments/server: 31890 match
 svelte/appwrite-console/src/lib/components/filters/content.svelte	mismatch
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
@@ -263,7 +263,6 @@ svelte/layercake/src/routes/_components_ssr/AxisXTop.html.svelte	mismatch
 svelte/layercake/src/routes/_components_ssr/AxisY.html.svelte	mismatch
 svelte/layercake/src/routes/_components_ssr/AxisYRight.html.svelte	mismatch
 svelte/layercake/src/routes/_site-components/DownloadBtn.svelte	mismatch
-svelte/layerchart/docs/src/examples/components/BarChart/histogram-random-distribution.svelte	mismatch
 svelte/layerchart/docs/src/routes/+page.svelte	skipped
 svelte/layerchart/examples/shadcn-svelte-1/src/lib/components/ui/chart/chart-tooltip.svelte	mismatch
 svelte/networking-toolbox/src/lib/components/furniture/Header.svelte	official-rejected

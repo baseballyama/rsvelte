@@ -26812,6 +26812,14 @@ https://svelte.dev/e/element_invalid_closing_tag
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 169 pattern/derived-of-a-call-keeps-its-callback.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+27:2 127 0 d3e49b0ffa258998
+29:1 131 0 03024e90dcb7765f
+29:72 127 0 08f98e604d03b185
+30:1 131 0 93ff8f98232d3dff
+30:36 127 0 b12103c0756657ff
+
 === 55 pattern/destructure-iife-comment-cursor.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 12:2 127 0 1ad891879e538ccc
@@ -34060,6 +34068,22 @@ https://svelte.dev/e/js_parse_error
 20:5 248 0 54ad1867890e7b00
 20:23 127 0 bdc56cef6d5297ee
 
+=== 377 pattern/nested-rules-of-an-element-outside-the-component.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+2:2 127 0 74e7c4816e86ba72
+4:1 0 0 e3b0c44298fc1c14
+4:6 132 0 5c83e7c854669380
+4:11 248 0 9faac5dea9211bac
+4:18 0 0 e3b0c44298fc1c14
+4:22 132 0 6a09056b1a57380f
+4:24 248 0 478e826bd1ef61c1
+4:31 0 0 e3b0c44298fc1c14
+4:37 1 0 12a57e30c4186a68
+4:41 1 0 ca66446fc26ca6d5
+4:48 127 0 027437678d876fe8
+6:1 131 0 d63494237a4cbe1b
+71:2 127 0 0658410be4f2a105
+
 === 165 pattern/optional-chain-type-boundary.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 0:8 259 0 b696ece9927ed8b1
@@ -34073,6 +34097,26 @@ https://svelte.dev/e/js_parse_error
 10:2 127 0 eae3fe223ad9320c
 12:1 131 0 cfc8de04688baa32
 12:56 127 0 d2ef58c431ca6f2f
+
+=== 487 pattern/rules-of-an-element-around-a-snippet.svelte	completion.txt
+1:2 131 0 20d70df7aba28c01
+1:7 248 0 35131576e0a1ba3e
+1:14 0 0 e3b0c44298fc1c14
+1:20 127 0 d593976d6af21afa
+4:1 131 0 07e8793218da97e9
+4:5 248 0 7d880e0e9f314aab
+4:12 0 0 e3b0c44298fc1c14
+4:36 127 0 aea1d892092b0032
+5:1 131 0 0175815b0ebd7d75
+5:3 248 0 97ec15de30096cc6
+5:10 0 0 e3b0c44298fc1c14
+5:20 127 0 ef0b32be647af584
+6:1 131 0 2b710dabe84737ea
+6:6 248 0 ac53035d923e847f
+6:13 0 0 e3b0c44298fc1c14
+6:19 127 0 1efb90bcc30013f1
+8:1 131 0 b21b2c601ad56b4f
+26:2 127 0 3a150c9e73dec5ed
 
 === 193 pattern/script-directive-escapes.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb

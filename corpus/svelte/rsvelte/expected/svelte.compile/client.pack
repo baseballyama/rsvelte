@@ -88459,6 +88459,67 @@ export default function Ts_deep($$anchor, $$props) {
 	}
 }
 
+=== 1855 pattern/derived-of-a-call-keeps-its-callback.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import fallback, { read } from './read.js';
+import * as namespace from './read.js';
+
+var root = $.from_html(`<p> </p> <p> </p>`, 1);
+
+export default function Derived_of_a_call_keeps_its_callback($$anchor, $$props) {
+	$.push($$props, true);
+
+	let make = $.prop($$props, 'make', 3, () => ({ first: 1, rest: [2] }));
+	const local = () => 1;
+
+	function declared() {
+		return { first: 1 };
+	}
+
+	const imported = $.derived(() => read());
+	const defaulted = $.derived(() => fallback());
+	const member = $.derived(() => namespace.read());
+	const global = $.derived(() => structuredClone());
+	const constant = $.derived(() => local());
+	const property = $.derived(() => $$props.load());
+	const deep = $.derived(() => $.proxy(read()));
+	const by = $.derived(read);
+
+	const $$d = $.derived(() => declared()),
+		first = $.derived(() => $.get($$d).first);
+
+	const $$d_1 = $.derived(() => make()()),
+		$$array = $.derived(() => $.to_array($.get($$d_1).rest, 1)),
+		second = $.derived(() => $.get($$array)[0]);
+
+	const again = $.derived(() => $.get(imported));
+
+	function nested() {
+		const inner = $.derived(() => read());
+
+		return () => $.get(inner);
+	}
+
+	const inner = nested();
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text, `${$.get(imported) ?? ''}${$.get(defaulted) ?? ''}${$.get(member) ?? ''}${$.get(global) ?? ''}${$.get(constant) ?? ''}${$.get(property) ?? ''}${$.get(deep) ?? ''}${$.get(by) ?? ''}`);
+			$.set_text(text_1, `${$.get(first) ?? ''}${$.get(second) ?? ''}${$.get(again) ?? ''}${$0 ?? ''}`);
+		},
+		[() => inner()]
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
 === 790 pattern/destructure-iife-comment-cursor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -117900,6 +117961,164 @@ export default function Nested_derived_shadows_prop($$anchor, $$props) {
 	$.append($$anchor, div);
 	$.pop();
 }
+=== 988 pattern/nested-rules-of-an-element-outside-the-component.svelte	css
+
+	.box {
+		& > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& + .x.svelte-1cwch8v {
+			color: red;
+		}
+		& ~ .x.svelte-1cwch8v {
+			color: red;
+		}
+		&:hover > .x.svelte-1cwch8v > .y:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		:is(&) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		:where(& /* (unused) .absent*/) + .x.svelte-1cwch8v {
+			color: red;
+		}
+		:is(.theme) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		.theme & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& > .absent {
+			color: red;
+		}
+		&:hover {
+			& > .x:where(.svelte-1cwch8v) {
+				color: red;
+			}
+		}
+		@media print {
+			& > .x.svelte-1cwch8v {
+				color: red;
+			}
+		}
+	}
+	.box /* (unused) .absent*/ {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		& .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	:is(.box) {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	/* (empty) .absent {
+		& > .x {
+			color: red;
+		}
+		:global(.theme) + .x {
+			color: red;
+		}
+	}*/
+
+=== 498 pattern/nested-rules-of-an-element-outside-the-component.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import Box from './Box.svelte';
+
+var root = $.from_html(`<span class="x svelte-1cwch8v"><i class="y svelte-1cwch8v">a</i></span>`);
+
+export default function Nested_rules_of_an_element_outside_the_component($$anchor) {
+	Box($$anchor, {
+		children: ($$anchor, $$slotProps) => {
+			var span = root();
+
+			$.append($$anchor, span);
+		},
+		$$slots: { default: true }
+	});
+}
+=== 1343 pattern/nested-rules-of-an-element-outside-the-component.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 24,
+			"column": 12,
+			"character": 310
+		},
+		"end": {
+			"line": 24,
+			"column": 19,
+			"character": 317
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 630
+		},
+		"end": {
+			"line": 51,
+			"column": 8,
+			"character": 637
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 64,
+			"column": 1,
+			"character": 757
+		},
+		"end": {
+			"line": 64,
+			"column": 8,
+			"character": 764
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"& > .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 65,
+			"column": 2,
+			"character": 769
+		},
+		"end": {
+			"line": 65,
+			"column": 8,
+			"character": 775
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \":global(.theme) + .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 799
+		},
+		"end": {
+			"line": 68,
+			"column": 22,
+			"character": 819
+		}
+	}
+]
+
 === 567 pattern/optional-chain-type-boundary.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
@@ -117979,6 +118198,50 @@ export default function Reactive_new_callee($$anchor, $$props) {
 	}
 ]
 
+=== 291 pattern/rules-of-an-element-around-a-snippet.svelte	css
+
+	.box + .x.svelte-fr496v {
+		color: red;
+	}
+	.box {
+		& ~ .x.svelte-fr496v {
+			color: red;
+		}
+		& + .y.svelte-fr496v {
+			color: red;
+		}
+	}
+	.theme.local.svelte-fr496v + .y:where(.svelte-fr496v) {
+		color: red;
+	}
+	.theme.list.svelte-fr496v > .x:where(.svelte-fr496v) {
+		color: red;
+	}
+
+=== 663 pattern/rules-of-an-element-around-a-snippet.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+const item = ($$anchor) => {
+	var span = root();
+
+	$.append($$anchor, span);
+};
+
+var root = $.from_html(`<span class="x svelte-fr496v">a</span>`);
+var root_1 = $.from_html(`<div class="list svelte-fr496v"><!></div> <p class="local svelte-fr496v">a</p> <span class="y svelte-fr496v">b</span>`, 1);
+
+export default function Rules_of_an_element_around_a_snippet($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	item(node);
+	$.reset(div);
+	$.next(4);
+	$.append($$anchor, fragment);
+}
 === 397 pattern/script-directive-escapes.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

@@ -1,5 +1,27 @@
 # @rsvelte/cli
 
+## 0.14.1
+
+### Patch Changes
+
+- cdb980f: `compile` reports `expected_token` at an `as` or `satisfies` in a JavaScript template expression that a lexer error follows, as svelte does, instead of the lexer error.
+
+  `lint` reports typescript-eslint's parsing error for a stray decorator or modifier, a field named `constructor`, an optional chain's tagged template and a dynamic import with three arguments.
+
+  `format` keeps such a script as written, as Prettier does.
+
+- ab0a399: The compiler keeps CSS nested under `:global(...)` when an element outside the component completes the selector. Before, it dropped rules such as `& > .x`, `& + .x` and `&.x` as unused.
+- bc2c8e3: `ts.compile` now keeps the `;` after a `declare function` written with a body, as TypeScript's emit does.
+- fdb639d: A decorator on a method overload or an abstract method is now `typescript_invalid_feature` in a component, as in svelte. A `.svelte.ts` module compiles it, since TypeScript's emit drops the member.
+- 4b3e024: A module script's `export { Q }` of a type, an ambient declaration or a type-only import now raises `export_undefined`, as Svelte does. A parameter property followed by a class member of the same name now raises `duplicate_class_field`.
+- 689a955: `ts.compile` emits a class with a decorated constructor without the decorator, as TypeScript does. A `.svelte.ts` module compiles the modifiers TypeScript's emit drops from an object literal and from `declare get` in a class.
+- d5a78dc: Import aliases now compile as svelte compiles them. In a `.svelte.ts` module, a type-only alias inside a namespace compiles, and a reference to an exported alias goes through the namespace. An `export import` exported again is a duplicate export. In `<script module>`, exporting an alias is `export_undefined`.
+- 8153e38: The compiler now keeps the comments inside an enum or a namespace of a `.svelte.ts` module and drops those that TypeScript's emit leaves out, as Svelte does.
+- c681f68: A component's TypeScript script rejects `type as = …` and `type satisfies = …` as svelte does, since its parser reads `as` and `satisfies` there as operators.
+- 8d8e3eb: `ts.compile` and a `.svelte.ts` module read a `static` or `async` method named `constructor` as TypeScript does: in a class with TypeScript in it, they emit the method as the constructor.
+- 0ed3264: `rsvelte typecheck` reads the types of a component of another package that the `imports` of `package.json` name, where it reported a false TS6263.
+- 73f8ae6: With `allowJs`, `typecheck` gives a JavaScript component of a linked package its own types where a file of that package imports it through `#imports`, `paths` or the package's own name. Before, an import of the component gave `any` or a TS7016 error.
+
 ## 0.14.0
 
 ### Minor Changes

@@ -4233,6 +4233,8 @@
 []
 === 2 pattern/deferred-interface-body-error.svelte	symbols.json
 []
+=== 2 pattern/derived-of-a-call-keeps-its-callback.svelte	symbols.json
+[]
 === 2 pattern/destructure-iife-comment-cursor.svelte	symbols.json
 []
 === 2 pattern/each-comment-without-as.svelte	symbols.json
@@ -5749,10 +5751,14 @@
 []
 === 2 pattern/nested-derived-shadows-prop.svelte	symbols.json
 []
+=== 2953 pattern/nested-rules-of-an-element-outside-the-component.svelte	symbols.json
+[{"name":":global(.box)","containerName":"style","range":{"start":{"line":7,"character":1},"end":{"line":48,"character":2}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":8,"character":2},"end":{"line":10,"character":3}}},{"name":"& + .x","containerName":"style","range":{"start":{"line":11,"character":2},"end":{"line":13,"character":3}}},{"name":"& ~ .x","containerName":"style","range":{"start":{"line":14,"character":2},"end":{"line":16,"character":3}}},{"name":"&:hover > .x > .y","containerName":"style","range":{"start":{"line":17,"character":2},"end":{"line":19,"character":3}}},{"name":":is(&) > .x","containerName":"style","range":{"start":{"line":20,"character":2},"end":{"line":22,"character":3}}},{"name":":where(&, .absent) + .x","containerName":"style","range":{"start":{"line":23,"character":2},"end":{"line":25,"character":3}}},{"name":":is(:global(.theme)) > .x","containerName":"style","range":{"start":{"line":26,"character":2},"end":{"line":28,"character":3}}},{"name":"& & > .x","containerName":"style","range":{"start":{"line":29,"character":2},"end":{"line":31,"character":3}}},{"name":":global(.theme) & > .x","containerName":"style","range":{"start":{"line":32,"character":2},"end":{"line":34,"character":3}}},{"name":"& > .absent","containerName":"style","range":{"start":{"line":35,"character":2},"end":{"line":37,"character":3}}},{"name":"&:hover","containerName":"style","range":{"start":{"line":38,"character":2},"end":{"line":42,"character":3}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":39,"character":3},"end":{"line":41,"character":4}}},{"name":"@media print","containerName":"style","range":{"start":{"line":43,"character":2},"end":{"line":47,"character":3}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":44,"character":3},"end":{"line":46,"character":4}}},{"name":":global(.box)","containerName":"style","range":{"start":{"line":49,"character":1},"end":{"line":57,"character":2}}},{"name":".absent","containerName":"style","range":{"start":{"line":50,"character":1},"end":{"line":57,"character":2}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":51,"character":2},"end":{"line":53,"character":3}}},{"name":"& .x","containerName":"style","range":{"start":{"line":54,"character":2},"end":{"line":56,"character":3}}},{"name":":is(:global(.box))","containerName":"style","range":{"start":{"line":58,"character":1},"end":{"line":62,"character":2}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":59,"character":2},"end":{"line":61,"character":3}}},{"name":".absent","containerName":"style","range":{"start":{"line":63,"character":1},"end":{"line":70,"character":2}}},{"name":"& > .x","containerName":"style","range":{"start":{"line":64,"character":2},"end":{"line":66,"character":3}}},{"name":":global(.theme) + .x","containerName":"style","range":{"start":{"line":67,"character":2},"end":{"line":69,"character":3}}}]
 === 2 pattern/optional-chain-type-boundary.svelte	symbols.json
 []
 === 2 pattern/reactive-new-callee.svelte	symbols.json
 []
+=== 766 pattern/rules-of-an-element-around-a-snippet.svelte	symbols.json
+[{"name":":global(.box) + .x","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}},{"name":":global(.box)","containerName":"style","range":{"start":{"line":12,"character":1},"end":{"line":19,"character":2}}},{"name":"& ~ .x","containerName":"style","range":{"start":{"line":13,"character":2},"end":{"line":15,"character":3}}},{"name":"& + .y","containerName":"style","range":{"start":{"line":16,"character":2},"end":{"line":18,"character":3}}},{"name":":global(.theme).local + .y","containerName":"style","range":{"start":{"line":20,"character":1},"end":{"line":22,"character":2}}},{"name":":global(.theme).list > .x","containerName":"style","range":{"start":{"line":23,"character":1},"end":{"line":25,"character":2}}}]
 === 2 pattern/script-directive-escapes.svelte	symbols.json
 []
 === 2 pattern/script-top-level-return-ts.svelte	symbols.json

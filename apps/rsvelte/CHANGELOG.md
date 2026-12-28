@@ -1,5 +1,21 @@
 # @rsvelte/rsvelte
 
+## 0.14.1
+
+### Patch Changes
+
+- cdb980f: `compile` reports `expected_token` at an `as` or `satisfies` in a JavaScript template expression that a lexer error follows, as svelte does, instead of the lexer error.
+
+  `lint` reports typescript-eslint's parsing error for a stray decorator or modifier, a field named `constructor`, an optional chain's tagged template and a dynamic import with three arguments.
+
+  `format` keeps such a script as written, as Prettier does.
+
+- 9e3065c: `compile` and `compileModule` of `@rsvelte/rsvelte/compiler` pass less through the JavaScript engine: one thread compiles a set of components 3 to 7% faster.
+- ed2a2a3: `compile` in `@rsvelte/rsvelte/compiler` is about 6% faster on Linux arm64. The release now also optimizes the native addon for `compile`.
+- d976412: `compile` in `@rsvelte/rsvelte/compiler` is about 3% faster, and up to 19% faster for a component of one element. It now sets up its internal tables once for each process instead of on every call.
+- 7419178: `compile`, `compileModule` and `parse` of `@rsvelte/rsvelte/compiler` no longer end the Node process on markup or expressions nested thousands of levels deep.
+- 73f8ae6: With `allowJs`, `typecheck` gives a JavaScript component of a linked package its own types where a file of that package imports it through `#imports`, `paths` or the package's own name. Before, an import of the component gave `any` or a TS7016 error.
+
 ## 0.14.0
 
 ### Patch Changes

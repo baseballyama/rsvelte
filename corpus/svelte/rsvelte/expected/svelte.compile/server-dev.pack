@@ -100907,6 +100907,67 @@ export default Ts_deep;
 	}
 }
 
+=== 2128 pattern/derived-of-a-call-keeps-its-callback.svelte	js
+Derived_of_a_call_keeps_its_callback[$.FILENAME] = 'pattern/derived-of-a-call-keeps-its-callback.svelte';
+
+import * as $ from 'svelte/internal/server';
+import fallback, { read } from './read.js';
+import * as namespace from './read.js';
+
+function Derived_of_a_call_keeps_its_callback($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { load, make = () => ({ first: 1, rest: [2] }) } = $$props;
+			const local = () => 1;
+
+			function declared() {
+				return { first: 1 };
+			}
+
+			const imported = $.derived(() => read());
+			const defaulted = $.derived(() => fallback());
+			const member = $.derived(() => namespace.read());
+			const global = $.derived(() => structuredClone());
+			const constant = $.derived(() => local());
+			const property = $.derived(() => load());
+			const deep = $.derived(() => read());
+			const by = $.derived(read);
+
+			const $$d = $.derived(() => declared()),
+				first = $.derived(() => $$d().first);
+
+			const $$d_1 = $.derived(() => make()),
+				$$derived_array = $.derived(() => $.to_array($$d_1().rest, 1)),
+				second = $.derived(() => $$derived_array()[0]);
+
+			const again = $.derived(() => imported());
+
+			function nested() {
+				const inner = $.derived(() => read());
+
+				return () => inner();
+			}
+
+			const inner = nested();
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 30, 0);
+			$$renderer.push(`${$.escape(imported())}${$.escape(defaulted())}${$.escape(member())}${$.escape(global())}${$.escape(constant())}${$.escape(property())}${$.escape(deep())}${$.escape(by())}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 31, 0);
+			$$renderer.push(`${$.escape(first())}${$.escape(second())}${$.escape(again())}${$.escape(inner())}</p>`);
+			$.pop_element();
+		},
+		Derived_of_a_call_keeps_its_callback
+	);
+}
+
+Derived_of_a_call_keeps_its_callback.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Derived_of_a_call_keeps_its_callback;
 === 1118 pattern/destructure-iife-comment-cursor.svelte	js
 Destructure_iife_comment_cursor[$.FILENAME] = 'pattern/destructure-iife-comment-cursor.svelte';
 
@@ -134603,6 +134664,178 @@ Nested_derived_shadows_prop.render = function () {
 };
 
 export default Nested_derived_shadows_prop;
+=== 989 pattern/nested-rules-of-an-element-outside-the-component.svelte	css
+
+	.box {
+		& > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& + .x.svelte-1cwch8v {
+			color: red;
+		}
+		& ~ .x.svelte-1cwch8v {
+			color: red;
+		}
+		&:hover > .x.svelte-1cwch8v > .y:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		:is(&) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		:where(& /* (unused) .absent*/) + .x.svelte-1cwch8v {
+			color: red;
+		}
+		:is(.theme) > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		.theme & > .x.svelte-1cwch8v {
+			color: red;
+		}
+		& > .absent {
+			color: red;
+		}
+		&:hover {
+			& > .x:where(.svelte-1cwch8v) {
+				color: red;
+			}
+		}
+		@media print {
+			& > .x.svelte-1cwch8v {
+				color: red;
+			}
+		}
+	}
+	.box /* (unused) .absent*/ {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+		& .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	:is(.box) {
+		& > .x:where(.svelte-1cwch8v) {
+			color: red;
+		}
+	}
+	/* (unused) .absent {
+		& > .x {
+			color: red;
+		}
+		:global(.theme) + .x {
+			color: red;
+		}
+	}*/
+
+=== 1163 pattern/nested-rules-of-an-element-outside-the-component.svelte	js
+Nested_rules_of_an_element_outside_the_component[$.FILENAME] = 'pattern/nested-rules-of-an-element-outside-the-component.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Box from './Box.svelte';
+
+function Nested_rules_of_an_element_outside_the_component($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			Box($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<span class="x svelte-1cwch8v">`);
+					$.push_element($$renderer, 'span', 5, 5);
+					$$renderer.push(`<i class="y svelte-1cwch8v">`);
+					$.push_element($$renderer, 'i', 5, 21);
+					$$renderer.push(`a</i>`);
+					$.pop_element();
+					$$renderer.push(`</span>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+		},
+		Nested_rules_of_an_element_outside_the_component
+	);
+}
+
+Nested_rules_of_an_element_outside_the_component.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Nested_rules_of_an_element_outside_the_component;
+=== 1343 pattern/nested-rules-of-an-element-outside-the-component.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 24,
+			"column": 12,
+			"character": 310
+		},
+		"end": {
+			"line": 24,
+			"column": 19,
+			"character": 317
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 51,
+			"column": 1,
+			"character": 630
+		},
+		"end": {
+			"line": 51,
+			"column": 8,
+			"character": 637
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 64,
+			"column": 1,
+			"character": 757
+		},
+		"end": {
+			"line": 64,
+			"column": 8,
+			"character": 764
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"& > .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 65,
+			"column": 2,
+			"character": 769
+		},
+		"end": {
+			"line": 65,
+			"column": 8,
+			"character": 775
+		}
+	},
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \":global(.theme) + .x\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 799
+		},
+		"end": {
+			"line": 68,
+			"column": 22,
+			"character": 819
+		}
+	}
+]
+
 === 872 pattern/optional-chain-type-boundary.svelte	js
 Optional_chain_type_boundary[$.FILENAME] = 'pattern/optional-chain-type-boundary.svelte';
 
@@ -134697,6 +134930,67 @@ export default Reactive_new_callee;
 	}
 ]
 
+=== 291 pattern/rules-of-an-element-around-a-snippet.svelte	css
+
+	.box + .x.svelte-fr496v {
+		color: red;
+	}
+	.box {
+		& ~ .x.svelte-fr496v {
+			color: red;
+		}
+		& + .y.svelte-fr496v {
+			color: red;
+		}
+	}
+	.theme.local.svelte-fr496v + .y:where(.svelte-fr496v) {
+		color: red;
+	}
+	.theme.list.svelte-fr496v > .x:where(.svelte-fr496v) {
+		color: red;
+	}
+
+=== 1346 pattern/rules-of-an-element-around-a-snippet.svelte	js
+Rules_of_an_element_around_a_snippet[$.FILENAME] = 'pattern/rules-of-an-element-around-a-snippet.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+$.prevent_snippet_stringification(item);
+
+function item($$renderer) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<span class="x svelte-fr496v">`);
+	$.push_element($$renderer, 'span', 2, 1);
+	$$renderer.push(`a</span>`);
+	$.pop_element();
+}
+
+function Rules_of_an_element_around_a_snippet($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="list svelte-fr496v">`);
+			$.push_element($$renderer, 'div', 5, 0);
+			item($$renderer);
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <p class="local svelte-fr496v">`);
+			$.push_element($$renderer, 'p', 6, 0);
+			$$renderer.push(`a</p>`);
+			$.pop_element();
+			$$renderer.push(` <span class="y svelte-fr496v">`);
+			$.push_element($$renderer, 'span', 7, 0);
+			$$renderer.push(`b</span>`);
+			$.pop_element();
+		},
+		Rules_of_an_element_around_a_snippet
+	);
+}
+
+Rules_of_an_element_around_a_snippet.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Rules_of_an_element_around_a_snippet;
 === 775 pattern/script-directive-escapes.svelte	js
 Script_directive_escapes[$.FILENAME] = 'pattern/script-directive-escapes.svelte';
 

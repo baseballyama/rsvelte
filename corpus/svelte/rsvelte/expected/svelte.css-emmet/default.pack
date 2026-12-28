@@ -4321,6 +4321,8 @@ https://svelte.dev/e/element_invalid_closing_tag
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 0 pattern/derived-of-a-call-keeps-its-callback.svelte	emmet.txt
+
 === 0 pattern/destructure-iife-comment-cursor.svelte	emmet.txt
 
 === 53 pattern/each-comment-without-as.svelte	error.txt
@@ -6003,9 +6005,14 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/nested-derived-shadows-prop.svelte	emmet.txt
 
+=== 24 pattern/nested-rules-of-an-element-outside-the-component.svelte	emmet.txt
+43:3 1 0705d053c607d2a3
+
 === 0 pattern/optional-chain-type-boundary.svelte	emmet.txt
 
 === 0 pattern/reactive-new-callee.svelte	emmet.txt
+
+=== 0 pattern/rules-of-an-element-around-a-snippet.svelte	emmet.txt
 
 === 0 pattern/script-directive-escapes.svelte	emmet.txt
 

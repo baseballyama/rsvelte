@@ -1,8 +1,8 @@
 use super::*;
 
 #[test]
-fn a_component_compiles_to_the_outcome_of_the_addon() {
-    let json = compile(
+fn a_component_compiles_to_the_strings_of_its_outcome() {
+    let strings = compile(
         "<p>{a}</p><style>p { color: red }</style>",
         Some("App.svelte".to_owned()),
         Some("server".to_owned()),
@@ -12,29 +12,16 @@ fn a_component_compiles_to_the_outcome_of_the_addon() {
         None,
     )
     .unwrap();
-    assert!(json.starts_with(r#"{"compiled":{"js":{"code":"#), "{json}");
-    assert!(json.contains(r#""css":{"code":"p.svelte-"#), "{json}");
-    assert!(json.ends_with(r#""warnings":[]}}"#), "{json}");
-}
-
-#[test]
-fn an_error_has_the_lines_columns_and_characters_of_its_ends() {
-    let json = compile("é\n<p>{</p>", None, None, None, None, None, None).unwrap();
-    assert!(
-        json.starts_with(r#"{"error":{"code":"js_parse_error","#),
-        "{json}"
-    );
-    assert!(
-        json.contains(r#""start":{"line":2,"column":4,"character":6}"#),
-        "{json}"
-    );
+    assert_eq!(strings.len(), 5);
+    assert!(strings[0].contains("$$renderer"), "{}", strings[0]);
+    assert!(strings[3].starts_with("p.svelte-"), "{}", strings[3]);
 }
 
 #[test]
 fn a_module_compiles_without_a_stylesheet() {
-    let json = compile_module("export const a = $state(1);", None, None, None).unwrap();
-    assert!(json.contains(r#""css":null"#), "{json}");
-    assert!(json.contains("export const a = 1;"), "{json}");
+    let strings = compile_module("export const a = $state(1);", None, None, None).unwrap();
+    assert_eq!(strings.len(), 3);
+    assert!(strings[0].contains("export const a = 1;"), "{}", strings[0]);
 }
 
 #[test]

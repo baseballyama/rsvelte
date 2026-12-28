@@ -273,3 +273,57 @@ fn a_snippet_named_like_a_store_subscription_is_a_declaration_not_a_reference() 
         });
     }
 }
+
+#[test]
+fn a_rule_that_an_element_outside_the_component_completes_is_used() {
+    let in_component = "<Box><b class=\"x\"></b></Box>";
+    let in_element = "<div class=\"d\"><b class=\"x\"></b></div>";
+    let parents = [
+        ":global(.box)",
+        ":global(.a) :global(.box)",
+        ":global(.box), .absent",
+        ":host",
+        ":root",
+    ];
+    let subjects = [
+        "&",
+        "&:hover",
+        "& &",
+        ":is(&)",
+        ":where(&, .absent)",
+        ":global(.k)&",
+        ":global(.k) &",
+        "&:is(:global(.k))",
+        ":is(:global(.k))",
+        "",
+    ];
+    let scopes = |markup: &str, style: &str| {
+        let source = format!("{markup}<style>{style}</style>");
+        analyzed(&source, |_, lowered, analysis| {
+            lowered.nodes.iter_enumerated().any(|(identifier, node)| {
+                analysis.scoped[identifier]
+                    && source[node.span.start_offset as usize..].starts_with("<b")
+            })
+        })
+    };
+    for parent in parents {
+        for subject in subjects {
+            for combinator in [" ", " > ", " + ", " ~ "] {
+                let style = format!("{parent} {{ {subject}{combinator}.x {{ color: red }} }}");
+                assert!(scopes(in_component, &style), "{style}");
+                // No element outside the component is beside one inside an element of it.
+                if matches!(combinator, " + " | " ~ ") {
+                    assert!(!scopes(in_element, &style), "{style}");
+                }
+            }
+            let style = format!("{parent} {{ {subject} > .absent {{ color: red }} }}");
+            assert!(!scopes(in_component, &style), "{style}");
+        }
+    }
+    for subject in subjects {
+        for combinator in [" ", " > ", " + ", " ~ "] {
+            let style = format!(".absent {{ {subject}{combinator}.x {{ color: red }} }}");
+            assert!(!scopes(in_component, &style), "{style}");
+        }
+    }
+}

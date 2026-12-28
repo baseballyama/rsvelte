@@ -1,6 +1,6 @@
 //! `compile`, `compileModule` and `parse` of `@rsvelte/rsvelte/compiler` in a browser.
 //!
-//! Each returns what the Node.js addon returns, its reports as JSON, so that one JavaScript module
+//! Each takes and returns what the Node.js addon's function does, so that one JavaScript module
 //! shapes both into the official results.
 // On a function, the expectation goes unfulfilled on the code wasm-bindgen generates from it.
 #![expect(
@@ -8,11 +8,8 @@
     reason = "a JavaScript string arrives owned"
 )]
 
-use rsvelte_kernel::diagnostics::Diagnostic;
-use rsvelte_kernel::output::structured_data::StructuredDataWriter;
-use rsvelte_kernel::source::positions::LineIndex;
 use rsvelte_svelte_compile::{
-    CompileOptions, CompileResult, Development, ModuleCompileOptions, Target,
+    CompileOptions, Development, ModuleCompileOptions, Target, outcome, report,
 };
 use wasm_bindgen::prelude::*;
 
@@ -23,7 +20,7 @@ pub fn version() -> String {
     rsvelte_svelte_compile::VERSION.to_owned()
 }
 
-/// Compiles a component.
+/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`.
 ///
 /// # Errors
 /// A `generate` this compiler does not take.
@@ -36,7 +33,7 @@ pub fn compile(
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
     stylesheet: Option<String>,
-) -> Result<String, JsError> {
+) -> Result<Vec<String>, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
         development: Development {
@@ -65,7 +62,7 @@ pub fn compile_module(
     filename: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
-) -> Result<String, JsError> {
+) -> Result<Vec<String>, JsError> {
     let options = ModuleCompileOptions {
         generate: target(generate.as_deref())?,
         dev: dev.unwrap_or(false),
@@ -124,19 +121,15 @@ pub fn parse(source: &[u8], loose: bool, epoch: u32, known: u32) -> Result<Parse
                 error: None,
             }
         }
-        Err(error) => {
-            let mut json = StructuredDataWriter::new(false);
-            report(&mut json, &LineIndex::new(source), &error);
-            Parsed {
-                tokens: None,
-                literals: None,
-                kinds: None,
-                epoch: None,
-                first: None,
-                keys: None,
-                error: Some(json.finish()),
-            }
-        }
+        Err(error) => Parsed {
+            tokens: None,
+            literals: None,
+            kinds: None,
+            epoch: None,
+            first: None,
+            keys: None,
+            error: Some(report(source, &error)),
+        },
     })
 }
 
@@ -148,71 +141,6 @@ fn target(generate: Option<&str>) -> Result<Target, JsError> {
             "`generate` is \"client\" or \"server\", not {other:?}"
         ))),
     }
-}
-
-fn outcome(source: &str, result: Result<CompileResult, Diagnostic>) -> String {
-    let lines = LineIndex::new(source);
-    let mut json = StructuredDataWriter::new(false);
-    json.begin_object();
-    match result {
-        Ok(result) => {
-            json.key("compiled")
-                .begin_object()
-                .key("js")
-                .begin_object()
-                .key("code")
-                .write_string(&result.js.code)
-                .key("map")
-                .write_string(&result.js.map)
-                .end_object()
-                .key("css");
-            match &result.css {
-                Some(stylesheet) => json
-                    .begin_object()
-                    .key("code")
-                    .write_string(&stylesheet.code)
-                    .key("map")
-                    .write_string(&stylesheet.map)
-                    .end_object(),
-                None => json.null(),
-            };
-            json.key("warnings").begin_array();
-            for warning in &result.warnings {
-                report(&mut json, &lines, warning);
-            }
-            json.end_array().end_object();
-        }
-        Err(error) => {
-            json.key("error");
-            report(&mut json, &lines, &error);
-        }
-    }
-    json.end_object();
-    json.finish()
-}
-
-fn report(json: &mut StructuredDataWriter, lines: &LineIndex, diagnostic: &Diagnostic) {
-    json.begin_object()
-        .key("code")
-        .write_string(&diagnostic.code)
-        .key("message")
-        .write_string(&diagnostic.message);
-    for (key, byte) in [
-        ("start", diagnostic.span.start_offset),
-        ("end", diagnostic.span.end_offset),
-    ] {
-        let at = lines.line_column(byte);
-        json.key(key)
-            .begin_object()
-            .key("line")
-            .write_number(at.line)
-            .key("column")
-            .write_number(at.column)
-            .key("character")
-            .write_number(at.character)
-            .end_object();
-    }
-    json.end_object();
 }
 
 #[cfg(test)]
