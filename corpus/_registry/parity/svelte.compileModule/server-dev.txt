@@ -1,4 +1,4 @@
-# svelte.compileModule/server-dev: 5681 match
+# svelte.compileModule/server-dev: 5682 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -250,7 +250,6 @@ svelte/typescript/internalModules/importDeclarations/importAliasMergedNamespace.
 svelte/typescript/internalModules/importDeclarations/shadowedInternalModule.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryKind.svelte.ts	js-equivalent
 svelte/typescript/internalModules/moduleBody/invalidModuleWithVarStatements.svelte.ts	js-equivalent
-svelte/typescript/internalModules/moduleDeclarations/invalidInstantiatedModule.svelte.ts	refused
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Accessors/parserAccessors7.svelte.ts	js-equivalent
 svelte/typescript/parser/ecmascript5/ClassDeclarations/parserClassDeclaration3.svelte.ts	refused
