@@ -392,3 +392,23 @@ fn a_parameter_property_declares_its_field_before_the_class_members() {
         assert_eq!(first_error(source), None, "{source:?}");
     }
 }
+
+#[test]
+fn an_import_of_a_module_below_the_top_level_stays_for_acorn_to_refuse() {
+    // TypeScript 6.0.3's emit keeps each as it is, and svelte 5.63.0 then refuses it.
+    for source in [
+        "{ import X = require('y'); console.log(X); }",
+        "function f() { import X = require('y'); }",
+        "if (1) { import X = require('y'); }",
+    ] {
+        let error = Some(("js_parse_error".to_owned(), String::new()));
+        assert_eq!(first_error(source), error, "{source:?}");
+    }
+    // At the top level and in a namespace, the emit removes it.
+    for source in [
+        "import X = require('y');",
+        "namespace N { import X = require('y'); }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+    }
+}

@@ -44,6 +44,37 @@ fn check_lists_the_files_to_format_and_writes_nothing() {
     assert_eq!(project.read("src/A.svelte"), UNFORMATTED);
 }
 
+/// `rsvelte` hands its memory to a child that frees it after the run has exited: the code and the
+/// whole output are those of a run that frees its own memory.
+#[test]
+fn a_run_that_hands_off_its_memory_reports_what_one_that_frees_it_does() {
+    let project = Project::new();
+    let run = |hand_off: bool| {
+        let mut command = crate::rsvelte(&project.0);
+        command.args(["format", "--check"]);
+        if !hand_off {
+            command.env("RSVELTE_NO_HANDOFF", "1");
+        }
+        command.output().expect("run CLI")
+    };
+    // The report names the milliseconds each run took.
+    let text = |bytes: &[u8]| {
+        String::from_utf8_lossy(bytes)
+            .split(|c: char| c.is_ascii_digit())
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join("#")
+    };
+    let (handed, kept) = (run(true), run(false));
+    assert_eq!(handed.status.code(), Some(1));
+    assert_eq!(handed.status.code(), kept.status.code());
+    let stdout = text(&handed.stdout);
+    assert!(stdout.contains("src/A.svelte"), "{stdout}");
+    assert!(stdout.contains("Finished in"), "{stdout}");
+    assert_eq!(stdout, text(&kept.stdout));
+    assert_eq!(text(&handed.stderr), text(&kept.stderr));
+}
+
 #[test]
 fn format_writes_the_files_that_change_and_skips_node_modules() {
     let project = Project::new();
