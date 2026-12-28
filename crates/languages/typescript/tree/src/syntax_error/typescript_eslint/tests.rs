@@ -242,6 +242,14 @@ fn an_instantiation_expression_before_a_property_access_is_thrown_at_its_type_ar
         ("a<b<number>.c>.d;", 3),
         ("f<typeof a<number>.c>();", 10),
         ("a<number>.c;\nimport();", 1),
+        // Without a tree too, the `<` that the `>` before the `.` closes.
+        ("a /*<*/ <number>.c;\nimport();", 8),
+        ("f(\"<\")<number>.c;\nimport();", 6),
+        ("f(x<y)<number>.c;\nimport();", 6),
+        ("f<A>(x)<B>.c;\nimport();", 7),
+        ("f(1 << 2)<number>.c;\nimport();", 9),
+        ("f(<T,>(x: T) => x)<number>.c;\nimport();", 18),
+        ("a<Map<string, Array<() => number>>>.c;\nimport();", 1),
     ] {
         assert_eq!(thrown(text), Some((message.to_owned(), at)), "{text:?}");
     }

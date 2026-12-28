@@ -121,9 +121,6 @@ pub(super) enum Find {
     Initializer,
     /// The tagged template whose template is the label, when its tag is an optional chain.
     OptionalTag,
-    /// The type arguments of the instantiation expression the label starts with, which also holds
-    /// the `.` after it.
-    InstantiationArguments,
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
@@ -400,11 +397,6 @@ impl Locator {
                 if it.quasi.span == self.label && optional_chain(&it.tag) =>
             {
                 it.span.start
-            }
-            (Find::InstantiationArguments, AstKind::TSInstantiationExpression(it))
-                if it.span.start == self.label.start && it.span.end <= self.label.end =>
-            {
-                it.type_arguments.span.start
             }
             (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
                 it.span.start
