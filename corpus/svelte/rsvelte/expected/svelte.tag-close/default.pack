@@ -11516,6 +11516,9 @@
 === 17 pattern/ambient-accessor-initializer.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 17 pattern/ambient-names/Chart.svelte	tag-close.txt
+0:18 $0</script>
+
 === 16 pattern/bind-dashed-name.svelte	tag-close.txt
 0:8 $0</script>
 

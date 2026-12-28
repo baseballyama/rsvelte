@@ -33345,6 +33345,24 @@ declare class C {
 }
 </script>
 
+=== 374 pattern/ambient-names/Chart.svelte	svelte
+<script lang="ts">
+// A chart library loaded from a script tag, typed here.
+declare class Chart {
+	constructor(canvas: HTMLCanvasElement, config: object);
+	destroy(): void;
+}
+
+let canvas: HTMLCanvasElement;
+
+$effect(() => {
+	const chart = new (window as any).Chart(canvas, { type: 'bar' });
+	return () => chart.destroy();
+});
+</script>
+
+<canvas bind:this={canvas}></canvas>
+
 === 58 pattern/bind-dashed-name.svelte	svelte
 <script>
 let a = $state(0);

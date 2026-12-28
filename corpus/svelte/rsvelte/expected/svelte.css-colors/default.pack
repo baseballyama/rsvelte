@@ -4453,6 +4453,8 @@
 
 === 0 pattern/ambient-accessor-initializer.svelte	colors.txt
 
+=== 0 pattern/ambient-names/Chart.svelte	colors.txt
+
 === 0 pattern/bind-dashed-name.svelte	colors.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	colors.txt

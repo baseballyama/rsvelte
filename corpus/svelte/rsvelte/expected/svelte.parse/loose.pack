@@ -6504,6 +6504,9 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 	}
 }
 
+=== 65 pattern/ambient-names/Chart.svelte	ast.sha256
+621d68cce1ed3a9a529b7f5df7f89ed51efd9901900496c1a54d3d4cbec4fb2b
+
 === 65 pattern/bind-dashed-name.svelte	ast.sha256
 66242278d54d08bcde79007916bf078a93e9b3493be8ab1c874362e8fd33f9df
 

@@ -58110,6 +58110,17 @@ export default function Type_only_imports_and_exports($$renderer, $$props) {
 	}
 }
 
+=== 259 pattern/ambient-names/Chart.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Chart($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		// A chart library loaded from a script tag, typed here.
+		let canvas;
+
+		$$renderer.push(`<canvas></canvas>`);
+	});
+}
 === 245 pattern/bind-dashed-name.svelte	error.json
 {
 	"code": "bind_invalid_name",
