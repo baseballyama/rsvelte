@@ -216,3 +216,6 @@ impl<'a> Lowering<'a> {
         name
     }
 }
+
+#[cfg(test)]
+mod tests;
