@@ -565,3 +565,30 @@ fn a_modifier_svelte_reads_on_a_generic_method_fails_the_parse() {
         );
     }
 }
+
+/// typescript-eslint checks the scripts' tree, so an error of the same kind in a template
+/// expression does not come before a script's.
+#[test]
+fn a_check_of_the_tree_in_a_template_expression_leaves_the_script_s_first() {
+    for (template, script, message) in [
+        (
+            "class C { readonly m<T>() {} }",
+            "class D { x!: number = 1; }",
+            "Declarations with initializers cannot also have definite assignment assertions.",
+        ),
+        (
+            "class C { x!: number = 1; }",
+            "class D { readonly m<T>() {} }",
+            "'readonly' modifier can only appear on a property declaration or index signature.",
+        ),
+    ] {
+        assert_parse_error(
+            &format!(
+                "<p>{{(() => {{ {template} return 1; }})()}}</p>\n<script lang=\"ts\">\n{script}\n\
+                 </script>\n"
+            ),
+            &format!("Parsing error: {message}"),
+            (3, 10),
+        );
+    }
+}

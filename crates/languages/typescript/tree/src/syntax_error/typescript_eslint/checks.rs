@@ -51,21 +51,28 @@ pub(crate) fn checks(code: u32) -> bool {
 /// What typescript-eslint throws for the first such error of `errors` in `programs` of `tree`, and
 /// where: at the node it checks, where oxc points at the `!`, the `*` or the name, or at a
 /// modifier.
+///
+/// An error outside `programs`, such as a template expression's, is not one it checks there.
 pub fn typescript_eslint_check<'e>(
     tree: &Tree,
     errors: impl IntoIterator<Item = &'e SyntaxError>,
-    programs: impl IntoIterator<Item = ProgramIdentifier>,
+    programs: impl IntoIterator<Item = ProgramIdentifier, IntoIter: Clone>,
 ) -> Option<(Cow<'static, str>, u32)> {
-    let (error, message) = (errors.into_iter())
+    let programs = programs.into_iter();
+    let (error, message, program) = (errors.into_iter())
         .filter_map(|error| {
             let code = error.typescript_code?;
+            let at = error.diagnostic.span.start_offset;
+            let program = (programs.clone())
+                .map(|program| tree.get_program(program))
+                .find(|program| program.span.start <= at && at < program.span.end)?;
             if MODIFIER_CHECKS.contains(&code) {
-                return Some((error, error.typescript_eslint_message()?));
+                return Some((error, error.typescript_eslint_message()?, program));
             }
             let (_, message) = CHECKS.iter().find(|(number, _)| *number == code)?;
-            Some((error, Cow::Borrowed(*message)))
+            Some((error, Cow::Borrowed(*message), program))
         })
-        .min_by_key(|(error, _)| error.diagnostic.span.start_offset)?;
+        .min_by_key(|(error, ..)| error.diagnostic.span.start_offset)?;
     let at = error.diagnostic.span.start_offset;
     if error
         .typescript_code
@@ -73,10 +80,6 @@ pub fn typescript_eslint_check<'e>(
     {
         return Some((message, at));
     }
-    let program = (programs
-        .into_iter()
-        .map(|program| tree.get_program(program)))
-    .find(|program| program.span.start <= at && at < program.span.end)?;
     let mut node = Node {
         at,
         kind: match error.typescript_code {
