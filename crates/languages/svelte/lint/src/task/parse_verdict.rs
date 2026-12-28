@@ -282,3 +282,5 @@ fn module_rejection<'a>(context: &'a DocumentContext<'_>) -> Option<(Cow<'a, str
 }
 
 mod grammar;
+#[cfg(test)]
+mod tests;
