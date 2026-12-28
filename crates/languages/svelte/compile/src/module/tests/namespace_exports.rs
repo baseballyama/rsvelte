@@ -256,8 +256,8 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
             "varN;(function(N){N.a=1;leta=2;console.log(N.a);})(N||(N={}));export{};",
         ),
         (
-            "namespace N { const a = 1; export const a = 2; }",
-            "varN;(function(N){consta=1;N.a=2;})(N||(N={}));export{};",
+            "namespace N { export function a() {} export const a = 1; console.log(a); }",
+            "varN;(function(N){functiona(){}N.a=a;N.a=1;console.log(N.a);})(N||(N={}));export{};",
         ),
         (
             "namespace N { export const a = 1; export function a() {} }",
@@ -278,6 +278,9 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
         "namespace N { let a = 1; let a = 2; }",
         "namespace N { export class K {} export class K {} }",
         "export const a = 1; export const a = 2;",
+        // TypeScript binds `a` to the local declared first, which rsvelte does not model yet.
+        "namespace N { const a = 1; export const a = 2; console.log(a); }",
+        "namespace N { function a() {} export const a = 2; }",
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         assert!(!output.diagnostics.is_empty(), "{source:?}");

@@ -22,8 +22,9 @@ pub struct Locator {
     pub(super) rest: AroundRest,
     /// For [`Find::Redeclared`], whether the first declaration is a type alias or an interface.
     pub(super) first_is_type: bool,
-    /// For [`Find::Redeclared`], whether either declaration is one TypeScript's emit rewrites:
-    /// an enum, a namespace, or a variable a namespace exports, which it assigns instead.
+    /// For [`Find::Redeclared`], whether a declaration is one TypeScript's emit rewrites: either
+    /// one an enum or a namespace, or the first a value a namespace exports, whose name it reads
+    /// from the namespace.
     pub(super) rewritten: bool,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
@@ -224,9 +225,9 @@ impl Locator {
             self.found = (!checked).then(|| (kind.span().start, kind.ty()));
         }
         let rewritten = match kind {
-            AstKind::TSModuleBlock(block) => {
-                exports_variable(block, self.label) || exports_variable(block, first)
-            }
+            // TypeScript binds the name to its first declaration, so the emit reads the namespace's
+            // property only where that one is exported.
+            AstKind::TSModuleBlock(block) => exports_value(block, first),
             AstKind::TSEnumDeclaration(it) => it.id.span == self.label || it.id.span == first,
             AstKind::TSNamespaceDeclaration(it) => it.id.span == self.label || it.id.span == first,
             _ => false,
@@ -561,13 +562,19 @@ fn implements(function: &Function<'_>, label: oxc_span::Span) -> bool {
     (function.body.as_ref()).is_some_and(|body| body.span.start == label.start)
 }
 
-/// Whether `block` exports a variable whose name is at `name`.
-fn exports_variable(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
+/// Whether `block` exports a variable, a function or a class whose name is at `name`.
+fn exports_value(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
     (block.body.iter()).any(|statement| match statement {
         Statement::ExportDeclaration(export) => match &export.declaration {
             Declaration::VariableDeclaration(variables) => (variables.declarations.iter())
                 .flat_map(|declarator| declarator.id.get_binding_identifiers())
                 .any(|id| id.span == name),
+            Declaration::FunctionDeclaration(function) => {
+                function.id.as_ref().is_some_and(|id| id.span == name)
+            }
+            Declaration::ClassDeclaration(class) => {
+                class.id.as_ref().is_some_and(|id| id.span == name)
+            }
             _ => false,
         },
         _ => false,
