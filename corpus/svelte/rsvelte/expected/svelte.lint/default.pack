@@ -23113,6 +23113,34 @@ Rule: "svelte/consistent-selector-style"
 === 79 pattern/deferred-interface-body-error.svelte	lint.txt
 2:5 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
+=== 1955 pattern/derived-of-a-call-keeps-its-callback.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+8:1 8:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+11:1 11:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+12:1 12:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+14:1 14:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+14:26 14:41 no-undef "'structuredClone' is not defined."
+15:1 15:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:1 17:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+19:1 19:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+20:1 20:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+21:1 21:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+23:1 23:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+24:1 24:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+25:1 25:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+26:1 26:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+27:1 27:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 0 pattern/derived-of-a-call-keeps-its-callback.svelte.js	lint.txt
+
 === 821 pattern/destructure-iife-comment-cursor.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

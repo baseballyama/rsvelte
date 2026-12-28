@@ -120338,6 +120338,74 @@ export default function Ts_deep($$anchor, $$props) {
 	}
 }
 
+=== 2448 pattern/derived-of-a-call-keeps-its-callback.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Derived_of_a_call_keeps_its_callback[$.FILENAME] = 'pattern/derived-of-a-call-keeps-its-callback.svelte';
+
+import * as $ from 'svelte/internal/client';
+import fallback, { read } from './read.js';
+import * as namespace from './read.js';
+
+var root = $.add_locations($.from_html(`<p> </p> <p> </p>`, 1), Derived_of_a_call_keeps_its_callback[$.FILENAME], [[30, 0], [31, 0]]);
+
+export default function Derived_of_a_call_keeps_its_callback($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Derived_of_a_call_keeps_its_callback);
+
+	let make = $.prop($$props, 'make', 3, () => ({ first: 1, rest: [2] }));
+	const local = () => 1;
+
+	function declared() {
+		return { first: 1 };
+	}
+
+	const imported = $.tag($.derived(() => read()), 'imported');
+	const defaulted = $.tag($.derived(() => fallback()), 'defaulted');
+	const member = $.tag($.derived(() => namespace.read()), 'member');
+	const global = $.tag($.derived(() => structuredClone()), 'global');
+	const constant = $.tag($.derived(() => local()), 'constant');
+	const property = $.tag($.derived(() => $$props.load()), 'property');
+	const deep = $.tag($.derived(() => $.proxy(read())), 'deep');
+	const by = $.tag($.derived(read), 'by');
+
+	const $$d = $.derived(() => declared()),
+		first = $.tag($.derived(() => $.get($$d).first), 'first');
+
+	const $$d_1 = $.derived(() => make()()),
+		$$array = $.tag($.derived(() => $.to_array($.get($$d_1).rest, 1)), '[$derived object]'),
+		second = $.tag($.derived(() => $.get($$array)[0]), 'second');
+
+	const again = $.tag($.derived(() => $.get(imported)), 'again');
+
+	function nested() {
+		const inner = $.tag($.derived(() => read()), 'inner');
+
+		return () => $.get(inner);
+	}
+
+	const inner = nested();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text, `${$.get(imported) ?? ''}${$.get(defaulted) ?? ''}${$.get(member) ?? ''}${$.get(global) ?? ''}${$.get(constant) ?? ''}${$.get(property) ?? ''}${$.get(deep) ?? ''}${$.get(by) ?? ''}`);
+			$.set_text(text_1, `${$.get(first) ?? ''}${$.get(second) ?? ''}${$.get(again) ?? ''}${$0 ?? ''}`);
+		},
+		[() => inner()]
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
 === 1074 pattern/destructure-iife-comment-cursor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
