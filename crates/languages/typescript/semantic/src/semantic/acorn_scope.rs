@@ -3,6 +3,7 @@
 //! class or a function.
 
 use oxc_ast::AstKind;
+use oxc_ast::ast::{Declaration, Statement, TSNamespaceDeclarationBody};
 use oxc_semantic::SymbolFlags;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
@@ -58,6 +59,11 @@ impl Semantic {
                     && declaration.flags.intersects(MERGED_INTO);
             }
         }
+        if let Some(at) = self.global_redeclared()
+            && first.is_none_or(|(first, _)| at < first)
+        {
+            first = Some((at, "global"));
+        }
         first.map(|(at, name)| {
             let message = format!("Identifier '{name}' has already been declared");
             SyntaxError {
@@ -86,6 +92,57 @@ impl Semantic {
                         .kind(scoping.get_node_id(scoping.symbol_scope_id(symbol))),
                     AstKind::Program(_)
                 )
+        })
+    }
+
+    /// Where acorn meets `global` a second time, where a `global` block TypeScript's emit declares
+    /// as a namespace named `global` shares its scope with a binding of that name, which oxc
+    /// does not see as one.
+    fn global_redeclared(&self) -> Option<u32> {
+        if !self.tree().erases_typescript() {
+            return None;
+        }
+        let scoping = self.scoping();
+        self.nodes().iter().find_map(|node| {
+            let AstKind::TSGlobalDeclaration(global) = node.kind() else {
+                return None;
+            };
+            if global.declare || !instantiates(&global.body.body) {
+                return None;
+            }
+            let scope = node.scope_id();
+            // The emit declares it with `var` at the top level and `let` elsewhere.
+            let top = scope == scoping.root_scope_id();
+            let symbol = scoping.get_binding(scope, "global".into())?;
+            let declarations = scoping.symbol_redeclarations(symbol);
+            let spans = if declarations.is_empty() {
+                vec![(
+                    scoping.symbol_flags(symbol),
+                    scoping.symbol_declaration(symbol),
+                    scoping.symbol_span(symbol),
+                )]
+            } else {
+                (declarations.iter())
+                    .map(|it| (it.flags, it.declaration, it.span))
+                    .collect()
+            };
+            // The emit merges it into a class, a function or an enum declared before it.
+            let merged = |&(flags, _, span): &(SymbolFlags, _, oxc_span::Span)| {
+                !flags.contains(SymbolFlags::Ambient)
+                    && flags.intersects(MERGED_INTO)
+                    && span.start < global.global_span.start
+            };
+            if spans.iter().any(merged) {
+                return None;
+            }
+            spans.into_iter().find_map(|(flags, declaration, span)| {
+                let twice = match self.binding(flags, declaration, false) {
+                    Binding::Lexical => true,
+                    Binding::Var => !top,
+                    Binding::None => false,
+                };
+                twice.then(|| span.start.max(global.global_span.start))
+            })
         })
     }
 
@@ -130,6 +187,39 @@ impl Semantic {
             Binding::None
         }
     }
+}
+
+/// Whether TypeScript's emit gives `statements` a body: anything but types, ambient declarations
+/// and namespaces of only those.
+fn instantiates(statements: &[Statement<'_>]) -> bool {
+    statements.iter().any(|statement| {
+        let declaration = match statement {
+            Statement::ExportDeclaration(export) => &export.declaration,
+            Statement::ExportNamedDeclaration(_) => return false,
+            statement => match statement.as_declaration() {
+                Some(declaration) => declaration,
+                None => return true,
+            },
+        };
+        match declaration {
+            Declaration::VariableDeclaration(it) => !it.declare,
+            Declaration::FunctionDeclaration(it) => !it.declare && it.body.is_some(),
+            Declaration::ClassDeclaration(it) => !it.declare,
+            Declaration::TSEnumDeclaration(it) => !it.declare,
+            Declaration::TSNamespaceDeclaration(it) => {
+                !it.declare
+                    && match &it.body {
+                        TSNamespaceDeclarationBody::TSModuleBlock(block) => {
+                            instantiates(&block.body)
+                        }
+                        TSNamespaceDeclarationBody::TSNamespaceDeclaration(_) => true,
+                    }
+            }
+            Declaration::TSImportEqualsDeclaration(_) => true,
+            // Types and external modules declare no value of their own.
+            _ => false,
+        }
+    })
 }
 
 #[cfg(test)]
