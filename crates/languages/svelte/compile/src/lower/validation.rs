@@ -488,27 +488,21 @@ fn first_template_feature(
     wanted: fn(Feature) -> bool,
 ) -> Option<(Feature, oxc_span::Span)> {
     let (scoping, nodes) = (res.scoping(), res.semantic().nodes());
+    let body = |scope| match nodes.kind(scoping.get_node_id(scope)) {
+        AstKind::Function(it) => Some((it.span, TemplateBody::Function(it))),
+        AstKind::ArrowFunctionExpression(it) => Some((it.span, TemplateBody::Arrow(it))),
+        AstKind::Class(it) => Some((it.span, TemplateBody::Class(it))),
+        _ => None,
+    };
     let in_scripts =
         |span: oxc_span::Span| scripts.iter().flatten().any(|s| s.contains_inclusive(span));
-    let mut bodies: Vec<_> = (scoping.scope_descendants_from_root())
-        .filter_map(|scope| match nodes.kind(scoping.get_node_id(scope)) {
-            AstKind::Function(it) => Some((it.span, TemplateBody::Function(it))),
-            AstKind::ArrowFunctionExpression(it) => Some((it.span, TemplateBody::Arrow(it))),
-            AstKind::Class(it) => Some((it.span, TemplateBody::Class(it))),
-            _ => None,
-        })
-        .filter(|(span, _)| !in_scripts(*span))
-        .collect();
-    bodies.sort_unstable_by_key(|(span, _)| span.start);
-    let mut end = 0;
-    let mut outermost = bodies.into_iter().filter(|(span, _)| {
-        let outer = span.start >= end;
-        if outer {
-            end = span.end;
-        }
-        outer
-    });
-    outermost.find_map(|(_, body)| first_svelte_template_feature_where(body, wanted))
+    // A function or a class inside another is walked with it.
+    let outermost = |scope| !(scoping.scope_ancestors(scope).skip(1)).any(|s| body(s).is_some());
+    (scoping.scope_descendants_from_root())
+        .filter_map(|scope| body(scope).map(|(span, it)| (scope, span, it)))
+        .filter(|&(scope, span, _)| !in_scripts(span) && outermost(scope))
+        .filter_map(|(_, _, it)| first_svelte_template_feature_where(it, wanted))
+        .min_by_key(|(_, span)| span.start)
 }
 
 /// Upstream's code for a TypeScript feature with a runtime value.
