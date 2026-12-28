@@ -23,7 +23,9 @@ enum Context {
     Function,
 }
 
-struct Awaits {
+struct Awaits<'t> {
+    /// The trees walked, which know the code acorn never reads.
+    javascript: &'t rsvelte_typescript_tree::Tree,
     context: Context,
     error: Option<Diagnostic>,
 }
@@ -36,12 +38,13 @@ struct Awaits {
 pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
     let javascript = input.component.javascript;
     let mut walk = Awaits {
+        javascript,
         context: Context::Async,
         error: None,
     };
     // The parts do not overlap, so the part that starts first holds the first error.
     let mut first: Option<(u32, Diagnostic)> = None;
-    let mut found = |start: u32, walk: &mut Awaits| {
+    let mut found = |start: u32, walk: &mut Awaits<'_>| {
         if let Some(error) = walk.error.take()
             && first.as_ref().is_none_or(|(at, _)| start < *at)
         {
@@ -69,7 +72,7 @@ pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), Diagnostic
     first.map_or(Ok(()), |(_, error)| Err(error))
 }
 
-impl Awaits {
+impl Awaits<'_> {
     fn within(&mut self, context: Context, visit: impl FnOnce(&mut Self)) {
         let outer = std::mem::replace(&mut self.context, context);
         visit(self);
@@ -77,7 +80,7 @@ impl Awaits {
     }
 }
 
-impl<'a> Visit<'a> for Awaits {
+impl<'a> Visit<'a> for Awaits<'_> {
     fn visit_expression(&mut self, it: &Expression<'a>) {
         if self.error.is_none() {
             grow(|| walk::walk_expression(self, it));
@@ -124,8 +127,8 @@ impl<'a> Visit<'a> for Awaits {
         if self.context != Context::Function {
             return walk::walk_await_expression(self, it);
         }
-        if self.error.is_none() {
-            let at = it.span.start;
+        let at = it.span.start;
+        if self.error.is_none() && !self.javascript.unread_by_acorn(at) {
             self.error = Some(crate::lower::error(
                 "js_parse_error",
                 "Cannot use keyword 'await' outside an async function",

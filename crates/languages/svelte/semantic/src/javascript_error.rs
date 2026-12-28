@@ -122,12 +122,10 @@ fn first_of<'s>(
 ) -> Option<SyntaxError> {
     let analyzed = semantics.into_iter().flat_map(|semantic| {
         // Every error: one upstream raises later than parsing can hide the next.
-        let checked = (semantic.javascript_syntax_errors().iter())
-            .filter(|error| !tree.unread_by_acorn(error.reported_at()))
-            .map(move |error| {
-                let redeclared = error.typescript_code == Some(2300);
-                (error.clone(), redeclared.then_some(semantic))
-            });
+        let checked = (semantic.javascript_syntax_errors().iter()).map(move |error| {
+            let redeclared = error.typescript_code == Some(2300);
+            (error.clone(), redeclared.then_some(semantic))
+        });
         let redeclared = (semantic.acorn_redeclaration()).map(|error| (error, Some(semantic)));
         let exported_again = (semantic.acorn_duplicate_export()).map(|error| (error, None));
         checked.chain(redeclared).chain(exported_again)
@@ -137,6 +135,7 @@ fn first_of<'s>(
         .chain(tree.acorn_rejection_outside_programs())
         .map(|error| (error, None))
         .chain(analyzed)
+        .filter(|(error, _)| !tree.unread_by_acorn(error.reported_at()))
         .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
         .min_by_key(|(error, _)| error.reported_at())
         .map(|(error, _)| error)

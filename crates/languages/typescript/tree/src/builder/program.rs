@@ -29,15 +29,15 @@ impl<'a> TreeBuilder<'a> {
             range.start_offset,
             source_type,
             |_| false,
-            |_, _, _| Vec::new(),
+            |_, _, _| Erased::default(),
         ))
         .map_err(|read| read.error)
     }
 
     /// [`Self::program`] for a host whose parser reads what `erase` leaves of it, as Svelte reads
-    /// TypeScript's emit of a module. When its last argument is true, as it is when oxc recovered
-    /// from an error, `erase` returns the spans it removes, and an error in one of them is not the
-    /// host's.
+    /// TypeScript's emit of a module: an error in what `erase` returns is not the host's. Its last
+    /// argument is true when oxc recovered from an error, and only then must it return what it
+    /// took out of the tree.
     ///
     /// # Errors
     ///
@@ -46,7 +46,7 @@ impl<'a> TreeBuilder<'a> {
         &mut self,
         range: Span,
         source_type: SourceType,
-        erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Vec<oxc_span::Span>,
+        erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Erased,
     ) -> Result<ProgramIdentifier, SyntaxError> {
         let text = &self.source_text[..range.end_offset as usize];
         (self.read_program(text, range.start_offset, source_type, |_| false, erase))
@@ -78,7 +78,7 @@ impl<'a> TreeBuilder<'a> {
     ) -> Result<ProgramIdentifier, Rejected> {
         let text = &self.source_text[..range.end_offset as usize];
         let start = range.start_offset;
-        self.read_program(text, start, source_type, keep, |_, _, _| Vec::new())
+        self.read_program(text, start, source_type, keep, |_, _, _| Erased::default())
             .map_err(|rejected| {
                 let program = (rejected.recovered).map(|program| &self.programs[program].0);
                 let errors = rejected.diagnostics.into_iter().map(|e| {
@@ -197,7 +197,7 @@ impl<'a> TreeBuilder<'a> {
         start: u32,
         source_type: SourceType,
         keep_recovered: fn(&Diagnostics) -> bool,
-        erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Vec<oxc_span::Span>,
+        erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Erased,
     ) -> Result<ProgramIdentifier, Box<Read>> {
         let mut parsed = Parser::new(self.allocator, text, source_type)
             .with_options(parentheses::options(false))
@@ -226,10 +226,14 @@ impl<'a> TreeBuilder<'a> {
             }));
         }
         let mut program = parsed.program;
-        let erased = erase(self.allocator, &mut program, !parsed.diagnostics.is_empty());
-        if !erased.is_empty() {
-            parsed.diagnostics.retain(|error| !in_spans(error, &erased));
+        let Erased { removed, kept } =
+            erase(self.allocator, &mut program, !parsed.diagnostics.is_empty());
+        if !removed.is_empty() || !kept.is_empty() {
+            (parsed.diagnostics)
+                .retain(|error| !in_spans(error, &removed) && !in_spans(error, &kept));
         }
+        // A later check of the tree reads what stays of it, which acorn never reads either.
+        self.unread_by_acorn_parts.extend(kept);
         let part = Part::Program(&program);
         let rejection = match self.check(
             &parsed.diagnostics,
@@ -268,6 +272,15 @@ impl<'a> TreeBuilder<'a> {
 }
 
 /// Whether `error` is labelled in one of `spans`.
+/// What an erasure took from a program, which the host's parser never reads.
+#[derive(Debug, Default)]
+pub struct Erased {
+    /// What it took out of the tree, when it was asked to record it.
+    pub removed: Vec<oxc_span::Span>,
+    /// What it left in the tree for a later pass, which drops it as the emit does.
+    pub kept: Vec<oxc_span::Span>,
+}
+
 fn in_spans(error: &oxc_diagnostics::OxcDiagnostic, spans: &[oxc_span::Span]) -> bool {
     error.labels.first().is_some_and(|label| {
         let at = label.offset();
