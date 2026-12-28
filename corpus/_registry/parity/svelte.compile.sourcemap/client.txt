@@ -3790,6 +3790,7 @@ svelte/rsvelte/pattern/adversarial/special-elements/rejected-root-svelte-fragmen
 svelte/rsvelte/pattern/adversarial/text-and-entities/text-entity-shapes.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/text-and-entities/unicode-line-separators.svelte	mismatch
 svelte/rsvelte/pattern/adversarial/typescript/ts-class-modifiers.svelte	official-rejected
+svelte/rsvelte/pattern/ambient-accessor-initializer.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dashed-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-dollar-store-member-name.svelte	official-rejected
 svelte/rsvelte/pattern/bind-member-name.svelte	official-rejected

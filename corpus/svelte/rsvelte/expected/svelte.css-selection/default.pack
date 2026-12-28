@@ -7583,6 +7583,10 @@ https://svelte.dev/e/attribute_duplicate
 
 === 0 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	selection.txt
 
+=== 86 pattern/ambient-accessor-initializer.svelte	error.txt
+Initializers are not allowed in ambient contexts.
+https://svelte.dev/e/js_parse_error
+
 === 0 pattern/bind-dashed-name.svelte	selection.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	selection.txt

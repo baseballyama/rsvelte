@@ -19,6 +19,9 @@ pub(crate) use modifiers::Heads;
 pub(crate) use number::shorter_number;
 use number::stops_after_number;
 
+const DECLARATION_IN_SINGLE_STATEMENT: &str =
+    "Declaration cannot appear in a single-statement context";
+
 /// Whether a host reports `error`, in the part whose tree `visit` walks and whose class members'
 /// and parameters' heads are `heads`: not when its code is one of `unchecked`, the rules the
 /// host's parser does not check, nor, for a host that reads as acorn, with `reader` reading its
@@ -35,6 +38,20 @@ pub(crate) fn reported(
         .flatten();
     if number.is_none() && error.message == ARGUMENTS_IN_STATIC_BLOCK {
         return reader.is_none() || in_static_block(error, visit);
+    }
+    // acorn-typescript reads a TypeScript declaration wherever it reads a statement, and so does
+    // TypeScript's parser: only its checker refuses one as the body of an `if` or a loop. Its
+    // emit keeps a class there, which acorn then refuses.
+    if number.is_none() && error.message == DECLARATION_IN_SINGLE_STATEMENT {
+        let Some(label) = error.labels.first() else {
+            return true;
+        };
+        let (start, end) = (label.offset(), label.offset() + label.len());
+        return match reader {
+            None => true,
+            Some(TypeScriptReader::AcornTypescript) => false,
+            Some(TypeScriptReader::Erasing) => locate(start, end, Find::KeptClass, visit).is_some(),
+        };
     }
     number.is_none_or(|number| {
         let accepted =

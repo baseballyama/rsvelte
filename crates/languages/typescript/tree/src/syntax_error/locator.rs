@@ -120,7 +120,7 @@ pub(super) enum Find {
     /// The function without a body whose parameter is the label, innermost, where acorn reads
     /// an initializer without a check; a signature's parameter it rejects.
     BodilessParameter,
-    /// The class field with a public name whose initializer is the label.
+    /// The class field or accessor with a public name whose initializer is the label.
     PublicFieldValue,
     /// The type alias, interface, class member with a public name or enum member whose name is
     /// the label, or the parameter list around it or the signature or function without a body
@@ -132,6 +132,8 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
+    /// The class declaration the label is, which TypeScript's emit keeps as JavaScript.
+    KeptClass,
     /// The heads of every class member with a name and every parameter; it needs no label.
     Heads,
     /// The type around the label that acorn-typescript reads without checking its names: an
@@ -382,18 +384,17 @@ impl Locator {
             {
                 it.span.start
             }
-            (Find::PublicFieldValue, AstKind::PropertyDefinition(it))
-                if !it.key.is_private_identifier()
-                    && it
-                        .value
-                        .as_ref()
-                        .is_some_and(|value| value.span() == self.label) =>
+            (Find::PublicFieldValue, _)
+                if public_value(kind).is_some_and(|value| value.span() == self.label) =>
             {
-                it.span.start
+                kind.span().start
             }
             (Find::OptionalTag, AstKind::TaggedTemplateExpression(it))
                 if it.quasi.span == self.label && optional_chain(&it.tag) =>
             {
+                it.span.start
+            }
+            (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
                 it.span.start
             }
             (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {
@@ -415,6 +416,16 @@ impl Locator {
 fn modifies_generic(method: &MethodDefinition<'_>, label: oxc_span::Span) -> bool {
     let head = oxc_span::Span::new(method.span.start, method.key.span().start);
     method.value.type_parameters.is_some() && head.contains_inclusive(label)
+}
+
+/// The initializer of `kind`, where it is a class field or accessor with a public name.
+fn public_value(kind: AstKind<'_>) -> Option<&Expression<'_>> {
+    let (key, value) = match kind {
+        AstKind::PropertyDefinition(it) => (&it.key, &it.value),
+        AstKind::AccessorProperty(it) => (&it.key, &it.value),
+        _ => return None,
+    };
+    value.as_ref().filter(|_| !key.is_private_identifier())
 }
 
 /// The head of `kind`, where it is a class member with a name or a parameter.
