@@ -6798,6 +6798,9 @@ bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 === 65 pattern/generic-method-declare.svelte	ast.sha256
 52abebe9ec13c3446472a3809028d8f6cfb2c290b4ac81993d8067e58fcd6e8a
 
+=== 65 pattern/generic-method-type-parameters.svelte	ast.sha256
+237b12d571e0236feecdb2cefb93d0059485771d98a651ce90d372765cae3790
+
 === 65 pattern/global-focused-bindings.svelte	ast.sha256
 ba1038d01af091bdf543ebf1d102c034ab2336ed7437bfad066fd1ddd5135a92
 

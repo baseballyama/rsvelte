@@ -61429,6 +61429,14 @@ https://svelte.dev/e/expected_token
 9:10 9:3-9:10 9:0-9:14
 9:14 9:0-9:14
 
+=== 162 pattern/generic-method-type-parameters.svelte	selection.txt
+24:9 24:9-26:0
+26:0 24:9-26:0
+26:3 26:3-26:23 26:0-26:27
+26:4 26:4-26:11 26:4-26:16 26:4-26:22 26:3-26:23 26:0-26:27
+26:23 26:3-26:23 26:0-26:27
+26:27 26:0-26:27
+
 === 334 pattern/global-focused-bindings.svelte	selection.txt
 2:9 2:9-4:0
 4:0 2:9-4:0

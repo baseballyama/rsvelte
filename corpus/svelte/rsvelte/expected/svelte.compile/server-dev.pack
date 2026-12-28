@@ -101241,6 +101241,83 @@ Generic_method_declare.render = function () {
 };
 
 export default Generic_method_declare;
+=== 1237 pattern/generic-method-type-parameters.svelte	js
+Generic_method_type_parameters[$.FILENAME] = 'pattern/generic-method-type-parameters.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Generic_method_type_parameters($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Shape {
+				// The area, scaled.
+				area(/* unit */ scale /* x */) {
+					class Inner {
+						twice(value) {
+							return value;
+						}
+					}
+
+					return new Inner().twice(1);
+				}
+
+				static make(value) {
+					return value;
+				}
+
+				async *items() {}
+
+				get size() {
+					return 1;
+				}
+
+				render(value) {
+					return String(value);
+				}
+			}
+
+			const helpers = {
+				/* first */ wrap(value) {
+					return value;
+				},
+
+				plain: function (value) {
+					return value;
+				}
+			};
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 27, 0);
+			$$renderer.push(`${$.escape(helpers.wrap(true))}</p>`);
+			$.pop_element();
+		},
+		Generic_method_type_parameters
+	);
+}
+
+Generic_method_type_parameters.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Generic_method_type_parameters;
+=== 292 pattern/generic-method-type-parameters.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_nested_class",
+		"message": "Avoid declaring classes below the top level scope\nhttps://svelte.dev/e/perf_avoid_nested_class",
+		"start": {
+			"line": 5,
+			"column": 3,
+			"character": 145
+		},
+		"end": {
+			"line": 9,
+			"column": 4,
+			"character": 230
+		}
+	}
+]
+
 === 660 pattern/global-focused-bindings.svelte	js
 Global_focused_bindings[$.FILENAME] = 'pattern/global-focused-bindings.svelte';
 

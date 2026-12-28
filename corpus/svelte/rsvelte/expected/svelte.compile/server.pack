@@ -60549,6 +60549,69 @@ export default function Generic_method_declare($$renderer, $$props) {
 		$$renderer.push(`<p>${$.escape(value)}</p>`);
 	});
 }
+=== 711 pattern/generic-method-type-parameters.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Generic_method_type_parameters($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		class Shape {
+			// The area, scaled.
+			area(/* unit */ scale /* x */) {
+				class Inner {
+					twice(value) {
+						return value;
+					}
+				}
+
+				return new Inner().twice(1);
+			}
+
+			static make(value) {
+				return value;
+			}
+
+			async *items() {}
+
+			get size() {
+				return 1;
+			}
+
+			render(value) {
+				return String(value);
+			}
+		}
+
+		const helpers = {
+			/* first */ wrap(value) {
+				return value;
+			},
+
+			plain: function (value) {
+				return value;
+			}
+		};
+
+		$$renderer.push(`<p>${$.escape(helpers.wrap(true))}</p>`);
+	});
+}
+=== 292 pattern/generic-method-type-parameters.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_nested_class",
+		"message": "Avoid declaring classes below the top level scope\nhttps://svelte.dev/e/perf_avoid_nested_class",
+		"start": {
+			"line": 5,
+			"column": 3,
+			"character": 145
+		},
+		"end": {
+			"line": 9,
+			"column": 4,
+			"character": 230
+		}
+	}
+]
+
 === 162 pattern/global-focused-bindings.svelte	js
 import * as $ from 'svelte/internal/server';
 

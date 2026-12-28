@@ -11765,6 +11765,10 @@
 0:18 $0</script>
 9:3 $0</p>
 
+=== 29 pattern/generic-method-type-parameters.svelte	tag-close.txt
+0:18 $0</script>
+26:3 $0</p>
+
 === 16 pattern/global-focused-bindings.svelte	tag-close.txt
 0:8 $0</script>
 
