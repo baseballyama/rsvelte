@@ -281,6 +281,9 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
         // TypeScript binds `a` to the local declared first, which rsvelte does not model yet.
         "namespace N { const a = 1; export const a = 2; console.log(a); }",
         "namespace N { function a() {} export const a = 2; }",
+        // TypeScript indexes an array pattern, where rsvelte destructures it.
+        "namespace N { export const [a] = [1]; export const [a] = [2]; }",
+        "namespace N { export const a = 1; export const { b: [a] } = { b: [2] }; }",
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         assert!(!output.diagnostics.is_empty(), "{source:?}");
