@@ -586,6 +586,7 @@ mod erased_comments;
 mod erased_errors;
 mod lowered_comments;
 mod namespace_exports;
+mod nested_namespaces;
 mod numbers;
 mod parentheses;
 mod prologue;

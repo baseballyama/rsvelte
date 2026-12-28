@@ -81,18 +81,19 @@ const REJECTED: &[&str] = &[
     "readonly set m<T>() {}",
 ];
 
-/// Members where a `static` ends its line, which acorn-typescript reads as a field named
-/// `static` before the method: svelte 5.63.0 compiles `static\ndeclare m<T>() {}` to
-/// `static; m() {}`. oxc reads the `static` as a modifier, so rsvelte refuses them rather than
-/// compile another class.
-const STATIC_FIELDS: &[&str] = &[
-    "static\ndeclare m<T>() {}",
-    "static\r\ndeclare m<T>() {}",
-    "static\nreadonly m<T>() {}",
-    "static\r\nreadonly m<T>() {}",
-    "declare static\nm<T>() {}",
-    "static\nreadonly get m<T>() { return 1; }",
-    "readonly static\nget m<T>() { return 1; }",
+/// Members where a `static` ends its line, and the class body each compiles to. TypeScript reads
+/// the `static` as a modifier; acorn-typescript reads a field named `static`, an upstream bug that
+/// `units.toml` skips.
+const STATIC_MODIFIERS: &[(&str, &str)] = &[
+    ("static\ndeclare m<T>() {}", "staticm(){}"),
+    ("static\r\ndeclare m<T>() {}", "staticm(){}"),
+    ("static\nreadonly m<T>() {}", "staticm(){}"),
+    ("static\r\nreadonly m<T>() {}", "staticm(){}"),
+    ("declare static\nm<T>() {}", "staticm(){}"),
+    (
+        "static\nreadonly get m<T>() { return 1; }",
+        "staticgetm(){return1;}",
+    ),
 ];
 
 #[test]
@@ -113,12 +114,21 @@ fn a_method_s_declare_or_readonly_is_a_modifier_only_where_acorn_typescript_read
 }
 
 #[test]
-fn a_static_that_ends_its_line_is_refused_rather_than_read_as_a_modifier() {
-    for member in STATIC_FIELDS {
+fn a_static_that_ends_its_line_is_a_modifier() {
+    for (member, body) in STATIC_MODIFIERS {
         let source =
             format!("<script lang=\"ts\">class P {{}}\nclass C extends P {{ {member} }}</script>");
-        let outcome = rsvelte_svelte_compile::compile(&source, &CompileOptions::default());
-        let code = outcome.err().map(|error| error.code.to_string());
-        assert_eq!(code.as_deref(), Some("js_parse_error"), "{source}");
+        let compiled = rsvelte_svelte_compile::compile(&source, &CompileOptions::default())
+            .unwrap_or_else(|error| panic!("{source}: {error:?}"));
+        let code: String = compiled
+            .js
+            .code
+            .chars()
+            .filter(|c| !c.is_whitespace())
+            .collect();
+        assert!(
+            code.contains(&format!("classCextendsP{{{body}}}")),
+            "{source}: {code}"
+        );
     }
 }
