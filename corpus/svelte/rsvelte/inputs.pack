@@ -49989,6 +49989,33 @@ export const z = Merged.Z;
 let a: number = 1;
 console.log(a);
 
+=== 443 pattern/module-nested-namespaces.svelte.ts	svelte-module-ts	runes	-
+declare const settings: { theme: { dark: boolean } };
+
+export function create(count: number) {
+	namespace Counter {
+		export let value = count;
+		export function increment() {
+			value++;
+		}
+	}
+	import Theme = settings.theme;
+	if (Theme.dark) namespace Dark {
+		export const enabled = true;
+	}
+	return Counter;
+}
+
+{
+	namespace Local {
+		export type Shape = { size: number };
+	}
+}
+
+outer: namespace Labeled {
+	export const name = 'labeled';
+}
+
 === 191 pattern/module-optional-chain-assertion.svelte.ts	svelte-module-ts	runes	-
 declare const x: any;
 export const a = [
