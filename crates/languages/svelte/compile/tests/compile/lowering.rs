@@ -335,3 +335,20 @@ fn an_accessor_property_with_a_definite_assignment_assertion_is_an_unsupported_f
             .expect_err("refuses an accessor");
     assert_eq!(error.code, "typescript_invalid_feature", "{error:?}");
 }
+
+#[test]
+fn a_definite_assignment_assertion_compiles_wherever_a_type_annotation_may_stand() {
+    for script in [
+        "class C { static y!: number; }",
+        "abstract class C { abstract y!: number; }",
+        "declare let a!: number;",
+        "declare class D { y!: number; }",
+        "class C { y!: number = 1; }",
+        "let a!;",
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        let options = rsvelte_svelte_compile::CompileOptions::default();
+        let result = rsvelte_svelte_compile::compile(&source, &options);
+        assert!(result.is_ok(), "{script}: {:?}", result.err());
+    }
+}

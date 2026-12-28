@@ -94,8 +94,11 @@ fn acorn_accepts(
         // the emit erases such declarations, or keeps a class or an enum as JavaScript. It reads
         // a namespace or a module declaration in any statement position, where the emit keeps one
         // with values. It reads `global {}` without `declare` too, which the emit lowers as a
-        // namespace named `global`.
-        "1036" | "1234" | "1235" | "2368" | "2414" | "2427" | "2431" | "2457" | "2670" => true,
+        // namespace named `global`. It reads a definite assignment assertion wherever it reads a
+        // type annotation.
+        "1036" | "1234" | "1235" | "1255" | "2368" | "2414" | "2427" | "2431" | "2457" | "2670" => {
+            true
+        }
         // The emit keeps an import alias of a name in any statement list as a `var`.
         "1232" if reader == TypeScriptReader::Erasing => {
             locate(start, end, Find::NameAlias, visit).is_some()
@@ -118,8 +121,6 @@ fn acorn_accepts(
             locate(start, end, Find::BlockPattern, visit),
             Some((_, AstType::FormalParameter))
         ),
-        // acorn-typescript reads `!` on an accessor property as on a field.
-        "1255" => locate(start, end, Find::DefiniteAccessor, visit).is_some(),
         // acorn-typescript reads a class accessor without a body as a signature.
         "1005" => locate(start, end, Find::BodilessAccessor, visit).is_some(),
         // acorn checks a parameter's name only where its function has a body; acorn-typescript
