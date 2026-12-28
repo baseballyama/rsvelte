@@ -14,6 +14,7 @@ use oxc_syntax::symbol::{SymbolFlags, SymbolId};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::evaluate::Evaluated;
+use super::namespaces::indexed::holds_rest;
 use crate::instantiation::Instantiation;
 
 /// Whether `program` declares an enum or a namespace outside an ambient context.
@@ -71,6 +72,11 @@ pub(super) struct Census<'a> {
     renamed: FxHashMap<ScopeId, String>,
     /// The name of each class without one that a namespace exports as its default, by its span.
     default_names: FxHashMap<Span, String>,
+    /// The names in the file, gathered only where a namespace exports an array pattern with a
+    /// rest, whose reads need new names.
+    identifiers: FxHashSet<&'a str>,
+    /// How many new names [`Census::temporary`] has tried.
+    temporaries: u32,
 }
 
 impl<'a> Census<'a> {
@@ -87,6 +93,8 @@ impl<'a> Census<'a> {
             merged: FxHashMap::default(),
             renamed: FxHashMap::default(),
             default_names: FxHashMap::default(),
+            identifiers: FxHashSet::default(),
+            temporaries: 0,
         };
         let mut reader = Reader {
             census,
@@ -98,6 +106,7 @@ impl<'a> Census<'a> {
             enclosing: Vec::new(),
             exported: false,
             anonymous_defaults: Vec::new(),
+            exports_rest: false,
         };
         reader.visit_program(program);
         let Reader {
@@ -106,8 +115,12 @@ impl<'a> Census<'a> {
             namespaces,
             expression_names,
             anonymous_defaults,
+            exports_rest,
             ..
         } = reader;
+        if exports_rest {
+            census.identifiers = Identifiers::of(program);
+        }
         census
             .merged
             .retain(|object, _| declarations.get(object).is_some_and(|&n| n > 1));
@@ -146,6 +159,22 @@ impl<'a> Census<'a> {
     }
 
     /// The parameter TypeScript names a namespace's body with, if not the namespace's name.
+    /// A name the file does not use, in TypeScript's order of `_a` to `_z`, then `_1` on.
+    pub(super) fn temporary(&mut self) -> String {
+        loop {
+            let n = self.temporaries;
+            self.temporaries += 1;
+            let name = (u8::try_from(n).ok().filter(|n| *n < 26)).map_or_else(
+                || format!("_{}", n - 25),
+                |letter| format!("_{}", char::from(b'a' + letter)),
+            );
+            let mut generated = self.renamed.values().chain(self.default_names.values());
+            if !self.identifiers.contains(name.as_str()) && !generated.any(|g| *g == name) {
+                return name;
+            }
+        }
+    }
+
     pub(super) fn renamed(&self, scope: ScopeId) -> Option<&str> {
         self.renamed.get(&scope).map(String::as_str)
     }
@@ -247,6 +276,8 @@ struct Reader<'a> {
     exported: bool,
     /// The classes without a name the emitted namespaces export as their default, in order.
     anonymous_defaults: Vec<Span>,
+    /// Whether an emitted namespace exports an array pattern with a rest.
+    exports_rest: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -305,6 +336,7 @@ impl<'a> Visit<'a> for Reader<'a> {
                 match &export.declaration {
                     Declaration::VariableDeclaration(variables) => {
                         for declarator in &variables.declarations {
+                            self.exports_rest |= holds_rest(&declarator.id);
                             for id in declarator.id.get_binding_identifiers() {
                                 self.census.exported_variables.extend(id.symbol_id.get());
                                 names.push(id.name.as_str());
