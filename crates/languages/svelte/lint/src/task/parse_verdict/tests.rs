@@ -467,3 +467,27 @@ fn a_decorator_on_a_parameter_fails_the_parse_where_typescript_estree_refuses_it
         );
     }
 }
+
+/// A plain script with TypeScript syntax, which the compiler rejects and typescript-eslint reads,
+/// gets the same checks of the tree.
+#[test]
+fn a_plain_script_with_types_gets_the_checks_of_the_tree() {
+    for (class, message, column) in [
+        (
+            "class C { #x = 1; m(o: C) { return o?.#x; } }",
+            "Parsing error: An optional chain cannot contain private identifiers.",
+            38,
+        ),
+        (
+            "const C = class { m(@d a: number) {} };",
+            "Parsing error: Decorators are not valid here.",
+            20,
+        ),
+    ] {
+        assert_parse_error(
+            &format!("<script>\n{class}\n</script>\n"),
+            message,
+            (2, column),
+        );
+    }
+}

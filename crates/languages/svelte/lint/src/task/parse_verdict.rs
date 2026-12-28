@@ -253,16 +253,11 @@ fn adds_code(component: &Component) -> bool {
         || tree.parameters().len() > 0
 }
 
-/// What typescript-eslint throws from its own check of the scripts read as TypeScript.
+/// What typescript-eslint throws from its check of the scripts read as TypeScript.
 fn grammar_verdict<'a>(component: &Component) -> TypescriptEslint<'a> {
-    let tree = &component.javascript;
-    let errors = (component.script_typescript_errors.iter()).chain(tree.unchecked_errors());
-    rsvelte_typescript_tree::typescript_eslint_check(
-        tree,
-        errors,
-        grammar::module_first_programs(component),
-    )
-    .map_or(TypescriptEslint::Parses, |(message, at)| {
+    let errors =
+        (component.script_typescript_errors.iter()).chain(component.javascript.unchecked_errors());
+    tree_rejection(component, errors).map_or(TypescriptEslint::Parses, |(message, at)| {
         TypescriptEslint::Throws(Cow::Borrowed(message), at)
     })
 }
