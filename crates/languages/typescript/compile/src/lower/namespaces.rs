@@ -13,6 +13,8 @@ use rustc_hash::FxHashSet;
 
 use super::{Container, Export, Lowering};
 
+pub(super) mod indexed;
+
 impl<'a> Lowering<'a> {
     pub(super) fn lower_namespace(
         &mut self,
@@ -86,8 +88,15 @@ impl<'a> Lowering<'a> {
                             assignments.push(self.b.assign_member(target, value));
                         }
                         declarator.type_annotation = None;
-                        declarator.init = Some(init);
-                        kept.push(declarator);
+                        if indexed::holds_array(&declarator.id)
+                            && indexed::reads_in_order(&declarator.id)
+                        {
+                            let id = declarator.id.take_in(&self.b);
+                            self.indexed_declarators(id, init, &mut kept);
+                        } else {
+                            declarator.init = Some(init);
+                            kept.push(declarator);
+                        }
                     }
                 }
                 if !kept.is_empty() {

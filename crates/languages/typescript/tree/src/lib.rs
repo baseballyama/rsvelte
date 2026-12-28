@@ -20,7 +20,7 @@ mod acorn_grammar;
 pub use acorn_grammar::holds_non_ecmascript_whitespace;
 mod builder;
 pub use builder::{
-    Holes, Recorded, RecordedPart, Rejected, TreeBuilder, TypeScriptReader, WithHoles,
+    Erased, Holes, Recorded, RecordedPart, Rejected, TreeBuilder, TypeScriptReader, WithHoles,
 };
 mod syntax_error;
 pub use syntax_error::{
@@ -71,7 +71,8 @@ struct Rare {
     parentheses: Vec<(oxc_span::Span, u8)>,
     /// Where the parts hold whitespace between tokens that ECMAScript does not allow, in order.
     non_ecmascript_whitespace: Vec<u32>,
-    /// The parts the host keeps as text and never gives acorn, such as a script's `generics`.
+    /// The code acorn never reads: a part the host keeps as text, such as a script's `generics`,
+    /// and what an erasure left in a program for a later pass.
     unread_by_acorn_parts: Vec<oxc_span::Span>,
 }
 
@@ -256,8 +257,8 @@ impl Tree {
         syntax_error::reported(error, trees.unchecked, trees.as_acorn, &heads, visit)
     }
 
-    /// Whether `at` is in a part the host keeps as text and never gives acorn, such as a
-    /// script's `generics`.
+    /// Whether `at` is in code acorn never reads: a part the host keeps as text, such as a
+    /// script's `generics`, or what an erasure left in a program for a later pass.
     #[must_use]
     pub fn unread_by_acorn(&self, at: u32) -> bool {
         (self.0.borrow_dependent().rare.as_ref()).is_some_and(|rare| {

@@ -15,7 +15,7 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 42] = [
+const MESSAGES: [(u32, &str); 43] = [
     (1002, "Unterminated string literal."),
     (1005, "'{0}' expected."),
     (1010, "'*/' expected."),
@@ -55,6 +55,10 @@ const MESSAGES: [(u32, &str); 42] = [
         "Interface declaration cannot have 'implements' clause.",
     ),
     (1206, "Decorators are not valid here."),
+    (
+        1209,
+        "Invalid optional chain from new expression. Did you mean to call '{0}()'?",
+    ),
     (
         1242,
         "'abstract' modifier can only appear on a class, method, or property declaration.",
@@ -122,6 +126,14 @@ const MISSING_SEMICOLON: &str =
     "Expected a semicolon or an implicit semicolon after a statement, but found none";
 
 impl SyntaxError {
+    /// Whether typescript-eslint throws this error from its check of the parsed tree, which any
+    /// error tsc reports as it parses comes before.
+    #[must_use]
+    pub fn is_typescript_eslint_check(&self) -> bool {
+        self.typescript_code
+            .is_some_and(|code| !TYPESCRIPT_PARSER_CODES.contains(&code))
+    }
+
     /// typescript-eslint's message for this error, which it reports where oxc labels it; `None`
     /// for an error it does not throw on, or whose message this does not know.
     #[must_use]
@@ -135,6 +147,14 @@ impl SyntaxError {
             return Some(Cow::Borrowed(template));
         }
         let message = self.diagnostic.message.as_str();
+        // oxc gives some of tsc's messages whole, whose quoted text may hold a quote itself.
+        if let Some((prefix, suffix)) = template.split_once("{0}")
+            && message.len() >= prefix.len() + suffix.len()
+            && message.starts_with(prefix)
+            && message.ends_with(suffix)
+        {
+            return Some(Cow::Owned(message.to_owned()));
+        }
         let argument = if code == 1005 && message == MISSING_SEMICOLON {
             ";"
         } else {

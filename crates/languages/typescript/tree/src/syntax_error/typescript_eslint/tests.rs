@@ -98,6 +98,21 @@ fn a_quoted_name_fills_the_message() {
 }
 
 #[test]
+fn an_optional_chain_after_new_names_the_callee_as_written() {
+    for (text, callee, at) in [
+        ("new a?.b!`c`;", "a", 5),
+        ("new a.b?.c;", "a.b", 7),
+        ("new a['x']?.b;", "a['x']", 10),
+        ("new a<T>?.b;", "a", 8),
+    ] {
+        let message = format!(
+            "Invalid optional chain from new expression. Did you mean to call '{callee}()'?"
+        );
+        assert_eq!(thrown(text), Some((message, at)), "{text:?}");
+    }
+}
+
+#[test]
 fn an_error_typescript_eslint_lets_through_has_no_message() {
     assert_eq!(thrown("import(...a);"), None);
 }

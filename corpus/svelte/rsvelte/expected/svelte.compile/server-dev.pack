@@ -98529,6 +98529,66 @@ Value_ends_outside_strings_and_urls.render = function () {
 };
 
 export default Value_ends_outside_strings_and_urls;
+=== 716 pattern/declare-function-as-body.svelte	js
+Declare_function_as_body[$.FILENAME] = 'pattern/declare-function-as-body.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Declare_function_as_body($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let n = 0;
+
+			if (n) ; else ;
+
+			while (n < 0) ;
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`0</p>`);
+			$.pop_element();
+		},
+		Declare_function_as_body
+	);
+}
+
+Declare_function_as_body.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Declare_function_as_body;
+=== 703 pattern/declare-function-as-body.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 44
+		},
+		"end": {
+			"line": 3,
+			"column": 6,
+			"character": 45
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 117
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 118
+		}
+	}
+]
+
 === 252 pattern/declared-legacy-props.svelte	error.json
 {
 	"code": "legacy_props_invalid",

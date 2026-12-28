@@ -138533,6 +138533,79 @@ if (import.meta.hot) {
 }
 
 export default Value_ends_outside_strings_and_urls;
+=== 922 pattern/declare-function-as-body.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Declare_function_as_body[$.FILENAME] = 'pattern/declare-function-as-body.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p></p>`), Declare_function_as_body[$.FILENAME], [[8, 0]]);
+
+function Declare_function_as_body($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Declare_function_as_body);
+
+	let n = 0;
+
+	if (n) ; else ;
+
+	while (n < 0) ;
+
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+
+	p.textContent = '0';
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Declare_function_as_body = $.hmr(Declare_function_as_body);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Declare_function_as_body[$.HMR].update(module.default);
+	});
+}
+
+export default Declare_function_as_body;
+=== 703 pattern/declare-function-as-body.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 44
+		},
+		"end": {
+			"line": 3,
+			"column": 6,
+			"character": 45
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `n`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 8,
+			"character": 117
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 118
+		}
+	}
+]
+
 === 252 pattern/declared-legacy-props.svelte	error.json
 {
 	"code": "legacy_props_invalid",
