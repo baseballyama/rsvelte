@@ -1,11 +1,14 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinition, MethodDefinitionKind};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
 
 use super::word::Home;
+
+mod members;
+use members::{field, generic_head, head, public_value};
 
 /// What acorn reports about a node around oxc's label, found as the tree is walked.
 #[derive(Debug)]
@@ -406,89 +409,14 @@ impl Locator {
             (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
                 it.span.start
             }
-            (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {
-                let Some(value) = &it.value else { return };
-                value.span().start
-            }
-            (Find::Initializer, AstKind::AccessorProperty(it)) if it.key.span() == self.label => {
-                let Some(value) = &it.value else { return };
-                value.span().start
-            }
+            (Find::Initializer, _) => match field(kind) {
+                Some((key, Some(value))) if key.span() == self.label => value.span().start,
+                _ => return,
+            },
             _ => return,
         };
         self.found = Some((found, kind.ty()));
     }
-}
-
-/// Where the head of `method` starts after its decorators, when `label` is in it, before the
-/// name, and the method has type parameters and is a plain method, or a getter where `getter`.
-fn generic_head(method: &MethodDefinition<'_>, label: oxc_span::Span, getter: bool) -> Option<u32> {
-    let start = (method.decorators.last()).map_or(method.span.start, |last| last.span.end);
-    let head = oxc_span::Span::new(start, method.key.span().start);
-    let kind = method.kind == MethodDefinitionKind::Method || (getter && method.kind.is_get());
-    (kind && method.value.type_parameters.is_some() && head.contains_inclusive(label))
-        .then_some(start)
-}
-
-/// The initializer of `kind`, where it is a class field or accessor with a public name.
-fn public_value(kind: AstKind<'_>) -> Option<&Expression<'_>> {
-    let (key, value) = match kind {
-        AstKind::PropertyDefinition(it) => (&it.key, &it.value),
-        AstKind::AccessorProperty(it) => (&it.key, &it.value),
-        _ => return None,
-    };
-    value.as_ref().filter(|_| !key.is_private_identifier())
-}
-
-/// The head of `kind`, where it is a class member with a name or a parameter.
-fn head(kind: AstKind<'_>) -> Option<Head> {
-    let after = |decorators: &[oxc_ast::ast::Decorator<'_>], start: u32| {
-        decorators
-            .last()
-            .map_or(start, |decorator| decorator.span.end)
-    };
-    let field = |key: &oxc_ast::ast::PropertyKey<'_>, value: bool, typed: bool| {
-        (Of::Field, value && !key.is_private_identifier(), typed)
-    };
-    let (start, end, (of, initialized, typed)) = match kind {
-        AstKind::MethodDefinition(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            (Of::Method, false, false),
-        ),
-        AstKind::PropertyDefinition(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
-        ),
-        AstKind::AccessorProperty(it) => (
-            after(&it.decorators, it.span.start),
-            it.key.span(),
-            field(&it.key, it.value.is_some(), it.type_annotation.is_some()),
-        ),
-        AstKind::FormalParameter(it) => (
-            after(&it.decorators, it.span.start),
-            it.pattern.span(),
-            (Of::Parameter, false, false),
-        ),
-        AstKind::ObjectProperty(it) => (
-            it.span.start,
-            it.key.span(),
-            (Of::ObjectProperty, false, false),
-        ),
-        AstKind::ObjectMethodProperty(it) => (
-            it.span.start,
-            it.key.span(),
-            (Of::ObjectMethod, false, false),
-        ),
-        _ => return None,
-    };
-    Some(Head {
-        span: oxc_span::Span::new(start, end.start),
-        of,
-        initialized,
-        typed,
-    })
 }
 
 /// Whether `tag` is an optional chain: a member or a call with `?.` in it. A `!` that is the tag
