@@ -40,6 +40,16 @@ fn a_typescript_module_lowers_a_namespace_below_the_top_level() {
             "declare const Y: any;\n{ import type X = Y.Z; }",
             "{}export{};".to_owned(),
         ),
+        ("if (1) namespace E {}", "if(1);export{};".to_owned()),
+        (
+            "namespace Q { export const z = 1; }\nif (1) import X = Q.z;\nconsole.log(X);",
+            "varQ;(function(Q){Q.z=1;})(Q||(Q={}));if(1)varX=Q.z;console.log(X);export{};"
+                .to_owned(),
+        ),
+        (
+            "namespace Q { export const z = 1; }\nwhile (0) import X = Q.z;",
+            "varQ;(function(Q){Q.z=1;})(Q||(Q={}));while(0)varX=Q.z;export{};".to_owned(),
+        ),
     ] {
         let source = format!("{source}\nexport {{}};\n");
         for target in [Target::Client, Target::Server] {

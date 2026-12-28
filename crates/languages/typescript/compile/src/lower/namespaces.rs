@@ -158,21 +158,11 @@ impl<'a> Lowering<'a> {
         let mut value = match reference {
             TSModuleReference::ExternalModuleReference(_) => return None,
             TSModuleReference::IdentifierReference(id) => Expression::Identifier(id),
-            TSModuleReference::QualifiedName(name) => self.entity(TSTypeName::QualifiedName(name)),
+            TSModuleReference::QualifiedName(name) => {
+                self.b.entity(TSTypeName::QualifiedName(name))
+            }
         };
         self.visit_expression(&mut value);
         Some(value)
-    }
-
-    pub(super) fn entity(&self, name: TSTypeName<'a>) -> Expression<'a> {
-        match name {
-            TSTypeName::IdentifierReference(id) => Expression::Identifier(id),
-            TSTypeName::QualifiedName(name) => {
-                let name = name.unbox();
-                let object = self.entity(name.left);
-                self.b.member(object, &name.right.name)
-            }
-            TSTypeName::ThisExpression(this) => Expression::ThisExpression(this),
-        }
     }
 }
