@@ -1,4 +1,4 @@
-# svelte.compileModule/client: 5962 match
+# svelte.compileModule/client: 5964 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -138,7 +138,6 @@ svelte/test262/statements/class/decorator/syntax/valid/class-element-decorator-p
 svelte/test262/statements/class/decorator/syntax/valid/decorator-call-expr-identifier-reference.svelte.js	js-equivalent
 svelte/test262/statements/class/decorator/syntax/valid/decorator-member-expr-identifier-reference.svelte.js	js-equivalent
 svelte/test262/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference.svelte.js	js-equivalent
-svelte/test262/statements/if/S12.5_A12_T4.svelte.js	mismatch
 svelte/test262/statements/labeled/value-await-non-module-escaped.svelte.js	js-equivalent
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction2_es2017.svelte.ts	js-equivalent
 svelte/typescript/async/es2017/asyncArrowFunction/asyncArrowFunction3_es2017.svelte.ts	js-equivalent

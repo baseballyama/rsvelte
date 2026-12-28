@@ -6011,6 +6011,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/nested-derived-shadows-prop.svelte	emmet.txt
 
+=== 0 pattern/nested-if-without-else.svelte	emmet.txt
+
 === 24 pattern/nested-rules-of-an-element-outside-the-component.svelte	emmet.txt
 43:3 1 0705d053c607d2a3
 

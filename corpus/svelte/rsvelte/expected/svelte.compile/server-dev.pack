@@ -134740,6 +134740,219 @@ Nested_derived_shadows_prop.render = function () {
 };
 
 export default Nested_derived_shadows_prop;
+=== 756 pattern/nested-if-without-else.svelte	js
+Nested_if_without_else[$.FILENAME] = 'pattern/nested-if-without-else.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Nested_if_without_else($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let c = 1;
+			const f = () => {};
+
+			if (c) if (c) f();
+			if (c) for (; ; ) if (c) f();
+			if (c) while (c) if (c) f();
+			if (c) l: if (c) f();
+			if (c) if (c) f(); else f();
+			if (c) for (; ; ) if (c) f(); else f();
+		},
+		Nested_if_without_else
+	);
+}
+
+Nested_if_without_else.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Nested_if_without_else;
+=== 4572 pattern/nested-if-without-else.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 55
+		},
+		"end": {
+			"line": 4,
+			"column": 6,
+			"character": 56
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 12,
+			"character": 62
+		},
+		"end": {
+			"line": 4,
+			"column": 13,
+			"character": 63
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 75
+		},
+		"end": {
+			"line": 5,
+			"column": 6,
+			"character": 76
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 5,
+			"column": 21,
+			"character": 91
+		},
+		"end": {
+			"line": 5,
+			"column": 22,
+			"character": 92
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 104
+		},
+		"end": {
+			"line": 6,
+			"column": 6,
+			"character": 105
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 15,
+			"character": 114
+		},
+		"end": {
+			"line": 6,
+			"column": 16,
+			"character": 115
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 6,
+			"column": 22,
+			"character": 121
+		},
+		"end": {
+			"line": 6,
+			"column": 23,
+			"character": 122
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 5,
+			"character": 134
+		},
+		"end": {
+			"line": 7,
+			"column": 6,
+			"character": 135
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 7,
+			"column": 15,
+			"character": 144
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 145
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 8,
+			"column": 5,
+			"character": 157
+		},
+		"end": {
+			"line": 8,
+			"column": 6,
+			"character": 158
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 8,
+			"column": 12,
+			"character": 164
+		},
+		"end": {
+			"line": 8,
+			"column": 13,
+			"character": 165
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 187
+		},
+		"end": {
+			"line": 9,
+			"column": 6,
+			"character": 188
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `c`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 9,
+			"column": 21,
+			"character": 203
+		},
+		"end": {
+			"line": 9,
+			"column": 22,
+			"character": 204
+		}
+	}
+]
+
 === 989 pattern/nested-rules-of-an-element-outside-the-component.svelte	css
 
 	.box {

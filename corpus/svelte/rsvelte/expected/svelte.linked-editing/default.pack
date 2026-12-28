@@ -24967,6 +24967,10 @@
 20:1 20:4 20:1-20:4 20:23-20:26
 20:23 20:26 20:1-20:4 20:23-20:26
 
+=== 48 pattern/nested-if-without-else.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 9:2-9:8
+9:2 9:8 0:1-0:7 9:2-9:8
+
 === 273 pattern/nested-rules-of-an-element-outside-the-component.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8
