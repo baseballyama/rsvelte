@@ -3,9 +3,9 @@
 
 use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
-    Class, ClassBody, ClassElement, Declaration, Directive, ExportNamedDeclaration, Expression,
-    FunctionBody, FunctionType, ImportDeclaration, MethodDefinition, MethodDefinitionKind,
-    MethodDefinitionType, Program, Statement, TSModuleBlock,
+    Class, ClassBody, ClassElement, Directive, ExportNamedDeclaration, Expression, FunctionBody,
+    FunctionType, ImportDeclaration, MethodDefinition, MethodDefinitionKind, MethodDefinitionType,
+    Program, Statement, TSModuleBlock,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -37,9 +37,9 @@ impl ModuleErasure<'_> {
 
     /// Records `statement` when the emit drops it.
     fn record(&mut self, statement: &Statement<'_>, kept: bool) {
-        // A type-only alias or an ambient declaration that instantiates a namespace stays for the
-        // lowering, which drops it as the emit does.
-        let dropped = !kept || is_type_only_import_alias(statement) || is_ambient(statement);
+        // A type-only alias that instantiates a namespace stays for the lowering, which drops it
+        // as the emit does.
+        let dropped = !kept || is_type_only_import_alias(statement);
         if let (true, Some(erased)) = (dropped, self.erased.as_mut()) {
             erased.push(statement.span());
         }
@@ -239,12 +239,4 @@ fn is_bodiless_accessor(method: &MethodDefinition<'_>) -> bool {
         MethodDefinitionKind::Get | MethodDefinitionKind::Set
     ) && method.value.body.is_none()
         && !method.r#type.is_abstract()
-}
-
-/// Whether `statement` declares something ambient, exported or not.
-fn is_ambient(statement: &Statement<'_>) -> bool {
-    match statement {
-        Statement::ExportDeclaration(export) => export.declaration.declare(),
-        statement => statement.as_declaration().is_some_and(Declaration::declare),
-    }
 }
