@@ -94,6 +94,17 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace N { declare module D { export let a; export let a; } }",
         "namespace N { declare namespace M { let arguments; } export const k = 1; }",
         "namespace N { export namespace M { declare class C { #a; #a; } export const q = 1; } }",
+        // svelte 5.63.0 compiles each, as the emit merges the namespace into what came before.
+        "class C {} namespace C { export const a = 1; }",
+        "function f() {} namespace f { export const a = 1; }",
+        "enum E { A } namespace E { export const a = 1; }",
+        "namespace N { export const a = 1; } namespace N { export const b = 1; }",
+        "namespace O { class N {} namespace N { export const a = 1; } }",
+        "namespace N { export const f = async () => await 1; }",
+        "namespace N { export async function f() { await 1; } }",
+        "const a = await 1;\nnamespace N { export const b = 1; }",
+        "namespace N { export async function f() { for await (const x of []) {} } }",
+        "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -191,6 +202,73 @@ fn a_typescript_module_reports_an_error_in_what_its_emit_keeps() {
     let source = "export class A { declare z: number; get x(a: number) { return a; } }";
     let code = first_error(source).map(|(code, _)| code);
     assert_eq!(code.as_deref(), Some("js_parse_error"), "{source:?}");
+}
+
+#[test]
+fn a_lowered_namespace_reports_what_acorn_raises_in_its_emit() {
+    for (source, message) in [
+        // svelte 5.63.0 raises each: a namespace's body is a function in the emit, which
+        // declares the namespace with `var` at the top level and `let` elsewhere.
+        (
+            "namespace N { export const a = await 1; }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "namespace N { namespace M { const a = await 1; } }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "namespace N { declare class C { x = await f(); } const z = await 1; }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "namespace C { export const a = 1; } class C {}",
+            "Identifier 'C' has already been declared",
+        ),
+        (
+            "namespace f { export const a = 1; } function f() {}",
+            "Identifier 'f' has already been declared",
+        ),
+        (
+            "namespace N { export const a = 1; } namespace N { export const b = 1; } class N {}",
+            "Identifier 'N' has already been declared",
+        ),
+        (
+            "namespace O { namespace N { export const a = 1; } function N() {} }",
+            "Identifier 'N' has already been declared",
+        ),
+        (
+            "import N from 'x'; namespace N { export const a = 1; }",
+            "Identifier 'N' has already been declared",
+        ),
+        (
+            "declare const y: any;\nnamespace N { for await (const x of y) {} }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { L: for await (const x of y) {} }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { if (y) { for await (const x of y) {} } }",
+            "Unexpected token",
+        ),
+        (
+            "declare const y: any;\nnamespace N { await using x = y; }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "enum E { A = await 1 }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+    ] {
+        let expected = Some(("js_parse_error".to_owned(), String::new()));
+        assert_eq!(
+            first_error(source),
+            expected,
+            "{source:?}: svelte says {message}"
+        );
+    }
 }
 
 #[test]

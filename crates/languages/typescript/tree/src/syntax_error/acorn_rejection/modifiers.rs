@@ -49,6 +49,26 @@ impl<'t> Heads<'t> {
         !tokens[..at].iter().any(named)
     }
 
+    /// Whether the statement at `at` is `export default class` or `export default abstract class`.
+    pub(super) fn default_class_at(&self, at: u32) -> bool {
+        let index = self.tokens.partition_point(|token| token.start() < at);
+        let kind = |offset: usize| self.tokens.get(index + offset).map(Token::kind);
+        matches!(
+            (kind(0), kind(1), kind(2), kind(3)),
+            (
+                Some(Kind::Export),
+                Some(Kind::Default),
+                Some(Kind::Class),
+                _
+            ) | (
+                Some(Kind::Export),
+                Some(Kind::Default),
+                Some(Kind::Abstract),
+                Some(Kind::Class)
+            )
+        )
+    }
+
     /// The kind of the token that starts at `at`.
     pub(super) fn word_at(&self, at: u32) -> Option<Kind> {
         let index = self.tokens.partition_point(|token| token.start() < at);
