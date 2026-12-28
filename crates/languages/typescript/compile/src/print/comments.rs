@@ -56,6 +56,8 @@ pub(super) struct CommentCursor<'a> {
     casts: Vec<(usize, usize)>,
     /// Where each body the printer is in ends, the innermost last.
     bodies: Vec<u32>,
+    /// A body without a position passed over comments that a later body can find again.
+    parked: bool,
 }
 
 impl<'a> CommentCursor<'a> {
@@ -84,6 +86,7 @@ impl<'a> CommentCursor<'a> {
             depth: 0,
             casts: Vec::new(),
             bodies: BODIES.with_borrow_mut(std::mem::take),
+            parked: false,
         }
     }
 
@@ -167,6 +170,7 @@ impl CommentHook for CommentCursor<'_> {
     /// the cursor is there already. A body without a position has no comments left to write.
     fn body(&mut self, owner: Option<Span>) {
         let Some(owner) = owner else {
+            self.parked |= self.next < self.comments.len();
             self.next = self.comments.len();
             return;
         };
@@ -184,6 +188,7 @@ impl CommentHook for CommentCursor<'_> {
                 .comments
                 .partition_point(|c| c.span.start < owner.start);
         }
+        self.parked &= self.next == self.comments.len();
     }
 
     /// esrap's `flush_trailing_comments`: the comments on the line where the last item ended that
@@ -226,10 +231,10 @@ impl CommentHook for CommentCursor<'_> {
         self.flush_until(out, to, false, false);
     }
 
-    /// A body can find the comments again, so a cursor past the last keeps statement lines open.
+    /// A body can find parked comments again, so until one does, statement lines stay open.
     fn next_comment(&self) -> Option<u32> {
         let start = self.comments.get(self.next).map(|c| c.span.start);
-        Some(start.unwrap_or(u32::MAX))
+        start.or_else(|| self.parked.then_some(u32::MAX))
     }
 
     /// esrap breaks a list over lines when a comment in it writes a line break: a line comment, a
