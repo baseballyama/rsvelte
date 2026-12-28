@@ -1,8 +1,8 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
 use oxc_ast::ast::{
-    BindingPattern, Declaration, Expression, Function, MethodDefinitionKind, Statement,
-    TSModuleBlock, TSModuleReference,
+    Declaration, Expression, Function, MethodDefinitionKind, Statement, TSModuleBlock,
+    TSModuleReference,
 };
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
@@ -227,10 +227,7 @@ impl Locator {
         let rewritten = match kind {
             // TypeScript binds the name to its first declaration, so the emit reads the namespace's
             // property only where that one is exported.
-            // An array pattern is left out, as rsvelte does not index it as the emit does.
-            AstKind::TSModuleBlock(block) => {
-                export_of(block, first) == Some(false) && export_of(block, self.label) != Some(true)
-            }
+            AstKind::TSModuleBlock(block) => exports_value(block, first),
             AstKind::TSEnumDeclaration(it) => it.id.span == self.label || it.id.span == first,
             AstKind::TSNamespaceDeclaration(it) => it.id.span == self.label || it.id.span == first,
             _ => false,
@@ -565,43 +562,21 @@ fn implements(function: &Function<'_>, label: oxc_span::Span) -> bool {
     (function.body.as_ref()).is_some_and(|body| body.span.start == label.start)
 }
 
-/// How `block` exports the variable, function or class whose name is at `name`, if it does:
-/// whether from an array pattern, which TypeScript's emit indexes where oxc's destructures.
-fn export_of(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> Option<bool> {
-    (block.body.iter()).find_map(|statement| {
-        let Statement::ExportDeclaration(export) = statement else {
-            return None;
-        };
-        match &export.declaration {
+/// Whether `block` exports a variable, a function or a class whose name is at `name`.
+fn exports_value(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
+    (block.body.iter()).any(|statement| match statement {
+        Statement::ExportDeclaration(export) => match &export.declaration {
             Declaration::VariableDeclaration(variables) => (variables.declarations.iter())
-                .find(|declarator| {
-                    (declarator.id.get_binding_identifiers().iter()).any(|id| id.span == name)
-                })
-                .map(|declarator| holds_array(&declarator.id)),
-            Declaration::FunctionDeclaration(function) => function
-                .id
-                .as_ref()
-                .filter(|id| id.span == name)
-                .map(|_| false),
-            Declaration::ClassDeclaration(class) => class
-                .id
-                .as_ref()
-                .filter(|id| id.span == name)
-                .map(|_| false),
-            _ => None,
-        }
+                .flat_map(|declarator| declarator.id.get_binding_identifiers())
+                .any(|id| id.span == name),
+            Declaration::FunctionDeclaration(function) => {
+                function.id.as_ref().is_some_and(|id| id.span == name)
+            }
+            Declaration::ClassDeclaration(class) => {
+                class.id.as_ref().is_some_and(|id| id.span == name)
+            }
+            _ => false,
+        },
+        _ => false,
     })
-}
-
-/// Whether `pattern` has an array pattern anywhere in it.
-fn holds_array(pattern: &BindingPattern<'_>) -> bool {
-    match pattern {
-        BindingPattern::BindingIdentifier(_) => false,
-        BindingPattern::ArrayPattern(_) => true,
-        BindingPattern::ObjectPattern(object) => {
-            (object.properties.iter()).any(|property| holds_array(&property.value))
-                || (object.rest.as_ref()).is_some_and(|rest| holds_array(&rest.argument))
-        }
-        BindingPattern::AssignmentPattern(assignment) => holds_array(&assignment.left),
-    }
 }
