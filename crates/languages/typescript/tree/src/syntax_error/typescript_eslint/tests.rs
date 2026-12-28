@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use oxc_span::SourceType;
 use rsvelte_kernel::source::positions::Span;
 
@@ -104,6 +106,9 @@ fn an_optional_chain_after_new_names_the_callee_as_written() {
         ("new a.b?.c;", "a.b", 7),
         ("new a['x']?.b;", "a['x']", 10),
         ("new a<T>?.b;", "a", 8),
+        // tsc names the callee's own text, without the comment before its type arguments.
+        ("new a /*c*/ <T>?.b;", "a", 15),
+        ("new (a /*c*/) /*d*/ <T>?.b;", "(a /*c*/)", 23),
     ] {
         let message = format!(
             "Invalid optional chain from new expression. Did you mean to call '{callee}()'?"
@@ -267,5 +272,30 @@ fn an_instantiation_expression_before_a_property_access_is_thrown_at_its_type_ar
         ("a<Map<string, Array<() => number>>>.c;\nimport();", 1),
     ] {
         assert_eq!(thrown(text), Some((message.to_owned(), at)), "{text:?}");
+    }
+}
+
+#[test]
+fn an_escape_short_of_hexadecimal_digits_is_thrown_before_the_string_left_open() {
+    // What typescript-eslint 8.73.0 throws: tsc reports the escape as it reads it, after the
+    // digits there are, and the string only where it stops.
+    for (text, at) in [
+        ("let y = \"\\x\nlet z;", 11),
+        ("let y = \"\\x4\nlet z;", 12),
+        ("let y = \"\\u12\";", 13),
+        ("let y = '\\xg';", 11),
+    ] {
+        let allocator = oxc_allocator::Allocator::default();
+        let errors: Vec<_> = oxc_parser::Parser::new(&allocator, text, SourceType::ts())
+            .parse()
+            .diagnostics
+            .into_iter()
+            .map(|error| crate::syntax_error([error], text, &[], 0, 0))
+            .collect();
+        let error = super::typescript_eslint_error(&errors).expect(text);
+        let message = error.typescript_eslint_message().map(Cow::into_owned);
+        let thrown = message.map(|message| (message, error.typescript_eslint_offset()));
+        let expected = ("Hexadecimal digit expected.".to_owned(), at);
+        assert_eq!(thrown, Some(expected), "{text:?}");
     }
 }
