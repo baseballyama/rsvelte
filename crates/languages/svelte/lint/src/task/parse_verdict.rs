@@ -4,7 +4,7 @@ use std::borrow::Cow;
 
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::diagnostics::Diagnostic;
-use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
+use rsvelte_kernel::source::characters::{is_ecmascript_line_terminator, is_ecmascript_whitespace};
 use rsvelte_svelte_syntax::syntax_tree::Component;
 
 use crate::computation::{ModuleAsTypeScript, read_as_svelte_eslint_parser};
@@ -103,6 +103,14 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
         return grammar_verdict(component);
     };
     let at = error.typescript_eslint_offset();
+    // ESLint places a string that stops right after an escaped line break where this port cannot
+    // tell once template code follows.
+    if (unterminated(error.typescript_code))
+        .is_some_and(|open| open.stops_after_escaped_line(context.source_text(), at))
+        && adds_code(component)
+    {
+        return TypescriptEslint::Unknown;
+    }
     // svelte-eslint-parser hands typescript-eslint the template's code after the script's, so
     // what it throws at the script's end depends on that code.
     let inside = component
@@ -194,6 +202,25 @@ const fn unterminated(code: Option<u32>) -> Option<Unterminated> {
 }
 
 impl Unterminated {
+    /// Whether a string stops at `at` in `source_text` right after a line break that a `\`
+    /// escapes, so that its error sits at the start of a line.
+    fn stops_after_escaped_line(self, source_text: &str, at: u32) -> bool {
+        let Some(before) = source_text.get(..at as usize) else {
+            return false;
+        };
+        let Some(line_break) = before
+            .chars()
+            .next_back()
+            .filter(|&c| is_ecmascript_line_terminator(c))
+        else {
+            return false;
+        };
+        let before = &before[..before.len() - line_break.len_utf8()];
+        let before = before.strip_suffix('\r').unwrap_or(before);
+        let escapes = before.bytes().rev().take_while(|&b| b == b'\\').count();
+        matches!(self, Self::String) && escapes % 2 == 1
+    }
+
     /// How far past the script it runs in `after`, the rest of the document. svelte-eslint-parser
     /// blanks the markup but keeps its line breaks, and puts template code on a line of its own
     /// after the script, which a template would run into.

@@ -156,15 +156,15 @@ pub(crate) fn typescript_eslint_at(
     shift: u32,
 ) -> TypescriptEslintAt {
     let find = match typescript_code(error) {
-        Some(1002 | 1010 | 1160) => {
+        Some(code @ (1002 | 1010 | 1160)) => {
             let Some(label) = error.labels.first() else {
                 return TypescriptEslintAt::Label;
             };
             let end = label.offset() + label.len();
-            let line_break = (text.get(..end as usize))
-                .and_then(|read| read.chars().next_back())
-                .filter(|&c| is_line_terminator(c))
-                .map_or(0, |c| c.len_utf8() as u32);
+            let line_break = match text.get(..end as usize) {
+                Some(read) if code == 1002 => ending_line_break(read),
+                _ => 0,
+            };
             return TypescriptEslintAt::Offset(end - line_break + shift);
         }
         Some(1267) => Find::Initializer,
@@ -181,6 +181,25 @@ pub(crate) fn typescript_eslint_at(
         // It checks a tag in an optional chain, not a template right after `?.`.
         None if matches!(find, Find::OptionalTag) => TypescriptEslintAt::Through,
         None => TypescriptEslintAt::Label,
+    }
+}
+
+/// The length of the line break that ends the string oxc read as `read`, which its label holds;
+/// none where a `\` escapes it and the string goes on.
+fn ending_line_break(read: &str) -> u32 {
+    let Some(last) = read.chars().next_back().filter(|&c| is_line_terminator(c)) else {
+        return 0;
+    };
+    let before = &read[..read.len() - last.len_utf8()];
+    let before = match last {
+        '\n' => before.strip_suffix('\r').unwrap_or(before),
+        _ => before,
+    };
+    let escapes = before.bytes().rev().take_while(|&b| b == b'\\').count();
+    if escapes % 2 == 1 {
+        0
+    } else {
+        last.len_utf8() as u32
     }
 }
 
