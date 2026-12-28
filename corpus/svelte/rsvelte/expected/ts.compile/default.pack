@@ -450,6 +450,20 @@ var O;
 })(O || (O = {}));
 export const y = N.b;
 
+=== 158 pattern/module-abstract-member-body.svelte.ts	js
+export class Shape {
+    get area() {
+        return 0;
+    }
+    #id() {
+        return "";
+    }
+}
+export class Point {
+    constructor({ x, y }) {
+    }
+}
+
 === 119 pattern/module-class-modifier-orders.svelte.ts	js
 export class Counter {
     start = 1;

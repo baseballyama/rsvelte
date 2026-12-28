@@ -611,6 +611,7 @@ svelte/rsvelte/pattern/css/a-markup-comment-opener-in-a-selector-list.svelte	une
 svelte/rsvelte/pattern/css/a-markup-comment-right-after-a-rule.svelte	mismatch
 svelte/rsvelte/pattern/css/a-rule-between-markup-comment-tokens.svelte	mismatch
 svelte/rsvelte/pattern/css/lone-markup-comment-tokens.svelte	mismatch
+svelte/rsvelte/pattern/generic-method-declare.svelte	mismatch
 svelte/rsvelte/pattern/issues/3194-strict-assign-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-bind-eval.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3194-strict-delete-local.svelte	js-equivalent
@@ -623,6 +624,7 @@ svelte/rsvelte/pattern/issues/3201-template-strict-proto.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte	js-equivalent
 svelte/rsvelte/pattern/issues/3220-assign-rvalue-member.svelte	js-equivalent
 svelte/rsvelte/pattern/javascript-accessor-optional-field.svelte	js-equivalent
+svelte/rsvelte/pattern/module-abstract-member-body.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-declare-function-body-semicolon.svelte.ts	refused
 svelte/rsvelte/pattern/module-legacy-octal-escape-in-a-script.svelte.ts	mismatch
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused

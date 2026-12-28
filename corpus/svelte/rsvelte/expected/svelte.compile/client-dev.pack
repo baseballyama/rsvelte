@@ -120610,6 +120610,37 @@ export default function Event_directive_named_class($$anchor, $$props) {
 	}
 ]
 
+=== 781 pattern/generic-method-declare.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Generic_method_declare[$.FILENAME] = 'pattern/generic-method-declare.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), Generic_method_declare[$.FILENAME], [[10, 0]]);
+
+export default function Generic_method_declare($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Generic_method_declare);
+
+	class Box {
+		map(f) {
+			return f(1);
+		}
+	}
+
+	const value = new Box().map((x) => x + 1);
+	var $$exports = { ...$.legacy_api() };
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, value));
+	root.hydrate_assign_locations(p);
+	$.append($$anchor, p);
+
+	return $.pop($$exports);
+}
 === 922 pattern/global-focused-bindings.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
