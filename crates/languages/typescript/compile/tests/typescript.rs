@@ -332,6 +332,11 @@ fn the_erasure_refuses_what_a_default_export_holds_as_it_refuses_it_elsewhere() 
             Feature::ParameterProperty,
             "private r: number",
         ),
+        (
+            "namespace N { export default class C { constructor(public r: number) {} } }",
+            Feature::ParameterProperty,
+            "public r: number",
+        ),
     ] {
         assert_eq!(
             erasure_feature(typescript),
