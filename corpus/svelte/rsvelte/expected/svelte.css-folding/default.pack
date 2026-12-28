@@ -5767,10 +5767,14 @@
 []
 === 2 pattern/nested-derived-shadows-prop.svelte	folding.json
 []
+=== 688 pattern/nested-rules-of-an-element-outside-the-component.svelte	folding.json
+[{"startLine":7,"endLine":47},{"startLine":8,"endLine":9},{"startLine":11,"endLine":12},{"startLine":14,"endLine":15},{"startLine":17,"endLine":18},{"startLine":20,"endLine":21},{"startLine":23,"endLine":24},{"startLine":26,"endLine":27},{"startLine":29,"endLine":30},{"startLine":32,"endLine":33},{"startLine":35,"endLine":36},{"startLine":38,"endLine":41},{"startLine":39,"endLine":40},{"startLine":43,"endLine":46},{"startLine":44,"endLine":45},{"startLine":50,"endLine":56},{"startLine":51,"endLine":52},{"startLine":54,"endLine":55},{"startLine":58,"endLine":61},{"startLine":59,"endLine":60},{"startLine":63,"endLine":69},{"startLine":64,"endLine":65},{"startLine":67,"endLine":68}]
 === 2 pattern/optional-chain-type-boundary.svelte	folding.json
 []
 === 2 pattern/reactive-new-callee.svelte	folding.json
 []
+=== 180 pattern/rules-of-an-element-around-a-snippet.svelte	folding.json
+[{"startLine":9,"endLine":10},{"startLine":12,"endLine":18},{"startLine":13,"endLine":14},{"startLine":16,"endLine":17},{"startLine":20,"endLine":21},{"startLine":23,"endLine":24}]
 === 2 pattern/script-directive-escapes.svelte	folding.json
 []
 === 2 pattern/script-top-level-return-ts.svelte	folding.json

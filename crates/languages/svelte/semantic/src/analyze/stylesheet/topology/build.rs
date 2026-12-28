@@ -55,7 +55,6 @@ impl Topology<'_> {
     fn relate(&mut self, child: CompilerNodeIdentifier, parent: CompilerNodeIdentifier) {
         self.parents.add(child, parent);
         self.children.add(parent, child);
-        self.links[child].parent.get_or_insert(parent);
         self.links[parent].first.get_or_insert(child);
     }
 
@@ -72,7 +71,6 @@ impl Topology<'_> {
             for &child in &self.roots[&snippet.node] {
                 self.parents.add(child, parent);
                 self.children.add(parent, child);
-                self.links[child].parent.get_or_insert(parent);
                 self.links[parent].first.get_or_insert(child);
             }
         }

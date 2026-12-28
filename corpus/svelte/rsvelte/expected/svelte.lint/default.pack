@@ -31050,6 +31050,35 @@ Rule: "svelte/consistent-selector-style"
 16:1 16:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 18:1 18:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 2875 pattern/nested-rules-of-an-element-outside-the-component.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:7 9:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+12:7 12:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+15:7 15:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+18:13 18:15 svelte/consistent-selector-style "Selector should select by element type instead of class"
+18:18 18:20 svelte/consistent-selector-style "Selector should select by element type instead of class"
+21:12 21:14 svelte/consistent-selector-style "Selector should select by element type instead of class"
+24:13 24:20 svelte/consistent-selector-style "Selector should select by element type instead of class"
+24:13 24:20 svelte/valid-compile "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+24:24 24:26 svelte/consistent-selector-style "Selector should select by element type instead of class"
+27:26 27:28 svelte/consistent-selector-style "Selector should select by element type instead of class"
+30:9 30:11 svelte/consistent-selector-style "Selector should select by element type instead of class"
+33:23 33:25 svelte/consistent-selector-style "Selector should select by element type instead of class"
+36:7 36:14 svelte/consistent-selector-style "Selector should select by element type instead of class"
+40:8 40:10 svelte/consistent-selector-style "Selector should select by element type instead of class"
+45:8 45:10 svelte/consistent-selector-style "Selector should select by element type instead of class"
+51:2 51:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+51:2 51:9 svelte/valid-compile "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+52:7 52:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+55:5 55:7 svelte/consistent-selector-style "Selector should select by element type instead of class"
+60:7 60:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+64:2 64:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+64:2 64:9 svelte/valid-compile "Unused CSS selector \".absent\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+65:3 65:9 svelte/valid-compile "Unused CSS selector \"& > .x\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+65:7 65:9 svelte/consistent-selector-style "Selector should select by element type instead of class"
+68:3 68:23 svelte/valid-compile "Unused CSS selector \":global(.theme) + .x\"\nhttps://svelte.dev/e/css_unused_selector(css_unused_selector)"
+68:21 68:23 svelte/consistent-selector-style "Selector should select by element type instead of class"
+
 === 745 pattern/optional-chain-type-boundary.svelte	lint.txt
 1:1 12:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -31073,6 +31102,13 @@ Rule: "svelte/consistent-selector-style"
 10:21 10:30 svelte/valid-compile "This reference only captures the initial value of `materials`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally(state_referenced_locally)"
 
 === 0 pattern/return-jsdoc-cast.svelte.js	lint.txt
+
+=== 471 pattern/rules-of-an-element-around-a-snippet.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+17:7 17:9 svelte/consistent-selector-style "Selector should select by ID instead of class"
+21:17 21:23 svelte/consistent-selector-style "Selector should select by element type instead of class"
+21:26 21:28 svelte/consistent-selector-style "Selector should select by ID instead of class"
+24:17 24:22 svelte/consistent-selector-style "Selector should select by element type instead of class"
 
 === 860 pattern/script-directive-escapes.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

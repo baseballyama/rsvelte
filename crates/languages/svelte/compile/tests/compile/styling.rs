@@ -385,7 +385,7 @@ fn external_nested_rules_and_where_specificity_match_the_oracle() {
         (
             "<div/>",
             ":global(.external){&.missing{color:red}}",
-            "/* (empty) :global(.external){&.missing{color:red}}*/",
+            ".external{&.missing{color:red}}",
         ),
         (
             "<div class=a/>",

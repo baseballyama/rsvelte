@@ -11938,10 +11938,16 @@
 === 3 pattern/nested-derived-shadows-prop.svelte	json
 []
 
+=== 3 pattern/nested-rules-of-an-element-outside-the-component.svelte	json
+[]
+
 === 3 pattern/optional-chain-type-boundary.svelte	json
 []
 
 === 3 pattern/reactive-new-callee.svelte	json
+[]
+
+=== 3 pattern/rules-of-an-element-around-a-snippet.svelte	json
 []
 
 === 3 pattern/script-directive-escapes.svelte	json

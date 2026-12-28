@@ -7,6 +7,7 @@
 
 use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
+use rsvelte_svelte_compile::Development;
 
 use crate::{check, command, compiler, format, lint};
 
@@ -14,13 +15,34 @@ use crate::{check, command, compiler, format, lint};
 #[napi]
 pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 
-/// Compiles a component.
+/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`. The options come one
+/// by one, because each property of an object costs a call into the JavaScript engine.
 ///
 /// # Errors
 /// An option value this compiler does not take.
 #[napi]
-pub fn compile(source: String, options: compiler::Options) -> napi::Result<compiler::Outcome> {
-    compiler::compile(&source, options).map_err(napi::Error::from_reason)
+pub fn compile(
+    source: String,
+    filename: Option<String>,
+    generate: Option<String>,
+    dev: Option<bool>,
+    hmr: Option<bool>,
+    preserve_whitespace: Option<bool>,
+    stylesheet: Option<String>,
+) -> napi::Result<Vec<String>> {
+    let development = Development {
+        dev: dev.unwrap_or(false),
+        hmr: hmr.unwrap_or(false),
+    };
+    compiler::compile(
+        &source,
+        filename,
+        generate.as_deref(),
+        development,
+        preserve_whitespace.unwrap_or(false),
+        stylesheet.as_deref(),
+    )
+    .map_err(napi::Error::from_reason)
 }
 
 /// Compiles a `.svelte.js` module.
@@ -30,9 +52,12 @@ pub fn compile(source: String, options: compiler::Options) -> napi::Result<compi
 #[napi]
 pub fn compile_module(
     source: String,
-    options: compiler::Options,
-) -> napi::Result<compiler::Outcome> {
-    compiler::compile_module(&source, options).map_err(napi::Error::from_reason)
+    filename: Option<String>,
+    generate: Option<String>,
+    dev: Option<bool>,
+) -> napi::Result<Vec<String>> {
+    compiler::compile_module(&source, filename, generate.as_deref(), dev.unwrap_or(false))
+        .map_err(napi::Error::from_reason)
 }
 
 /// Parses a component into its modern AST, with the loose parser for an editor when `loose`, for
