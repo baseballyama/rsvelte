@@ -1,12 +1,13 @@
 use oxc_ast::AstKind;
-use oxc_semantic::SymbolId;
+use oxc_semantic::{ReferenceId, SymbolId};
+use oxc_syntax::scope::ScopeFlags;
 use oxc_syntax::symbol::SymbolFlags;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Children, CompilerNodeIdentifier, CompilerSyntaxTree, NodeKind,
 };
 use rsvelte_svelte_semantic::resolve::Resolution;
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::validation::{Unit, check_runes};
 use super::{Builder, Prepared, names, script};
@@ -98,23 +99,33 @@ pub(super) fn prepare<'c, 'o>(
 /// The names the source declares or reads, which a generated name avoids.
 pub(super) fn names(res: &Resolution) -> names::Names<'_> {
     let scoping = res.scoping();
-    // Upstream erases types before it builds scopes, so a type's name is free.
-    let declared = scoping
-        .symbol_ids()
-        .filter(|&s| {
-            let flags = scoping.symbol_flags(s);
-            flags.intersects(SymbolFlags::Value | SymbolFlags::Import) && !declared_in_type(res, s)
-        })
-        .map(|s| scoping.symbol_name(s));
-    let referenced = scoping
-        .root_unresolved_references()
-        .iter()
-        .filter(|(_, references)| {
-            references
-                .iter()
-                .any(|&r| scoping.get_reference(r).flags().is_value())
-        })
-        .map(|(name, _)| name.as_str());
+    let reads_value = |references: &[ReferenceId]| {
+        (references.iter()).any(|&r| scoping.get_reference(r).flags().is_value())
+    };
+    let mut referenced: FxHashSet<&str> = (scoping.root_unresolved_references().iter())
+        .filter(|(_, references)| reads_value(references))
+        .map(|(name, _)| name.as_str())
+        .collect();
+    // A name is ambient only in a `declare` declaration or inside one, which oxc flags.
+    let any_ambient = (scoping.symbol_ids())
+        .any(|symbol| scoping.symbol_flags(symbol).contains(SymbolFlags::Ambient));
+    let mut declared = FxHashSet::default();
+    for symbol in scoping.symbol_ids() {
+        let flags = scoping.symbol_flags(symbol);
+        if !flags.intersects(SymbolFlags::Value | SymbolFlags::Import) {
+            continue;
+        }
+        let name = scoping.symbol_name(symbol);
+        if any_ambient && ambient(res, symbol) {
+            // With its ambient declaration erased, a name the code reads is a global to upstream.
+            if reads_value(scoping.get_resolved_reference_ids(symbol)) {
+                referenced.insert(name);
+            }
+        } else if !declared_in_type(res, symbol) {
+            // Upstream erases types before it builds scopes, so a type's name is free.
+            declared.insert(name);
+        }
+    }
     names::Names::new(declared, referenced)
 }
 
@@ -153,6 +164,40 @@ fn each_index_names(
         &mut out,
     );
     out
+}
+
+/// A name an ambient declaration declares, such as `declare class`, which erasing types removes
+/// with the declaration.
+fn ambient(res: &Resolution, symbol: SymbolId) -> bool {
+    let scoping = res.scoping();
+    if scoping.symbol_flags(symbol).contains(SymbolFlags::Ambient) {
+        return true;
+    }
+    // A name declared without `declare` is ambient only inside an ambient enum or namespace,
+    // never in the top scope or a function's.
+    let scope = scoping.scope_flags(scoping.symbol_scope_id(symbol));
+    if scope.intersects(ScopeFlags::Top | ScopeFlags::Function) {
+        return false;
+    }
+    let nodes = res.semantic().nodes();
+    let declaration = scoping.symbol_declaration(symbol);
+    for kind in std::iter::once(nodes.kind(declaration)).chain(nodes.ancestor_kinds(declaration)) {
+        match kind {
+            AstKind::VariableDeclaration(it) if it.declare => return true,
+            AstKind::Class(it) if it.declare => return true,
+            AstKind::Function(it) if it.declare => return true,
+            AstKind::TSEnumDeclaration(it) if it.declare => return true,
+            AstKind::TSNamespaceDeclaration(it) if it.declare => return true,
+            AstKind::TSGlobalDeclaration(_) => return true,
+            // An ambient declaration holds no body, so a name inside one is not in one.
+            AstKind::Function(_)
+            | AstKind::ArrowFunctionExpression(_)
+            | AstKind::StaticBlock(_)
+            | AstKind::Program(_) => return false,
+            _ => {}
+        }
+    }
+    false
 }
 
 /// A name a type declares, such as a function type's parameter, which erasing types removes.
