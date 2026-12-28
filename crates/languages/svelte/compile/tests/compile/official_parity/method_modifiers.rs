@@ -1,6 +1,8 @@
 //! A class method's `declare` or `readonly`: acorn-typescript rejects one only where a `(`
 //! follows the method's name, so not before its type parameters.
 
+use rsvelte_svelte_compile::CompileOptions;
+
 use super::outcomes::{Outcome, assert_component_outcomes};
 
 const DECLARE: &str = "Class methods cannot have the 'declare' modifier.";
@@ -62,6 +64,8 @@ const ACCEPTED: &[&str] = &[
     "declare *m<T>() {}",
     "readonly get m<T>() { return 1; }",
     "override readonly m<T>() {}",
+    "static declare m<T>() {}",
+    "static readonly get m<T>() { return 1; }",
 ];
 
 /// Members svelte 5.63.0 rejects: after `async` the word is the method's name, `declare` is not
@@ -77,8 +81,22 @@ const REJECTED: &[&str] = &[
     "readonly set m<T>() {}",
 ];
 
+/// Members where a `static` ends its line, which acorn-typescript reads as a field named
+/// `static` before the method: svelte 5.63.0 compiles `static\ndeclare m<T>() {}` to
+/// `static; m() {}`. oxc reads the `static` as a modifier, so rsvelte refuses them rather than
+/// compile another class.
+const STATIC_FIELDS: &[&str] = &[
+    "static\ndeclare m<T>() {}",
+    "static\r\ndeclare m<T>() {}",
+    "static\nreadonly m<T>() {}",
+    "static\r\nreadonly m<T>() {}",
+    "declare static\nm<T>() {}",
+    "static\nreadonly get m<T>() { return 1; }",
+    "readonly static\nget m<T>() { return 1; }",
+];
+
 #[test]
-fn a_method_s_declare_or_readonly_is_a_modifier_only_before_async_star_get_or_set() {
+fn a_method_s_declare_or_readonly_is_a_modifier_only_where_acorn_typescript_reads_one() {
     let outcome = |member: &str, error: bool| {
         let source =
             format!("<script lang=\"ts\">class P {{}}\nclass C extends P {{ {member} }}</script>");
@@ -92,4 +110,15 @@ fn a_method_s_declare_or_readonly_is_a_modifier_only_before_async_star_get_or_se
         .map(|(source, expected)| (source.as_str(), *expected))
         .collect();
     assert_component_outcomes(&cases);
+}
+
+#[test]
+fn a_static_that_ends_its_line_is_refused_rather_than_read_as_a_modifier() {
+    for member in STATIC_FIELDS {
+        let source =
+            format!("<script lang=\"ts\">class P {{}}\nclass C extends P {{ {member} }}</script>");
+        let outcome = rsvelte_svelte_compile::compile(&source, &CompileOptions::default());
+        let code = outcome.err().map(|error| error.code.to_string());
+        assert_eq!(code.as_deref(), Some("js_parse_error"), "{source}");
+    }
 }

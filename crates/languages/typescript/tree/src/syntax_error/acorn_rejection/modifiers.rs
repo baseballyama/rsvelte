@@ -27,17 +27,25 @@ impl<'t> Heads<'t> {
         }
     }
 
-    /// Whether acorn-typescript reads the word at `at`, in a member head from `head`, as a
-    /// modifier: only before `async`, `*`, `get` or `set`, after which it is the member's name.
+    /// Whether acorn-typescript reads the word at `at`, in the head from `head` of a method with
+    /// type parameters, as a modifier: only before `async`, `*`, `get` or `set`, after which it
+    /// is the method's name, and only where no `static` in the head ends its line, since acorn
+    /// then reads that `static` as a field.
     pub(super) fn modifier_at(&self, head: u32, at: u32) -> bool {
-        let first = self.tokens.partition_point(|token| token.start() < head);
-        let last = self.tokens.partition_point(|token| token.start() < at);
-        !self.tokens[first..last].iter().any(|token| {
+        let tokens = &self.tokens[self.tokens.partition_point(|token| token.start() < head)..];
+        let at = tokens.partition_point(|token| token.start() < at);
+        // The `<` that opens the type parameters ends the head and the name.
+        let Some(end) = (tokens[at..].iter()).position(|token| token.kind() == Kind::LAngle) else {
+            return false;
+        };
+        let named = |token: &Token| {
             matches!(
                 token.kind(),
                 Kind::Async | Kind::Star | Kind::Get | Kind::Set
             )
-        })
+        };
+        let ends_line = |pair: &[Token]| pair[0].kind() == Kind::Static && pair[1].is_on_new_line();
+        !tokens[..at].iter().any(named) && !tokens[..=at + end].windows(2).any(ends_line)
     }
 
     /// The kind of the token that starts at `at`.
