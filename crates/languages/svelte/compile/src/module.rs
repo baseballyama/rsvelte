@@ -82,7 +82,7 @@ pub(crate) fn read(document: &Document, source_type: SourceType) -> Result<Read,
             if source_type.is_typescript() {
                 erase::erase(allocator, program, record)
             } else {
-                Vec::new()
+                rsvelte_typescript_tree::Erased::default()
             }
         },
     )?;

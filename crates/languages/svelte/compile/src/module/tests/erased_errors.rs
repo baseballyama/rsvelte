@@ -81,6 +81,19 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace N.M { declare class C { x = 1 } }",
         "namespace N { namespace M { declare class C { x = 1 } } }",
         "namespace N { declare class C { x = 1 } export const a = 1; }",
+        // svelte 5.63.0 compiles each, as the emit drops the ambient declaration that holds the
+        // error.
+        "namespace N { declare class C { x = await f(); } }",
+        "namespace N { export declare class C { x = await f(); } export const k = 1; }",
+        "namespace N { declare function f() { return await 1; } export const k = 1; }",
+        "namespace N { declare class C { #a; #a; } }",
+        "namespace N { declare class C { m() { let a; let a; } } export const k = 1; }",
+        "namespace N { declare class C { constructor() { super(); } } export const k = 1; }",
+        "namespace N { declare let a; let a = 1; }",
+        "namespace N { declare class C {} class C {} export const k = 1; }",
+        "namespace N { declare module D { export let a; export let a; } }",
+        "namespace N { declare namespace M { let arguments; } export const k = 1; }",
+        "namespace N { export namespace M { declare class C { #a; #a; } export const q = 1; } }",
         // svelte 5.63.0 compiles each, as the emit merges the namespace into what came before.
         "class C {} namespace C { export const a = 1; }",
         "function f() {} namespace f { export const a = 1; }",
@@ -202,6 +215,10 @@ fn a_lowered_namespace_reports_what_acorn_raises_in_its_emit() {
         ),
         (
             "namespace N { namespace M { const a = await 1; } }",
+            "Cannot use keyword 'await' outside an async function",
+        ),
+        (
+            "namespace N { declare class C { x = await f(); } const z = await 1; }",
             "Cannot use keyword 'await' outside an async function",
         ),
         (

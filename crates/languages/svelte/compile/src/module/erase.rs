@@ -1,21 +1,21 @@
 use oxc_allocator::Allocator;
 use oxc_ast::ast::Program;
 use oxc_ast_visit::VisitMut;
-use oxc_span::Span;
 use rsvelte_typescript_compile::original_text::OriginalText;
 use rsvelte_typescript_compile::parentheses::AroundAssertions;
 use rsvelte_typescript_compile::prologue::{is_external_module, keep_module};
 use rsvelte_typescript_compile::strip::{ErasedComments, ModuleErasure};
+use rsvelte_typescript_tree::Erased;
 
 /// Removes from a `.svelte.ts` module what TypeScript's emit, which upstream reads instead of the
 /// module, does not keep, and writes its numbers and optional chains as that emit does, which is
-/// what the module's checks then read. When `record` is true, it returns the spans of what the
-/// emit removes. The lowered module is emitted later.
+/// what the module's checks then read. It returns what the emit removes that stays in the tree for
+/// the lowering, and, when `record` is true, what it took out. The lowered module is emitted later.
 pub(super) fn erase<'a>(
     allocator: &'a Allocator,
     program: &mut Program<'a>,
     record: bool,
-) -> Vec<Span> {
+) -> Erased {
     let module = is_external_module(program);
     let erased = ErasedComments::new(program);
     let kept: Vec<_> = erased.kept(program).map(|comment| comment.span).collect();
