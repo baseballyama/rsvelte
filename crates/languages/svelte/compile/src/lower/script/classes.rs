@@ -205,11 +205,9 @@ impl<'o> ScriptRewrite<'_, 'o> {
                 self.visit_expression(argument);
             }
         }
-        // A field's initializer may name what is declared after the class.
         let storage = RuneStorage {
             proxy,
             signal: true,
-            keeps: false,
         };
         Some(rune_value(
             self,

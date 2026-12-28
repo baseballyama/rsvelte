@@ -4233,6 +4233,8 @@
 []
 === 2 pattern/deferred-interface-body-error.svelte	symbols.json
 []
+=== 2 pattern/derived-of-a-call-keeps-its-callback.svelte	symbols.json
+[]
 === 2 pattern/destructure-iife-comment-cursor.svelte	symbols.json
 []
 === 2 pattern/each-comment-without-as.svelte	symbols.json

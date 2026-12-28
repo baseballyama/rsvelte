@@ -88459,6 +88459,67 @@ export default function Ts_deep($$anchor, $$props) {
 	}
 }
 
+=== 1855 pattern/derived-of-a-call-keeps-its-callback.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+import fallback, { read } from './read.js';
+import * as namespace from './read.js';
+
+var root = $.from_html(`<p> </p> <p> </p>`, 1);
+
+export default function Derived_of_a_call_keeps_its_callback($$anchor, $$props) {
+	$.push($$props, true);
+
+	let make = $.prop($$props, 'make', 3, () => ({ first: 1, rest: [2] }));
+	const local = () => 1;
+
+	function declared() {
+		return { first: 1 };
+	}
+
+	const imported = $.derived(() => read());
+	const defaulted = $.derived(() => fallback());
+	const member = $.derived(() => namespace.read());
+	const global = $.derived(() => structuredClone());
+	const constant = $.derived(() => local());
+	const property = $.derived(() => $$props.load());
+	const deep = $.derived(() => $.proxy(read()));
+	const by = $.derived(read);
+
+	const $$d = $.derived(() => declared()),
+		first = $.derived(() => $.get($$d).first);
+
+	const $$d_1 = $.derived(() => make()()),
+		$$array = $.derived(() => $.to_array($.get($$d_1).rest, 1)),
+		second = $.derived(() => $.get($$array)[0]);
+
+	const again = $.derived(() => $.get(imported));
+
+	function nested() {
+		const inner = $.derived(() => read());
+
+		return () => $.get(inner);
+	}
+
+	const inner = nested();
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text, `${$.get(imported) ?? ''}${$.get(defaulted) ?? ''}${$.get(member) ?? ''}${$.get(global) ?? ''}${$.get(constant) ?? ''}${$.get(property) ?? ''}${$.get(deep) ?? ''}${$.get(by) ?? ''}`);
+			$.set_text(text_1, `${$.get(first) ?? ''}${$.get(second) ?? ''}${$.get(again) ?? ''}${$0 ?? ''}`);
+		},
+		[() => inner()]
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
 === 790 pattern/destructure-iife-comment-cursor.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

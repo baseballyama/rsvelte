@@ -36892,6 +36892,52 @@ export interface Config {
   src: string;
 }
 
+=== 896 pattern/derived-of-a-call-keeps-its-callback.svelte	svelte	runes	runes
+<script>
+	import fallback, { read } from './read.js';
+	import * as namespace from './read.js';
+
+	let { load, make = () => ({ first: 1, rest: [2] }) } = $props();
+	const local = () => 1;
+	function declared() {
+		return { first: 1 };
+	}
+
+	const imported = $derived(read());
+	const defaulted = $derived(fallback());
+	const member = $derived(namespace.read());
+	const global = $derived(structuredClone());
+	const constant = $derived(local());
+	const property = $derived(load());
+	const deep = $derived.deep(read());
+	const by = $derived.by(read);
+	const { first } = $derived(declared());
+	const { rest: [second] } = $derived(make());
+	const again = $derived(imported);
+
+	function nested() {
+		const inner = $derived(read());
+		return () => inner;
+	}
+	const inner = nested();
+</script>
+
+<p>{imported}{defaulted}{member}{global}{constant}{property}{deep}{by}</p>
+<p>{first}{second}{again}{inner()}</p>
+
+=== 237 pattern/derived-of-a-call-keeps-its-callback.svelte.js	svelte-module-js	runes	-
+import { read } from './read.js';
+
+const local = () => 1;
+export const imported = () => {
+	const value = $derived(read());
+	return () => value;
+};
+export function constant() {
+	const { first } = $derived(local());
+	return () => first;
+}
+
 === 370 pattern/destructure-iife-comment-cursor.svelte	svelte	runes	neutral
 <script>
 	import { writable } from 'svelte/store';

@@ -33,3 +33,30 @@ fn a_destructured_derived_outside_the_instance_top_level_is_split_as_upstream_sp
         }
     }
 }
+
+#[test]
+fn a_derived_of_a_call_reads_the_function_when_it_runs() {
+    for declaration in [
+        "import { f } from './f.js';",
+        "import f from './f.js';",
+        "const f = () => 1;",
+        "function f() { return 1; }",
+        // A global.
+        "",
+    ] {
+        let component = format!(
+            "<script>{declaration} const v = $derived(f()); \
+             const {{ a }} = $derived(f()); \
+             function g() {{ const w = $derived(f()); return w; }} \
+             class C {{ x = $derived(f()); }}</script>"
+        );
+        for target in [Target::Client, Target::Server] {
+            let compiled = squashed(&component, target);
+            assert_eq!(
+                compiled.matches("$.derived(()=>f())").count(),
+                4,
+                "{component} on {target:?}: {compiled}"
+            );
+        }
+    }
+}

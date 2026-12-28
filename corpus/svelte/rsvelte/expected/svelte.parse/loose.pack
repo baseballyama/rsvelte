@@ -6735,6 +6735,9 @@ f2edf2d5641653c7a614e1ea246954e73e5bf9fae785cb8052577e91512464db
 	}
 }
 
+=== 65 pattern/derived-of-a-call-keeps-its-callback.svelte	ast.sha256
+83e8869323d9a99d4fd568f15faf8fcbce4b8387af2009ba8eeb706f2f62165c
+
 === 65 pattern/destructure-iife-comment-cursor.svelte	ast.sha256
 bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 

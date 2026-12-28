@@ -16,7 +16,7 @@ use crate::lower::component::{
     Callee, DefaultSlot, Entry, Prop, bind_this, callee, child_snippets, keyed_at, props,
     props_expression, push_accessors, push_binding, push_children,
 };
-use crate::lower::derived::{Created, callback};
+use crate::lower::derived::callback;
 use crate::lower::script::{Bound, Exempt, Held};
 use crate::render_plan::slot_name;
 
@@ -383,7 +383,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         memo.entries.into_iter().map(move |m| {
             let source =
                 (m.source).map(|s| self.javascript.get_expression(s).get_inner_expression());
-            let thunk = callback(b, self.res, source, m.value, Created::Template);
+            let thunk = callback(b, self.res, source, m.value);
             b.let_(&m.name, Some(b.runtime("derived", [thunk])))
         })
     }
