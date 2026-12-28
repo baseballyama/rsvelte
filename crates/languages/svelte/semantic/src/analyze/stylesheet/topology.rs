@@ -22,7 +22,6 @@ newtype_index!(
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Links {
-    pub parent: Option<CompilerNodeIdentifier>,
     pub first: Option<CompilerNodeIdentifier>,
     flow: Option<FlowIdentifier>,
 }
@@ -288,6 +287,6 @@ fn rendered<'e>(e: &'e Expression<'e>) -> Option<&'e Expression<'e>> {
     }
 }
 
-const _: () = assert!(size_of::<Links>() == 12, "Links must stay 12 bytes");
+const _: () = assert!(size_of::<Links>() == 8, "Links must stay 8 bytes");
 const _: () = assert!(size_of::<Flow>() == 16, "Flow must stay 16 bytes");
 const _: () = assert!(size_of::<Edge>() == 8, "Edge must stay 8 bytes");

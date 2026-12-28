@@ -1,7 +1,7 @@
 use std::cell::{OnceCell, RefCell};
 
 use rsvelte_kernel::index::IndexVector;
-use rsvelte_stylesheet_semantic::matcher::{self, Match};
+use rsvelte_stylesheet_semantic::matcher;
 use rsvelte_stylesheet_syntax::syntax_tree::{Rule, RuleIdentifier};
 use rustc_hash::FxHashMap;
 
@@ -33,12 +33,7 @@ pub(super) fn analyze(
     };
     analysis.stylesheet_used = vec![false; sheet.selector_count as usize];
     analysis.stylesheet_scoped = vec![false; sheet.relative_count as usize];
-    external::mark_external(
-        input.source_text,
-        &sheet.rules,
-        false,
-        &mut analysis.stylesheet_used,
-    );
+    let outside = external::mark_external(input.source_text, sheet, &mut analysis.stylesheet_used);
     let in_global_blocks = external::in_global_blocks(
         input.source_text,
         &sheet.rules,
@@ -53,6 +48,7 @@ pub(super) fn analyze(
         topology: OnceCell::new(),
         attributes: OnceCell::new(),
         rules: OnceCell::new(),
+        outside,
     };
     let nesting = RefCell::new(FxHashMap::default());
     let candidates = Candidates::new(input.compiler_syntax_tree, input.source_text, sheet);
@@ -101,6 +97,8 @@ struct Facts<'a> {
     topology: OnceCell<Topology<'a>>,
     attributes: OnceCell<AttributeFacts<'a>>,
     rules: OnceCell<IndexVector<RuleIdentifier, Option<&'a Rule>>>,
+    /// Per parent rule: whether one of its selectors can select an element outside the component.
+    outside: IndexVector<RuleIdentifier, bool>,
 }
 
 impl<'a> Facts<'a> {
@@ -134,7 +132,7 @@ struct El<'a> {
     source_text: &'a str,
     identifier: CompilerNodeIdentifier,
     facts: &'a Facts<'a>,
-    nesting: &'a RefCell<FxHashMap<(RuleIdentifier, CompilerNodeIdentifier), Match>>,
+    nesting: &'a RefCell<FxHashMap<(RuleIdentifier, CompilerNodeIdentifier), bool>>,
 }
 
 const fn is_dom(element: &compiler_syntax_tree::Element) -> bool {
