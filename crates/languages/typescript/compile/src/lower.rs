@@ -19,7 +19,7 @@ use oxc_semantic::{Scoping, SemanticBuilder};
 use oxc_span::{SPAN, Span};
 use oxc_syntax::node::NodeId;
 use oxc_syntax::scope::{ScopeFlags, ScopeId};
-use oxc_syntax::symbol::SymbolFlags;
+use oxc_syntax::symbol::{SymbolFlags, SymbolId};
 use rustc_hash::FxHashSet;
 
 use crate::build::Builder;
@@ -56,6 +56,7 @@ pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) -> Option<
         bodies: Vec::new(),
         top_level: false,
         kind: VariableDeclarationKind::Var,
+        bound: Vec::new(),
     };
     lowering.visit_program(program);
     let Lowering {
@@ -100,6 +101,9 @@ struct Lowering<'a> {
     top_level: bool,
     /// What the statement list being lowered declares an enum or a namespace with.
     kind: VariableDeclarationKind,
+    /// The names an exported declaration has bound so far, with where each binding ends: a read
+    /// after it reads the binding, as the namespace's property is assigned only later.
+    bound: Vec<(SymbolId, u32)>,
 }
 
 impl<'a> Lowering<'a> {
@@ -350,6 +354,10 @@ impl<'a> Lowering<'a> {
         }
         let symbol =
             (id.reference_id.get()).and_then(|r| self.scoping.get_reference(r).symbol_id());
+        let bound = |&(name, end): &(SymbolId, u32)| Some(name) == symbol && end <= id.span.start;
+        if self.bound.iter().any(bound) {
+            return None;
+        }
         for container in self.containers.iter().rev() {
             if let Some(symbol) = symbol {
                 let declared_in = self.scoping.symbol_scope_id(symbol);

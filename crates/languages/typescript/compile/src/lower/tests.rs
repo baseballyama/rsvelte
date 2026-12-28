@@ -479,3 +479,26 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
         ),
     ]);
 }
+
+/// TypeScript assigns each exported name as it reads it, so a default after a name reads its value;
+/// a name bound later is still unassigned, as in TypeScript's emit.
+#[test]
+fn an_exported_pattern_reads_a_name_bound_before_it_in_the_declaration() {
+    assert_emits(&[
+        (
+            "namespace N { export const [a, b = a] = [1]; }",
+            "\"use strict\"; var N; (function (N) { const { 0: a, 1: b = a } = [1]; N.a = a, \
+                N.b = b; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const a = 1, [b = a] = o; }",
+            "\"use strict\"; var N; (function (N) { N.a = 1; const { 0: b = N.a } = o; N.b = b; \
+                })(N || (N = {}));",
+        ),
+        (
+            "namespace N { export const { x = y, y } = o; }",
+            "\"use strict\"; var N; (function (N) { const { x = N.y, y } = o; N.x = x, N.y = y; \
+                })(N || (N = {}));",
+        ),
+    ]);
+}

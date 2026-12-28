@@ -4,7 +4,7 @@
 use oxc_allocator::{ArenaBox, ArenaVec, TakeIn};
 use oxc_ast::ast::{
     Declaration, Expression, FunctionBody, Statement, TSModuleReference, TSNamespaceDeclaration,
-    TSNamespaceDeclarationBody, TSTypeName, VariableDeclarationKind,
+    TSNamespaceDeclarationBody, TSTypeName, VariableDeclarationKind, VariableDeclarator,
 };
 use oxc_ast_visit::VisitMut;
 use oxc_span::Span;
@@ -71,6 +71,9 @@ impl<'a> Lowering<'a> {
                 // A destructured name keeps its own binding, read once into the object.
                 let mut assignments = Vec::new();
                 let mut kept = Vec::new();
+                // Whether `assignments` holds a plain declarator's, which a pattern after it
+                // may read through the object.
+                let mut plain = false;
                 for mut declarator in variables.declarations.take_in(&self.b) {
                     let Some(mut init) = declarator.init.take() else {
                         continue;
@@ -79,40 +82,40 @@ impl<'a> Lowering<'a> {
                     if let Some(name) = declarator.id.get_binding_identifier() {
                         let target = self.b.member(self.b.id(parameter), &name.name);
                         assignments.push(self.b.assign_member(target, init));
+                        plain = true;
+                        continue;
+                    }
+                    if std::mem::take(&mut plain) {
+                        let at = (variables.span, span, variables.kind);
+                        self.flush_export(at, &mut kept, &mut assignments, out);
+                    }
+                    let bound = declarator.id.get_binding_identifiers();
+                    self.bound.extend(
+                        bound
+                            .iter()
+                            .filter_map(|id| Some((id.symbol_id.get()?, id.span.end))),
+                    );
+                    // Its defaults and computed keys read what the namespace exports too.
+                    self.visit_binding_pattern(&mut declarator.id);
+                    for name in declarator.id.get_binding_identifiers() {
+                        let target = self.b.member(self.b.id(parameter), &name.name);
+                        let value = self.b.id(&name.name);
+                        assignments.push(self.b.assign_member(target, value));
+                    }
+                    declarator.type_annotation = None;
+                    if indexed::holds_array(&declarator.id)
+                        && indexed::reads_in_order(&declarator.id)
+                    {
+                        let id = declarator.id.take_in(&self.b);
+                        self.indexed_declarators(id, init, &mut kept);
                     } else {
-                        // Its defaults and computed keys read what the namespace exports too.
-                        self.visit_binding_pattern(&mut declarator.id);
-                        for name in declarator.id.get_binding_identifiers() {
-                            let target = self.b.member(self.b.id(parameter), &name.name);
-                            let value = self.b.id(&name.name);
-                            assignments.push(self.b.assign_member(target, value));
-                        }
-                        declarator.type_annotation = None;
-                        if indexed::holds_array(&declarator.id)
-                            && indexed::reads_in_order(&declarator.id)
-                        {
-                            let id = declarator.id.take_in(&self.b);
-                            self.indexed_declarators(id, init, &mut kept);
-                        } else {
-                            declarator.init = Some(init);
-                            kept.push(declarator);
-                        }
+                        declarator.init = Some(init);
+                        kept.push(declarator);
                     }
                 }
-                if !kept.is_empty() {
-                    variables.declarations = self.b.vec(kept);
-                    out.push(Statement::VariableDeclaration(variables));
-                }
-                if !assignments.is_empty() {
-                    // At the declaration's span, so its comments print before it as TypeScript's
-                    // `setTextRange` keeps them.
-                    let assignments = self.b.comma_list(assignments);
-                    out.push(Statement::new_expression_statement(
-                        span,
-                        assignments,
-                        &self.b,
-                    ));
-                }
+                self.bound.clear();
+                let at = (variables.span, span, variables.kind);
+                self.flush_export(at, &mut kept, &mut assignments, out);
             }
             Declaration::FunctionDeclaration(mut function)
                 if !function.declare && function.body.is_some() =>
@@ -145,6 +148,33 @@ impl<'a> Lowering<'a> {
             }
             // Types, ambient declarations, and namespaces TypeScript does not emit.
             _ => {}
+        }
+    }
+
+    /// Declares `kept` as the declaration at `declared` does, then assigns `assignments` at the
+    /// export's span.
+    fn flush_export(
+        &self,
+        (declared, span, kind): (Span, Span, VariableDeclarationKind),
+        kept: &mut Vec<VariableDeclarator<'a>>,
+        assignments: &mut Vec<Expression<'a>>,
+        out: &mut ArenaVec<'a, Statement<'a>>,
+    ) {
+        if !kept.is_empty() {
+            let declarators = self.b.vec(kept.drain(..));
+            let declaration =
+                Declaration::new_variable_declaration(declared, kind, declarators, false, &self.b);
+            out.push(Statement::from(declaration));
+        }
+        if !assignments.is_empty() {
+            // At the declaration's span, so its comments print before it as TypeScript's
+            // `setTextRange` keeps them.
+            let assignments = self.b.comma_list(std::mem::take(assignments));
+            out.push(Statement::new_expression_statement(
+                span,
+                assignments,
+                &self.b,
+            ));
         }
     }
 
