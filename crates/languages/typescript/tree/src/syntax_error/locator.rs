@@ -129,6 +129,8 @@ pub(super) enum Find {
     /// Where acorn reads the name the label is: the innermost function, class static block or
     /// class field initializer around it.
     Home,
+    /// The class declaration the label is, which TypeScript's emit keeps as JavaScript.
+    KeptClass,
     /// The heads of every class member with a name and every parameter; it needs no label.
     Heads,
     /// The type around the label that acorn-typescript reads without checking its names: an
@@ -386,6 +388,9 @@ impl Locator {
             (Find::OptionalTag, AstKind::TaggedTemplateExpression(it))
                 if it.quasi.span == self.label && optional_chain(&it.tag) =>
             {
+                it.span.start
+            }
+            (Find::KeptClass, AstKind::Class(it)) if it.span == self.label && !it.declare => {
                 it.span.start
             }
             (Find::Initializer, AstKind::PropertyDefinition(it)) if it.key.span() == self.label => {

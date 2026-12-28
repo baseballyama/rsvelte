@@ -30,6 +30,7 @@ mod radix_numbers;
 mod redeclarations;
 mod runes;
 mod signatures;
+mod single_statements;
 mod strict_names;
 mod transitions;
 
