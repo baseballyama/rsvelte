@@ -280,3 +280,12 @@ fn an_each_fallback_with_nothing_to_render_is_left_out() {
         .code;
     assert!(code.contains("}, ($$anchor) => {"), "{code}");
 }
+
+#[test]
+fn an_accessor_property_with_a_definite_assignment_assertion_is_an_unsupported_feature() {
+    let source = "<script lang=\"ts\">class C { static accessor z!: number; }</script>";
+    let error =
+        rsvelte_svelte_compile::compile(source, &rsvelte_svelte_compile::CompileOptions::default())
+            .expect_err("refuses an accessor");
+    assert_eq!(error.code, "typescript_invalid_feature", "{error:?}");
+}

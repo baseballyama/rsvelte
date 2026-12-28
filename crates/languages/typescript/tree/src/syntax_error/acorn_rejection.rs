@@ -118,6 +118,8 @@ fn acorn_accepts(
             locate(start, end, Find::BlockPattern, visit),
             Some((_, AstType::FormalParameter))
         ),
+        // acorn-typescript reads `!` on an accessor property as on a field.
+        "1255" => locate(start, end, Find::DefiniteAccessor, visit).is_some(),
         // acorn-typescript reads a class accessor without a body as a signature.
         "1005" => locate(start, end, Find::BodilessAccessor, visit).is_some(),
         // acorn checks a parameter's name only where its function has a body; acorn-typescript

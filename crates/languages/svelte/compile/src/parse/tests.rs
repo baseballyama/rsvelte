@@ -87,3 +87,9 @@ fn parse_has_stack_for_deep_markup() {
     let thread = std::thread::Builder::new().stack_size(2 << 20).spawn(deep);
     thread.expect("a thread").join().expect("no panic");
 }
+
+#[test]
+fn an_accessor_property_with_a_definite_assignment_assertion_parses() {
+    let json = syntax_tree("<script lang=\"ts\">class C { static accessor z!: number; }</script>");
+    assert!(json.contains("\"definite\":true"), "{json}");
+}

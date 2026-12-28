@@ -122,6 +122,9 @@ pub(super) enum Find {
     /// The function declaration whose body is the label, which acorn-typescript reports an
     /// implementation in an ambient context at; it reads a method's body without a check.
     Implementation,
+    /// The class accessor property whose definite assignment assertion is the label, which
+    /// acorn-typescript reads as on a field.
+    DefiniteAccessor,
     /// The initializer of the class field or accessor whose key is the label.
     Initializer,
     /// The tagged template whose template is the label, when its tag is an optional chain.
@@ -399,6 +402,11 @@ impl Locator {
                 if it.key.span() == self.label
                     && it.kind.is_accessor()
                     && it.value.body.is_none() =>
+            {
+                it.span.start
+            }
+            (Find::DefiniteAccessor, AstKind::AccessorProperty(it))
+                if it.definite && it.span.contains_inclusive(self.label) =>
             {
                 it.span.start
             }
