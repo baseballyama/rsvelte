@@ -102,6 +102,9 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace O { class N {} namespace N { export const a = 1; } }",
         "namespace N { export const f = async () => await 1; }",
         "namespace N { export async function f() { await 1; } }",
+        // Only TypeScript's checker refuses a `global` block without `declare`.
+        "global { const a = 1; }",
+        "global { interface X {} }",
         "const a = await 1;\nnamespace N { export const b = 1; }",
         "namespace N { export async function f() { for await (const x of []) {} } }",
         "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
