@@ -27,6 +27,7 @@ use crate::build::Builder;
 mod census;
 mod enums;
 mod evaluate;
+mod globals;
 mod namespaces;
 #[cfg(test)]
 mod tests;
@@ -41,6 +42,7 @@ pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) -> Option<
     if !census::has_runtime_declaration(program) {
         return None;
     }
+    globals::Globals::new(allocator).visit_program(program);
     // The evaluation reads the declarations of what an initializer names.
     let semantic = (SemanticBuilder::new().with_build_nodes(true))
         .build(program)

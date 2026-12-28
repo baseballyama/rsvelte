@@ -3,8 +3,8 @@
 use oxc_ast::ast::{
     BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration,
     ExportDefaultDeclarationKind, Function, FunctionType, IdentifierName, IdentifierReference,
-    LabelIdentifier, Program, Statement, TSEnumDeclaration, TSImportEqualsDeclaration,
-    TSNamespaceDeclaration, TSNamespaceDeclarationBody,
+    LabelIdentifier, Program, Statement, TSEnumDeclaration, TSGlobalDeclaration,
+    TSImportEqualsDeclaration, TSNamespaceDeclaration, TSNamespaceDeclarationBody,
 };
 use oxc_ast_visit::{Visit, walk};
 use oxc_semantic::Scoping;
@@ -16,7 +16,8 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use super::evaluate::Evaluated;
 use crate::instantiation::Instantiation;
 
-/// Whether `program` declares an enum or a namespace outside an ambient context.
+/// Whether `program` declares an enum, a namespace or a `global` block outside an ambient
+/// context.
 pub(super) fn has_runtime_declaration(program: &Program<'_>) -> bool {
     let mut finder = Finder { found: false };
     finder.visit_program(program);
@@ -39,6 +40,10 @@ impl<'a> Visit<'a> for Finder {
     }
 
     fn visit_ts_namespace_declaration(&mut self, it: &TSNamespaceDeclaration<'a>) {
+        self.found |= !it.declare;
+    }
+
+    fn visit_ts_global_declaration(&mut self, it: &TSGlobalDeclaration<'a>) {
         self.found |= !it.declare;
     }
 }

@@ -112,9 +112,9 @@ pub(super) enum Find {
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
     /// The head, after its decorators, of the class method with type parameters whose modifier
-    /// is the label, a getter too where `getter`: acorn-typescript rejects a method's `declare`
-    /// or `readonly` only where a `(` follows its name.
-    GenericMethodModifier { getter: bool },
+    /// is the label, an accessor too where `accessor`: acorn-typescript rejects a method's
+    /// `declare` or `readonly` only where a `(` follows its name.
+    GenericMethodModifier { accessor: bool },
     /// The node that declares the label as a name acorn reads without checking it: a type
     /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
     /// a body.
@@ -402,8 +402,8 @@ impl Locator {
             {
                 it.span.start
             }
-            (Find::GenericMethodModifier { getter }, AstKind::MethodDefinition(it))
-                if let Some(head) = generic_head(it, self.label, getter) =>
+            (Find::GenericMethodModifier { accessor }, AstKind::MethodDefinition(it))
+                if let Some(head) = generic_head(it, self.label, accessor) =>
             {
                 head
             }

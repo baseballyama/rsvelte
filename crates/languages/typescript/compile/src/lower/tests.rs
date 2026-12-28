@@ -518,3 +518,22 @@ fn an_exported_pattern_reads_a_name_through_the_namespace_as_it_is_assigned() {
         ),
     ]);
 }
+
+/// TypeScript's parser reads `global {}` without `declare`, and its emit lowers one with values as
+/// a namespace named `global`; only its checker refuses it.
+#[test]
+fn a_global_block_without_declare_lowers_as_a_namespace() {
+    assert_emits(&[
+        (
+            "global { export const a = 1; }",
+            "\"use strict\"; var global; (function (global) { global.a = 1; })(global || (global = \
+                {}));",
+        ),
+        (
+            "function f() { global { const a = 1; } }",
+            "\"use strict\"; function f() { let global; (function (global) { const a = 1; \
+                })(global || (global = {})); }",
+        ),
+        ("global { interface X {} }", "\"use strict\";"),
+    ]);
+}
