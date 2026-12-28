@@ -137,7 +137,7 @@ fn acorn_accepts(
             let second = (second.offset(), second.offset() + second.len());
             let locator = redeclared((start, end), second, visit);
             // The redeclarations of what the emit rewrites are left to acorn's scope.
-            if locator.rewritten && reader == TypeScriptReader::Erasing {
+            if locator.rewritten == Some(true) && reader == TypeScriptReader::Erasing {
                 return true;
             }
             match locator.found {

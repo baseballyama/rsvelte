@@ -264,8 +264,13 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
             "varN;(function(N){N.a=1;const{b:{0:a}}={b:[2]};N.a=a;})(N||(N={}));export{};",
         ),
         (
-            "namespace N { export const a = 1; export function a() {} }",
-            "varN;(function(N){N.a=1;functiona(){}N.a=a;})(N||(N={}));export{};",
+            "namespace N { export const a = 1; class a {} }",
+            "varN;(function(N){N.a=1;classa{}})(N||(N={}));export{};",
+        ),
+        // A namespace of only types declares no value, so nothing is declared twice.
+        (
+            "namespace N { export const a = 1; namespace a { type T = 1; } console.log(a); }",
+            "varN;(function(N){N.a=1;console.log(N.a);})(N||(N={}));export{};",
         ),
         (
             "namespace N { namespace M { export const a = 1; export const a = 2; } }",
@@ -288,9 +293,13 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
         // rsvelte keeps the binding of each destructured name, which acorn sees declared twice.
         "namespace N { export const [a] = [1]; export const [a] = [2]; }",
         "namespace N { export const { a } = { a: 1 }; let a = 2; }",
-        // A function declaration hoists its name, which TypeScript then reads as the function.
+        // Only a later variable or class was compared with TypeScript's emit: a function, an enum,
+        // or a namespace with values binds the name anew.
         "namespace N { export const a = 2; console.log(a); function a() { return 1; } }",
         "namespace N { console.log(a); export const a = 2; function a() {} }",
+        "namespace N { export const a = 1; export function a() {} }",
+        "namespace N { export const a = 1; console.log(typeof a); enum a { X } }",
+        "namespace N { export const a = 1; typeof a; namespace a { export const x = 1; } }",
     ] {
         let output = output("a.svelte.ts", source, Target::Client);
         assert!(!output.diagnostics.is_empty(), "{source:?}");

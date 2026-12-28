@@ -1,15 +1,13 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{
-    Declaration, Expression, Function, MethodDefinitionKind, Statement, TSModuleBlock,
-    TSModuleReference,
-};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinitionKind, TSModuleReference};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
 
 use super::word::Home;
 
+mod exported;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -24,8 +22,8 @@ pub struct Locator {
     pub(super) first_is_type: bool,
     /// For [`Find::Redeclared`], whether a declaration is one TypeScript's emit rewrites: either
     /// one an enum or a namespace, or the first a value a namespace exports, whose name it reads
-    /// from the namespace.
-    pub(super) rewritten: bool,
+    /// from the namespace. The outermost node that decides wins.
+    pub(super) rewritten: Option<bool>,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
     /// For [`Find::UncheckedName`], whether acorn checks the names of the innermost parameter
@@ -163,7 +161,7 @@ impl Locator {
             find,
             found: None,
             first_is_type: false,
-            rewritten: false,
+            rewritten: None,
             home: None,
             parameters_checked: None,
             walked: false,
@@ -226,18 +224,19 @@ impl Locator {
         }
         let rewritten = match kind {
             // TypeScript binds the name to its first declaration, so the emit reads the namespace's
-            // property only where that one is exported.
-            // A function declaration hoists its name over the export, and TypeScript binds it
-            // there.
-            AstKind::TSModuleBlock(block) => {
-                exports_value(block, first) && !declares_function(block, self.label)
+            // property only where that one is exported and nothing after it binds the name anew.
+            AstKind::TSModuleBlock(block) => exported::rewritten(block, first),
+            AstKind::TSEnumDeclaration(it) => {
+                (it.id.span == self.label || it.id.span == first).then_some(true)
             }
-            AstKind::TSEnumDeclaration(it) => it.id.span == self.label || it.id.span == first,
-            AstKind::TSNamespaceDeclaration(it) => it.id.span == self.label || it.id.span == first,
-            _ => false,
+            AstKind::TSNamespaceDeclaration(it) => {
+                (it.id.span == self.label || it.id.span == first).then_some(true)
+            }
+            _ => None,
         };
-        if rewritten {
-            return self.rewritten = true;
+        self.rewritten = self.rewritten.or(rewritten);
+        if rewritten == Some(true) {
+            return;
         }
         let name = match kind {
             AstKind::FormalParameters(it) if around && self.found.is_none() => {
@@ -564,31 +563,4 @@ pub(super) fn locate(
 /// Whether the body of `function` is `label`.
 fn implements(function: &Function<'_>, label: oxc_span::Span) -> bool {
     (function.body.as_ref()).is_some_and(|body| body.span.start == label.start)
-}
-
-/// Whether `block` declares a function whose name is at `name`, without exporting it.
-fn declares_function(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
-    (block.body.iter()).any(|statement| {
-        matches!(statement, Statement::FunctionDeclaration(function)
-            if function.id.as_ref().is_some_and(|id| id.span == name))
-    })
-}
-
-/// Whether `block` exports a variable, a function or a class whose name is at `name`.
-fn exports_value(block: &TSModuleBlock<'_>, name: oxc_span::Span) -> bool {
-    (block.body.iter()).any(|statement| match statement {
-        Statement::ExportDeclaration(export) => match &export.declaration {
-            Declaration::VariableDeclaration(variables) => (variables.declarations.iter())
-                .flat_map(|declarator| declarator.id.get_binding_identifiers())
-                .any(|id| id.span == name),
-            Declaration::FunctionDeclaration(function) => {
-                function.id.as_ref().is_some_and(|id| id.span == name)
-            }
-            Declaration::ClassDeclaration(class) => {
-                class.id.as_ref().is_some_and(|id| id.span == name)
-            }
-            _ => false,
-        },
-        _ => false,
-    })
 }
