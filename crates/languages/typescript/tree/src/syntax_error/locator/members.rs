@@ -7,15 +7,17 @@ use oxc_span::GetSpan;
 use super::{Head, Of};
 
 /// Where the head of `method` starts after its decorators, when `label` is in it, before the
-/// name, and the method has type parameters and is a plain method, or a getter where `getter`.
+/// name, and the method has type parameters and is a plain method, or an accessor where
+/// `accessor`.
 pub(super) fn generic_head(
     method: &MethodDefinition<'_>,
     label: oxc_span::Span,
-    getter: bool,
+    accessor: bool,
 ) -> Option<u32> {
     let start = (method.decorators.last()).map_or(method.span.start, |last| last.span.end);
     let head = oxc_span::Span::new(start, method.key.span().start);
-    let kind = method.kind == MethodDefinitionKind::Method || (getter && method.kind.is_get());
+    let kind = method.kind == MethodDefinitionKind::Method
+        || (accessor && method.kind != MethodDefinitionKind::Constructor);
     (kind && method.value.type_parameters.is_some() && head.contains_inclusive(label))
         .then_some(start)
 }

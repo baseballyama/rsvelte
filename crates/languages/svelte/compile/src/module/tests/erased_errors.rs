@@ -102,9 +102,18 @@ fn a_typescript_module_reports_no_error_in_what_its_emit_removes() {
         "namespace O { class N {} namespace N { export const a = 1; } }",
         "namespace N { export const f = async () => await 1; }",
         "namespace N { export async function f() { await 1; } }",
+        // Only TypeScript's checker refuses a `global` block without `declare`.
+        "global { const a = 1; }",
+        "global { interface X {} }",
         "const a = await 1;\nnamespace N { export const b = 1; }",
         "namespace N { export async function f() { for await (const x of []) {} } }",
         "declare const y: any;\nfor await (const x of y) {}\nnamespace N { export const b = 1; }",
+        // The emit declares an enum or a namespace with `var`, which a `var` may repeat.
+        "const enum E { A } namespace E { export const a = 1; }",
+        "namespace E { export const a = 1; } const enum E { A }",
+        "var N; namespace N { export const a = 1; }",
+        "namespace N { export const a = 1; } var N;",
+        "enum E { A } var E;",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }
@@ -261,6 +270,15 @@ fn a_lowered_namespace_reports_what_acorn_raises_in_its_emit() {
             "enum E { A = await 1 }",
             "Cannot use keyword 'await' outside an async function",
         ),
+        // The emit declares an enum or a namespace with `let` in a block.
+        (
+            "{ var N; namespace N { export const a = 1; } }",
+            "Identifier 'N' has already been declared",
+        ),
+        (
+            "enum E { A } let E = 1;",
+            "Identifier 'E' has already been declared",
+        ),
     ] {
         let expected = Some(("js_parse_error".to_owned(), String::new()));
         assert_eq!(
@@ -393,6 +411,39 @@ fn an_import_of_a_module_below_the_top_level_stays_for_acorn_to_refuse() {
     for source in [
         "import X = require('y');",
         "namespace N { import X = require('y'); }",
+    ] {
+        assert_eq!(first_error(source), None, "{source:?}");
+    }
+}
+
+#[test]
+fn a_global_block_with_values_declares_global_as_a_namespace_would() {
+    // TypeScript 6.0.3's emit declares it with `var` at the top level and `let` elsewhere, which
+    // svelte 5.63.0's `compileModule` refuses where a binding of `global` is in that scope.
+    for source in [
+        "let global: any = {}; global { export const a = 7; }",
+        "global { export const a = 7; } const global = 1;",
+        "namespace N { var global = 1; global { export const a = 7; } }",
+        "global { export const a = 7; } class global {}",
+        "{ var global: any = {}; global { export const a = 7; } }",
+        "try {} catch (global) { global { export const a = 1; } }",
+        "function f(global: any) { global { export const a = 1; } }",
+        "function f() { global { export const a = 1; } { var global = 1; } }",
+    ] {
+        // svelte says "Identifier 'global' has already been declared".
+        let expected = Some(("js_parse_error".to_owned(), String::new()));
+        assert_eq!(first_error(source), expected, "{source:?}");
+    }
+    // A merge into a class before it, or a binding outside its scope, declares nothing twice.
+    for source in [
+        "var global: any = {}; global { export const a = 7; }",
+        "class global {} global { export const a = 7; }",
+        "var global: any = {}; { global { export const a = 7; } }",
+        "{ var global: any = {}; } { global { export const a = 7; } }",
+        "try {} catch (global) { { global { export const a = 1; } } }",
+        "function f(global: any) { { global { export const a = 1; } } }",
+        "let global: any = {}; global { interface X {} }",
+        "let global: any = {}; declare global { const a: number; }",
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
     }

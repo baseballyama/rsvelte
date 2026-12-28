@@ -1,4 +1,4 @@
-# ts.compile/default: 10220 match
+# ts.compile/default: 10221 match
 svelte/appwrite-console/src/lib/helpers/backups.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/files.ts	mismatch
 svelte/appwrite-console/src/lib/helpers/onboarding.ts	mismatch
@@ -279,6 +279,7 @@ svelte/rsvelte/pattern/module-abstract-member-body.svelte.ts	refused
 svelte/rsvelte/pattern/module-nested-namespaces.svelte.ts	refused
 svelte/rsvelte/pattern/module-parameter-property-duplicate-field.svelte.ts	refused
 svelte/rsvelte/pattern/module-type-only-import-alias.svelte.ts	refused
+svelte/rsvelte/pattern/override-parameter-property.ts	refused
 svelte/runed/packages/runed/src/lib/internal/utils/dom.test.ts	refused
 svelte/runed/packages/runed/src/lib/utilities/active-element/active-element.test.svelte.ts	mismatch
 svelte/runed/packages/runed/src/lib/utilities/use-debounce/use-debounce.svelte.ts	mismatch

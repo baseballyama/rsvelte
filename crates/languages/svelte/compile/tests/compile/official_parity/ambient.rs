@@ -110,6 +110,13 @@ const CASES: &[(&str, Option<(&str, u32)>)] = &[
         "declare namespace N { function f() {} a; }",
         Some(("js_parse_error", 22)),
     ),
+    // svelte 5.63.0 reads `global {}` without `declare`, which only TypeScript's checker refuses.
+    ("global {}", None),
+    ("global { interface X {} }", None),
+    (
+        "global { const a = 1; }",
+        Some(("typescript_invalid_feature", 0)),
+    ),
 ];
 
 #[test]

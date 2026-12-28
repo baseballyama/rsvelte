@@ -548,3 +548,22 @@ fn an_alias_of_a_module_below_a_namespaces_body_stays() {
         assert!(emitted.contains("import X = require(\"y\");"), "{emitted}");
     }
 }
+
+/// TypeScript's parser reads `global {}` without `declare`, and its emit lowers one with values as
+/// a namespace named `global`; only its checker refuses it.
+#[test]
+fn a_global_block_without_declare_lowers_as_a_namespace() {
+    assert_emits(&[
+        (
+            "global { export const a = 1; }",
+            "\"use strict\"; var global; (function (global) { global.a = 1; })(global || (global = \
+                {}));",
+        ),
+        (
+            "function f() { global { const a = 1; } }",
+            "\"use strict\"; function f() { let global; (function (global) { const a = 1; \
+                })(global || (global = {})); }",
+        ),
+        ("global { interface X {} }", "\"use strict\";"),
+    ]);
+}

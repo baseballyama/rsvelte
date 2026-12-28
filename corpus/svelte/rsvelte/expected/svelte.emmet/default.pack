@@ -6691,6 +6691,9 @@ https://svelte.dev/e/expected_token
 === 8 pattern/event-directive-named-class.svelte	emmet.txt
 0 words
 
+=== 8 pattern/generic-accessor-parameters.svelte	emmet.txt
+0 words
+
 === 8 pattern/generic-method-declare.svelte	emmet.txt
 0 words
 
@@ -9049,6 +9052,9 @@ https://svelte.dev/e/js_parse_error
 0 words
 
 === 8 pattern/nested-derived-shadows-prop.svelte	emmet.txt
+0 words
+
+=== 8 pattern/nested-if-without-else.svelte	emmet.txt
 0 words
 
 === 8 pattern/nested-rules-of-an-element-outside-the-component.svelte	emmet.txt

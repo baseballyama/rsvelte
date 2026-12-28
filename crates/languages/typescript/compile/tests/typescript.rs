@@ -380,3 +380,29 @@ fn an_alias_exported_below_a_namespaces_body_is_refused() {
         assert_eq!(erasure_feature(typescript), None, "{typescript}");
     }
 }
+
+#[test]
+fn a_parameter_with_only_override_is_a_parameter_property() {
+    // Svelte strips `override` and declares no field.
+    assert_eq!(
+        svelte_feature("class B {} class C extends B { constructor(override x) { super(); } }"),
+        None
+    );
+    // TypeScript lowers it as it lowers one with `public` or `readonly`.
+    for (typescript, at) in [
+        (
+            "class B {} class C extends B { constructor(override x) { super(); } }",
+            "override x",
+        ),
+        (
+            "class B {} class C extends B { constructor(override readonly x: T) { super(); } }",
+            "override readonly x: T",
+        ),
+    ] {
+        assert_eq!(
+            erasure_feature(typescript),
+            Some((Feature::ParameterProperty, at.to_owned())),
+            "{typescript}"
+        );
+    }
+}
