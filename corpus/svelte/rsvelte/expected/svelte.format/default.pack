@@ -16881,6 +16881,30 @@ newline padding allowed
   parityProbe;
 </script>
 
+=== 437 pattern/abstract-and-accessor-members.svelte	svelte
+<script lang="ts">
+  abstract class Shape {
+    abstract area(): number;
+    protected abstract name: string;
+    abstract accessor label: string;
+    abstract get sides(): number;
+    accessor scale = 1;
+    static accessor count: number;
+  }
+  class Square extends Shape {
+    name = "square";
+    label = "Square";
+    area() {
+      return 1;
+    }
+    get sides() {
+      return 4;
+    }
+  }
+</script>
+
+<p>{new Square().area()}</p>
+
 === 641 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	svelte
 <script>
   let expanded = $state(false);
@@ -33956,6 +33980,24 @@ plain text with no script, no markup elements and no expressions
     accessor x = 1;
   }
 </script>
+
+=== 398 pattern/ambient-names/Chart.svelte	svelte
+<script lang="ts">
+  // A chart library loaded from a script tag, typed here.
+  declare class Chart {
+    constructor(canvas: HTMLCanvasElement, config: object);
+    destroy(): void;
+  }
+
+  let canvas: HTMLCanvasElement;
+
+  $effect(() => {
+    const chart = new (window as any).Chart(canvas, { type: "bar" });
+    return () => chart.destroy();
+  });
+</script>
+
+<canvas bind:this={canvas}></canvas>
 
 === 60 pattern/bind-dashed-name.svelte	svelte
 <script>

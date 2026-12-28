@@ -2935,6 +2935,8 @@
 
 === 0 lsp/Probe.svelte	colors.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	colors.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	colors.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	colors.txt
@@ -4450,6 +4452,8 @@
 === 0 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	colors.txt
 
 === 0 pattern/ambient-accessor-initializer.svelte	colors.txt
+
+=== 0 pattern/ambient-names/Chart.svelte	colors.txt
 
 === 0 pattern/bind-dashed-name.svelte	colors.txt
 

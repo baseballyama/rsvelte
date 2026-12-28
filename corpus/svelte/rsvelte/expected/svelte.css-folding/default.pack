@@ -2815,6 +2815,8 @@
 []
 === 2 lsp/Probe.svelte	folding.json
 []
+=== 2 pattern/abstract-and-accessor-members.svelte	folding.json
+[]
 === 2 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	folding.json
 []
 === 2 pattern/adversarial/attributes/arrow-values-with-braces.svelte	folding.json
@@ -4116,6 +4118,8 @@
 === 2 pattern/adversarial/typescript/type-only-imports-and-exports.svelte	folding.json
 []
 === 2 pattern/ambient-accessor-initializer.svelte	folding.json
+[]
+=== 2 pattern/ambient-names/Chart.svelte	folding.json
 []
 === 2 pattern/bind-dashed-name.svelte	folding.json
 []

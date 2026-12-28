@@ -2859,6 +2859,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 lsp/Probe.svelte	emmet.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	emmet.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	emmet.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	emmet.txt
@@ -4181,6 +4183,8 @@ https://svelte.dev/e/attribute_duplicate
 === 86 pattern/ambient-accessor-initializer.svelte	error.txt
 Initializers are not allowed in ambient contexts.
 https://svelte.dev/e/js_parse_error
+
+=== 0 pattern/ambient-names/Chart.svelte	emmet.txt
 
 === 0 pattern/bind-dashed-name.svelte	emmet.txt
 
