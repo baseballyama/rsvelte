@@ -496,7 +496,7 @@ fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
 }
 
 /// TypeScript writes an alias in a block of a namespace as it writes one in the namespace's body:
-/// a `var`, or an assignment to the namespace's object where exported.
+/// a `var`, also where it is a statement's body.
 #[test]
 fn an_alias_in_a_block_of_a_namespace_is_written_as_one_in_its_body() {
     for (typescript, javascript) in [
@@ -506,8 +506,16 @@ fn an_alias_in_a_block_of_a_namespace_is_written_as_one_in_its_body() {
                 (function (N) { { var X = A.B; console.log(X); } })(N || (N = {}));",
         ),
         (
-            "namespace N { { export import X = A.B; } }",
-            "\"use strict\"; var N; (function (N) { { N.X = A.B; } })(N || (N = {}));",
+            "namespace N { if (A) import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { if (A) var X = A.B; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { while (0) import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { while (0) var X = A.B; })(N || (N = {}));",
+        ),
+        (
+            "namespace N { l: import X = A.B; }",
+            "\"use strict\"; var N; (function (N) { l: var X = A.B; })(N || (N = {}));",
         ),
         (
             "namespace N { if (A) { import X = A; console.log(X); } }",
@@ -526,5 +534,17 @@ fn an_alias_in_a_block_of_a_namespace_is_written_as_one_in_its_body() {
             printed(javascript),
             "{typescript}"
         );
+    }
+}
+
+/// An alias of a module stays as TypeScript keeps it below a namespace's body.
+#[test]
+fn an_alias_of_a_module_below_a_namespaces_body_stays() {
+    for typescript in [
+        "namespace N { { import X = require('y'); } }",
+        "namespace N { function f() { import X = require('y'); } }",
+    ] {
+        let emitted = emitted_below_the_top_level(typescript);
+        assert!(emitted.contains("import X = require(\"y\");"), "{emitted}");
     }
 }
