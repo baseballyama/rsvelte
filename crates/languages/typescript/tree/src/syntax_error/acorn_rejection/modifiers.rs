@@ -27,6 +27,14 @@ impl<'t> Heads<'t> {
         }
     }
 
+    /// The kind of the token that starts at `at`.
+    pub(super) fn word_at(&self, at: u32) -> Option<Kind> {
+        let index = self.tokens.partition_point(|token| token.start() < at);
+        (self.tokens.get(index))
+            .filter(|token| token.start() == at)
+            .map(Token::kind)
+    }
+
     /// For a host that keeps no tokens, which reads no modifiers past oxc's rules.
     pub(crate) const fn none() -> Heads<'static> {
         Heads::new(&[], false)
@@ -55,8 +63,7 @@ pub(super) const fn rules(reader: TypeScriptReader) -> &'static [&'static str] {
         TypeScriptReader::AcornTypescript => &["1029", "1090", "1243", "1275", "18019"],
         // tsc's checker raises these, and its emit drops the TypeScript modifiers they are about.
         TypeScriptReader::Erasing => &[
-            "1024", "1028", "1029", "1030", "1031", "1042", "1090", "1243", "1248", "1274",
-            "18010", "18019",
+            "1024", "1028", "1029", "1030", "1031", "1042", "1090", "1243", "1248", "1274", "18010",
         ],
     }
 }

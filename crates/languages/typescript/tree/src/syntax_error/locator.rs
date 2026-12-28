@@ -1,6 +1,6 @@
 //! The node around oxc's label that decides what acorn reports, found as the tree is walked.
 
-use oxc_ast::ast::{Declaration, Expression, Function};
+use oxc_ast::ast::{Declaration, Expression, Function, MethodDefinition};
 use oxc_ast::{AstKind, AstType};
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -103,6 +103,9 @@ pub(super) enum Find {
     OptionalRest,
     /// The class accessor without a body whose key is the label.
     BodilessAccessor,
+    /// The class method with type parameters whose modifier is the label: acorn-typescript
+    /// rejects a method's `declare` or `readonly` only where a `(` follows its name.
+    GenericMethodModifier,
     /// The node that declares the label as a name acorn reads without checking it: a type
     /// parameter's, a mapped type's key, or a parameter of a signature or of a function without
     /// a body.
@@ -362,6 +365,11 @@ impl Locator {
             {
                 it.span.start
             }
+            (Find::GenericMethodModifier, AstKind::MethodDefinition(it))
+                if modifies_generic(it, self.label) =>
+            {
+                it.span.start
+            }
             (Find::Implementation, AstKind::ExportDeclaration(it))
                 if let Declaration::FunctionDeclaration(function) = &it.declaration
                     && function.declare
@@ -400,6 +408,13 @@ impl Locator {
         };
         self.found = Some((found, kind.ty()));
     }
+}
+
+/// Whether `label` is in the head of `method`, before its name, and the method has type
+/// parameters.
+fn modifies_generic(method: &MethodDefinition<'_>, label: oxc_span::Span) -> bool {
+    let head = oxc_span::Span::new(method.span.start, method.key.span().start);
+    method.value.type_parameters.is_some() && head.contains_inclusive(label)
 }
 
 /// The head of `kind`, where it is a class member with a name or a parameter.

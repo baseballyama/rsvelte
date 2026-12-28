@@ -210,6 +210,27 @@ fn a_typescript_module_keeps_what_its_emit_keeps_past_a_modifier_error() {
         ),
         ("class C { declare m() {} }", "m() {}"),
         ("abstract class C { abstract m() {} }", "m() {}"),
+        (
+            "abstract class C { abstract get g() { return 1; } }",
+            "get g()",
+        ),
+        ("abstract class C { abstract set s(v) {} }", "set s(v)"),
+        (
+            "abstract class C { abstract #m() {} n() { this.#m(); } }",
+            "#m() {}",
+        ),
+        (
+            "abstract class C { abstract constructor() {} }",
+            "constructor() {}",
+        ),
+        (
+            "class C { constructor(public { a }) {} }",
+            "constructor({ a })",
+        ),
+        (
+            "class C { constructor(readonly [a] = []) {} }",
+            "constructor([a] = [])",
+        ),
     ] {
         assert_eq!(first_error(source), None, "{source:?}");
         let compiled = compile("a.svelte.ts", source, Target::Client);
