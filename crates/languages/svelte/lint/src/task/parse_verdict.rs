@@ -111,7 +111,7 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
     if !inside {
         return missing_at_the_end(context.source_text(), component, error, at)
             .map_or(TypescriptEslint::Unknown, |(message, end)| {
-                TypescriptEslint::Throws(Cow::Borrowed(message), end)
+                TypescriptEslint::Throws(message, end)
             });
     }
     // An error without TypeScript's code is one this port does not know TypeScript's verdict on.
@@ -127,24 +127,34 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
 
 /// What TypeScript misses where the last script stops, and where, when no template expression
 /// adds code after the script: a `}` at the end of the document, or a name or an expression right
-/// after the last token, where tsc reports a missing node at the end of the file.
+/// after the last token, where tsc reports a missing node at the end of the file. A string or a
+/// template left open there runs on through the blanked rest of the document.
 fn missing_at_the_end(
     source_text: &str,
     component: &Component,
     error: &rsvelte_typescript_tree::SyntaxError,
     at: u32,
-) -> Option<(&'static str, u32)> {
+) -> Option<(Cow<'static, str>, u32)> {
     let last = component
         .scripts()
         .max_by_key(|script| script.content.end_offset)?;
     let after = source_text.get(at as usize..)?;
-    if last.content.end_offset != at || after.contains('{') {
+    if last.content.end_offset != at {
+        return None;
+    }
+    if let Some(open) = unterminated(error.typescript_code) {
+        let message = error.typescript_eslint_message()?;
+        return open
+            .end(after, adds_code(component))
+            .map(|end| (message, at + end));
+    }
+    if after.contains('{') {
         return None;
     }
     if error.typescript_code == Some(1005)
         && error.diagnostic.message == "Expected `}` but found `EOF`"
     {
-        return Some(("'}' expected.", source_text.len() as u32));
+        return Some((Cow::Borrowed("'}' expected."), source_text.len() as u32));
     }
     let content = source_text.get(last.content.start_offset as usize..at as usize)?;
     let code = content.trim_end_matches(is_ecmascript_whitespace);
@@ -155,16 +165,58 @@ fn missing_at_the_end(
     };
     // A `.` of a spread or of a number is not a member access.
     if before(".").is_some_and(|rest| !rest.ends_with(|c: char| c == '.' || c.is_ascii_digit())) {
-        return Some(("Identifier expected.", end));
+        return Some((Cow::Borrowed("Identifier expected."), end));
     }
     let assigned = |rest: &str| {
         rest.strip_suffix('=')
             .is_some_and(|rest| !rest.ends_with(['=', '!', '<', '>']))
     };
     if assigned(code) || before("(").is_some_and(assigned) {
-        return Some(("Expression expected.", end));
+        return Some((Cow::Borrowed("Expression expected."), end));
     }
     None
+}
+
+/// A literal or a comment tsc's scanner leaves open at the end of a script.
+#[derive(Clone, Copy)]
+enum Unterminated {
+    String,
+    /// A template or a `/*` comment, which a line break does not end.
+    Template,
+}
+
+const fn unterminated(code: Option<u32>) -> Option<Unterminated> {
+    match code {
+        Some(1002) => Some(Unterminated::String),
+        Some(1010 | 1160) => Some(Unterminated::Template),
+        _ => None,
+    }
+}
+
+impl Unterminated {
+    /// How far past the script it runs in `after`, the rest of the document. svelte-eslint-parser
+    /// blanks the markup but keeps its line breaks, and puts template code on a line of its own
+    /// after the script, which a template would run into.
+    fn end(self, after: &str, template_code: bool) -> Option<u32> {
+        match (self, template_code) {
+            (Self::String, true) => Some(0),
+            (Self::String, false) => {
+                let line = after.find(['\n', '\r', '\u{2028}', '\u{2029}']);
+                Some(line.unwrap_or(after.len()) as u32)
+            }
+            (Self::Template, true) => None,
+            (Self::Template, false) => Some(after.len() as u32),
+        }
+    }
+}
+
+/// Whether the template has code svelte-eslint-parser hands typescript-eslint after the scripts.
+fn adds_code(component: &Component) -> bool {
+    let tree = &component.javascript;
+    tree.expressions().len() > 0
+        || tree.declarations().len() > 0
+        || tree.patterns().len() > 0
+        || tree.parameters().len() > 0
 }
 
 /// What typescript-eslint throws from its own check of the scripts read as TypeScript.

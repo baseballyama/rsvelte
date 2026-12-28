@@ -82,7 +82,8 @@ pub fn syntax_error(
         redeclared_at: (typescript_code(&error) == Some(2300))
             .then(|| error.labels.get(1).map(|label| label.offset() + shift))
             .flatten(),
-        typescript_eslint_at: TypescriptEslintAt::Label,
+        // Where it stands without the tree; a caller with the tree places it again.
+        typescript_eslint_at: typescript_eslint_at(&error, text, None::<fn(&mut Locator)>, shift),
     }
 }
 

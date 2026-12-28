@@ -494,3 +494,29 @@ fn a_missing_node_at_a_scripts_end_is_reported_after_the_last_token() {
         (1, 17),
     );
 }
+
+/// svelte-eslint-parser blanks the markup after a script but keeps its line breaks, so a string
+/// left open at the script's end runs to the end of that line, and a template to the end of the
+/// document; template code after the script starts on a line of its own.
+#[test]
+fn a_string_or_a_template_left_open_fails_the_parse_where_it_stops() {
+    let string = "Parsing error: Unterminated string literal.";
+    let template = "Parsing error: Unterminated template literal.";
+    for (source, message, at) in [
+        ("<script>let y = \"a;</script>\n<p>x</p>\n", string, (1, 28)),
+        ("<script>let y = \"a\nlet z;</script>\n", string, (1, 18)),
+        (
+            "<script>let y = \"a;</script>\n<p>{y}</p>\n",
+            string,
+            (1, 19),
+        ),
+        ("<script>let y = `a;</script>\n<p>x</p>\n", template, (3, 0)),
+        (
+            "<script lang=\"ts\">let y = 1; /* a</script>",
+            "Parsing error: '*/' expected.",
+            (1, 42),
+        ),
+    ] {
+        assert_parse_error(source, message, at);
+    }
+}

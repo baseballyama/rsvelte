@@ -200,3 +200,23 @@ fn an_unclosed_jsx_tag_names_its_opening_tag() {
         ))
     );
 }
+
+#[test]
+fn a_string_a_template_or_a_comment_left_open_is_thrown_where_it_stops() {
+    // What typescript-eslint 8.73.0 throws: at the line break that ends a string, or at the end.
+    for (text, message, at) in [
+        ("let y = \"a;", "Unterminated string literal.", 11),
+        ("let y = 'a\nlet z;", "Unterminated string literal.", 10),
+        ("let y = \"a\r\nlet z;", "Unterminated string literal.", 10),
+        // A string holds U+2028, as JavaScript allows.
+        (
+            "let y = \"a\u{2028}let z;",
+            "Unterminated string literal.",
+            19,
+        ),
+        ("let y = `a\nlet z;", "Unterminated template literal.", 17),
+        ("let y = 1; /* a", "'*/' expected.", 15),
+    ] {
+        assert_eq!(thrown(text), Some((message.to_owned(), at)), "{text:?}");
+    }
+}

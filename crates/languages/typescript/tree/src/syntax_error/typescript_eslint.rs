@@ -5,6 +5,7 @@
 use std::borrow::Cow;
 
 use oxc_diagnostics::OxcDiagnostic;
+use oxc_syntax::line_terminator::is_line_terminator;
 
 use super::{
     Find, Locator, SyntaxError, TYPESCRIPT_PARSER_CODES, TypescriptEslintAt, locate,
@@ -14,8 +15,10 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 38] = [
+const MESSAGES: [(u32, &str); 41] = [
+    (1002, "Unterminated string literal."),
     (1005, "'{0}' expected."),
+    (1010, "'*/' expected."),
     (
         1024,
         "'readonly' modifier can only appear on a property declaration or index signature.",
@@ -42,6 +45,7 @@ const MESSAGES: [(u32, &str); 38] = [
     (1109, "Expression expected."),
     (1110, "Type expected."),
     (1127, "Invalid character."),
+    (1160, "Unterminated template literal."),
     (1161, "Unterminated regular expression literal."),
     (1172, "'extends' clause already seen."),
     (1173, "'extends' clause must precede 'implements' clause."),
@@ -136,20 +140,33 @@ impl SyntaxError {
     }
 }
 
-/// Where typescript-eslint throws `error`, in the tree `visit` walks, which labels sit `shift`
-/// bytes before the document's: it reports an abstract field's initializer, and an optional
-/// chain's tagged template as a whole.
+/// Where typescript-eslint throws `error`, of `text`, in the tree `visit` walks if oxc recovered
+/// one, which labels sit `shift` bytes before the document's: it reports an abstract field's
+/// initializer, an optional chain's tagged template as a whole, and a string, a template or a
+/// comment left open where it stops, before the line break that ends a string.
 pub(crate) fn typescript_eslint_at(
     error: &OxcDiagnostic,
-    visit: impl FnOnce(&mut Locator),
+    text: &str,
+    visit: Option<impl FnOnce(&mut Locator)>,
     shift: u32,
 ) -> TypescriptEslintAt {
     let find = match typescript_code(error) {
+        Some(1002 | 1010 | 1160) => {
+            let Some(label) = error.labels.first() else {
+                return TypescriptEslintAt::Label;
+            };
+            let end = label.offset() + label.len();
+            let line_break = (text.get(..end as usize))
+                .and_then(|read| read.chars().next_back())
+                .filter(|&c| is_line_terminator(c))
+                .map_or(0, |c| c.len_utf8() as u32);
+            return TypescriptEslintAt::Offset(end - line_break + shift);
+        }
         Some(1267) => Find::Initializer,
         Some(1358) => Find::OptionalTag,
         _ => return TypescriptEslintAt::Label,
     };
-    let Some(label) = error.labels.first() else {
+    let (Some(label), Some(visit)) = (error.labels.first(), visit) else {
         return TypescriptEslintAt::Label;
     };
     let end = label.offset() + label.len();
