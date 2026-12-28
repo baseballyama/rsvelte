@@ -523,6 +523,12 @@ export var Shapes;
 })(Shapes || (Shapes = {}));
 export const z = Merged.Z;
 
+=== 92 pattern/module-namespace-ambient-class.svelte.ts	js
+export var Shapes;
+(function (Shapes) {
+    Shapes.square = 4;
+})(Shapes || (Shapes = {}));
+
 === 124 pattern/module-optional-chain-assertion.svelte.ts	js
 export const a = [
     x?.y?.(),
