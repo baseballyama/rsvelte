@@ -4099,6 +4099,8 @@
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":28,"character":9}}},{"name":"b","containerName":"","range":{"start":{"line":30,"character":0},"end":{"line":30,"character":44}}},{"name":"b","containerName":"","range":{"start":{"line":31,"character":0},"end":{"line":31,"character":20}}}]
 === 112 pattern/ambient-accessor-initializer.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":4,"character":9}}}]
+=== 227 pattern/ambient-names/Chart.svelte	symbols.json
+[{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":13,"character":9}}},{"name":"canvas","containerName":"","range":{"start":{"line":15,"character":0},"end":{"line":15,"character":36}}}]
 === 223 pattern/bind-dashed-name.svelte	symbols.json
 [{"name":"script","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":2,"character":9}}},{"name":"input","containerName":"","range":{"start":{"line":4,"character":0},"end":{"line":4,"character":18}}}]
 === 223 pattern/bind-dollar-store-member-name.svelte	symbols.json

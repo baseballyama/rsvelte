@@ -4117,6 +4117,8 @@
 []
 === 2 pattern/ambient-accessor-initializer.svelte	folding.json
 []
+=== 2 pattern/ambient-names/Chart.svelte	folding.json
+[]
 === 2 pattern/bind-dashed-name.svelte	folding.json
 []
 === 2 pattern/bind-dollar-store-member-name.svelte	folding.json
