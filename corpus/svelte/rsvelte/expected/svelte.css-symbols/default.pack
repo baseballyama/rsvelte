@@ -4241,6 +4241,8 @@
 []
 === 114 pattern/event-directive-named-class.svelte	symbols.json
 [{"name":"em","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}}]
+=== 2 pattern/generic-method-declare.svelte	symbols.json
+[]
 === 2 pattern/global-focused-bindings.svelte	symbols.json
 []
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	symbols.json

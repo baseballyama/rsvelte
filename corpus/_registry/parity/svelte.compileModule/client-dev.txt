@@ -1,4 +1,4 @@
-# svelte.compileModule/client-dev: 5933 match
+# svelte.compileModule/client-dev: 5935 match
 svelte/bits-ui/docs/src/lib/utils/use-toc.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/utils/key.svelte.ts	mismatch
 svelte/networking-toolbox/src/lib/composables/useValidation.svelte.ts	mismatch
@@ -176,7 +176,6 @@ svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.svelte.ts	js-equivalent
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration2_es6.svelte.ts	js-equivalent
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	js-equivalent
-svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractAccessor.svelte.ts	refused
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	js-equivalent
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused

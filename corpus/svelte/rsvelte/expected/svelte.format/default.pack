@@ -34741,6 +34741,18 @@ https://svelte.dev/e/expected_token
   }
 </style>
 
+=== 168 pattern/generic-method-declare.svelte	svelte
+<script lang="ts">
+	class Box {
+		declare map<T>(f: (x: number) => T): T {
+			return f(1);
+		}
+	}
+	const value = new Box().map((x) => x + 1);
+</script>
+
+<p>{value}</p>
+
 === 138 pattern/global-focused-bindings.svelte	svelte
 <script>
   let focused = $state(false);

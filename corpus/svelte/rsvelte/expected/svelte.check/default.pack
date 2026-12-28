@@ -8237,6 +8237,34 @@
 === 3 pattern/event-directive-named-class.svelte	json
 []
 
+=== 400 pattern/generic-method-declare.svelte	json
+[
+	{
+		"code": 1031,
+		"message": "'declare' modifier cannot appear on class elements of this kind.",
+		"start": {
+			"line": 2,
+			"character": 2
+		},
+		"end": {
+			"line": 2,
+			"character": 9
+		}
+	},
+	{
+		"code": 1183,
+		"message": "An implementation cannot be declared in ambient contexts.",
+		"start": {
+			"line": 2,
+			"character": 41
+		},
+		"end": {
+			"line": 2,
+			"character": 42
+		}
+	}
+]
+
 === 3 pattern/global-focused-bindings.svelte	json
 []
 

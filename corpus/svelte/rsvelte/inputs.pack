@@ -36942,6 +36942,18 @@ export interface Config {
 	}
 </style>
 
+=== 168 pattern/generic-method-declare.svelte	svelte	runes	neutral
+<script lang="ts">
+	class Box {
+		declare map<T>(f: (x: number) => T): T {
+			return f(1);
+		}
+	}
+	const value = new Box().map((x) => x + 1);
+</script>
+
+<p>{value}</p>
+
 === 167 pattern/global-focused-bindings.svelte	svelte	runes	runes
 <script>
 	let focused = $state(false);
@@ -49827,6 +49839,20 @@ b`;
 <!-- a -->
 <!-- b -->
 <button>b</button>
+
+=== 203 pattern/module-abstract-member-body.svelte.ts	svelte-module-ts	runes	-
+export abstract class Shape {
+	abstract get area(): number {
+		return 0;
+	}
+	abstract #id(): string {
+		return "";
+	}
+}
+
+export class Point {
+	constructor(public { x, y }: { x: number; y: number }) {}
+}
 
 === 131 pattern/module-class-modifier-orders.svelte.ts	svelte-module-ts	runes	-
 export class Counter {

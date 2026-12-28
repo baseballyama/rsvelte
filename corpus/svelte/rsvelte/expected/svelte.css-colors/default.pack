@@ -4603,6 +4603,8 @@
 === 179 pattern/event-directive-named-class.svelte	colors.txt
 10:9-10:12 1 0 0 1	rgb(255, 0, 0)	#ff0000	hsl(0, 100%, 50%)	hwb(0 0% 0%)	lab(53.23% 80.11 67.22)	lch(53.23% 104.58 40)	oklab(62.793% 0.22489 0.1258)	oklch(62.793% 0.25768 29.223)
 
+=== 0 pattern/generic-method-declare.svelte	colors.txt
+
 === 0 pattern/global-focused-bindings.svelte	colors.txt
 
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	colors.txt

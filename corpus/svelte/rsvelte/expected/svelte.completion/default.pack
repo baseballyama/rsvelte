@@ -26841,6 +26841,14 @@ https://svelte.dev/e/expected_token
 8:1 131 0 b21b2c601ad56b4f
 12:2 127 0 9b88ca5091e29d57
 
+=== 162 pattern/generic-method-declare.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+7:2 127 0 b877984208b9a78a
+9:1 131 0 c161080b58602709
+9:12 127 0 401adaf269cea7a2
+
 === 218 pattern/global-focused-bindings.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 2:2 127 0 74e7c4816e86ba72
