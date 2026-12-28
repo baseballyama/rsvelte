@@ -36,7 +36,7 @@
 		"@codemirror/view": "6.44.5",
 		"@lezer/highlight": "1.2.5",
 		"@replit/codemirror-lang-svelte": "6.0.0",
-		"@rsvelte/rsvelte": "0.14.0",
+		"@rsvelte/rsvelte": "0.14.1",
 		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "3.7.0",
 		"@sveltejs/vite-plugin-svelte": "7.4.0",
