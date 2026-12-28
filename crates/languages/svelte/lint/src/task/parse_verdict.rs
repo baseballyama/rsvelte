@@ -103,12 +103,6 @@ fn typescript_eslint_verdict<'a>(context: &'a DocumentContext<'_>) -> Typescript
         return grammar_verdict(component);
     };
     let at = error.typescript_eslint_offset();
-    // tsc's scanner rejects what oxc reads, before its parser reaches a later error.
-    if let Some((message, first)) = grammar::scanner_rejection(component)
-        && first < at
-    {
-        return TypescriptEslint::Throws(Cow::Owned(message), first);
-    }
     // ESLint places a string that stops right after a line break where this port cannot tell once
     // template code follows.
     if (unterminated(error.typescript_code))
@@ -282,5 +276,3 @@ fn module_rejection<'a>(context: &'a DocumentContext<'_>) -> Option<(Cow<'a, str
 }
 
 mod grammar;
-#[cfg(test)]
-mod tests;

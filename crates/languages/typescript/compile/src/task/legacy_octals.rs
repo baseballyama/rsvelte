@@ -6,9 +6,8 @@ use oxc_ast_visit::{Visit, walk};
 use oxc_span::Span;
 use oxc_syntax::operator::UnaryOperator;
 
-/// The first legacy octal in `program`, with tsc's message for it and where tsc reports it.
-#[must_use]
-pub fn first_legacy_octal(program: &Program<'_>) -> Option<(String, Span)> {
+/// The first legacy octal in `program`, with tsc's message for it.
+pub(super) fn first_legacy_octal(program: &Program<'_>) -> Option<(String, Span)> {
     if !may_hold_one(program.source_text.as_bytes()) {
         return None;
     }

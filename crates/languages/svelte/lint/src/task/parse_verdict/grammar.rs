@@ -1,4 +1,7 @@
-use oxc_ast::ast::{Expression, ImportDeclaration, ImportPhase, PrivateFieldExpression};
+use oxc_ast::ast::{
+    Expression, ImportDeclaration, ImportPhase, NumericLiteral, PrivateFieldExpression,
+    StringLiteral,
+};
 use oxc_ast_visit::{Visit, walk};
 use oxc_span::GetSpan;
 use rsvelte_svelte_syntax::syntax_tree::Component;
@@ -17,11 +20,7 @@ pub(super) fn scanner_rejection(component: &Component) -> Option<(String, u32)> 
     let tree = &component.javascript;
     let mut scanner = Scanner { first: None };
     for program in module_first_programs(component) {
-        let program = tree.get_program(program);
-        if let Some((message, span)) = rsvelte_typescript_tree::first_legacy_octal(program) {
-            scanner.reject(message, span.start);
-        }
-        scanner.visit_program(program);
+        scanner.visit_program(tree.get_program(program));
     }
     scanner.first
 }
@@ -39,6 +38,61 @@ impl Scanner {
 }
 
 impl<'a> Visit<'a> for Scanner {
+    fn visit_numeric_literal(&mut self, it: &NumericLiteral<'a>) {
+        let Some(raw) = it.raw else { return };
+        let digits = raw.as_bytes();
+        if digits.len() < 2 || digits[0] != b'0' || !digits[1].is_ascii_digit() {
+            return;
+        }
+        if digits.iter().all(|digit| (b'0'..=b'7').contains(digit)) {
+            let message = format!(
+                "Octal literals are not allowed. Use the syntax '0o{}'.",
+                &raw[1..]
+            );
+            self.reject(message, it.span.start);
+        } else {
+            let message = "Decimals with leading zeros are not allowed.".to_owned();
+            self.reject(message, it.span.start);
+        }
+    }
+
+    fn visit_string_literal(&mut self, it: &StringLiteral<'a>) {
+        let Some(raw) = it.raw else { return };
+        let bytes = raw.as_bytes();
+        let mut index = 0;
+        while index < bytes.len() {
+            if bytes[index] != b'\\' {
+                index += 1;
+                continue;
+            }
+            let at = it.span.start + index as u32;
+            let escape = &bytes[index + 1..];
+            match escape.first() {
+                Some(b'0') if !escape.get(1).is_some_and(u8::is_ascii_digit) => {}
+                Some(&first @ b'0'..=b'7') => {
+                    // A legacy octal escape takes three digits from `\0`-`\3`, two otherwise.
+                    let most = if first <= b'3' { 3 } else { 2 };
+                    let len = (escape.iter().take(most))
+                        .take_while(|digit| (b'0'..=b'7').contains(*digit))
+                        .count();
+                    let value = (escape[..len].iter())
+                        .fold(0_u32, |value, digit| value * 8 + u32::from(digit - b'0'));
+                    let message = format!(
+                        "Octal escape sequences are not allowed. Use the syntax '\\x{value:02x}'."
+                    );
+                    return self.reject(message, at);
+                }
+                Some(&digit @ (b'8' | b'9')) => {
+                    let message =
+                        format!("Escape sequence '\\{}' is not allowed.", char::from(digit));
+                    return self.reject(message, at);
+                }
+                _ => {}
+            }
+            index += 2;
+        }
+    }
+
     fn visit_import_declaration(&mut self, it: &ImportDeclaration<'a>) {
         // TypeScript reads `import source x` as an import of `source`, followed by `x`.
         if it.phase == Some(ImportPhase::Source)
