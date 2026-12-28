@@ -432,3 +432,62 @@ fn a_decorator_on_a_method_without_a_body_fails_the_parse() {
         );
     }
 }
+
+/// typescript-estree allows a decorator on a parameter only of a constructor, a method or a
+/// setter with a body, in a class declaration.
+#[test]
+fn a_decorator_on_a_parameter_fails_the_parse_where_typescript_estree_refuses_it() {
+    let message = "Parsing error: Decorators are not valid here.";
+    for class in [
+        "class C { m(@d a: number): void; m(a: number) {} }",
+        "abstract class C { abstract m(@d a: number): void; }",
+        "class C { constructor(@d a: number); constructor(a: number) {} }",
+        "const C = class { m(@d a: number) {} };",
+        "class C { m() { return { n(@d a: number) {} }; } }",
+    ] {
+        let column = class.find('@').expect("a decorator") as u64;
+        assert_parse_error(
+            &format!("<script lang=\"ts\">\n{class}\n</script>\n<p>{{C}}</p>\n"),
+            message,
+            (2, column),
+        );
+    }
+    for class in [
+        "class C { m(@d a: number) {} }",
+        "class C { constructor(@d a: number) {} }",
+        "class C { set x(@d v: number) {} }",
+    ] {
+        let source = format!("<script lang=\"ts\">\n{class}\n</script>\n<p>{{C}}</p>\n");
+        let document = Document::new("App.svelte".to_owned(), source).expect("a small document");
+        let (json, _) = lint_with("svelte/no-svelte-internal", &document, |_| {});
+        assert_eq!(
+            json["findings"].as_array().map(Vec::len),
+            Some(0),
+            "{class}: {json}"
+        );
+    }
+}
+
+/// A plain script with TypeScript syntax, which the compiler rejects and typescript-eslint reads,
+/// gets the same checks of the tree.
+#[test]
+fn a_plain_script_with_types_gets_the_checks_of_the_tree() {
+    for (class, message, column) in [
+        (
+            "class C { #x = 1; m(o: C) { return o?.#x; } }",
+            "Parsing error: An optional chain cannot contain private identifiers.",
+            38,
+        ),
+        (
+            "const C = class { m(@d a: number) {} };",
+            "Parsing error: Decorators are not valid here.",
+            20,
+        ),
+    ] {
+        assert_parse_error(
+            &format!("<script>\n{class}\n</script>\n"),
+            message,
+            (2, column),
+        );
+    }
+}
