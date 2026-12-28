@@ -174,3 +174,66 @@ fn a_namespace_exports_its_default_class_under_the_class_s_name() {
         assert!(!output.diagnostics.is_empty(), "{source:?}");
     }
 }
+
+#[test]
+fn a_namespace_numbers_its_own_default_classes_before_the_namespaces_in_it() {
+    // TypeScript 6.0.3's emit, then svelte 5.63.0's `compileModule`, on both targets.
+    for (source, want) in [
+        (
+            "namespace A { namespace B { export default class {} } export default class {} }",
+            concat!(
+                "varA;(function(A){letB;(function(B){classdefault_2{}B.default_2=default_2;})",
+                "(B||(B={}));classdefault_1{}A.default_1=default_1;})(A||(A={}));export{};"
+            ),
+        ),
+        (
+            concat!(
+                "namespace A { namespace B { export default class {} } ",
+                "namespace C { export default class {} } export default class {} }"
+            ),
+            concat!(
+                "varA;(function(A){letB;(function(B){classdefault_2{}B.default_2=default_2;})",
+                "(B||(B={}));letC;(function(C){classdefault_3{}C.default_3=default_3;})",
+                "(C||(C={}));classdefault_1{}A.default_1=default_1;})(A||(A={}));export{};"
+            ),
+        ),
+        (
+            concat!(
+                "namespace A { namespace B { namespace C { export default class {} } ",
+                "export default class {} } export default class {} }"
+            ),
+            concat!(
+                "varA;(function(A){letB;(function(B){letC;(function(C){classdefault_3{}",
+                "C.default_3=default_3;})(C||(C={}));classdefault_2{}B.default_2=default_2;})",
+                "(B||(B={}));classdefault_1{}A.default_1=default_1;})(A||(A={}));export{};"
+            ),
+        ),
+        (
+            concat!(
+                "namespace A { namespace B { export default class {} } export default class {} }\n",
+                "namespace D { export default class {} }"
+            ),
+            concat!(
+                "varA;(function(A){letB;(function(B){classdefault_2{}B.default_2=default_2;})",
+                "(B||(B={}));classdefault_1{}A.default_1=default_1;})(A||(A={}));",
+                "varD;(function(D){classdefault_3{}D.default_3=default_3;})(D||(D={}));export{};"
+            ),
+        ),
+        (
+            concat!(
+                "namespace A { namespace B { export default class {} } }\n",
+                "namespace D { export default class {} }"
+            ),
+            concat!(
+                "varA;(function(A){letB;(function(B){classdefault_1{}B.default_1=default_1;})",
+                "(B||(B={}));})(A||(A={}));",
+                "varD;(function(D){classdefault_2{}D.default_2=default_2;})(D||(D={}));export{};"
+            ),
+        ),
+    ] {
+        let source = format!("{source}\nexport {{}};\n");
+        for target in [Target::Client, Target::Server] {
+            assert_eq!(body(&source, target), want, "{source:?}");
+        }
+    }
+}

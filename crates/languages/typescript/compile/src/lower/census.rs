@@ -1,7 +1,7 @@
 //! What the lowering reads from the whole file before it rewrites any of it.
 
 use oxc_ast::ast::{
-    BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration, ExportDefaultDeclaration,
+    BindingIdentifier, Class, ClassType, Declaration, ExportDeclaration,
     ExportDefaultDeclarationKind, Function, FunctionType, IdentifierName, IdentifierReference,
     LabelIdentifier, Program, Statement, TSEnumDeclaration, TSImportEqualsDeclaration,
     TSNamespaceDeclaration, TSNamespaceDeclarationBody,
@@ -291,6 +291,14 @@ impl<'a> Visit<'a> for Reader<'a> {
         let mut names = Vec::new();
         if let TSNamespaceDeclarationBody::TSModuleBlock(block) = &it.body {
             for statement in &block.body {
+                // TypeScript numbers a body's own default classes before the namespaces in it.
+                if let Statement::ExportDefaultDeclaration(export) = statement
+                    && let ExportDefaultDeclarationKind::ClassDeclaration(class) =
+                        &export.declaration
+                    && class.id.is_none()
+                {
+                    self.anonymous_defaults.push(class.span);
+                }
                 let Statement::ExportDeclaration(export) = statement else {
                     continue;
                 };
@@ -358,16 +366,6 @@ impl<'a> Visit<'a> for Reader<'a> {
             (self.expression_names).extend(it.id.as_ref().and_then(|id| id.symbol_id.get()));
         }
         walk::walk_function(self, it, flags);
-    }
-
-    fn visit_export_default_declaration(&mut self, it: &ExportDefaultDeclaration<'a>) {
-        if let ExportDefaultDeclarationKind::ClassDeclaration(class) = &it.declaration
-            && class.id.is_none()
-            && !self.enclosing.is_empty()
-        {
-            self.anonymous_defaults.push(class.span);
-        }
-        walk::walk_export_default_declaration(self, it);
     }
 
     fn visit_class(&mut self, it: &Class<'a>) {
