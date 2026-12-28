@@ -15553,6 +15553,9 @@
 === 16 pattern/nested-derived-shadows-prop.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 16 pattern/nested-if-without-else.svelte	tag-close.txt
+0:8 $0</script>
+
 === 92 pattern/nested-rules-of-an-element-outside-the-component.svelte	tag-close.txt
 0:8 $0</script>
 4:5 $0</Box>

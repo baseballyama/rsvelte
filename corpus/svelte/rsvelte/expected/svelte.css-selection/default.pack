@@ -11772,6 +11772,8 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/nested-derived-shadows-prop.svelte	selection.txt
 
+=== 0 pattern/nested-if-without-else.svelte	selection.txt
+
 === 6917 pattern/nested-rules-of-an-element-outside-the-component.svelte	selection.txt
 7:1 7:1-7:14 7:1-48:2 7:1-70:2
 7:14 7:1-7:14 7:1-48:2 7:1-70:2

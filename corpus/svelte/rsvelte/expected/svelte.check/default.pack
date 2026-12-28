@@ -12061,6 +12061,9 @@
 === 3 pattern/nested-derived-shadows-prop.svelte	json
 []
 
+=== 3 pattern/nested-if-without-else.svelte	json
+[]
+
 === 3 pattern/nested-rules-of-an-element-outside-the-component.svelte	json
 []
 

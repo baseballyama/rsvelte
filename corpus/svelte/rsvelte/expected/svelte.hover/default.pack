@@ -28093,6 +28093,10 @@ https://svelte.dev/e/js_parse_error
 20:5 20:5-20:14 markdown fa2b1504bc7351b0
 20:23 20:23-20:26 markdown 4a87e9ccd6f2c172
 
+=== 76 pattern/nested-if-without-else.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
 === 399 pattern/nested-rules-of-an-element-outside-the-component.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
