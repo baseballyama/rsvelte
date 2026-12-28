@@ -621,3 +621,14 @@ export const a = new any();
 === 20 pattern/module-type-only-import-alias.svelte.ts	js
 export const x = 1;
 
+=== 112 pattern/override-parameter-property.ts	js
+class B {
+}
+export class C extends B {
+    x;
+    constructor(x) {
+        super();
+        this.x = x;
+    }
+}
+

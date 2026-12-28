@@ -217,8 +217,7 @@ impl<'a> Visit<'a> for Finder {
         let constructor = it.kind == MethodDefinitionKind::Constructor
             || (self.host == Host::Erasure && crate::strip::constructor::read_as_constructor(it));
         if constructor
-            && let Some(parameter) =
-                (it.value.params.items.iter()).find(|p| p.readonly || p.accessibility.is_some())
+            && let Some(parameter) = (it.value.params.items.iter()).find(|p| p.has_modifier())
         {
             self.found(Feature::ParameterProperty, parameter.span);
         }

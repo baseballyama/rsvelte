@@ -50248,6 +50248,14 @@ export const x = 1;
 
 <p>{selected()}</p>
 
+=== 89 pattern/override-parameter-property.ts	ts	module	-
+class B {}
+export class C extends B {
+	constructor(override x: number) {
+		super();
+	}
+}
+
 === 308 pattern/reactive-new-callee.svelte	svelte	runes	runes
 <script>
 	class DefaultMaterial {}
