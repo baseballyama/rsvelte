@@ -1,11 +1,12 @@
 //! The erasure of a `.svelte.ts` module, as TypeScript's emit erases it before upstream reads
 //! the module.
 
-use oxc_allocator::{Allocator, TakeIn, Vec as ArenaVec};
+use oxc_allocator::{Allocator, ArenaBox, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
-    Class, ClassBody, ClassElement, Declaration, Directive, ExportNamedDeclaration, Expression,
-    FunctionBody, FunctionType, ImportDeclaration, MethodDefinition, MethodDefinitionKind,
-    MethodDefinitionType, Program, Statement, TSModuleBlock,
+    BindingPattern, Class, ClassBody, ClassElement, Declaration, Directive, ExportNamedDeclaration,
+    Expression, FunctionBody, FunctionType, ImportDeclaration, MethodDefinition,
+    MethodDefinitionKind, MethodDefinitionType, Program, Statement, TSModuleBlock,
+    TSModuleReference, TSTypeName, VariableDeclarationKind,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{VisitMut, walk_mut};
@@ -15,6 +16,7 @@ use super::{
     constructor, is_erased_statement, is_type_export, is_type_import, is_type_only_element,
     is_type_only_import_alias,
 };
+use crate::build::Builder;
 use crate::instantiation::Instantiation;
 
 /// Removes from a module what TypeScript's emit removes, so that nothing analyzes it.
@@ -164,15 +166,43 @@ impl<'a> VisitMut<'a> for ModuleErasure<'a> {
     }
 
     /// A statement's body the emit removes, as in `if (a) type T = 1;`, leaves an empty one. The
-    /// emit keeps an import alias there, which acorn then refuses, and the instantiation of a
-    /// namespace there is not known, so the error that refuses one stays.
+    /// emit keeps an alias of a name there as a `var`, and one of a module as it is, which acorn
+    /// then refuses.
     fn visit_statement(&mut self, it: &mut Statement<'a>) {
-        let undecided = match it {
-            Statement::TSImportEqualsDeclaration(_) => true,
-            Statement::TSNamespaceDeclaration(namespace) => !namespace.declare,
-            _ => false,
-        };
-        if undecided || self.keeps(it) {
+        if let Statement::TSImportEqualsDeclaration(import) = it
+            && !import.import_kind.is_type()
+        {
+            if let TSModuleReference::ExternalModuleReference(_) = import.module_reference {
+                return;
+            }
+            let b = Builder::new(self.allocator);
+            let Statement::TSImportEqualsDeclaration(import) = it.take_in(&b) else {
+                unreachable!("matched as an alias");
+            };
+            let import = import.unbox();
+            // The `import` the error that refuses an alias below the top level is labelled at
+            // is gone from the emit.
+            if let Some(erased) = self.erased.as_mut() {
+                erased.push(Span::sized(import.span.start, "import".len() as u32));
+            }
+            let value = match import.module_reference {
+                TSModuleReference::IdentifierReference(id) => Expression::Identifier(id),
+                TSModuleReference::QualifiedName(name) => b.entity(TSTypeName::QualifiedName(name)),
+                TSModuleReference::ExternalModuleReference(_) => unreachable!("kept above"),
+            };
+            let id = BindingPattern::BindingIdentifier(ArenaBox::new_in(import.id, &b));
+            let declarator = b.declarator(id, Some(value));
+            let declaration = Declaration::new_variable_declaration(
+                import.span,
+                VariableDeclarationKind::Var,
+                b.vec([declarator]),
+                false,
+                &b,
+            );
+            *it = Statement::from(declaration);
+            return;
+        }
+        if self.keeps(it) {
             return walk_mut::walk_statement(self, it);
         }
         self.record(it, false);

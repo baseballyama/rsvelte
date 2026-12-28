@@ -91,8 +91,14 @@ fn acorn_accepts(
         // acorn-typescript reads any statement in an ambient namespace, which upstream then
         // refuses as a namespace with values, and checks the body of a function declaration only.
         // Nor does it check a declaration's name against the type keywords, such as `class any {}`;
-        // the emit erases such declarations, or keeps a class or an enum as JavaScript.
-        "1036" | "2368" | "2414" | "2427" | "2431" | "2457" => true,
+        // the emit erases such declarations, or keeps a class or an enum as JavaScript. It reads
+        // a namespace or a module declaration in any statement position, where the emit keeps one
+        // with values.
+        "1036" | "1234" | "1235" | "2368" | "2414" | "2427" | "2431" | "2457" => true,
+        // The emit keeps an import alias of a name in any statement list as a `var`.
+        "1232" if reader == TypeScriptReader::Erasing => {
+            locate(start, end, Find::NameAlias, visit).is_some()
+        }
         "1183" => locate(start, end, Find::Implementation, visit).is_none(),
         // acorn-typescript refuses `declare` on a getter in its own words. A setter stays
         // refused: oxc does not count its parameters once it has type parameters, and acorn does.

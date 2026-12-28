@@ -126,6 +126,20 @@ impl<'o> Builder<'o> {
         Expression::new_static_member_expression(SPAN, object, property, false, self)
     }
 
+    /// The value an entity name reads: `B.C` for `import A = B.C`.
+    #[must_use]
+    pub fn entity(&self, name: ast::TSTypeName<'o>) -> Expression<'o> {
+        match name {
+            ast::TSTypeName::IdentifierReference(id) => Expression::Identifier(id),
+            ast::TSTypeName::QualifiedName(name) => {
+                let name = name.unbox();
+                let object = self.entity(name.left);
+                self.member(object, &name.right.name)
+            }
+            ast::TSTypeName::ThisExpression(this) => Expression::ThisExpression(this),
+        }
+    }
+
     /// `object.property`, the property named at `span`, which the source map points back to.
     #[must_use]
     pub fn member_at(&self, object: Expression<'o>, property: &str, span: Span) -> Expression<'o> {

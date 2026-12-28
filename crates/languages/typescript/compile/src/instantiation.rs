@@ -68,7 +68,13 @@ impl<'a> Visit<'a> for Resolver<'a> {
                 self.record(&case.consequent, false);
                 return;
             }
-            _ => return,
+            // A namespace that is a statement's body, as in `if (a) namespace N {}`.
+            kind => {
+                for body in statement_bodies(kind).into_iter().flatten() {
+                    self.record(std::slice::from_ref(body), false);
+                }
+                return;
+            }
         };
         self.scopes.push(list);
         self.record(list, members);
@@ -204,6 +210,21 @@ impl Resolver<'_> {
             }
         }
         true
+    }
+}
+
+/// The statements `kind` has as bodies, not in a list.
+const fn statement_bodies(kind: AstKind<'_>) -> [Option<&Statement<'_>>; 2] {
+    match kind {
+        AstKind::IfStatement(it) => [Some(&it.consequent), it.alternate.as_ref()],
+        AstKind::LabeledStatement(it) => [Some(&it.body), None],
+        AstKind::WhileStatement(it) => [Some(&it.body), None],
+        AstKind::DoWhileStatement(it) => [Some(&it.body), None],
+        AstKind::ForStatement(it) => [Some(&it.body), None],
+        AstKind::ForInStatement(it) => [Some(&it.body), None],
+        AstKind::ForOfStatement(it) => [Some(&it.body), None],
+        AstKind::WithStatement(it) => [Some(&it.body), None],
+        _ => [None, None],
     }
 }
 

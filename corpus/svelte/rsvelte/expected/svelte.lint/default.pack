@@ -31035,6 +31035,12 @@ Rule: "svelte/consistent-selector-style"
 
 === 0 pattern/module-namespace-default-class.svelte.ts	lint.txt
 
+=== 258 pattern/module-nested-namespaces.svelte.ts	lint.txt
+11:28 11:32 no-unused-vars "'Dark' is defined but never used."
+18:12 18:17 no-unused-vars "'Local' is defined but never used."
+23:1 23:6 no-unused-labels "'outer:' is defined but never used."
+23:18 23:25 no-unused-vars "'Labeled' is defined but never used."
+
 === 0 pattern/module-optional-chain-assertion.svelte.ts	lint.txt
 
 === 0 pattern/module-parameter-property-duplicate-field.svelte.ts	lint.txt
