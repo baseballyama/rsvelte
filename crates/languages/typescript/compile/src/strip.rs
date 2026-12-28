@@ -215,33 +215,14 @@ pub fn strips(statement: &Statement<'_>) -> bool {
     is_type_only(statement) || is_ambient_enum(statement)
 }
 
-impl Strip<'_> {
-    /// Whether it removes `statement`.
-    fn removes(&self, statement: &Statement<'_>) -> bool {
-        if self.verbatim {
-            is_type_declaration(statement) || is_ambient_enum(statement)
-        } else {
-            strips(statement)
-        }
-    }
-}
-
 impl<'a> VisitMut<'a> for Strip<'a> {
     fn visit_statements(&mut self, it: &mut ArenaVec<'a, Statement<'a>>) {
-        it.retain(|s| !self.removes(s));
-        // What the list keeps stays, so only a statement's body reaches `visit_statement`.
-        for statement in it.iter_mut() {
-            walk_mut::walk_statement(self, statement);
+        if self.verbatim {
+            it.retain(|s| !is_type_declaration(s) && !is_ambient_enum(s));
+        } else {
+            it.retain(|s| !strips(s));
         }
-    }
-
-    /// A statement's body it removes, as in `if (a) type T = 1;`, leaves an empty one.
-    fn visit_statement(&mut self, it: &mut Statement<'a>) {
-        if !self.removes(it) {
-            return walk_mut::walk_statement(self, it);
-        }
-        let b = DummyAstBuilder::new(self.allocator);
-        *it = Statement::new_empty_statement(it.span(), &b);
+        walk_mut::walk_statements(self, it);
     }
 
     fn visit_import_declaration_specifiers(
