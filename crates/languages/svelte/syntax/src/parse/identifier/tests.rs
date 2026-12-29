@@ -45,3 +45,13 @@ fn a_bracket_that_does_not_match_an_end_or_an_open_string_is_an_error() {
     );
     assert_eq!(match_bracket("{ a = [b] ", b'{', b'}'), Err(Unmatched::End));
 }
+
+#[test]
+fn a_bracket_or_a_quote_in_a_comment_closes_nothing() {
+    let matched = |text| match_bracket(text, b'{', b'}');
+    assert_eq!(matched("{ a // } \"\n } x"), Ok(13));
+    assert_eq!(matched("{ a /* } ' */ } x"), Ok(15));
+    assert_eq!(matched("{ a = b / c } x"), Ok(13));
+    assert_eq!(matched("{ a // }"), Err(Unmatched::End));
+    assert_eq!(matched("{ a /* }"), Err(Unmatched::Comment(4)));
+}

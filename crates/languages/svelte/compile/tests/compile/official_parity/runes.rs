@@ -161,3 +161,14 @@ fn a_server_snippet_reads_a_store_and_a_derived_in_its_parameter_defaults() {
                       value=$.store_get($$store_subs??={},\"$fallback\",fallback),d=double())";
     assert!(server.contains(parameters), "{server}");
 }
+
+#[test]
+fn an_inspect_that_is_a_whole_body_leaves_an_empty_statement() {
+    // svelte 5.63.0 prints `if (a) ;;`, whose second `;` ends the `if`.
+    let source = "<script>export function f(a) { if (a) $inspect(a); l: $inspect(a).with(f); \
+        while (a) $inspect(...a); }</script>";
+    for target in [Target::Client, Target::Server] {
+        let code = squashed(source, target);
+        assert!(code.contains("if(a);l:;while(a);"), "{code}");
+    }
+}

@@ -3,7 +3,7 @@
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext, Facet};
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Diagnostic;
-use rsvelte_svelte_semantic::{Analyzed, component_input};
+use rsvelte_svelte_semantic::{Analyzed, Resolved, component_input};
 
 use crate::lower::{CompileErrors, Erasure, TYPESCRIPT_FEATURE, UNSUPPORTED};
 
@@ -16,10 +16,30 @@ impl Artifact for Planned {
     const NAME: &'static str = "svelte.render_plan";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        Some(crate::render_plan::RenderPlan::build(&compile_input(
-            context,
-        )?))
+        render_plan(context, false)
     }
+}
+
+/// The render plan of a development build, which runs the template's `{$inspect(…)}` tags.
+#[derive(Debug)]
+pub(crate) struct DevelopmentPlanned;
+
+impl Artifact for DevelopmentPlanned {
+    type Output = Option<crate::render_plan::RenderPlan>;
+
+    const NAME: &'static str = "svelte.render_plan.development";
+
+    fn compute(context: &DocumentContext<'_>) -> Self::Output {
+        render_plan(context, true)
+    }
+}
+
+fn render_plan(context: &DocumentContext<'_>, dev: bool) -> Option<crate::render_plan::RenderPlan> {
+    Some(crate::render_plan::RenderPlan::build(
+        &compile_input(context)?,
+        context.get::<Resolved>().as_ref()?,
+        dev,
+    ))
 }
 
 /// The document's component with the host's compile options.
@@ -179,7 +199,7 @@ impl Artifact for Validated {
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
         let input = component_input(context).expect("a parsed component is lowered to HIR");
         let res = context
-            .get::<rsvelte_svelte_semantic::Resolved>()
+            .get::<Resolved>()
             .as_ref()
             .expect("a parsed component is resolved");
         let inject_stylesheet = match context
@@ -216,10 +236,8 @@ pub fn compile_errors(
     erasure: Erasure,
 ) -> CompileErrors {
     // A style sheet that does not parse leaves no input, though lint may strip that style.
-    let (Some(input), Some(res)) = (
-        component_input(context),
-        context.get::<rsvelte_svelte_semantic::Resolved>().as_ref(),
-    ) else {
+    let (Some(input), Some(res)) = (component_input(context), context.get::<Resolved>().as_ref())
+    else {
         return CompileErrors::default();
     };
     // Validation assumes runes mode, as every compile here runs in it.

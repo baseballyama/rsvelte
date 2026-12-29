@@ -1,8 +1,12 @@
 //! The JavaScript errors acorn throws while upstream parses a component.
 
+use std::cell::OnceCell;
+
+use oxc_span::GetSpan;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_syntax::Parsed;
+use rsvelte_svelte_syntax::parse::ParseError;
 use rsvelte_svelte_syntax::syntax_tree::{Component, Style};
 use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::{SyntaxError, Tree};
@@ -94,8 +98,64 @@ pub fn fully_parsed<'a>(context: &'a DocumentContext<'_>) -> Result<&'a Componen
     Err(javascript.unwrap_or_else(|| error.clone()))
 }
 
+/// The component upstream's parser reads from the source `parsed` is of, which its loose parser
+/// reads when `loose`.
+///
+/// # Errors
+///
+/// The first error upstream's parser raises, as [`fully_parsed`] finds it. The loose parser goes
+/// on past one in an expression or a declaration tag, which the component keeps as oxc read it.
+pub fn read(parsed: Result<Component, ParseError>, loose: bool) -> Result<Component, Diagnostic> {
+    let javascript = |tree: &Tree, raised: &dyn Fn(u32) -> bool| {
+        let recovered = OnceCell::new();
+        raised_first(tree, &Semantic::of_each_part(tree), |error| {
+            let at = error.reported_at();
+            raised(at) && !(loose && recovered.get_or_init(|| recovered_parts(tree)).holds(at))
+        })
+    };
+    match parsed {
+        Err(error) => {
+            // Acorn has read the token the parser stops at.
+            let first = javascript(error.read(), &|at| at <= error.raised_at());
+            Err(first.unwrap_or_else(|| error.into()))
+        }
+        Ok(component) => {
+            let sheet = component.style_error().cloned();
+            let raised_at = (component.style.as_ref())
+                .filter(|_| sheet.is_some())
+                .map_or(u32::MAX, Style::raised_at);
+            let first = javascript(&component.javascript, &|at| at < raised_at);
+            first.or(sheet).map_or(Ok(component), Err)
+        }
+    }
+}
+
+/// The template's expressions and declaration tags, which the loose parser goes on after.
+fn recovered_parts(tree: &Tree) -> Parts {
+    let expressions = tree.expressions().map(|(_, expression)| expression.span());
+    let declarations = (tree.declarations()).map(|(_, declaration)| declaration.span);
+    Parts::new(expressions.chain(declarations))
+}
+
+/// Parts of a component, none inside another.
+struct Parts(Vec<oxc_span::Span>);
+
+impl Parts {
+    fn new(parts: impl Iterator<Item = oxc_span::Span>) -> Self {
+        let mut parts: Vec<_> = parts.collect();
+        parts.sort_unstable_by_key(|part| part.start);
+        Self(parts)
+    }
+
+    fn holds(&self, at: u32) -> bool {
+        let after = self.0.partition_point(|part| part.start <= at);
+        self.0[..after].last().is_some_and(|part| at < part.end)
+    }
+}
+
 /// The [`first_of`] error that upstream raises as it parses, as Svelte reports it. A name the
-/// template declares twice is not one: upstream's `declaration_duplicate`, raised later.
+/// template declares twice in two parts is not one: upstream's `declaration_duplicate`, raised
+/// later.
 fn raised_first<'s>(
     tree: &Tree,
     semantics: impl IntoIterator<Item = &'s Semantic>,
@@ -105,7 +165,8 @@ fn raised_first<'s>(
         let template = redeclared_by.is_some_and(|semantic| {
             outside_programs(tree, &error.diagnostic)
                 && (error.redeclared_at).is_some_and(|at| {
-                    semantic.redeclares_in_host_scope(at) && !in_parameters(tree, at)
+                    (semantic.redeclared_in_host_scope(at))
+                        .is_some_and(|before| !in_one_part(tree, before, at))
                 })
         });
         !template && keep(error)
@@ -141,11 +202,16 @@ fn first_of<'s>(
         .map(|(error, _)| error)
 }
 
-/// Whether `at` is in a parameter list the template declares, a snippet's: acorn rejects two
-/// parameters of one name as it parses, in the template too.
-fn in_parameters(tree: &Tree, at: u32) -> bool {
-    tree.parameters()
-        .any(|(_, parameters)| parameters.span.start <= at && at < parameters.span.end)
+/// Whether `before` and `at` are in one snippet's parameters or one `{let}` or `{const}` tag: acorn
+/// rejects two names it declares in one part as it parses, in the template too.
+fn in_one_part(tree: &Tree, before: u32, at: u32) -> bool {
+    let parameters = tree.parameters().map(|(_, parameters)| parameters.span);
+    // Upstream reads the pattern of a `{@const}` as one it assigns to.
+    let source = tree.source_text().as_bytes();
+    let declarations = (tree.declarations())
+        .map(|(_, declaration)| declaration.span)
+        .filter(|span| !source[..span.start as usize].ends_with(b"@"));
+    (parameters.chain(declarations)).any(|part| part.start <= before && at < part.end)
 }
 
 /// Whether `error` is outside the programs of `tree`, the component's scripts.

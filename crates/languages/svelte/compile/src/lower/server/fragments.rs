@@ -65,7 +65,7 @@ impl<'c, 'o> ServerCompilationContext<'c, 'o> {
             self.javascript,
             self.res,
             self.source_text,
-            &cleaned.items,
+            cleaned,
             self.development.hmr,
         ) {
             Some(Standalone::Render(tag)) => self.render_tag(tag, true, &mut template),

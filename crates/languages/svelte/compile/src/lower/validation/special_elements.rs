@@ -79,75 +79,89 @@ fn check_element_tags(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
 /// # Errors
 ///
 /// That error.
-pub(super) fn special_element_error(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
+pub(super) fn special_element_error(input: &CompileInput<'_>) -> Result<(), (u32, Diagnostic)> {
+    let tree = input.component.compiler_syntax_tree;
+    for (identifier, element) in tree.elements() {
+        let entered = tree.node(identifier).span.start_offset;
+        special_element(input, identifier, element).map_err(|error| (entered, error))?;
+        // Upstream checks a binding where it visits the directive, after the element's own checks.
+        global_bindings(input, element).map_err(|error| (error.span.start_offset, error))?;
+    }
+    Ok(())
+}
+
+/// What upstream checks as it enters `element`.
+fn special_element(
+    input: &CompileInput<'_>,
+    identifier: CompilerNodeIdentifier,
+    element: &Element,
+) -> Result<(), Diagnostic> {
     let tree = input.component.compiler_syntax_tree;
     let source = input.component.source_text;
-    for (identifier, element) in tree.elements() {
-        let attributes = tree.attributes(element.attributes);
-        match element.kind {
-            ElementKind::Metadata(Some(MetadataTag::Head)) | ElementKind::Title => {
-                if let Some(attribute) = attributes.first() {
-                    let (code, message) = if element.kind == ElementKind::Title {
-                        (
-                            "title_illegal_attribute",
-                            "`<title>` cannot have attributes nor directives",
-                        )
-                    } else {
-                        (
-                            "svelte_head_illegal_attribute",
-                            "`<svelte:head>` cannot have attributes nor directives",
-                        )
-                    };
-                    return invalid(code, message, attribute.span);
-                }
-                if element.kind == ElementKind::Title {
-                    for &child in tree.children(element.children) {
-                        if !matches!(
-                            tree.node(child).kind,
-                            NodeKind::Text { .. } | NodeKind::Expression { .. }
-                        ) {
-                            return invalid(
-                                "title_invalid_content",
-                                "`<title>` can only contain text and {tags}",
-                                tree.node(child).span,
-                            );
-                        }
-                    }
-                }
+    let attributes = tree.attributes(element.attributes);
+    match element.kind {
+        ElementKind::Metadata(Some(MetadataTag::Head)) | ElementKind::Title => {
+            if let Some(attribute) = attributes.first() {
+                let (code, message) = if element.kind == ElementKind::Title {
+                    (
+                        "title_illegal_attribute",
+                        "`<title>` cannot have attributes nor directives",
+                    )
+                } else {
+                    (
+                        "svelte_head_illegal_attribute",
+                        "`<svelte:head>` cannot have attributes nor directives",
+                    )
+                };
+                return invalid(code, message, attribute.span);
             }
-            ElementKind::Metadata(Some(MetadataTag::Boundary)) => {
-                for attribute in attributes {
+            if element.kind == ElementKind::Title {
+                for &child in tree.children(element.children) {
                     if !matches!(
-                        attribute.name.text(source),
-                        "onerror" | "failed" | "pending"
-                    ) || is_directive(&attribute.value)
-                    {
+                        tree.node(child).kind,
+                        NodeKind::Text { .. } | NodeKind::Expression { .. }
+                    ) {
                         return invalid(
-                            "svelte_boundary_invalid_attribute",
-                            "Valid attributes on `<svelte:boundary>` are `onerror` and `failed`",
-                            attribute.span,
-                        );
-                    }
-                    if single_expression(&attribute.value).is_none() {
-                        return invalid(
-                            "svelte_boundary_invalid_attribute_value",
-                            "Attribute value must be a non-string expression",
-                            attribute.span,
+                            "title_invalid_content",
+                            "`<title>` can only contain text and {tags}",
+                            tree.node(child).span,
                         );
                     }
                 }
             }
-            ElementKind::Metadata(Some(
-                tag @ (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body),
-            )) => {
-                no_children(tree, source, element)?;
-                validate_globals(source, tag, attributes)?;
-            }
-            ElementKind::Metadata(Some(MetadataTag::Component | MetadataTag::SelfRef)) => {
-                validate_dynamic_component(tree, identifier, element)?;
-            }
-            _ => {}
         }
+        ElementKind::Metadata(Some(MetadataTag::Boundary)) => {
+            for attribute in attributes {
+                if !matches!(
+                    attribute.name.text(source),
+                    "onerror" | "failed" | "pending"
+                ) || is_directive(&attribute.value)
+                {
+                    return invalid(
+                        "svelte_boundary_invalid_attribute",
+                        "Valid attributes on `<svelte:boundary>` are `onerror` and `failed`",
+                        attribute.span,
+                    );
+                }
+                if single_expression(&attribute.value).is_none() {
+                    return invalid(
+                        "svelte_boundary_invalid_attribute_value",
+                        "Attribute value must be a non-string expression",
+                        attribute.span,
+                    );
+                }
+            }
+        }
+        ElementKind::Metadata(Some(
+            tag @ (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body),
+        )) => {
+            no_children(tree, source, element)?;
+            validate_globals(source, tag, attributes)?;
+        }
+        ElementKind::Metadata(Some(MetadataTag::Component | MetadataTag::SelfRef)) => {
+            validate_dynamic_component(tree, identifier, element)?;
+        }
+        _ => {}
     }
     Ok(())
 }
@@ -193,10 +207,8 @@ fn validate_globals(
     tag: MetadataTag,
     attributes: &[Attribute],
 ) -> Result<(), Diagnostic> {
-    let host = match tag {
-        MetadataTag::Window => "svelte:window",
-        MetadataTag::Document => "svelte:document",
-        _ => "svelte:body",
+    let Some(host) = global_host(tag) else {
+        return Ok(());
     };
     for attribute in attributes {
         let plain = matches!(
@@ -224,7 +236,20 @@ fn validate_globals(
             );
         }
     }
-    // Upstream checks a binding where it visits the directive, after the element's attributes.
+    Ok(())
+}
+
+/// Upstream's `BindDirective` checks of a `<svelte:window>`, `<svelte:document>` or
+/// `<svelte:body>`.
+fn global_bindings(input: &CompileInput<'_>, element: &Element) -> Result<(), Diagnostic> {
+    let ElementKind::Metadata(Some(tag)) = element.kind else {
+        return Ok(());
+    };
+    let Some(host) = global_host(tag) else {
+        return Ok(());
+    };
+    let source = input.component.source_text;
+    let attributes = (input.component.compiler_syntax_tree).attributes(element.attributes);
     for attribute in attributes {
         if let AttributeValue::Bind(_) = attribute.value
             && GlobalBinding::of(tag, attribute.name.text(source)).is_none()
@@ -233,6 +258,15 @@ fn validate_globals(
         }
     }
     Ok(())
+}
+
+const fn global_host(tag: MetadataTag) -> Option<&'static str> {
+    match tag {
+        MetadataTag::Window => Some("svelte:window"),
+        MetadataTag::Document => Some("svelte:document"),
+        MetadataTag::Body => Some("svelte:body"),
+        _ => None,
+    }
 }
 
 /// Upstream's `disallow_children`, which spans the children.

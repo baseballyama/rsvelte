@@ -76,22 +76,19 @@ impl Semantic {
         })
     }
 
-    /// Whether the name declared again at `at` is in a scope a host opened, such as the scope of a
-    /// template block, rather than one its JavaScript opens: acorn reads the parts apart, so it
-    /// sees no name declared twice there.
+    /// Where the name declared again at `at` was declared before it, if it is in a scope a host
+    /// opened, such as the scope of a template block, rather than one its JavaScript opens: acorn
+    /// reads the parts apart, so it sees no name declared twice in two of them.
     #[must_use]
-    pub fn redeclares_in_host_scope(&self, at: u32) -> bool {
+    pub fn redeclared_in_host_scope(&self, at: u32) -> Option<u32> {
         let scoping = self.scoping();
-        scoping.symbol_ids().any(|symbol| {
-            scoping
-                .symbol_redeclarations(symbol)
-                .iter()
-                .any(|declaration| declaration.span.start == at)
-                && matches!(
-                    self.nodes()
-                        .kind(scoping.get_node_id(scoping.symbol_scope_id(symbol))),
-                    AstKind::Program(_)
-                )
+        scoping.symbol_ids().find_map(|symbol| {
+            let declarations = scoping.symbol_redeclarations(symbol);
+            declarations.iter().find(|it| it.span.start == at)?;
+            let scope = scoping.get_node_id(scoping.symbol_scope_id(symbol));
+            matches!(self.nodes().kind(scope), AstKind::Program(_)).then_some(())?;
+            let starts = declarations.iter().map(|it| it.span.start);
+            starts.filter(|&start| start < at).max()
         })
     }
 

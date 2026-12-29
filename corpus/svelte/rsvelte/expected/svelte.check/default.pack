@@ -8320,6 +8320,9 @@
 	}
 ]
 
+=== 3 pattern/each-else-shared-anchor.svelte	json
+[]
+
 === 193 pattern/each-parenthesized-without-as.svelte	json
 [
 	{
@@ -8430,6 +8433,12 @@
 []
 
 === 3 pattern/input-default-value-style-directive.svelte	json
+[]
+
+=== 3 pattern/inspect-spread.svelte	json
+[]
+
+=== 3 pattern/inspect-tags.svelte	json
 []
 
 === 3 pattern/issues/008-comment-props-destructure.svelte	json
@@ -12198,6 +12207,9 @@
 		}
 	}
 ]
+
+=== 3 pattern/snippet-parameter-default-parentheses.svelte	json
+[]
 
 === 3 pattern/snippet-parameter-defaults-on-the-server.svelte	json
 []

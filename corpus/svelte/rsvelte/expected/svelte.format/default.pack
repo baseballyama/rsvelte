@@ -34809,6 +34809,23 @@ https://svelte.dev/e/expected_token
   5 | {#each items /* as item */}
   6 | 	text
 
+=== 540 pattern/each-else-shared-anchor.svelte	svelte
+<script>
+  import Child from "./Child.svelte";
+  let { items, other, html } = $props();
+</script>
+
+{#each items as item}{item}{:else}<Child />{/each}
+{#each items as item}{item}{:else}{#if other}a{/if}{/each}
+{#each items as item}{item}{:else}{#each other as o}{o}{:else}<Child
+    />{/each}{/each}
+{#each items as item}{item}{:else}{@html html}{/each}
+{#each items as item}{item}{:else}<!-- nothing -->{/each}
+{#each items as item}{item}{:else}{@const a = 1}{/each}
+<ul>
+  {#each items as item}<li>{item}</li>{:else}<Child />{/each}
+</ul>
+
 === 176 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -34929,6 +34946,40 @@ https://svelte.dev/e/expected_token
 
 <input defaultValue="a" style:color={b} />
 <input defaultChecked={b} class:on={b} style:width="1px" />
+
+=== 218 pattern/inspect-spread.svelte	svelte
+<script>
+  let list = $state([1]);
+
+  function f(a) {
+    if (a) {
+      $inspect(...a);
+    }
+  }
+  $inspect(...list);
+  $inspect(1, ...list).with(f);
+</script>
+
+<button onclick={() => f(list)}>{list.length}</button>
+
+=== 688 pattern/inspect-tags.svelte	svelte
+<script>
+  import Child from "./Child.svelte";
+  let items = $state([1]);
+  let value = $state(1);
+</script>
+
+<svelte:head><title>{$inspect(value)}title {value}</title></svelte:head>
+{$inspect(value)}
+<p>a{$inspect(value)}b</p>
+<p>{$inspect(value).with(console.trace)}</p>
+{#each items as item, index (item)}{$inspect(item, index)}<b>{item}</b>{/each}
+{#each items as item}{item}{:else}{$inspect(value)}{/each}
+{#if value}{$inspect(value)}<Child />{/if}
+<Child>{$inspect(value)}</Child>
+<select><option>{$inspect(value)}{value}</option></select>
+<svelte:element this={value}>{$inspect(...items)}</svelte:element>
+<div contenteditable="true" bind:innerHTML={value}>{$inspect(value)}</div>
 
 === 153 pattern/issues/008-comment-props-destructure.svelte	svelte
 <script>
@@ -47891,6 +47942,16 @@ https://svelte.dev/e/element_invalid_closing_tag
 > 3 | </div>
     |      ^
   4 |
+
+=== 219 pattern/snippet-parameter-default-parentheses.svelte	svelte
+<script>
+  let { value } = $props();
+</script>
+
+{#snippet a(x = 1, y = value, z = value.b)}{x}{y}{z}{/snippet}
+{#snippet b({ x = value, y = (1, 2) }, [z = value.c])}{x}{y}{z}{/snippet}
+{@render a()}
+{@render b({}, [])}
 
 === 373 pattern/snippet-parameter-defaults-on-the-server.svelte	svelte
 <script>

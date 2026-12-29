@@ -8,7 +8,6 @@ use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{DeclarationIdentifier, document_span};
 
-use super::javascript::javascript_failure;
 use super::loose::find_matching_bracket;
 use super::{ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
@@ -64,12 +63,7 @@ impl Parser<'_, '_> {
                 if let Some(unread) = self.unread_declaration(start_offset, mark) {
                     return Ok(Some(unread));
                 }
-                let failure = javascript_failure(error);
-                // Upstream reads a statement that runs to the end of the input as unclosed.
-                if failure.span.start_offset as usize == self.source_text.len() {
-                    return self.unexpected_eof();
-                }
-                return Err(failure);
+                return Err(self.template_failure(error));
             }
         };
         let declaration = match statement {

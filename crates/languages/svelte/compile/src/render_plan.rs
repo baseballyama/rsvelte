@@ -1,11 +1,16 @@
 //! Target independent render regions, fixed before JavaScript lowering.
 
+use std::borrow::Cow;
+
 use rsvelte_kernel::index::{IndexRange, IndexVector};
 use rsvelte_kernel::newtype_index;
+use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     AttributeIdentifier, AttributeValue, Children, CompilerNodeIdentifier, CompilerSyntaxTree,
     ElementKind, MetadataTag, NodeKind,
 };
+use rsvelte_svelte_semantic::input::ComponentInput;
+use rsvelte_svelte_semantic::resolve::Resolution;
 use rsvelte_typescript_tree::ExpressionIdentifier;
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -23,11 +28,34 @@ newtype_index!(
 
 #[derive(Debug)]
 pub struct Region {
+    /// The nodes with no place in the markup, a development build's `{$inspect(…)}` tags last.
     pub hoisted: Box<[CompilerNodeIdentifier]>,
     pub items: Box<[Item]>,
     pub text_first: bool,
+    /// Whether a lone component or render tag may mount at the block's own anchor.
+    pub shares_anchor: bool,
     /// Upstream's inferred fragment namespace, which picks the template function.
     pub namespace: Namespace,
+}
+
+/// What the regions are planned from.
+#[derive(Clone, Copy)]
+struct Source<'a> {
+    input: &'a CompileInput<'a>,
+    res: &'a Resolution,
+    dev: bool,
+}
+
+impl Source<'_> {
+    fn is_inspection(self, node: CompilerNodeIdentifier) -> bool {
+        let ComponentInput {
+            compiler_syntax_tree,
+            javascript,
+            ..
+        } = self.input.component;
+        matches!(compiler_syntax_tree.node(node).kind, NodeKind::Expression { expression }
+            if self.res.is_inspection(javascript.get_expression(expression)))
+    }
 }
 
 /// Each slot's name and region.
@@ -43,27 +71,31 @@ pub struct RenderPlan {
     /// The `{expression}` tags inside an element whose content is bound, which upstream's
     /// `bound_contenteditable` writes once instead of in the render effect.
     editable: FxHashSet<ExpressionIdentifier>,
+    /// The `{$inspect(…)}` tags the build drops, by where each starts.
+    dropped: Vec<Span>,
     /// [`template_end`] of the document.
     template_end: u32,
 }
 
 impl RenderPlan {
     #[must_use]
-    pub fn build(input: &CompileInput<'_>) -> Self {
+    pub fn build(input: &CompileInput<'_>, res: &Resolution, dev: bool) -> Self {
         let mut plan = Self {
             namespaces: Namespaces::build(input),
             regions: IndexVector::new(),
             source_regions: FxHashMap::default(),
             slots: FxHashMap::default(),
             editable: bound_editable_tags(input),
+            dropped: Vec::new(),
             template_end: template_end(input.component.source_text),
         };
         plan.region(
-            input,
+            Source { input, res, dev },
             input.component.compiler_syntax_tree.root,
             Parent::Root,
             preserves_whitespace(input),
         );
+        plan.dropped.sort_unstable_by_key(|tag| tag.start_offset);
         plan
     }
 
@@ -82,6 +114,15 @@ impl RenderPlan {
     #[must_use]
     pub(crate) fn in_bound_editable(&self, expression: ExpressionIdentifier) -> bool {
         self.editable.contains(&expression)
+    }
+
+    /// Whether `offset` is in an `{$inspect(…)}` tag the build drops.
+    #[must_use]
+    pub(crate) fn is_dropped(&self, offset: u32) -> bool {
+        let next = (self.dropped).partition_point(|tag| tag.start_offset <= offset);
+        self.dropped[..next]
+            .last()
+            .is_some_and(|tag| offset < tag.end_offset)
     }
 
     /// # Panics
@@ -114,7 +155,7 @@ impl RenderPlan {
 
     fn region(
         &mut self,
-        input: &CompileInput<'_>,
+        source: Source<'_>,
         children: Children,
         parent: Parent<'_>,
         preserve: bool,
@@ -123,28 +164,35 @@ impl RenderPlan {
         if self.source_regions.contains_key(&children) {
             return;
         }
-        let nodes = input.component.compiler_syntax_tree.children(children);
-        let identifier = self.nodes_region(input, nodes, parent, preserve);
+        let nodes = source
+            .input
+            .component
+            .compiler_syntax_tree
+            .children(children);
+        let identifier = self.nodes_region(source, nodes, parent, preserve);
         self.source_regions.insert(children, identifier);
     }
 
     fn component_regions(
         &mut self,
-        input: &CompileInput<'_>,
+        source: Source<'_>,
         component: CompilerNodeIdentifier,
         children: Children,
         preserve: bool,
     ) {
-        self.region(input, children, Parent::Component, preserve);
-        let tree = input.component.compiler_syntax_tree;
-        let source = input.component.source_text;
-        let Some(groups) = slot_groups(tree, source, tree.children(children)) else {
+        self.region(source, children, Parent::Component, preserve);
+        let ComponentInput {
+            compiler_syntax_tree: tree,
+            source_text,
+            ..
+        } = source.input.component;
+        let Some(groups) = slot_groups(tree, source_text, tree.children(children)) else {
             return;
         };
         let slots = groups
             .into_iter()
             .map(|(name, nodes)| {
-                let region = self.nodes_region(input, &nodes, Parent::Component, preserve);
+                let region = self.nodes_region(source, &nodes, Parent::Component, preserve);
                 (name.into(), region)
             })
             .collect();
@@ -153,45 +201,66 @@ impl RenderPlan {
 
     fn nodes_region(
         &mut self,
-        input: &CompileInput<'_>,
+        source: Source<'_>,
         nodes: &[CompilerNodeIdentifier],
         parent: Parent<'_>,
         preserve: bool,
     ) -> RegionIdentifier {
-        let tree = input.component.compiler_syntax_tree;
-        let (namespace, drops_whitespace) =
-            self.namespaces
-                .fragment(tree, input.component.source_text, nodes);
-        let cleaned = clean_nodes(
+        let ComponentInput {
+            compiler_syntax_tree: tree,
+            source_text,
+            ..
+        } = source.input.component;
+        let (namespace, drops_whitespace) = self.namespaces.fragment(tree, source_text, nodes);
+        let inspected = nodes.iter().any(|&node| source.is_inspection(node));
+        let (inspections, rendered) = if inspected {
+            let (inspections, rendered): (Vec<_>, Vec<_>) =
+                nodes.iter().partition(|&&node| source.is_inspection(node));
+            (inspections, Cow::Owned(rendered))
+        } else {
+            (Vec::new(), Cow::Borrowed(nodes))
+        };
+        let mut cleaned = clean_nodes(
             tree,
-            input.component.source_text,
+            source_text,
             parent,
-            nodes,
+            &rendered,
             preserve,
             drops_whitespace,
             self.template_end,
         );
+        if source.dev {
+            cleaned.hoisted.extend(inspections);
+        } else {
+            self.dropped
+                .extend(inspections.iter().map(|&node| tree.node(node).span));
+        }
+        let is_fallback = matches!(parent, Parent::EachFallback);
+        if is_fallback && cleaned.items.is_empty() && !cleaned.hoisted.is_empty() {
+            cleaned.items.push(Item::Comment);
+        }
         let region = Region {
-            hoisted: cleaned.hoisted,
+            hoisted: cleaned.hoisted.into_boxed_slice(),
             items: cleaned.items.into_boxed_slice(),
             text_first: cleaned.text_first,
+            shares_anchor: !is_fallback,
             namespace,
         };
         let identifier = self.regions.push(region);
         for &node in nodes {
             match &tree.node(node).kind {
                 NodeKind::Element(element) if element.kind.renders_component() => {
-                    self.component_regions(input, node, element.children, preserve);
+                    self.component_regions(source, node, element.children, preserve);
                 }
                 NodeKind::Element(element) => {
-                    let tag = element.name.text(input.component.source_text);
+                    let tag = element.name.text(source_text);
                     let tag = if tag.bytes().any(|byte| byte.is_ascii_uppercase()) {
-                        std::borrow::Cow::Owned(tag.to_ascii_lowercase())
+                        Cow::Owned(tag.to_ascii_lowercase())
                     } else {
-                        std::borrow::Cow::Borrowed(tag)
+                        Cow::Borrowed(tag)
                     };
                     self.region(
-                        input,
+                        source,
                         element.children,
                         Parent::Element(&tag),
                         preserve
@@ -204,25 +273,25 @@ impl RenderPlan {
                     otherwise,
                 } => {
                     for branch in tree.branches(*branches) {
-                        self.region(input, branch.body, Parent::Block, preserve);
+                        self.region(source, branch.body, Parent::Block, preserve);
                     }
                     if let Some(otherwise) = otherwise {
-                        self.region(input, *otherwise, Parent::Block, preserve);
+                        self.region(source, *otherwise, Parent::Block, preserve);
                     }
                 }
                 NodeKind::Each(each) => {
-                    self.region(input, each.body, Parent::Each, preserve);
+                    self.region(source, each.body, Parent::Each, preserve);
                     if let Some(fallback) = each.fallback {
-                        self.region(input, fallback, Parent::Each, preserve);
+                        self.region(source, fallback, Parent::EachFallback, preserve);
                     }
                 }
                 NodeKind::Key { .. } | NodeKind::Await(_) => {
                     for c in tree.child_lists(node) {
-                        self.region(input, c, Parent::Block, preserve);
+                        self.region(source, c, Parent::Block, preserve);
                     }
                 }
                 NodeKind::Snippet(snippet) => {
-                    self.region(input, snippet.body, Parent::Snippet, preserve);
+                    self.region(source, snippet.body, Parent::Snippet, preserve);
                 }
                 NodeKind::Text { .. }
                 | NodeKind::Comment { .. }

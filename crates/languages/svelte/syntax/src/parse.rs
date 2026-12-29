@@ -477,6 +477,11 @@ impl<'a> Parser<'a, '_> {
                 "unterminated_string_constant",
                 "Unterminated string constant",
             ),
+            identifier::Unmatched::Comment(offset) => Err(svelte_error(
+                "js_parse_error",
+                "Unterminated comment",
+                at(offset),
+            )),
             identifier::Unmatched::Bracket {
                 at: offset,
                 expected,
@@ -491,11 +496,16 @@ impl<'a> Parser<'a, '_> {
     /// Upstream's `unexpected_eof`, at the end of the input.
     #[cold]
     fn unexpected_eof<T>(&self) -> ParseResult<T> {
+        Err(self.end_of_input())
+    }
+
+    #[cold]
+    fn end_of_input(&self) -> Diagnostic {
         let end = self.source_text.len() as u32;
-        Self::err_at(
-            Span::new(end, end),
+        svelte_error(
             "unexpected_eof",
             "Unexpected end of input",
+            Span::new(end, end),
         )
     }
 

@@ -25,13 +25,15 @@ pub(super) enum Unmatched {
     End,
     /// A string or template literal that opens just before this offset does not close.
     Quote(usize),
+    /// The block comment at this offset does not close.
+    Comment(usize),
     /// The bracket at this offset is not `expected`.
     Bracket { at: usize, expected: u8 },
 }
 
-/// The length of the bracketed text `s` starts with, through its matching bracket. Strings are
-/// skipped, and a template literal's `${…}` is matched with the default brackets, as upstream
-/// `match_bracket` does.
+/// The length of the bracketed text `s` starts with, through its matching bracket. Strings and
+/// comments are skipped, and a template literal's `${…}` is matched with the default brackets, as
+/// upstream `match_bracket` does.
 pub(super) fn match_bracket(s: &str, open: u8, close: u8) -> Result<usize, Unmatched> {
     /// What closes an open construct, and whether the default brackets apply inside it.
     #[derive(Clone, Copy, PartialEq, Eq)]
@@ -98,6 +100,16 @@ pub(super) fn match_bracket(s: &str, open: u8, close: u8) -> Result<usize, Unmat
                 i += 1;
             }
             b'`' => stack.push((Open::Template, i)),
+            b'/' if let Some(b'/' | b'*') = b.get(i) => {
+                let rest = &b[i + 1..];
+                let length = if b[i] == b'/' {
+                    (rest.iter().position(|c| matches!(c, b'\n' | b'\r'))).ok_or(Unmatched::End)?
+                } else {
+                    let close = rest.windows(2).position(|pair| pair == b"*/");
+                    close.ok_or(Unmatched::Comment(i - 1))? + 2
+                };
+                i += 1 + length;
+            }
             c if let Some(close) = opener(c, default) => {
                 stack.push((Open::Bracket { close, default }, i));
             }

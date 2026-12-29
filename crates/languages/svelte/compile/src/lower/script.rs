@@ -501,7 +501,8 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             *it = Statement::new_empty_statement(span, self.b);
             return;
         }
-        if inspect(self.res, it) == Some(Inspect::Trace) {
+        // A development build lowers the call of `$inspect(…)`.
+        if inspect(self.res, it).is_some_and(|i| i == Inspect::Trace || !self.dev) {
             *it = Statement::new_empty_statement(span, self.b);
             return;
         }
