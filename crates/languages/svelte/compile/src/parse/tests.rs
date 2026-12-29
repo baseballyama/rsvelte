@@ -153,6 +153,25 @@ fn a_part_counts_lines_from_where_its_parse_starts() {
 }
 
 #[test]
+fn the_parts_of_one_read_count_the_terminators_between_them() {
+    let json = syntax_tree("{@debug a,\u{2028}b}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":11,"end":12,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    // A snippet's parameters are one read and its body is another.
+    let json = syntax_tree("{#snippet s(a,\u{2028}b)}{a}{/snippet}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":15,"end":16,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"a","start":19,"end":20,"#,
+        r#""loc":{"start":{"line":1,"column":19},"end":{"line":1,"column":20}}"#
+    )));
+}
+
+#[test]
 fn the_options_hold_the_value_svelte_reads() {
     for (option, value) in [
         ("namespace={\"svg\"}", r#""namespace":"svg""#),

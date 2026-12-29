@@ -104,11 +104,13 @@ impl Printer<'_> {
             p.identifier(name, None);
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
+            // svelte reads them all from the `(`.
+            let read = Some(parameters.span.start);
             for parameter in &parameters.items {
-                p.javascript(parameter);
+                p.javascript_read(parameter, read);
             }
             if let Some(rest) = &parameters.rest {
-                p.javascript(&**rest);
+                p.javascript_read(&**rest, read);
             }
             p.out.end();
             if let Some(type_parameters) = type_parameters {
@@ -222,8 +224,14 @@ impl Printer<'_> {
             &TemplateNode::Debug { identifiers, span } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
+                    // svelte reads them as one expression from the end of `debug`.
+                    let read = p
+                        .text(span)
+                        .find("debug")
+                        .map(|at| span.start_offset + at as u32 + 5);
                     for &identifier in p.component.debug_identifiers(identifiers) {
-                        p.expression(identifier);
+                        let identifier = p.component.javascript.get_expression(identifier);
+                        p.javascript_read(identifier, read);
                     }
                     p.out.end();
                 });

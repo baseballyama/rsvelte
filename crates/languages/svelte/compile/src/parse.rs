@@ -397,6 +397,13 @@ impl<'a> Printer<'a> {
     /// A JavaScript part of the template, with the comments acorn reads around it: those
     /// inside it and those only whitespace apart from it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
+        self.javascript_read(node, None);
+    }
+
+    /// A part that one acorn read starting at `read` holds with others, as svelte reads the
+    /// identifiers of a `{@debug}` or a snippet's parameters; by itself, its read starts at
+    /// its first comment or token.
+    fn javascript_read(&mut self, node: &(impl ESTree + oxc_span::GetSpan), read: Option<u32>) {
         let span = node.span();
         let comments = self.comments;
         let blank = |text: &str| text.chars().all(char::is_whitespace);
@@ -418,9 +425,8 @@ impl<'a> Printer<'a> {
         }
         // svelte's acorn starts at the first comment or token of the part.
         let first = comments[start..end].first().map(|c| c.span.start_offset);
-        let origin = self
-            .out
-            .origin(first.map_or(span.start, |c| c.min(span.start)), false);
+        let at = read.unwrap_or_else(|| first.map_or(span.start, |c| c.min(span.start)));
+        let origin = self.out.origin(at, false);
         self.out.javascript(node, start..end, origin);
     }
 
