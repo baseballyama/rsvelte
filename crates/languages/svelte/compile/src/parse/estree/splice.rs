@@ -22,6 +22,15 @@ pub(in crate::parse) struct Placed {
     closed: u32,
 }
 
+/// Values taken out where oxc writes them, to write where acorn does.
+pub(in crate::parse) struct Hoisted {
+    tokens: Vec<u32>,
+    /// Where they were written.
+    from: usize,
+    /// The nodes among them, by their order in the part.
+    nodes: std::ops::Range<u32>,
+}
+
 /// The place of a node whose tokens were taken back.
 const GONE: usize = usize::MAX;
 
@@ -65,6 +74,36 @@ impl Writer<'_> {
             }
         }
         self.out.keep_field(mark, key);
+    }
+
+    /// Takes out the one value written since `mark`, whose first node is the `first`-th.
+    pub(super) fn hoisted_since(&mut self, mark: Mark, first: u32) -> Hoisted {
+        Hoisted {
+            tokens: self.out.cut(mark.at()),
+            from: mark.at(),
+            nodes: first..self.seen,
+        }
+    }
+
+    /// Writes `hoisted` here, in the node opened `parent`-th.
+    pub(super) fn paste(&mut self, hoisted: &Hoisted, parent: Option<u32>) {
+        let to = self.out.len();
+        if self.shape.is_some() {
+            for placed in &mut self.placed[hoisted.nodes.start as usize..hoisted.nodes.end as usize]
+            {
+                for place in [&mut placed.at, &mut placed.close, &mut placed.end] {
+                    if *place != GONE {
+                        *place = *place - hoisted.from + to;
+                    }
+                }
+            }
+        }
+        if let Some(shape) = &mut self.shape
+            && let Some(node) = shape.nodes.get_mut(hoisted.nodes.start as usize)
+        {
+            node.parent = parent;
+        }
+        self.out.paste(&hoisted.tokens);
     }
 
     /// Puts the one value written since `mark` in an array, a token before it.

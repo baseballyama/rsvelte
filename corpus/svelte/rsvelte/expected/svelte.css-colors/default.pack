@@ -4617,6 +4617,8 @@
 
 === 0 pattern/generic-method-declare.svelte	colors.txt
 
+=== 0 pattern/generic-method-type-parameters.svelte	colors.txt
+
 === 0 pattern/global-focused-bindings.svelte	colors.txt
 
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	colors.txt
