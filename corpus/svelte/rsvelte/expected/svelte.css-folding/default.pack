@@ -4269,6 +4269,8 @@
 []
 === 2 pattern/generic-method-declare.svelte	folding.json
 []
+=== 2 pattern/generic-method-type-parameters.svelte	folding.json
+[]
 === 2 pattern/global-focused-bindings.svelte	folding.json
 []
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json

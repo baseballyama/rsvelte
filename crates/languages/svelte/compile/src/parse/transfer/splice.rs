@@ -33,6 +33,11 @@ impl Builder {
         self.tokens.split_off(from)
     }
 
+    /// Writes `tokens`, a value taken out with [`Self::cut`].
+    pub(in crate::parse) fn paste(&mut self, tokens: &[u32]) {
+        self.tokens.extend_from_slice(tokens);
+    }
+
     /// Makes the object whose token is at `at` one of `shape`.
     pub(in crate::parse) fn reshape(&mut self, at: usize, shape: u32) {
         self.tokens[at] = self.object_token(shape);

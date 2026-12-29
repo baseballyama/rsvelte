@@ -116,6 +116,12 @@ pub(super) fn attach(
             children[parent as usize].push(index as u32);
         }
     }
+    // A method's type parameters come before its function, which oxc wrote them in.
+    for (node, children) in shape.nodes.iter().zip(&mut children) {
+        if node.kind.ends_with("MethodDefinition") {
+            children.sort_by_key(|&child| shape.nodes[child as usize].start);
+        }
+    }
     let mut walk = Walk {
         nodes: &shape.nodes,
         children: &children,

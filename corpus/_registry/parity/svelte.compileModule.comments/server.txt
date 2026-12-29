@@ -1,4 +1,4 @@
-# svelte.compileModule.comments/server: 5292 match
+# svelte.compileModule.comments/server: 5301 match
 svelte/layerchart/packages/layerchart/src/lib/components/Circle/Circle.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ClipPath/ClipPath.shared.svelte.ts	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Group/Group.shared.svelte.ts	mismatch
@@ -692,7 +692,6 @@ svelte/typescript/async/es5/asyncClass_es5.svelte.ts	official-rejected
 svelte/typescript/async/es5/asyncGetter_es5.svelte.ts	official-rejected
 svelte/typescript/async/es5/functionDeclarations/asyncFunctionDeclaration11_es5.svelte.ts	official-rejected
 svelte/typescript/async/es5/functionDeclarations/asyncFunctionDeclaration12_es5.svelte.ts	official-rejected
-svelte/typescript/async/es5/functionDeclarations/asyncFunctionDeclaration15_es5.svelte.ts	mismatch
 svelte/typescript/async/es5/functionDeclarations/asyncFunctionDeclaration2_es5.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction2_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncArrowFunction/asyncArrowFunction3_es6.svelte.ts	official-rejected
@@ -704,13 +703,11 @@ svelte/typescript/async/es6/asyncSetter_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/asyncWithVarShadowing_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration11_es6.svelte.ts	official-rejected
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration12_es6.svelte.ts	official-rejected
-svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration15_es6.svelte.ts	mismatch
 svelte/typescript/async/es6/functionDeclarations/asyncFunctionDeclaration2_es6.svelte.ts	official-rejected
 svelte/typescript/classes/awaitAndYieldInProperty.svelte.ts	official-rejected
 svelte/typescript/classes/classDeclarations/classAbstractKeyword/classAbstractMergedDeclaration.svelte.ts	official-rejected
 svelte/typescript/classes/classDeclarations/classAndVariableWithSameName.svelte.ts	official-rejected
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendingOptionalChain.svelte.ts	refused
-svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItself.svelte.ts	mismatch
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItselfIndirectly.svelte.ts	mismatch
 svelte/typescript/classes/classDeclarations/classHeritageSpecification/classExtendsItselfIndirectly2.svelte.ts	mismatch
 svelte/typescript/classes/classStaticBlock/classStaticBlock20.svelte.ts	refused
@@ -816,8 +813,6 @@ svelte/typescript/es6/modules/multipleDefaultExports04.svelte.ts	official-reject
 svelte/typescript/es6/modules/multipleDefaultExports05.svelte.ts	official-rejected
 svelte/typescript/es6/newTarget/invalidNewTarget.es5.svelte.ts	official-rejected
 svelte/typescript/es6/newTarget/invalidNewTarget.es6.svelte.ts	official-rejected
-svelte/typescript/es6/shorthandPropertyAssignment/objectLiteralShorthandPropertiesAssignmentError.svelte.ts	mismatch
-svelte/typescript/es6/shorthandPropertyAssignment/objectLiteralShorthandPropertiesAssignmentErrorFromMissingIdentifier.svelte.ts	mismatch
 svelte/typescript/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInRegularExpressions07.svelte.ts	official-rejected
 svelte/typescript/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInRegularExpressions19.svelte.ts	official-rejected
 svelte/typescript/es6/variableDeclarations/VariableDeclaration11_es6.svelte.ts	official-rejected
@@ -928,7 +923,6 @@ svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithBoolea
 svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithNumberType.svelte.ts	skipped
 svelte/typescript/expressions/unaryOperators/voidOperator/voidOperatorWithStringType.svelte.ts	skipped
 svelte/typescript/expressions/valuesAndReferences/assignmentToParenthesizedIdentifiers.svelte.ts	skipped
-svelte/typescript/externalModules/asiPreventsParsingAsAmbientExternalModule01.svelte.ts	mismatch
 svelte/typescript/externalModules/es6/es6modulekind.svelte.ts	skipped
 svelte/typescript/externalModules/es6/es6modulekindWithES2015Target.svelte.ts	skipped
 svelte/typescript/externalModules/es6/es6modulekindWithES5Target.svelte.ts	official-rejected
@@ -962,8 +956,6 @@ svelte/typescript/internalModules/importDeclarations/shadowedInternalModule.svel
 svelte/typescript/internalModules/moduleBody/invalidModuleWithStatementsOfEveryKind.svelte.ts	official-rejected
 svelte/typescript/internalModules/moduleBody/invalidModuleWithVarStatements.svelte.ts	official-rejected
 svelte/typescript/internalModules/moduleBody/moduleWithStatementsOfEveryKind.svelte.ts	skipped
-svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespace01.svelte.ts	mismatch
-svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespace02.svelte.ts	mismatch
 svelte/typescript/internalModules/moduleDeclarations/asiPreventsParsingAsNamespace05.svelte.ts	skipped
 svelte/typescript/internalModules/moduleDeclarations/instantiatedModule.svelte.ts	skipped
 svelte/typescript/jsdoc/jsdocDisallowedInTypescript.svelte.ts	refused
@@ -1010,7 +1002,7 @@ svelte/typescript/parser/ecmascript5/MemberVariableDeclarations/parserMemberVari
 svelte/typescript/parser/ecmascript5/ModuleDeclarations/parserModule1.svelte.ts	skipped
 svelte/typescript/parser/ecmascript5/ObjectTypes/parserObjectType6.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList1.svelte.ts	official-rejected
-svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	mismatch
+svelte/typescript/parser/ecmascript5/ParameterLists/parserParameterList7.svelte.ts	unexpected
 svelte/typescript/parser/ecmascript5/Protected/Protected1.svelte.ts	refused
 svelte/typescript/parser/ecmascript5/Statements/BreakStatements/parser_breakNotInIterationOrSwitchStatement1.svelte.ts	official-rejected
 svelte/typescript/parser/ecmascript5/Statements/BreakStatements/parser_breakNotInIterationOrSwitchStatement2.svelte.ts	official-rejected
@@ -1093,7 +1085,6 @@ svelte/typescript/types/specifyingTypes/typeQueries/typeofANonExportedType.svelt
 svelte/typescript/types/specifyingTypes/typeQueries/typeofAnExportedType.svelte.ts	official-rejected
 svelte/typescript/types/stringLiteral/stringLiteralTypesInVariableDeclarations01.svelte.ts	official-rejected
 svelte/typescript/types/typeParameters/typeArgumentLists/instantiationExpressions.svelte.ts	refused
-svelte/typescript/types/typeParameters/typeArgumentLists/typeParameterAsTypeParameterConstraint2.svelte.ts	mismatch
 svelte/typescript/types/typeRelationships/assignmentCompatibility/anyAssignabilityInInheritance.svelte.ts	skipped
 svelte/typescript/types/typeRelationships/subtypesAndSuperTypes/enumIsNotASubtypeOfAnythingButNumber.svelte.ts	skipped
 svelte/typescript/types/typeRelationships/subtypesAndSuperTypes/subtypesOfTypeParameterWithConstraints2.svelte.ts	skipped

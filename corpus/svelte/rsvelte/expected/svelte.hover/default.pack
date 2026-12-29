@@ -21731,6 +21731,13 @@ https://svelte.dev/e/expected_token
 9:1 9:1-9:2 markdown d23d57b2c55694f8
 9:12 9:12-9:13 markdown d23d57b2c55694f8
 
+=== 203 pattern/generic-method-type-parameters.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+24:2 24:2-24:8 markdown a8665280a436c6a6
+26:1 26:1-26:2 markdown d23d57b2c55694f8
+26:25 26:25-26:26 markdown d23d57b2c55694f8
+
 === 192 pattern/global-focused-bindings.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6
