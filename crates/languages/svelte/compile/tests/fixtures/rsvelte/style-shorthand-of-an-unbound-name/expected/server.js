@@ -6,7 +6,7 @@ export default function Style_shorthand_of_an_unbound_name($$renderer, $$props) 
 		const store = writable("v");
 		const color = "red";
 		let { size } = $$props;
-		$$renderer.push(`<div${$.attr_style("", { $store })}>x</div> <p${$.attr_style("", {
+		$$renderer.push(`<div${$.attr_style("", { $store: $.store_get($$store_subs ??= {}, "$store", store) })}>x</div> <p${$.attr_style("", {
 			color,
 			size,
 			width
