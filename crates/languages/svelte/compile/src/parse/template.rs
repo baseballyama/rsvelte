@@ -138,15 +138,19 @@ impl Printer<'_> {
         };
         self.template_tag("EachBlock", id, span, |p| {
             p.out.key("expression");
-            p.expression(expression);
+            let tree = p.component.javascript.get_expression(expression);
+            let context = context.map(|c| p.component.javascript.get_pattern(c));
+            let source = p.source;
+            let stretch = (context.filter(|_| p.out.typescript()))
+                .and_then(|c| super::each_context::stretch(source, tree, &c.pattern));
+            p.out.stretch(stretch);
+            p.javascript(tree);
+            p.out.stretch(None);
             p.out.key("body");
             p.range(body, place);
             p.out.key("context");
             match context {
-                Some(context) => {
-                    let pattern = p.component.javascript.get_pattern(context);
-                    p.read_pattern(pattern);
-                }
+                Some(pattern) => p.read_pattern(pattern),
                 None => p.out.null(),
             }
             if let Some(index) = index {

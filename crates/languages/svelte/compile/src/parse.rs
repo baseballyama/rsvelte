@@ -1,6 +1,7 @@
 //! The official `parse(source, { modern: true })`: the component's modern AST, as JSON.
 
 mod comments;
+mod each_context;
 mod element;
 mod estree;
 mod options;

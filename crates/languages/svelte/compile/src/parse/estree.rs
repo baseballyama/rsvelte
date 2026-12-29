@@ -10,6 +10,7 @@ use oxc_parser::Token;
 
 use super::Lines;
 use super::comments::{Comment, attach};
+use super::each_context::Stretch;
 use super::parentheses::parenthesized;
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
@@ -26,6 +27,8 @@ pub(super) struct Writer<'w> {
     typescript: bool,
     /// The position of the next `Program`, which svelte sets itself.
     program: Option<ProgramPosition>,
+    /// The nodes of the part being written that acorn-typescript ends at an `{#each}` context.
+    stretch: Option<Stretch>,
     source: &'w str,
     /// Every JavaScript comment, in document order.
     comments: &'w [Comment],
@@ -91,7 +94,18 @@ impl<'w> Writer<'w> {
             svelte_lines,
             typescript,
             program: None,
+            stretch: None,
         }
+    }
+
+    /// Whether the component's JavaScript is read as TypeScript.
+    pub(super) const fn typescript(&self) -> bool {
+        self.typescript
+    }
+
+    /// Ends the nodes of `stretch` where acorn-typescript does, until it is set again.
+    pub(super) fn stretch(&mut self, stretch: Option<Stretch>) {
+        self.stretch = stretch;
     }
 
     pub(super) fn finish(self) -> super::SyntaxTree {
@@ -277,11 +291,23 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
-        let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
+        let (end, located) = match &self.stretch {
+            Some(s) if end == s.from && s.starts.contains(&start) => {
+                // svelte sets the expression's `end` again, but not its `loc`.
+                let root = s.starts.first() == Some(&start);
+                (if root { s.root_end } else { s.to }, s.to)
+            }
+            _ => (end, end),
+        };
+        let (start, end, located) = (
+            self.lines.line_column(start),
+            self.lines.line_column(end),
+            self.lines.line_column(located),
+        );
         self.key("start").number(start.character);
         self.key("end").number(end.character);
         if location {
-            self.key("loc").places(&start, &end, false);
+            self.key("loc").places(&start, &located, false);
         }
     }
 
