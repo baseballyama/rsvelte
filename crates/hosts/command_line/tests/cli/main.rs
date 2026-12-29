@@ -133,6 +133,25 @@ fn rsvelte_dev(directory: impl AsRef<Path>) -> Command {
     command
 }
 
+/// `vite-plus` as a project installs it, whose `loadUserConfig` answers with the fields asked for.
+const VITE_PLUS: [(&str, &str); 2] = [
+    (
+        "node_modules/vite-plus/package.json",
+        r#"{ "type": "module", "exports": { "./config": { "default": "./config.js" } } }"#,
+    ),
+    (
+        "node_modules/vite-plus/config.js",
+        concat!(
+            "import { pathToFileURL } from 'node:url';\n",
+            "export async function loadUserConfig({ configFile, fields }) {\n",
+            "\tconst { default: all } = await import(pathToFileURL(configFile).href);\n",
+            "\tconst asked = Object.entries(all).filter(([name]) => fields.includes(name));\n",
+            "\treturn { config: Object.fromEntries(asked) };\n",
+            "}\n",
+        ),
+    ),
+];
+
 /// A directory of its own below the temporary directory, holding `files`, removed when dropped.
 struct Scratch(PathBuf);
 

@@ -223,6 +223,38 @@ fn lint_reads_a_typescript_configuration_with_node() {
 }
 
 #[test]
+fn lint_reads_vite_config_only_where_vite_plus_runs_it() {
+    let [manifest, loader] = crate::VITE_PLUS;
+    let project = Project::new(&[
+        manifest,
+        loader,
+        (
+            "vite.config.ts",
+            "export default { fmt: {}, lint: { rules: { 'svelte/no-at-html-tags': 'error' } } };\n",
+        ),
+        (
+            "A.svelte",
+            "<script>\n\tlet html = '';\n</script>\n{@html html}\n",
+        ),
+    ]);
+    let lint = |vite_plus: bool| {
+        let mut command = crate::rsvelte(&project.0);
+        command.args(["lint", "-f", "unix"]);
+        if vite_plus {
+            command.env("VP_VERSION", "1.0.0");
+        }
+        let lint = command.output().expect("run CLI");
+        let report = format!("{}{}", text(&lint.stdout), text(&lint.stderr));
+        (lint.status.code(), report)
+    };
+    let (code, report) = lint(true);
+    assert_eq!(code, Some(1), "{report}");
+    assert!(report.contains("A.svelte:4:1:"), "{report}");
+    let (code, report) = lint(false);
+    assert_eq!(code, Some(0), "{report}");
+}
+
+#[test]
 fn lint_checks_the_svelte_configuration_once() {
     let project = Project::new(&[
         (
