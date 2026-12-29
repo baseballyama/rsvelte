@@ -6,13 +6,22 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue};
 
 use super::SvelteOptions;
 use crate::input::CompileInput;
-use crate::lower::unsupported;
+use crate::lower::{invalid, unsupported};
 
 pub(super) fn read(
     input: &CompileInput<'_>,
     attributes: &[Attribute],
 ) -> Result<SvelteOptions, Diagnostic> {
     let source = input.component.source_text;
+    // The official compiler supports a custom renderer only behind an experimental option.
+    if let Some(attribute) = (attributes.iter()).find(|a| a.name.text(source) == "customRenderer") {
+        return invalid(
+            "svelte_options_customrenderer_disabled",
+            "`customRenderer` cannot be set in `<svelte:options>` unless the \
+             `experimental.customRenderer` compiler option is enabled",
+            attribute.span,
+        );
+    }
     let mut options = SvelteOptions::default();
     for attribute in attributes {
         match attribute.name.text(source) {

@@ -49,6 +49,45 @@ fn svelte_options_raises_upstreams_errors_before_its_children() {
 }
 
 #[test]
+fn a_custom_renderer_is_read_by_the_parser_and_refused_without_its_experimental_option() {
+    assert_outcomes(&[
+        (
+            "<svelte:options customRenderer=\"x\" />",
+            Some(("svelte_options_customrenderer_disabled", (16, 34))),
+        ),
+        (
+            "<svelte:options customRenderer={null} />",
+            Some(("svelte_options_customrenderer_disabled", (16, 37))),
+        ),
+        (
+            "<svelte:options customRenderer=\"\" />",
+            Some(("svelte_options_customrenderer_disabled", (16, 33))),
+        ),
+        // Svelte refuses it before it erases the types.
+        (
+            "<svelte:options customRenderer=\"x\" /><script lang=\"ts\">enum E { A }</script>",
+            Some(("svelte_options_customrenderer_disabled", (16, 34))),
+        ),
+        (
+            "<svelte:options customRenderer />",
+            Some(("svelte_options_invalid_attribute_value", (16, 30))),
+        ),
+        (
+            "<svelte:options customRenderer={1} />",
+            Some(("svelte_options_invalid_attribute_value", (16, 34))),
+        ),
+        (
+            "<svelte:options customRenderer=\"a{b}\" />",
+            Some(("svelte_options_invalid_attribute_value", (16, 37))),
+        ),
+        (
+            "<svelte:options customRenderer=\"x\" foo />",
+            Some(("svelte_options_unknown_attribute", (35, 38))),
+        ),
+    ]);
+}
+
+#[test]
 fn a_global_element_takes_only_event_attributes() {
     assert_outcomes(&[
         ("<svelte:window onresize={f} />", None),
