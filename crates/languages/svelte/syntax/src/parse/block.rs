@@ -9,7 +9,7 @@ use rsvelte_typescript_tree::{ExpressionIdentifier, PatternIdentifier};
 use super::identifier::is_identifier_continue;
 use super::javascript::javascript_failure;
 use super::{Close, End, ParseResult, Parser};
-use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
+use crate::syntax_tree::{EachAssertion, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
 impl<'a> Parser<'a, '_> {
     /// `{`, the sigil and `word`. Upstream's `eat(word)` takes a prefix, so `{#ifx}` is an
@@ -321,13 +321,21 @@ impl<'a> Parser<'a, '_> {
         };
         // TypeScript reads `items as item` as an assertion, also inside `a || [] as item`: the
         // `as` of the one that ends the expression is the block's (upstream's walk).
-        if let Some(type_start) = trailing_assertion(first) {
+        if let Some((type_start, operand, end)) = trailing_assertion(first) {
             let keyword = (self.builder.recorded().iter())
                 .filter(|token| token.kind == Some(Kind::As) && token.span.end_offset <= type_start)
                 .last();
             if let Some(keyword) = keyword {
                 let keyword = keyword.span.start_offset as usize;
-                return self.each_expression_until(expression, position, tokens, mark, keyword);
+                let expression =
+                    self.each_expression_until(expression, position, tokens, mark, keyword)?;
+                let assertion = EachAssertion {
+                    expression,
+                    operand,
+                    end,
+                };
+                self.component.each_assertions.push(assertion);
+                return Ok(expression);
             }
             return Ok(self.builder.keep_expression(expression));
         }
@@ -520,19 +528,22 @@ impl<'a> Parser<'a, '_> {
     }
 }
 
-/// Where the type starts of the outermost `as` assertion in `e` that ends where `e` does.
-fn trailing_assertion(e: &Expression<'_>) -> Option<u32> {
+/// The outermost `as` assertion in `e` that ends where `e` does: where its type starts, what it
+/// asserts and where it ends.
+fn trailing_assertion(e: &Expression<'_>) -> Option<(u32, Span, u32)> {
     struct Find {
         end: u32,
-        type_start: Option<u32>,
+        found: Option<(u32, Span, u32)>,
     }
     impl<'a> Visit<'a> for Find {
         fn visit_ts_as_expression(&mut self, it: &TSAsExpression<'a>) {
-            if self.type_start.is_some() {
+            if self.found.is_some() {
                 return;
             }
             if it.span.end == self.end {
-                self.type_start = Some(it.type_annotation.span().start);
+                let operand = it.expression.span();
+                let operand = Span::new(operand.start, operand.end);
+                self.found = Some((it.type_annotation.span().start, operand, it.span.end));
                 return;
             }
             walk::walk_ts_as_expression(self, it);
@@ -540,10 +551,10 @@ fn trailing_assertion(e: &Expression<'_>) -> Option<u32> {
     }
     let mut find = Find {
         end: e.span().end,
-        type_start: None,
+        found: None,
     };
     find.visit_expression(e);
-    find.type_start
+    find.found
 }
 
 /// The offset of the last `as` keyword in `s` that has whitespace before it.

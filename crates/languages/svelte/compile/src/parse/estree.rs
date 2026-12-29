@@ -10,7 +10,6 @@ use oxc_parser::Token;
 
 use super::Lines;
 use super::comments::{Comment, attach};
-use super::each_context::Stretch;
 use super::parentheses::parenthesized;
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
@@ -56,6 +55,36 @@ pub(super) struct Writer<'w> {
     type_parameters: [u32; 2],
 }
 
+/// The nodes of an `{#each}` expression that end where upstream's TypeScript parser ended the
+/// assertion it read on the context: each that holds the asserted operand.
+#[derive(Clone, Copy)]
+pub(super) struct Stretch {
+    /// The expression, whose `end` svelte sets again, to the operand's.
+    pub(super) root: u32,
+    /// Where the expression ends in the tree.
+    pub(super) from: u32,
+    pub(super) operand: rsvelte_kernel::source::positions::Span,
+    pub(super) to: u32,
+}
+
+impl Stretch {
+    /// The `end` and the end of the `loc` upstream gives the node at `[start, end)`, if it is one
+    /// of these.
+    fn ends(self, start: u32, end: u32) -> Option<(u32, u32)> {
+        let operand = (self.operand.start_offset, self.operand.end_offset);
+        if end != self.from || start > operand.0 || (start, end) == operand {
+            return None;
+        }
+        // svelte sets the expression's `end` again, but not its `loc`.
+        let written = if start == self.root {
+            operand.1
+        } else {
+            self.to
+        };
+        Some((written, self.to))
+    }
+}
+
 #[derive(Clone, Copy)]
 struct ProgramPosition {
     start: u32,
@@ -98,13 +127,8 @@ impl<'w> Writer<'w> {
         }
     }
 
-    /// Whether the component's JavaScript is read as TypeScript.
-    pub(super) const fn typescript(&self) -> bool {
-        self.typescript
-    }
-
     /// Ends the nodes of `stretch` where acorn-typescript does, until it is set again.
-    pub(super) fn stretch(&mut self, stretch: Option<Stretch>) {
+    pub(super) const fn stretch(&mut self, stretch: Option<Stretch>) {
         self.stretch = stretch;
     }
 
@@ -291,18 +315,24 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
-        let (end, located) = match &self.stretch {
-            Some(s) if end == s.from && s.starts.contains(&start) => {
-                // svelte sets the expression's `end` again, but not its `loc`.
-                let root = s.starts.first() == Some(&start);
-                (if root { s.root_end } else { s.to }, s.to)
-            }
-            _ => (end, end),
-        };
+        if let Some(stretched) = self.stretch.and_then(|s| s.ends(start, end)) {
+            return self.stretched_position(start, stretched, location);
+        }
+        let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
+        self.key("start").number(start.character);
+        self.key("end").number(end.character);
+        if location {
+            self.key("loc").places(&start, &end, false);
+        }
+    }
+
+    /// [`Self::position`] of a node of [`Stretch`], whose `end` and `loc` end apart.
+    fn stretched_position(&mut self, start: u32, (end, located): (u32, u32), location: bool) {
+        let lines = self.lines;
         let (start, end, located) = (
-            self.lines.line_column(start),
-            self.lines.line_column(end),
-            self.lines.line_column(located),
+            lines.line_column(start),
+            lines.line_column(end),
+            lines.line_column(located),
         );
         self.key("start").number(start.character);
         self.key("end").number(end.character);

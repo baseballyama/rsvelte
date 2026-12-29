@@ -139,10 +139,19 @@ impl Printer<'_> {
         self.template_tag("EachBlock", id, span, |p| {
             p.out.key("expression");
             let tree = p.component.javascript.get_expression(expression);
-            let context = context.map(|c| p.component.javascript.get_pattern(c));
-            let source = p.source;
-            let stretch = (context.filter(|_| p.out.typescript()))
-                .and_then(|c| super::each_context::stretch(source, tree, &c.pattern));
+            let assertions = &p.component.each_assertions;
+            let stretch = (assertions.binary_search_by_key(&expression, |a| a.expression))
+                .ok()
+                .map(|at| {
+                    let assertion = assertions[at];
+                    let span = tree.span();
+                    super::estree::Stretch {
+                        root: span.start,
+                        from: span.end,
+                        operand: assertion.operand,
+                        to: assertion.end,
+                    }
+                });
             p.out.stretch(stretch);
             p.javascript(tree);
             p.out.stretch(None);
@@ -150,7 +159,10 @@ impl Printer<'_> {
             p.range(body, place);
             p.out.key("context");
             match context {
-                Some(pattern) => p.read_pattern(pattern),
+                Some(context) => {
+                    let pattern = p.component.javascript.get_pattern(context);
+                    p.read_pattern(pattern);
+                }
                 None => p.out.null(),
             }
             if let Some(index) = index {

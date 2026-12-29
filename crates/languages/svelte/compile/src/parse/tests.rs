@@ -29,9 +29,9 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
 
 #[test]
 fn a_typescript_each_expression_ends_its_loose_operators_at_a_context_read_as_a_type() {
-    let positions = |start: u32, end: u32, loc_end: u32| {
+    let positions = |start: u32, end: u32, located_end: u32| {
         let at = |column: u32| format!(r#"{{"line":1,"column":{column}}}"#);
-        let (from, to) = (at(start), at(loc_end));
+        let (from, to) = (at(start), at(located_end));
         format!(r#""start":{start},"end":{end},"loc":{{"start":{from},"end":{to}}}"#)
     };
     let typescript = |each: &str| syntax_tree(&format!("<script lang=\"ts\"></script>{each}"));
