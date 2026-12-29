@@ -410,6 +410,14 @@ fn a_redeclared_var_s_initializer_is_its_last_declarator_s() {
         initial("<script>var test = 1;</script>{test}").as_deref(),
         Some("1")
     );
+    // A destructured name is a part of the value, so upstream gives it none.
+    for source in [
+        "<script>let { test = 1 } = $state();</script>{test}",
+        "<script module>let [test] = $state([]);</script>{test}",
+        "<script>const { a: { test } } = { a: { test: 1 } };</script>{test}",
+    ] {
+        assert_eq!(initial(source), None, "{source}");
+    }
 }
 
 #[test]
