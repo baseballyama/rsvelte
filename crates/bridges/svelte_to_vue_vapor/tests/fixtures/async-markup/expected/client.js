@@ -322,7 +322,7 @@ export default $$v_defineVaporComponent({
 			"count": await Promise.resolve($$async_read(0, () => value.value)),
 			"label": "async"
 		}));
-		const $$v_n43 = $$v_createDynamicComponent(() => $$v_n42.value ? $$v_unref(Child) : null, { $: [() => $$component_props($$v_n42.value)] });
+		const $$v_n43 = $$v_createDynamicComponent(() => $$v_n42.value ? $$v_unref(Child) : null, () => $$component_props($$v_n42.value), null, 8);
 		$$v_renderEffect(() => {
 			$$v_setAttr($$v_n9, "title", $$v_n12.value);
 			$$v_setAttr($$v_n9, "data-value", $$v_n13.value);

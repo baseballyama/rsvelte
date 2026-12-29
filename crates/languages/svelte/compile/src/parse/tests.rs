@@ -134,6 +134,22 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_pseudo_class_argument_is_the_selector_list_svelte_reads() {
+    let json = syntax_tree("<style>p:nth-child(1) { color: red }</style>");
+    assert!(json.contains(r#""selectors":[{"type":"Nth","value":"1","start":19,"end":20}]"#));
+    let json = syntax_tree("<style>p:lang(en) { color: red }</style>");
+    assert!(
+        json.contains(r#""selectors":[{"type":"TypeSelector","name":"en","start":14,"end":16}]"#)
+    );
+    // An `of` takes the whitespace after it, and the selectors after it are in its compound.
+    let json = syntax_tree("<style>p:nth-child(2n of .a) { color: red }</style>");
+    assert!(json.contains(concat!(
+        r#""selectors":[{"type":"Nth","value":"2n of ","start":19,"end":25},"#,
+        r#"{"type":"ClassSelector","name":"a","start":25,"end":27}]"#
+    )));
+}
+
+#[test]
 fn a_custom_renderer_option_is_read_into_the_options() {
     let json = syntax_tree("<svelte:options customRenderer=\"x\" />");
     assert!(json.contains("\"customRenderer\":\"x\""), "{json}");
@@ -210,5 +226,13 @@ fn both_parsers_throw_what_acorn_throws_in_a_script() {
         for loose in [false, true] {
             parse(&format!("{{#snippet s(x = {value})}}{{/snippet}}"), loose).unwrap_err();
         }
+    }
+}
+
+#[test]
+fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
+    for loose in [false, true] {
+        let error = parse("<script>let a = 1; let a = 2;</script>", loose).expect_err("refuses");
+        assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
     }
 }

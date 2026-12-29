@@ -52,6 +52,11 @@ const $$v_n29 = $$v_template("<p>");
 const $$v_n31 = $$v_template(" ");
 const $$v_n34 = $$v_template("<p>");
 const $$v_n36 = $$v_template(" ");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 export default $$v_defineVaporComponent({
 	inheritAttrs: false,
 	setup(__props) {
@@ -78,13 +83,13 @@ export default $$v_defineVaporComponent({
 		const $$v_n22 = $$v_n21();
 		const $$v_n23 = $$v_n22.firstChild;
 		const $$await_275 = $$await_block(() => value.value, true);
-		const $$v_n39 = $$v_createIf(() => $$await_275.value.status === 0, () => {
+		const $$v_n39 = $$if_else(() => $$await_275.value.status === 0, () => {
 			const $$v_n25 = $$v_n24();
 			const $$v_n27 = $$v_n26();
 			const $$v_n28 = $$v_n27.firstChild;
 			$$v_insert([$$v_n28], $$v_n25);
 			return $$v_n25;
-		}, () => $$v_createIf(() => $$await_275.value.status === 1, () => {
+		}, () => $$if_else(() => $$await_275.value.status === 1, () => {
 			const $$v_n33 = $$v_createFor(() => [$$await_275.value.value], (result) => {
 				const $$v_n30 = $$v_n29();
 				const $$v_n32 = $$v_n31();

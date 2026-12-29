@@ -168,33 +168,33 @@ export default $$v_defineVaporComponent({
 		function activated(value) {
 			total.value = value;
 		}
-		const $$v_n0 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n0 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"count": count.value,
 			"label": label.value,
 			"activate": activated
-		})] });
+		}), null, 8);
 		const $$v_n2 = $$v_n1();
 		const $$v_n3 = $$v_n2.firstChild;
-		const $$v_n4 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ ...{
+		const $$v_n4 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ ...{
 			count: count.value + 1,
 			label: "spread"
-		} })] });
+		} }), null, 8);
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
 		const $$v_n9 = $$v_createIf(() => visible.value, () => {
-			const $$v_n8 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n8 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"count": 5,
 				"label": "branch"
-			})] });
+			}), null, 8);
 			return $$v_n8;
 		});
 		const $$v_n11 = $$v_n10();
 		const $$v_n12 = $$v_n11.firstChild;
 		const $$v_n14 = $$v_createFor(() => $$each(values.value), (value) => {
-			const $$v_n13 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n13 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"count": value.value,
 				"label": "row"
-			})] });
+			}), null, 8);
 			return $$v_n13;
 		});
 		const $$v_n16 = $$v_n15();
