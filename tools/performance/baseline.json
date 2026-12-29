@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 55322366,
-	"alloc_bytes": 13637757387,
+	"allocs": 55322386,
+	"alloc_bytes": 13637757787,
 	"peak_live_growth_bytes": 5284839,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -223,13 +223,13 @@
 		},
 		"svelte.parse/loose": {
 			"calls": 37789,
-			"allocs": 2666154,
-			"alloc_bytes": 2978098919
+			"allocs": 2666164,
+			"alloc_bytes": 2978099119
 		},
 		"svelte.parse/modern": {
 			"calls": 37789,
-			"allocs": 1710230,
-			"alloc_bytes": 2666345541
+			"allocs": 1710240,
+			"alloc_bytes": 2666345741
 		},
 		"svelte.render_plan": {
 			"calls": 34007,

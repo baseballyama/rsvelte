@@ -108,11 +108,13 @@ impl Printer<'_> {
             p.identifier(name, None);
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
+            // svelte reads them all from the `(`.
+            let read = Some(parameters.span.start);
             for parameter in &parameters.items {
-                p.javascript(parameter);
+                p.javascript_read(parameter, read);
             }
             if let Some(rest) = &parameters.rest {
-                p.javascript(&**rest);
+                p.javascript_read(&**rest, read);
             }
             p.out.end();
             if let Some(type_parameters) = type_parameters {
@@ -244,11 +246,16 @@ impl Printer<'_> {
                     }
                 });
             }
-            &TemplateNode::Debug { identifiers, span } => {
+            &TemplateNode::Debug {
+                identifiers,
+                read,
+                span,
+            } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
                     for &identifier in p.component.debug_identifiers(identifiers) {
-                        p.expression(identifier);
+                        let identifier = p.component.javascript.get_expression(identifier);
+                        p.javascript_read(identifier, Some(read));
                     }
                     p.out.end();
                 });
@@ -334,7 +341,8 @@ impl Printer<'_> {
                     annotation,
                 };
                 let comments = self.comments_around(pattern.span());
-                self.out.typed_pattern(&pattern, comments);
+                let origin = self.read_origin(pattern.span(), comments.clone(), None);
+                self.out.typed_pattern(&pattern, comments, origin);
             }
             (_, None) => self.javascript(pattern),
         }

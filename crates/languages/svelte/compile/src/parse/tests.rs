@@ -196,6 +196,60 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_part_counts_lines_from_where_its_parse_starts() {
+    // A template part skips the terminators before it on its `\n` line.
+    let json = syntax_tree("{a}\u{2028}{b + \u{2028}c}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":5,"end":6,"#,
+        r#""loc":{"start":{"line":1,"column":5},"end":{"line":1,"column":6}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"c","start":10,"end":11,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    // A script counts only the `\n` before it.
+    let json = syntax_tree("\u{2028}<script>\nlet a;</script>");
+    assert!(json.contains(
+        r#""start":10,"end":16,"loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":6}}"#
+    ));
+}
+
+#[test]
+fn an_each_expression_acorn_typescript_ends_counts_lines_from_its_read() {
+    let json = syntax_tree("<script lang=\"ts\"></script>x\u{2028}{#each a || b as e}{/each}");
+    assert!(
+        json.contains(concat!(
+            r#""start":36,"end":42,"#,
+            r#""loc":{"start":{"line":1,"column":36},"end":{"line":1,"column":47}}"#
+        )),
+        "{json}"
+    );
+}
+
+#[test]
+fn the_parts_of_one_read_count_the_terminators_between_them() {
+    for (source, b) in [("{@debug a,\u{2028}b}", 11), ("{ @debug a,\u{2028}b}", 12)] {
+        let json = syntax_tree(source);
+        let place = concat!(
+            r#""loc":{"start":{"line":2,"column":0},"#,
+            r#""end":{"line":2,"column":1}}"#
+        );
+        let b = format!(r#""name":"b","start":{b},"end":{},{place}"#, b + 1);
+        assert!(json.contains(&b), "{json}");
+    }
+    // A snippet's parameters are one read and its body is another.
+    let json = syntax_tree("{#snippet s(a,\u{2028}b)}{a}{/snippet}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":15,"end":16,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"a","start":19,"end":20,"#,
+        r#""loc":{"start":{"line":1,"column":19},"end":{"line":1,"column":20}}"#
+    )));
+}
+
+#[test]
 fn a_textarea_decodes_its_text_as_an_attribute_value() {
     let json = syntax_tree("<textarea>&notit</textarea><p>&notit</p>");
     assert!(json.contains(r#""raw":"&notit","data":"&notit""#));
