@@ -52,6 +52,7 @@ pub(crate) fn lower_module<'o>(
     let mut rewrite = script::ScriptRewrite {
         stores: &validated.stores,
         names: Some(&names),
+        experimental_async: input.experimental_async,
         dev,
         tracker: Some(&tracker),
         ..script::ScriptRewrite::new(&b, target, res, Unit::Module)

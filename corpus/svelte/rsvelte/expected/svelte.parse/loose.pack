@@ -6510,6 +6510,108 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 === 65 pattern/ambient-names/Chart.svelte	ast.sha256
 621d68cce1ed3a9a529b7f5df7f89ed51efd9901900496c1a54d3d4cbec4fb2b
 
+=== 65 pattern/async/actions-and-directives-that-wait.svelte	ast.sha256
+96a171602cfcede5c5315147cac6b154f12fefdb5e7084b358b945e1a4c69780
+
+=== 65 pattern/async/await-in-a-binding-is-refused.svelte	ast.sha256
+e07392f78fba86b6a931acb80d130f50777da06f27edd27bf7bea16b2712cea1
+
+=== 65 pattern/async/await-in-a-directive-is-refused.svelte	ast.sha256
+ca1c4a95ff918c1665cd69bc2db752ee4d1c4c8e87d91a9b97fbc1b3799ebff6
+
+=== 65 pattern/async/awaits-that-keep-their-context.svelte	ast.sha256
+5aedf405ae05bc56369235b1f78c28c1f1d67c8c7a22f3777597dd069e8ddce8
+
+=== 65 pattern/async/boundary-with-waiting-content.svelte	ast.sha256
+e28cc5712512aeae5d2e0dfea87c640e990f296c6c5497c846739b1f65f2e6dc
+
+=== 65 pattern/async/chained-conditions.svelte	ast.sha256
+96dc77024136e6291b988bf1fe00f608e9a9e8c785dbc427371f5fcd7b33de76
+
+=== 65 pattern/async/component-props-that-wait.svelte	ast.sha256
+5d2e9071d5b790ae743ceca14b71aa98d5a3ded0e9e332f0969556423a065762
+
+=== 65 pattern/async/component-reads-a-waiting-const.svelte	ast.sha256
+5aec4f0a169356845df068a35ef814e90a0e21d0c26df10058c23534f7a77e1c
+
+=== 65 pattern/async/component-reads-a-waiting-declaration.svelte	ast.sha256
+4f2a82363a9d68afeb26cfe98c4e5fe93fca2136a6e15970349cd20818666536
+
+=== 65 pattern/async/constant-read-by-a-boundary-snippet.svelte	ast.sha256
+7a93d7f79c4e20e7e6ba7fa6bab268e9fea041a86f6f77e52cc3aeecd1d5ab64
+
+=== 65 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	ast.sha256
+d7161ceeb7d4e2fbcc990862729eb311db797e8d9df28fe660cbdcf87caf072a
+
+=== 65 pattern/async/constants-that-wait-for-the-script.svelte	ast.sha256
+6fa418ef54056e631092a5a8ce253a51f3116724cfb109974ed139c3abf10628
+
+=== 65 pattern/async/debug-reads-waiting-names.svelte	ast.sha256
+7eda232e4777b447d531c27f42032050247baccde27be92aa4b9c4a0e6dbce24
+
+=== 65 pattern/async/declarations-in-an-element-that-waits.svelte	ast.sha256
+51dfe7e1fffda188752035bc87845fc997b3184307a792f8083e837747a77123
+
+=== 65 pattern/async/dynamic-element-that-awaits-its-tag.svelte	ast.sha256
+65f966ef72404522fabcbf8f5a049ad8e10695c224dd8b4ddc74f54f8e331431
+
+=== 65 pattern/async/dynamic-elements-that-wait.svelte	ast.sha256
+a768855c1926915fb3df78cf40241b20ae2326fe07edac22329073c01db668f1
+
+=== 65 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	ast.sha256
+c32ebf752214ae2ec3759539150c7eb6dbb4eeeb56a1bebbd7d83ba3719338b8
+
+=== 65 pattern/async/head-and-title-that-wait.svelte	ast.sha256
+68a5bec07a1d956a14936cee114c3f600518dd69becc9fead85b0df6840ca7f8
+
+=== 65 pattern/async/inspect-tag-that-awaits.svelte	ast.sha256
+960675b53c4fe9039f540e18679995fafdc8c23fcce469359f175d1ab06b63b8
+
+=== 65 pattern/async/inspect-tags-that-wait.svelte	ast.sha256
+3a5914d6e07f1e13d5cb136c478b0773431cb068c7dde6e867db7be0599894c8
+
+=== 65 pattern/async/keys-and-promises-that-wait.svelte	ast.sha256
+e9482499523532e0c05ed134e9e86dcdc574d20c8f0d5b40d5ff8cdadb30b959
+
+=== 65 pattern/async/lists-that-wait.svelte	ast.sha256
+dff47a6b146a88b5077f38181123b8a46a05285dfd1799d250fe568123f0c867
+
+=== 65 pattern/async/loops-that-assign-each-value.svelte	ast.sha256
+ff9216130697e148d6c266b87219f02f79e2d1ebc5520eaab51686851b16681f
+
+=== 65 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	ast.sha256
+7d7230d5168ab3b71d60077f1fcd22df5a7229dc593b15fc526393350a909ca8
+
+=== 65 pattern/async/render-tag-that-awaits-its-snippet.svelte	ast.sha256
+8c00144001e57a7066b6e0dfc0b116bbb7adff8a44b6f018b373892ceb8d4b8c
+
+=== 65 pattern/async/slots-that-wait.svelte	ast.sha256
+fcff2ff9a316492836b7e7a574d1da39554101583de4a32b5c56acfee2c46f18
+
+=== 65 pattern/async/snippets-that-wait.svelte	ast.sha256
+b6680e52466d83d4cb59f8ca4fd9754885b21aca3825b485824d2fb9f9ffc054
+
+=== 65 pattern/async/statements-of-a-waiting-script.svelte	ast.sha256
+f3e7ff60f77345a1b052c72267c6a4d8ea8d2a7e8f6ebb017b19c74f24ef0f62
+
+=== 65 pattern/async/stores-that-wait.svelte	ast.sha256
+9c2c2389bfa79a9e0f32640e6db8142a287af71e3ea65ea90e77c912ba6d7f74
+
+=== 65 pattern/async/text-and-markup.svelte	ast.sha256
+daff719a75c24bf1711d1ba7158012451e1d451f7364c1f72abaea26c9d67c3d
+
+=== 65 pattern/async/title-reads-a-waiting-name.svelte	ast.sha256
+1027f514b6c68968e40a56b5d7d38f08c74bfd9861c1aca336e74fa4707be099
+
+=== 65 pattern/async/values-of-form-elements.svelte	ast.sha256
+96679c47ff326e747505c87c5110f372e796a1d90adb337a8b254fa62ca37eaf
+
+=== 65 pattern/async/values-of-one-element.svelte	ast.sha256
+f1a2816f7aa3d7b56431b8cd73f67372cf72696ef3ea853322a1517453cfe582
+
+=== 65 pattern/async/waterfall-comments.svelte	ast.sha256
+29fd6c5f0e61f11f79d441e28cba7e69ad2b79ed6e73d158cfe419c299b812f8
+
 === 65 pattern/bind-dashed-name.svelte	ast.sha256
 66242278d54d08bcde79007916bf078a93e9b3493be8ab1c874362e8fd33f9df
 

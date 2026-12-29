@@ -1,0 +1,5218 @@
+# rsvelte pack 1
+=== 30032 src/lib/clipboard-manager/ClipboardManager.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { Badge, Modal } from "$lib";
+import { formatDistanceToNow } from "date-fns";
+import { clipboardManager } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+
+var root = $.from_html(`<div><div><input type="text" placeholder="Search clipboard..."/> <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></div> <button> </button></div>`);
+var root_1 = $.from_html(`<div><div><input type="text"/> <button> </button></div> <!></div>`);
+var root_2 = $.from_html(`<div><div><div><input type="text" placeholder="Search clipboard..."/> <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></div> <button> </button></div></div>`);
+var root_3 = $.from_html(`<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> <p>No clipboard items yet.</p> <p><!></p>`, 1);
+var root_4 = $.from_html(`<p> </p>`);
+var root_5 = $.from_html(`<div><!></div>`);
+var root_6 = $.from_html(`<div><div><div><!> <span> </span></div> <p> </p></div> <div><button aria-label="Copy"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="8" height="8" x="8" y="8" rx="2" ry="2"></rect><path d="M4 12V4a2 2 0 0 1 2-2h8"></path></svg></button> <button><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 17v5"></path><path d="M8 13h8l1-5h-10z"></path><path d="M10 3h4v5h-4z"></path></svg></button> <button aria-label="Delete"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Z"></path><path d="M10 11v6M14 11v6"></path></svg></button></div></div>`);
+var root_7 = $.from_html(`<div><!> <!></div>`);
+var root_8 = $.from_html(`<div><div><span> </span> <button>Save to Clipboard</button></div> <div></div></div>`);
+var root_9 = $.from_svg(`<path d="M5 13l4 4L19 7"></path>`);
+var root_10 = $.from_svg(`<circle cx="12" cy="12" r="10"></circle><path d="M15 9l-6 6M9 9l6 6"></path>`, 1);
+var root_11 = $.from_svg(`<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path>`, 1);
+var root_12 = $.from_html(`<div><div><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><!></svg> <span> </span></div></div>`);
+var root_13 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function ClipboardManager($$anchor, $$props) {
+	$.push($$props, true);
+
+	const // If undefined, renders inline; if defined, renders as modal
+	// Selection menu state
+	// Save to localStorage whenever items change (but skip the initial load)
+	// First load: use initial items and save them
+	// --- Selection Menu Logic ---
+	// Close menu if clicking outside
+	// --- Sensitive data detection ---
+	// Use user-provided function if available, otherwise fallback
+	// --- Helpers ---
+	// --- Save from selection menu ---
+	// --- Clipboard actions ---
+	inputArea = ($$anchor) => {
+		var div = root_1();
+		var div_1 = $.child(div);
+		var input = $.child(div_1);
+
+		$.remove_input_defaults(input);
+
+		var button = $.sibling(input, 2);
+		var text_1 = $.only_child(button, true);
+
+		$.reset(div_1);
+
+		var node = $.sibling(div_1, 2);
+
+		{
+			var consequent = ($$anchor) => {
+				var div_2 = root();
+				var div_3 = $.child(div_2);
+				var input_1 = $.child(div_3);
+
+				$.remove_input_defaults(input_1);
+
+				var svg = $.sibling(input_1, 2);
+
+				$.reset(div_3);
+
+				var button_1 = $.sibling(div_3, 2);
+				var text_2 = $.only_child(button_1, true);
+
+				$.reset(div_2);
+
+				$.template_effect(
+					($0, $1, $2, $3, $4) => {
+						$.set_class(div_2, 1, $0);
+						$.set_class(div_3, 1, $1);
+						$.set_class(input_1, 1, $2);
+						$.set_class(svg, 0, $3);
+						$.set_class(button_1, 1, $4);
+						$.set_text(text_2, clearLabel());
+					},
+					[
+						() => $.clsx($.get(styles).searchWrapper({
+							class: clsx($.get(theme)?.searchWrapper, $$props.classes?.searchWrapper)
+						})),
+
+						() => $.clsx($.get(styles).searchContainer({
+							class: clsx($.get(theme)?.searchContainer, $$props.classes?.searchContainer)
+						})),
+
+						() => $.clsx($.get(styles).searchInput({
+							class: clsx($.get(theme)?.searchInput, $$props.classes?.searchInput)
+						})),
+
+						() => $.clsx($.get(styles).searchIcon({
+							class: clsx($.get(theme)?.searchIcon, $$props.classes?.searchIcon)
+						})),
+
+						() => $.clsx($.get(styles).clearAll({
+							class: clsx($.get(theme)?.clearAll, $$props.classes?.clearAll)
+						}))
+					]
+				);
+
+				$.bind_value(input_1, () => $.get(searchQuery), ($$value) => $.set(searchQuery, $$value));
+				$.delegated('click', button_1, clearAll);
+				$.append($$anchor, div_2);
+			};
+
+			$.if(node, ($$render) => {
+				if ($.get(items).length > 0) $$render(consequent);
+			});
+		}
+
+		$.reset(div);
+
+		$.template_effect(
+			($0, $1, $2, $3, $4) => {
+				$.set_class(div, 1, $0);
+				$.set_class(div_1, 1, $1);
+				$.set_attribute(input, 'placeholder', placeholder());
+				$.set_class(input, 1, $2);
+				button.disabled = $3;
+				$.set_class(button, 1, $4);
+				$.set_text(text_1, saveLabel());
+			},
+			[
+				() => $.clsx($.get(styles).inputSection({
+					class: clsx($.get(theme)?.inputSection, $$props.classes?.inputSection)
+				})),
+
+				() => $.clsx($.get(styles).inputWrapper({
+					class: clsx($.get(theme)?.inputWrapper, $$props.classes?.inputWrapper)
+				})),
+				() => $.clsx($.get(styles).input({ class: clsx($.get(theme)?.input, $$props.classes?.input) })),
+				() => !$.get(newText).trim(),
+				() => $.clsx($.get(styles).addToClipboard({
+					class: clsx($.get(theme)?.addToClipboard, $$props.classes?.addToClipboard)
+				}))
+			]
+		);
+
+		$.delegated('keydown', input, handleKeydown);
+		$.bind_value(input, () => $.get(newText), ($$value) => $.set(newText, $$value));
+		$.delegated('click', button, addToClipboard);
+		$.append($$anchor, div);
+	};
+
+	const searchClear = ($$anchor) => {
+		var div_4 = root_2();
+		var div_5 = $.child(div_4);
+		var div_6 = $.child(div_5);
+		var input_2 = $.child(div_6);
+
+		$.remove_input_defaults(input_2);
+
+		var svg_1 = $.sibling(input_2, 2);
+
+		$.reset(div_6);
+
+		var button_2 = $.sibling(div_6, 2);
+		var text_3 = $.only_child(button_2, true);
+
+		$.reset(div_5);
+		$.reset(div_4);
+
+		$.template_effect(
+			($0, $1, $2, $3, $4, $5) => {
+				$.set_class(div_4, 1, $0);
+				$.set_class(div_5, 1, $1);
+				$.set_class(div_6, 1, $2);
+				$.set_class(input_2, 1, $3);
+				$.set_class(svg_1, 0, $4);
+				$.set_class(button_2, 1, $5);
+				$.set_text(text_3, clearLabel());
+			},
+			[
+				() => $.clsx($.get(styles).inputSection({
+					class: clsx($.get(theme)?.inputSection, $$props.classes?.inputSection)
+				})),
+
+				() => $.clsx($.get(styles).searchWrapper({
+					class: clsx($.get(theme)?.searchWrapper, $$props.classes?.searchWrapper)
+				})),
+
+				() => $.clsx($.get(styles).searchContainer({
+					class: clsx($.get(theme)?.searchContainer, $$props.classes?.searchContainer)
+				})),
+
+				() => $.clsx($.get(styles).searchInput({
+					class: clsx($.get(theme)?.searchInput, $$props.classes?.searchInput)
+				})),
+
+				() => $.clsx($.get(styles).searchIcon({
+					class: clsx($.get(theme)?.searchIcon, $$props.classes?.searchIcon)
+				})),
+
+				() => $.clsx($.get(styles).clearAll({
+					class: clsx($.get(theme)?.clearAll, $$props.classes?.clearAll)
+				}))
+			]
+		);
+
+		$.bind_value(input_2, () => $.get(searchQuery), ($$value) => $.set(searchQuery, $$value));
+		$.delegated('click', button_2, clearAll);
+		$.append($$anchor, div_4);
+	};
+
+	const itemList = ($$anchor) => {
+		var div_7 = root_5();
+		var node_1 = $.child(div_7);
+
+		{
+			var consequent_4 = ($$anchor) => {
+				var fragment = $.comment();
+				var node_2 = $.first_child(fragment);
+
+				{
+					var consequent_1 = ($$anchor) => {
+						var fragment_1 = $.comment();
+						var node_3 = $.first_child(fragment_1);
+
+						$.snippet(node_3, () => $$props.emptyState);
+						$.append($$anchor, fragment_1);
+					};
+
+					var alternate_2 = ($$anchor) => {
+						var div_8 = root_5();
+						var node_4 = $.child(div_8);
+
+						{
+							var consequent_3 = ($$anchor) => {
+								var fragment_2 = root_3();
+								var svg_2 = $.first_child(fragment_2);
+								var p = $.sibling(svg_2, 2);
+								var p_1 = $.sibling(p, 2);
+								var node_5 = $.child(p_1);
+
+								{
+									var consequent_2 = ($$anchor) => {
+										var text_4 = $.text('Select any text and click "Save" to add it here');
+
+										$.append($$anchor, text_4);
+									};
+
+									var alternate = ($$anchor) => {
+										var text_5 = $.text('Start typing above to save text');
+
+										$.append($$anchor, text_5);
+									};
+
+									$.if(node_5, ($$render) => {
+										if (enableSelectionMenu()) $$render(consequent_2); else $$render(alternate, -1);
+									});
+								}
+
+								$.reset(p_1);
+
+								$.template_effect(
+									($0, $1, $2) => {
+										$.set_class(svg_2, 0, $0);
+										$.set_class(p, 1, $1);
+										$.set_class(p_1, 1, $2);
+									},
+									[
+										() => $.clsx($.get(styles).emptyIcon({
+											class: clsx($.get(theme)?.emptyIcon, $$props.classes?.emptyIcon)
+										})),
+
+										() => $.clsx($.get(styles).emptyText({
+											class: clsx($.get(theme)?.emptyText, $$props.classes?.emptyText)
+										})),
+
+										() => $.clsx($.get(styles).emptySubtext({
+											class: clsx($.get(theme)?.emptySubtext, $$props.classes?.emptySubtext)
+										}))
+									]
+								);
+
+								$.append($$anchor, fragment_2);
+							};
+
+							var alternate_1 = ($$anchor) => {
+								var p_2 = root_4();
+								var text_6 = $.only_child(p_2);
+
+								$.template_effect(
+									($0) => {
+										$.set_class(p_2, 1, $0);
+										$.set_text(text_6, `No items match "${$.get(searchQuery) ?? ''}"`);
+									},
+									[
+										() => $.clsx($.get(styles).emptyText({
+											class: clsx($.get(theme)?.emptyText, $$props.classes?.emptyText)
+										}))
+									]
+								);
+
+								$.append($$anchor, p_2);
+							};
+
+							$.if(node_4, ($$render) => {
+								if ($.get(items).length === 0) $$render(consequent_3); else $$render(alternate_1, -1);
+							});
+						}
+
+						$.reset(div_8);
+
+						$.template_effect(($0) => $.set_class(div_8, 1, $0), [
+							() => $.clsx($.get(styles).emptyState({
+								class: clsx($.get(theme)?.emptyState, $$props.classes?.emptyState)
+							}))
+						]);
+
+						$.append($$anchor, div_8);
+					};
+
+					$.if(node_2, ($$render) => {
+						if ($$props.emptyState) $$render(consequent_1); else $$render(alternate_2, -1);
+					});
+				}
+
+				$.append($$anchor, fragment);
+			};
+
+			var alternate_4 = ($$anchor) => {
+				var fragment_3 = $.comment();
+				var node_6 = $.first_child(fragment_3);
+
+				$.each(node_6, 17, () => $.get(filteredItems), (item) => item.id, ($$anchor, item) => {
+					var fragment_4 = $.comment();
+					var node_7 = $.first_child(fragment_4);
+
+					{
+						var consequent_5 = ($$anchor) => {
+							var fragment_5 = $.comment();
+							var node_8 = $.first_child(fragment_5);
+
+							$.snippet(node_8, () => $$props.children, () => ({ item: $.get(item), copyItem, deleteItem, togglePin }));
+							$.append($$anchor, fragment_5);
+						};
+
+						var alternate_3 = ($$anchor) => {
+							var div_9 = root_6();
+							var div_10 = $.child(div_9);
+							var div_11 = $.child(div_10);
+							var node_9 = $.child(div_11);
+
+							{
+								var consequent_6 = ($$anchor) => {
+									Badge($$anchor, $.spread_props(badgeProps, {
+										children: ($$anchor, $$slotProps) => {
+											$.next();
+
+											var text_7 = $.text('Pinned');
+
+											$.append($$anchor, text_7);
+										},
+										$$slots: { default: true }
+									}));
+								};
+
+								$.if(node_9, ($$render) => {
+									if ($.get(item).pinned) $$render(consequent_6);
+								});
+							}
+
+							var span = $.sibling(node_9, 2);
+							var text_8 = $.only_child(span, true);
+
+							$.reset(div_11);
+
+							var p_3 = $.sibling(div_11, 2);
+							var text_9 = $.only_child(p_3, true);
+
+							$.reset(div_10);
+
+							var div_12 = $.sibling(div_10, 2);
+							var button_3 = $.child(div_12);
+							var svg_3 = $.only_child(button_3);
+							var button_4 = $.sibling(button_3, 2);
+							var svg_4 = $.only_child(button_4);
+							var button_5 = $.sibling(button_4, 2);
+							var svg_5 = $.only_child(button_5);
+
+							$.reset(div_12);
+							$.reset(div_9);
+
+							$.template_effect(
+								($0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) => {
+									$.set_class(div_9, 1, $0);
+									$.set_class(div_10, 1, $1);
+									$.set_class(div_11, 1, $2);
+									$.set_class(span, 1, $3);
+									$.set_text(text_8, $4);
+									$.set_class(p_3, 1, $5);
+									$.set_text(text_9, $.get(item).text);
+									$.set_class(div_12, 1, $6);
+									$.set_class(button_3, 1, $7);
+									$.set_class(svg_3, 0, $8);
+									$.set_class(button_4, 1, $9);
+									$.set_attribute(button_4, 'aria-label', $.get(item).pinned ? "Unpin" : "Pin");
+									$.set_class(svg_4, 0, $10);
+									$.set_class(button_5, 1, $11);
+									$.set_class(svg_5, 0, $12);
+								},
+								[
+									() => $.clsx($.get(styles).item({ class: clsx($.get(theme)?.item, $$props.classes?.item) })),
+									() => $.clsx($.get(styles).itemContent({
+										class: clsx($.get(theme)?.itemContent, $$props.classes?.itemContent)
+									})),
+
+									() => $.clsx($.get(styles).itemHeader({
+										class: clsx($.get(theme)?.itemHeader, $$props.classes?.itemHeader)
+									})),
+
+									() => $.clsx($.get(styles).itemTimestamp({
+										class: clsx($.get(theme)?.itemTimestamp, $$props.classes?.itemTimestamp)
+									})),
+									() => formatDistanceToNow($.get(item).timestamp, { addSuffix: true }),
+									() => $.clsx($.get(styles).itemText({
+										class: clsx($.get(theme)?.itemText, $$props.classes?.itemText)
+									})),
+
+									() => $.clsx($.get(styles).itemActions({
+										class: clsx($.get(theme)?.itemActions, $$props.classes?.itemActions)
+									})),
+
+									() => $.clsx($.get(styles).actionButton({
+										class: clsx($.get(theme)?.actionButton, $$props.classes?.actionButton)
+									})),
+
+									() => $.clsx($.get(styles).actionIcon({
+										class: clsx($.get(theme)?.actionIcon, $$props.classes?.actionIcon)
+									})),
+
+									() => $.clsx($.get(styles).pinButton({
+										pinned: $.get(item).pinned,
+										class: clsx($.get(theme)?.pinButton, $$props.classes?.pinButton)
+									})),
+
+									() => $.clsx($.get(styles).actionIcon({
+										class: clsx($.get(theme)?.actionIcon, $$props.classes?.actionIcon)
+									})),
+
+									() => $.clsx($.get(styles).deleteButton({
+										class: clsx($.get(theme)?.deleteButton, $$props.classes?.deleteButton)
+									})),
+
+									() => $.clsx($.get(styles).actionIcon({
+										class: clsx($.get(theme)?.actionIcon, $$props.classes?.actionIcon)
+									}))
+								]
+							);
+
+							$.delegated('click', button_3, () => copyItem($.get(item)));
+							$.delegated('click', button_4, () => togglePin($.get(item).id));
+							$.delegated('click', button_5, () => deleteItem($.get(item).id));
+							$.append($$anchor, div_9);
+						};
+
+						$.if(node_7, ($$render) => {
+							if ($$props.children) $$render(consequent_5); else $$render(alternate_3, -1);
+						});
+					}
+
+					$.append($$anchor, fragment_4);
+				});
+
+				$.append($$anchor, fragment_3);
+			};
+
+			$.if(node_1, ($$render) => {
+				if ($.get(filteredItems).length === 0) $$render(consequent_4); else $$render(alternate_4, -1);
+			});
+		}
+
+		$.reset(div_7);
+
+		$.template_effect(($0) => $.set_class(div_7, 1, $0), [
+			() => $.clsx($.get(styles).itemsList({
+				class: clsx($.get(theme)?.itemsList, $$props.classes?.itemsList)
+			}))
+		]);
+
+		$.append($$anchor, div_7);
+	};
+
+	let initialItems = $.prop($$props, 'items', 19, () => []),
+		placeholder = $.prop($$props, 'placeholder', 3, "Type and save to clipboard"),
+		saveLabel = $.prop($$props, 'saveLabel', 3, "Save"),
+		clearLabel = $.prop($$props, 'clearLabel', 3, "Clear All"),
+		limit = $.prop($$props, 'limit', 3, 20),
+		saveToStorage = $.prop($$props, 'saveToStorage', 3, true),
+		toastDuration = $.prop($$props, 'toastDuration', 3, 2000),
+		filterSensitive = $.prop($$props, 'filterSensitive', 3, true),
+		maxLength = $.prop($$props, 'maxLength', 3, 10000),
+		enableSelectionMenu = $.prop($$props, 'enableSelectionMenu', 3, false),
+		selectionTarget = $.prop($$props, 'selectionTarget', 3, "body"),
+		showInput = $.prop($$props, 'showInput', 3, true),
+		className = $.prop($$props, 'class', 3, ""),
+		open = $.prop($$props, 'open', 15),
+		badgeProps = $.prop($$props, 'badgeProps', 19, () => ({ color: "blue", class: "text-xs" }));
+
+	const theme = $.derived(() => getTheme("clipboardManager"));
+	const isModal = $.derived(() => open() !== undefined);
+	const styles = $.derived(() => clipboardManager());
+	let items = $.state($.proxy([]));
+
+	$.user_effect(() => {
+		if (initialItems().length > 0) {
+			$.set(items, initialItems(), true);
+		}
+	});
+
+	let newText = $.state("");
+	let searchQuery = $.state("");
+	let toast = $.state(null);
+
+	// Selection menu state
+	let selectionMenu = $.state($.proxy({ show: false, x: 0, y: 0, text: "" }));
+
+	const STORAGE_KEY = $.derived(() => $$props.storageKey ?? "flowbite-clipboard-manager");
+
+	// Save to localStorage whenever items change (but skip the initial load)
+	let isFirstLoad = true;
+
+	$.user_effect(() => {
+		if (saveToStorage() && typeof window !== "undefined") {
+			const saved = localStorage.getItem($.get(STORAGE_KEY));
+
+			if (saved) {
+				try {
+					const parsed = JSON.parse(saved);
+
+					if (initialItems().length === 0) {
+						$.set(items, parsed, true);
+					} else if (isFirstLoad) {
+						// First load: use initial items and save them
+						localStorage.setItem($.get(STORAGE_KEY), JSON.stringify($.get(items)));
+					}
+				} catch(e) {
+					console.error("Failed to parse clipboard data:", e);
+				}
+			} else if (initialItems().length > 0) {
+				localStorage.setItem($.get(STORAGE_KEY), JSON.stringify($.get(items)));
+			}
+
+			isFirstLoad = false;
+		}
+	});
+
+	$.user_effect(() => {
+		if (saveToStorage() && typeof window !== "undefined") {
+			if (isFirstLoad) {
+				isFirstLoad = false;
+
+				return;
+			}
+
+			localStorage.setItem($.get(STORAGE_KEY), JSON.stringify($.get(items)));
+		}
+	});
+
+	// --- Selection Menu Logic ---
+	$.user_effect(() => {
+		if (!enableSelectionMenu() || typeof window === "undefined") return;
+
+		const targetElements = document.querySelectorAll(selectionTarget());
+		const elements = targetElements.length > 0 ? Array.from(targetElements) : [document.body];
+
+		const handleMouseUp = () => {
+			setTimeout(
+				() => {
+					const selection = window.getSelection();
+					const selectedText = selection?.toString().trim();
+
+					if (selectedText && selectedText.length > 0) {
+						const range = selection.getRangeAt(0);
+						const rect = range.getBoundingClientRect();
+
+						$.set(
+							selectionMenu,
+							{
+								show: true,
+								x: rect.left + rect.width / 2,
+								y: rect.top - 10,
+								text: selectedText
+							},
+							true
+						);
+					} else {
+						$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+					}
+				},
+				10
+			);
+		};
+
+		const handleMouseDown = (e) => {
+			// Close menu if clicking outside
+			if ($.get(selectionMenu).show && !e.target.closest(".selection-menu")) {
+				$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+			}
+		};
+
+		elements.forEach((el) => el.addEventListener("mouseup", handleMouseUp));
+		document.addEventListener("mousedown", handleMouseDown);
+
+		return () => {
+			elements.forEach((el) => el.removeEventListener("mouseup", handleMouseUp));
+			document.removeEventListener("mousedown", handleMouseDown);
+		};
+	});
+
+	// --- Sensitive data detection ---
+	const defaultContainsSensitiveData = (text) => {
+		if (!filterSensitive()) return false;
+
+		const ccPattern = /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/;
+		const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{12,}$/;
+		const apiKeyPattern = /\b[A-Za-z0-9_-]{32,}\b/;
+		const credentialPattern = /(password|passwd|pwd|token|secret|api[_-]?key)[\s:=]/i;
+
+		return ccPattern.test(text) || passwordPattern.test(text) || apiKeyPattern.test(text) || credentialPattern.test(text);
+	};
+
+	// Use user-provided function if available, otherwise fallback
+	const containsSensitiveData = (text) => {
+		if (typeof $$props.detectSensitiveData === "function") {
+			return $$props.detectSensitiveData(text);
+		}
+
+		return defaultContainsSensitiveData(text);
+	};
+
+	// --- Helpers ---
+	const showToast = (message, type = "success") => {
+		$.set(toast, { message, type }, true);
+		setTimeout(() => $.set(toast, null), toastDuration());
+	};
+
+	const sortItems = (itemsList) => {
+		const pinned = itemsList.filter((i) => i.pinned).sort((a, b) => b.timestamp - a.timestamp);
+		const unpinned = itemsList.filter((i) => !i.pinned).sort((a, b) => b.timestamp - a.timestamp);
+
+		return [...pinned, ...unpinned];
+	};
+
+	const filteredItems = $.derived(() => $.get(searchQuery).trim()
+		? $.get(items).filter((i) => i.text.toLowerCase().includes($.get(searchQuery).toLowerCase()))
+		: $.get(items));
+
+	// --- Save from selection menu ---
+	const saveSelection = async () => {
+		const text = $.get(selectionMenu).text;
+
+		if (!text) return;
+
+		if (text.length > maxLength()) {
+			showToast(`Text too long (max ${maxLength()} characters)`, "error");
+			$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+
+			return;
+		}
+
+		if (containsSensitiveData(text)) {
+			showToast("Sensitive data detected. Not saved for security.", "error");
+			$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+
+			return;
+		}
+
+		const duplicate = $.get(items).find((i) => i.text === text);
+
+		if (duplicate) {
+			showToast("Already saved", "info");
+			$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+
+			return;
+		}
+
+		const item = { id: Date.now(), text, timestamp: Date.now() };
+
+		$.set(items, sortItems([item, ...$.get(items)]).slice(0, limit()), true);
+		showToast("Saved to clipboard manager");
+		$.set(selectionMenu, { show: false, x: 0, y: 0, text: "" }, true);
+	};
+
+	// --- Clipboard actions ---
+	const addToClipboard = async () => {
+		const trimmed = $.get(newText).trim();
+
+		if (!trimmed) return;
+
+		if (trimmed.length > maxLength()) {
+			showToast(`Text too long (max ${maxLength()} characters)`, "error");
+
+			return;
+		}
+
+		if (containsSensitiveData(trimmed)) {
+			showToast("Sensitive data detected. Not saved for security.", "error");
+			$.set(newText, "");
+
+			return;
+		}
+
+		const duplicate = $.get(items).find((i) => i.text === trimmed);
+
+		if (duplicate) {
+			showToast("This text is already in your clipboard", "info");
+			$.set(newText, "");
+
+			return;
+		}
+
+		const item = { id: Date.now(), text: trimmed, timestamp: Date.now() };
+
+		$.set(items, sortItems([item, ...$.get(items)]).slice(0, limit()), true);
+		$.set(newText, "");
+
+		try {
+			await navigator.clipboard.writeText(item.text);
+			showToast("Saved and copied to clipboard");
+		} catch(e) {
+			console.error("Clipboard write failed:", e);
+			showToast("Saved but clipboard access denied", "error");
+		}
+	};
+
+	const copyItem = async (item) => {
+		try {
+			await navigator.clipboard.writeText(item.text);
+			showToast("Copied to clipboard");
+		} catch(e) {
+			showToast("Clipboard access denied", "error");
+		}
+	};
+
+	const deleteItem = (id) => {
+		$.set(items, $.get(items).filter((i) => i.id !== id), true);
+		showToast("Deleted");
+	};
+
+	const togglePin = (id) => {
+		$.set(items, $.get(items).map((i) => i.id === id ? { ...i, pinned: !i.pinned } : i), true);
+		$.set(items, sortItems($.get(items)), true);
+	};
+
+	const clearAll = () => {
+		if (confirm("Clear all clipboard items?")) {
+			$.set(items, [], true);
+			showToast("All items cleared");
+		}
+	};
+
+	const handleKeydown = (e) => {
+		if (e.key === "Enter" && !e.shiftKey) {
+			e.preventDefault();
+			addToClipboard();
+		}
+	};
+
+	var fragment_7 = root_13();
+	var node_10 = $.first_child(fragment_7);
+
+	{
+		var consequent_9 = ($$anchor) => {
+			Modal($$anchor, $.spread_props({ title: 'Clipboard Manager' }, () => $$props.modalProps, {
+				get open() {
+					return open();
+				},
+
+				set open($$value) {
+					open($$value);
+				},
+
+				children: ($$anchor, $$slotProps) => {
+					var div_13 = root_7();
+					var node_11 = $.child(div_13);
+
+					{
+						var consequent_7 = ($$anchor) => {
+							inputArea($$anchor);
+						};
+
+						var consequent_8 = ($$anchor) => {
+							searchClear($$anchor);
+						};
+
+						$.if(node_11, ($$render) => {
+							if (showInput()) $$render(consequent_7); else if ($.get(items).length > 0) $$render(consequent_8, 1);
+						});
+					}
+
+					var node_12 = $.sibling(node_11, 2);
+
+					itemList(node_12);
+					$.reset(div_13);
+
+					$.template_effect(($0) => $.set_class(div_13, 1, $0), [
+						() => $.clsx($.get(styles).base({ class: clsx($.get(theme)?.base, className()) }))
+					]);
+
+					$.append($$anchor, div_13);
+				},
+				$$slots: { default: true }
+			}));
+		};
+
+		var alternate_5 = ($$anchor) => {
+			var div_14 = root_7();
+			var node_13 = $.child(div_14);
+
+			{
+				var consequent_10 = ($$anchor) => {
+					inputArea($$anchor);
+				};
+
+				var consequent_11 = ($$anchor) => {
+					searchClear($$anchor);
+				};
+
+				$.if(node_13, ($$render) => {
+					if (showInput()) $$render(consequent_10); else if ($.get(items).length > 0) $$render(consequent_11, 1);
+				});
+			}
+
+			var node_14 = $.sibling(node_13, 2);
+
+			itemList(node_14);
+			$.reset(div_14);
+
+			$.template_effect(($0) => $.set_class(div_14, 1, $0), [
+				() => $.clsx($.get(styles).base({ class: clsx($.get(theme)?.base, className()) }))
+			]);
+
+			$.append($$anchor, div_14);
+		};
+
+		$.if(node_10, ($$render) => {
+			if ($.get(isModal)) $$render(consequent_9); else $$render(alternate_5, -1);
+		});
+	}
+
+	var node_15 = $.sibling(node_10, 2);
+
+	{
+		var consequent_12 = ($$anchor) => {
+			var div_15 = root_8();
+			var div_16 = $.child(div_15);
+			var span_1 = $.child(div_16);
+			var text_10 = $.only_child(span_1);
+			var button_6 = $.sibling(span_1, 2);
+
+			$.reset(div_16);
+
+			var div_17 = $.sibling(div_16, 2);
+
+			$.reset(div_15);
+
+			$.template_effect(
+				($0, $1, $2, $3, $4, $5) => {
+					$.set_class(div_15, 1, $0);
+					$.set_style(div_15, `left: ${$.get(selectionMenu).x ?? ''}px; top: ${$.get(selectionMenu).y ?? ''}px;`);
+					$.set_class(div_16, 1, $1);
+					$.set_class(span_1, 1, $2);
+					$.set_text(text_10, `${$3 ?? ''}${$.get(selectionMenu).text.length > 50 ? "..." : ""}`);
+					$.set_class(button_6, 1, $4);
+					$.set_class(div_17, 1, $5);
+				},
+				[
+					() => $.clsx($.get(styles).selectionMenu({
+						class: clsx($.get(theme)?.selectionMenu, $$props.classes?.selectionMenu)
+					})),
+
+					() => $.clsx($.get(styles).selectionBubble({
+						class: clsx($.get(theme)?.selectionBubble, $$props.classes?.selectionBubble)
+					})),
+
+					() => $.clsx($.get(styles).selectionText({
+						class: clsx($.get(theme)?.selectionText, $$props.classes?.selectionText)
+					})),
+					() => $.get(selectionMenu).text.slice(0, 50),
+					() => $.clsx($.get(styles).selectionButton()),
+					() => $.clsx($.get(styles).selectionArrow({
+						class: clsx($.get(theme)?.selectionArrow, $$props.classes?.selectionArrow)
+					}))
+				]
+			);
+
+			$.delegated('click', button_6, saveSelection);
+			$.append($$anchor, div_15);
+		};
+
+		$.if(node_15, ($$render) => {
+			if ($.get(selectionMenu).show) $$render(consequent_12);
+		});
+	}
+
+	var node_16 = $.sibling(node_15, 2);
+
+	{
+		var consequent_15 = ($$anchor) => {
+			var div_18 = root_12();
+			var div_19 = $.child(div_18);
+			var svg_6 = $.child(div_19);
+			var node_17 = $.child(svg_6);
+
+			{
+				var consequent_13 = ($$anchor) => {
+					var path = root_9();
+
+					$.append($$anchor, path);
+				};
+
+				var consequent_14 = ($$anchor) => {
+					var fragment_13 = root_10();
+
+					$.next();
+					$.append($$anchor, fragment_13);
+				};
+
+				var alternate_6 = ($$anchor) => {
+					var fragment_14 = root_11();
+
+					$.next();
+					$.append($$anchor, fragment_14);
+				};
+
+				$.if(node_17, ($$render) => {
+					if ($.get(toast).type === "success") $$render(consequent_13); else if ($.get(toast).type === "error") $$render(consequent_14, 1); else $$render(alternate_6, -1);
+				});
+			}
+
+			$.reset(svg_6);
+
+			var span_2 = $.sibling(svg_6, 2);
+			var text_11 = $.only_child(span_2, true);
+
+			$.reset(div_19);
+			$.reset(div_18);
+
+			$.template_effect(
+				($0, $1, $2, $3) => {
+					$.set_class(div_18, 1, $0);
+					$.set_class(div_19, 1, $1);
+					$.set_class(svg_6, 0, $2);
+					$.set_class(span_2, 1, $3);
+					$.set_text(text_11, $.get(toast).message);
+				},
+				[
+					() => $.clsx($.get(styles).toastContainer({
+						class: clsx($.get(theme)?.toastContainer, $$props.classes?.toastContainer)
+					})),
+
+					() => $.clsx($.get(styles).toast({
+						type: $.get(toast).type,
+						class: clsx($.get(theme)?.toast, $$props.classes?.toast)
+					})),
+
+					() => $.clsx($.get(styles).toastIcon({
+						class: clsx($.get(theme)?.toastIcon, $$props.classes?.toastIcon)
+					})),
+
+					() => $.clsx($.get(styles).toastText({
+						class: clsx($.get(theme)?.toastText, $$props.classes?.toastText)
+					}))
+				]
+			);
+
+			$.append($$anchor, div_18);
+		};
+
+		$.if(node_16, ($$render) => {
+			if ($.get(toast)) $$render(consequent_15);
+		});
+	}
+
+	$.append($$anchor, fragment_7);
+	$.pop();
+}
+
+$.delegate(['keydown', 'click']);
+=== 1966 src/lib/clipboard/Clipboard.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Button from "$lib/buttons/Button.svelte";
+import clsx from "clsx";
+import { clipboard } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'embedded',
+	'value',
+	'success',
+	'onclick',
+	'class'
+]);
+
+export default function Clipboard($$anchor, $$props) {
+	$.push($$props, true);
+
+	let embedded = $.prop($$props, 'embedded', 3, false),
+		value = $.prop($$props, 'value', 11, ""),
+		success = $.prop($$props, 'success', 15, false),
+		className = $.prop($$props, 'class', 3, ""),
+		restProps = $.rest_props($$props, rest_excludes);
+
+	const theme = $.derived(() => getTheme("clipboard"));
+
+	const copyToClipboard = async (ev) => {
+		$$props.onclick?.(ev);
+
+		if (ev.defaultPrevented) return;
+		if (success()) return;
+
+		success(true);
+
+		const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+		const decodedText = value().replace(REG_HEX, function (_match, group1) {
+			const num = parseInt(group1, 16);
+
+			return String.fromCharCode(num);
+		});
+
+		try {
+			await window.navigator.clipboard.writeText(decodedText);
+		} catch(error) {
+			console.error("Failed to copy to clipboard:", error);
+			success(false);
+
+			return;
+		}
+
+		setTimeout(
+			() => {
+				success(false);
+			},
+			2000
+		);
+	};
+
+	{
+		let $0 = $.derived(() => clipboard({ embedded: embedded(), class: clsx($.get(theme), className()) }));
+
+		Button($$anchor, $.spread_props({ onclick: copyToClipboard }, () => restProps, {
+			get class() {
+				return $.get($0);
+			},
+
+			children: ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node = $.first_child(fragment_1);
+
+				$.snippet(node, () => $$props.children ?? $.noop, success);
+				$.append($$anchor, fragment_1);
+			},
+			$$slots: { default: true }
+		}));
+	}
+
+	$.pop();
+}
+=== 6192 src/lib/drawer/Drawer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Dialog from "$lib/dialog/Dialog.svelte";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+import { sineIn } from "svelte/easing";
+import { fly } from "svelte/transition";
+import { drawer } from "./theme";
+import { setDrawerContext } from "$lib/context";
+import { tick } from "svelte";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'open',
+	'hidden',
+	'modal',
+	'offset',
+	'width',
+	'dismissable',
+	'placement',
+	'class',
+	'transitionParams',
+	'transition',
+	'outsideclose',
+	'activateClickOutside'
+]);
+
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function Drawer($$anchor, $$props) {
+	$.push($$props, true);
+
+	let open = $.prop($$props, 'open', 15, false),
+		hidden = $.prop($$props, 'hidden', 15),
+		placement = $.prop($$props, 'placement', 3, "left"),
+		transition = $.prop($$props, 'transition', 3, fly),
+		outsideclose = $.prop($$props, 'outsideclose', 7),
+		restProps = $.rest_props($$props, rest_excludes);
+
+	// Set dismissable based on offset if not explicitly provided
+	const finalDismissable = $.derived(() => $$props.dismissable ?? ($$props.offset ? false : undefined));
+
+	// Create reactive context using getter
+	const context = {
+		get placement() {
+			return placement();
+		}
+	};
+
+	setDrawerContext(context);
+
+	// back compatibility
+	if (hidden() !== undefined) console.warn("'hidden' property is deprecated. Please use the 'open' property to manage 'Drawer'.");
+
+	$.user_effect(() => {
+		if ($$props.activateClickOutside !== undefined) console.warn("'activateClickOutside' property is deprecated. Please use the 'outsideclose' property to manage 'Drawer' behaviour.");
+	});
+
+	$.user_effect(() => {
+		if ($$props.activateClickOutside !== undefined && outsideclose() === undefined) {
+			outsideclose($$props.activateClickOutside);
+		}
+	});
+
+	$.user_effect(() => {
+		if (hidden() !== undefined) {
+			const nextOpen = !hidden();
+
+			if (open() !== nextOpen) open(nextOpen);
+		}
+	});
+
+	$.user_effect(() => {
+		if (hidden() !== undefined) {
+			const nextHidden = !open();
+
+			if (hidden() !== nextHidden) hidden(nextHidden);
+		}
+	});
+
+	// end
+	const theme = $.derived(() => getTheme("drawer"));
+
+	let shifted = $.state(true);
+
+	const $$d = $.derived(() => drawer({
+			placement: placement(),
+			width: $$props.width,
+			modal: $$props.offset && !open() ? false : $$props.modal,
+			shifted: $.get(shifted)
+		})),
+		base = $.derived(() => $.get($$d).base);
+
+	let x = $.state(void 0);
+	let y = $.state(void 0);
+
+	let transition_params = $.derived(() => ({
+		x: $.get(x),
+		y: $.get(y),
+		duration: 300,
+		easing: sineIn,
+		opacity: 1,
+		...$$props.transitionParams
+	}));
+
+	function init(node) {
+		// set initial offset, later it will be switched on/off by onintrostart
+		if ($$props.offset) {
+			node.style[placement()] = $$props.offset;
+
+			tick().then(() => {
+				// few browsers give focus when dialog is open even in non-modal version
+				// to prevent that we set dialog to inert during creation and remove it
+				// as soon as ready
+				node.inert = false;
+			});
+		}
+	}
+
+	async function onintrostart(ev) {
+		$$props.onintrostart?.(ev);
+
+		if (ev.defaultPrevented) return;
+
+		// set the values for transition start position
+		const dlg = ev.currentTarget;
+
+		const { innerWidth = 0, innerHeight = 0 } = dlg.ownerDocument.defaultView ?? {};
+		const rect = dlg.getBoundingClientRect();
+
+		$.set(
+			x,
+			placement() === "left"
+				? rect.left
+				: placement() === "right" ? rect.right - innerWidth : undefined,
+			true
+		);
+
+		$.set(
+			y,
+			placement() === "top"
+				? rect.top
+				: placement() === "bottom" ? rect.bottom - innerHeight : undefined,
+			true
+		);
+
+		await tick(); // let transition start
+
+		// remove shift for transition end position
+		$.set(shifted, !open());
+
+		// add offset if closed, remove it when open
+		if ($$props.offset) dlg.style[placement()] = open() ? "" : $$props.offset;
+	}
+
+	function onoutrostart(ev) {
+		$$props.onoutrostart?.(ev);
+
+		if (ev.defaultPrevented) return;
+
+		$.set(shifted, true);
+	}
+
+	var fragment = root();
+	var node_1 = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => $.get(base)({ class: clsx($.get(theme)?.base, $$props.class) }));
+
+		Dialog(node_1, $.spread_props(
+			{
+				[$.attachment()]: init,
+				get modal() {
+					return $$props.modal;
+				},
+
+				get dismissable() {
+					return $.get(finalDismissable);
+				},
+
+				get transition() {
+					return transition();
+				},
+
+				get outsideclose() {
+					return outsideclose();
+				},
+
+				get transitionParams() {
+					return $.get(transition_params);
+				}
+			},
+			() => restProps,
+			{
+				onintrostart,
+				onoutrostart,
+				get class() {
+					return $.get($0);
+				},
+
+				get open() {
+					return open();
+				},
+
+				set open($$value) {
+					open($$value);
+				},
+
+				children: ($$anchor, $$slotProps) => {
+					var fragment_1 = $.comment();
+					var node_2 = $.first_child(fragment_1);
+
+					$.snippet(node_2, () => $$props.children ?? $.noop);
+					$.append($$anchor, fragment_1);
+				},
+				$$slots: { default: true }
+			}
+		));
+	}
+
+	var node_3 = $.sibling(node_1, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			{
+				let $0 = $.derived(() => $.get(base)({ class: clsx($.get(theme)?.base, $$props.class) }));
+
+				Dialog($$anchor, $.spread_props(
+					{
+						[$.attachment()]: init,
+						open: true,
+						modal: false,
+						get dismissable() {
+							return $.get(finalDismissable);
+						},
+
+						get outsideclose() {
+							return outsideclose();
+						},
+						inert: true
+					},
+					() => restProps,
+					{
+						get class() {
+							return $.get($0);
+						},
+
+						children: ($$anchor, $$slotProps) => {
+							var fragment_3 = $.comment();
+							var node_4 = $.first_child(fragment_3);
+
+							$.snippet(node_4, () => $$props.children ?? $.noop);
+							$.append($$anchor, fragment_3);
+						},
+						$$slots: { default: true }
+					}
+				));
+			}
+		};
+
+		$.if(node_3, ($$render) => {
+			if ($$props.offset && !open()) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 12100 src/lib/forms/tags/Tags.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import clsx from "clsx";
+import P from "$lib/typography/paragraph/P.svelte";
+import CloseButton from "$lib/utils/CloseButton.svelte";
+import { tags } from "./theme";
+import { getTheme, warnThemeDeprecation } from "$lib/theme/themeUtils";
+import { computePosition, offset, flip, shift, autoUpdate } from "@floating-ui/dom";
+import { onDestroy, untrack } from "svelte";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'value',
+	'placeholder',
+	'class',
+	'classes',
+	'itemClass',
+	'spanClass',
+	'closeClass',
+	'inputClass',
+	'closeBtnSize',
+	'unique',
+	'availableTags',
+	'showHelper',
+	'showAvailableTags',
+	'allowNewTags',
+	'inputProps',
+	'disabled'
+]);
+
+var root = $.from_html(`<div><span> </span> <!></div>`);
+var root_1 = $.from_html(`<li><button type="button" class="block w-full cursor-pointer px-3 py-2 text-left hover:bg-gray-100"> </button></li>`);
+var root_2 = $.from_html(`<ul class="z-10 max-h-48 w-full overflow-auto rounded border border-gray-300 bg-white shadow" style="position: absolute;"></ul>`);
+var root_3 = $.from_html(`<!> <!> <!> <div><!> <div class="relative min-w-[8rem] flex-1 self-center"><input/> <!></div></div>`, 1);
+
+export default function Tags($$anchor, $$props) {
+	$.push($$props, true);
+
+	let value = $.prop($$props, 'value', 31, () => $.proxy([])),
+		placeholder = $.prop($$props, 'placeholder', 3, "Enter tags"),
+		closeBtnSize = $.prop($$props, 'closeBtnSize', 3, "xs"),
+		unique = $.prop($$props, 'unique', 3, false),
+		availableTags = $.prop($$props, 'availableTags', 19, () => []),
+		showHelper = $.prop($$props, 'showHelper', 3, false),
+		showAvailableTags = $.prop($$props, 'showAvailableTags', 3, false),
+		allowNewTags = $.prop($$props, 'allowNewTags', 3, true),
+		inputProps = $.prop($$props, 'inputProps', 19, () => ({})),
+		restProps = $.rest_props($$props, rest_excludes);
+
+	warnThemeDeprecation(
+		"Tags",
+		untrack(() => ({
+			itemClass: $$props.itemClass,
+			spanClass: $$props.spanClass,
+			closeClass: $$props.closeClass,
+			inputClass: $$props.inputClass
+		})),
+		{
+			itemClass: "tag",
+			spanClass: "span",
+			closeClass: "close",
+			inputClass: "input"
+		}
+	);
+
+	const styling = $.derived(() => $$props.classes ?? {
+		tag: $$props.itemClass,
+		span: $$props.spanClass,
+		close: $$props.closeClass,
+		input: $$props.inputClass
+	});
+
+	const theme = $.derived(() => getTheme("tags"));
+
+	const $$d = $.derived(() => tags()),
+		base = $.derived(() => $.get($$d).base),
+		tagCls = $.derived(() => $.get($$d).tag),
+		spanCls = $.derived(() => $.get($$d).span),
+		close = $.derived(() => $.get($$d).close),
+		inputCls = $.derived(() => $.get($$d).input),
+		info = $.derived(() => $.get($$d).info),
+		warning = $.derived(() => $.get($$d).warning),
+		error = $.derived(() => $.get($$d).error);
+
+	let contents = $.state("");
+	let errorMessage = $.state("");
+	let inputElement;
+	let inputContainer;
+
+	// svelte-ignore non_reactive_update
+	let dropdownElement = null;
+
+	let cleanupFloating;
+
+	function updateDropdownPosition() {
+		if (!inputContainer || !dropdownElement) return;
+
+		cleanupFloating?.();
+
+		cleanupFloating = autoUpdate(inputContainer, dropdownElement, async () => {
+			const { x, y } = await computePosition(inputContainer, dropdownElement, {
+				placement: "bottom-start",
+				middleware: [offset(4), flip(), shift()]
+			});
+
+			Object.assign(dropdownElement.style, { position: "absolute", left: `${x}px`, top: `${y}px` });
+		});
+	}
+
+	const handleKeys = (event) => {
+		if (event.key === "Enter") {
+			event.preventDefault();
+
+			const newTag = $.get(contents).trim();
+
+			if (newTag.length === 0) return;
+
+			// Add validation: if allowNewTags is false and availableTags is empty, show error
+			if (!allowNewTags() && availableTags().length === 0) {
+				$.set(errorMessage, "No available tags provided. Please add available tags or enable allowNewTags.");
+
+				return;
+			}
+
+			const isInAvailable = availableTags().length === 0 || availableTags().some((tag) => tag.toLowerCase() === newTag.toLowerCase());
+			const alreadyExists = value().some((tag) => tag.toLowerCase() === newTag.toLowerCase());
+
+			if (!allowNewTags() && !isInAvailable) {
+				$.set(errorMessage, `"${newTag}" is not in the available tags.`);
+
+				return;
+			}
+
+			if (unique() && alreadyExists) {
+				$.set(errorMessage, `"${newTag}" is already added.`);
+
+				return;
+			}
+
+			value([...value(), newTag]);
+			$.set(contents, "");
+
+			if (inputElement) {
+				inputElement.value = "";
+			}
+
+			$.set(errorMessage, "");
+		}
+
+		if (event.key === "Backspace" && $.get(contents).length === 0) {
+			event.preventDefault();
+
+			const lastTag = value()[value().length - 1] ?? "";
+
+			value(value().slice(0, -1));
+			$.set(contents, lastTag, true);
+
+			if (inputElement) {
+				inputElement.value = lastTag;
+			}
+
+			$.set(errorMessage, "");
+		}
+	};
+
+	const deleteField = (index) => {
+		value(value().filter((_, i) => i !== index));
+		$.set(errorMessage, "");
+	};
+
+	$.user_effect(() => {
+		const trimmed = $.get(contents).trim();
+		const shouldShow = availableTags().length > 0 && trimmed !== "" && inputContainer && dropdownElement;
+
+		if (!shouldShow) {
+			cleanupFloating?.();
+
+			return;
+		}
+
+		const filtered = availableTags().filter((tag) => tag.toLowerCase().includes(trimmed.toLowerCase()) && (!unique() || !value().some((t) => t.toLowerCase() === tag.toLowerCase())));
+
+		if (filtered.length > 0) {
+			updateDropdownPosition();
+		} else {
+			cleanupFloating?.();
+		}
+	});
+
+	onDestroy(() => {
+		cleanupFloating?.();
+	});
+
+	var fragment = root_3();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			{
+				let $0 = $.derived(() => clsx($.get(info)(), $$props.classes?.info));
+
+				P($$anchor, {
+					get class() {
+						return $.get($0);
+					},
+
+					children: ($$anchor, $$slotProps) => {
+						$.next();
+
+						var text = $.text();
+
+						$.template_effect(($0) => $.set_text(text, `Available tags: ${$0 ?? ''}`), [() => availableTags().join(", ")]);
+						$.append($$anchor, text);
+					},
+					$$slots: { default: true }
+				});
+			}
+		};
+
+		$.if(node, ($$render) => {
+			if (showAvailableTags() && availableTags().length > 0) $$render(consequent);
+		});
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var fragment_3 = $.comment();
+			var node_2 = $.first_child(fragment_3);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					{
+						let $0 = $.derived(() => clsx($.get(warning)(), $$props.classes?.warning));
+
+						P($$anchor, {
+							get class() {
+								return $.get($0);
+							},
+
+							children: ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_1 = $.text();
+
+								$.template_effect(($0) => $.set_text(text_1, `"${$0 ?? ''}" is already added.`), [() => $.get(contents).trim()]);
+								$.append($$anchor, text_1);
+							},
+							$$slots: { default: true }
+						});
+					}
+				};
+
+				var d = $.derived(() => unique() && value().some((tag) => tag.toLowerCase() === $.get(contents).trim().toLowerCase()));
+
+				var consequent_2 = ($$anchor) => {
+					{
+						let $0 = $.derived(() => clsx($.get(error)(), $$props.classes?.error));
+
+						P($$anchor, {
+							get class() {
+								return $.get($0);
+							},
+
+							children: ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_2 = $.text();
+
+								$.template_effect(($0) => $.set_text(text_2, `"${$0 ?? ''}" is not in the available tags.`), [() => $.get(contents).trim()]);
+								$.append($$anchor, text_2);
+							},
+							$$slots: { default: true }
+						});
+					}
+				};
+
+				var d_1 = $.derived(() => availableTags().length > 0 && !allowNewTags() && !availableTags().some((tag) => tag.toLowerCase() === $.get(contents).trim().toLowerCase()));
+
+				$.if(node_2, ($$render) => {
+					if ($.get(d)) $$render(consequent_1); else if ($.get(d_1)) $$render(consequent_2, 1);
+				});
+			}
+
+			$.append($$anchor, fragment_3);
+		};
+
+		var d_2 = $.derived(() => showHelper() && $.get(contents).trim().length > 0);
+
+		$.if(node_1, ($$render) => {
+			if ($.get(d_2)) $$render(consequent_3);
+		});
+	}
+
+	var node_3 = $.sibling(node_1, 2);
+
+	{
+		var consequent_4 = ($$anchor) => {
+			{
+				let $0 = $.derived(() => clsx($.get(error)(), $$props.classes?.error));
+
+				P($$anchor, {
+					get class() {
+						return $.get($0);
+					},
+
+					children: ($$anchor, $$slotProps) => {
+						$.next();
+
+						var text_3 = $.text();
+
+						$.template_effect(() => $.set_text(text_3, $.get(errorMessage)));
+						$.append($$anchor, text_3);
+					},
+					$$slots: { default: true }
+				});
+			}
+		};
+
+		$.if(node_3, ($$render) => {
+			if ($.get(errorMessage)) $$render(consequent_4);
+		});
+	}
+
+	var div = $.sibling(node_3, 2);
+
+	$.attribute_effect(div, ($0) => ({ ...restProps, class: $0 }), [
+		() => $.get(base)({ class: clsx($.get(theme)?.base, $$props.class) })
+	]);
+
+	var node_4 = $.child(div);
+
+	$.each(node_4, 17, value, $.index, ($$anchor, tag, index) => {
+		var div_1 = root();
+		var span = $.child(div_1);
+		var text_4 = $.only_child(span, true);
+		var node_5 = $.sibling(span, 2);
+
+		{
+			let $0 = $.derived(() => $.get(close)({ class: clsx($.get(theme)?.close, $.get(styling).close) }));
+
+			CloseButton(node_5, {
+				get disabled() {
+					return $$props.disabled;
+				},
+
+				get size() {
+					return closeBtnSize();
+				},
+
+				get class() {
+					return $.get($0);
+				},
+				onclick: () => deleteField(index)
+			});
+		}
+
+		$.reset(div_1);
+
+		$.template_effect(
+			($0, $1) => {
+				$.set_class(div_1, 1, $0);
+				$.set_class(span, 1, $1);
+				$.set_text(text_4, $.get(tag));
+			},
+			[
+				() => $.clsx($.get(tagCls)({ class: clsx($.get(theme)?.tag, $.get(styling).tag) })),
+				() => $.clsx($.get(spanCls)({ class: clsx($.get(theme)?.span, $.get(styling).span) }))
+			]
+		);
+
+		$.append($$anchor, div_1);
+	});
+
+	var div_2 = $.sibling(node_4, 2);
+	var input = $.child(div_2);
+
+	$.attribute_effect(
+		input,
+		($0) => ({
+			...inputProps(),
+			disabled: $$props.disabled,
+			onkeydown: handleKeys,
+			placeholder: value().length === 0 ? placeholder() : "",
+			type: 'text',
+			autocomplete: 'off',
+			class: $0
+		}),
+		[() => $.get(inputCls)({ class: clsx($.get(styling).input) })],
+		void 0,
+		void 0,
+		void 0,
+		true
+	);
+
+	$.bind_this(input, ($$value) => inputElement = $$value, () => inputElement);
+
+	var node_6 = $.sibling(input, 2);
+
+	{
+		var consequent_6 = ($$anchor) => {
+			const filteredSuggestions = $.derived(() => availableTags().filter((tag) => tag.toLowerCase().includes($.get(contents).trim().toLowerCase()) && (!unique() || !value().some((t) => t.toLowerCase() === tag.toLowerCase()))));
+			var fragment_10 = $.comment();
+			var node_7 = $.first_child(fragment_10);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var ul = root_2();
+
+					$.each(ul, 20, () => $.get(filteredSuggestions), (suggestion) => suggestion, ($$anchor, suggestion) => {
+						var li = root_1();
+						var button = $.child(li);
+						var text_5 = $.only_child(button, true);
+
+						$.reset(li);
+						$.template_effect(() => $.set_text(text_5, suggestion));
+
+						$.delegated('click', button, () => {
+							value([...value(), suggestion]);
+							$.set(contents, "");
+
+							if (inputElement) {
+								inputElement.value = "";
+							}
+						});
+
+						$.append($$anchor, li);
+					});
+
+					$.reset(ul);
+					$.bind_this(ul, ($$value) => dropdownElement = $$value, () => dropdownElement);
+					$.append($$anchor, ul);
+				};
+
+				$.if(node_7, ($$render) => {
+					if ($.get(filteredSuggestions).length > 0) $$render(consequent_5);
+				});
+			}
+
+			$.append($$anchor, fragment_10);
+		};
+
+		var d_3 = $.derived(() => availableTags().length > 0 && $.get(contents).trim() !== "");
+
+		$.if(node_6, ($$render) => {
+			if ($.get(d_3)) $$render(consequent_6);
+		});
+	}
+
+	$.reset(div_2);
+	$.bind_this(div_2, ($$value) => inputContainer = $$value, () => inputContainer);
+	$.reset(div);
+	$.bind_value(input, () => $.get(contents), ($$value) => $.set(contents, $$value));
+	$.append($$anchor, fragment);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 383 src/lib/forms/tags/Tags.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 198,
+			"column": 6,
+			"character": 5938
+		},
+		"end": {
+			"line": 198,
+			"column": 199,
+			"character": 6131
+		}
+	}
+]
+
+=== 12342 src/lib/tour/Tour.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { tick } from "svelte";
+import { computePosition, flip, shift, offset, arrow } from "@floating-ui/dom";
+import { tour } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'steps',
+	'active',
+	'currentStep',
+	'oncomplete',
+	'onskip',
+	'showOverlay',
+	'scrollBehavior',
+	'tooltipOffset',
+	'size',
+	'color',
+	'highlightClass',
+	'class',
+	'classes'
+]);
+
+var root = $.from_html(`<div role="button" tabindex="0" aria-label="Close tour"></div>`);
+var root_1 = $.from_html(`<h3> </h3>`);
+var root_2 = $.from_html(`<button></button>`);
+var root_3 = $.from_html(`<div></div>`);
+var root_4 = $.from_html(`<button>Previous</button>`);
+var root_5 = $.from_html(`<!> <div></div> <div tabindex="-1"><div></div> <div><!> <p> </p> <!></div> <div><button>Skip</button> <div><!> <button> </button></div></div></div>`, 1);
+
+export default function Tour($$anchor, $$props) {
+	$.push($$props, true);
+
+	let steps = $.prop($$props, 'steps', 19, () => []),
+		active = $.prop($$props, 'active', 15, false),
+		currentStep = $.prop($$props, 'currentStep', 15, 0),
+		oncomplete = $.prop($$props, 'oncomplete', 3, () => {}),
+		onskip = $.prop($$props, 'onskip', 3, () => {}),
+		showOverlay = $.prop($$props, 'showOverlay', 3, true),
+		scrollBehavior = $.prop($$props, 'scrollBehavior', 3, "smooth"),
+		tooltipOffset = $.prop($$props, 'tooltipOffset', 3, 12),
+		size = $.prop($$props, 'size', 3, "md"),
+		color = $.prop($$props, 'color', 3, "primary"),
+		restProps = $.rest_props($$props, rest_excludes);
+
+	const theme = $.derived(() => getTheme("tour"));
+	let highlightStyle = $.state("");
+	let tooltipStyle = $.state("");
+	let tooltipElement = $.state(null);
+	let arrowElement = $.state(null);
+	let arrowStyle = $.state("");
+	let actualPlacement = $.state("bottom");
+	let clipPathStyle = $.state("");
+	const isLastStep = $.derived(() => currentStep() === steps().length - 1);
+	const isFirstStep = $.derived(() => currentStep() === 0);
+	const currentStepData = $.derived(() => steps()[currentStep()]);
+	const styles = $.derived(() => tour({ size: size(), color: color() }));
+
+	async function updatePositions() {
+		if (!active() || !$.get(currentStepData)?.target || !$.get(tooltipElement)) return;
+
+		await tick();
+
+		const target = document.querySelector($.get(currentStepData).target);
+
+		if (!target) {
+			console.warn(`Tour: Target element "${$.get(currentStepData).target}" not found`);
+
+			return;
+		}
+
+		// Scroll target into view
+		target.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+
+		await tick();
+
+		const rect = target.getBoundingClientRect();
+
+		// Calculate highlight position (no padding, exact match to element)
+		const highlightTop = rect.top;
+
+		const highlightLeft = rect.left;
+		const highlightWidth = rect.width;
+		const highlightHeight = rect.height;
+
+		$.set(highlightStyle, `
+      top: ${highlightTop}px;
+      left: ${highlightLeft}px;
+      width: ${highlightWidth}px;
+      height: ${highlightHeight}px;
+    `);
+
+		// Create clip-path for overlay to cut out the highlighted area
+		$.set(clipPathStyle, `clip-path: polygon(
+      0% 0%,
+      0% 100%,
+      ${highlightLeft}px 100%,
+      ${highlightLeft}px ${highlightTop}px,
+      ${highlightLeft + highlightWidth}px ${highlightTop}px,
+      ${highlightLeft + highlightWidth}px ${highlightTop + highlightHeight}px,
+      ${highlightLeft}px ${highlightTop + highlightHeight}px,
+      ${highlightLeft}px 100%,
+      100% 100%,
+      100% 0%
+    );`);
+
+		// Calculate tooltip position using Floating UI
+		const placement = $.get(currentStepData).placement || "bottom";
+
+		const { x, y, placement: finalPlacement, middlewareData } = await computePosition(target, $.get(tooltipElement), {
+			placement,
+			middleware: [
+				offset(tooltipOffset()),
+				flip({ fallbackPlacements: ["top", "bottom", "left", "right"] }),
+				shift({ padding: 16 }),
+				...$.get(arrowElement) ? [arrow({ element: $.get(arrowElement) })] : []
+			]
+		});
+
+		$.set(tooltipStyle, `
+      left: ${x}px;
+      top: ${y}px;
+    `);
+
+		$.set(actualPlacement, finalPlacement, true);
+
+		// Update arrow position
+		if (middlewareData.arrow && $.get(arrowElement)) {
+			const { x: arrowX, y: arrowY } = middlewareData.arrow;
+			const staticSide = ({ top: "bottom", right: "left", bottom: "top", left: "right" })[finalPlacement.split("-")[0]];
+
+			$.set(arrowStyle, `
+        left: ${arrowX != null ? `${arrowX}px` : ""};
+        top: ${arrowY != null ? `${arrowY}px` : ""};
+        ${staticSide}: -4px;
+      `);
+		}
+	}
+
+	function next() {
+		if ($.get(isLastStep)) {
+			complete();
+		} else {
+			$.update_prop(currentStep);
+			updatePositions();
+		}
+	}
+
+	function previous() {
+		if (!$.get(isFirstStep)) {
+			$.update_prop(currentStep, -1);
+			updatePositions();
+		}
+	}
+
+	function skip() {
+		active(false);
+		onskip()();
+	}
+
+	function complete() {
+		active(false);
+		oncomplete()();
+	}
+
+	function goToStep(index) {
+		currentStep(index);
+		updatePositions();
+	}
+
+	// Position updates - depends on active
+	$.user_effect(() => {
+		if (active()) {
+			updatePositions();
+			window.addEventListener("resize", updatePositions);
+			window.addEventListener("scroll", updatePositions, true);
+
+			return () => {
+				window.removeEventListener("resize", updatePositions);
+				window.removeEventListener("scroll", updatePositions, true);
+			};
+		}
+	});
+
+	// Focus management - depends on active AND tooltipElement
+	$.user_effect(() => {
+		if (active() && $.get(tooltipElement)) {
+			$.get(tooltipElement).focus();
+		}
+	});
+
+	// Keyboard events - depends on active
+	$.user_effect(() => {
+		if (active()) {
+			const handleKeydown = (e) => {
+				switch (e.key) {
+					case "Escape":
+						skip();
+						break;
+
+					case "ArrowRight":
+
+					case "ArrowDown":
+						e.preventDefault();
+						next();
+						break;
+
+					case "ArrowLeft":
+
+					case "ArrowUp":
+						e.preventDefault();
+						if (!$.get(isFirstStep)) previous();
+						break;
+				}
+			};
+
+			window.addEventListener("keydown", handleKeydown);
+
+			return () => window.removeEventListener("keydown", handleKeydown);
+		}
+	});
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent_4 = ($$anchor) => {
+			var fragment_1 = root_5();
+			var node_1 = $.first_child(fragment_1);
+
+			{
+				var consequent = ($$anchor) => {
+					var div = root();
+
+					$.template_effect(
+						($0) => {
+							$.set_class(div, 1, `${$0 ?? ''} z-[9998]`);
+							$.set_style(div, $.get(clipPathStyle));
+						},
+						[
+							() => $.get(styles).overlay({ class: clsx($.get(theme)?.overlay, $$props.classes?.overlay) })
+						]
+					);
+
+					$.delegated('click', div, skip);
+					$.delegated('keydown', div, (e) => e.key === "Escape" && skip());
+					$.append($$anchor, div);
+				};
+
+				$.if(node_1, ($$render) => {
+					if (showOverlay()) $$render(consequent);
+				});
+			}
+
+			var div_1 = $.sibling(node_1, 2);
+			var div_2 = $.sibling(div_1, 2);
+			var div_3 = $.child(div_2);
+
+			$.bind_this(div_3, ($$value) => $.set(arrowElement, $$value), () => $.get(arrowElement));
+
+			var div_4 = $.sibling(div_3, 2);
+
+			$.attribute_effect(div_4, ($0) => ({ ...restProps, class: $0 }), [
+				() => $.get(styles).content({ class: clsx($.get(theme)?.content, $$props.classes?.content) })
+			]);
+
+			var node_2 = $.child(div_4);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var h3 = root_1();
+					var text = $.only_child(h3, true);
+
+					$.template_effect(
+						($0) => {
+							$.set_class(h3, 1, $0);
+							$.set_text(text, $.get(currentStepData).title);
+						},
+						[
+							() => $.clsx($.get(styles).title({ class: clsx($.get(theme)?.title, $$props.classes?.title) }))
+						]
+					);
+
+					$.append($$anchor, h3);
+				};
+
+				$.if(node_2, ($$render) => {
+					if ($.get(currentStepData).title) $$render(consequent_1);
+				});
+			}
+
+			var p = $.sibling(node_2, 2);
+			var text_1 = $.only_child(p, true);
+			var node_3 = $.sibling(p, 2);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var div_5 = root_3();
+
+					$.each(div_5, 21, steps, $.index, ($$anchor, _, index) => {
+						var button = root_2();
+
+						$.set_attribute(button, 'aria-label', `Go to step ${index + 1}`);
+
+						$.template_effect(
+							($0, $1) => {
+								$.set_class(button, 1, `${$0 ?? ''} ${$1 ?? ''}`);
+								$.set_attribute(button, 'aria-current', index === currentStep() ? "step" : undefined);
+							},
+							[
+								() => $.get(styles).progressDot({
+									class: clsx($.get(theme)?.progressDot, $$props.classes?.progressDot)
+								}),
+								() => index === currentStep() ? $.get(styles).progressDotActive() : ''
+							]
+						);
+
+						$.delegated('click', button, () => goToStep(index));
+						$.append($$anchor, button);
+					});
+
+					$.reset(div_5);
+
+					$.template_effect(($0) => $.set_class(div_5, 1, $0), [
+						() => $.clsx($.get(styles).progressContainer({
+							class: clsx($.get(theme)?.progressContainer, $$props.classes?.progressContainer)
+						}))
+					]);
+
+					$.append($$anchor, div_5);
+				};
+
+				$.if(node_3, ($$render) => {
+					if (steps().length > 1) $$render(consequent_2);
+				});
+			}
+
+			$.reset(div_4);
+
+			var div_6 = $.sibling(div_4, 2);
+			var button_1 = $.child(div_6);
+			var div_7 = $.sibling(button_1, 2);
+			var node_4 = $.child(div_7);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					var button_2 = root_4();
+
+					$.template_effect(($0, $1) => $.set_class(button_2, 1, `${$0 ?? ''} ${$1 ?? ''}`), [
+						() => $.get(styles).button({ class: clsx($.get(theme)?.button, $$props.classes?.button) }),
+						() => $.get(styles).buttonSecondary()
+					]);
+
+					$.delegated('click', button_2, previous);
+					$.append($$anchor, button_2);
+				};
+
+				$.if(node_4, ($$render) => {
+					if (!$.get(isFirstStep)) $$render(consequent_3);
+				});
+			}
+
+			var button_3 = $.sibling(node_4, 2);
+			var text_2 = $.only_child(button_3, true);
+
+			$.reset(div_7);
+			$.reset(div_6);
+			$.reset(div_2);
+			$.bind_this(div_2, ($$value) => $.set(tooltipElement, $$value), () => $.get(tooltipElement));
+
+			$.template_effect(
+				($0, $1, $2, $3, $4, $5, $6, $7, $8, $9) => {
+					$.set_class(div_1, 1, `${$0 ?? ''} z-[9999]`);
+					$.set_style(div_1, $.get(highlightStyle));
+					$.set_class(div_2, 1, $1);
+					$.set_style(div_2, $.get(tooltipStyle));
+					$.set_class(div_3, 1, $2);
+					$.set_style(div_3, $.get(arrowStyle));
+					$.set_attribute(div_3, 'data-placement', $.get(actualPlacement));
+					$.set_class(p, 1, $3);
+					$.set_text(text_1, $.get(currentStepData).description);
+					$.set_class(div_6, 1, $4);
+					$.set_class(button_1, 1, `${$5 ?? ''} ${$6 ?? ''}`);
+					$.set_class(div_7, 1, $7);
+					$.set_class(button_3, 1, `${$8 ?? ''} ${$9 ?? ''}`);
+					$.set_text(text_2, $.get(isLastStep) ? "Finish" : "Next");
+				},
+				[
+					() => $$props.highlightClass
+						? $$props.highlightClass
+						: $.get(styles).highlight({
+							class: clsx($.get(theme)?.highlight, $$props.classes?.highlight)
+						}),
+					() => $.clsx(clsx($.get(styles).tooltip({ class: clsx($.get(theme)?.tooltip, $$props.classes?.tooltip) }), "z-[10001]", $$props.class)),
+					() => $.clsx($.get(styles).arrow({ class: clsx($.get(theme)?.arrow, $$props.classes?.arrow) })),
+					() => $.clsx($.get(styles).description({
+						class: clsx($.get(theme)?.description, $$props.classes?.description)
+					})),
+					() => $.clsx($.get(styles).actions({ class: clsx($.get(theme)?.actions, $$props.classes?.actions) })),
+					() => $.get(styles).button({ class: clsx($.get(theme)?.button, $$props.classes?.button) }),
+					() => $.get(styles).buttonSecondary(),
+					() => $.clsx($.get(styles).navigation({
+						class: clsx($.get(theme)?.navigation, $$props.classes?.navigation)
+					})),
+					() => $.get(styles).button({ class: clsx($.get(theme)?.button, $$props.classes?.button) }),
+					() => $.get(styles).buttonPrimary()
+				]
+			);
+
+			$.delegated('click', button_1, skip);
+			$.delegated('click', button_3, next);
+			$.append($$anchor, fragment_1);
+		};
+
+		$.if(node, ($$render) => {
+			if (active() && $.get(currentStepData)) $$render(consequent_4);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+
+$.delegate(['click', 'keydown']);
+=== 9495 src/lib/utils/Popper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import * as dom from "@floating-ui/dom";
+import clsx from "clsx";
+import { sineIn } from "svelte/easing";
+import { fade } from "svelte/transition";
+import Arrow from "./Arrow.svelte";
+import { createMutualDebounce } from "./debounce";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'triggeredBy',
+	'triggerDelay',
+	'trigger',
+	'placement',
+	'offset',
+	'arrow',
+	'yOnly',
+	'strategy',
+	'role',
+	'reference',
+	'middlewares',
+	'class',
+	'arrowClass',
+	'isOpen',
+	'transitionParams',
+	'transition',
+	'onbeforetoggle',
+	'ontoggle',
+	'onclose',
+	'children'
+]);
+
+var root = $.from_html(`<div><!> <!></div>`);
+var root_1 = $.from_html(`<div hidden=""></div> <!>`, 1);
+
+export default function Popper($$anchor, $$props) {
+	$.push($$props, true);
+
+	const DEFAULT_TRIGGER_DELAY = 200;
+	const DEFAULT_OFFSET = 8;
+
+	let triggerDelay = $.prop($$props, 'triggerDelay', 3, DEFAULT_TRIGGER_DELAY),
+		trigger = $.prop($$props, 'trigger', 3, "click"),
+		placement = $.prop($$props, 'placement', 3, "top"),
+		offset = $.prop($$props, 'offset', 3, DEFAULT_OFFSET),
+		arrow = $.prop($$props, 'arrow', 3, false),
+		yOnly = $.prop($$props, 'yOnly', 3, false),
+		strategy = $.prop($$props, 'strategy', 3, "absolute"),
+		role = $.prop($$props, 'role', 3, "tooltip"),
+		middlewares = $.prop($$props, 'middlewares', 19, () => [dom.flip(), dom.shift()]),
+		className = $.prop($$props, 'class', 3, ""),
+		arrowClass = $.prop($$props, 'arrowClass', 3, ""),
+		isOpen = $.prop($$props, 'isOpen', 15, false),
+		transition = $.prop($$props, 'transition', 3, fade),
+		restProps = $.rest_props($$props, rest_excludes);
+
+	let focusable = true;
+	let clickable = $.derived(() => trigger() === "click");
+	let hoverable = $.derived(() => trigger() === "hover");
+	let popover = $.state(null);
+	let invoker = null;
+	let referenceElement = null;
+	let triggerEls = [];
+	let arrowParams = $.state($.proxy({ placement: "top", cords: { x: 0, y: 0 } }));
+
+	$.user_effect(() => {
+		$.set(arrowParams, { placement: placement(), cords: { x: 0, y: 0 } }, true);
+	});
+
+	$.user_effect(() => {
+		if ($$props.reference && $.get(popover)) {
+			referenceElement = $.get(popover).ownerDocument.querySelector($$props.reference);
+		}
+	});
+
+	let arrowEl = $.state(null);
+
+	$.user_effect(() => {
+		if ($.get(popover)) {
+			$.set(arrowEl, $.get(popover).querySelector(".popover-arrow"), true);
+		}
+	});
+
+	let middleware = $.derived(() => {
+		const base = [...middlewares(), dom.offset(offset())];
+
+		if ($.get(arrowEl)) base.push(dom.arrow({ element: $.get(arrowEl) }));
+
+		return base;
+	});
+
+	const paramsDefault = { duration: 100, easing: sineIn };
+	const paramsOptions = $.derived(() => $$props.transitionParams ?? paramsDefault);
+	const px = (n) => n ? `${n}px` : "";
+
+	function updatePopoverPosition() {
+		if (!invoker || !$.get(popover)) {
+			return;
+		}
+
+		return dom.computePosition(referenceElement ?? invoker, $.get(popover), {
+			placement: placement(),
+			middleware: $.get(middleware),
+			strategy: strategy()
+		}).then(({ x, y, middlewareData: { arrow }, placement: pl, strategy }) => {
+			if ($.get(popover)) {
+				Object.assign($.get(popover).style, {
+					position: strategy,
+					left: yOnly() ? "0" : px(x),
+					right: "auto",
+					top: px(y)
+				});
+
+				if (arrow && $.get(arrowEl)) {
+					$.set(arrowParams, { placement: pl, cords: { x: arrow.x, y: arrow.y } }, true);
+				}
+			}
+		});
+	}
+
+	async function _open_popover(ev) {
+		ev.preventDefault();
+
+		if (ev.target !== invoker && triggerEls.includes(ev.target)) {
+			invoker = ev.target;
+
+			if (isOpen()) {
+				// invoker changed but the popover is open and stays open; pretend as if it toggles
+				$.get(popover)?.dispatchEvent(new ToggleEvent("beforetoggle", { newState: "open", oldState: "open" }));
+
+				await updatePopoverPosition();
+				$.get(popover)?.dispatchEvent(new ToggleEvent("toggle", { newState: "open", oldState: "open" }));
+			}
+		}
+
+		if (ev.type === "mousedown") {
+			isOpen(!isOpen());
+		} else {
+			isOpen(true);
+		}
+	}
+
+	async function _close_popover(ev) {
+		// For click triggers, don't close on focusout events from inside the popover
+		if (trigger() === "click" && ev.type === "focusout") {
+			const relatedTarget = ev.relatedTarget;
+
+			// If focus is moving to somewhere inside the popover, don't close
+			if ($.get(popover) && relatedTarget && $.get(popover).contains(relatedTarget)) {
+				return;
+			}
+
+			// If focus is moving to nowhere (like when clicking), don't close for click triggers
+			if (!relatedTarget) {
+				return;
+			}
+		}
+
+		// if popover has focus don't close when leaving the invoker
+		if (ev?.type === "mouseleave" && $.get(popover)?.contains($.get(popover).ownerDocument.activeElement)) {
+			return;
+		}
+
+		if (ev?.type === "focusout" && $.get(popover)?.contains($.get(popover).ownerDocument.activeElement)) {
+			return;
+		}
+
+		isOpen(false);
+	}
+
+	const [open_popover, close_popover] = createMutualDebounce(_open_popover, _close_popover, () => triggerDelay());
+
+	function on_before_toggle(ev) {
+		if (!invoker || !$.get(popover)) return;
+
+		const evWithTrigger = Object.assign(ev, { trigger: invoker });
+
+		$$props.onbeforetoggle?.(evWithTrigger);
+	}
+
+	$.user_effect(() => {
+		// Floating UI instance when it's closed we need to keep a autoUpdate destroy function
+		let autoUpdateDestroy = null;
+
+		if (isOpen() && $.get(popover) && invoker) {
+			autoUpdateDestroy = dom.autoUpdate(referenceElement ?? invoker, $.get(popover), updatePopoverPosition);
+			$.get(popover).ownerDocument.addEventListener("click", closeOnClickOutside);
+			$.get(popover).ownerDocument.addEventListener("keydown", closeOnEscape);
+		}
+
+		return () => {
+			autoUpdateDestroy?.();
+			autoUpdateDestroy = null;
+			$.get(popover)?.ownerDocument.removeEventListener("click", closeOnClickOutside);
+			$.get(popover)?.ownerDocument.removeEventListener("keydown", closeOnEscape);
+		};
+	});
+
+	function on_toggle(ev) {
+		if (!invoker) return;
+
+		// Update isOpen value when popover state changes through other means
+		isOpen(ev.newState === "open");
+
+		const evWithTrigger = Object.assign(ev, { trigger: invoker });
+
+		$$props.ontoggle?.(evWithTrigger);
+
+		if (ev.newState === "closed") {
+			$$props.onclose?.(evWithTrigger);
+		}
+	}
+
+	function set_triggers(node) {
+		const events = [
+			["focusin", open_popover, focusable],
+			["focusout", close_popover, focusable],
+			["mousedown", open_popover, $.get(clickable)],
+			["mouseenter", open_popover, $.get(hoverable)],
+			["mouseleave", close_popover, $.get(hoverable)]
+		];
+
+		if ($$props.triggeredBy) triggerEls = [...node.ownerDocument.querySelectorAll($$props.triggeredBy)]; else if (node.previousElementSibling) triggerEls = [node.previousElementSibling]; else if (node.parentElement) triggerEls = [node.parentElement];
+
+		if (!triggerEls.length) {
+			console.error("No triggers found.", $$props.triggeredBy);
+
+			return;
+		}
+
+		invoker = triggerEls[0];
+
+		triggerEls.forEach((element) => {
+			if (element.tabIndex < 0) element.tabIndex = 0; // trigger must be focusable
+
+			for (const [name, handler, cond] of events) if (cond) element.addEventListener(name, handler);
+		});
+
+		return () => {
+			triggerEls.forEach((element) => {
+				for (const [name, handler, cond] of events) if (cond) element.removeEventListener(name, handler);
+			});
+		};
+	}
+
+	function closeOnEscape(event) {
+		if (event.key === "Escape") {
+			isOpen(false);
+		}
+	}
+
+	function closeOnClickOutside(event) {
+		if (!$.get(popover)) {
+			return;
+		}
+
+		const clickPath = event.composedPath();
+		const isClickInsidePopover = clickPath.includes($.get(popover));
+		const isClickOnTrigger = triggerEls.some((el) => clickPath.includes(el));
+
+		// Only close if click is outside both popover and trigger elements
+		if (!isClickInsidePopover && !isClickOnTrigger) {
+			close_popover(event);
+			isOpen(false);
+		}
+	}
+
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+
+	$.attach(div, () => set_triggers);
+
+	var node_1 = $.sibling(div, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_1 = root();
+			var event_handler = () => $.get(popover)?.showPopover();
+			var event_handler_1 = () => $.get(popover)?.hidePopover();
+
+			$.attribute_effect(
+				div_1,
+				($0) => ({
+					popover: 'manual',
+					role: role(),
+					onfocusout: close_popover,
+					onmouseleave: $.get(hoverable) ? close_popover : undefined,
+					onmouseenter: $.get(hoverable) ? open_popover : undefined,
+					class: $0,
+					onintrostart: event_handler,
+					onbeforetoggle: on_before_toggle,
+					ontoggle: on_toggle,
+					onoutroend: event_handler_1,
+					...restProps,
+					[$.CLASS]: { 'overflow-visible': true }
+				}),
+				[() => clsx(className())]
+			);
+
+			var node_2 = $.child(div_1);
+
+			$.snippet(node_2, () => $$props.children);
+
+			var node_3 = $.sibling(node_2, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					Arrow($$anchor, $.spread_props(() => $.get(arrowParams), {
+						get class() {
+							return arrowClass();
+						}
+					}));
+				};
+
+				$.if(node_3, ($$render) => {
+					if (arrow()) $$render(consequent);
+				});
+			}
+
+			$.reset(div_1);
+			$.bind_this(div_1, ($$value) => $.set(popover, $$value), () => $.get(popover));
+			$.transition(3, div_1, transition, () => $.get(paramsOptions));
+			$.append($$anchor, div_1);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (isOpen()) $$render(consequent_1);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 src/lib/utils/Popper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 243,
+			"column": 4,
+			"character": 7718
+		},
+		"end": {
+			"line": 243,
+			"column": 33,
+			"character": 7747
+		}
+	}
+]
+
+=== 1462 src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+import JSONView from "./JSONView.svelte";
+
+var root = $.from_html(`<div id="compoData"><!></div>`);
+
+export default function CompoAttributesViewer($$anchor, $$props) {
+	$.push($$props, true);
+
+	// Replace dirName and components with a single fileName prop
+	let fileName = $.prop($$props, 'fileName', 3, "");
+
+	let compoData = $.state(null);
+
+	async function loadComponentData() {
+		try {
+			// Import a single file directly without the array mapping
+			const module = await import(`../component-data/${fileName()}.json`);
+
+			$.set(compoData, module, true);
+		} catch(error) {
+			console.error(`Error loading component data for ${fileName()}:`, error);
+
+			throw error;
+		}
+	}
+
+	onMount(() => {
+		if (fileName()) {
+			loadComponentData().catch((error) => {
+				console.error("Error loading component data:", error);
+			});
+		}
+	});
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+			var node_1 = $.child(div);
+
+			JSONView(node_1, {
+				get data() {
+					return $.get(compoData).default;
+				}
+			});
+
+			$.reset(div);
+			$.append($$anchor, div);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(compoData)) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 2810 src/routes/blocks/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+import { getFilteredFileNames } from "./helpers";
+import TableDefaultRow from "./TableDefaultRow.svelte";
+import TableProp from "./TableProp.svelte";
+
+var root = $.from_html(`<h4 class="mt-8 text-xl font-bold text-black dark:text-white"> </h4> <ul class="w-full"><!></ul>`, 1);
+var root_1 = $.from_html(`<div id="compoData"></div>`);
+
+export default function CompoAttributesViewer($$anchor, $$props) {
+	$.push($$props, true);
+
+	let dirName = $.prop($$props, 'dirName', 3, "");
+	let compoData = $.state($.proxy([]));
+
+	// default is find fileName using dirName
+	const fileNames = $.derived(() => getFilteredFileNames(dirName()));
+
+	// if components are given (e.g. checkbox, etc in forms, typography, utils)
+	// use the components string
+	let componentArray = $.derived(() => $$props.components ? $$props.components.split(", ") : []);
+
+	/* eslint-disable  @typescript-eslint/no-explicit-any */
+	let importPromises = [];
+
+	async function processComponents() {
+		if ($.get(componentArray).length > 0) {
+			importPromises = $.get(componentArray).map(async (component) => {
+				const module = await import(`../component-data/${component}.json`);
+
+				return { data: module };
+			});
+		} else {
+			importPromises = $.get(fileNames).map(async (component) => {
+				const module = await import(`../component-data/${component}.json`);
+
+				return { data: module };
+			});
+		}
+
+		try {
+			$.set(compoData, await Promise.all(importPromises), true);
+		} catch(error) {
+			console.error("Error:", error);
+
+			throw error;
+		}
+	}
+
+	onMount(() => {
+		processComponents().catch((error) => {
+			console.error("Error outside of processComponents:", error);
+		});
+	});
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root_1();
+
+			$.each(div, 21, () => $.get(compoData), $.index, ($$anchor, compo) => {
+				var fragment_1 = root();
+				var h4 = $.first_child(fragment_1);
+				var text = $.only_child(h4, true);
+				var ul = $.sibling(h4, 2);
+				var node_1 = $.child(ul);
+
+				TableProp(node_1, {
+					children: ($$anchor, $$slotProps) => {
+						TableDefaultRow($$anchor, {
+							get items() {
+								return $.get(compo).data.default.props;
+							},
+							rowState: 'hover'
+						});
+					},
+					$$slots: { default: true }
+				});
+
+				$.reset(ul);
+				$.template_effect(() => $.set_text(text, $.get(compo).data.default.name));
+				$.append($$anchor, fragment_1);
+			});
+
+			$.reset(div);
+			$.append($$anchor, div);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(compoData)) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 15883 src/routes/blocks/utils/ExampleWrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { Button, Tooltip } from "flowbite-svelte";
+import { DesktopPcOutline, MobilePhoneOutline, TabletOutline } from "flowbite-svelte-icons";
+import { mount, onMount } from "svelte";
+import { twJoin, twMerge } from "tailwind-merge";
+import ExampleDarkMode from "./ExampleDarkMode.svelte";
+import ExampleHelper from "./ExampleHelper.svelte";
+import ExampleRtl from "./ExampleRTL.svelte";
+
+var root = $.from_html(`<div class="hidden justify-center gap-x-2 sm:flex"><!> <!> <!></div>`);
+var root_1 = $.from_html(`<!> <!> <div class="ms-auto flex"><!> <!></div>`, 1);
+var root_2 = $.from_html(`<iframe class="h-full w-full" title="iframe-code-content"></iframe>`);
+var root_3 = $.from_html(`<div><!></div>`);
+var root_4 = $.from_html(`<div class="w-full rounded-t-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700"><div><!></div></div> <div class="code-preview-wrapper"><div><div class="code-responsive-wrapper w-full"><div><!></div></div></div></div>`, 1);
+var root_5 = $.from_html(`<button type="button" class="hover:text-primary-700 copy-to-clipboard-button flex items-center border-s border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-white"><svg class="me-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> </button> <!>`, 1);
+var root_6 = $.from_html(`<button data-expand-code="" type="button" class="hover:text-primary-700 absolute start-0 bottom-0 w-full border-t border-gray-200 bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Expand code</button>`);
+var root_7 = $.from_html(`<div class="code-syntax-wrapper"><div class="code-syntax relative border-x border-y border-gray-200 dark:border-gray-600"><div class="grid w-full grid-cols-2 rounded-t-md border-b border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700"><ul class="flex text-center text-sm font-medium text-gray-500 dark:text-gray-400"><li><span class="inline-block w-full border-e border-gray-200 bg-gray-100 p-2 px-3 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-white">Svelte</span></li></ul> <div class="flex justify-end"><!></div></div> <div class="relative"><div tabindex="-1"><div class="highlight"><pre class="language-svelte -mt-2! rounded-none!"><!></pre></div></div> <!></div></div></div>`);
+var root_8 = $.from_html(`<div class="code-example mt-8"><!> <!></div>`);
+
+export default function ExampleWrapper($$anchor, $$props) {
+	$.push($$props, true);
+
+	/**
+	 * I removed the iFrames. They where used for resizing. I'm not sure they still needed.
+	 */
+	// import { GitHub } from '$lib';
+	let src = $.prop($$props, 'src', 3, undefined),
+		meta = $.prop($$props, 'meta', 3, undefined),
+		divClass = $.prop($$props, 'divClass', 3, "relative w-full mx-auto bg-linear-to-r bg-white dark:bg-gray-900 p-5");
+
+	// suppress vite-plugin-svelte warning about unused props by using them in $effect
+	$.user_effect(() => {
+		// the source of the example, if you want it
+		src();
+
+		// all meta tags of the code block
+		meta();
+	});
+
+	/* eslint-disable  @typescript-eslint/no-explicit-any */
+	let browserSupport = $.state(false);
+
+	let codeEl = $.state(void 0);
+	let codeResponsiveContent = $.state(void 0);
+
+	// https://github.com/themesberg/flowbite-svelte/blob/main/src/routes/docs/components/accordion.md#always-open
+	const gitHub = new URL("https://github.com/shinokada/flowbite-svelte-blocks/blob/main/src/routes/");
+
+	let path = $.state(void 0);
+	let showExpandButton = $.state(false);
+	let expand = $.state(false);
+	let dark = $.state(false);
+	let rtl = $.state("auto");
+	let responsiveDevice = $.state("desktop");
+	const responsiveSize = { mobile: "max-w-sm", tablet: "max-w-lg", desktop: "" };
+
+	function updateDarkMode(ev) {
+		const target = ev.target,
+			isDark = target.ownerDocument.documentElement.classList.contains("dark");
+
+		$.set(dark, isDark, true);
+	}
+
+	function init(node) {
+		$.set(browserSupport, !!window?.navigator?.clipboard);
+
+		const button = node.ownerDocument.querySelector('button[aria-label="Dark mode"]');
+
+		button?.addEventListener("click", updateDarkMode);
+		$.set(dark, node.ownerDocument.documentElement.classList.contains("dark"), true);
+		setTimeout(() => find_sections(node), 0);
+
+		return {
+			destroy() {
+				button?.removeEventListener("click", updateDarkMode);
+			}
+		};
+	}
+
+	function find_sections(node) {
+		// find closes previous section anchor
+		const section = [
+			...node.ownerDocument.querySelectorAll("#mainContent > :where(h2, h3) > [id]")
+		].map((x) => ({
+			id: x.id,
+			top: x.parentElement?.offsetTop ?? Infinity,
+			obj: x
+		})).filter((x) => x.top < (node?.offsetTop ?? Infinity)).filter((x) => x.id).slice(-1).shift();
+
+		// console.log('section:', section);
+		if (section) {
+			const pathname = new URL(node.baseURI).pathname;
+
+			$.set(path, new URL(pathname.slice(1) + ".md", gitHub), true);
+			$.get(path).hash = section.id.replaceAll("_", "-").replaceAll("/", "").toLowerCase();
+		}
+	}
+
+	const copyToClipboard = async (e) => {
+		const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+		const decodedText = $.get(codeEl)?.innerText.replace(REG_HEX, function (_match, group1) {
+			const num = parseInt(group1, 16);
+
+			return String.fromCharCode(num);
+		}) ?? "";
+
+		await window.navigator.clipboard.writeText(decodedText);
+
+		const button = e?.target;
+
+		button?.blur();
+
+		const lastChild = button?.lastChild;
+
+		if (lastChild) {
+			lastChild.textContent = "Copied";
+			setTimeout(() => lastChild.textContent = "Copy", 3000);
+		}
+	};
+
+	function checkOverflow(el) {
+		const isOverflowingY = el.clientHeight < el.scrollHeight;
+
+		$.set(showExpandButton, isOverflowingY);
+		el.firstElementChild?.classList.add("-mb-8");
+	}
+
+	let copy_text = "Copy";
+
+	// iFrame support
+	let iframe = $.state(void 0);
+
+	let iframeLoad = $.state(false);
+
+	const injectContent = () => {
+		if (!$.get(iframe)?.contentDocument) return;
+		if (!$.get(iframe)?.contentWindow) return;
+
+		$.set(iframeLoad, true);
+
+		// get only css and style frome head
+		const externalCss = document.querySelectorAll('head link[href*="https://"][rel="stylesheet"], head style');
+
+		const internalCss = Array.from(document.styleSheets).filter((el) => el.href?.includes(document.location.hostname));
+
+		// extract style to avoid multiple network request to css
+		const extractInlineCss = internalCss.reduce(
+			(acc, el) => {
+				acc += Array.from(el.cssRules).map((rule) => rule.cssText).join(" ");
+
+				return acc;
+			},
+			""
+		);
+
+		const styleTag = document.createElement("style");
+
+		styleTag.innerHTML = extractInlineCss;
+
+		// extract outerHtlm in order to clone html
+		const headContent = Array.from(externalCss).reduce((acc, el) => acc += el.outerHTML, "");
+
+		// put the content of head in the head of the iframe
+		$.get(iframe).contentDocument.head.insertAdjacentHTML("beforeend", `${headContent}${styleTag.outerHTML}` || "");
+
+		// mount component
+		mount(ExampleHelper, {
+			target: $.get(iframe).contentDocument.body,
+			props: {
+				snippet: $$props.example,
+				class: twMerge(divClass(), meta().class)
+			}
+		});
+
+		updateHeightContent();
+
+		// listen change on height of the iframe content and update the preview height
+		if ($.get(iframe).contentDocument?.body.firstChild) {
+			const resizeObserver = new ResizeObserver(updateHeightContent);
+
+			resizeObserver.observe($.get(iframe).contentDocument.body.firstElementChild);
+		}
+
+		$.set(iframe, $.get(iframe), true);
+	};
+
+	const updateHeightContent = () => {
+		if ($.get(codeResponsiveContent)) {
+			$.get(codeResponsiveContent).style.height = `${($.get(iframe)?.contentDocument?.body?.firstElementChild)?.offsetHeight || 0}px`;
+		}
+	};
+
+	onMount(() => {
+		// workaround for svelte issue https://github.com/sveltejs/svelte/issues/6967
+		setTimeout(
+			() => {
+				if ($.get(iframe) && !$.get(iframeLoad)) {
+					$.get(iframe).dispatchEvent(new Event("load"));
+				}
+			},
+			500
+		);
+	});
+
+	$.user_effect(() => {
+		if ($.get(iframe)) {
+			// toggle dark mode class in the iframe
+			$.get(dark)
+				? $.get(iframe)?.contentDocument?.documentElement.classList.add("dark")
+				: $.get(iframe)?.contentDocument?.documentElement.classList.remove("dark");
+		}
+	});
+
+	$.user_effect(() => {
+		if ($.get(iframe) && $.get(iframe).contentDocument) {
+			// toggle dir value in the iframe
+			$.get(iframe).contentDocument.documentElement.dir = $.get(rtl) ?? "";
+		}
+	});
+
+	var div = root_8();
+	var node_1 = $.child(div);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var fragment = root_4();
+			var div_1 = $.first_child(fragment);
+			var div_2 = $.child(div_1);
+			var node_2 = $.child(div_2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var fragment_1 = root_1();
+					var node_3 = $.first_child(fragment_1);
+
+					{
+						let $0 = $.derived(() => "" + $.get(path));
+
+						Button(node_3, {
+							size: 'xs',
+							color: 'alternative',
+							class: 'hover:text-primary-600 w-fit gap-2 dark:bg-gray-900',
+							get href() {
+								return $.get($0);
+							},
+							target: '_blank',
+							rel: 'noreferrer',
+							children: ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text = $.text('Edit on GitHub');
+
+								$.append($$anchor, text);
+							},
+							$$slots: { default: true }
+						});
+					}
+
+					var node_4 = $.sibling(node_3, 2);
+
+					{
+						var consequent = ($$anchor) => {
+							var div_3 = root();
+							var node_5 = $.child(div_3);
+
+							Button(node_5, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "desktop"),
+								children: ($$anchor, $$slotProps) => {
+									DesktopPcOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							var node_6 = $.sibling(node_5, 2);
+
+							Button(node_6, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "tablet"),
+								children: ($$anchor, $$slotProps) => {
+									TabletOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							var node_7 = $.sibling(node_6, 2);
+
+							Button(node_7, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "mobile"),
+								children: ($$anchor, $$slotProps) => {
+									MobilePhoneOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							$.reset(div_3);
+							$.append($$anchor, div_3);
+						};
+
+						$.if(node_4, ($$render) => {
+							if (!meta().hideResponsiveButtons) $$render(consequent);
+						});
+					}
+
+					var div_4 = $.sibling(node_4, 2);
+					var node_8 = $.child(div_4);
+
+					ExampleDarkMode(node_8, {
+						onclick: () => $.set(dark, !$.get(dark)),
+						get dark() {
+							return $.get(dark);
+						}
+					});
+
+					var node_9 = $.sibling(node_8, 2);
+
+					ExampleRtl(node_9, {
+						get rtl() {
+							return $.get(rtl);
+						},
+
+						set rtl($$value) {
+							$.set(rtl, $$value, true);
+						}
+					});
+
+					$.reset(div_4);
+					$.append($$anchor, fragment_1);
+				};
+
+				$.if(node_2, ($$render) => {
+					if ($.get(path)) $$render(consequent_1);
+				});
+			}
+
+			$.reset(div_2);
+			$.reset(div_1);
+
+			var div_5 = $.sibling(div_1, 2);
+			var div_6 = $.child(div_5);
+			let classes;
+			var div_7 = $.child(div_6);
+			var div_8 = $.child(div_7);
+			var node_10 = $.child(div_8);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var iframe_1 = root_2();
+
+					$.bind_this(iframe_1, ($$value) => $.set(iframe, $$value), () => $.get(iframe));
+					$.event('load', iframe_1, injectContent);
+					$.replay_events(iframe_1);
+					$.append($$anchor, iframe_1);
+				};
+
+				var alternate = ($$anchor) => {
+					var div_9 = root_3();
+					var node_11 = $.child(div_9);
+
+					$.snippet(node_11, () => $$props.example);
+					$.reset(div_9);
+					$.template_effect(($0) => $.set_class(div_9, 1, $0), [() => $.clsx(twMerge(divClass(), meta().class))]);
+					$.append($$anchor, div_9);
+				};
+
+				$.if(node_10, ($$render) => {
+					if (!meta().hideResponsiveButtons) $$render(consequent_2); else $$render(alternate, -1);
+				});
+			}
+
+			$.reset(div_8);
+			$.bind_this(div_8, ($$value) => $.set(codeResponsiveContent, $$value), () => $.get(codeResponsiveContent));
+			$.reset(div_7);
+			$.reset(div_6);
+			$.reset(div_5);
+
+			$.template_effect(
+				($0) => {
+					$.set_class(div_2, 1, `grid ${meta().hideResponsiveButtons ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`);
+					classes = $.set_class(div_6, 1, 'code-preview flex border-x border-gray-200 bg-white bg-linear-to-r p-0 dark:border-gray-600 dark:bg-gray-900', null, classes, { dark: $.get(dark) });
+					$.set_attribute(div_6, 'dir', $.get(rtl));
+					$.set_class(div_8, 1, `code-responive-content ${$0 ?? ''}`);
+					div_6.dir = div_6.dir;
+				},
+				[
+					() => twJoin(!meta().hideResponsiveButtons && 'mx-auto', responsiveSize[$.get(responsiveDevice)])
+				]
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (!meta().hideOutput) $$render(consequent_3);
+		});
+	}
+
+	var node_12 = $.sibling(node_1, 2);
+
+	{
+		var consequent_6 = ($$anchor) => {
+			var div_10 = root_7();
+			var div_11 = $.child(div_10);
+			var div_12 = $.child(div_11);
+			var div_13 = $.sibling($.child(div_12), 2);
+			var node_13 = $.child(div_13);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var fragment_5 = root_5();
+					var button_1 = $.first_child(fragment_5);
+					var text_1 = $.sibling($.child(button_1));
+
+					text_1.nodeValue = ' Copy';
+					$.reset(button_1);
+
+					var node_14 = $.sibling(button_1, 2);
+
+					Tooltip(node_14, {
+						placement: 'bottom-end',
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_2 = $.text('Copy to clipboard.');
+
+							$.append($$anchor, text_2);
+						},
+						$$slots: { default: true }
+					});
+
+					$.delegated('click', button_1, (e) => copyToClipboard(e));
+					$.append($$anchor, fragment_5);
+				};
+
+				$.if(node_13, ($$render) => {
+					if ($.get(browserSupport)) $$render(consequent_4);
+				});
+			}
+
+			$.reset(div_13);
+			$.reset(div_12);
+
+			var div_14 = $.sibling(div_12, 2);
+			var div_15 = $.child(div_14);
+			let classes_1;
+			var div_16 = $.child(div_15);
+			var pre = $.child(div_16);
+			var node_15 = $.child(pre);
+
+			$.snippet(node_15, () => $$props.code ?? $.noop);
+			$.reset(pre);
+			$.bind_this(pre, ($$value) => $.set(codeEl, $$value), () => $.get(codeEl));
+			$.reset(div_16);
+			$.reset(div_15);
+			$.action(div_15, ($$node) => checkOverflow?.($$node));
+
+			var node_16 = $.sibling(div_15, 2);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var button_2 = root_6();
+
+					$.delegated('click', button_2, () => $.set(expand, !$.get(expand)));
+					$.append($$anchor, button_2);
+				};
+
+				$.if(node_16, ($$render) => {
+					if ($.get(showExpandButton) && !$.get(expand)) $$render(consequent_5);
+				});
+			}
+
+			$.reset(div_14);
+			$.reset(div_11);
+			$.reset(div_10);
+			$.template_effect(() => classes_1 = $.set_class(div_15, 1, 'overflow-hidden', null, classes_1, { 'max-h-72': !$.get(expand) }));
+			$.append($$anchor, div_10);
+		};
+
+		$.if(node_12, ($$render) => {
+			if (!meta().hideSource) $$render(consequent_6);
+		});
+	}
+
+	$.reset(div);
+	$.action(div, ($$node) => init?.($$node));
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 1319 src/routes/blocks/utils/ExampleWrapper.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 186,
+			"column": 31,
+			"character": 6690
+		},
+		"end": {
+			"line": 186,
+			"column": 39,
+			"character": 6698
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 214,
+			"column": 128,
+			"character": 8235
+		},
+		"end": {
+			"line": 214,
+			"column": 138,
+			"character": 8245
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 260,
+			"column": 39,
+			"character": 10632
+		},
+		"end": {
+			"line": 260,
+			"column": 63,
+			"character": 10656
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 260,
+			"column": 78,
+			"character": 10671
+		},
+		"end": {
+			"line": 260,
+			"column": 95,
+			"character": 10688
+		}
+	}
+]
+
+=== 2164 src/routes/builder/utils/DynamicCodeBlockStyle.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { browser } from "$app/environment";
+import { toUpperSnakeCase } from "./helpers";
+
+var root = $.from_html(`<option> </option>`);
+var root_1 = $.from_html(`<select aria-label="Code block style"></select>`);
+
+export default function DynamicCodeBlockStyle($$anchor, $$props) {
+	$.push($$props, true);
+
+	const stylesImport = import.meta.glob("./highlight/styles/*.css");
+	const localStorageName = toUpperSnakeCase(__NAME__) + "_CODE_BLOCK_STYLE";
+
+	let selected = $.state($.proxy(browser
+		? localStorage.getItem(localStorageName) ?? "gigavolt"
+		: "gigavolt"));
+
+	const styles = Object.entries(stylesImport).map(([path]) => ({
+		value: path.slice(path.lastIndexOf("/") + 1, -4),
+		name: path.slice(path.lastIndexOf("/") + 1, -4)
+	}));
+
+	$.user_effect(() => {
+		let link;
+
+		(async () => {
+			const css = await import(`./highlight/styles/${$.get(selected)}.css?url`);
+
+			link = document.createElement("link");
+			link.rel = "stylesheet";
+			link.href = css.default;
+			document.head.append(link);
+		})();
+
+		if (browser) {
+			// get selected style from localStorage
+			localStorage.setItem(localStorageName, $.get(selected));
+		}
+
+		return () => {
+			// clean up
+			link.remove();
+		};
+	});
+
+	var select = root_1();
+
+	$.each(select, 21, () => styles, $.index, ($$anchor, theme) => {
+		var option = root();
+		var text = $.only_child(option, true);
+		var option_value = {};
+
+		$.template_effect(() => {
+			$.set_text(text, $.get(theme).value);
+
+			if (option_value !== (option_value = $.get(theme).value)) {
+				option.value = (option.__value = option_value) ?? '';
+			}
+		});
+
+		$.append($$anchor, option);
+	});
+
+	$.reset(select);
+	$.init_select(select);
+	$.template_effect(() => $.set_class(select, 1, `w-48 border border-gray-200 p-1 text-gray-800 dark:text-gray-800 ${$$props.class ?? ''}`));
+	$.bind_select_value(select, () => $.get(selected), ($$value) => $.set(selected, select.multiple ? $.proxy_selection($.get(selected), $$value) : $$value));
+	$.append($$anchor, select);
+	$.pop();
+}
+=== 748 src/routes/docs-examples/components/buttons/Loading.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { Button } from "flowbite-svelte";
+
+export default function Loading($$anchor, $$props) {
+	$.push($$props, true);
+
+	let loading = $.state(false);
+
+	async function handleSubmit() {
+		$.set(loading, true);
+		await new Promise((resolve) => setTimeout(resolve, 2000));
+		$.set(loading, false);
+	}
+
+	Button($$anchor, {
+		class: 'w-32',
+		onclick: handleSubmit,
+		get loading() {
+			return $.get(loading);
+		},
+
+		children: ($$anchor, $$slotProps) => {
+			$.next();
+
+			var text = $.text('Submit');
+
+			$.append($$anchor, text);
+		},
+		$$slots: { default: true }
+	});
+
+	$.pop();
+}
+=== 3170 src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { KanbanBoard } from "flowbite-svelte";
+import { onMount } from "svelte";
+
+var root = $.from_html(`<div class="flex h-64 items-center justify-center"><div class="text-gray-600">Loading board...</div></div>`);
+var root_1 = $.from_html(`<div class="rounded border border-red-200 bg-red-50 p-4 text-red-800"> </div>`);
+var root_2 = $.from_html(`<div class="bg-white p-4 dark:bg-gray-800"><!></div>`);
+
+export default function ApiIntegration($$anchor, $$props) {
+	$.push($$props, true);
+
+	let columns = $.state($.proxy([]));
+	let loading = $.state(true);
+	let error = $.state(null);
+
+	onMount(async () => {
+		try {
+			const response = await fetch("/api/kanban/columns");
+
+			if (!response.ok) throw new Error("Failed to load board");
+
+			$.set(columns, await response.json(), true);
+		} catch(e) {
+			$.set(error, e instanceof Error ? e.message : "Unknown error", true);
+		} finally {
+			$.set(loading, false);
+		}
+	});
+
+	async function handleMove(card, from, to) {
+		try {
+			const response = await fetch("/api/kanban/move", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ cardId: card.id, fromColumnId: from.id, toColumnId: to.id })
+			});
+
+			if (!response.ok) throw new Error("Failed to move card");
+		} catch(e) {
+			// Rollback on error
+			alert("Failed to move card. Please try again.");
+
+			// Reload from server
+			const response = await fetch("/api/kanban/columns");
+
+			$.set(columns, await response.json(), true);
+		}
+	}
+
+	async function handleAddCard(col) {
+		const title = prompt(`Add card to ${col.title}:`);
+
+		if (!title?.trim()) return;
+
+		try {
+			const response = await fetch("/api/kanban/cards", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ title: title.trim(), columnId: col.id })
+			});
+
+			if (!response.ok) throw new Error("Failed to create card");
+
+			const newCard = await response.json();
+
+			$.set(
+				columns,
+				$.get(columns).map((column) => column.id === col.id
+					? { ...column, cards: [...column.cards, newCard] }
+					: column),
+				true
+			);
+		} catch(e) {
+			alert("Failed to create card. Please try again.");
+		}
+	}
+
+	var div = root_2();
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root();
+
+			$.append($$anchor, div_1);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var div_2 = root_1();
+			var text = $.only_child(div_2);
+
+			$.template_effect(() => $.set_text(text, `Error: ${$.get(error) ?? ''}`));
+			$.append($$anchor, div_2);
+		};
+
+		var alternate = ($$anchor) => {
+			KanbanBoard($$anchor, {
+				onMove: handleMove,
+				onAddCard: handleAddCard,
+				get columns() {
+					return $.get(columns);
+				},
+
+				set columns($$value) {
+					$.set(columns, $$value, true);
+				}
+			});
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(loading)) $$render(consequent); else if ($.get(error)) $$render(consequent_1, 1); else $$render(alternate, -1);
+		});
+	}
+
+	$.reset(div);
+	$.append($$anchor, div);
+	$.pop();
+}
+=== 4282 src/routes/docs-examples/extend/kanban-board/Default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { KanbanBoard, Heading, P } from "flowbite-svelte";
+
+var root = $.from_html(`<div class="rounded-lg bg-white p-3 shadow-sm md:p-4"><div class="text-xs text-gray-600 md:text-sm"> </div> <div class="mt-1 text-xl font-bold text-gray-900 md:text-2xl"> </div></div>`);
+var root_1 = $.from_html(`<div class="bg-gray-100 py-4 md:py-8 dark:bg-gray-800"><div class="mx-auto max-w-7xl px-2 sm:px-4"><div class="mb-4 md:mb-6"><!> <!></div> <!> <div class="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-4 md:gap-4"></div></div></div>`);
+
+export default function Default($$anchor) {
+	let columns = $.state($.proxy([
+		{
+			id: "todo",
+			title: "To Do",
+			color: "#ef4444",
+			cards: [
+				{
+					id: 1,
+					title: "Design new landing page",
+					description: "Create mockups for the homepage redesign",
+					tags: ["design", "urgent"]
+				},
+
+				{
+					id: 2,
+					title: "Update documentation",
+					description: "Add API examples to the docs",
+					tags: ["docs"]
+				}
+			]
+		},
+
+		{
+			id: "in-progress",
+			title: "In Progress",
+			color: "#f59e0b",
+			cards: [
+				{
+					id: 3,
+					title: "Implement authentication",
+					description: "Add JWT-based auth system",
+					tags: ["backend", "security"]
+				}
+			]
+		},
+
+		{
+			id: "review",
+			title: "Review",
+			color: "#8b5cf6",
+			cards: [
+				{ id: 4, title: "Code review: Payment flow", tags: ["review"] }
+			]
+		},
+
+		{
+			id: "done",
+			title: "Done",
+			color: "#10b981",
+			cards: [
+				{
+					id: 5,
+					title: "Setup CI/CD pipeline",
+					description: "Configure GitHub Actions",
+					tags: ["devops"]
+				},
+
+				{
+					id: 6,
+					title: "Database migration",
+					tags: ["backend", "completed"]
+				}
+			]
+		}
+	]));
+
+	function handleMove(card, from, to) {
+		console.log(`Moved "${card.title}" from "${from.title}" to "${to.title}"`);
+
+		// Here you could make an API call to persist the change
+		// await fetch('/api/cards/move', { method: 'POST', body: JSON.stringify({ cardId: card.id, fromId: from.id, toId: to.id }) })
+	}
+
+	function handleAddCard(col) {
+		// Note: Using prompt() for demo - use proper form UI in production
+		const cardTitle = prompt(`Add a new card to "${col.title}":`);
+
+		if (!cardTitle?.trim()) return;
+
+		const newCard = {
+			// Note: Using timestamp for demo - use proper ID generation in production
+			id: Date.now(),
+			title: cardTitle.trim(),
+			tags: ["new"]
+		};
+
+		$.set(
+			columns,
+			$.get(columns).map((column) => column.id === col.id
+				? { ...column, cards: [...column.cards, newCard] }
+				: column),
+			true
+		);
+
+		// Here you could make an API call to persist the new card
+		// await fetch('/api/cards', { method: 'POST', body: JSON.stringify(newCard) })
+	}
+
+	var div = root_1();
+	var div_1 = $.child(div);
+	var div_2 = $.child(div_1);
+	var node = $.child(div_2);
+
+	Heading(node, {
+		tag: 'h1',
+		class: 'text-2xl md:text-3xl',
+		children: ($$anchor, $$slotProps) => {
+			$.next();
+
+			var text = $.text('Project Kanban Board');
+
+			$.append($$anchor, text);
+		},
+		$$slots: { default: true }
+	});
+
+	var node_1 = $.sibling(node, 2);
+
+	P(node_1, {
+		class: 'mt-1 text-sm text-gray-600 md:mt-2 md:text-base',
+		children: ($$anchor, $$slotProps) => {
+			$.next();
+
+			var text_1 = $.text('Drag cards between columns to update their status');
+
+			$.append($$anchor, text_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.reset(div_2);
+
+	var node_2 = $.sibling(div_2, 2);
+
+	KanbanBoard(node_2, {
+		onMove: handleMove,
+		onAddCard: handleAddCard,
+		get columns() {
+			return $.get(columns);
+		},
+
+		set columns($$value) {
+			$.set(columns, $$value, true);
+		}
+	});
+
+	var div_3 = $.sibling(node_2, 2);
+
+	$.each(div_3, 21, () => $.get(columns), (col) => col.id, ($$anchor, col) => {
+		var div_4 = root();
+		var div_5 = $.child(div_4);
+		var text_2 = $.only_child(div_5, true);
+		var div_6 = $.sibling(div_5, 2);
+		var text_3 = $.only_child(div_6, true);
+
+		$.reset(div_4);
+
+		$.template_effect(() => {
+			$.set_text(text_2, $.get(col).title);
+			$.set_text(text_3, $.get(col).cards.length);
+		});
+
+		$.append($$anchor, div_4);
+	});
+
+	$.reset(div_3);
+	$.reset(div_1);
+	$.reset(div);
+	$.append($$anchor, div);
+}
+=== 3358 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { VirtualList, Button, Spinner } from "flowbite-svelte";
+
+var root = $.from_html(`<!> Loading...`, 1);
+var root_1 = $.from_html(`<div class="rounded-lg border p-8 text-center text-gray-500 dark:text-gray-400" style="height:400px"><div class="mb-4 text-6xl">📋</div> <p class="text-lg font-medium">No items yet</p> <p class="text-sm">Click the button above to load items</p></div>`);
+var root_2 = $.from_html(`<div class="flex items-center justify-center rounded-lg border p-8" style="height:400px"><div class="text-center"><!> <p class="mt-4 text-gray-600 dark:text-gray-400">Loading items...</p></div></div>`);
+var root_3 = $.from_html(`<div class="border-b p-2 text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-gray-800"> </div>`);
+var root_4 = $.from_html(`<div class="space-y-4"><!> <!></div>`);
+
+export default function LoadingState($$anchor, $$props) {
+	$.push($$props, true);
+
+	let items = $.state($.proxy([]));
+	let isLoading = $.state(false);
+
+	async function loadItems() {
+		$.set(isLoading, true);
+
+		// Simulate API call
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+
+		$.set(items, Array.from({ length: 3000 }, (_, i) => `Item ${i + 1}`), true);
+		$.set(isLoading, false);
+	}
+
+	var div = root_4();
+	var node = $.child(div);
+
+	Button(node, {
+		onclick: loadItems,
+		get disabled() {
+			return $.get(isLoading);
+		},
+
+		children: ($$anchor, $$slotProps) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			{
+				var consequent = ($$anchor) => {
+					var fragment_1 = root();
+					var node_2 = $.first_child(fragment_1);
+
+					Spinner(node_2, { class: 'mr-2', size: '4' });
+					$.next();
+					$.append($$anchor, fragment_1);
+				};
+
+				var alternate = ($$anchor) => {
+					var text = $.text('Load Items');
+
+					$.append($$anchor, text);
+				};
+
+				$.if(node_1, ($$render) => {
+					if ($.get(isLoading)) $$render(consequent); else $$render(alternate, -1);
+				});
+			}
+
+			$.append($$anchor, fragment);
+		},
+		$$slots: { default: true }
+	});
+
+	var node_3 = $.sibling(node, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_1 = root_1();
+
+			$.append($$anchor, div_1);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var div_2 = root_2();
+			var div_3 = $.child(div_2);
+			var node_4 = $.child(div_3);
+
+			Spinner(node_4, { size: '12' });
+			$.next(2);
+			$.reset(div_3);
+			$.reset(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			{
+				const children = ($$anchor, item = $.noop, index = $.noop) => {
+					var div_4 = root_3();
+					var text_1 = $.only_child(div_4);
+
+					$.template_effect(() => $.set_text(text_1, `${index() + 1}: ${item() ?? ''}`));
+					$.append($$anchor, div_4);
+				};
+
+				VirtualList($$anchor, {
+					get items() {
+						return $.get(items);
+					},
+					minItemHeight: 40,
+					height: 400,
+					class: 'rounded-lg border',
+					children,
+					$$slots: { default: true }
+				});
+			}
+		};
+
+		$.if(node_3, ($$render) => {
+			if ($.get(items).length === 0 && !$.get(isLoading)) $$render(consequent_1); else if ($.get(isLoading)) $$render(consequent_2, 1); else $$render(alternate_1, -1);
+		});
+	}
+
+	$.reset(div);
+	$.append($$anchor, div);
+	$.pop();
+}
+=== 4062 src/routes/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+import { getFilteredFileNames } from "./helpers";
+import JSONView from "./JSONView.svelte";
+
+var root = $.from_html(`<div>Loading...</div>`);
+var root_1 = $.from_html(`<div class="text-red-600 dark:text-red-400"> </div>`);
+var root_2 = $.from_html(`<div id="compoData"></div>`);
+
+export default function CompoAttributesViewer($$anchor, $$props) {
+	$.push($$props, true);
+
+	let dirName = $.prop($$props, 'dirName', 3, "");
+	let compoData = $.state($.proxy([]));
+
+	// default is find fileName using dirName
+	const fileNames = $.derived(() => getFilteredFileNames(dirName()));
+
+	// if components are given (e.g. checkbox, etc in forms, typography, utils)
+	// use the components string
+	let componentArray = $.derived(() => $$props.components ? $$props.components.split(", ") : []);
+
+	/* eslint-disable  @typescript-eslint/no-explicit-any */
+	let importPromises = [];
+
+	let chartData = $.state(null);
+	let dataTableData = $.state(null);
+	let loading = $.state(true);
+	let error = $.state(null);
+
+	onMount(async () => {
+		try {
+			$.set(loading, true);
+
+			const [chartResponse, tableResponse] = await Promise.all([
+				fetch("https://raw.githubusercontent.com/shinokada/flowbite-svelte-plugins/main/apps/flowbite-svelte-chart/src/routes/component-data/Chart.json"),
+				fetch("https://raw.githubusercontent.com/shinokada/flowbite-svelte-plugins/main/apps/flowbite-svelte-datatable/src/routes/component-data/Table.json")
+			]);
+
+			if (!chartResponse.ok || !tableResponse.ok) {
+				throw new Error("Failed to fetch one or more data sources");
+			}
+
+			await (async ($$value) => {
+				var $$array = $.to_array($$value, 2);
+
+				$.set(chartData, $$array[0], true);
+				$.set(dataTableData, $$array[1], true);
+			})(await Promise.all([chartResponse.json(), tableResponse.json()]));
+
+			$.set(error, null);
+		} catch(err) {
+			$.set(error, err instanceof Error ? err.message : "An unknown error occurred", true);
+		} finally {
+			$.set(loading, false);
+		}
+	});
+
+	async function processComponents() {
+		if ($.get(componentArray).length > 0) {
+			importPromises = $.get(componentArray).map(async (component) => {
+				const module = await import(`../component-data/${component}.json`);
+
+				return { data: module };
+			});
+		} else if ($$props.plugin === "chart" && $.get(chartData)) {
+			importPromises = [Promise.resolve({ data: $.get(chartData) })];
+		} else if ($$props.plugin === "dataTable" && $.get(dataTableData)) {
+			importPromises = [Promise.resolve({ data: $.get(dataTableData) })];
+		} else {
+			importPromises = $.get(fileNames).map(async (component) => {
+				const module = await import(`../component-data/${component}.json`);
+
+				return { data: module };
+			});
+		}
+
+		try {
+			$.set(compoData, await Promise.all(importPromises), true);
+		} catch(error) {
+			console.error("Error:", error);
+
+			throw error;
+		}
+	}
+
+	onMount(() => {
+		processComponents().catch((error) => {
+			console.error("Error outside of processComponents:", error);
+		});
+	});
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.append($$anchor, div);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var div_1 = root_1();
+			var text = $.only_child(div_1);
+
+			$.template_effect(() => $.set_text(text, `Error: ${$.get(error) ?? ''}`));
+			$.append($$anchor, div_1);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var div_2 = root_2();
+
+			$.each(div_2, 21, () => $.get(compoData), $.index, ($$anchor, compo) => {
+				JSONView($$anchor, {
+					get data() {
+						return $.get(compo).data.default;
+					}
+				});
+			});
+
+			$.reset(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(loading)) $$render(consequent); else if ($.get(error)) $$render(consequent_1, 1); else if ($.get(compoData)) $$render(consequent_2, 2);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 2419 src/routes/utils/CopyCliboardInput.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { Input, Tooltip } from "$lib";
+import Check from "./icons/Check.svelte";
+import Clipboard from "./icons/Clipboard.svelte";
+
+var root = $.from_html(`<div class="flex items-center ps-32"><button class="hover:text-primary-700 px-1 py-2"><!></button> <!></div>`);
+
+export default function CopyCliboardInput($$anchor, $$props) {
+	let className = $.prop($$props, 'class', 3, "");
+	const show = (ev) => ev.newState == "open" || set_tooltip(false);
+	const text_copied = "Copied!";
+	const text_not_copied = "Copy to clipboard";
+	let placeholder = "pnpm i -D flowbite-svelte flowbite";
+	let tooltip_text = $.state(text_not_copied);
+
+	function set_tooltip(copied) {
+		$.set(tooltip_text, copied ? text_copied : text_not_copied, true);
+	}
+
+	const copyToClipboard = async () => {
+		if ($.get(tooltip_text) === text_copied) return;
+
+		const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+		const decodedText = placeholder.replace(REG_HEX, function (_match, group1) {
+			const num = parseInt(group1, 16);
+
+			return String.fromCharCode(num);
+		});
+
+		await window.navigator.clipboard.writeText(decodedText);
+		set_tooltip(true);
+	};
+
+	{
+		const right = ($$anchor) => {
+			var div = root();
+			var button = $.child(div);
+			var node = $.child(button);
+
+			{
+				var consequent = ($$anchor) => {
+					Clipboard($$anchor, {});
+				};
+
+				var alternate = ($$anchor) => {
+					Check($$anchor, {});
+				};
+
+				$.if(node, ($$render) => {
+					if ($.get(tooltip_text) == text_not_copied) $$render(consequent); else $$render(alternate, -1);
+				});
+			}
+
+			$.reset(button);
+
+			var node_1 = $.sibling(button, 2);
+
+			Tooltip(node_1, {
+				ontoggle: show,
+				children: ($$anchor, $$slotProps) => {
+					$.next();
+
+					var text = $.text();
+
+					$.template_effect(() => $.set_text(text, $.get(tooltip_text)));
+					$.append($$anchor, text);
+				},
+				$$slots: { default: true }
+			});
+
+			$.reset(div);
+			$.delegated('click', button, copyToClipboard);
+			$.append($$anchor, div);
+		};
+
+		Input($$anchor, {
+			size: 'lg',
+			placeholder,
+			readonly: true,
+			get class() {
+				return `focus:ring-primary-600 focus:border-primary-600 py-3 text-sm sm:text-sm md:min-w-[315px] ${className() ?? ''}`;
+			},
+			right,
+			$$slots: { right: true }
+		});
+	}
+}
+
+$.delegate(['click']);
+=== 18360 src/routes/utils/ExampleWrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Button from "$lib/buttons/Button.svelte";
+import Tooltip from "$lib/tooltip/Tooltip.svelte";
+import { DesktopPcOutline, MobilePhoneOutline, TabletOutline } from "flowbite-svelte-icons";
+import { mount, onMount } from "svelte";
+import { twJoin, twMerge } from "tailwind-merge";
+import ExampleDarkMode from "./ExampleDarkMode.svelte";
+import ExampleHelper from "./ExampleHelper.svelte";
+import ExampleRtl from "./ExampleRTL.svelte";
+import GitHub from "./icons/GitHub.svelte";
+
+var root = $.from_html(`<!>Edit on GitHub`, 1);
+var root_1 = $.from_html(`<div class="hidden justify-center gap-x-2 sm:flex"><!> <!> <!></div>`);
+var root_2 = $.from_html(`<!> <!> <div class="ms-auto flex"><!> <!></div>`, 1);
+var root_3 = $.from_html(`<iframe class="h-full w-full" title="iframe-code-content"></iframe>`);
+var root_4 = $.from_html(`<div><!></div>`);
+var root_5 = $.from_html(`<div class="w-full rounded-t-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700"><div><!></div></div> <div class="code-preview-wrapper"><div><div class="code-responsive-wrapper w-full"><div><!></div></div></div></div>`, 1);
+var root_6 = $.from_html(`<button type="button" class="hover:text-primary-700 copy-to-clipboard-button flex items-center border-s border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-white"><svg class="me-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg> </button> <!>`, 1);
+var root_7 = $.from_html(`<code> </code>`);
+var root_8 = $.from_html(`<button data-expand-code="" type="button" class="hover:text-primary-700 absolute start-0 bottom-0 w-full border-t border-gray-200 bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Expand code</button>`);
+var root_9 = $.from_html(`<div class="code-syntax-wrapper"><div class="code-syntax relative border-x border-y border-gray-200 dark:border-gray-600"><div class="grid w-full grid-cols-2 rounded-t-md border-b border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700"><ul class="flex text-center text-sm font-medium text-gray-500 dark:text-gray-400"><li><span class="inline-block w-full border-e border-gray-200 bg-gray-100 p-2 px-3 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-white">Svelte</span></li></ul> <div class="flex justify-end"><!></div></div> <div class="relative"><div tabindex="-1"><div class="highlight"><pre class="language-svelte -mt-2! rounded-none!"><!></pre></div></div> <!></div></div></div>`);
+var root_10 = $.from_html(`<div class="code-example my-8"><!> <!></div>`);
+
+export default function ExampleWrapper($$anchor, $$props) {
+	$.push($$props, true);
+
+	// Define the props properly with TypeScript
+	// New prop for string code
+	function normalizeIndentation(code) {
+		if (!code) return code;
+
+		const lines = code.split("\n");
+
+		while (lines.length && lines[0].trim() === "") {
+			lines.shift();
+		}
+
+		while (lines.length && lines[lines.length - 1].trim() === "") {
+			lines.pop();
+		}
+
+		if (!lines.length) return "";
+
+		const nonEmptyLines = lines.filter((line) => line.trim().length > 0);
+
+		const indentations = nonEmptyLines.map((line) => {
+			const match = line.match(/^(\s*)/);
+
+			return match ? match[1].length : 0;
+		});
+
+		const minIndent = Math.min(...indentations);
+
+		const trimmedLines = lines.map((line) => line.trim() === ""
+			? ""
+			: line.length >= minIndent ? line.slice(minIndent) : line);
+
+		return trimmedLines.join("\n").trim(); // ← Fix: Add .trim() here
+	}
+
+	// Action to normalize rendered code content
+	function normalizeRenderedCode(node) {
+		// Wait for the content to be rendered
+		setTimeout(
+			() => {
+				if (!codeString() && node.textContent) {
+					const normalized = normalizeIndentation(node.textContent);
+
+					if (normalized !== node.textContent) {
+						node.textContent = normalized;
+					}
+				}
+			},
+			0
+		);
+	}
+
+	// Use typed props
+	let meta = $.prop($$props, 'meta', 19, () => ({
+			hideOutput: false,
+			hideSource: false,
+			hideResponsiveButtons: false
+		})),
+		codeString = $.prop($$props, 'codeString', 3, undefined // New prop
+		),
+		divClass = $.prop($$props, 'divClass', 3, "relative w-full mx-auto bg-linear-to-r p-5 bg-white dark:bg-gray-900");
+
+	// State variables
+	let browserSupport = $.state(false);
+
+	let codeEl = $.state(undefined);
+	let codeResponsiveContent = $.state(undefined);
+	let path = $.state(undefined);
+	let showExpandButton = $.state(false);
+	let expand = $.state(false);
+	let dark = $.state(false);
+	let independentDarkMode = $.state(false);
+	let independentDark = $.state(false);
+	let rtl = $.state("auto");
+	let responsiveDevice = $.state("desktop");
+	let iframe = $.state(undefined);
+	let iframeLoad = $.state(false);
+	let copy_text = "Copy";
+	let documentObserver = $.state(undefined);
+	const responsiveSize = { mobile: "max-w-sm", tablet: "max-w-lg", desktop: "" };
+	const gitHub = new URL("https://github.com/themesberg/flowbite-svelte/blob/main/src/routes/");
+
+	function checkDarkMode() {
+		if (document && document.documentElement) {
+			const isDark = document.documentElement.classList.contains("dark");
+
+			if ($.get(independentDarkMode)) {
+				$.set(independentDarkMode, false);
+				$.set(independentDark, false);
+			}
+
+			$.set(dark, isDark, true);
+			syncIframeDarkMode();
+		}
+	}
+
+	function syncIframeDarkMode() {
+		if ($.get(iframe) && $.get(iframe).contentDocument) {
+			if ($.get(dark)) {
+				$.get(iframe).contentDocument.documentElement.classList.add("dark");
+			} else {
+				$.get(iframe).contentDocument.documentElement.classList.remove("dark");
+			}
+		}
+	}
+
+	function toggleDarkMode() {
+		$.set(independentDarkMode, true);
+		$.set(independentDark, !$.get(independentDark));
+		$.set(dark, $.get(independentDark), true);
+		syncIframeDarkMode();
+	}
+
+	function init(node) {
+		$.set(browserSupport, !!window?.navigator?.clipboard);
+		$.set(dark, document.documentElement.classList.contains("dark"), true);
+
+		$.set(
+			documentObserver,
+			new MutationObserver((mutations) => {
+				mutations.forEach((mutation) => {
+					if (mutation.attributeName === "class") {
+						checkDarkMode();
+					}
+				});
+			}),
+			true
+		);
+
+		$.get(documentObserver).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+		setTimeout(() => find_sections(node), 0);
+
+		return {
+			destroy() {
+				if ($.get(documentObserver)) {
+					$.get(documentObserver).disconnect();
+				}
+			}
+		};
+	}
+
+	function find_sections(node) {
+		const sections = [
+			...node.ownerDocument.querySelectorAll("#mainContent > :where(h2, h3) > [id]")
+		];
+
+		const sectionData = sections.map((x) => ({
+			id: x.id,
+			top: x.parentElement?.offsetTop ?? Infinity,
+			obj: x
+		}));
+
+		const filteredSections = sectionData.filter((x) => x.top < (node?.offsetTop ?? Infinity)).filter((x) => x.id);
+		const section = filteredSections.slice(-1).shift();
+
+		if (section) {
+			const pathname = new URL(node.baseURI).pathname;
+
+			$.set(path, new URL(pathname.slice(1) + ".md", gitHub), true);
+			$.get(path).hash = section.id.replaceAll("_", "-").replaceAll("/", "").toLowerCase();
+		}
+	}
+
+	const copyToClipboard = async (e) => {
+		if (!$.get(codeEl)) return;
+
+		let textToCopy;
+
+		// Use codeString if available, otherwise fall back to innerText
+		if (codeString()) {
+			textToCopy = normalizeIndentation(codeString());
+		} else {
+			const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+			textToCopy = $.get(codeEl).innerText.replace(REG_HEX, function (_match, group1) {
+				const num = parseInt(group1, 16);
+
+				return String.fromCharCode(num);
+			});
+		}
+
+		if (window?.navigator?.clipboard) {
+			await window.navigator.clipboard.writeText(textToCopy);
+		}
+
+		const button = e.target;
+
+		button?.blur();
+
+		const lastChild = button?.lastChild;
+
+		if (lastChild) {
+			lastChild.textContent = "Copied";
+			setTimeout(() => lastChild.textContent = "Copy", 3000);
+		}
+	};
+
+	function checkOverflow(el) {
+		const isOverflowingY = el.clientHeight < el.scrollHeight;
+
+		$.set(showExpandButton, isOverflowingY);
+		el.firstElementChild?.classList.add("-mb-8");
+	}
+
+	const injectContent = () => {
+		if (!$.get(iframe)) return;
+		if (!$.get(iframe).contentDocument) return;
+		if (!$.get(iframe).contentWindow) return;
+
+		$.set(iframeLoad, true);
+
+		const externalCss = document.querySelectorAll('head link[href*="https://"][rel="stylesheet"], head style');
+		const internalCss = Array.from(document.styleSheets).filter((el) => el.href?.includes(document.location.hostname));
+
+		const extractInlineCss = internalCss.reduce(
+			(acc, el) => {
+				acc += Array.from(el.cssRules).map((rule) => rule.cssText).join(" ");
+
+				return acc;
+			},
+			""
+		);
+
+		const styleTag = document.createElement("style");
+
+		styleTag.innerHTML = extractInlineCss;
+
+		const headContent = Array.from(externalCss).reduce((acc, el) => acc += el.outerHTML, "");
+
+		$.get(iframe).contentDocument.head.insertAdjacentHTML("beforeend", `${headContent}${styleTag.outerHTML}` || "");
+
+		mount(ExampleHelper, {
+			target: $.get(iframe).contentDocument.body,
+			props: {
+				snippet: $$props.example,
+				class: twMerge(divClass(), meta()?.class ?? "")
+			}
+		});
+
+		syncIframeDarkMode();
+		updateHeightContent();
+
+		if ($.get(iframe).contentDocument?.body.firstChild) {
+			const resizeObserver = new ResizeObserver(updateHeightContent);
+
+			resizeObserver.observe($.get(iframe).contentDocument.body.firstElementChild);
+		}
+	};
+
+	const updateHeightContent = () => {
+		if (!$.get(codeResponsiveContent)) return;
+		if (!$.get(iframe)?.contentDocument?.body?.firstElementChild) return;
+
+		const element = $.get(iframe).contentDocument.body.firstElementChild;
+		const height = element.offsetHeight || 0;
+
+		$.get(codeResponsiveContent).style.height = `${height}px`;
+	};
+
+	onMount(() => {
+		$.set(dark, document.documentElement.classList.contains("dark"), true);
+
+		setTimeout(
+			() => {
+				if ($.get(iframe) && !$.get(iframeLoad)) {
+					$.get(iframe).dispatchEvent(new Event("load"));
+				}
+			},
+			500
+		);
+	});
+
+	$.user_effect(() => {
+		if (!$.get(iframe)) return;
+		if (!$.get(iframe).contentDocument) return;
+
+		$.get(iframe).contentDocument.documentElement.dir = $.get(rtl) || "";
+	});
+
+	var div = root_10();
+	var node_1 = $.child(div);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var fragment = root_5();
+			var div_1 = $.first_child(fragment);
+			var div_2 = $.child(div_1);
+			var node_2 = $.child(div_2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var fragment_1 = root_2();
+					var node_3 = $.first_child(fragment_1);
+
+					{
+						let $0 = $.derived(() => "" + $.get(path));
+
+						Button(node_3, {
+							size: 'xs',
+							color: 'alternative',
+							class: 'hover:text-primary-600 w-fit gap-2 dark:bg-gray-900',
+							get href() {
+								return $.get($0);
+							},
+							target: '_blank',
+							rel: 'noreferrer',
+							children: ($$anchor, $$slotProps) => {
+								var fragment_2 = root();
+								var node_4 = $.first_child(fragment_2);
+
+								GitHub(node_4, { size: 'sm' });
+								$.next();
+								$.append($$anchor, fragment_2);
+							},
+							$$slots: { default: true }
+						});
+					}
+
+					var node_5 = $.sibling(node_3, 2);
+
+					{
+						var consequent = ($$anchor) => {
+							var div_3 = root_1();
+							var node_6 = $.child(div_3);
+
+							Button(node_6, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "desktop"),
+								children: ($$anchor, $$slotProps) => {
+									DesktopPcOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							var node_7 = $.sibling(node_6, 2);
+
+							Button(node_7, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "tablet"),
+								children: ($$anchor, $$slotProps) => {
+									TabletOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							var node_8 = $.sibling(node_7, 2);
+
+							Button(node_8, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => $.set(responsiveDevice, "mobile"),
+								children: ($$anchor, $$slotProps) => {
+									MobilePhoneOutline($$anchor, { size: 'sm' });
+								},
+								$$slots: { default: true }
+							});
+
+							$.reset(div_3);
+							$.append($$anchor, div_3);
+						};
+
+						$.if(node_5, ($$render) => {
+							if (!meta()?.hideResponsiveButtons) $$render(consequent);
+						});
+					}
+
+					var div_4 = $.sibling(node_5, 2);
+					var node_9 = $.child(div_4);
+
+					ExampleDarkMode(node_9, {
+						onclick: () => toggleDarkMode(),
+						get dark() {
+							return $.get(dark);
+						}
+					});
+
+					var node_10 = $.sibling(node_9, 2);
+
+					ExampleRtl(node_10, {
+						get rtl() {
+							return $.get(rtl);
+						},
+
+						set rtl($$value) {
+							$.set(rtl, $$value, true);
+						}
+					});
+
+					$.reset(div_4);
+					$.append($$anchor, fragment_1);
+				};
+
+				$.if(node_2, ($$render) => {
+					if ($.get(path)) $$render(consequent_1);
+				});
+			}
+
+			$.reset(div_2);
+			$.reset(div_1);
+
+			var div_5 = $.sibling(div_1, 2);
+			var div_6 = $.child(div_5);
+			let classes;
+			var div_7 = $.child(div_6);
+			var div_8 = $.child(div_7);
+			var node_11 = $.child(div_8);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var iframe_1 = root_3();
+
+					$.bind_this(iframe_1, ($$value) => $.set(iframe, $$value), () => $.get(iframe));
+					$.event('load', iframe_1, injectContent);
+					$.replay_events(iframe_1);
+					$.append($$anchor, iframe_1);
+				};
+
+				var alternate = ($$anchor) => {
+					var div_9 = root_4();
+					var node_12 = $.child(div_9);
+
+					$.snippet(node_12, () => $$props.example);
+					$.reset(div_9);
+					$.template_effect(($0) => $.set_class(div_9, 1, $0), [() => $.clsx(twMerge(divClass(), meta().class))]);
+					$.append($$anchor, div_9);
+				};
+
+				$.if(node_11, ($$render) => {
+					if (!meta().hideResponsiveButtons) $$render(consequent_2); else $$render(alternate, -1);
+				});
+			}
+
+			$.reset(div_8);
+			$.bind_this(div_8, ($$value) => $.set(codeResponsiveContent, $$value), () => $.get(codeResponsiveContent));
+			$.reset(div_7);
+			$.reset(div_6);
+			$.reset(div_5);
+
+			$.template_effect(
+				($0) => {
+					$.set_class(div_2, 1, `grid ${meta().hideResponsiveButtons ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`);
+					classes = $.set_class(div_6, 1, 'code-preview flex border-x border-gray-200 bg-white bg-linear-to-r p-0 dark:border-gray-600 dark:bg-gray-900', null, classes, { dark: $.get(dark) });
+					$.set_attribute(div_6, 'dir', $.get(rtl));
+					$.set_class(div_8, 1, `code-responive-content ${$0 ?? ''}`);
+					div_6.dir = div_6.dir;
+				},
+				[
+					() => twJoin(!meta().hideResponsiveButtons && 'mx-auto', responsiveSize[$.get(responsiveDevice)])
+				]
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (!meta()?.hideOutput) $$render(consequent_3);
+		});
+	}
+
+	var node_13 = $.sibling(node_1, 2);
+
+	{
+		var consequent_7 = ($$anchor) => {
+			var div_10 = root_9();
+			var div_11 = $.child(div_10);
+			var div_12 = $.child(div_11);
+			var div_13 = $.sibling($.child(div_12), 2);
+			var node_14 = $.child(div_13);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var fragment_6 = root_6();
+					var button_1 = $.first_child(fragment_6);
+					var text = $.sibling($.child(button_1));
+
+					text.nodeValue = ' Copy';
+					$.reset(button_1);
+
+					var node_15 = $.sibling(button_1, 2);
+
+					Tooltip(node_15, {
+						placement: 'bottom-end',
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_1 = $.text('Copy to clipboard.');
+
+							$.append($$anchor, text_1);
+						},
+						$$slots: { default: true }
+					});
+
+					$.delegated('click', button_1, (e) => copyToClipboard(e));
+					$.append($$anchor, fragment_6);
+				};
+
+				$.if(node_14, ($$render) => {
+					if ($.get(browserSupport)) $$render(consequent_4);
+				});
+			}
+
+			$.reset(div_13);
+			$.reset(div_12);
+
+			var div_14 = $.sibling(div_12, 2);
+			var div_15 = $.child(div_14);
+			let classes_1;
+			var div_16 = $.child(div_15);
+			var pre = $.child(div_16);
+			var node_16 = $.child(pre);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var code_1 = root_7();
+					var text_2 = $.only_child(code_1, true);
+
+					$.template_effect(($0) => $.set_text(text_2, $0), [() => normalizeIndentation(codeString())]);
+					$.append($$anchor, code_1);
+				};
+
+				var alternate_1 = ($$anchor) => {
+					var fragment_7 = $.comment();
+					var node_17 = $.first_child(fragment_7);
+
+					$.snippet(node_17, () => $$props.code ?? $.noop);
+					$.append($$anchor, fragment_7);
+				};
+
+				$.if(node_16, ($$render) => {
+					if (codeString()) $$render(consequent_5); else $$render(alternate_1, -1);
+				});
+			}
+
+			$.reset(pre);
+			$.bind_this(pre, ($$value) => $.set(codeEl, $$value), () => $.get(codeEl));
+			$.action(pre, ($$node) => normalizeRenderedCode?.($$node));
+			$.reset(div_16);
+			$.reset(div_15);
+			$.action(div_15, ($$node) => checkOverflow?.($$node));
+
+			var node_18 = $.sibling(div_15, 2);
+
+			{
+				var consequent_6 = ($$anchor) => {
+					var button_2 = root_8();
+
+					$.delegated('click', button_2, () => $.set(expand, !$.get(expand)));
+					$.append($$anchor, button_2);
+				};
+
+				$.if(node_18, ($$render) => {
+					if ($.get(showExpandButton) && !$.get(expand)) $$render(consequent_6);
+				});
+			}
+
+			$.reset(div_14);
+			$.reset(div_11);
+			$.reset(div_10);
+			$.template_effect(() => classes_1 = $.set_class(div_15, 1, 'overflow-hidden', null, classes_1, { 'max-h-72': !$.get(expand) }));
+			$.append($$anchor, div_10);
+		};
+
+		$.if(node_13, ($$render) => {
+			if (!meta()?.hideSource) $$render(consequent_7);
+		});
+	}
+
+	$.reset(div);
+	$.action(div, ($$node) => init?.($$node));
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 1634 src/routes/utils/ExampleWrapper.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 279,
+			"column": 31,
+			"character": 8583
+		},
+		"end": {
+			"line": 279,
+			"column": 39,
+			"character": 8591
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 309,
+			"column": 128,
+			"character": 10176
+		},
+		"end": {
+			"line": 309,
+			"column": 138,
+			"character": 10186
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 355,
+			"column": 39,
+			"character": 12574
+		},
+		"end": {
+			"line": 355,
+			"column": 63,
+			"character": 12598
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 355,
+			"column": 78,
+			"character": 12613
+		},
+		"end": {
+			"line": 355,
+			"column": 95,
+			"character": 12630
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 357,
+			"column": 83,
+			"character": 12751
+		},
+		"end": {
+			"line": 357,
+			"column": 108,
+			"character": 12776
+		}
+	}
+]
+
+=== 6322 src/routes/utils/Newsletter.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { ButtonGroup, Button, Input } from "$lib";
+import Mail from "../utils/icons/Mail.svelte";
+
+var root = $.from_html(`<p class="mb-2 text-red-600"> </p>`);
+var root_1 = $.from_html(`<p class="mb-2 text-green-600"> </p>`);
+var root_2 = $.from_html(`<div class="flex items-center"><span class="mr-2">Subscribing...</span> <div class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></div></div>`);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<aside class="mb-8 flex flex-col items-start justify-center gap-4 rounded-lg border bg-white p-4 shadow-lg sm:p-8 dark:border-gray-700 dark:bg-gray-800"><div class="flex flex-col items-center gap-5"><div class="flex flex-col items-start gap-4"><h4 class="text-xl leading-none font-bold tracking-tight text-gray-900 sm:text-2xl dark:text-white">Get more updates</h4> <p class="max-w-2xl">Stay up to date with the roadmap progress, announcements and exclusive discounts feel free to sign up with your email.</p></div> <div class="flex flex-col items-start justify-center self-stretch"><form class="self-stretch"><div class="mb-3 flex items-end"><!> <!> <div class="flex w-full max-w-md items-center"><label for="member_email" class="sr-only">Email address</label> <div class="relative"><!></div> <!></div></div></form> <div class="text-sm font-medium text-gray-500 dark:text-gray-300">By subscribing, you agree with ConvertKit's <a rel="nofollow" href="https://convertkit.com/terms" class="text-primary-700 dark:text-primary-600 hover:underline">Terms of Service</a> and <a rel="nofollow" class="text-primary-700 dark:text-primary-600 hover:underline" href="https://convertkit.com/privacy">Privacy Policy</a> .</div></div></div></aside>`);
+
+export default function Newsletter($$anchor, $$props) {
+	$.push($$props, true);
+
+	// import { browser } from "$app/environment";
+	// import data from "./data.json";
+	// import { onMount } from "svelte";
+	let email = $.state("");
+
+	let isSubmitting = $.state(false);
+	let errorMessage = $.state("");
+	let successMessage = $.state("");
+
+	function preventDefault(fn) {
+		return function (event) {
+			event.preventDefault();
+			fn.call(this, event);
+		};
+	}
+
+	// Handle form submission
+	async function handleSubmit() {
+		if (!$.get(email)) return;
+
+		$.set(isSubmitting, true);
+		$.set(errorMessage, "");
+		$.set(successMessage, "");
+
+		try {
+			// Option 1: Use your own server endpoint to proxy the request
+			// const response = await fetch('/api/newsletter-signup', {
+			//  method: 'POST',
+			//  headers: { 'Content-Type': 'application/json' },
+			//  body: JSON.stringify({ email })
+			// });
+			// Option 2: Direct client-side submission with no-cors mode
+			const formData = new FormData();
+
+			formData.append("email_address", $.get(email));
+			formData.append("fields[source]", window.location.href);
+
+			await fetch("https://app.convertkit.com/forms/4692392/subscriptions", {
+				method: "POST",
+				mode: "no-cors", // This is key to avoiding CORS errors
+				body: formData
+			});
+
+			// Since we're using no-cors, we can't read the response
+			// So we'll just assume success if no error is thrown
+			$.set(successMessage, "Thanks for subscribing!");
+
+			$.set(email, "");
+		} catch(error) {
+			console.error("Subscription error:", error);
+			$.set(errorMessage, "Something went wrong. Please try again.");
+		} finally {
+			$.set(isSubmitting, false);
+		}
+	}
+
+	var aside = root_4();
+	var div = $.child(aside);
+	var div_1 = $.sibling($.child(div), 2);
+	var form = $.child(div_1);
+	var event_handler = $.derived(() => preventDefault(handleSubmit));
+	var div_2 = $.child(form);
+	var node = $.child(div_2);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(errorMessage)));
+			$.append($$anchor, p);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(errorMessage)) $$render(consequent);
+		});
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var p_1 = root_1();
+			var text_1 = $.only_child(p_1, true);
+
+			$.template_effect(() => $.set_text(text_1, $.get(successMessage)));
+			$.append($$anchor, p_1);
+		};
+
+		$.if(node_1, ($$render) => {
+			if ($.get(successMessage)) $$render(consequent_1);
+		});
+	}
+
+	var div_3 = $.sibling(node_1, 2);
+	var div_4 = $.sibling($.child(div_3), 2);
+	var node_2 = $.child(div_4);
+
+	Mail(node_2, { class: 'absolute start-4 top-1/2 -translate-y-1/2' });
+	$.reset(div_4);
+
+	var node_3 = $.sibling(div_4, 2);
+
+	ButtonGroup(node_3, {
+		children: ($$anchor, $$slotProps) => {
+			var fragment = root_3();
+			var node_4 = $.first_child(fragment);
+
+			Input(node_4, {
+				size: 'lg',
+				id: 'member_email',
+				class: 'focus:ring-primary-600 focus:border-primary-600 ps-12 text-gray-900 sm:w-96!',
+				'aria-label': 'Email Address',
+				placeholder: 'Your email address...',
+				required: true,
+				type: 'email',
+				get value() {
+					return $.get(email);
+				},
+
+				set value($$value) {
+					$.set(email, $$value, true);
+				}
+			});
+
+			var node_5 = $.sibling(node_4, 2);
+
+			Button(node_5, {
+				type: 'submit',
+				color: 'primary',
+				size: 'xl',
+				class: 'self-stretch',
+				get disabled() {
+					return $.get(isSubmitting);
+				},
+
+				children: ($$anchor, $$slotProps) => {
+					var fragment_1 = $.comment();
+					var node_6 = $.first_child(fragment_1);
+
+					{
+						var consequent_2 = ($$anchor) => {
+							var div_5 = root_2();
+
+							$.append($$anchor, div_5);
+						};
+
+						var alternate = ($$anchor) => {
+							var text_2 = $.text('Subscribe');
+
+							$.append($$anchor, text_2);
+						};
+
+						$.if(node_6, ($$render) => {
+							if ($.get(isSubmitting)) $$render(consequent_2); else $$render(alternate, -1);
+						});
+					}
+
+					$.append($$anchor, fragment_1);
+				},
+				$$slots: { default: true }
+			});
+
+			$.append($$anchor, fragment);
+		},
+		$$slots: { default: true }
+	});
+
+	$.reset(div_3);
+	$.reset(div_2);
+	$.reset(form);
+	$.next(2);
+	$.reset(div_1);
+	$.reset(div);
+	$.reset(aside);
+
+	$.event('submit', form, function (...$$args) {
+		$.get(event_handler)?.apply(this, $$args);
+	});
+
+	$.append($$anchor, aside);
+	$.pop();
+}
+=== 5988 src/routes/utils/Seealso.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from "svelte";
+import { twMerge } from "tailwind-merge";
+import { tv } from "tailwind-variants";
+
+var root = $.from_html(`<div>Loading related links...</div>`);
+var root_1 = $.from_html(`<span><button> </button></span>`);
+var root_2 = $.from_html(`<p> </p>`);
+var root_3 = $.from_html(`<li><a> </a> <!></li>`);
+var root_4 = $.from_html(`<section><!> <ul></ul></section>`);
+
+export default function Seealso($$anchor, $$props) {
+	$.push($$props, true);
+
+	let links = $.prop($$props, 'links', 19, () => []),
+		showDescriptions = $.prop($$props, 'showDescriptions', 3, true),
+		className = $.prop($$props, 'class', 3, "");
+
+	let expanded = $.state(false);
+	let processedLinks = $.state($.proxy([]));
+	let loading = $.state(true);
+
+	function toggleExpanded() {
+		$.set(expanded, !$.get(expanded));
+	}
+
+	const seeAlso = tv({
+		slots: {
+			base: "my-8 p-4 rounded border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800",
+			span: "text-xl font-semibold mb-3 flex justify-between items-center dark:text-white",
+			toggleButton: "text-sm text-blue-500 bg-transparent border-none cursor-pointer underline p-0",
+			list: "list-none p-0 m-0",
+			item: "mb-3 last:mb-0",
+			linkcls: "text-blue-500 no-underline font-medium hover:underline hover:text-primary-700",
+			description: "text-sm text-gray-500 dark:text-gray-400 mt-1 m-0"
+		}
+	});
+
+	const { base, span, toggleButton, list, item, linkcls, description } = seeAlso();
+	const modules = import.meta.glob("../docs/**/*.md", { query: "?raw", import: "default" });
+
+	function extractFrontmatter(content) {
+		const match = content.match(/^---\s*\n([\s\S]*?)\n---/);
+
+		if (!match || !match[1]) return null;
+
+		const frontmatter = {};
+		const lines = match[1].split("\n");
+
+		for (const line of lines) {
+			const colonIndex = line.indexOf(":");
+
+			if (colonIndex > 0) {
+				const key = line.slice(0, colonIndex).trim();
+				let value = line.slice(colonIndex + 1).trim();
+
+				value = value.replace(/^['"](.*)['"]$/, "$1");
+
+				if (value) frontmatter[key] = value;
+			}
+		}
+
+		return frontmatter;
+	}
+
+	async function processUrlArray(urlList) {
+		return await Promise.all(urlList.map(async (url) => {
+			let filePath = url.startsWith("/") ? url.substring(1) : url;
+
+			if (!filePath.endsWith(".md")) filePath += ".md";
+
+			const fullPath = `../${filePath}`;
+			const loader = modules[fullPath];
+
+			if (loader) {
+				try {
+					const raw = await loader();
+					const frontmatter = extractFrontmatter(raw);
+					const desc = frontmatter?.description || "";
+
+					return {
+						title: frontmatter?.component_title || frontmatter?.title || url,
+						url,
+						description: desc.length > 100 ? `${desc.slice(0, 100)}...` : desc
+					};
+				} catch(e) {
+					console.error(`Error loading ${fullPath}`, e);
+				}
+			}
+
+			const fallbackTitle = url.split("/").pop()?.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) || url;
+
+			return { title: fallbackTitle, url };
+		}));
+	}
+
+	onMount(async () => {
+		$.set(processedLinks, await processUrlArray(links()), true);
+		$.set(loading, false);
+	});
+
+	let visibleLinks = $.derived(() => $.get(expanded)
+		? $.get(processedLinks)
+		: $.get(processedLinks).slice(0, 3));
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var div = root();
+
+			$.template_effect(($0) => $.set_class(div, 1, $0), [() => $.clsx(base())]);
+			$.append($$anchor, div);
+		};
+
+		var consequent_3 = ($$anchor) => {
+			var section = root_4();
+			var node_1 = $.child(section);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var span_1 = root_1();
+					var button = $.child(span_1);
+					var text = $.only_child(button, true);
+
+					$.reset(span_1);
+
+					$.template_effect(
+						($0, $1) => {
+							$.set_class(span_1, 1, $0);
+							$.set_class(button, 1, $1);
+							$.set_attribute(button, 'aria-expanded', $.get(expanded));
+
+							$.set_text(text, $.get(expanded)
+								? "Show less"
+								: `Show all (${$.get(processedLinks).length})`);
+						},
+						[() => $.clsx(span()), () => $.clsx(toggleButton())]
+					);
+
+					$.delegated('click', button, toggleExpanded);
+					$.append($$anchor, span_1);
+				};
+
+				$.if(node_1, ($$render) => {
+					if ($.get(processedLinks).length > 3) $$render(consequent_1);
+				});
+			}
+
+			var ul = $.sibling(node_1, 2);
+
+			$.each(ul, 21, () => $.get(visibleLinks), (link) => link.url, ($$anchor, link) => {
+				var li = root_3();
+				var a = $.child(li);
+				var text_1 = $.only_child(a, true);
+				var node_2 = $.sibling(a, 2);
+
+				{
+					var consequent_2 = ($$anchor) => {
+						var p = root_2();
+						var text_2 = $.only_child(p, true);
+
+						$.template_effect(
+							($0) => {
+								$.set_class(p, 1, $0);
+								$.set_text(text_2, $.get(link).description);
+							},
+							[() => $.clsx(description())]
+						);
+
+						$.append($$anchor, p);
+					};
+
+					$.if(node_2, ($$render) => {
+						if (showDescriptions() && $.get(link).description) $$render(consequent_2);
+					});
+				}
+
+				$.reset(li);
+
+				$.template_effect(
+					($0, $1) => {
+						$.set_class(li, 1, $0);
+						$.set_attribute(a, 'href', $.get(link).url);
+						$.set_class(a, 1, $1);
+						$.set_text(text_1, $.get(link).title);
+					},
+					[() => $.clsx(item()), () => $.clsx(linkcls())]
+				);
+
+				$.append($$anchor, li);
+			});
+
+			$.reset(ul);
+			$.reset(section);
+
+			$.template_effect(
+				($0, $1) => {
+					$.set_class(section, 1, $0);
+					$.set_class(ul, 1, $1);
+				},
+				[
+					() => $.clsx(twMerge(base(), className())),
+					() => $.clsx(list())
+				]
+			);
+
+			$.append($$anchor, section);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(loading)) $$render(consequent); else if ($.get(processedLinks).length > 0) $$render(consequent_3, 1);
+		});
+	}
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+
+$.delegate(['click']);

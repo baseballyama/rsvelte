@@ -7,13 +7,14 @@ use crate::lower::client::{ClientCompilationContext, Frag, Lists, NodeVar, Prev,
 use crate::render_plan::Item;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
-    /// The children half of upstream `RegularElement`, under the element's whitespace rule.
+    /// The children half of upstream `RegularElement`, under the element's whitespace rule;
+    /// `child` holds the declarations they share.
     pub(super) fn element_children(
         &mut self,
         identifier: CompilerNodeIdentifier,
         node: &NodeVar,
         frag: &mut Frag<'o>,
-        consts: Vec<Statement<'o>>,
+        mut child: Lists<'o>,
     ) -> R<Lists<'o>> {
         let b = self.b;
         let compiler_syntax_tree = self.compiler_syntax_tree;
@@ -22,14 +23,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         let cleaned = self.plan.fragment(el.children);
         let items = &cleaned.items;
-        let mut child = Lists {
-            consts,
-            ..Lists::default()
-        };
         self.hoisted_elements(&cleaned.hoisted, frag, &mut child)?;
         let use_text_content = items.iter().all(|i| match i {
             Item::Text { .. } => true,
-            Item::Expression(e) => !self.an.meta(*e).has_state,
+            Item::Expression(e) => !self.may_change(*e),
             Item::Node(_) | Item::Comment => false,
         }) && items.iter().any(|i| matches!(i, Item::Expression(_)));
         if use_text_content {

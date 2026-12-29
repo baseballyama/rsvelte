@@ -17,6 +17,14 @@
 			"svelte": "5.63.0"
 		}
 	},
+	"svelte.compile.async": {
+		"canonicalizer": {
+			"acorn": "8.19.2"
+		},
+		"oracles": {
+			"svelte": "5.63.0"
+		}
+	},
 	"svelte.compile.sourcemap": {
 		"canonicalizer": {
 			"acorn": "8.19.2"
@@ -26,6 +34,15 @@
 		}
 	},
 	"svelte.compileModule": {
+		"canonicalizer": {
+			"acorn": "8.19.2"
+		},
+		"oracles": {
+			"svelte": "5.63.0",
+			"typescript": "6.0.3"
+		}
+	},
+	"svelte.compileModule.async": {
 		"canonicalizer": {
 			"acorn": "8.19.2"
 		},

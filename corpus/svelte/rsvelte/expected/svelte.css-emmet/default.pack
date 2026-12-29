@@ -4188,6 +4188,74 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/ambient-names/Chart.svelte	emmet.txt
 
+=== 0 pattern/async/actions-and-directives-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/await-in-a-binding-is-refused.svelte	emmet.txt
+
+=== 0 pattern/async/await-in-a-directive-is-refused.svelte	emmet.txt
+
+=== 0 pattern/async/awaits-that-keep-their-context.svelte	emmet.txt
+
+=== 0 pattern/async/boundary-with-waiting-content.svelte	emmet.txt
+
+=== 0 pattern/async/chained-conditions.svelte	emmet.txt
+
+=== 0 pattern/async/component-props-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/component-reads-a-waiting-const.svelte	emmet.txt
+
+=== 0 pattern/async/component-reads-a-waiting-declaration.svelte	emmet.txt
+
+=== 0 pattern/async/constant-read-by-a-boundary-snippet.svelte	emmet.txt
+
+=== 0 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	emmet.txt
+
+=== 0 pattern/async/constants-that-wait-for-the-script.svelte	emmet.txt
+
+=== 0 pattern/async/debug-reads-waiting-names.svelte	emmet.txt
+
+=== 0 pattern/async/declarations-in-an-element-that-waits.svelte	emmet.txt
+
+=== 0 pattern/async/dynamic-element-that-awaits-its-tag.svelte	emmet.txt
+
+=== 0 pattern/async/dynamic-elements-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	emmet.txt
+
+=== 0 pattern/async/head-and-title-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/inspect-tag-that-awaits.svelte	emmet.txt
+
+=== 0 pattern/async/inspect-tags-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/keys-and-promises-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/lists-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/loops-that-assign-each-value.svelte	emmet.txt
+
+=== 0 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	emmet.txt
+
+=== 0 pattern/async/render-tag-that-awaits-its-snippet.svelte	emmet.txt
+
+=== 0 pattern/async/slots-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/snippets-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/statements-of-a-waiting-script.svelte	emmet.txt
+
+=== 0 pattern/async/stores-that-wait.svelte	emmet.txt
+
+=== 0 pattern/async/text-and-markup.svelte	emmet.txt
+
+=== 0 pattern/async/title-reads-a-waiting-name.svelte	emmet.txt
+
+=== 0 pattern/async/values-of-form-elements.svelte	emmet.txt
+
+=== 0 pattern/async/values-of-one-element.svelte	emmet.txt
+
+=== 0 pattern/async/waterfall-comments.svelte	emmet.txt
+
 === 0 pattern/bind-dashed-name.svelte	emmet.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	emmet.txt

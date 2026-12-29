@@ -10,6 +10,7 @@ use crate::lower::attributes::{event_attribute, implicit_attributes, is_behaviou
 use crate::lower::builder::Runtime;
 use crate::lower::server::ServerCompilationContext;
 use crate::lower::server::events::{capture_event, capture_load_events, push_captured_events};
+use crate::lower::server::promises::Promises;
 use crate::lower::server::template::Template;
 
 const ELEMENT_IS_INPUT: u32 = 1 << 2;
@@ -25,9 +26,10 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         identifier: CompilerNodeIdentifier,
         tag: &str,
         list: &'o [Attribute],
+        promises: &mut Promises<'o>,
         template: &mut Template<'_, 'o>,
     ) {
-        let (arguments, events) = self.spread_args(identifier, tag, list, false);
+        let (arguments, events) = self.spread_args(identifier, tag, list, false, promises);
         let call = self.b.runtime_some("attributes", arguments);
         template.expression(call);
         push_captured_events(template, &events);
@@ -42,12 +44,31 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         tag: &str,
         list: &'o [Attribute],
         all: bool,
+        promises: &mut Promises<'o>,
     ) -> (Vec<Option<Expression<'o>>>, Vec<&'o str>) {
         let b = self.b;
         let mut events = Vec::new();
         let mut props: Vec<ObjectPropertyKind<'o>> = Vec::with_capacity(list.len());
-        let mut class_directives = Vec::new();
-        let mut style_directives = Vec::new();
+        // Upstream reads the bindings' values first, then the directives', then the others'.
+        let mut bound =
+            (self.bound_values(identifier, tag, if all { &[] } else { list }, promises))
+                .into_iter();
+        let class_directives: Vec<_> = (list.iter())
+            .filter_map(|a| match a.value {
+                AttributeValue::Class(e) => Some((a.name.text(self.source_text), e)),
+                _ => None,
+            })
+            .collect();
+        let style_directives: Vec<_> = (list.iter())
+            .filter(|a| matches!(a.value, AttributeValue::Style { .. }))
+            .collect();
+        let classes = (!class_directives.is_empty()).then(|| {
+            b.object(
+                (class_directives.iter())
+                    .map(|&(name, e)| b.init(name, self.promised(e, promises))),
+            )
+        });
+        let styles = self.spread_styles(&style_directives, promises);
         for a in list {
             let raw_name = a.name.text(self.source_text);
             match a.value {
@@ -59,7 +80,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                             self.bound(e),
                         ))
                     } else {
-                        self.bound_value(identifier, tag, list, a)
+                        bound.next().flatten()
                     };
                     if let Some((name, value)) = value {
                         props.push(b.init(&name, value));
@@ -71,16 +92,9 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     continue;
                 }
                 _ if is_behaviour(&a.value) => continue,
-                AttributeValue::Class(e) => {
-                    class_directives.push((raw_name, e));
-                    continue;
-                }
-                AttributeValue::Style { .. } => {
-                    style_directives.push(a);
-                    continue;
-                }
+                AttributeValue::Class(_) | AttributeValue::Style { .. } => continue,
                 AttributeValue::Spread(e) => {
-                    let v = self.expression(e);
+                    let v = self.promised(e, promises);
                     props.push(b.spread_property(v));
                     capture_load_events(&mut events, tag);
                     continue;
@@ -104,7 +118,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             let value = match &a.value {
                 AttributeValue::Static(v) => b.string(&escaped_text(v, trim)),
                 // `prepare_element_spread_object` writes a class as it is, without `clsx`.
-                _ => self.attribute_value(a, trim, raw_name == "class" && !all),
+                _ => self.attribute_value(a, trim, raw_name == "class" && !all, promises),
             };
             props.push(b.init(&name, value));
         }
@@ -115,9 +129,6 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             }
         }
         let object = b.object(props);
-        let classes = (!class_directives.is_empty()).then(|| {
-            b.object((class_directives.iter()).map(|&(name, e)| b.init(name, self.expression(e))))
-        });
         let hash = if self.an.scoped[identifier] {
             self.identity.stylesheet_hash.as_deref()
         } else {
@@ -126,7 +137,6 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let hash = hash.map(|h| b.string(h));
         let flags = self.spread_flags(identifier, tag);
         let flags = (flags != 0).then(|| b.number(f64::from(flags)));
-        let styles = self.spread_styles(&style_directives);
         (vec![Some(object), hash, classes, styles, flags], events)
     }
 }

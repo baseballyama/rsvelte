@@ -74,6 +74,17 @@ impl<'b, 'o> Template<'b, 'o> {
         self.expressions.extend(expressions);
     }
 
+    /// The open push of `other`, which holds no statement, as more of this one.
+    pub(super) fn continue_with(&mut self, other: Template<'_, 'o>) {
+        debug_assert!(
+            other.statements.is_empty(),
+            "only an open push continues another"
+        );
+        if !other.strings.is_empty() {
+            self.quasis(other.strings, other.expressions);
+        }
+    }
+
     pub(super) fn statement(&mut self, statement: Statement<'o>) {
         self.flush();
         self.statements.push(statement);

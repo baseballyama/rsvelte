@@ -40,13 +40,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             if self.is_static_element(identifier) {
                 st.skipped += 1;
                 self.visit(identifier, &st.prev_name(), frag, l)?;
-            } else if is_element
-                && items.len() == 1
-                && matches!(
-                    self.compiler_syntax_tree.node(identifier).kind,
-                    NodeKind::Each(_) | NodeKind::Html { .. }
-                )
-            {
+            } else if is_element && items.len() == 1 && self.is_controlled(identifier) {
                 // Upstream's `is_controlled`: the element is the block's anchor.
                 let node = st.prev_name();
                 if let NodeKind::Each(_) = self.compiler_syntax_tree.node(identifier).kind {
@@ -75,6 +69,18 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 .push(b.statement(b.runtime_some("next", vec![n])));
         }
         Ok(())
+    }
+
+    /// Whether the only child of an element may render straight into it; what waits needs a
+    /// comment to be found by.
+    fn is_controlled(&self, identifier: CompilerNodeIdentifier) -> bool {
+        match &self.compiler_syntax_tree.node(identifier).kind {
+            &NodeKind::Html { expression } => !self.suspension(expression).is_async(),
+            NodeKind::Each(each) => {
+                !(self.waits.of_block(each.collection, [each.context])).is_async()
+            }
+            _ => false,
+        }
     }
 
     fn prev_expression(&self, prev: &Prev, is_text: bool) -> Expression<'o> {
@@ -147,13 +153,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             return;
         }
         frag.tpl.push_text(" ".into());
-        let (value, has_state) = self.template_chunk(seq, &mut frag.memo, false);
-        let node = self.flush_node(st, seq.len() == 1, "text", SPAN, l);
-        let x = node.id(b);
+        // Set once, outside any effect, so there is none to hold its values.
         let editable = seq.iter().any(|i| match i {
             Item::Expression(e) => self.plan.in_bound_editable(*e),
             _ => false,
         });
+        let memo = (!editable).then_some(&mut frag.memo);
+        let (value, has_state) = self.chunk(seq, memo, false);
+        let node = self.flush_node(st, seq.len() == 1, "text", SPAN, l);
+        let x = node.id(b);
         if has_state && !editable {
             l.update
                 .push(b.statement(b.runtime("set_text", [x, value])));
@@ -182,7 +190,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 Ok(())
             }
             NodeKind::Render { .. } => {
-                self.render_tag(identifier, node, frag, l);
+                self.render_tag(identifier, node, false, frag, l);
                 Ok(())
             }
             _ => unreachable!("clean_nodes keeps only elements and blocks as nodes"),

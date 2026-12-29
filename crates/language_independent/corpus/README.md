@@ -13,6 +13,9 @@ CORPUS_ACTUAL=1 cargo test -p rsvelte_command_line --test corpus    # write actu
 CORPUS_MOVES=<file> cargo test -p rsvelte_command_line --test corpus
 ```
 
+The test `corpus_async` compiles the units that name `await` with `experimental.async`, and takes the
+same variables. Its ledgers are `svelte.compile.async` and `svelte.compileModule.async`.
+
 `CORPUS_MOVES` writes every move to the file. The run itself prints only the first moves per task.
 
 ## Verdicts

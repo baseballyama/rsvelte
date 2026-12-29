@@ -1,0 +1,257 @@
+# rsvelte pack 1
+=== 291 packages/svelte/tests/snapshot/samples/async-const/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 93
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 94
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-const/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-each-fallback-hoisting/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-each-hoisting/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-if-alternate-hoisting/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-if-chain/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 93
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 94
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-if-chain/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-if-hoisting/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-in-derived/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 93
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 94
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-in-derived/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-top-level-group-sync-run/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 93
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 94
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-top-level-group-sync-run/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-top-level-inspect-server/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 3,
+		"column": 12,
+		"character": 93
+	},
+	"end": {
+		"line": 3,
+		"column": 13,
+		"character": 94
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/async-top-level-inspect-server/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 50
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 51
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/await-block-scope/_expected/client/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 2,
+		"column": 12,
+		"character": 55
+	},
+	"end": {
+		"line": 2,
+		"column": 13,
+		"character": 56
+	}
+}
+
+=== 291 packages/svelte/tests/snapshot/samples/await-block-scope/_expected/server/index.svelte.js	error.json
+{
+	"code": "dollar_binding_invalid",
+	"message": "The $ name is reserved, and cannot be used for variables and imports\nhttps://svelte.dev/e/dollar_binding_invalid",
+	"start": {
+		"line": 1,
+		"column": 12,
+		"character": 12
+	},
+	"end": {
+		"line": 1,
+		"column": 13,
+		"character": 13
+	}
+}
+

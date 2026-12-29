@@ -18,6 +18,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let AttributeValue::Bind(expression) = attribute.value else {
             unreachable!("a binding")
         };
+        let suspension = self.suspension(expression);
+        let after = |call| self.after_blockers(&suspension, b.statement(call));
         let name = attribute.name.text(self.source_text);
         let binding = GlobalBinding::of(tag, name).expect("global bindings are validated");
         if !matches!(binding, GlobalBinding::This) {
@@ -30,7 +32,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 "svelte:body",
                 &NodeVar::bare("$.document.body"),
             );
-            lists.after.push(b.statement(call));
+            lists.after.push(after(call));
             return;
         }
         let global = || {
@@ -50,7 +52,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 global()
             };
             let call = self.bind_this(expression, target, false, Exempt::BINDING, Bound::Built);
-            lists.initializer.push(b.statement(call));
+            lists.initializer.push(after(call));
             return;
         }
         let (get, set) = if matches!(binding, GlobalBinding::Scroll(_)) {
@@ -87,6 +89,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             ),
             GlobalBinding::Element => unreachable!("lowered as an element's"),
         };
-        lists.after.push(b.statement(call));
+        lists.after.push(after(call));
     }
 }

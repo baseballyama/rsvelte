@@ -5,11 +5,17 @@ mod without_spread;
 
 use oxc_ast::ast::Expression;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue};
+use rsvelte_typescript_tree::ExpressionIdentifier;
 
 use super::{ClientCompilationContext, Memo};
 use crate::lower::script::Exempt;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
+    /// Whether `expression` is evaluated again once it is: it reads state, or is not ready yet.
+    pub(super) fn may_change(&self, expression: ExpressionIdentifier) -> bool {
+        self.an.meta(expression).has_state || self.suspension(expression).is_async()
+    }
+
     /// Upstream `build_attribute_value` (client).
     pub(super) fn attribute_value(
         &self,
@@ -36,7 +42,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             | AttributeValue::Shorthand(expression)) => {
                 let e = self.javascript.get_expression(expression);
                 let built = self.callback(e.get_inner_expression(), exempt);
-                let has_state = self.an.meta(expression).has_state;
+                let has_state = self.may_change(expression);
                 (self.memoize(memo, expression, built, if_state), has_state)
             }
             AttributeValue::Interpolated(parts) => {

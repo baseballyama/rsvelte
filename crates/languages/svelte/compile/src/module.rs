@@ -16,13 +16,14 @@ use rsvelte_svelte_semantic::warnings::module_warnings;
 use rsvelte_typescript_compile::print;
 use rsvelte_typescript_tree::{ProgramIdentifier, Tree};
 
+use crate::computation::CompileConfiguration;
 use crate::rejection::Rejection;
 use crate::warnings::OPTIONS;
 use crate::{CompileInput, Target, lower};
 
 /// A module `compileModule` reads; a `.svelte.ts` one is read with its types. A declaration file
 /// only describes a module, and nothing compiles it at runtime.
-fn matches(document: &Document) -> bool {
+pub(crate) fn matches(document: &Document) -> bool {
     let path = &document.path;
     (path.ends_with(".svelte.js") || path.ends_with(".svelte.ts"))
         && !path.ends_with(".d.svelte.ts")
@@ -52,8 +53,18 @@ impl Task for CompileModule {
         let compiled = (context.get::<ReadModule>().as_ref())
             .map_err(Clone::clone)
             .and_then(|read| {
-                compiled(read, context.document, self.target, self.dev, None)
-                    .map_err(|rejection| rejection.diagnostic)
+                let experimental_async = (context.facet::<CompileConfiguration>())
+                    .is_some_and(|configuration| configuration.experimental_async);
+                let (target, dev) = (self.target, self.dev);
+                compiled(
+                    read,
+                    context.document,
+                    target,
+                    dev,
+                    experimental_async,
+                    None,
+                )
+                .map_err(|rejection| rejection.diagnostic)
             });
         match compiled {
             Ok(module) => {
@@ -140,6 +151,7 @@ pub(crate) fn compiled(
     document: &Document,
     target: Target,
     dev: bool,
+    experimental_async: bool,
     lines: Option<&LineIndex>,
 ) -> Result<Module, Rejection> {
     let Read {
@@ -151,7 +163,7 @@ pub(crate) fn compiled(
     } = read;
     let compiler_syntax_tree =
         CompilerSyntaxTreeBuilder::new(&document.text, 0, 0).finish(Children::default());
-    let input = CompileInput::from(ComponentInput {
+    let mut input = CompileInput::from(ComponentInput {
         javascript,
         instance: None,
         module: Some(*program),
@@ -161,6 +173,7 @@ pub(crate) fn compiled(
         given: document.given_name(),
         source_text: &document.text,
     });
+    input.experimental_async = experimental_async;
     // Upstream names the file in the banner as the caller wrote it.
     let given = document.given_name();
     let basename = (given.rsplit_once(['/', '\\'])).map_or(given, |(_, name)| name);

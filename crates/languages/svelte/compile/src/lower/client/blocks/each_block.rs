@@ -112,6 +112,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             self.invalidates.remove(symbol);
         }
 
+        let suspension = self.waits.of_block(each.collection, [each.context]);
+        let (collection, awaited) = self.awaited(&suspension, collection, "$$collection");
         let thunk = b.thunk(collection);
         let mut render_args = vec![
             b.parameter(b.binding("$$anchor")),
@@ -143,8 +145,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         }
         let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
         let call = b.runtime_some("each", arguments);
-        l.initializer
-            .push(self.svelte_meta(call, start, "each", None));
+        let statement = self.svelte_meta(call, start, "each", None);
+        l.initializer.push(if suspension.is_async() {
+            self.suspended(node, &suspension, awaited, "$$collection", vec![statement])
+        } else {
+            statement
+        });
         Ok(())
     }
 

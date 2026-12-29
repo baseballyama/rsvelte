@@ -27,9 +27,9 @@ use rsvelte_svelte_semantic::warnings::slot_name_error;
 pub(in crate::lower) use slot_snippets::slot_snippet_conflict;
 
 use crate::input::CompileInput;
+use crate::lower::async_arrow::{accessor_awaits, awaits, pattern_awaits};
 use crate::lower::attributes::is_directive;
 use crate::lower::invalid;
-use crate::lower::script::awaits_in_pattern;
 use crate::render_plan::is_template_whitespace;
 
 /// The nearest component, `<svelte:element>` or custom element above a node, which decides where a
@@ -107,6 +107,10 @@ fn walk<'a>(
                 // checks.
                 lets::placement(el, attributes).map_err(|e| (e.span.start_offset, e))?;
                 lets::snippet_conflict(input, el, attributes).map_err(here)?;
+                if input.experimental_async {
+                    illegal_await(input.component.javascript, attributes)
+                        .map_err(|e| (e.span.end_offset, e))?;
+                }
                 entered
             }
             kind if let Some(pattern) = awaiting_pattern(input.component.javascript, kind) => {
@@ -160,6 +164,37 @@ pub(in crate::lower) fn each_key(javascript: &Tree, each: &Each) -> Result<EachK
     })
 }
 
+/// Upstream raises it once it has visited the directive's expressions.
+fn illegal_await(javascript: &Tree, attributes: &[Attribute]) -> Result<(), Diagnostic> {
+    let awaits = |e: ExpressionIdentifier| awaits(javascript.get_expression(e));
+    let illegal = attributes.iter().find(|a| match a.value {
+        AttributeValue::Use {
+            action: function,
+            argument,
+        }
+        | AttributeValue::Transition {
+            function, argument, ..
+        }
+        | AttributeValue::Animate { function, argument } => {
+            awaits(function) || argument.is_some_and(awaits)
+        }
+        AttributeValue::Attach(e) => awaits(e),
+        AttributeValue::Bind(e) => match javascript.get_expression(e).get_inner_expression() {
+            Expression::SequenceExpression(pair) => pair.expressions.iter().any(accessor_awaits),
+            _ => awaits(e),
+        },
+        _ => false,
+    });
+    illegal.map_or(Ok(()), |attribute| {
+        invalid(
+            "illegal_await_expression",
+            "`use:`, `transition:` and `animate:` directives, attachments and bindings do not \
+                support await expressions",
+            attribute.span,
+        )
+    })
+}
+
 /// Where a block's binding pattern that awaits stands.
 fn awaiting_pattern(javascript: &Tree, kind: &NodeKind) -> Option<Span> {
     let patterns = match kind {
@@ -169,7 +204,7 @@ fn awaiting_pattern(javascript: &Tree, kind: &NodeKind) -> Option<Span> {
     };
     (patterns.into_iter().flatten())
         .map(|pattern| &javascript.get_pattern(pattern).pattern)
-        .find(|pattern| awaits_in_pattern(pattern))
+        .find(|pattern| pattern_awaits(pattern))
         .map(|pattern| document_span(oxc_span::GetSpan::span(pattern)))
 }
 

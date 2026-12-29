@@ -1,0 +1,324 @@
+# rsvelte pack 1
+=== 701 posts/learn-svelte/examples/example-loader.svelte	css
+
+	.example.svelte-14xmduv {
+		accent-color: orangered;
+
+		height: 400px;
+		margin-bottom: var(--spacing-32);
+		background: var(--clr-code-bg);
+		border-radius: var(--rounded-20);
+		text-align: center;
+		box-shadow: var(--shadow-md);
+		overflow: hidden auto;
+
+		.content:where(.svelte-14xmduv) {
+			height: 100%;
+		}
+
+		/* :global {*/
+			.container {
+				height: 100%;
+				display: grid;
+				place-content: center;
+				padding: var(--spacing-24);
+			}
+
+			button {
+				padding: var(--spacing-16);
+				border: 4px solid var(--clr-primary);
+				border-radius: var(--rounded-20);
+				text-transform: capitalize;
+				transition: scale 0.15s ease-out;
+
+				&:active {
+					scale: 0.9;
+				}
+			}
+		/*}*/
+	}
+
+=== 1426 posts/learn-svelte/examples/example-loader.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { fade } from 'svelte/transition';
+
+export default function Example_loader($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { name } = $$props;
+		let status = 'load';
+		let Component = null;
+
+		// @ts-ignore
+		const modules = import.meta.glob('./*.svelte');
+
+		async function load() {
+			const module = modules[`./${name}.svelte`];
+
+			if (module) {
+				Component = (await module()).default;
+				status = 'loaded';
+			} else {
+				console.error(`${name}.svelte not found`);
+			}
+		}
+
+		$.head('14xmduv', $$renderer, ($$renderer) => {
+			$$renderer.push(`<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>`);
+			$$renderer.push(` `);
+			$$renderer.push(`<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>`);
+		});
+
+		$$renderer.push(`<div class="example svelte-14xmduv">`);
+
+		if (status === 'load') {
+			$$renderer.push(`<!--[0--><div class="container"><button>Show example</button></div>`);
+		} else {
+			$$renderer.push(`<!--[-1--><div class="content svelte-14xmduv">`);
+
+			if (Component) {
+				$$renderer.push('<!--[-->');
+				Component($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
+=== 212 posts/learn-svelte/examples/pokemon-search.svelte	css
+
+	input.svelte-m5x4cx {
+		padding: var(--spacing-16);
+		color: #000;
+		border-radius: var(--rounded-20);
+	}
+
+	img.svelte-m5x4cx {
+		width: 200px;
+		margin-top: var(--spacing-24);
+		image-rendering: pixelated;
+	}
+
+=== 770 posts/learn-svelte/examples/pokemon-search.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { getAbortSignal } from 'svelte';
+
+export default function Pokemon_search($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let pokemon = 'charizard';
+		let image = '';
+
+		async function getPokemon(pokemon) {
+			const baseUrl = 'https://pokeapi.co/api/v2/pokemon';
+			const response = await fetch(`${baseUrl}/${pokemon}`, { signal: getAbortSignal() });
+
+			if (!response.ok) throw new Error('💣️ oops!');
+
+			return response.json();
+		}
+
+		$$renderer.push(`<div class="container"><div><input type="search" placeholder="Enter Pokemon name" class="svelte-m5x4cx"/> <img${$.attr('src', image)}${$.attr('alt', pokemon)} class="svelte-m5x4cx"/></div></div>`);
+	});
+}
+=== 460 posts/learn-svelte/examples/reactive-map.svelte	css
+
+	.container.svelte-2hwqol {
+		text-align: left;
+	}
+
+	input.svelte-2hwqol,
+	button.svelte-2hwqol {
+		width: 100%;
+	}
+
+	input.svelte-2hwqol {
+		margin-bottom: var(--spacing-32);
+		padding: var(--spacing-16);
+		color: #000;
+		border-radius: var(--rounded-20);
+	}
+
+	summary.svelte-2hwqol {
+		text-transform: capitalize;
+	}
+
+	details.svelte-2hwqol {
+		overflow: hidden;
+		margin-bottom: var(--spacing-32);
+
+		.data:where(.svelte-2hwqol) {
+			height: 200px;
+		}
+	}
+
+=== 1422 posts/learn-svelte/examples/reactive-map.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { getAbortSignal } from 'svelte';
+import { SvelteMap } from 'svelte/reactivity';
+
+export default function Reactive_map($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let name = '';
+		const pokemon = new SvelteMap();
+
+		async function getPokemon() {
+			if (!name || pokemon.has(name)) return;
+
+			const baseUrl = 'https://pokeapi.co/api/v2/pokemon';
+			const response = await fetch(`${baseUrl}/${name}`, { signal: getAbortSignal() });
+
+			if (!response.ok) throw new Error('💣️ oops!');
+
+			const data = await response.json();
+
+			pokemon.set(name, data);
+		}
+
+		$$renderer.push(`<div class="container svelte-2hwqol"><div${$.attr_style('', { width: '400px' })}><input type="search"${$.attr('value', name)} placeholder="Enter Pokemon name" class="svelte-2hwqol"/> <div class="pokemon"><!--[-->`);
+
+		const each_array = $.ensure_array_like(pokemon);
+
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let [name, details] = each_array[$$index];
+
+			$$renderer.push(`<details class="svelte-2hwqol"><summary class="svelte-2hwqol">${$.escape(name)}</summary> <div class="data svelte-2hwqol"><pre>${$.escape(JSON.stringify(details, null, 2))}</pre></div></details>`);
+		}
+
+		$$renderer.push(`<!--]--></div> <button class="svelte-2hwqol">🧹 Clear</button></div></div>`);
+	});
+}
+=== 252 src/lib/embed/youtube.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import 'lite-youtube-embed/src/lite-yt-embed.css';
+
+export default function Youtube($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		// @ts-ignore
+	});
+}
+=== 1260 src/lib/ui/newsletter.svelte	css
+
+	form.svelte-1w81ggn {
+		display: flex;
+		max-width: 360px;
+		height: 48px;
+		margin: var(--spacing-16) 0;
+		border-radius: var(--rounded-4);
+		border: 1px solid var(--clr-input-border);
+		box-shadow: var(--shadow-sm);
+
+		input:where(.svelte-1w81ggn) {
+			width: 100%;
+			padding: var(--spacing-8) var(--spacing-16);
+			background-color: var(--clr-input-bg);
+			border-radius: var(--rounded-4) 0 0 var(--rounded-4);
+			flex: 1;
+
+			&::placeholder {
+				color: var(--clr-input-placeholder-txt);
+			}
+		}
+
+		button:where(.svelte-1w81ggn) {
+			padding: var(--spacing-8);
+			color: var(--clr-input-txt);
+			background-color: var(--clr-primary);
+			border-radius: 0 var(--rounded-4) var(--rounded-4) 0;
+
+			span:where(.svelte-1w81ggn) {
+				font-size: var(--font-16);
+				font-weight: 700;
+				text-box: trim-both cap alphabetic;
+			}
+
+			@media (width >= 860px) {
+				display: flex;
+				align-items: center;
+				gap: var(--spacing-4);
+			}
+
+			svg {
+				display: none;
+
+				@media (width >= 860px) {
+					display: block;
+				}
+			}
+		}
+	}
+
+	.message.svelte-1w81ggn {
+		margin-bottom: var(--spacing-16);
+		font-weight: 700;
+
+		.error:where(.svelte-1w81ggn) {
+			color: hsl(9 100% 64%);
+		}
+
+		.success:where(.svelte-1w81ggn) {
+			color: var(--clr-primary);
+		}
+	}
+
+=== 1560 src/lib/ui/newsletter.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { fade } from 'svelte/transition';
+import { Envelope } from '$lib/icons';
+
+export default function Newsletter($$renderer) {
+	let email = '';
+	let error = '';
+	let success = '';
+
+	async function onsubmit(e) {
+		e.preventDefault();
+
+		const response = await fetch('/api/subscribe', {
+			method: 'post',
+			body: JSON.stringify(email),
+			headers: { 'Content-Type': 'application/json' }
+		});
+
+		const subscribe = await response.json();
+
+		if (subscribe.error) {
+			success = '';
+			error = subscribe.error;
+		}
+
+		if (subscribe.success) {
+			error = '';
+			success = subscribe.success;
+		}
+	}
+
+	$$renderer.push(`<form class="svelte-1w81ggn"><label for="email" class="sr-only">Enter your email</label> <input${$.attr('value', email)} type="email" id="email" name="email" placeholder="your@email.com" autocomplete="on" class="svelte-1w81ggn"/> <button type="submit" class="svelte-1w81ggn">`);
+	Envelope($$renderer, { width: 24, height: 24, 'aria-hidden': true });
+	$$renderer.push(`<!----> <span class="svelte-1w81ggn">Subscribe</span></button></form> <div class="message svelte-1w81ggn">`);
+
+	if (error) {
+		$$renderer.push(`<!--[0--><span class="error svelte-1w81ggn">${$.escape(error)}</span>`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]--> `);
+
+	if (success) {
+		$$renderer.push(`<!--[0--><span class="success svelte-1w81ggn">${$.escape(success)}</span>`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]--></div>`);
+}

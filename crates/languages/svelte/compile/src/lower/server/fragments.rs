@@ -40,10 +40,32 @@ impl<'c, 'o> ServerCompilationContext<'c, 'o> {
         region: &Region,
         skipped: fn(&str) -> bool,
     ) -> R<(Vec<Statement<'o>>, Vec<Statement<'o>>)> {
-        let outer = std::mem::take(&mut self.snippets);
-        let template = self.fragment_template(region, skipped);
-        let snippets = std::mem::replace(&mut self.snippets, outer);
-        Ok((snippets, template?.finish()))
+        let mut template = None;
+        let declarations = self.declaring(|sx| {
+            template = Some(sx.fragment_template(region, skipped)?);
+            Ok(Vec::new())
+        })?;
+        let template = template.expect("lowered above");
+        Ok((declarations, template.finish()))
+    }
+
+    /// What `lower` returns, after what it declares: the snippets, the names, and the steps that
+    /// assign those that wait.
+    pub(super) fn declaring(
+        &mut self,
+        lower: impl FnOnce(&mut Self) -> R<Vec<Statement<'o>>>,
+    ) -> R<Vec<Statement<'o>>> {
+        let snippets = std::mem::take(&mut self.snippets);
+        let steps = std::mem::take(&mut self.steps);
+        let lowered = lower(self);
+        let mut declared = std::mem::replace(&mut self.snippets, snippets);
+        let mut steps = std::mem::replace(&mut self.steps, steps);
+        let b = self.b;
+        declared.extend(steps.take(b, &self.waits).map(|(name, steps)| {
+            b.var(&name, b.call(b.member(b.id("$$renderer"), "run"), [steps]))
+        }));
+        declared.extend(lowered?);
+        Ok(declared)
     }
 
     fn fragment_template(

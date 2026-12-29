@@ -21,9 +21,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         // Upstream maps `title` to the element's name.
         let name = Span::new(element.name.start_offset, element.name.end_offset);
         let title = b.member_at(b.member(b.id("$"), "document"), "title", name);
-        let statement = b.statement(b.assign_member(title, value));
-        let (parameters, sync) = memo.into_effect(b);
-        let callback = b.arrow_block(parameters, [statement], false);
+        let mut update = b.assign_member(title, value);
+        let effect = memo.into_effect_of(self, &mut update);
+        let callback = b.arrow_block(effect.parameters, [b.statement(update)], false);
+        let arguments = super::memo::effect_arguments(callback, effect.values);
         let method = if has_state {
             "deferred_template_effect"
         } else {
@@ -31,6 +32,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         lists
             .after
-            .push(b.statement(b.runtime_some(method, vec![Some(callback), sync])));
+            .push(b.statement(b.runtime_some(method, arguments)));
     }
 }

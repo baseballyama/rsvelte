@@ -9,6 +9,7 @@ mod deep;
 mod development;
 pub(in crate::lower) use development::Exempt;
 mod exports;
+mod loops;
 mod ownership;
 mod patterns;
 mod program;
@@ -18,25 +19,27 @@ mod rest;
 pub(super) use read::Read;
 mod statements;
 pub(super) use statements::outside;
+mod steps;
+pub(super) use steps::{declaration_step, step};
 mod stores;
 mod trace;
 mod writes;
 
 pub(super) use classes::Classes;
 pub(super) use exports::Export;
+use loops::Within;
 use oxc_allocator::{CloneIn, GetAllocator, TakeIn, Vec as ArenaVec};
 use oxc_ast::ast::{
     Argument, ArrowFunctionExpression, BindingIdentifier, BindingPattern, CallExpression,
-    ChainElement, ClassBody, Expression, FormalParameter, Function, IdentifierReference,
-    ImportDeclaration, MemberExpression, MethodDefinition, ObjectProperty, Statement, SwitchCase,
-    TaggedTemplateExpression, UnaryExpression, UnaryOperator, VariableDeclaration,
-    VariableDeclarator, WithClause, WithClauseKeyword,
+    ChainElement, ClassBody, Expression, ForOfStatement, FormalParameter, Function,
+    IdentifierReference, ImportDeclaration, MemberExpression, MethodDefinition, ObjectProperty,
+    Statement, SwitchCase, TaggedTemplateExpression, UnaryExpression, UnaryOperator,
+    VariableDeclaration, VariableDeclarator, WithClause, WithClauseKeyword,
 };
 use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_semantic::{ReferenceId, SymbolId};
 use oxc_span::{GetSpan, SPAN, Span};
 use oxc_syntax::scope::ScopeFlags;
-pub(super) use patterns::awaits_in_pattern;
 pub use patterns::is_expression_async;
 pub(super) use program::{ScriptContext, lower_declaration_tag, lower_script, props_id};
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
@@ -61,6 +64,7 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     /// A component's development build: where its source lines are, and its mutation checks.
     pub tracker: Option<&'r super::dev::Tracker<'r>>,
     pub accessors: bool,
+    pub experimental_async: bool,
     pub res: &'r Resolution,
     /// How the client reads the names the template declares, for those in scope (upstream's
     /// per-block `transform`, keyed by symbol instead of by name).
@@ -91,15 +95,6 @@ pub(super) struct ScriptRewrite<'r, 'o> {
     pub within: Within,
 }
 
-/// What the functions around a rewrite let it hold.
-#[derive(Clone, Copy)]
-pub(super) struct Within {
-    /// Whether the innermost function is async, outside any `$derived`'s argument.
-    awaits: bool,
-    /// Whether any function is a generator.
-    generator: bool,
-}
-
 impl<'r, 'o> ScriptRewrite<'r, 'o> {
     /// A rewrite with no template, stores, accessors or names of its own.
     pub(super) const fn new(
@@ -114,6 +109,7 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
             dev: false,
             tracker: None,
             accessors: false,
+            experimental_async: false,
             res,
             template: None,
             shadows: None,
@@ -126,10 +122,7 @@ impl<'r, 'o> ScriptRewrite<'r, 'o> {
             held: Vec::new(),
             removed: Vec::new(),
             unchecked: Vec::new(),
-            within: Within {
-                awaits: false,
-                generator: false,
-            },
+            within: Within::NONE,
         }
     }
 }
@@ -534,6 +527,7 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
         self.within = Within {
             awaits: it.r#async,
             generator: within.generator || it.generator,
+            instance: false,
         };
         self.class_function(it, flags);
         self.within = within;
@@ -548,14 +542,23 @@ impl<'o> VisitMut<'o> for ScriptRewrite<'_, 'o> {
             _ => None,
         };
         let tracing = self.tracing(it.span, None, body);
-        let awaits = std::mem::replace(&mut self.within.awaits, it.r#async);
+        let within = self.within;
+        self.within = Within {
+            awaits: it.r#async,
+            instance: false,
+            ..within
+        };
         self.class_arrow(it);
-        self.within.awaits = awaits;
+        self.within = within;
         if let (Some(tracing), oxc_ast::ast::ArrowFunctionBody::FunctionBody(body)) =
             (tracing, &mut it.body)
         {
             self.traced(tracing, body, it.r#async);
         }
+    }
+
+    fn visit_for_of_statement(&mut self, it: &mut ForOfStatement<'o>) {
+        self.for_awaited(it);
     }
 
     fn visit_variable_declaration(&mut self, it: &mut VariableDeclaration<'o>) {

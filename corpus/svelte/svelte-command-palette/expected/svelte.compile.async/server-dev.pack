@@ -1,0 +1,1014 @@
+# rsvelte pack 1
+=== 3311 src/lib/components/CommandPalette.svelte	css
+
+	.sr-only.svelte-wh9uu8 {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.cp-overlay.svelte-wh9uu8 {
+		position: fixed;
+		inset: 0;
+		z-index: 9999;
+		background: rgba(0, 0, 0, 0.6);
+		backdrop-filter: blur(4px);
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+		padding: 10vh 1rem 1rem;
+		animation: svelte-wh9uu8-fadeIn 0.15s ease-out;
+	}
+
+	@keyframes svelte-wh9uu8-fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-wh9uu8-slideIn {
+		from {
+			opacity: 0;
+			transform: scale(0.96) translateY(-10px);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1) translateY(0);
+		}
+	}
+
+	.cp-wrapper {
+		width: 100%;
+		max-width: 640px;
+		animation: svelte-wh9uu8-slideIn 0.2s ease-out;
+	}
+
+	.cp-wrapper * {
+		box-sizing: border-box;
+	}
+
+	/* Default: Dark mode styles */
+	.cp-container.svelte-wh9uu8 {
+		width: 100%;
+		background: #1f2937;
+		border-radius: 12px;
+		box-shadow:
+			0 25px 50px -12px rgba(0, 0, 0, 0.5),
+			0 0 0 1px rgba(255, 255, 255, 0.1);
+		overflow: hidden;
+		max-height: 70vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	form.svelte-wh9uu8 {
+		width: 100%;
+		border-bottom: 1px solid #374151;
+	}
+
+	.cp-input-wrapper.svelte-wh9uu8 {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.875rem 1rem;
+	}
+
+	.cp-search-icon.svelte-wh9uu8 {
+		flex-shrink: 0;
+		color: #6b7280;
+	}
+
+	.cp-input.svelte-wh9uu8 {
+		flex: 1;
+		font-size: 1rem;
+		border: none;
+		outline: none;
+		background: transparent;
+		color: #f9fafb;
+	}
+
+	.cp-input.svelte-wh9uu8::placeholder {
+		color: #6b7280;
+	}
+
+	@media (max-width: 640px) {
+		.cp-overlay.svelte-wh9uu8 {
+			padding: 0;
+			align-items: flex-end;
+		}
+
+		.cp-wrapper {
+			max-width: 100%;
+		}
+
+		.cp-container.svelte-wh9uu8 {
+			border-radius: 12px 12px 0 0;
+			max-height: 85vh;
+		}
+	}
+
+	/* Light mode: class-based (for sites using .light class) */
+	.light .cp-container.svelte-wh9uu8,
+	html.light .cp-container.svelte-wh9uu8,
+	body.light .cp-container.svelte-wh9uu8 {
+		background: #ffffff;
+		box-shadow:
+			0 25px 50px -12px rgba(0, 0, 0, 0.15),
+			0 0 0 1px rgba(0, 0, 0, 0.08);
+	}
+
+	.light form.svelte-wh9uu8,
+	html.light form.svelte-wh9uu8,
+	body.light form.svelte-wh9uu8 {
+		border-bottom-color: #e5e7eb;
+	}
+
+	.light .cp-input.svelte-wh9uu8,
+	html.light .cp-input.svelte-wh9uu8,
+	body.light .cp-input.svelte-wh9uu8 {
+		color: #111827;
+	}
+
+	.light .cp-input.svelte-wh9uu8::placeholder,
+	html.light .cp-input.svelte-wh9uu8::placeholder,
+	body.light .cp-input.svelte-wh9uu8::placeholder {
+		color: #9ca3af;
+	}
+
+	.light .cp-search-icon.svelte-wh9uu8,
+	html.light .cp-search-icon.svelte-wh9uu8,
+	body.light .cp-search-icon.svelte-wh9uu8 {
+		color: #9ca3af;
+	}
+
+	/* Light mode: media query fallback for users without class-based theming */
+	@media (prefers-color-scheme: light) {
+		.cp-container.svelte-wh9uu8 {
+			background: #ffffff;
+			box-shadow:
+				0 25px 50px -12px rgba(0, 0, 0, 0.15),
+				0 0 0 1px rgba(0, 0, 0, 0.08);
+		}
+
+		form.svelte-wh9uu8 {
+			border-bottom-color: #e5e7eb;
+		}
+
+		.cp-input.svelte-wh9uu8 {
+			color: #111827;
+		}
+
+		.cp-input.svelte-wh9uu8::placeholder {
+			color: #9ca3af;
+		}
+
+		.cp-search-icon.svelte-wh9uu8 {
+			color: #9ca3af;
+		}
+	}
+
+=== 11798 src/lib/components/CommandPalette.svelte	js
+import 'svelte/internal/flags/async';
+
+CommandPalette[$.FILENAME] = 'src/lib/components/CommandPalette.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onDestroy, onMount, setContext as setThemeContext } from 'svelte';
+import { writable } from 'svelte/store';
+import { paletteStore } from '../store/PaletteStore';
+import Portal from './Portal.svelte';
+import ResultPanel from './ResultPanel.svelte';
+import KeyboardButton from './KeyboardButton.svelte';
+import createShortcuts from '../utils/createShortcuts';
+
+import {
+	createFuse,
+	formatResults,
+	getNonEmptyArray,
+	runAction,
+	toCssString
+} from '../utils';
+
+import createStoreMethods from '../utils/createStoreMethods';
+import createActionMap from '../utils/createActionMap';
+import { THEME_CONTEXT } from '../constants';
+
+function CommandPalette($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+
+			// Component-level event callbacks
+			// Style classes
+			// Style objects
+			// Custom rendering
+			let {
+				commands: commandsProp = [],
+				placeholder = 'Search for an action...',
+				shortcut = '$mod+k',
+				onOpen,
+				onClose,
+				onActionSelect,
+				inputClass = null,
+				overlayClass = null,
+				paletteWrapperInnerClass = null,
+				resultsContainerClass = null,
+				resultContainerClass = null,
+				optionSelectedClass = null,
+				titleClass = null,
+				subtitleClass = null,
+				descriptionClass = null,
+				keyboardButtonClass = null,
+				unstyled = false,
+				inputStyle = {},
+				overlayStyle = {},
+				paletteWrapperInnerStyle = {},
+				resultsContainerStyle = {},
+				resultContainerStyle = {},
+				optionSelectedStyle = {},
+				titleStyle = {},
+				subtitleStyle = {},
+				descriptionStyle = {},
+				keyboardButtonStyle = {},
+				emptyState
+			} = $$props;
+
+			let wrapperElement = void 0;
+			let searchInputRef = void 0;
+			let commandPaletteRef = void 0;
+			let unsubscribeKbdListener;
+			let isPaletteVisible = false;
+			let activeCommand = null;
+			let lastActiveElement = null;
+			let searchResults = [];
+			const searchInputId = 'paletteInput';
+			let actions = [];
+
+			// set themes to context to pass down to deeply nested components
+			const themeStore = writable({});
+
+			setThemeContext(THEME_CONTEXT, themeStore);
+
+			const storeMethods = createStoreMethods();
+			let formattedEscKey = '';
+			const { togglePalette, closePalette: closeCommandPalette } = storeMethods;
+
+			// Create actionMap reactively based on commandsProp
+			let actionMap = $.derived(() => createActionMap(commandsProp));
+
+			const updateStore = () => {
+				paletteStore.update((n) => ({
+					...n,
+					commands: commandsProp,
+					storeMethods,
+					actionMap: createActionMap(commandsProp),
+					activeCommandId: null,
+					results: commandsProp
+				}));
+			};
+
+			// Initial store update
+			// Track visibility changes for callbacks
+			let prevVisible = false;
+
+			const unsubscribePaletteStore = paletteStore.subscribe((value) => {
+				const wasVisible = prevVisible;
+
+				isPaletteVisible = value.isVisible;
+				actions = value.commands;
+				activeCommand = value.activeCommandId ?? null;
+				searchResults = getNonEmptyArray(value.results, value.commands, []);
+
+				// Fire callbacks on visibility change
+				if (!wasVisible && value.isVisible) {
+					lastActiveElement = document.activeElement;
+					onOpen?.();
+				} else if (wasVisible && !value.isVisible) {
+					onClose?.();
+				}
+
+				prevVisible = value.isVisible;
+			});
+
+			const focusLastElement = () => {
+				if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
+					lastActiveElement.focus();
+				}
+			};
+
+			const closePalette = (event) => {
+				event?.preventDefault?.();
+				closeCommandPalette();
+				focusLastElement();
+			};
+
+			const focusSearchInput = () => {
+				if (isPaletteVisible && searchInputRef) {
+					searchInputRef.focus();
+				}
+			};
+
+			const setActiveCommand = (id) => {
+				paletteStore.update((n) => ({ ...n, activeCommandId: id }));
+			};
+
+			// Only handle arrow keys when palette is visible
+			const handleArrowUp = (event) => {
+				if (!isPaletteVisible) return;
+
+				event.preventDefault();
+
+				let activeCommandIndex = searchResults.findIndex((a) => a.actionId === activeCommand) ?? 0;
+
+				activeCommandIndex = activeCommandIndex === -1 ? 0 : activeCommandIndex;
+
+				const totalCommands = searchResults.length;
+				const prevCommandIndex = (totalCommands + activeCommandIndex - 1) % totalCommands;
+				const indexToSet = searchResults[prevCommandIndex] ? prevCommandIndex : activeCommandIndex;
+
+				setActiveCommand(searchResults[indexToSet]?.actionId || '');
+			};
+
+			const handleArrowDown = (event) => {
+				if (!isPaletteVisible) return;
+
+				event.preventDefault();
+
+				if (searchResults.length) {
+					let activeCommandIndex = searchResults.findIndex((a) => a.actionId === activeCommand) ?? 0;
+
+					activeCommandIndex = activeCommandIndex === -1 ? -1 : activeCommandIndex;
+
+					const totalCommands = searchResults.length;
+					const nextCommand = (activeCommandIndex + 1) % totalCommands;
+					const indexToSet = searchResults[nextCommand] ? nextCommand : activeCommandIndex;
+
+					setActiveCommand(searchResults[indexToSet]?.actionId || '');
+				}
+			};
+
+			const handleEnterKey = (event) => {
+				if (!isPaletteVisible) return;
+
+				event.preventDefault();
+
+				const action = actionMap()[activeCommand];
+
+				if (action) {
+					onActionSelect?.(action);
+					runAction({ action });
+				}
+			};
+
+			const handleOutsideClick = (event) => {
+				if (commandPaletteRef && !commandPaletteRef.contains(event.target)) {
+					closePalette();
+				}
+			};
+
+			const toggleCommandPalette = (event) => {
+				event.preventDefault();
+				togglePalette();
+			};
+
+			// Focus trap - handle Tab key
+			const handleTab = (event) => {
+				if (!isPaletteVisible || !commandPaletteRef) return;
+
+				const focusableElements = commandPaletteRef.querySelectorAll('input, button, [tabindex]:not([tabindex="-1"])');
+				const firstElement = focusableElements[0];
+				const lastElement = focusableElements[focusableElements.length - 1];
+
+				if (event.shiftKey && document.activeElement === firstElement) {
+					event.preventDefault();
+					lastElement?.focus();
+				} else if (!event.shiftKey && document.activeElement === lastElement) {
+					event.preventDefault();
+					firstElement?.focus();
+				}
+			};
+
+			onMount(async () => {
+				const { tinykeys, parseKeybinding } = await import('tinykeys');
+
+				formattedEscKey = parseKeybinding('Esc').flat().join('');
+
+				const shortcuts = createShortcuts({ actions: commandsProp });
+
+				// Build keyboard bindings with customizable shortcut
+				const keyBindings = {
+					...shortcuts,
+					[shortcut]: toggleCommandPalette,
+					Escape: closePalette,
+					ArrowUp: handleArrowUp,
+					ArrowDown: handleArrowDown,
+					Enter: handleEnterKey,
+					Tab: handleTab
+				};
+
+				unsubscribeKbdListener = tinykeys(window, keyBindings);
+			});
+
+			// Create fuse reactively based on actions
+			let fuse = $.derived(() => createFuse(actions));
+
+			const updateSearchResults = (results) => {
+				paletteStore.update((n) => ({ ...n, results, activeCommandId: results?.[0]?.actionId || '' }));
+			};
+
+			const handleSearch = (event) => {
+				event.preventDefault();
+
+				let results = [...actions];
+
+				if ($.store_get($$store_subs ??= {}, '$paletteStore', paletteStore).textInput) {
+					const value = $.store_get($$store_subs ??= {}, '$paletteStore', paletteStore).textInput;
+
+					results = formatResults(fuse().search(value));
+				}
+
+				updateSearchResults(results);
+			};
+
+			// Effect for focusing and click handler setup
+			// Separate effect for theme store updates
+			onDestroy(() => {
+				unsubscribeKbdListener?.();
+				unsubscribePaletteStore();
+				focusLastElement();
+			});
+
+			const handleFormSubmit = (ev) => ev.preventDefault();
+
+			{
+				$.prevent_snippet_stringification(children);
+
+				function children($$renderer) {
+					$.validate_snippet_args($$renderer);
+
+					if (isPaletteVisible) {
+						$$renderer.push(`<!--[0--><div id="command-palette-overlay"${$.attr_class($.clsx(overlayClass), 'svelte-wh9uu8', { 'cp-overlay': !unstyled })}${$.attr_style(toCssString(overlayStyle))} role="presentation">`);
+						$.push_element($$renderer, 'div', 323, 3);
+						$$renderer.push(`<div class="cp-wrapper" role="dialog" aria-modal="true" aria-label="Command palette">`);
+						$.push_element($$renderer, 'div', 331, 4);
+						$$renderer.push(`<div${$.attr_class($.clsx(paletteWrapperInnerClass), 'svelte-wh9uu8', { 'cp-container': !unstyled })}${$.attr_style(toCssString(paletteWrapperInnerStyle))} role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-controls="command-palette-results">`);
+						$.push_element($$renderer, 'div', 337, 5);
+						$$renderer.push(`<form autocomplete="off" role="search" novalidate="" class="svelte-wh9uu8">`);
+						$.push_element($$renderer, 'form', 347, 6);
+						$$renderer.push(`<label${$.attr('for', searchInputId)} class="sr-only svelte-wh9uu8">`);
+						$.push_element($$renderer, 'label', 348, 7);
+						$$renderer.push(`Search for an action</label>`);
+						$.pop_element();
+						$$renderer.push(` <div class="cp-input-wrapper svelte-wh9uu8">`);
+						$.push_element($$renderer, 'div', 349, 7);
+						$$renderer.push(`<svg class="cp-search-icon svelte-wh9uu8" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`);
+						$.push_element($$renderer, 'svg', 350, 8);
+						$$renderer.push(`<circle cx="11" cy="11" r="8">`);
+						$.push_element($$renderer, 'circle', 362, 9);
+						$$renderer.push(`</circle>`);
+						$.pop_element();
+						$$renderer.push(`<path d="m21 21-4.3-4.3">`);
+						$.push_element($$renderer, 'path', 363, 9);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+						$$renderer.push(`</svg>`);
+						$.pop_element();
+						$$renderer.push(` <input type="text"${$.attr_class($.clsx(inputClass), 'svelte-wh9uu8', { 'cp-input': !unstyled })}${$.attr_style(toCssString(inputStyle))}${$.attr('placeholder', placeholder)} aria-autocomplete="list"${$.attr('spellcheck', false)}${$.attr('aria-activedescendant', activeCommand ? `palette-${activeCommand}` : undefined)}${$.attr('id', searchInputId)} autocomplete="off" autocapitalize="off"${$.attr('value', $.store_get($$store_subs ??= {}, '$paletteStore', paletteStore).textInput)}/>`);
+						$.push_element($$renderer, 'input', 365, 8);
+						$.pop_element();
+						$$renderer.push(` `);
+
+						{
+							$.prevent_snippet_stringification(children);
+
+							function children($$renderer) {
+								$.validate_snippet_args($$renderer);
+								$$renderer.push(`<!---->${$.escape(formattedEscKey)}`);
+							}
+
+							KeyboardButton($$renderer, {
+								onKeyboardButtonClicked: () => closePalette(),
+								children,
+								$$slots: { default: true }
+							});
+						}
+
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+						$$renderer.push(`</form>`);
+						$.pop_element();
+						$$renderer.push(` `);
+						ResultPanel($$renderer, { emptyState });
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				Portal($$renderer, { target: 'body', children, $$slots: { default: true } });
+			}
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		CommandPalette
+	);
+}
+
+CommandPalette.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CommandPalette;
+=== 1039 src/lib/components/CommandPalette.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 327,
+			"column": 4,
+			"character": 9937
+		},
+		"end": {
+			"line": 327,
+			"column": 32,
+			"character": 9965
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 338,
+			"column": 6,
+			"character": 10157
+		},
+		"end": {
+			"line": 338,
+			"column": 36,
+			"character": 10187
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 368,
+			"column": 9,
+			"character": 11140
+		},
+		"end": {
+			"line": 368,
+			"column": 35,
+			"character": 11166
+		}
+	}
+]
+
+=== 1488 src/lib/components/Portal.svelte	js
+import 'svelte/internal/flags/async';
+
+Portal[$.FILENAME] = 'src/lib/components/Portal.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { tick } from 'svelte';
+
+function Portal($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { target = 'body', children } = $$props;
+
+			const portal = (node, targetSelector) => {
+				async function update(targetSelector) {
+					let targetElement = document.querySelector(targetSelector);
+
+					if (targetElement === null) {
+						await tick();
+						targetElement = document.querySelector(targetSelector);
+					}
+
+					if (targetElement === null) {
+						throw new Error('No element found matching selector');
+					}
+
+					targetElement.appendChild(node);
+				}
+
+				function destroy() {
+					if (node.parentNode) {
+						node.parentNode.removeChild(node);
+					}
+				}
+
+				update(targetSelector);
+
+				return { update, destroy };
+			};
+
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 39, 0);
+
+			if (children) {
+				$$renderer.push('<!--[0-->');
+				$.validate_snippet(children)($$renderer);
+				$$renderer.push(`<!---->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		Portal
+	);
+}
+
+Portal.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Portal;
+=== 308 src/lib/components/Portal.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 39,
+			"column": 5,
+			"character": 825
+		},
+		"end": {
+			"line": 39,
+			"column": 24,
+			"character": 844
+		}
+	}
+]
+
+=== 2669 src/lib/components/Result.svelte	css
+
+	.cp-result.svelte-16jqtxf {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.75rem;
+		border-radius: 8px;
+		cursor: pointer;
+		transition: background-color 0.1s ease;
+	}
+
+	/* Default: Dark mode styles */
+	.cp-result.svelte-16jqtxf:hover,
+	.cp-result-active.svelte-16jqtxf {
+		background: #374151;
+	}
+
+	.cp-result-icon.svelte-16jqtxf {
+		flex-shrink: 0;
+		width: 36px;
+		height: 36px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #374151;
+		border-radius: 8px;
+	}
+
+	.cp-result-emoji.svelte-16jqtxf {
+		font-size: 1.25rem;
+	}
+
+	.cp-result-icon.svelte-16jqtxf img:where(.svelte-16jqtxf) {
+		border-radius: 4px;
+	}
+
+	.cp-result-content.svelte-16jqtxf {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.cp-result-title.svelte-16jqtxf {
+		font-weight: 500;
+		color: #f9fafb;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.cp-result-subtitle.svelte-16jqtxf {
+		font-size: 0.875rem;
+		color: #9ca3af;
+		margin-top: 0.125rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.cp-result-description.svelte-16jqtxf {
+		font-size: 0.75rem;
+		color: #6b7280;
+		margin-top: 0.25rem;
+	}
+
+	.cp-result-shortcuts.svelte-16jqtxf {
+		display: flex;
+		gap: 0.25rem;
+		flex-shrink: 0;
+	}
+
+	/* Light mode: class-based */
+	.light .cp-result.svelte-16jqtxf:hover,
+	.light .cp-result-active.svelte-16jqtxf,
+	html.light .cp-result.svelte-16jqtxf:hover,
+	html.light .cp-result-active.svelte-16jqtxf,
+	body.light .cp-result.svelte-16jqtxf:hover,
+	body.light .cp-result-active.svelte-16jqtxf {
+		background: #f3f4f6;
+	}
+
+	.light .cp-result-icon.svelte-16jqtxf,
+	html.light .cp-result-icon.svelte-16jqtxf,
+	body.light .cp-result-icon.svelte-16jqtxf {
+		background: #f3f4f6;
+	}
+
+	.light .cp-result-title.svelte-16jqtxf,
+	html.light .cp-result-title.svelte-16jqtxf,
+	body.light .cp-result-title.svelte-16jqtxf {
+		color: #111827;
+	}
+
+	.light .cp-result-subtitle.svelte-16jqtxf,
+	html.light .cp-result-subtitle.svelte-16jqtxf,
+	body.light .cp-result-subtitle.svelte-16jqtxf {
+		color: #6b7280;
+	}
+
+	.light .cp-result-description.svelte-16jqtxf,
+	html.light .cp-result-description.svelte-16jqtxf,
+	body.light .cp-result-description.svelte-16jqtxf {
+		color: #9ca3af;
+	}
+
+	/* Light mode: media query fallback */
+	@media (prefers-color-scheme: light) {
+		.cp-result.svelte-16jqtxf:hover,
+		.cp-result-active.svelte-16jqtxf {
+			background: #f3f4f6;
+		}
+
+		.cp-result-icon.svelte-16jqtxf {
+			background: #f3f4f6;
+		}
+
+		.cp-result-title.svelte-16jqtxf {
+			color: #111827;
+		}
+
+		.cp-result-subtitle.svelte-16jqtxf {
+			color: #6b7280;
+		}
+
+		.cp-result-description.svelte-16jqtxf {
+			color: #9ca3af;
+		}
+	}
+
+=== 6045 src/lib/components/Result.svelte	js
+import 'svelte/internal/flags/async';
+
+Result[$.FILENAME] = 'src/lib/components/Result.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { paletteStore } from '../store/PaletteStore';
+import { onMount, getContext } from 'svelte';
+import { runAction } from '../utils';
+import KeyboardButton from './KeyboardButton.svelte';
+import { THEME_CONTEXT } from '../constants';
+
+function Result($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+			let { action: actionProp } = $$props;
+			let elRef = void 0;
+			let isActive = false;
+			let formattedShortcut = [];
+			const themeCtx = getContext(THEME_CONTEXT);
+
+			const {
+				resultContainerClass,
+				unstyled,
+				optionSelectedClass,
+				titleClass,
+				subtitleClass,
+				descriptionClass,
+				resultContainerStyle,
+				titleStyle,
+				subtitleStyle,
+				descriptionStyle,
+				optionSelectedStyle
+			} = $.store_get($$store_subs ??= {}, '$themeCtx', themeCtx);
+
+			// Replace afterUpdate with $effect
+			const handleRunAction = () => {
+				runAction({ action: actionProp });
+			};
+
+			onMount(async () => {
+				const tinyKeys = await import('tinykeys');
+				const { parseKeybinding } = tinyKeys;
+
+				if (actionProp.shortcut) {
+					const parsedShortcut = parseKeybinding(actionProp.shortcut);
+
+					formattedShortcut = parsedShortcut.flat().filter((s) => s.length > 0);
+				}
+			});
+
+			const onMouseEnter = () => {
+				isActive = true;
+
+				paletteStore.update((value) => {
+					return {
+						...value,
+						activeCommandId: actionProp.actionId || '',
+						selectedCommandId: actionProp.actionId || ''
+					};
+				});
+			};
+
+			const onMouseLeave = () => {
+				isActive = false;
+			};
+
+			$$renderer.push(`<div${$.attr_class(`${resultContainerClass || ''} ${isActive ? !unstyled ? '' : optionSelectedClass || '' : ''}`, 'svelte-16jqtxf', {
+				'cp-result': !unstyled,
+				'cp-result-active': !unstyled && isActive
+			})}${$.attr_style(`${resultContainerStyle || ''} ${isActive ? optionSelectedStyle || '' : ''}`)}${$.attr('aria-selected', isActive)} role="option"${$.attr('id', `palette-${actionProp.actionId}`)}${$.attr('tabindex', -1)}>`);
+
+			$.push_element($$renderer, 'div', 82, 0);
+
+			if (actionProp.icon) {
+				$$renderer.push(`<!--[0--><div class="cp-result-icon svelte-16jqtxf">`);
+				$.push_element($$renderer, 'div', 100, 2);
+
+				if (typeof actionProp.icon === 'function') {
+					$$renderer.push('<!--[0-->');
+					$.validate_snippet(actionProp.icon)($$renderer);
+					$$renderer.push(`<!---->`);
+				} else if (typeof actionProp.icon === 'string') {
+					$$renderer.push('<!--[1-->');
+
+					if (actionProp.icon.startsWith('http') || actionProp.icon.startsWith('/')) {
+						$$renderer.push(`<!--[0--><img${$.attr('src', actionProp.icon)} alt="" width="20" height="20" class="svelte-16jqtxf"/>`);
+						$.push_element($$renderer, 'img', 106, 5);
+						$.pop_element();
+					} else {
+						$$renderer.push(`<!--[-1--><span class="cp-result-emoji svelte-16jqtxf">`);
+						$.push_element($$renderer, 'span', 108, 5);
+						$$renderer.push(`${$.escape(actionProp.icon)}</span>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]-->`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <div class="cp-result-content svelte-16jqtxf">`);
+			$.push_element($$renderer, 'div', 114, 1);
+			$$renderer.push(`<div${$.attr_class(`cp-result-title ${titleClass || ''}`, 'svelte-16jqtxf', { 'title': !unstyled })}${$.attr_style(titleStyle || '')}>`);
+			$.push_element($$renderer, 'div', 115, 2);
+			$$renderer.push(`<span>`);
+			$.push_element($$renderer, 'span', 116, 3);
+			$$renderer.push(`${$.escape(actionProp.title)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (actionProp.subTitle) {
+				$$renderer.push(`<!--[0--><div${$.attr_class(`cp-result-subtitle ${subtitleClass || ''}`, 'svelte-16jqtxf')}${$.attr_style(subtitleStyle || '')}>`);
+				$.push_element($$renderer, 'div', 119, 3);
+				$$renderer.push(`${$.escape(actionProp.subTitle)}</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (actionProp.description) {
+				$$renderer.push(`<!--[0--><div${$.attr_class(`cp-result-description ${descriptionClass || ''}`, 'svelte-16jqtxf')}${$.attr_style(descriptionStyle || '')}>`);
+				$.push_element($$renderer, 'div', 124, 3);
+				$$renderer.push(`${$.escape(actionProp.description)}</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (formattedShortcut.length > 0) {
+				$$renderer.push(`<!--[0--><div class="cp-result-shortcuts svelte-16jqtxf">`);
+				$.push_element($$renderer, 'div', 131, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(formattedShortcut);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let shortcut = each_array[$$index];
+
+					{
+						$.prevent_snippet_stringification(children);
+
+						function children($$renderer) {
+							$.validate_snippet_args($$renderer);
+							$$renderer.push(`<span>`);
+							$.push_element($$renderer, 'span', 135, 6);
+							$$renderer.push(`${$.escape(shortcut)}</span>`);
+							$.pop_element();
+						}
+
+						KeyboardButton($$renderer, { children, $$slots: { default: true } });
+					}
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		Result
+	);
+}
+
+Result.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Result;
+=== 690 src/lib/components/Result.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 1,
+			"character": 1926
+		},
+		"end": {
+			"line": 83,
+			"column": 28,
+			"character": 1953
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 115,
+			"column": 53,
+			"character": 3026
+		},
+		"end": {
+			"line": 115,
+			"column": 76,
+			"character": 3049
+		}
+	}
+]
+

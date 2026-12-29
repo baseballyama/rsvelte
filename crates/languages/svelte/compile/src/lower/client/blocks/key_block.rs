@@ -18,13 +18,19 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         else {
             unreachable!("a key block")
         };
-        let key = b.thunk(self.expression(expression));
+        let suspension = self.suspension(expression);
+        let (key, awaited) = self.awaited(&suspension, self.expression(expression), "$$key");
+        let key = b.thunk(key);
         let body = self.fragment(body)?;
         let render = self.anchor_arrow(body);
         let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
         let call = b.runtime("key", [node.id(b), key, render]);
-        l.initializer
-            .push(self.svelte_meta(call, start, "key", None));
+        let statement = self.svelte_meta(call, start, "key", None);
+        l.initializer.push(if suspension.is_async() {
+            self.suspended(node, &suspension, awaited, "$$key", vec![statement])
+        } else {
+            statement
+        });
         Ok(())
     }
 }

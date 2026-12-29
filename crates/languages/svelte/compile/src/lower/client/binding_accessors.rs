@@ -71,7 +71,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             "validate_binding",
             [
                 b.string(attribute.span.text(self.source_text)),
-                b.array([]),
+                self.waits.array(b, &self.suspension(expression).blockers),
                 b.thunk(object),
                 b.thunk(property),
                 b.number(f64::from(line)),

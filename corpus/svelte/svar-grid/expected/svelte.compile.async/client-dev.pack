@@ -1,0 +1,371 @@
+# rsvelte pack 1
+=== 4511 svelte/demos/cases/EventHandling.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+EventHandling[$.FILENAME] = 'svelte/demos/cases/EventHandling.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Field, Switch, Button } from "@svar-ui/svelte-core";
+import { EventResolver } from "@svar-ui/lib-state";
+import { RestDataProvider } from "@svar-ui/grid-data-provider";
+import { getContext } from "svelte";
+import { getBackend } from "../data";
+import { Grid } from "../../src";
+
+var root = $.add_locations($.from_html(`<div style="padding: 20px;"><div><!> <!> <!> <hr/> <!></div></div>`), EventHandling[$.FILENAME], [[67, 0, [[68, 1, [[74, 2]]]]]]);
+
+export default function EventHandling($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, EventHandling);
+
+	const { columns } = getBackend();
+	const helpers = getContext("wx-helpers");
+	let blockSelect = $.tag($.state(false), 'blockSelect');
+	let kapi;
+	let data = $.tag($.state($.proxy([])), 'data');
+	const provider = new RestDataProvider("https://grid-backend.svar.dev/films", (o) => o);
+
+	provider.getData().then((v) => $.set(data, v, true));
+
+	async function addRow() {
+		const ev = (await $.track_reactivity_loss(kapi.exec("add-row", {
+			row: {},
+			done: (ev) => {
+				helpers.showNotice({ text: "row added, id:" + ev.row.id });
+			}
+		})))();
+
+		helpers.showNotice({ text: "[add] finish, server:" + ev.response.id });
+	}
+
+	async function deleteRow() {
+		(await $.track_reactivity_loss(kapi.exec("delete-row", {
+			id: kapi.getState().selectedRows[0],
+			done: () => {
+				helpers.showNotice({ text: "[delete] store" });
+			}
+		})))();
+
+		helpers.showNotice({ text: "[delete] finish" });
+	}
+
+	function init(api) {
+		// add a catch for the event fulfillment
+		api.setNext(new EventResolver("done")).setNext(provider);
+
+		//selection handlers
+		api.on("select-row", log("[select] on"));
+
+		api.intercept("select-row", () => {
+			if ($.get(blockSelect)) return false; else log("[select] intercept")();
+		});
+
+		api.on("add-row", log("[add] on"));
+		api.intercept("add-row", log("[add] intercept"));
+		api.on("delete-row", log("[delete] on"));
+		api.intercept("delete-row", log("[delete] intercept"));
+		kapi = api;
+	}
+
+	function log(text) {
+		return () => helpers.showNotice({ text });
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Field(node, {
+			label: 'Prevent selection after adding',
+			children: $.wrap_snippet(EventHandling, ($$anchor, $$slotProps) => {
+				$.add_svelte_meta(
+					() => Switch($$anchor, {
+						get value() {
+							return $.get(blockSelect);
+						},
+
+						set value($$value) {
+							$.set(blockSelect, $$value, true);
+						}
+					}),
+					'component',
+					EventHandling,
+					70,
+					3,
+					{ componentTag: 'Switch' }
+				);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		EventHandling,
+		69,
+		2,
+		{ componentTag: 'Field' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			onclick: addRow,
+			type: 'primary',
+			children: $.wrap_snippet(EventHandling, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Add row');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		EventHandling,
+		72,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_2, {
+			onclick: deleteRow,
+			children: $.wrap_snippet(EventHandling, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Delete row');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		EventHandling,
+		73,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_3 = $.sibling(node_2, 4);
+
+	{
+		let $0 = $.derived(() => log("[select] handler"));
+		let $1 = $.derived(() => log("[add] handler"));
+		let $2 = $.derived(() => log("[delete] handler"));
+
+		$.add_svelte_meta(
+			() => Grid(node_3, {
+				init,
+				get data() {
+					return $.get(data);
+				},
+
+				get columns() {
+					return columns;
+				},
+
+				get onselectrow() {
+					return $.get($0);
+				},
+
+				get onaddrow() {
+					return $.get($1);
+				},
+
+				get ondeleterow() {
+					return $.get($2);
+				}
+			}),
+			'component',
+			EventHandling,
+			76,
+			2,
+			{ componentTag: 'Grid' }
+		);
+	}
+
+	$.reset(div_1);
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 226 svelte/demos/cases/FilterQuery.svelte	css
+
+	.hint.svelte-o01vfb {
+		margin: 12px 0 8px 0;
+		font-size: 14px;
+	}
+	.examples.svelte-o01vfb {
+		margin: 0;
+		padding-left: 20px;
+		font-size: 13px;
+	}
+	.examples.svelte-o01vfb li:where(.svelte-o01vfb) {
+		margin: 4px 0;
+	}
+
+=== 4383 svelte/demos/cases/FilterQuery.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+FilterQuery_1[$.FILENAME] = 'svelte/demos/cases/FilterQuery.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext } from "svelte";
+import { FilterQuery, createFilter, getQueryString, getOptionsMap } from "@svar-ui/svelte-filter";
+import { Grid } from "../../src";
+import { getData } from "../data";
+
+var root = $.add_locations($.from_html(`<div style="padding: 20px; max-width:1330px;"><h4>Filter grid data with FilterQuery in AI-powered mode</h4> <!> <p class="hint svelte-o01vfb">Type filter conditions using query syntax or natural language. Examples:</p> <ul class="examples svelte-o01vfb"><li class="svelte-o01vfb">Stars: &gt;500 and City: Eulaliabury</li> <li class="svelte-o01vfb">StartDate: &gt;= 2026-03-01</li> <li class="svelte-o01vfb">FirstName: Erick, Hubert</li> <li class="svelte-o01vfb">Started in winter</li> <li class="svelte-o01vfb">Live in Europe</li></ul> <div style="height: 600px;"><!></div></div>`), FilterQuery_1[$.FILENAME], [
+	[
+		97,
+		0,
+		[
+			[98, 1],
+			[106, 1],
+			[109, 1, [[110, 2], [111, 2], [112, 2], [113, 2], [114, 2]]],
+			[116, 1]
+		]
+	]
+]);
+
+export default function FilterQuery_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, FilterQuery_1);
+
+	const helpers = getContext("wx-helpers");
+	const { allData, allColumns, countries } = getData();
+	let textValue = $.tag($.state("Country: Brasil and Email: contains yahoo"), 'textValue');
+	let api = $.tag($.state(void 0), 'api');
+	let filter = $.tag($.state(void 0), 'filter');
+
+	$.user_effect(() => {
+		if ($.get(api) && $.strict_equals($.get(filter), undefined, false)) $.get(api).exec("filter-rows", { filter: $.get(filter) });
+	});
+
+	let options = getOptionsMap(allData);
+
+	function numberToCountry(n) {
+		return countries.find((c) => $.equals(c.id, n)).label;
+	}
+
+	let fields = [
+		{
+			id: "country",
+			label: "Country",
+			type: "tuple",
+			format: numberToCountry
+		},
+		{ id: "city", label: "City", type: "text" },
+		{ id: "firstName", label: "First Name", type: "text" },
+		{ id: "lastName", label: "Last Name", type: "text" },
+		{ id: "email", label: "Email", type: "text" },
+		{ id: "companyName", label: "Company", type: "text" },
+		{ id: "stars", label: "Stars", type: "number" },
+		{ id: "date", label: "Start Date", type: "date" }
+	];
+
+	async function handleFilter({ value, error, text, startProgress, endProgress }) {
+		if (text) {
+			error = null;
+
+			try {
+				startProgress();
+				value = (await $.track_reactivity_loss(text2filter(text, fields)))();
+				$.set(textValue, value ? getQueryString(value).query : "", true);
+			} catch(e) {
+				error = e;
+			} finally {
+				endProgress();
+			}
+		}
+
+		if (error) {
+			helpers.showNotice({ text: error.message, type: "danger" });
+
+			if ($.strict_equals(error.code, "NO_DATA", false)) return;
+		}
+
+		$.set(filter, createFilter(value, {}, fields), true);
+	}
+
+	const url = "https://master--svar-filter-natural-text--dev.webix.io/text-to-json";
+
+	async function text2filter(text, fields) {
+		const response = (await $.track_reactivity_loss(fetch(url, { method: "POST", body: JSON.stringify({ text, fields }) })))();
+		const json = (await $.track_reactivity_loss(response.json()))();
+
+		if (!response.ok) {
+			helpers.showNotice({ text: json.error || "Request failed", type: "danger" });
+
+			return null;
+		}
+
+		return json;
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.sibling($.child(div), 2);
+
+	$.add_svelte_meta(
+		() => FilterQuery(node, {
+			get value() {
+				return $.get(textValue);
+			},
+			placeholder: 'E.g. Stars: >3000',
+			get fields() {
+				return fields;
+			},
+
+			get options() {
+				return options;
+			},
+			onchange: handleFilter
+		}),
+		'component',
+		FilterQuery_1,
+		99,
+		1,
+		{ componentTag: 'FilterQuery' }
+	);
+
+	var div_1 = $.sibling(node, 6);
+	var node_1 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => $.bind_this(
+			Grid(node_1, {
+				get data() {
+					return allData;
+				},
+
+				get columns() {
+					return allColumns;
+				}
+			}),
+			($$value) => $.set(api, $$value, true),
+			() => $.get(api)
+		),
+		'component',
+		FilterQuery_1,
+		117,
+		2,
+		{ componentTag: 'Grid' }
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}

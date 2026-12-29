@@ -6,6 +6,7 @@ use crate::input::Target;
 use crate::lower::attributes::style_directives_object;
 use crate::lower::builder::Runtime;
 use crate::lower::server::ServerCompilationContext;
+use crate::lower::server::promises::Promises;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
     /// Upstream `build_attr_style`: `$.attr_style(value, { name: value })`, the important ones in a
@@ -14,6 +15,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         &self,
         directives: &[&Attribute],
         value: Expression<'o>,
+        promises: &mut Promises<'o>,
     ) -> Expression<'o> {
         let b = self.b;
         if directives.is_empty() {
@@ -21,7 +23,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         }
         let directives =
             style_directives_object(b, self.source_text, directives, Target::Server, |d| {
-                self.style_value(d)
+                self.style_value(d, promises)
             });
         b.runtime("attr_style", [value, directives])
     }
@@ -30,27 +32,28 @@ impl<'o> ServerCompilationContext<'_, 'o> {
     pub(in crate::lower::server) fn spread_styles(
         &self,
         directives: &[&Attribute],
+        promises: &mut Promises<'o>,
     ) -> Option<Expression<'o>> {
         (!directives.is_empty()).then(|| {
             self.b.object(directives.iter().map(|d| {
                 self.b
-                    .init(d.name.text(self.source_text), self.style_value(d))
+                    .init(d.name.text(self.source_text), self.style_value(d, promises))
             }))
         })
     }
 
     /// A directive's value, its text trimmed; `style:color` reads `color` as any read does.
-    fn style_value(&self, d: &Attribute) -> Expression<'o> {
+    fn style_value(&self, d: &Attribute, promises: &mut Promises<'o>) -> Expression<'o> {
         let b = self.b;
         let AttributeValue::Style { value, .. } = &d.value else {
             unreachable!("style directives")
         };
         match value.as_ref() {
             &(StyleValue::Shorthand(expression) | StyleValue::Expression { expression, .. }) => {
-                self.expression(expression)
+                self.promised(expression, promises)
             }
             StyleValue::Static(v) => b.string(&attribute_text(v, true)),
-            StyleValue::Interpolated(parts) => self.interpolated(parts, true),
+            StyleValue::Interpolated(parts) => self.interpolated(parts, true, promises),
             StyleValue::Empty => {
                 unreachable!(
                     "the unsupported syntax check refuses a `style:` directive without a value"

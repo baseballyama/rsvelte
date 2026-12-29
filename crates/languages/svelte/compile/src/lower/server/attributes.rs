@@ -14,6 +14,7 @@ use rsvelte_svelte_syntax::syntax_tree::{decode_attribute, escape_markup};
 use rsvelte_typescript_tree::JavaScriptString;
 
 use super::ServerCompilationContext;
+use super::promises::Promises;
 use crate::lower::attributes::{lowercase, needs_clsx};
 use crate::lower::builder::Runtime;
 
@@ -34,37 +35,28 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 
     /// Upstream `build_attribute_value` (server), with text as written: an element's caller
     /// escapes it, a component's does not. A `class` written as one unquoted expression goes
-    /// through `$.clsx` when upstream's `needs_clsx`.
-    pub(super) fn attribute_value(&self, a: &Attribute, trim: bool, class: bool) -> Expression<'o> {
+    /// through `$.clsx` when upstream's `needs_clsx`. What awaits is one of `promises`.
+    pub(super) fn attribute_value(
+        &self,
+        a: &Attribute,
+        trim: bool,
+        class: bool,
+        promises: &mut Promises<'o>,
+    ) -> Expression<'o> {
         let b = self.b;
+        let mut single = |expression, class: bool| {
+            let mut value = self.expression(expression);
+            let source = self.javascript.get_expression(expression);
+            if class && needs_clsx(source.get_inner_expression()) {
+                value = b.runtime("clsx", [value]);
+            }
+            self.promise(value, &self.suspension(expression), promises)
+        };
         let parts = match &a.value {
             &AttributeValue::Expression { expression, quoted } => {
-                let v = self.expression(expression);
-                return if class
-                    && !quoted
-                    && needs_clsx(
-                        self.javascript
-                            .get_expression(expression)
-                            .get_inner_expression(),
-                    ) {
-                    b.runtime("clsx", [v])
-                } else {
-                    v
-                };
+                return single(expression, class && !quoted);
             }
-            &AttributeValue::Shorthand(expression) => {
-                let v = self.expression(expression);
-                return if class
-                    && needs_clsx(
-                        self.javascript
-                            .get_expression(expression)
-                            .get_inner_expression(),
-                    ) {
-                    b.runtime("clsx", [v])
-                } else {
-                    v
-                };
-            }
+            &AttributeValue::Shorthand(expression) => return single(expression, class),
             AttributeValue::Interpolated(parts) => parts,
             AttributeValue::Boolean => return b.boolean(true),
             AttributeValue::Static(v) => return b.string(&attribute_text(v, trim)),
@@ -72,12 +64,17 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 unreachable!("directives are handled by the caller")
             }
         };
-        self.interpolated(parts, trim)
+        self.interpolated(parts, trim, promises)
     }
 
     /// Upstream `build_attribute_value` for text with `{expression}`s: one template literal.
-    pub(super) fn interpolated(&self, parts: &[Part], trim: bool) -> Expression<'o> {
-        self.interpolated_after("", parts, trim)
+    pub(super) fn interpolated(
+        &self,
+        parts: &[Part],
+        trim: bool,
+        promises: &mut Promises<'o>,
+    ) -> Expression<'o> {
+        self.interpolated_after("", parts, trim, promises)
     }
 
     /// [`Self::interpolated`], starting with `prefix`.
@@ -86,6 +83,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         prefix: &str,
         parts: &[Part],
         trim: bool,
+        promises: &mut Promises<'o>,
     ) -> Expression<'o> {
         let b = self.b;
         let mut quasis = vec![JavaScriptString::from(prefix)];
@@ -109,7 +107,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                             .expect("never empty")
                             .push_string(&evaluated.value.to_template_string());
                     } else {
-                        let v = self.expression(*expression);
+                        let v = self.promised(*expression, promises);
                         let v = if evaluated.is_string && evaluated.is_defined {
                             v
                         } else {

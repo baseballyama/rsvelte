@@ -1,12 +1,12 @@
 mod parameters;
 
 use oxc_ast::ast::{Statement, VariableDeclarationKind};
+use oxc_ast_visit::Visit;
 pub(super) use parameters::Hooks;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind, Snippet};
 
-use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
+use super::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, R};
 use crate::lower::builder::Runtime;
-use crate::lower::derived::callback;
 use crate::lower::snippets::{
     Place, is_dynamic_render, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
@@ -68,8 +68,20 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let validate = b.member(b.id("$"), "validate_snippet_args");
             leading.push(b.statement(crate::lower::dev::call(b, validate, [arguments])));
         }
-        leading.extend(parameters.declarations);
-        leading.extend(body?);
+        let mut inner = parameters.declarations;
+        inner.extend(body?);
+        let waited = (self.waits).collect(|reads| {
+            reads.visit_formal_parameters(self.javascript.get_parameters(snippet.parameters));
+        });
+        match self.blockers(&waited) {
+            Some(blockers) => {
+                let render = self.anchor_arrow(inner);
+                let arguments = [b.id("$$anchor"), blockers, b.void0(), render];
+                leading.push(b.statement(b.runtime("async", arguments)));
+                leading.push(b.statement(b.runtime("next", [])));
+            }
+            None => leading.extend(inner),
+        }
         let declarations = leading;
         let parameters = b.formal_parameters(parameters.arguments);
         // `arguments` needs a function, not an arrow.
@@ -94,6 +106,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         &self,
         identifier: CompilerNodeIdentifier,
         node: &NodeVar,
+        standalone: bool,
         frag: &mut Frag<'o>,
         lists: &mut Lists<'o>,
     ) {
@@ -105,22 +118,21 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         frag.tpl.push_comment();
         let (call, optional) = render_call(self.javascript.get_expression(expression));
         // Upstream memoizes an argument that calls a function, so each read does not call it.
-        let mut statements = Vec::new();
+        let mut memo = Memo::derived();
         let metadata = self.an.render_arguments(expression);
         let mut arguments = Vec::with_capacity(call.arguments.len());
         for (index, argument) in render_arguments(call).enumerate() {
             let value = self.rewrite(argument);
-            let value = if metadata[index].has_call {
-                let name = format!("${}", statements.len());
-                let value = callback(b, self.res, Some(argument), value);
-                statements.push(b.let_(&name, Some(b.runtime("derived", [value]))));
-                b.runtime("get", [b.id(&name)])
-            } else {
-                value
-            };
+            let value = self.memoize_argument(&mut memo, argument, metadata[index], value);
             arguments.push(b.thunk(value));
         }
-        let callee = self.rewrite(call.callee.get_inner_expression());
+        let source = call.callee.get_inner_expression();
+        let mut callee = self.rewrite(source);
+        // Upstream leaves this `await` in the snippet's getter, which does not parse.
+        let suspension = self.waits.of_expression(source);
+        if suspension.awaits {
+            callee = self.memoize_built(&mut memo, &suspension, callee);
+        }
         let anchor = node.id(b);
         let call = if is_dynamic_render(self.res, call) {
             let callee = if optional {
@@ -151,9 +163,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         );
         let name = &self.source_text[callee_span.start as usize..callee_span.end as usize];
         let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
-        statements.push(self.svelte_meta(call, start, "render", Some(("snippetName", name))));
-        lists
-            .initializer
-            .push(super::single_or_block(b, statements));
+        let render = self.svelte_meta(call, start, "render", Some(("snippetName", name)));
+        let suspends = memo.suspends();
+        let statements = self.memoized(memo, node, node.name(), vec![render], 0, standalone);
+        // One that waits is followed by `$.next()`, which needs no block.
+        if suspends {
+            lists.initializer.extend(statements);
+        } else {
+            lists
+                .initializer
+                .push(super::single_or_block(b, statements));
+        }
     }
 }

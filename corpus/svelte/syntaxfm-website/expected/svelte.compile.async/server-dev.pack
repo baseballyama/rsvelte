@@ -1,0 +1,1129 @@
+# rsvelte pack 1
+=== 2062 src/lib/FormWithLoader.svelte	js
+import 'svelte/internal/flags/async';
+
+FormWithLoader[$.FILENAME] = 'src/lib/FormWithLoader.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { applyAction, enhance } from '$app/forms';
+import { invalidateAll } from '$app/navigation';
+import { loading } from '$state/loading';
+import toast from 'svelte-french-toast';
+
+function FormWithLoader($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let formLoading = false;
+
+			let {
+				global = true,
+				confirm = '',
+				children,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const form_action = (opts, callback) => {
+				return function form_enhance({ cancel }) {
+					if (global) {
+						loading.setLoading(true);
+					}
+
+					if (confirm) {
+						if (!window.confirm(confirm)) {
+							return cancel();
+						}
+					}
+
+					formLoading = true;
+
+					return async ({ result }) => {
+						if (result.type === 'success') {
+							toast.success('Siiiiick ' + result.data.message + ' was a success');
+						} else if (result.type === 'error') {
+							console.log(result);
+							toast.error(`Major bummer: ${result.error.message}`);
+						} else {
+							toast.error(`Something went wrong. Check the console`);
+							console.log(result);
+						}
+
+						await invalidateAll();
+						await applyAction(result);
+						formLoading = false;
+
+						if (global) {
+							loading.setLoading(false);
+						}
+
+						if (callback && 'data' in result && result?.data) callback(result.data);
+					};
+				};
+			};
+
+			$$renderer.push(`<form${$.attributes({ ...rest })}>`);
+			$.push_element($$renderer, 'form', 57, 0);
+			$.validate_snippet(children, true)?.($$renderer, { loading: formLoading });
+			$$renderer.push(`<!----></form>`);
+			$.pop_element();
+			$.bind_props($$props, { form_action });
+		},
+		FormWithLoader
+	);
+}
+
+FormWithLoader.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default FormWithLoader;
+=== 311 src/lib/FormWithLoader.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 57,
+			"column": 16,
+			"character": 1570
+		},
+		"end": {
+			"line": 57,
+			"column": 43,
+			"character": 1597
+		}
+	}
+]
+
+=== 96 src/lib/share/HairButton.svelte	css
+
+	button.svelte-a8z3u7 {
+		--button-bg: transparent;
+		--button-fg: var(--fg);
+		padding: 0;
+	}
+
+=== 1637 src/lib/share/HairButton.svelte	js
+import 'svelte/internal/flags/async';
+
+HairButton[$.FILENAME] = 'src/lib/share/HairButton.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { episode_share_status } from '$/state/player';
+import Icon from '../Icon.svelte';
+
+function HairButton($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+
+			// Why is this file called HairButton? https://github.com/syntaxfm/website/issues/1563
+			let { show } = $$props;
+
+			async function share() {
+				const is_possibly_mobile = (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i).test(navigator.userAgent);
+
+				if (is_possibly_mobile && navigator?.share) {
+					try {
+						await navigator.share({
+							url: `https://syntax.fm/show/${show.number}`,
+							text: 'Syntax podcast ' + show.title,
+							title: show.title
+						});
+					} catch(err) {
+						// This is here because navigator throws AbortError if the user cancels the share
+						return;
+					}
+				} else {
+					$.store_set(episode_share_status, true);
+				}
+			}
+
+			$$renderer.push(`<button class="share svelte-a8z3u7" title="Share this episode" aria-label="Share this episode">`);
+			$.push_element($$renderer, 'button', 33, 0);
+			Icon($$renderer, { name: 'share' });
+			$$renderer.push(`<!----></button>`);
+			$.pop_element();
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		HairButton
+	);
+}
+
+HairButton.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default HairButton;
+=== 1789 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	css
+
+	article.svelte-d0uf09 {
+		border: 10px solid var(--yellow);
+		border-radius: 35px;
+		container: show-card / inline-size;
+		display: grid;
+		padding: 20px;
+		background-image: var(--bg-grit-dark),
+			radial-gradient(farthest-side circle at 50% 0%, #3a006b66 4% 4%, #000 100%);
+		background-color: black;
+		color: var(--fg);
+		position: relative;
+		align-items: start;
+		height: 100%;
+
+		.details:where(.svelte-d0uf09) {
+			gap: 0.5rem;
+			display: grid;
+			grid-template-rows: auto 1fr auto;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+		}
+	}
+
+	h1.svelte-d0uf09 {
+		margin: 0;
+		line-height: 1;
+		font-size: 50px;
+		width: 100%;
+		font-variation-settings: var(--fw-700-italic);
+		transform: rotate(-1deg);
+		text-align: center;
+
+		/* black text outline in case white h1 text goes over yellow show number */
+		text-shadow:
+			2px 0 0 black,
+			0 2px 0 black,
+			-2px 0 0 black,
+			0 -2px 0 black;
+	}
+
+	.date.svelte-d0uf09 {
+		font-size: var(--font-size-md);
+		margin: 0;
+	}
+
+	.sentry.svelte-d0uf09 {
+		font-size: var(--font-size-sm);
+		width: 100%;
+	}
+
+	.show-number.svelte-d0uf09 {
+		position: absolute;
+		right: 0;
+		top: 0;
+		transform: translate(6.9%, -22%);
+		font-size: 20cqw;
+		color: var(--yellow);
+		line-height: 1;
+		z-index: -1;
+	}
+
+	@container show-card (width > 600px) {
+		.show-number.svelte-d0uf09 {
+			--max-font-size: 20cqw;
+		}
+	}
+
+	.brand-footer.svelte-d0uf09 {
+		display: grid;
+		grid-template-columns: auto auto;
+		gap: 5rem;
+		justify-content: center;
+		align-items: center;
+		margin-bottom: 4rem;
+	}
+	.logos.svelte-d0uf09 {
+		bottom: 10px;
+		right: 10px;
+		gap: 10px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		width: 100px;
+		svg:where(.svelte-d0uf09) {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+	}
+
+=== 11646 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	js
+import 'svelte/internal/flags/async';
+
+ShowOg[$.FILENAME] = 'src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte';
+
+import * as $ from 'svelte/internal/server';
+import FacePile from '$/lib/FacePile.svelte';
+import { format_show_type } from '$utilities/format_show_type';
+import { format } from 'date-fns';
+import { tick } from 'svelte';
+
+function ShowOg($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { show, show_date = show.date ? new Date(show.date) : null } = $$props;
+
+			let hosts = (show.hosts?.length > 0
+				? show.hosts
+				: [
+					{ name: 'Wes Bos', username: 'wesbos' },
+					{ name: 'Scott Tolinski', username: 'stolinski' }
+				]).map((host) => ({ name: host.name || '', github: host.username || '' }));
+
+			let allFaces = [
+				...hosts,
+				...(show.guests || []).map((guest) => ({ name: guest.Guest.name, github: guest.Guest.github || '' }))
+			];
+
+			function fitText(node) {
+				node.classList.remove('finish-sizing-text');
+
+				// Find out how many lines this text needs to be.
+				let lineLimit = 1;
+
+				const text = node.innerText;
+
+				if (text.length > 20 && text.length < 50) {
+					lineLimit = 2;
+				} else if (text.length >= 50 && text.length < 80) {
+					lineLimit = 3;
+				} else if (text.length >= 80) {
+					lineLimit = 3;
+				}
+
+				let fontSize = 0.5;
+				let increment = 0.1;
+
+				node.style.fontSize = `${fontSize}cqw`;
+
+				function sizeText() {
+					// We use tick here instead of await wait(), same technique, no async required since the action was complaining about returning a promise
+					tick();
+
+					node.style.fontSize = `${fontSize}cqw`;
+
+					const lineHeight = parseInt(getComputedStyle(node).lineHeight, 10);
+					const height = node.offsetHeight;
+					const width = node.offsetWidth;
+					const lines = height / lineHeight;
+
+					// Handle overflow for single word titles "Syntax"
+					const overflowing = width > window.innerWidth;
+
+					if (overflowing) {
+						fontSize = Math.min(fontSize - increment * 30, 12);
+						node.style.fontSize = `${fontSize}cqw`;
+						node.classList.add('finish-sizing-text');
+
+						return;
+					} else if (lines <= lineLimit + 1) {
+						// Keep incrementing until we get to the right number of lines.
+						fontSize += increment;
+
+						// console.log('incrementing', fontSize);
+						sizeText();
+					} else if (lines >= lineLimit + 1) {
+						// We overshot it, back off by 1 increment.
+						fontSize -= increment;
+
+						node.style.fontSize = `${fontSize}cqw`;
+
+						// console.log('backing off', fontSize);
+						// Add a class so Puppeteer can tell when the text is sized.
+						node.classList.add('finish-sizing-text');
+
+						// node.insertAdjacentHTML('beforebegin', `<small>${fontSize - increment}</small>`);
+					}
+				}
+
+				return sizeText();
+			}
+
+			$$renderer.push(`<article${$.attr_style(`--title-length: ${$.stringify(show.title.length)}`)} class="svelte-d0uf09">`);
+			$.push_element($$renderer, 'article', 85, 0);
+
+			if (show.number) {
+				$$renderer.push(`<!--[0--><span class="grit show-number fst-900 svelte-d0uf09">`);
+				$.push_element($$renderer, 'span', 87, 2);
+				$$renderer.push(`${$.escape(show.number)}</span>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <div class="details svelte-d0uf09">`);
+			$.push_element($$renderer, 'div', 90, 1);
+			$$renderer.push(`<header>`);
+			$.push_element($$renderer, 'header', 91, 2);
+
+			if (show_date) {
+				$$renderer.push(`<!--[0--><p class="date svelte-d0uf09">`);
+				$.push_element($$renderer, 'p', 93, 4);
+				$$renderer.push(`${$.escape(format_show_type(show.date))} <span aria-hidden="true">`);
+				$.push_element($$renderer, 'span', 95, 5);
+				$$renderer.push(`×</span>`);
+				$.pop_element();
+				$$renderer.push(` <time${$.attr('datetime', show_date.toISOString())}>`);
+				$.push_element($$renderer, 'time', 96, 5);
+				$$renderer.push(`${$.escape(format(show_date, 'MMMM do, yyyy'))}</time>`);
+				$.pop_element();
+				$$renderer.push(`</p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></header>`);
+			$.pop_element();
+			$$renderer.push(` <h1${$.attr_class('show-title svelte-d0uf09', void 0, { 'center': show.isPage })}>`);
+			$.push_element($$renderer, 'h1', 103, 2);
+			$$renderer.push(`${$.escape(show.title)}</h1>`);
+			$.pop_element();
+			$$renderer.push(` <div class="brand-footer svelte-d0uf09">`);
+			$.push_element($$renderer, 'div', 107, 2);
+			FacePile($$renderer, { size: '120px', faces: allFaces });
+			$$renderer.push(`<!----> <div class="grit logos svelte-d0uf09">`);
+			$.push_element($$renderer, 'div', 112, 3);
+			$$renderer.push(`<svg height="100px" viewBox="0 0 1371 1212" fill="none" xmlns="http://www.w3.org/2000/svg" class="svelte-d0uf09">`);
+			$.push_element($$renderer, 'svg', 113, 4);
+			$$renderer.push(`<title>`);
+			$.push_element($$renderer, 'title', 114, 5);
+			$$renderer.push(`Syntax</title>`);
+			$.pop_element();
+			$$renderer.push(`<path d="M255.125 590.149C293.973 588.793 328.25 580.303 357.957 564.68C387.663 549.056 410.404 527.329 426.179 499.497C441.953 471.665 449.219 439.944 447.975 404.333C446.675 367.104 436.983 337.055 418.897 314.187C400.812 291.319 379.282 274.244 354.308 262.961C329.334 251.679 298.565 240.733 262 230.125C226.514 219.48 201.053 209.7 185.615 200.785C170.178 191.87 162.167 179.05 161.583 162.324C161.074 147.756 166.619 136.352 178.216 128.114C189.813 119.876 205.593 115.409 225.557 114.711C274.117 113.016 316.128 132.617 351.59 173.516L418.564 95.8166C389.992 66.5623 359.962 45.8673 328.476 33.7315C296.99 21.5958 263.172 16.1591 227.021 17.4215C170.368 19.3999 124.856 34.8997 90.4849 63.9211C56.1142 92.9425 39.7956 132.273 41.529 181.912C42.6784 214.825 51.4441 241.53 67.8261 262.026C84.2081 282.523 103.788 297.91 126.566 308.189C149.344 318.468 177.917 328.41 212.286 338.014C239.566 345.705 260.872 352.524 276.206 358.471C291.54 364.418 303.962 372.087 313.474 381.479C322.986 390.871 328.005 403.12 328.533 418.228C329.211 437.652 322.608 453.549 308.725 465.919C294.841 478.288 275.759 484.897 251.479 485.745C223.961 486.706 197.905 479.242 173.311 463.354C148.716 447.467 126.672 423.386 107.178 391.114L22.1153 461.341C49.0383 505.239 82.5988 538.101 122.797 559.926C162.995 581.752 207.104 591.826 255.125 590.149ZM482.056 719.98C528.998 718.34 566.24 713.528 593.782 705.544C621.324 697.559 643.794 683.539 661.191 663.484C678.588 643.429 693.911 614.262 707.16 575.984L852.655 147.915L725.589 152.352L651.48 443.415L645.815 443.613L552.391 158.4L426.135 162.809L591.584 561.383C584.69 580.531 572.668 595.942 555.518 607.615C538.369 619.289 512.798 625.719 478.806 626.906L482.056 719.98ZM1015.6 557.11L1007.04 311.881C1006.19 287.601 1013.33 267.769 1028.46 252.385C1043.59 237 1063.56 228.875 1088.38 228.008C1110.51 227.236 1127.98 232.703 1140.82 244.409C1153.65 256.116 1160.49 274.109 1161.34 298.39L1170.19 551.712L1288.35 547.586L1278.77 273.22C1277.22 228.977 1262.89 193.688 1235.77 167.354C1208.65 141.02 1173.51 128.607 1130.34 130.114C1101.75 131.113 1076.85 137.52 1055.66 149.334C1034.46 161.149 1017.7 176.185 1005.37 194.443L1001.32 194.584L999.514 142.786L882.16 146.884L896.631 561.265L1015.6 557.11ZM302.156 1194.4L298.934 1102.13L249.564 1103.86C236.615 1104.31 227.194 1101.4 221.303 1095.12C215.412 1088.84 212.202 1078.15 211.674 1063.04L204.581 859.9L290.37 856.904L287.685 780.017L201.896 783.013L196.865 638.951L78.7017 643.077L83.7324 787.139L26.2695 789.146L28.9545 866.033L86.4174 864.026L94.5288 1096.31C95.697 1129.76 105.099 1155.36 122.736 1173.11C140.373 1190.86 164.838 1199.19 196.133 1198.1L302.156 1194.4ZM473.605 1197.32C495.727 1196.55 518.763 1191.02 542.714 1180.73C566.664 1170.44 587.501 1156.07 605.224 1137.63L606.835 1183.76L711.24 1180.11L701.376 897.653C699.737 850.712 681.516 816.234 646.714 794.22C611.911 772.206 566.993 762.16 511.958 764.082C469.872 765.552 434.646 773.94 406.279 789.246C377.912 804.552 354.218 826.043 335.196 853.718L409.986 907.019C423.914 888.165 438.964 874.404 455.138 865.736C471.312 857.068 491.539 852.31 515.819 851.462C543.337 850.501 563.456 854.255 576.177 862.725C588.897 871.194 595.886 885.671 597.141 906.155C585.384 909.807 576.556 912.276 570.659 913.563C523.611 927.631 489.409 938.279 468.053 945.507C446.697 952.735 426.997 960.986 408.954 970.26C358.06 997.967 333.49 1036.91 335.242 1087.09C336.486 1122.7 349.606 1150.33 374.602 1169.99C399.598 1189.64 432.599 1198.76 473.605 1197.32ZM502.898 1107.98C490.488 1108.41 480.119 1105.39 471.79 1098.93C463.461 1092.47 459.08 1083.04 458.647 1070.63C457.969 1051.2 469.572 1035.4 493.456 1023.22C504.059 1017.45 519.369 1011.11 539.385 1004.2C559.402 997.284 579.558 990.503 599.854 983.852L602.398 1056.69C589.455 1072.81 574.358 1085.22 557.105 1093.93C539.852 1102.63 521.783 1107.32 502.898 1107.98ZM882.378 1174.14L960.267 1037.71L1047.48 1168.37L1191.55 1163.34L1039.38 959.589L1177.07 748.959L1033.01 753.99L955.011 887.176L867.908 759.755L723.846 764.786L874.277 965.355L738.316 1179.17L882.378 1174.14Z" fill="var(--primary, #fabf46)">`);
+			$.push_element($$renderer, 'path', 115, 5);
+			$$renderer.push(`</path>`);
+			$.pop_element();
+			$$renderer.push(`<path d="M1366.31 1031.2L1370.78 1159.08L1227.52 1164.08L1223.06 1036.21L1366.31 1031.2Z" fill="var(--primary, #fabf46)">`);
+			$.push_element($$renderer, 'path', 119, 5);
+			$$renderer.push(`</path>`);
+			$.pop_element();
+			$$renderer.push(`</svg>`);
+			$.pop_element();
+			$$renderer.push(` <svg class="sentry svelte-d0uf09" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44">`);
+			$.push_element($$renderer, 'svg', 125, 4);
+			$$renderer.push(`<path d="M29,2.26a4.67,4.67,0,0,0-8,0L14.42,13.53A32.21,32.21,0,0,1,32.17,40.19H27.55A27.68,27.68,0,0,0,12.09,17.47L6,28a15.92,15.92,0,0,1,9.23,12.17H4.62A.76.76,0,0,1,4,39.06l2.94-5a10.74,10.74,0,0,0-3.36-1.9l-2.91,5a4.54,4.54,0,0,0,1.69,6.24A4.66,4.66,0,0,0,4.62,44H19.15a19.4,19.4,0,0,0-8-17.31l2.31-4A23.87,23.87,0,0,1,23.76,44H36.07a35.88,35.88,0,0,0-16.41-31.8l4.67-8a.77.77,0,0,1,1.05-.27c.53.29,20.29,34.77,20.66,35.17a.76.76,0,0,1-.68,1.13H40.6q.09,1.91,0,3.81h4.78A4.59,4.59,0,0,0,50,39.43a4.49,4.49,0,0,0-.62-2.28Z M124.32,28.28,109.56,9.22h-3.68V34.77h3.73V15.19l15.18,19.58h3.26V9.22h-3.73ZM87.15,23.54h13.23V20.22H87.14V12.53h14.93V9.21H83.34V34.77h18.92V31.45H87.14ZM71.59,20.3h0C66.44,19.06,65,18.08,65,15.7c0-2.14,1.89-3.59,4.71-3.59a12.06,12.06,0,0,1,7.07,2.55l2-2.83a14.1,14.1,0,0,0-9-3c-5.06,0-8.59,3-8.59,7.27,0,4.6,3,6.19,8.46,7.52C74.51,24.74,76,25.78,76,28.11s-2,3.77-5.09,3.77a12.34,12.34,0,0,1-8.3-3.26l-2.25,2.69a15.94,15.94,0,0,0,10.42,3.85c5.48,0,9-2.95,9-7.51C79.75,23.79,77.47,21.72,71.59,20.3ZM195.7,9.22l-7.69,12-7.64-12h-4.46L186,24.67V34.78h3.84V24.55L200,9.22Zm-64.63,3.46h8.37v22.1h3.84V12.68h8.37V9.22H131.08ZM169.41,24.8c3.86-1.07,6-3.77,6-7.63,0-4.91-3.59-8-9.38-8H154.67V34.76h3.8V25.58h6.45l6.48,9.2h4.44l-7-9.82Zm-10.95-2.5V12.6h7.17c3.74,0,5.88,1.77,5.88,4.84s-2.29,4.86-5.84,4.86Z" fill="#ffffff">`);
+			$.push_element($$renderer, 'path', 126, 6);
+			$$renderer.push(`</path>`);
+			$.pop_element();
+			$$renderer.push(`</svg>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</article>`);
+			$.pop_element();
+		},
+		ShowOg
+	);
+}
+
+ShowOg.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ShowOg;
+=== 1752 src/routes/(blank)/og/[show_number_or_title]/ShowOg.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 2,
+			"character": 443
+		},
+		"end": {
+			"line": 16,
+			"column": 6,
+			"character": 447
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 16,
+			"column": 27,
+			"character": 468
+		},
+		"end": {
+			"line": 16,
+			"column": 31,
+			"character": 472
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 27,
+			"column": 6,
+			"character": 702
+		},
+		"end": {
+			"line": 27,
+			"column": 10,
+			"character": 706
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 103,
+			"column": 37,
+			"character": 3080
+		},
+		"end": {
+			"line": 103,
+			"column": 63,
+			"character": 3106
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 103,
+			"column": 6,
+			"character": 3049
+		},
+		"end": {
+			"line": 103,
+			"column": 17,
+			"character": 3060
+		}
+	}
+]
+
+=== 560 src/routes/(site)/+layout.svelte	css
+
+	.theme-wrapper {
+		--bg-root: var(--bg);
+		--fg-root: var(--fg);
+		min-height: 100vh;
+		border-top: var(--border);
+		border-color: var(--primary);
+	}
+
+	.page-layout.svelte-1br2sqw {
+		margin: 0 auto;
+	}
+
+	.skip-to-main-content.svelte-1br2sqw {
+		position: absolute;
+		top: -1000px;
+		left: -1000px;
+		z-index: 1000;
+		background-color: var(--primary);
+		color: var(--bg);
+		padding: 0.5rem;
+		&:focus {
+			top: 0;
+			left: 0;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.page-layout.svelte-1br2sqw {
+			grid-auto-flow: column;
+			grid-template-rows: 1fr;
+		}
+	}
+
+=== 3554 src/routes/(site)/+layout.svelte	js
+import 'svelte/internal/flags/async';
+
+_layout[$.FILENAME] = 'src/routes/(site)/+layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import './style.css';
+import 'media-chrome';
+import 'youtube-video-element';
+import { Toaster } from 'svelte-french-toast';
+import { onNavigate } from '$app/navigation';
+import Player from '$lib/player/Player.svelte';
+import Footer from './Footer.svelte';
+import Header from './Header.svelte';
+import Loading from '$lib/Loading.svelte';
+import { browser } from '$app/environment';
+import SearchBox from '$lib/search/SearchBox.svelte';
+import Meta from '$lib/meta/Meta.svelte';
+import AdminMenu from '$lib/AdminMenu.svelte';
+import ThemeMaker from '../../params/ThemeMaker.svelte';
+import { page } from '$app/stores';
+import PageLoadingIndicator from '$lib/page_loading_indicator.svelte';
+
+function _layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+			let { data, children } = $$props;
+
+			let user = $.derived(() => data.user),
+				user_theme = $.derived(() => data.user_theme),
+				latest = $.derived(() => data.latest);
+
+			onNavigate(async (navigation) => {
+				if (!document.startViewTransition) return;
+
+				return new Promise((oldStateCaptureResolve) => {
+					document.startViewTransition(async () => {
+						oldStateCaptureResolve();
+						await navigation.complete;
+					});
+				});
+			});
+
+			Meta($$renderer, {});
+			$$renderer.push(`<!----> <a href="#main-content" class="skip-to-main-content svelte-1br2sqw">`);
+			$.push_element($$renderer, 'a', 35, 0);
+			$$renderer.push(`Skip to main content</a>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			PageLoadingIndicator($$renderer, {});
+			$$renderer.push(`<!----> <div${$.attr_class('theme-' + user_theme() + ' theme-wrapper', 'svelte-1br2sqw')}>`);
+			$.push_element($$renderer, 'div', 38, 0);
+
+			if ($.store_get($$store_subs ??= {}, '$page', page).url.pathname !== '/') {
+				$$renderer.push('<!--[0-->');
+				Header($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <main id="main-content" class="page-layout layout zone svelte-1br2sqw"${$.attr_style('', { '--bg': 'var(--bg-sheet)', '--fg': 'var(--fg-sheet)' })}>`);
+			$.push_element($$renderer, 'main', 43, 1);
+			$.validate_snippet(children, true)?.($$renderer);
+			$$renderer.push(`<!----></main>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			Footer($$renderer, {});
+			$$renderer.push(`<!----> `);
+			ThemeMaker($$renderer, {});
+			$$renderer.push(`<!----> `);
+
+			if (browser) {
+				$$renderer.push('<!--[0-->');
+				Player($$renderer, { initial_show: latest()[0] });
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+			Toaster($$renderer, {});
+			$$renderer.push(`<!----> `);
+			Loading($$renderer, {});
+			$$renderer.push(`<!----> `);
+
+			if (browser) {
+				$$renderer.push('<!--[0-->');
+				SearchBox($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (user()?.roles?.includes('admin')) {
+				$$renderer.push('<!--[0-->');
+				AdminMenu($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		_layout
+	);
+}
+
+_layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _layout;
+=== 5815 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	css
+
+	@layer theme {
+		header.svelte-tdmbzg {
+			grid-column: content / content;
+			position: relative;
+		}
+
+		h1.svelte-tdmbzg {
+			view-transition-name: var(--transition-name);
+			margin-top: 0;
+			font-size: var(--font-size-xxl);
+			text-shadow:
+				1px 0 0 var(--bg),
+				0 1px 0 var(--bg),
+				-1px 0 0 var(--bg),
+				0 -1px 0 var(--bg);
+		}
+
+		.description.svelte-tdmbzg span:where(.svelte-tdmbzg) {
+			/* helps a11y when light text overlaps show number */
+			background-color: color-mix(in lch, var(--bg), transparent 50%);
+		}
+
+		.show-actions-wrap.svelte-tdmbzg {
+			container: show-actions / inline-size;
+		}
+
+		.show-actions.svelte-tdmbzg {
+			background: var(--bg-root);
+			color: var(--fg-root);
+			/* color: color-mix(as lch, var(--bg-sheet), transparent 50%); */
+			width: 110%;
+			left: -5%;
+			overflow: hidden;
+			@container (min-width: 90vw) {
+				width: 100%;
+				left: 0;
+			}
+
+			position: relative;
+			border-radius: 50px;
+			grid-column: content / content;
+			padding: 2rem;
+			margin-bottom: 2rem;
+			font-variation-settings: var(--fw-700);
+			display: flex;
+			flex-wrap: wrap;
+			place-items: center;
+			gap: 1rem;
+			justify-content: space-between;
+			align-items: center;
+			align-content: center;
+			a:where(.svelte-tdmbzg) {
+				color: var(--fg);
+			}
+			@media (--below-med) {
+				a:where(.svelte-tdmbzg) {
+					width: 100%;
+				}
+			}
+
+			.waves:where(.svelte-tdmbzg) {
+				color: var(--accent);
+				position: absolute;
+				z-index: 0;
+				background: url('$assets/waves.svg');
+				background: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg width='1440px' fill='%23FABF46' height='51px' viewBox='0 0 1440 51' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Ctitle%3Ewaves%3C/title%3E%3Cg id='Page-1' stroke='none' stroke-width='1' fill='%23fill' fill-rule='evenodd'%3E%3Cg id='waves' fill-rule='nonzero'%3E%3Cpath d='M0,39.906568 L6.2,39.906568 C12.3,39.906568 25,39.906568 37,34.3598519 C49.2,28.8131359 62,17.7197039 74,12.1729879 C86.2,6.62627186 98,6.62627186 111,4.77158869 C123.1,2.98623947 135,-0.82712779 148,0.160881 C160,1.07955584 172,6.62627186 185,6.62627186 C196.9,6.62627186 209,1.07955584 222,6.62627186 C233.8,12.1729879 246,28.8131359 258,28.8131359 C270.8,28.8131359 283,12.1729879 295,5.70759702 C307.7,-0.82712779 320,2.98623947 332,8.48095503 C344.6,14.0796715 357,21.3597363 369,25.1211031 C381.5,28.8131359 394,28.8131359 406,25.1211031 C418.5,21.3597363 431,14.0796715 443,13.0916627 C455.4,12.1729879 468,17.7197039 480,23.2664199 C492.3,28.8131359 505,34.3598519 517,38.0518848 C529.2,41.8132516 542,43.5466004 554,37.13321 C566.2,30.7198196 578,15.8130203 591,11.254313 C603.1,6.62627186 615,12.1729879 628,18.6383787 C640,25.1731035 652,32.4531683 665,34.3598519 C676.9,36.2665356 689,32.4531683 702,32.5051688 C713.8,32.4531683 726,36.2665356 738,34.3598519 C750.8,32.4531683 763,25.1731035 775,19.5743871 C787.7,14.0796715 800,10.2663042 812,8.48095503 C824.6,6.62627186 837,6.62627186 849,11.254313 C861.5,15.8130203 874,25.1731035 886,29.7318108 C898.5,34.3598519 911,34.3598519 923,33.4411771 C935.4,32.4531683 948,30.7198196 960,26.9584528 C972.3,23.2664199 985,17.7197039 997,18.6383787 C1009.2,19.6263875 1022,26.9064523 1034,33.4411771 C1046.2,39.906568 1058,45.453284 1071,41.7612511 C1083.1,37.9998843 1095,25.1731035 1108,22.3477451 C1120,19.6263875 1132,26.9064523 1145,27.8944611 C1156.9,28.8131359 1169,23.2664199 1182,24.1850948 C1193.8,25.1731035 1206,32.4531683 1218,38.0518848 C1230.8,43.5466004 1243,47.3599676 1255,44.5346091 C1267.7,41.8132516 1280,32.4531683 1292,26.9584528 C1304.6,21.3597363 1317,19.6263875 1329,14.9463459 C1341.5,10.2663042 1354,2.98623947 1366,1.99823068 C1378.5,1.07955584 1391,6.62627186 1403,14.027671 C1415.4,21.3597363 1428,30.7198196 1434,35.2785268 L1440,39.906568 L1440,51 L1433.8,51 C1427.7,51 1415,51 1403,51 C1390.8,51 1378,51 1366,51 C1353.8,51 1342,51 1329,51 C1316.9,51 1305,51 1292,51 C1280,51 1268,51 1255,51 C1243.1,51 1231,51 1218,51 C1206.2,51 1194,51 1182,51 C1169.2,51 1157,51 1145,51 C1132.3,51 1120,51 1108,51 C1095.4,51 1083,51 1071,51 C1058.5,51 1046,51 1034,51 C1021.5,51 1009,51 997,51 C984.6,51 972,51 960,51 C947.7,51 935,51 923,51 C910.8,51 898,51 886,51 C873.8,51 862,51 849,51 C836.9,51 825,51 812,51 C800,51 788,51 775,51 C763.1,51 751,51 738,51 C726.2,51 714,51 702,51 C689.2,51 677,51 665,51 C652.3,51 640,51 628,51 C615.4,51 603,51 591,51 C578.5,51 566,51 554,51 C541.5,51 529,51 517,51 C504.6,51 492,51 480,51 C467.7,51 455,51 443,51 C430.8,51 418,51 406,51 C393.8,51 382,51 369,51 C356.9,51 345,51 332,51 C320,51 308,51 295,51 C283.1,51 271,51 258,51 C246.2,51 234,51 222,51 C209.2,51 197,51 185,51 C172.3,51 160,51 148,51 C135.4,51 123,51 111,51 C98.5,51 86,51 74,51 C61.5,51 49,51 37,51 C24.6,51 12,51 6,51 L0,51 L0,39.906568 Z' id='Path'%3E%3C/path%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+				height: 20px;
+				width: 100%;
+				left: 0;
+				bottom: 0;
+				background-size: auto 20px;
+				background-repeat: repeat-x;
+				background-position: left 0;
+				animation: ripple 60s linear infinite;
+			}
+		}
+
+		.show-page-date.svelte-tdmbzg {
+			view-transition-name: var(--transition-name);
+		}
+		.topics.svelte-tdmbzg {
+			display: inline-flex;
+			flex-wrap: wrap;
+			gap: 0 1rem;
+		}
+		.show-number.svelte-tdmbzg {
+			position: absolute;
+			right: 0;
+			top: 10%;
+			transform: translate(6.9%, -22%);
+			--max-font-size: 15rem;
+			font-size: clamp(1.5rem, 45cqw, var(--max-font-size));
+			color: var(--primary);
+			line-height: 1;
+			transform: rotate(-2deg);
+			z-index: 0;
+			& ~ :where(.svelte-tdmbzg) {
+				position: relative;
+			}
+		}
+
+		.show-actions-flex.svelte-tdmbzg {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			span:where(.svelte-tdmbzg) {
+				margin-inline: 5px;
+			}
+		}
+	}
+
+=== 10213 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	js
+import 'svelte/internal/flags/async';
+
+_layout[$.FILENAME] = 'src/routes/(site)/show/[show_number]/[slug]/+layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import ShareButton from '$/lib/share/HairButton.svelte';
+import { replace_color } from '$/lib/theme/variable_color_svg.js';
+import { time_param_to_seconds } from '$/utilities/time_param_to_seconds.js';
+import { page } from '$app/stores';
+import HostsAndGuests from '$lib/HostsAndGuests.svelte';
+import Icon from '$lib/Icon.svelte';
+import ListenLinks from '$lib/ListenLinks.svelte';
+import Tabs from '$lib/Tabs.svelte';
+import ShareWindow from '$lib/share/ShareWindow.svelte';
+import { player } from '$state/player';
+import { format } from 'date-fns';
+import SaveOffline from '$lib/player/SaveOffline.svelte';
+import { tsToS } from '$/utilities/format_time.js';
+
+function _layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+			let { data, children } = $$props;
+
+			let show = $.derived(() => data.show),
+				time_start = $.derived(() => data.time_start);
+
+			let downloadName = $.derived(() => `Syntax #${show().number} - ${show().title}`);
+
+			async function handleClick(e) {
+				const { target } = e;
+
+				if (target instanceof HTMLAnchorElement && target.matches(`a[href*='#t=']`)) {
+					e.preventDefault();
+
+					const href = target.getAttribute('href');
+					const timestamp = href ? tsToS(href.replace('#t=', '')) : 0;
+
+					// If we aren't already playing this episode, load it up and then jump it
+					if ($.store_get($$store_subs ??= {}, '$player', player).current_show?.number !== show().number) {
+						await player.start_show(show(), timestamp);
+					} else {
+						// Jump to timestamp
+						player.update_time(timestamp);
+					}
+				}
+			}
+
+			function play_show() {
+				if ($.store_get($$store_subs ??= {}, '$player', player).current_show?.number !== show().number || $.store_get($$store_subs ??= {}, '$player', player).status === 'INITIAL') {
+					player.start_show(show(), time_param_to_seconds(time_start()));
+				} else if ($.store_get($$store_subs ??= {}, '$player', player).status === 'PLAYING') {
+					player.pause();
+				} else {
+					player.play();
+				}
+			}
+
+			function variable_svg(node) {
+				replace_color(node);
+			}
+
+			const showSchema = {
+				'@context': 'https://schema.org/',
+				'@type': 'PodcastEpisode',
+				url: $.store_get($$store_subs ??= {}, '$page', page).url,
+				name: show().title,
+				datePublished: format(show().date, 'yyyy-LL-dd'),
+				// TODO: add duration once we are saving it
+				// timeRequired: 'PT37M',
+				description: show().aiShowNote?.description,
+				associatedMedia: { '@type': 'MediaObject', contentUrl: show().url },
+				partOfSeries: {
+					'@type': 'PodcastSeries',
+					name: 'Syntax',
+					url: 'https://syntax.fm'
+				}
+			};
+
+			$.head('tdmbzg', $$renderer, ($$renderer) => {
+				$$renderer.push(`${$.html(`<script type="application/ld+json">\n${JSON.stringify(showSchema, null, 2)}\n</script>`)}`);
+			});
+
+			$$renderer.push(`<header class="svelte-tdmbzg">`);
+			$.push_element($$renderer, 'header', 75, 0);
+
+			$$renderer.push(`<span${$.attr('title', `Show #${$.stringify(show().number)}`)}${$.attr('aria-label', `Show #${$.stringify(show().number)}`)} class="show-number fst-900 grit svelte-tdmbzg"${$.attr_style('', {
+				'--transition-name': `show-date-${$.stringify(show().number)}`
+			})}>`);
+
+			$.push_element($$renderer, 'span', 76, 1);
+			$$renderer.push(`${$.escape(show().number)}</span>`);
+			$.pop_element();
+
+			$$renderer.push(` <p class="show-page-date svelte-tdmbzg"${$.attr_style('', {
+				'--transition-name': `show-date-${$.stringify(show().number)}`
+			})}>`);
+
+			$.push_element($$renderer, 'p', 82, 1);
+
+			$$renderer.push(`${$.escape(format(new Date(show().date), 'MMMM do, yyyy'))}
+		× <span class="topics svelte-tdmbzg">`);
+
+			$.push_element($$renderer, 'span', 85, 2);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(show().aiShowNote?.topics?.slice(0, 5) || []);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let topic = each_array[$$index];
+
+				$$renderer.push(`<span class="topic">`);
+				$.push_element($$renderer, 'span', 87, 4);
+				$$renderer.push(`${$.escape(topic.name.startsWith('#') ? '' : '#')}${$.escape(topic.name)}</span>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></span>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+
+			$$renderer.push(` <h1 class="svelte-tdmbzg"${$.attr_style('', {
+				'--transition-name': `show-title-${$.stringify(show().number)}`
+			})}>`);
+
+			$.push_element($$renderer, 'h1', 92, 1);
+			$$renderer.push(`<span class="spa-ran-wrap">`);
+			$.push_element($$renderer, 'span', 93, 2);
+			$$renderer.push(`${$.escape(show().title)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</h1>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (show().aiShowNote?.description) {
+				$$renderer.push(`<!--[0--><p class="description svelte-tdmbzg">`);
+				$.push_element($$renderer, 'p', 97, 2);
+				$$renderer.push(`<span class="svelte-tdmbzg">`);
+				$.push_element($$renderer, 'span', 97, 25);
+				$$renderer.push(`${$.escape(show().aiShowNote?.description)}</span>`);
+				$.pop_element();
+				$$renderer.push(`</p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></header>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 101, 0);
+			HostsAndGuests($$renderer, { hosts: show().hosts, guests: show().guests });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="show-actions-wrap svelte-tdmbzg">`);
+			$.push_element($$renderer, 'div', 105, 0);
+			$$renderer.push(`<div class="show-actions zone svelte-tdmbzg" style="--fg: var(--fg-root);">`);
+			$.push_element($$renderer, 'div', 106, 1);
+			$$renderer.push(`<div class="show-actions-flex svelte-tdmbzg">`);
+			$.push_element($$renderer, 'div', 107, 2);
+			$$renderer.push(`<button data-testid="play-show">`);
+			$.push_element($$renderer, 'button', 108, 3);
+
+			$.css_props($$renderer, true, { '--icon_size': '12px' }, () => {
+				Icon($$renderer, {
+					aria_hidden: true,
+					name: `play${$.store_get($$store_subs ??= {}, '$player', player).current_show?.number === show().number && $.store_get($$store_subs ??= {}, '$player', player).status === 'PLAYING' ? 'ing' : ''}`
+				});
+			});
+
+			$$renderer.push(` `);
+
+			if ($.store_get($$store_subs ??= {}, '$player', player).status === 'PAUSED' && $.store_get($$store_subs ??= {}, '$player', player).current_show?.number === show().number) {
+				$$renderer.push(`<!--[0-->Resume`);
+			} else {
+				$$renderer.push(`<!--[-1-->Play${$.escape($.store_get($$store_subs ??= {}, '$player', player).current_show?.number === show().number ? 'ing' : '')}`);
+			}
+
+			$$renderer.push(`<!--]--> Episode ${$.escape(show().number)}</button>`);
+			$.pop_element();
+			$$renderer.push(` <span class="svelte-tdmbzg">`);
+			$.push_element($$renderer, 'span', 123, 3);
+			$$renderer.push(`or</span>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			ListenLinks($$renderer, { show: show() });
+			$$renderer.push(`<!----> `);
+			ShareButton($$renderer, { show: show() });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <div>`);
+			$.push_element($$renderer, 'div', 127, 2);
+			SaveOffline($$renderer, { show: show() });
+			$$renderer.push(`<!----> <a class="icon svelte-tdmbzg" title="Download Episode" aria-label="Download"${$.attr('download', downloadName())}${$.attr('href', show().url)}>`);
+			$.push_element($$renderer, 'a', 129, 3);
+			Icon($$renderer, { name: 'download' });
+			$$renderer.push(`<!----></a>`);
+			$.pop_element();
+			$$renderer.push(` <a title="Edit Show Notes" aria-label="Edit Show Notes" class="icon svelte-tdmbzg"${$.attr('href', 'https://github.com/syntaxfm/website/tree/main' + show().md_file)}>`);
+			$.push_element($$renderer, 'a', 138, 3);
+			Icon($$renderer, { name: 'edit' });
+			$$renderer.push(`<!----></a>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="variable-color-svg waves grit svelte-tdmbzg">`);
+			$.push_element($$renderer, 'div', 147, 2);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Tabs($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<a data-sveltekit-noscroll=""${$.attr('href', `/show/${$.stringify($.store_get($$store_subs ??= {}, '$page', page).params.show_number)}/${$.stringify($.store_get($$store_subs ??= {}, '$page', page).params.slug)}`)}${$.attr_class('', void 0, {
+						'active': !$.store_get($$store_subs ??= {}, '$page', page).url.pathname.includes('transcript')
+					})}>`);
+
+					$.push_element($$renderer, 'a', 152, 1);
+					$$renderer.push(`Show Notes</a>`);
+					$.pop_element();
+
+					$$renderer.push(` <a data-sveltekit-noscroll=""${$.attr('href', `/show/${$.stringify($.store_get($$store_subs ??= {}, '$page', page).params.show_number)}/${$.stringify($.store_get($$store_subs ??= {}, '$page', page).params.slug)}/transcript`)}${$.attr_class('', void 0, {
+						'active': $.store_get($$store_subs ??= {}, '$page', page).url.pathname.includes('transcript')
+					})}>`);
+
+					$.push_element($$renderer, 'a', 157, 1);
+					$$renderer.push(`Transcript</a>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!---->   <section class="layout full">`);
+			$.push_element($$renderer, 'section', 169, 0);
+			$.validate_snippet(children, true)?.($$renderer);
+			$$renderer.push(`<!----></section>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			ShareWindow($$renderer, { show: show() });
+			$$renderer.push(`<!---->`);
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		_layout
+	);
+}
+
+_layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _layout;
+=== 2471 src/routes/(site)/show/[show_number]/[slug]/+layout.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 55,
+			"column": 8,
+			"character": 1848
+		},
+		"end": {
+			"line": 55,
+			"column": 12,
+			"character": 1852
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 56,
+			"column": 24,
+			"character": 1884
+		},
+		"end": {
+			"line": 56,
+			"column": 28,
+			"character": 1888
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 59,
+			"column": 15,
+			"character": 1999
+		},
+		"end": {
+			"line": 59,
+			"column": 19,
+			"character": 2003
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 62,
+			"column": 15,
+			"character": 2092
+		},
+		"end": {
+			"line": 62,
+			"column": 19,
+			"character": 2096
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 147,
+			"column": 7,
+			"character": 4273
+		},
+		"end": {
+			"line": 147,
+			"column": 23,
+			"character": 4289
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 154,
+			"column": 2,
+			"character": 4390
+		},
+		"end": {
+			"line": 154,
+			"column": 59,
+			"character": 4447
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 158,
+			"column": 2,
+			"character": 4533
+		},
+		"end": {
+			"line": 158,
+			"column": 58,
+			"character": 4589
+		}
+	}
+]
+

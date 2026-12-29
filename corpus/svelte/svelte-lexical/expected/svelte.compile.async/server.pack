@@ -1,0 +1,2753 @@
+# rsvelte pack 1
+=== 47 demos/playground-lite/src/InsertImageDialog.svelte	css
+
+  .modal.svelte-rywddl {
+    width: 15em;
+  }
+
+=== 2854 demos/playground-lite/src/InsertImageDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount, tick } from 'svelte';
+
+import {
+	CloseCircleButton,
+	InsertImageUploadedDialogBody,
+	ModalDialog,
+	InsertImageUriDialogBody,
+	getActiveEditor,
+	getEditor,
+	InsertImage,
+	FocusEditor
+} from 'svelte-lexical';
+
+import landscapeImage from './images/landscape.jpg';
+import yellowFlowerImage from './images/yellow-flower.jpg';
+
+export default function InsertImageDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		let mode = null;
+		let hasModifier = false;
+		const editor = getEditor();
+		const activeEditor = getActiveEditor();
+
+		onMount(() => {
+			hasModifier = false;
+
+			const handler = (e) => {
+				hasModifier = e.altKey;
+			};
+
+			document.addEventListener('keydown', handler);
+
+			return () => {
+				document.removeEventListener('keydown', handler);
+			};
+		});
+
+		function insertAndClose(payload) {
+			InsertImage($.store_get($$store_subs ??= {}, '$activeEditor', activeEditor), payload);
+			closeDialog();
+		}
+
+		async function closeDialog() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		editor.extensions.openInsertImageDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: () => showModal = false });
+					$$renderer.push(`<!----> `);
+
+					if (!mode) {
+						$$renderer.push(`<!--[0--><div class="modal svelte-rywddl"><h2 class="Modal__title">Insert Image</h2> <div class="Modal__content"><div class="ToolbarPlugin__dialogButtonsList"><button class="Button__root" data-test-id="image-modal-option-sample">Sample</button> <button class="Button__root" data-test-id="image-modal-option-url">URL</button> <button class="Button__root" data-test-id="image-modal-option-file">File</button></div></div></div>`);
+					} else if (mode === 'url') {
+						$$renderer.push('<!--[1-->');
+						InsertImageUriDialogBody($$renderer, { onconfirm: closeDialog });
+					} else if (mode === 'file') {
+						$$renderer.push('<!--[2-->');
+						InsertImageUploadedDialogBody($$renderer, { onconfirm: closeDialog });
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+
+		$.bind_props($$props, { open });
+	});
+}
+=== 1108 demos/qalam/src/App.svelte	css
+
+  .app.svelte-zzvfli {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .main-area.svelte-zzvfli {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .welcome.svelte-zzvfli {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+
+  .welcome-content.svelte-zzvfli {
+    text-align: center;
+    color: #555;
+  }
+
+  .welcome-icon.svelte-zzvfli {
+    font-size: 48px;
+    color: #cba6f7;
+    margin-bottom: 16px;
+  }
+
+  .welcome-content.svelte-zzvfli h1:where(.svelte-zzvfli) {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0 0 8px;
+  }
+
+  .welcome-content.svelte-zzvfli p:where(.svelte-zzvfli) {
+    font-size: 15px;
+    color: #888;
+    margin: 0 0 24px;
+  }
+
+  .cta-btn.svelte-zzvfli {
+    padding: 10px 24px;
+    background: #cba6f7;
+    color: #1e1e2e;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .cta-btn.svelte-zzvfli:hover {
+    background: #b48ef0;
+  }
+
+=== 1195 demos/qalam/src/App.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import Sidebar from './lib/Sidebar.svelte';
+import Editor from './lib/Editor.svelte';
+import { notesStore } from './lib/notesStore.svelte';
+
+export default function App($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		onMount(async () => {
+			await notesStore.init();
+		});
+
+		$$renderer.push(`<div class="app svelte-zzvfli">`);
+		Sidebar($$renderer, {});
+		$$renderer.push(`<!----> <main class="main-area svelte-zzvfli">`);
+
+		if (notesStore.activeNote) {
+			$$renderer.push('<!--[0-->');
+
+			Editor($$renderer, {
+				noteId: notesStore.activeNote.id,
+				initialContent: notesStore.activeNoteContent,
+				title: notesStore.activeNote.title
+			});
+		} else {
+			$$renderer.push(`<!--[-1--><div class="welcome svelte-zzvfli"><div class="welcome-content svelte-zzvfli"><div class="welcome-icon svelte-zzvfli">✦</div> <h1 class="svelte-zzvfli">Qalam</h1> <p class="svelte-zzvfli">A distraction-free rich text editor for your notes.</p> <button class="cta-btn svelte-zzvfli">New Note</button></div></div>`);
+		}
+
+		$$renderer.push(`<!--]--></main></div>`);
+	});
+}
+=== 1560 demos/qalam/src/lib/Editor.svelte	css
+
+  .editor-wrapper.svelte-1g8o6ha {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .title-bar.svelte-1g8o6ha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px 8px;
+    border-bottom: 1px solid #e8e8e8;
+    flex-shrink: 0;
+  }
+
+  .note-title-input.svelte-1g8o6ha {
+    flex: 1;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .note-title-input.svelte-1g8o6ha::placeholder {
+    color: #bbb;
+  }
+
+  .save-indicator.svelte-1g8o6ha {
+    font-size: 12px;
+    color: #aaa;
+    flex-shrink: 0;
+  }
+
+  .editor-scroller.svelte-1g8o6ha {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 24px 24px;
+  }
+
+  .editor-wrapper.svelte-1g8o6ha .editor-shell {
+    margin: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .editor-wrapper.svelte-1g8o6ha .toolbar {
+    scrollbar-width: none;
+  }
+
+  .editor-wrapper.svelte-1g8o6ha .toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editor.svelte-1g8o6ha {
+    position: relative;
+    min-height: 100%;
+  }
+
+  .editor.svelte-1g8o6ha .editor-input {
+    min-height: 400px;
+    outline: none;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #2d2d2d;
+    caret-color: #6c63ff;
+  }
+
+  /* required to avoid transparent link editor */
+  .svelte-lexical.svelte-1g8o6ha .link-editor {
+    will-change: auto;
+  }
+
+=== 8342 demos/qalam/src/lib/Editor.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+import {
+	Composer,
+	ContentEditable,
+	RichTextPlugin,
+	ListPlugin,
+	CheckListPlugin,
+	LinkPlugin,
+	OnChangePlugin,
+	PlaceHolder,
+	HeadingNode,
+	QuoteNode,
+	ListNode,
+	ListItemNode,
+	AutoLinkNode,
+	LinkNode,
+	CodeNode,
+	CodeHighlightNode,
+	HorizontalRuleNode,
+	ImageNode,
+	LayoutContainerNode,
+	LayoutItemNode,
+	TableNode,
+	TableCellNode,
+	TableRowNode,
+	YouTubeNode,
+	TweetNode,
+	BlueskyNode,
+	AutoLinkPlugin,
+	ColumnLayoutPlugin,
+	SharedHistoryPlugin,
+	ImagePlugin,
+	CaptionEditorHistoryPlugin,
+	HorizontalRulePlugin,
+	MarkdownShortcutPlugin,
+	ALL_TRANSFORMERS,
+	TablePlugin,
+	TableHoverActionPlugin,
+	TableCellResizerPlugin,
+	TableActionMenuPlugin,
+	YoutubePlugin,
+	TwitterPlugin,
+	BlueskyPlugin,
+	TabIndentationPlugin,
+	CodeActionMenuPlugin,
+	FloatingLinkEditorPlugin,
+	ComponentPickerMenuPlugin,
+	FocusEditor,
+	CAN_UNDO_COMMAND,
+	CAN_REDO_COMMAND,
+	HISTORY_MERGE_TAG,
+	$getRoot as getRoot,
+	$createParagraphNode as createParagraphNode
+} from 'svelte-lexical';
+
+import { CodeHighlightShikiPlugin } from 'svelte-lexical/shiki';
+import { theme as editorTheme } from 'svelte-lexical/dist/themes/default';
+import { notesStore } from './notesStore.svelte';
+import Toolbar from './Toolbar.svelte';
+import { tick } from 'svelte';
+
+export default function Editor($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		// Keyed by note id, holds each note's undo/redo stacks so switching notes
+		// doesn't lose history. Lives at module scope (not component state) so it
+		// survives even if the Editor component itself remounts (e.g. closing the
+		// last note and opening a new one).
+		const historyCache = new Map();
+
+		let { noteId, initialContent, title } = $$props;
+		let editorDiv = void 0;
+		let titleInputEl = void 0;
+		let composerRef = void 0;
+
+		// svelte-ignore state_referenced_locally
+		let editableTitle = title;
+
+		let isBlankNote = $.derived(() => (title.trim() === '' || title === 'Untitled') && !initialContent);
+		let saveTimer = null;
+
+		// svelte-ignore state_referenced_locally
+		let previousNoteId = noteId;
+
+		// The editor instance is shared across notes (App.svelte no longer
+		// destroys/remounts Editor on note switch), so switching notes means
+		// swapping the visible content and the active undo/redo stacks in place,
+		// rather than relying on a fresh editor+history per note.
+		function switchNote(oldNoteId, newNoteId, newContent) {
+			const editor = composerRef?.getEditor();
+			const historyState = composerRef?.getHistoryState();
+
+			if (!editor || !historyState) return;
+
+			// Flush any pending debounced save for the note we're leaving, and clear
+			// the timer so it can't later fire and clobber the next note's save.
+			if (saveTimer) {
+				clearTimeout(saveTimer);
+				saveTimer = null;
+				notesStore.saveNoteContent(oldNoteId, JSON.stringify(editor.getEditorState().toJSON()));
+			}
+
+			historyCache.set(oldNoteId, {
+				undoStack: historyState.undoStack,
+				redoStack: historyState.redoStack
+			});
+
+			const cached = historyCache.get(newNoteId);
+
+			historyState.undoStack = cached ? cached.undoStack : [];
+			historyState.redoStack = cached ? cached.redoStack : [];
+			editor.dispatchCommand(CAN_UNDO_COMMAND, historyState.undoStack.length > 0);
+			editor.dispatchCommand(CAN_REDO_COMMAND, historyState.redoStack.length > 0);
+
+			if (newContent) {
+				editor.setEditorState(editor.parseEditorState(newContent), { tag: HISTORY_MERGE_TAG });
+			} else {
+				editor.update(
+					() => {
+						const root = getRoot();
+
+						root.clear();
+						root.append(createParagraphNode());
+					},
+					{ tag: HISTORY_MERGE_TAG }
+				);
+			}
+		}
+
+		// svelte-ignore state_referenced_locally
+		const initialConfig = {
+			namespace: 'QalamEditor',
+			nodes: [
+				HeadingNode,
+				ListNode,
+				ListItemNode,
+				QuoteNode,
+				HorizontalRuleNode,
+				ImageNode,
+				AutoLinkNode,
+				LinkNode,
+				CodeNode,
+				CodeHighlightNode,
+				LayoutContainerNode,
+				LayoutItemNode,
+				TableNode,
+				TableCellNode,
+				TableRowNode,
+				YouTubeNode,
+				TweetNode,
+				BlueskyNode
+			],
+
+			// eslint-disable-next-line no-console
+			onError: (error) => console.error(error),
+			theme: editorTheme,
+			editorState: initialContent || undefined
+		};
+
+		function handleChange(editorState) {
+			// Capture noteId now: this editor instance is shared across notes, so a
+			// timer scheduled for note A must not save into whatever note is active
+			// by the time it fires (e.g. if the user switches notes within 800ms).
+			const targetNoteId = noteId;
+
+			if (saveTimer) clearTimeout(saveTimer);
+
+			saveTimer = setTimeout(
+				async () => {
+					saveTimer = null;
+					await notesStore.saveNoteContent(targetNoteId, JSON.stringify(editorState.toJSON()));
+				},
+				800
+			);
+		}
+
+		async function handleTitleBlur() {
+			const trimmed = editableTitle.trim() || 'Untitled';
+
+			editableTitle = trimmed;
+
+			if (trimmed !== title) {
+				await notesStore.renameNote(noteId, trimmed);
+			}
+		}
+
+		function handleTitleKeydown(e) {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				e.target.blur();
+				FocusEditor(composerRef.getEditor());
+			}
+		}
+
+		$$renderer.push(`<div class="editor-wrapper svelte-1g8o6ha"><div class="title-bar svelte-1g8o6ha"><input class="note-title-input svelte-1g8o6ha"${$.attr('value', editableTitle)} placeholder="Untitled" spellcheck="false"/> `);
+
+		if (notesStore.isSaving) {
+			$$renderer.push(`<!--[0--><span class="save-indicator svelte-1g8o6ha">Saving…</span>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div> `);
+
+		Composer($$renderer, {
+			initialConfig,
+			children: ($$renderer) => {
+				$$renderer.push(`<div class="editor-shell svelte-lexical svelte-1g8o6ha">`);
+				Toolbar($$renderer, {});
+				$$renderer.push(`<!----> <div class="editor-scroller svelte-1g8o6ha"><div class="editor svelte-1g8o6ha">`);
+				RichTextPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				ContentEditable($$renderer, {});
+				$$renderer.push(`<!----> `);
+
+				PlaceHolder($$renderer, {
+					children: ($$renderer) => {
+						$$renderer.push(`<!---->Start writing…`);
+					},
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----> `);
+				SharedHistoryPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				ListPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				CheckListPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				LinkPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				AutoLinkPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				FloatingLinkEditorPlugin($$renderer, { anchorElem: editorDiv });
+				$$renderer.push(`<!----> `);
+				HorizontalRulePlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				ColumnLayoutPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				CodeHighlightShikiPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				CodeActionMenuPlugin($$renderer, { anchorElem: editorDiv });
+				$$renderer.push(`<!----> `);
+
+				ImagePlugin($$renderer, {
+					children: ($$renderer) => {
+						CaptionEditorHistoryPlugin($$renderer, {});
+					},
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----> `);
+				MarkdownShortcutPlugin($$renderer, { transformers: ALL_TRANSFORMERS });
+				$$renderer.push(`<!----> `);
+				TablePlugin($$renderer, { hasHorizontalScroll: true });
+				$$renderer.push(`<!----> `);
+				TableHoverActionPlugin($$renderer, { anchorElem: editorDiv });
+				$$renderer.push(`<!----> `);
+				TableCellResizerPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				TableActionMenuPlugin($$renderer, { anchorElem: editorDiv, cellMerge: true });
+				$$renderer.push(`<!----> `);
+				YoutubePlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				TwitterPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				BlueskyPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				TabIndentationPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+				ComponentPickerMenuPlugin($$renderer, {});
+				$$renderer.push(`<!----> `);
+
+				OnChangePlugin($$renderer, {
+					onChange: handleChange,
+					ignoreSelectionChange: true,
+					ignoreHistoryMergeTagChange: true
+				});
+
+				$$renderer.push(`<!----></div></div></div>`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></div>`);
+	});
+}
+=== 602 demos/qalam/src/lib/InsertImageDialog.svelte	css
+
+  .modal.svelte-1he4r45 {
+    width: 30em;
+  }
+
+  .Input__input.svelte-1he4r45:disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+  }
+
+  .ClearFieldButton.svelte-1he4r45 {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-left: 6px;
+    border: none;
+    border-radius: 50%;
+    background: #eee;
+    color: #666;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .ClearFieldButton.svelte-1he4r45:hover {
+    background: #ddd;
+  }
+
+  .ErrorMessage.svelte-1he4r45 {
+    color: #c0392b;
+    font-size: 0.85em;
+    margin-top: 6px;
+  }
+
+=== 5713 demos/qalam/src/lib/InsertImageDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { tick } from 'svelte';
+
+import {
+	CloseCircleButton,
+	InsertImage,
+	ModalDialog,
+	getActiveEditor,
+	getEditor,
+	FocusEditor
+} from 'svelte-lexical';
+
+export default function InsertImageDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		const editor = getEditor();
+		const activeEditor = getActiveEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		let fileInputEl = void 0;
+		let fileSrc = '';
+		let urlSrc = '';
+		let altText = '';
+
+		// A file and a URL are mutually exclusive: choosing one disables the other
+		// until it's cleared, so only one source can ever be submitted.
+		let src = $.derived(() => fileSrc || urlSrc);
+
+		let isDisabled = $.derived(() => src() === '');
+		let isFileChosen = $.derived(() => fileSrc !== '');
+		let isUrlEntered = $.derived(() => urlSrc !== '');
+		let isLoading = false;
+		let errorMessage = '';
+
+		function loadImage(files) {
+			if (!files || files.length === 0) return;
+
+			const reader = new FileReader();
+
+			reader.onload = () => {
+				if (typeof reader.result === 'string') {
+					fileSrc = reader.result;
+				}
+			};
+
+			reader.readAsDataURL(files[0]);
+		}
+
+		function clearFile() {
+			fileSrc = '';
+
+			if (fileInputEl) fileInputEl.value = '';
+		}
+
+		async function closeDialog() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		// Fetches the remote image and re-encodes it as a base64 data URI, so that
+		// images inserted via URL are stored the same way as images inserted from
+		// the local file system (self-contained, no dependency on the remote URL
+		// staying alive).
+		function urlToBase64(url) {
+			return fetch(url).then((response) => {
+				if (!response.ok) {
+					throw new Error(`Failed to fetch image: ${response.status}`);
+				}
+
+				return response.blob();
+			}).then((blob) => new Promise((resolve, reject) => {
+				const reader = new FileReader();
+
+				reader.onload = () => {
+					if (typeof reader.result === 'string') {
+						resolve(reader.result);
+					} else {
+						reject(new Error('Failed to read image data'));
+					}
+				};
+
+				reader.onerror = () => reject(reader.error);
+				reader.readAsDataURL(blob);
+			}));
+		}
+
+		async function confirm() {
+			if (isUrlEntered()) {
+				isLoading = true;
+				errorMessage = '';
+
+				try {
+					const base64Src = await urlToBase64(urlSrc);
+
+					InsertImage($.store_get($$store_subs ??= {}, '$activeEditor', activeEditor), { altText, src: base64Src });
+				} catch {
+					errorMessage = 'Could not load image from that URL. Please check the link and try again.';
+					isLoading = false;
+
+					return;
+				}
+
+				isLoading = false;
+			} else {
+				InsertImage($.store_get($$store_subs ??= {}, '$activeEditor', activeEditor), { altText, src: src() });
+			}
+
+			closeDialog();
+		}
+
+		editor.extensions.openInsertImageDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: () => showModal = false });
+					$$renderer.push(`<!----> <div class="modal svelte-1he4r45"><h2 class="Modal__title">Insert Image</h2> <div class="Modal__content"><div class="Input__wrapper"><label class="Input__label" for="qalam-image-file">Image File</label> <input id="qalam-image-file" type="file" accept="image/*" class="Input__input svelte-1he4r45"${$.attr('disabled', isUrlEntered(), true)} data-test-id="image-modal-file-upload"/> `);
+
+					if (isFileChosen()) {
+						$$renderer.push(`<!--[0--><button type="button" class="ClearFieldButton svelte-1he4r45" title="Clear file" aria-label="Clear file">×</button>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div> <div class="Input__wrapper"><label class="Input__label" for="qalam-image-url">Image URL</label> <input id="qalam-image-url" type="text" class="Input__input svelte-1he4r45" placeholder="https://source.unsplash.com/random"${$.attr('value', urlSrc)}${$.attr('disabled', isFileChosen(), true)} data-test-id="image-modal-url-input"/> `);
+
+					if (isUrlEntered()) {
+						$$renderer.push(`<!--[0--><button type="button" class="ClearFieldButton svelte-1he4r45" title="Clear URL" aria-label="Clear URL">×</button>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div> <div class="Input__wrapper"><label class="Input__label" for="qalam-image-alt">Alt Text</label> <input id="qalam-image-alt" type="text" class="Input__input svelte-1he4r45" placeholder="Descriptive alternative text"${$.attr('value', altText)} data-test-id="image-modal-alt-text-input"/></div> `);
+
+					if (errorMessage) {
+						$$renderer.push(`<!--[0--><div class="ErrorMessage svelte-1he4r45" data-test-id="image-modal-error">${$.escape(errorMessage)}</div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> <div class="DialogActions"><button type="button" data-test-id="image-modal-confirm-btn"${$.attr('disabled', isDisabled() || isLoading, true)} class="Button__root">${$.escape(isLoading ? 'Loading…' : 'Confirm')}</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+
+		$.bind_props($$props, { open });
+	});
+}
+=== 1980 demos/qalam/src/lib/Settings.svelte	css
+
+  .overlay.svelte-1fqbcn2 {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .dialog.svelte-1fqbcn2 {
+    width: 480px;
+    max-width: calc(100vw - 48px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .dialog-header.svelte-1fqbcn2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .dialog-header.svelte-1fqbcn2 h2:where(.svelte-1fqbcn2) {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  .close-btn.svelte-1fqbcn2 {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #888;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn.svelte-1fqbcn2:hover {
+    background: #f0f0f0;
+  }
+
+  .dialog-body.svelte-1fqbcn2 {
+    padding: 20px;
+  }
+
+  .field-label.svelte-1fqbcn2 {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .path-row.svelte-1fqbcn2 {
+    display: flex;
+    gap: 8px;
+  }
+
+  .path-input.svelte-1fqbcn2 {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #f7f7f8;
+    color: #333;
+    font-size: 13px;
+    font-family: ui-monospace, monospace;
+  }
+
+  .copy-btn.svelte-1fqbcn2 {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #cba6f7;
+    color: #1e1e2e;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .copy-btn.svelte-1fqbcn2:hover {
+    background: #b48ef0;
+  }
+
+=== 1260 demos/qalam/src/lib/Settings.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { notesStore } from './notesStore.svelte';
+
+export default function Settings($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onClose } = $$props;
+		let copied = false;
+
+		async function copyPath() {
+			await navigator.clipboard.writeText(notesStore.notesDir);
+			copied = true;
+			setTimeout(() => copied = false, 1500);
+		}
+
+		function handleKeydown(e) {
+			if (e.key === 'Escape') onClose();
+		}
+
+		$$renderer.push(`<div class="overlay svelte-1fqbcn2" role="presentation"><div class="dialog svelte-1fqbcn2" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="dialog-header svelte-1fqbcn2"><h2 id="settings-title" class="svelte-1fqbcn2">Settings</h2> <button class="close-btn svelte-1fqbcn2" aria-label="Close">×</button></div> <div class="dialog-body svelte-1fqbcn2"><label class="field-label svelte-1fqbcn2" for="notes-path">Notes location</label> <div class="path-row svelte-1fqbcn2"><input id="notes-path" class="path-input svelte-1fqbcn2"${$.attr('value', notesStore.notesDir)} readonly=""/> <button class="copy-btn svelte-1fqbcn2">${$.escape(copied ? 'Copied!' : 'Copy')}</button></div></div></div></div>`);
+	});
+}
+=== 3251 demos/qalam/src/lib/Sidebar.svelte	css
+
+  .sidebar.svelte-uv8ryn {
+    width: 240px;
+    min-width: 240px;
+    height: 100%;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #313244;
+    overflow: hidden;
+  }
+
+  .sidebar-header.svelte-uv8ryn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 12px 12px;
+    border-bottom: 1px solid #313244;
+    flex-shrink: 0;
+  }
+
+  .app-name.svelte-uv8ryn {
+    font-size: 18px;
+    font-weight: 700;
+    color: #cba6f7;
+    letter-spacing: 0.5px;
+  }
+
+  .header-actions.svelte-uv8ryn {
+    display: flex;
+    gap: 6px;
+  }
+
+  .new-note-btn.svelte-uv8ryn,
+  .icon-btn.svelte-uv8ryn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: #313244;
+    color: #cdd6f4;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .icon-btn.svelte-uv8ryn {
+    font-size: 14px;
+  }
+
+  .new-note-btn.svelte-uv8ryn:hover,
+  .icon-btn.svelte-uv8ryn:hover {
+    background: #45475a;
+  }
+
+  .notes-list.svelte-uv8ryn {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0;
+  }
+
+  .notes-list.svelte-uv8ryn::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .notes-list.svelte-uv8ryn::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .notes-list.svelte-uv8ryn::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 2px;
+  }
+
+  .empty-message.svelte-uv8ryn {
+    color: #6c7086;
+    font-size: 13px;
+    text-align: center;
+    padding: 24px 16px;
+    line-height: 1.6;
+  }
+
+  .note-item.svelte-uv8ryn {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 1px 6px;
+    transition: background 0.1s;
+    user-select: none;
+    gap: 4px;
+  }
+
+  .note-item.svelte-uv8ryn:hover {
+    background: #313244;
+  }
+
+  .note-item.active.svelte-uv8ryn {
+    background: #313244;
+  }
+
+  .note-item.active.svelte-uv8ryn .note-title:where(.svelte-uv8ryn) {
+    color: #cba6f7;
+  }
+
+  .note-item-content.svelte-uv8ryn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .note-title.svelte-uv8ryn {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cdd6f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .note-date.svelte-uv8ryn {
+    font-size: 11px;
+    color: #6c7086;
+  }
+
+  .rename-input.svelte-uv8ryn {
+    width: 100%;
+    background: #313244;
+    border: 1px solid #cba6f7;
+    border-radius: 4px;
+    color: #cdd6f4;
+    font-size: 13px;
+    padding: 2px 4px;
+    outline: none;
+  }
+
+  .delete-btn.svelte-uv8ryn {
+    opacity: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: #6c7086;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.1s;
+    padding: 0;
+  }
+
+  .note-item.svelte-uv8ryn:hover .delete-btn:where(.svelte-uv8ryn) {
+    opacity: 1;
+  }
+
+  .delete-btn.svelte-uv8ryn:hover {
+    background: #f38ba8;
+    color: #1e1e2e;
+  }
+
+=== 3477 demos/qalam/src/lib/Sidebar.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { isTauri } from '@tauri-apps/api/core';
+import { confirm as confirmTauri } from '@tauri-apps/plugin-dialog';
+import { notesStore } from './notesStore.svelte';
+import Settings from './Settings.svelte';
+
+export default function Sidebar($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let editingId = null;
+		let editingTitle = '';
+		let inputEl = null;
+		let showSettings = false;
+
+		function startRename(note) {
+			editingId = note.id;
+			editingTitle = note.title;
+			setTimeout(() => inputEl?.select(), 0);
+		}
+
+		async function commitRename() {
+			if (editingId && editingTitle.trim()) {
+				await notesStore.renameNote(editingId, editingTitle.trim());
+			}
+
+			editingId = null;
+		}
+
+		function cancelRename() {
+			editingId = null;
+		}
+
+		function formatDate(iso) {
+			const d = new Date(iso);
+			const now = new Date();
+			const diff = now.getTime() - d.getTime();
+			const days = Math.floor(diff / 86400000);
+
+			if (days === 0) return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+			if (days === 1) return 'Yesterday';
+			if (days < 7) return d.toLocaleDateString([], { weekday: 'short' });
+
+			return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+		}
+
+		async function handleDelete(e, id) {
+			e.stopPropagation();
+
+			const confirmed = isTauri()
+				? await confirmTauri('Delete this note?', { title: 'Qalam' })
+				: confirm('Delete this note?');
+
+			if (confirmed) {
+				await notesStore.deleteNote(id);
+			}
+		}
+
+		$$renderer.push(`<aside class="sidebar svelte-uv8ryn"><div class="sidebar-header svelte-uv8ryn"><span class="app-name svelte-uv8ryn">Qalam</span> <div class="header-actions svelte-uv8ryn"><button class="icon-btn svelte-uv8ryn" title="Settings">⚙</button> <button class="new-note-btn svelte-uv8ryn" title="New note">+</button></div></div> <div class="notes-list svelte-uv8ryn">`);
+
+		if (notesStore.isLoading) {
+			$$renderer.push(`<!--[0--><div class="empty-message svelte-uv8ryn">Loading notes…</div>`);
+		} else if (notesStore.notes.length === 0) {
+			$$renderer.push(`<!--[1--><div class="empty-message svelte-uv8ryn">No notes yet. <br/> Click + to create one.</div>`);
+		} else {
+			$$renderer.push(`<!--[-1--><!--[-->`);
+
+			const each_array = $.ensure_array_like(notesStore.notes);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let note = each_array[$$index];
+
+				$$renderer.push(`<div${$.attr_class('note-item svelte-uv8ryn', void 0, { 'active': notesStore.activeNoteId === note.id })} role="button" tabindex="0"><div class="note-item-content svelte-uv8ryn">`);
+
+				if (editingId === note.id) {
+					$$renderer.push(`<!--[0--><input class="rename-input svelte-uv8ryn"${$.attr('value', editingTitle)}/>`);
+				} else {
+					$$renderer.push(`<!--[-1--><span class="note-title svelte-uv8ryn">${$.escape(note.title)}</span>`);
+				}
+
+				$$renderer.push(`<!--]--> <span class="note-date svelte-uv8ryn">${$.escape(formatDate(note.updatedAt))}</span></div> <button class="delete-btn svelte-uv8ryn" title="Delete note" tabindex="-1">×</button></div>`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]--></div></aside> `);
+
+		if (showSettings) {
+			$$renderer.push('<!--[0-->');
+			Settings($$renderer, { onClose: () => showSettings = false });
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+	});
+}
+=== 346 demos/qalam/src/lib/Sidebar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 10,
+			"character": 2373
+		},
+		"end": {
+			"line": 84,
+			"column": 60,
+			"character": 2423
+		}
+	}
+]
+
+=== 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	css
+
+  .modal.svelte-168fvwl {
+    width: 30em;
+  }
+
+=== 4077 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import CloseCircleButton from '$lib/components/generic/button/CloseCircleButton.svelte';
+import ModalDialog from '$lib/components/generic/dialog/ModalDialog.svelte';
+import TextInput from '$lib/components/generic/input/TextInput.svelte';
+import { FocusEditor, insertBlueskyPost } from '$lib/core/commands/commands.js';
+import { getEditor } from '$lib/core/composerContext.js';
+import { tick } from 'svelte';
+
+export default function InsertBlueskyDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let editor = getEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		async function insertBluesky() {
+			insertBlueskyPost(editor, post());
+			close();
+		}
+
+		// determine if a given URL is a match and return bluesky profile and post key.
+		const parseUrl = (str) => {
+			const url = safe_parse_url(str);
+
+			if (!url) {
+				return null;
+			}
+
+			let match;
+
+			if (url.host === 'bsky.app' || url.host === 'staging.bsky.app' || url.host === 'main.bsky.dev') {
+				if (match = (/^\/profile\/([^/]+)\/post\/([^/]+)\/?$/).exec(url.pathname)) {
+					if (!is_at_identifier(match[1]) || !is_tid(match[2])) {
+						return null;
+					}
+
+					return { profile: match[1], postKey: match[2] };
+				}
+			}
+
+			return null;
+		};
+
+		const safe_parse_url = (str) => {
+			let url;
+
+			if ('parse' in URL) {
+				url = URL.parse(str);
+			} else {
+				try {
+					// @ts-expect-error: `'parse' in URL` is giving truthy
+					url = new URL(str);
+				} catch {
+					url = null;
+				}
+			}
+
+			if (url && (url.protocol === 'https:' || url.protocol === 'http:')) {
+				return url;
+			}
+
+			return null;
+		};
+
+		const TID_RE = /^[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/;
+
+		const is_tid = (str) => {
+			return str.length === 13 && TID_RE.test(str);
+		};
+
+		const DID_RE = /^did:([a-z]+):([a-zA-Z0-9._:%-]*[a-zA-Z0-9._-])$/;
+
+		const is_did = (str) => {
+			return str.length >= 7 && str.length <= 2048 && DID_RE.test(str);
+		};
+
+		const HANDLE_RE = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/;
+
+		const is_handle = (str) => {
+			return str.length >= 3 && str.length <= 253 && HANDLE_RE.test(str);
+		};
+
+		const is_at_identifier = (str) => {
+			return is_did(str) || is_handle(str);
+		};
+
+		let url = '';
+		let post = $.derived(() => parseUrl(url));
+		let isDisabled = $.derived(() => !post());
+
+		editor.extensions.openInsertBlueskyDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> <div class="modal svelte-168fvwl"><h2 class="Modal__title">Embed Bluesky Post</h2> <div class="Modal__content">`);
+
+					TextInput($$renderer, {
+						label: 'Bluesky URL',
+						placeholder: 'i.e. https://bsky.app/profile/syedumar.bsky.social/post/3lktvwrbcic25',
+						dataTestId: 'bluesky-embed-modal-url',
+						get value() {
+							return url;
+						},
+
+						set value($$value) {
+							url = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> <div class="DialogActions"><button type="button" data-test-id="bluesky-embed-modal-submit-btn"${$.attr('disabled', isDisabled(), true)}${$.attr_class('Button__root', void 0, { 'Button__disabled': isDisabled() })}>Confirm</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+
+		$.bind_props($$props, {
+			open,
+			parseUrl,
+			TID_RE,
+			is_tid,
+			DID_RE,
+			is_did,
+			HANDLE_RE,
+			is_handle
+		});
+	});
+}
+=== 348 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertBlueskyDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 128,
+			"column": 10,
+			"character": 3605
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3640
+		}
+	}
+]
+
+=== 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	css
+
+  .modal.svelte-vihosr {
+    width: 20em;
+  }
+
+=== 3567 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertColumnsDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { getActiveEditor } from '$lib/core/composerContext.js';
+import { FocusEditor, insertColumnsLayout } from '$lib/core/commands/commands.js';
+import { getEditor } from '$lib/core/composerContext.js';
+import CloseCircleButton from '../../generic/button/CloseCircleButton.svelte';
+import ModalDialog from '../../generic/dialog/ModalDialog.svelte';
+import DropDownItem from '../../generic/dropdown/DropDownItem.svelte';
+import DropDown from '../../generic/dropdown/DropDown.svelte';
+import { tick } from 'svelte';
+
+export default function InsertColumnsDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		const editor = getEditor();
+		const activeEditor = getActiveEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		const LAYOUTS = [
+			{ label: '2 columns (equal width)', value: '1fr 1fr' },
+			{ label: '2 columns (25% - 75%)', value: '1fr 3fr' },
+			{ label: '3 columns (equal width)', value: '1fr 1fr 1fr' },
+			{ label: '3 columns (25% - 50% - 25%)', value: '1fr 2fr 1fr' },
+			{ label: '4 columns (equal width)', value: '1fr 1fr 1fr 1fr' }
+		];
+
+		let currentLabel = LAYOUTS[0].label;
+		let currentValue = LAYOUTS[0].value;
+
+		const handleClick = (label, value) => {
+			currentLabel = label;
+			currentValue = value;
+		};
+
+		let modalDiv = null;
+
+		editor.extensions.openInsertColumnsDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				stopPropagation: false,
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> <div class="modal svelte-vihosr"><h2 class="Modal__title">Insert Columns Layout</h2> <div class="Modal__content">`);
+
+					DropDown($$renderer, {
+						buttonClassName: 'toolbar-item dialog-dropdown',
+						buttonLabel: currentLabel,
+						buttonAriaLabel: 'Insert specialized editor node',
+						buttonIconClassName: '',
+						target: modalDiv,
+						children: ($$renderer) => {
+							$$renderer.push(`<!--[-->`);
+
+							const each_array = $.ensure_array_like(LAYOUTS);
+
+							for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+								let layout = each_array[$$index];
+
+								DropDownItem($$renderer, {
+									class: `item ${currentLabel === layout.label ? 'active dropdown-item-active' : ''}`,
+									onclick: () => {
+										handleClick(layout.label, layout.value);
+									},
+
+									children: ($$renderer) => {
+										$$renderer.push(`<span class="text">${$.escape(layout.label)}</span>`);
+									},
+									$$slots: { default: true }
+								});
+							}
+
+							$$renderer.push(`<!--]-->`);
+						},
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!----> <div class="DialogActions"><button type="button" data-test-id="image-modal-file-upload-btn" class="Button__root">Insert</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+
+		$.bind_props($$props, { open });
+	});
+}
+=== 1548 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertImageDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { FocusEditor } from '$lib/core/commands/commands.js';
+import { getEditor } from '$lib/core/composerContext.js';
+import { tick } from 'svelte';
+import CloseCircleButton from '../../generic/button/CloseCircleButton.svelte';
+import ModalDialog from '../../generic/dialog/ModalDialog.svelte';
+import InsertImageUriDialogBody from './InsertImageUriDialogBody.svelte';
+
+export default function InsertImageDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const editor = getEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		editor.extensions.openInsertImageDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> `);
+					InsertImageUriDialogBody($$renderer, { onconfirm: close });
+					$$renderer.push(`<!---->`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+		$.bind_props($$props, { open });
+	});
+}
+=== 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	css
+
+  .modal.svelte-ftr5co {
+    width: 20em;
+  }
+
+=== 2932 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { getActiveEditor } from '$lib/core/composerContext.js';
+import ModalDialog from '../../generic/dialog/ModalDialog.svelte';
+import { FocusEditor, insertTable } from '$lib/core/commands/commands.js';
+import NumberInput from '$lib/components/generic/input/NumberInput.svelte';
+import CloseCircleButton from '$lib/components/generic/button/CloseCircleButton.svelte';
+import { tick } from 'svelte';
+
+export default function InsertTableDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let rows = '5';
+		let columns = '5';
+		let isDisabled = true;
+		const activeEditor = getActiveEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor($.store_get($$store_subs ??= {}, '$activeEditor', activeEditor));
+		}
+
+		const onClick = () => {
+			insertTable($.store_get($$store_subs ??= {}, '$activeEditor', activeEditor), columns, rows);
+			close();
+		};
+
+		$.store_mutate($$store_subs ??= {}, '$activeEditor', activeEditor, $.store_get($$store_subs ??= {}, '$activeEditor', activeEditor).extensions.openInsertTableDialog = open);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> <div class="modal svelte-ftr5co"><h2 class="Modal__title">Insert Table</h2> <div class="Modal__content">`);
+
+					NumberInput($$renderer, {
+						placeholder: '# of rows (1-500)',
+						label: 'Rows',
+						dataTestId: 'table-modal-rows',
+						get value() {
+							return rows;
+						},
+
+						set value($$value) {
+							rows = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> `);
+
+					NumberInput($$renderer, {
+						placeholder: '# of columns (1-50)',
+						label: 'Columns',
+						dataTestId: 'table-modal-columns',
+						get value() {
+							return columns;
+						},
+
+						set value($$value) {
+							columns = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> <div class="DialogActions" data-test-id="table-model-confirm-insert"><button type="button"${$.attr('disabled', isDisabled, true)}${$.attr_class('Button__root', void 0, { 'Button__disabled': isDisabled })}>Confirm</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+
+		$.bind_props($$props, { open });
+	});
+}
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTableDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 10,
+			"character": 2031
+		},
+		"end": {
+			"line": 72,
+			"column": 45,
+			"character": 2066
+		}
+	}
+]
+
+=== 48 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	css
+
+  .modal.svelte-15n62ux {
+    width: 30em;
+  }
+
+=== 2615 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import CloseCircleButton from '$lib/components/generic/button/CloseCircleButton.svelte';
+import ModalDialog from '$lib/components/generic/dialog/ModalDialog.svelte';
+import TextInput from '$lib/components/generic/input/TextInput.svelte';
+import { FocusEditor, insertTweet } from '$lib/core/commands/commands.js';
+import { getEditor } from '$lib/core/composerContext.js';
+import { tick } from 'svelte';
+
+export default function InsertTweetDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let url = '';
+		let id = $.derived(() => parseUrl(url));
+		let isDisabled = $.derived(() => !id());
+		let editor = getEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		async function onSubmit() {
+			insertTweet(editor, id());
+			close();
+		}
+
+		// determine if a given URL is a match and return tweet id.
+		function parseUrl(url) {
+			const match = (/^https:\/\/(twitter|x)\.com\/(#!\/)?(\w+)\/status(es)*\/(\d+)/).exec(url);
+
+			if (match != null) {
+				return match[5];
+			}
+
+			return null;
+		}
+
+		editor.extensions.openInsertTweetDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> <div class="modal svelte-15n62ux"><h2 class="Modal__title">Embed Tweet</h2> <div class="Modal__content">`);
+
+					TextInput($$renderer, {
+						label: 'Tweet URL',
+						placeholder: 'i.e. https://x.com/umaranis/status/1904831197710000491',
+						dataTestId: 'tweet-embed-modal-url',
+						get value() {
+							return url;
+						},
+
+						set value($$value) {
+							url = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> <div class="DialogActions"><button type="button" data-test-id="tweet-embed-modal-submit-btn"${$.attr('disabled', isDisabled(), true)}${$.attr_class('Button__root', void 0, { 'Button__disabled': isDisabled() })}>Confirm</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+		$.bind_props($$props, { open });
+	});
+}
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertTweetDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 68,
+			"column": 10,
+			"character": 1941
+		},
+		"end": {
+			"line": 68,
+			"column": 45,
+			"character": 1976
+		}
+	}
+]
+
+=== 47 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	css
+
+  .modal.svelte-s77q3h {
+    width: 30em;
+  }
+
+=== 2644 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import CloseCircleButton from '$lib/components/generic/button/CloseCircleButton.svelte';
+import ModalDialog from '$lib/components/generic/dialog/ModalDialog.svelte';
+import TextInput from '$lib/components/generic/input/TextInput.svelte';
+import { FocusEditor, insertYoutube } from '$lib/core/commands/commands.js';
+import { getEditor } from '$lib/core/composerContext.js';
+import { tick } from 'svelte';
+
+export default function InsertYoutubeDialog($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let url = '';
+		let id = $.derived(() => parseUrl(url));
+		let isDisabled = $.derived(() => !id());
+		let editor = getEditor();
+		let showModal = false;
+
+		function open() {
+			showModal = true;
+		}
+
+		async function close() {
+			showModal = false;
+			await tick();
+			FocusEditor(editor);
+		}
+
+		async function insertVideo() {
+			insertYoutube(editor, id());
+			close();
+		}
+
+		// determine if a given URL is a match and return video id.
+		function parseUrl(url) {
+			const match = (/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/).exec(url);
+
+			return match ? match?.[2].length === 11 ? match[2] : null : null;
+		}
+
+		editor.extensions.openInsertYoutubeDialog = open;
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			ModalDialog($$renderer, {
+				get showModal() {
+					return showModal;
+				},
+
+				set showModal($$value) {
+					showModal = $$value;
+					$$settled = false;
+				},
+
+				children: ($$renderer) => {
+					CloseCircleButton($$renderer, { onclick: close });
+					$$renderer.push(`<!----> <div class="modal svelte-s77q3h"><h2 class="Modal__title">Embed Youtube Video</h2> <div class="Modal__content">`);
+
+					TextInput($$renderer, {
+						label: 'YouTube URL',
+						placeholder: 'i.e. https://www.youtube.com/watch?v=VIDEO_ID',
+						dataTestId: 'youtube-video-embed-modal-url',
+						get value() {
+							return url;
+						},
+
+						set value($$value) {
+							url = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> <div class="DialogActions"><button type="button" data-test-id="youtube-video-embed-modal-submit-btn"${$.attr('disabled', isDisabled(), true)}${$.attr_class('Button__root', void 0, { 'Button__disabled': isDisabled() })}>Confirm</button></div></div></div>`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+		$.bind_props($$props, { open });
+	});
+}
+=== 346 packages/svelte-lexical/src/lib/components/toolbar/dialogs/InsertYoutubeDialog.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 66,
+			"column": 10,
+			"character": 1979
+		},
+		"end": {
+			"line": 66,
+			"column": 45,
+			"character": 2014
+		}
+	}
+]
+
+=== 1595 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/CopyButton.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { $isCodeNode as isCodeNode } from '@lexical/code';
+
+import {
+	$getNearestNodeFromDOMNode as getNearestNodeFromDOMNode,
+	$getSelection as getSelection,
+	$setSelection as setSelection
+} from 'lexical';
+
+import { getEditor } from '../../../../composerContext.js';
+import { useDebounce } from '../utils.js';
+
+export default function CopyButton($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const editor = getEditor();
+		let { getCodeDOMNode } = $$props;
+		let isCopyCompleted = false;
+
+		const removeSuccessIcon = useDebounce(
+			() => {
+				isCopyCompleted = false;
+			},
+			1000
+		);
+
+		async function handleClick() {
+			const codeDOMNode = getCodeDOMNode();
+
+			if (!codeDOMNode) {
+				return;
+			}
+
+			let content = '';
+
+			editor.update(() => {
+				const codeNode = getNearestNodeFromDOMNode(codeDOMNode);
+
+				if (isCodeNode(codeNode)) {
+					content = codeNode.getTextContent();
+				}
+
+				const selection = getSelection();
+
+				setSelection(selection);
+			});
+
+			try {
+				await navigator.clipboard.writeText(content);
+				isCopyCompleted = true;
+				removeSuccessIcon();
+			} catch(err) {
+				// eslint-disable-next-line no-console
+				console.error('Failed to copy: ', err);
+			}
+		}
+
+		$$renderer.push(`<button type="button" class="menu-item" aria-label="copy">`);
+
+		if (isCopyCompleted) {
+			$$renderer.push(`<!--[0--><i class="format success"></i>`);
+		} else {
+			$$renderer.push(`<!--[-1--><i class="format copy"></i>`);
+		}
+
+		$$renderer.push(`<!--]--></button>`);
+	});
+}
+=== 306 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	css
+
+  .code-action-menu-container .prettier-wrapper {
+    position: relative;
+  }
+
+  .code-action-menu-container .prettier-wrapper .code-error-tips {
+    padding: 5px;
+    border-radius: 4px;
+    color: #fff;
+    background: #222;
+    margin-top: 4px;
+    position: absolute;
+    top: 26px;
+    right: 0;
+  }
+
+=== 2684 packages/svelte-lexical/src/lib/core/plugins/CodeBlock/CodeActionMenuPlugin/components/PrettierButton.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { getEditor } from '../../../../composerContext.js';
+import { CodeNode, $isCodeNode as isCodeNode } from '@lexical/code';
+import { $getNearestNodeFromDOMNode as getNearestNodeFromDOMNode } from 'lexical';
+
+import {
+	loadPrettierFormat,
+	loadPrettierParserByLang,
+	PRETTIER_OPTIONS_BY_LANG
+} from './PrettierLangOptions.js';
+
+export default function PrettierButton($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const editor = getEditor();
+		let { lang, getCodeDOMNode } = $$props;
+
+		function getPrettierOptions(lang) {
+			const options = PRETTIER_OPTIONS_BY_LANG[lang];
+
+			if (!options) {
+				throw new Error(`CodeActionMenuPlugin: Prettier does not support this language: ${lang}`);
+			}
+
+			return options;
+		}
+
+		let syntaxError = '';
+		let tipsVisible = false;
+
+		async function handleClick() {
+			const codeDOMNode = getCodeDOMNode();
+
+			if (!codeDOMNode) {
+				return;
+			}
+
+			try {
+				const format = await loadPrettierFormat();
+				const options = getPrettierOptions(lang);
+
+				options.plugins = await loadPrettierParserByLang(lang);
+
+				let codeNode;
+				let content = '';
+
+				editor.update(() => {
+					codeNode = getNearestNodeFromDOMNode(codeDOMNode);
+
+					if (isCodeNode(codeNode)) {
+						content = codeNode.getTextContent();
+					}
+				});
+
+				if (content) {
+					let parsed = '';
+
+					parsed = await format(content, options);
+
+					editor.update(() => {
+						if (parsed !== '') {
+							const selection = codeNode.select(0);
+
+							selection.insertText(parsed);
+							syntaxError = '';
+							tipsVisible = false;
+						}
+					});
+				}
+			} catch(error) {
+				setError(error);
+			}
+		}
+
+		function setError(error) {
+			if (error instanceof Error) {
+				syntaxError = error.message;
+				tipsVisible = true;
+			} else {
+				// eslint-disable-next-line no-console
+				console.error('Unexpected error: ', error);
+			}
+		}
+
+		function handleMouseEnter() {
+			if (syntaxError !== '') {
+				tipsVisible = true;
+			}
+		}
+
+		function handleMouseLeave() {
+			if (syntaxError !== '') {
+				tipsVisible = false;
+			}
+		}
+
+		$$renderer.push(`<div class="prettier-wrapper"><button type="button" class="menu-item" aria-label="prettier">`);
+
+		if (syntaxError) {
+			$$renderer.push(`<!--[0--><i class="format prettier-error"></i>`);
+		} else {
+			$$renderer.push(`<!--[-1--><i class="format prettier"></i>`);
+		}
+
+		$$renderer.push(`<!--]--></button> `);
+
+		if (tipsVisible) {
+			$$renderer.push(`<!--[0--><pre class="code-error-tips">${$.escape(syntaxError)}</pre>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
+=== 9792 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import './ImageNodeStyles.css';
+
+import {
+	$getSelection as getSelection,
+	$isNodeSelection as isNodeSelection,
+	$getNodeByKey as getNodeByKey,
+	$isRangeSelection as isRangeSelection,
+	createCommand,
+	SELECTION_CHANGE_COMMAND,
+	COMMAND_PRIORITY_LOW,
+	CLICK_COMMAND,
+	DRAGSTART_COMMAND,
+	KEY_ESCAPE_COMMAND,
+	KEY_ENTER_COMMAND
+} from 'lexical';
+
+import { onMount } from 'svelte';
+import { mergeRegister } from '@lexical/utils';
+import ImageResizer from './ImageResizer.svelte';
+import { $isImageNode as isImageNode } from './ImageNode.js';
+import { clearSelection, createNodeSelectionStore } from '../../nodeSelectionStore.js';
+import NestedComposer from '../../NestedComposer.svelte';
+import ContentEditable from '../../ContentEditable.svelte';
+import RichTextPlugin from '../RichTextPlugin.svelte';
+import PlaceHolder from '../PlaceHolder.svelte';
+import AutoFocusPlugin from '../AutoFocusPlugin.svelte';
+import { getImageHistoryPluginType, getIsEditable } from '../../composerContext.js';
+import { writable } from 'svelte/store';
+
+const imageCache = new Set();
+
+export const RIGHT_CLICK_IMAGE_COMMAND = createCommand('RIGHT_CLICK_IMAGE_COMMAND');
+
+export default function ImageComponent($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+
+		let {
+			src,
+			altText,
+			nodeKey,
+			width,
+			height,
+			maxWidth,
+			resizable,
+			showCaption,
+			caption,
+			captionsEnabled,
+			editor
+		} = $$props;
+
+		let selection = null;
+		let imageRef = null;
+		let buttonRef = writable(null);
+		let isSelected = createNodeSelectionStore(editor, nodeKey);
+		let isResizing = false;
+		let activeEditorRef;
+		let isEditable = getIsEditable();
+		let draggable = $.derived(() => $.store_get($$store_subs ??= {}, '$isSelected', isSelected) && isNodeSelection(selection) && !isResizing);
+		let isFocused = $.derived(() => ($.store_get($$store_subs ??= {}, '$isSelected', isSelected) || isResizing) && $.store_get($$store_subs ??= {}, '$isEditable', isEditable));
+
+		let promise = new Promise((resolve, reject) => {
+			if (imageCache.has(src)) {
+				resolve(null);
+			} else {
+				const img = new Image();
+
+				img.src = src;
+
+				img.onload = () => {
+					imageCache.add(src);
+					resolve(null);
+				};
+
+				img.onerror = () => {
+					reject(null);
+				};
+			}
+		});
+
+		const onEnter = (event) => {
+			const latestSelection = getSelection();
+			const buttonElem = $.store_get($$store_subs ??= {}, '$buttonRef', buttonRef);
+
+			if ($.store_get($$store_subs ??= {}, '$isSelected', isSelected) && isNodeSelection(latestSelection) && latestSelection.getNodes().length === 1) {
+				if (showCaption) {
+					// Move focus into nested editor
+					selection = null;
+
+					event.preventDefault();
+					caption.focus();
+
+					return true;
+				} else if (buttonElem !== null && buttonElem !== document.activeElement) {
+					event.preventDefault();
+					buttonElem.focus();
+
+					return true;
+				}
+			}
+
+			return false;
+		};
+
+		const onEscape = (event) => {
+			if (activeEditorRef === caption || $.store_get($$store_subs ??= {}, '$buttonRef', buttonRef) === event.target) {
+				selection = null;
+
+				editor.update(() => {
+					$.store_set(isSelected, true);
+
+					const parentRootElement = editor.getRootElement();
+
+					if (parentRootElement !== null) {
+						parentRootElement.focus();
+					}
+				});
+
+				return true;
+			}
+
+			return false;
+		};
+
+		const onClick = (payload) => {
+			const event = payload;
+
+			if (isResizing) {
+				return true;
+			}
+
+			if (event.target === imageRef) {
+				if (event.shiftKey) {
+					$.store_set(isSelected, !$.store_get($$store_subs ??= {}, '$isSelected', isSelected));
+				} else {
+					clearSelection(editor);
+					$.store_set(isSelected, true);
+				}
+
+				return true;
+			}
+
+			return false;
+		};
+
+		const onRightClick = (event) => {
+			editor.getEditorState().read(() => {
+				const latestSelection = getSelection();
+				const domElement = event.target;
+
+				if (domElement.tagName === 'IMG' && isRangeSelection(latestSelection) && latestSelection.getNodes().length === 1) {
+					editor.dispatchCommand(RIGHT_CLICK_IMAGE_COMMAND, event);
+				}
+			});
+		};
+
+		onMount(() => {
+			const rootElement = editor.getRootElement();
+
+			const unregister = mergeRegister(
+				editor.registerUpdateListener(({ editorState }) => {
+					const updatedSelection = editorState.read(() => getSelection());
+
+					if (isNodeSelection(updatedSelection)) {
+						selection = updatedSelection;
+					} else {
+						selection = null;
+					}
+				}),
+				editor.registerCommand(
+					SELECTION_CHANGE_COMMAND,
+					(_, activeEditor) => {
+						activeEditorRef = activeEditor;
+
+						return false;
+					},
+					COMMAND_PRIORITY_LOW
+				),
+				editor.registerCommand(CLICK_COMMAND, onClick, COMMAND_PRIORITY_LOW),
+				editor.registerCommand(RIGHT_CLICK_IMAGE_COMMAND, onClick, COMMAND_PRIORITY_LOW),
+				editor.registerCommand(
+					DRAGSTART_COMMAND,
+					(event) => {
+						if (event.target === imageRef) {
+							// TODO This is just a temporary workaround for FF to behave like other browsers.
+							// Ideally, this handles drag & drop too (and all browsers).
+							event.preventDefault();
+
+							return true;
+						}
+
+						return false;
+					},
+					COMMAND_PRIORITY_LOW
+				),
+				editor.registerCommand(KEY_ENTER_COMMAND, onEnter, COMMAND_PRIORITY_LOW),
+				editor.registerCommand(KEY_ESCAPE_COMMAND, onEscape, COMMAND_PRIORITY_LOW)
+			);
+
+			rootElement?.addEventListener('contextmenu', onRightClick);
+
+			return () => {
+				unregister();
+				rootElement?.removeEventListener('contextmenu', onRightClick);
+			};
+		});
+
+		const setShowCaption = () => {
+			editor.update(() => {
+				const node = getNodeByKey(nodeKey);
+
+				if (isImageNode(node)) {
+					node.setShowCaption(true);
+				}
+			});
+		};
+
+		const onResizeEnd = (nextWidth, nextHeight) => {
+			// Delay hiding the resize bars for click case
+			setTimeout(
+				() => {
+					isResizing = false;
+				},
+				200
+			);
+
+			editor.update(() => {
+				const node = getNodeByKey(nodeKey);
+
+				if (isImageNode(node)) {
+					node.setWidthAndHeight(nextWidth, nextHeight);
+				}
+			});
+		};
+
+		const onResizeStart = () => {
+			isResizing = true;
+		};
+
+		const historyPlugin = getImageHistoryPluginType();
+		let dimensions = null;
+
+		function isSVG(src) {
+			return src.toLowerCase().endsWith('.svg');
+		}
+
+		const isSVGImage = isSVG(src);
+
+		// Set initial dimensions for SVG images
+		// Calculate final dimensions with proper scaling
+		function calculateDimensions() {
+			if (!isSVGImage) {
+				return { height, maxWidth, width };
+			}
+
+			// Use natural dimensions if available, otherwise fallback to defaults
+			const naturalWidth = dimensions?.width || 200;
+
+			const naturalHeight = dimensions?.height || 200;
+			let finalWidth = naturalWidth;
+			let finalHeight = naturalHeight;
+
+			// Scale down if width exceeds maxWidth while maintaining aspect ratio
+			if (finalWidth > maxWidth) {
+				const scale = maxWidth / finalWidth;
+
+				finalWidth = maxWidth;
+				finalHeight = Math.round(finalHeight * scale);
+			}
+
+			// Scale down if height exceeds maxHeight while maintaining aspect ratio
+			const maxHeight = 500;
+
+			if (finalHeight > maxHeight) {
+				const scale = maxHeight / finalHeight;
+
+				finalHeight = maxHeight;
+				finalWidth = Math.round(finalWidth * scale);
+			}
+
+			return { height: finalHeight, maxWidth, width: finalWidth };
+		}
+
+		const imageStyle = $.derived(calculateDimensions);
+
+		$$renderer.push(`<div${$.attr('draggable', draggable())}>`);
+
+		$.await(
+			$$renderer,
+			promise,
+			() => {
+				$$renderer.push(`<p>...loading image</p>`);
+			},
+			(_) => {
+				$$renderer.push(`<img${$.attr('src', src)}${$.attr('alt', altText)}${$.attr_style(`height:${imageStyle().height === 'inherit' ? 'inherit' : imageStyle().height + 'px'};max-width:${$.stringify(maxWidth)}px;width:${imageStyle().width === 'inherit' ? 'inherit' : imageStyle().width + 'px'};`)} draggable="false"${$.attr_class('', void 0, {
+					'focused': isFocused(),
+					'draggable': isFocused() && isNodeSelection(selection)
+				})} onload="this.__e=event"/>`);
+			}
+		);
+
+		$$renderer.push(`<!--]--></div> `);
+
+		if (showCaption) {
+			$$renderer.push(`<!--[0--><div class="image-caption-container">`);
+
+			NestedComposer($$renderer, {
+				initialEditor: caption,
+				parentEditor: editor,
+				children: ($$renderer) => {
+					AutoFocusPlugin($$renderer, {});
+					$$renderer.push(`<!----> `);
+
+					if (historyPlugin.componentType) {
+						$$renderer.push('<!--[-->');
+						historyPlugin.componentType($$renderer, $.spread_props([historyPlugin.props]));
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+
+					$$renderer.push(` `);
+					RichTextPlugin($$renderer, {});
+					$$renderer.push(`<!----> `);
+					ContentEditable($$renderer, { className: 'ImageNode__contentEditable' });
+					$$renderer.push(`<!----> `);
+
+					PlaceHolder($$renderer, {
+						className: 'ImageNode__placeholder',
+						children: ($$renderer) => {
+							$$renderer.push(`<!---->Enter image caption...`);
+						},
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!---->`);
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (resizable && isNodeSelection(selection) && isFocused()) {
+			$$renderer.push('<!--[0-->');
+
+			ImageResizer($$renderer, {
+				showCaption,
+				setShowCaption,
+				editor,
+				buttonRef,
+				imageRef,
+				maxWidth,
+				onResizeStart,
+				onResizeEnd,
+				captionsEnabled
+			});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 1808 packages/svelte-lexical/src/lib/core/plugins/Image/ImageComponent.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `editor`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 44,
+			"character": 2229
+		},
+		"end": {
+			"line": 79,
+			"column": 50,
+			"character": 2235
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `nodeKey`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 79,
+			"column": 52,
+			"character": 2237
+		},
+		"end": {
+			"line": 79,
+			"column": 59,
+			"character": 2244
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `src`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 274,
+			"column": 27,
+			"character": 7265
+		},
+		"end": {
+			"line": 274,
+			"column": 30,
+			"character": 7268
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 330,
+			"column": 2,
+			"character": 8659
+		},
+		"end": {
+			"line": 361,
+			"column": 10,
+			"character": 9562
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 334,
+			"column": 6,
+			"character": 8731
+		},
+		"end": {
+			"line": 334,
+			"column": 31,
+			"character": 8756
+		}
+	}
+]
+
+=== 229 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	css
+
+  /* :global {*/
+    @import 'bluesky-post-embed/style.css';
+    @import 'bluesky-post-embed/themes/light.css' (prefers-color-scheme: light);
+    @import 'bluesky-post-embed/themes/dim.css' (prefers-color-scheme: dark);
+  /*}*/
+
+=== 1270 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { renderPost, fetchPost } from 'bluesky-post-embed/core';
+import BlockWithAlignableContents from '../BlockWithAlignableContents.svelte';
+
+export default function BlueskyPostComponent($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const { className, format, nodeKey, profile, postKey } = $$props;
+		const data = $.derived(() => fetchPost({ uri: `at://${profile}/app.bsky.feed.post/${postKey}` }));
+
+		BlockWithAlignableContents($$renderer, {
+			className,
+			format,
+			nodeKey,
+			children: ($$renderer) => {
+				$$renderer.push(`<div style="display: inline-block; width: 550px">`);
+
+				$.await(
+					$$renderer,
+					data(),
+					() => {
+						$$renderer.push(`<p>...loading</p>`);
+					},
+					(data) => {
+						const render = renderPost(data);
+
+						$.await(
+							$$renderer,
+							render,
+							() => {
+								$$renderer.push(`<p>...rendering</p>`);
+							},
+							(render) => {
+								$$renderer.push(`<bluesky-post${$.attr('src', data.thread?.post.uri)}>${$.html(render)}</bluesky-post>`);
+							}
+						);
+
+						$$renderer.push(`<!--]-->`);
+					}
+				);
+
+				$$renderer.push(`<!--]--></div>`);
+			},
+			$$slots: { default: true }
+		});
+	});
+}
+=== 1074 packages/svelte-lexical/src/lib/core/plugins/bluesky/BlueskyPostComponent.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 25,
+			"column": 4,
+			"character": 737
+		},
+		"end": {
+			"line": 37,
+			"column": 12,
+			"character": 1098
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 28,
+			"column": 6,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 40,
+			"character": 832
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 29,
+			"column": 6,
+			"character": 839
+		},
+		"end": {
+			"line": 36,
+			"column": 14,
+			"character": 1085
+		}
+	}
+]
+
+=== 1334 packages/svelte-lexical/src/lib/core/plugins/twitter/TweetComponent.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import BlockWithAlignableContents from '../BlockWithAlignableContents.svelte';
+
+export default function TweetComponent($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let isTwitterScriptLoading = true;
+		const WIDGET_SCRIPT_URL = 'https://platform.twitter.com/widgets.js';
+
+		let {
+			className,
+			format,
+			loadingComponent,
+			nodeKey,
+			onError,
+			onLoad,
+			tweetID
+		} = $$props;
+
+		let containerRef = null;
+		let previousTweetIDRef = '';
+		let isTweetLoading = false;
+
+		const createTweet = async () => {
+			try {
+				// @ts-expect-error Twitter is attached to the window.
+				await window.twttr.widgets.createTweet(tweetID, containerRef);
+
+				isTweetLoading = false;
+				isTwitterScriptLoading = false;
+
+				if (onLoad) {
+					onLoad();
+				}
+			} catch(error) {
+				if (onError) {
+					onError(String(error));
+				}
+			}
+		};
+
+		BlockWithAlignableContents($$renderer, {
+			className,
+			format,
+			nodeKey,
+			children: ($$renderer) => {
+				if (isTweetLoading) {
+					$$renderer.push(`<!--[0-->${$.escape(loadingComponent)}`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <div style="display: inline-block; width: 550px"></div>`);
+			},
+			$$slots: { default: true }
+		});
+	});
+}

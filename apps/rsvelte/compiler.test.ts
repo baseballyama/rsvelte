@@ -345,6 +345,33 @@ test('warningFilter drops the warnings it rejects', () => {
 	);
 });
 
+test('experimental.async compiles `await` to the official code, and is off by default', () => {
+	const component = `<script>
+	import { load } from './data.js';
+	const data = await load();
+</script>
+
+{#each await load(data) as item}<p>{await item}</p>{/each}
+`;
+	const module = 'export async function f(x) { for await (const y of x) await y; }';
+	assert.throws(() => rsvelte.compile(component, {}), { code: 'experimental_async' });
+	for (const generate of ['client', 'server'] as const) {
+		for (const dev of [false, true]) {
+			const options = { filename: 'src/App.svelte', generate, dev, experimental: { async: true } };
+			assert.equal(
+				ast(rsvelte.compile(component, options).js.code),
+				ast(official.compile(component, options).js.code),
+				`${generate} dev=${dev}`,
+			);
+			assert.equal(
+				ast(rsvelte.compileModule(module, options).js.code),
+				ast(official.compileModule(module, options).js.code),
+				`module ${generate} dev=${dev}`,
+			);
+		}
+	}
+});
+
 /** Options the official types refuse too. */
 const invalid = (options: object) => options as never;
 
@@ -360,9 +387,18 @@ test('an option this compiler does not take throws, and its default is taken', (
 		() => rsvelte.compileModule('', invalid({ preserveWhitespace: true })),
 		/does not take the option `preserveWhitespace`/,
 	);
+	assert.throws(
+		() => rsvelte.compile('', invalid({ experimental: { customRenderer: true } })),
+		/does not take the option `experimental.customRenderer`/,
+	);
+	assert.throws(
+		() => rsvelte.compileModule('', invalid({ experimental: { async: 1 } })),
+		/takes `experimental.async` only as a boolean/,
+	);
 	const built = rsvelte.compile('<p>a</p>', {
 		css: 'external',
 		dev: false,
+		experimental: { async: false },
 		hmr: false,
 		runes: undefined,
 	});

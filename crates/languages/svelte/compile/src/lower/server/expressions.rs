@@ -13,6 +13,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
     pub(super) fn rewrite(&self) -> ScriptRewrite<'_, 'o> {
         ScriptRewrite {
             dev: self.development.dev,
+            experimental_async: self.waits.suspends(),
             tracker: Some(self.tracker),
             ..ScriptRewrite::new(self.b, Target::Server, self.res, Unit::Component)
         }

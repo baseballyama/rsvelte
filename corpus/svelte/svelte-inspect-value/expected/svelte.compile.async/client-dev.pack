@@ -1,0 +1,4975 @@
+# rsvelte pack 1
+=== 1830 apps/docs/src/examples/Functions.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Functions[$.FILENAME] = 'apps/docs/src/examples/Functions.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Inspect from '@components/Inspect.svelte';
+import { getContext } from 'svelte';
+
+export default function Functions($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Functions);
+	getContext('toc')?.set('Functions', 'functions');
+
+	const arrowFunction = eval(`(num) => num * 2`);
+	const asyncFn = eval(`async (num) => num * 2`);
+
+	const someFunction = eval(`(function someFunction(some, thing) {
+    if (!some) return thing
+    const obj = {
+      some: thing,
+      thing: some,
+      [Symbol('oh')]: 'doodle',
+    }
+
+    try {
+      Math.random()
+    } catch {
+      const { log } = console
+      log('oh no')
+      log(obj)
+    }
+    return some + ' ' + thing
+  })`);
+
+	const generator = eval(`(function* fibonacci() {
+    let current = 1
+    let next = 1
+    while (true) {
+      yield current
+      ;[current, next] = [next, current + next]
+    }
+  })`);
+
+	const asyncGenerator = eval(`(async function* suspensefulFibonacci() {
+  let current = 1
+  let next = 1
+  while (true) {
+    await new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(undefined)
+      }, 1000)
+    })
+    yield current
+    ;[current, next] = [next, current + next]
+  }
+})`);
+
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(() => ({
+			arrowFunction,
+			asyncFn,
+			someFunction,
+			generator,
+			asyncGenerator
+		}));
+
+		$.add_svelte_meta(
+			() => Inspect($$anchor, {
+				get values() {
+					return $.get($0);
+				},
+				expandLevel: 0
+			}),
+			'component',
+			Functions,
+			50,
+			0,
+			{ componentTag: 'Inspect' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 1688 apps/docs/src/examples/Iterators.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Iterators[$.FILENAME] = 'apps/docs/src/examples/Iterators.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Inspect } from '@components';
+
+export default function Iterators($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Iterators);
+
+	function* fibonacci() {
+		let current = 1;
+		let next = 1;
+
+		while (true) {
+			yield current;
+			[current, next] = [next, current + next];
+		}
+	}
+
+	async function* suspensefulFibonacci() {
+		let current = 1;
+		let next = 1;
+
+		while (true) {
+			(await $.track_reactivity_loss(new Promise((resolve) => {
+				setTimeout(
+					() => {
+						resolve(undefined);
+					},
+					Math.ceil(Math.random() * 1000)
+				);
+			})))();
+
+			yield current;
+			[current, next] = [next, current + next];
+		}
+	}
+
+	let iterators = {
+		fibonacci: fibonacci(),
+		suspensefulFibonacci: suspensefulFibonacci(),
+		array: [1, 2, 3, 4].values(),
+		set: new Set([12, 34, 45]).values(),
+		map: new Map([
+			[0, 0],
+			[{ id: 123 }, 1],
+			[[1, 2, 3], 2],
+			[Symbol('key'), 'value'],
+			[
+				Promise.resolve('foo'),
+				{
+					get something() {
+						return 'something';
+					}
+				}
+			]
+		]).entries(),
+		stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator]()
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Inspect($$anchor, {
+			class: 'not-content mt',
+			expandLevel: 0,
+			previewDepth: 20,
+			previewEntries: 100,
+			get values() {
+				return iterators;
+			}
+		}),
+		'component',
+		Iterators,
+		53,
+		0,
+		{ componentTag: 'Inspect' }
+	);
+
+	return $.pop($$exports);
+}
+=== 1631 apps/docs/src/examples/panel/PanelExample.svelte	css
+
+  .panel-example.svelte-1qmwdx9 {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1ch;
+    border-radius: 8px;
+    background-color: rgb(94, 84, 106);
+    padding: 2ch;
+    width: 100%;
+    height: 800px;
+    overflow: hidden;
+    color: black;
+    font-size: 12px;
+    font-family: monospace;
+  }
+
+  .new-todo.svelte-1qmwdx9 {
+    margin: 2em 0 1em 0;
+    width: 100%;
+    font-size: 1.4em;
+  }
+
+  .board.svelte-1qmwdx9 {
+    margin: 0 3em;
+    max-width: 36em;
+  }
+
+  .left.svelte-1qmwdx9,
+  .right.svelte-1qmwdx9 {
+    float: left;
+    box-sizing: border-box;
+    padding: 0 1em 0 0;
+    width: 50%;
+
+    button:where(.svelte-1qmwdx9) {
+      float: right;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-sizing: border-box;
+      border: none;
+      background-color: transparent;
+      padding: 0 0.5em;
+      height: 1em;
+      color: rgb(170, 30, 30);
+      line-height: 1;
+    }
+  }
+
+  h2.svelte-1qmwdx9 {
+    font-weight: 200;
+    font-size: 2em;
+    user-select: none;
+  }
+
+  label.svelte-1qmwdx9 {
+    display: block;
+    top: 0;
+    left: 0;
+    margin: 0 auto 0.5em auto;
+    border-radius: 2px;
+    background-color: #eee;
+    padding: 0.5em;
+    color: black;
+    font-size: 1em;
+    line-height: 1;
+    user-select: none;
+  }
+
+  input.svelte-1qmwdx9 {
+    margin: 0;
+  }
+
+  .right.svelte-1qmwdx9 label:where(.svelte-1qmwdx9) {
+    background-color: rgb(180, 240, 100);
+  }
+
+  label.svelte-1qmwdx9:hover button:where(.svelte-1qmwdx9) {
+    opacity: 1;
+  }
+
+  p.svelte-1qmwdx9 {
+    color: var(--_text-color);
+  }
+
+=== 9161 apps/docs/src/examples/panel/PanelExample.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+PanelExample[$.FILENAME] = 'apps/docs/src/examples/panel/PanelExample.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { globalOpts } from '@components/global-opts/globalopts.svelte';
+import { onMount } from 'svelte';
+import Inspect, { addToPanel } from 'svelte-inspect-value';
+import { flip } from 'svelte/animate';
+import { quintOut } from 'svelte/easing';
+import { crossfade } from 'svelte/transition';
+
+var root = $.add_locations($.from_html(`<button>toggle fullscreen</button>`), PanelExample[$.FILENAME], [[92, 4]]);
+var root_1 = $.add_locations($.from_html(`<p style="font-size: 1rem;background-color: var(--_background-color); width: 100%; padding: 0.5em; border-radius: var(--_border-radius); border: 1px solid var(--_border-color); text-align: center" class="svelte-1qmwdx9">👈 Try resizing the panel!<br/> Double-click the edge to reset size.</p>`), PanelExample[$.FILENAME], [[106, 4, [[109, 32]]]]);
+var root_2 = $.add_locations($.from_html(`<label class="svelte-1qmwdx9"><input type="checkbox" class="svelte-1qmwdx9"/> <button class="svelte-1qmwdx9">x</button> <button class="svelte-1qmwdx9">i</button></label>`), PanelExample[$.FILENAME], [[125, 8, [[126, 10], [128, 10], [129, 10]]]]);
+var root_3 = $.add_locations($.from_html(`<label class="svelte-1qmwdx9"><input type="checkbox" class="svelte-1qmwdx9"/> <button class="svelte-1qmwdx9">x</button></label>`), PanelExample[$.FILENAME], [[137, 8, [[138, 10], [140, 10]]]]);
+
+var root_4 = $.add_locations($.from_html(`<div class="panel-example not-content svelte-1qmwdx9"><!> <!> <div class="board svelte-1qmwdx9"><input class="new-todo svelte-1qmwdx9" name="new-todo" placeholder="what needs to be done?"/> <div class="left svelte-1qmwdx9"><h2 class="svelte-1qmwdx9">todo</h2> <!></div> <div class="right svelte-1qmwdx9"><h2 class="svelte-1qmwdx9">done</h2> <!></div></div> <!></div>`), PanelExample[$.FILENAME], [
+	[
+		90,
+		0,
+		[
+			[
+				114,
+				2,
+				[[115, 4], [122, 4, [[123, 6]]], [134, 4, [[135, 6]]]]
+			]
+		]
+	]
+]);
+
+export default function PanelExample($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, PanelExample);
+
+	let board;
+	let fullscreenAvailable = $.tag($.state(false), 'fullscreenAvailable');
+
+	onMount(() => {
+		$.set(fullscreenAvailable, document.fullscreenEnabled, true);
+	});
+
+	const [send, receive] = crossfade({
+		fallback(node) {
+			const style = getComputedStyle(node);
+			const transform = $.strict_equals(style.transform, 'none') ? '' : style.transform;
+
+			return {
+				duration: 600,
+				easing: quintOut,
+				css: (t) => `
+					transform: ${transform} scale(${t});
+					opacity: ${t}
+				`
+			};
+		}
+	});
+
+	let todos = $.tag(
+		$.state($.proxy([
+			{ id: 1, done: false, description: 'write some docs' },
+			{ id: 2, done: false, description: 'tune the banjo' },
+			{ id: 3, done: false, description: 'fix some bugs' },
+			{ id: 4, done: false, description: 'mow the lawn' },
+			{ id: 5, done: true, description: 'feed the turtle' }
+		])),
+		'todos'
+	);
+
+	// svelte-ignore state_referenced_locally
+	let uid = $.get(todos).length + 1;
+
+	// @ts-expect-error foo
+	function add(input) {
+		const todo = { id: uid++, done: false, description: input.value };
+
+		$.set(todos, [todo, ...$.get(todos)], true);
+		input.value = '';
+	}
+
+	// @ts-expect-error foo
+	function remove(todo) {
+		$.set(todos, $.get(todos).filter((t) => $.strict_equals(t, todo, false)), true);
+	}
+
+	let todo = $.tag($.derived(() => $.get(todos).filter((t) => !t.done)), 'todo');
+	let done = $.tag($.derived(() => $.get(todos).filter((t) => t.done)), 'done');
+
+	addToPanel(
+		'isTurtleFed',
+		() => {
+			const turtle = $.get(todos).find((t) => t.description.includes('turtle'));
+
+			if (turtle) {
+				return turtle.done;
+			}
+
+			return 'dunno';
+		},
+		'App.svelte'
+	);
+
+	addToPanel('allTodos', () => $.get(todos), 'Added manually');
+
+	async function toggleFullscreen() {
+		if (!document.fullscreenElement) {
+			try {
+				(await $.track_reactivity_loss(board.requestFullscreen({ navigationUI: 'show' })))();
+			} catch(e) {
+				console.error('Error when requesting fullscreen');
+			}
+		} else {
+			(await $.track_reactivity_loss(document.exitFullscreen()))();
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_4();
+	var node_1 = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var button = root();
+
+			$.delegated('click', button, toggleFullscreen);
+			root.hydrate_assign_locations(button);
+			$.append($$anchor, button);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(fullscreenAvailable)) $$render(consequent);
+			}),
+			'if',
+			PanelExample,
+			91,
+			2
+		);
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		let $0 = $.derived(() => ({ todo: $.get(todo), done: $.get(done) }));
+
+		$.add_svelte_meta(
+			() => $.component(node_2, () => Inspect.Panel, ($$anchor, Inspect_Panel) => {
+				Inspect_Panel($$anchor, $.spread_props(() => globalOpts, {
+					get values() {
+						return $.get($0);
+					},
+					align: 'right bottom',
+					heading: 'todos',
+					expandLevel: 1,
+					previewEntries: Infinity,
+					style: 'position:absolute',
+					appearance: 'solid',
+					open: true,
+					zIndex: 999,
+					children: $.wrap_snippet(PanelExample, ($$anchor, $$slotProps) => {
+						var p = root_1();
+
+						root_1.hydrate_assign_locations(p);
+						$.append($$anchor, p);
+					}),
+					$$slots: { default: true }
+				}));
+			}),
+			'component',
+			PanelExample,
+			94,
+			2,
+			{ componentTag: 'Inspect.Panel' }
+		);
+	}
+
+	var div_1 = $.sibling(node_2, 2);
+	var input_1 = $.child(div_1);
+	var div_2 = $.sibling(input_1, 2);
+	var node_3 = $.sibling($.child(div_2), 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_3, 25, () => $.get(todos).filter((t) => !t.done), (todo) => todo.id, ($$anchor, todo, $$index, $$array) => {
+			var label = root_2();
+			var input_2 = $.child(label);
+
+			$.remove_input_defaults(input_2);
+			$.validate_binding('bind:checked={todo.done}', [], () => $.get(todo), () => 'done', 126, 57);
+
+			var text = $.sibling(input_2);
+			var button_1 = $.sibling(text);
+			var button_2 = $.sibling(button_1, 2);
+
+			$.reset(label);
+
+			$.template_effect(() => {
+				$.set_attribute(input_2, 'name', $.get(todo).description);
+				$.set_text(text, ` ${$.get(todo).description ?? ''} `);
+			});
+
+			$.bind_checked(
+				input_2,
+				function get() {
+					return $.get(todo).done;
+				},
+				function set($$value) {
+					($.get(todo).done = $$value);
+				}
+			);
+
+			$.delegated('click', button_1, function click() {
+				return remove($.get(todo));
+			});
+
+			$.delegated('click', button_2, function click_1() {
+				return addToPanel(`todo.${$.get(todo).id}`, () => $.get(todo));
+			});
+
+			$.transition(1, label, () => receive, () => ({ key: $.get(todo).id }));
+			$.transition(2, label, () => send, () => ({ key: $.get(todo).id }));
+			$.animation(label, () => flip, null);
+			root_2.hydrate_assign_locations(label);
+			$.append($$anchor, label);
+		}),
+		'each',
+		PanelExample,
+		124,
+		6
+	);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var node_4 = $.sibling($.child(div_3), 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_4, 25, () => $.get(todos).filter((t) => t.done), (todo) => todo.id, ($$anchor, todo, $$index_1, $$array_1) => {
+			var label_1 = root_3();
+			var input_3 = $.child(label_1);
+
+			$.remove_input_defaults(input_3);
+			$.validate_binding('bind:checked={todo.done}', [], () => $.get(todo), () => 'done', 138, 57);
+
+			var text_1 = $.sibling(input_3);
+			var button_3 = $.sibling(text_1);
+
+			$.reset(label_1);
+
+			$.template_effect(() => {
+				$.set_attribute(input_3, 'name', $.get(todo).description);
+				$.set_text(text_1, ` ${$.get(todo).description ?? ''} `);
+			});
+
+			$.bind_checked(
+				input_3,
+				function get() {
+					return $.get(todo).done;
+				},
+				function set($$value) {
+					($.get(todo).done = $$value);
+				}
+			);
+
+			$.delegated('click', button_3, function click_2() {
+				return remove($.get(todo));
+			});
+
+			$.transition(1, label_1, () => receive, () => ({ key: $.get(todo).id }));
+			$.transition(2, label_1, () => send, () => ({ key: $.get(todo).id }));
+			$.animation(label_1, () => flip, null);
+			root_3.hydrate_assign_locations(label_1);
+			$.append($$anchor, label_1);
+		}),
+		'each',
+		PanelExample,
+		136,
+		6
+	);
+
+	$.reset(div_3);
+	$.reset(div_1);
+
+	var node_5 = $.sibling(div_1, 2);
+
+	{
+		let $0 = $.derived(() => ({ msg: 'add to panel from here 👉', allTodos: $.get(todos) }));
+
+		$.add_svelte_meta(
+			() => Inspect(node_5, $.spread_props(() => globalOpts, {
+				get values() {
+					return $.get($0);
+				},
+				showLength: false,
+				name: 'all',
+				style: 'max-width: 420px'
+			})),
+			'component',
+			PanelExample,
+			146,
+			2,
+			{ componentTag: 'Inspect' }
+		);
+	}
+
+	$.reset(div);
+	$.bind_this(div, ($$value) => board = $$value, () => board);
+
+	$.delegated('keydown', input_1, function keydown(event) {
+		return $.strict_equals(event.key, 'Enter') && add(event.target);
+	});
+
+	root_4.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click', 'keydown']);
+=== 542 packages/svelte/src/doclib/Ace.svelte	css
+
+  .wrapper.svelte-12y4zxs {
+    position: relative;
+    border: 1px solid var(--docs-border-color);
+    border-radius: 8px;
+    background-color: #1e2c3e;
+    padding: 0.5em;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .wrapper.svelte-12y4zxs:focus-within {
+    border-color: var(--red);
+
+    &.valid {
+      border-color: var(--green);
+    }
+  }
+
+  .ace.svelte-12y4zxs {
+    width: 100%;
+    height: auto;
+  }
+
+  span.svelte-12y4zxs {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 10px;
+    font-family: monospace;
+  }
+
+=== 3045 packages/svelte/src/doclib/Ace.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Ace[$.FILENAME] = 'packages/svelte/src/doclib/Ace.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { browser } from '$app/environment';
+import { untrack } from 'svelte';
+
+var root = $.add_locations($.from_html(`<div><div class="ace svelte-12y4zxs"></div> <span class="svelte-12y4zxs"><!></span></div>`), Ace[$.FILENAME], [[71, 0, [[72, 2], [73, 2]]]]);
+
+export default function Ace($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Ace);
+
+	let editor = $.tag($.state(void 0), 'editor');
+	let div = $.tag($.state(void 0), 'div');
+
+	function setValue(value) {
+		$.get(editor)?.setValue(value);
+	}
+
+	async function initEditor(ele) {
+		const { default: ace } = (await $.track_reactivity_loss(import('brace')))();
+
+		$.set(editor, ace.edit(ele), true);
+
+		if ($.get(editor)) {
+			$.get(editor).$blockScrolling = Infinity;
+		}
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		window['ace'] = ace;
+
+		//@ts-expect-error nonono
+		(await $.track_reactivity_loss(import('brace/mode/javascript')))();
+
+		(await $.track_reactivity_loss(import('./brace-theme.js')))();
+
+		if ($.get(editor)) {
+			$.get(editor).$blockScrolling = Infinity;
+			$.get(editor).setTheme('ace/theme/inspect');
+			$.get(editor).getSession().setMode('ace/mode/javascript');
+
+			$.get(editor).setOptions({
+				maxLines: 100,
+				minLines: 12,
+				showLineNumbers: false,
+				showFoldWidgets: false,
+				showPrintMargin: false,
+				showGutter: false,
+				highlightActiveLine: false
+			});
+
+			// editor!.setValue('const hello = "hello world!"')
+			$.get(editor).session.on('change', () => {
+				const val = $.get(editor)?.getValue();
+
+				if (val && $$props.onchange) {
+					$$props.onchange(val);
+				}
+			});
+		}
+	}
+
+	$.user_effect(() => {
+		if ($.get(editor) && $$props.value) {
+			$.get(editor).setValue($$props.value, -1);
+			$.get(editor).resize(true);
+		}
+	});
+
+	$.user_effect(() => {
+		if ($.get(div) && browser) {
+			untrack(() => {
+				if ($.get(div)) initEditor($.get(div));
+			});
+		}
+
+		return () => {
+			$.get(editor)?.destroy();
+		};
+	});
+
+	var $$exports = {
+		...$.legacy_api(),
+		get setValue() {
+			return setValue;
+		}
+	};
+
+	var div_1 = root();
+	let classes;
+	var div_2 = $.child(div_1);
+
+	$.bind_this(div_2, ($$value) => $.set(div, $$value), () => $.get(div));
+
+	var span = $.sibling(div_2, 2);
+	var node = $.child(span);
+
+	{
+		var consequent = ($$anchor) => {
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $$props.message));
+			$.append($$anchor, text);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.message) $$render(consequent);
+			}),
+			'if',
+			Ace,
+			74,
+			5
+		);
+	}
+
+	$.reset(span);
+	$.reset(div_1);
+	$.template_effect(() => classes = $.set_class(div_1, 1, 'wrapper svelte-12y4zxs', null, classes, { valid: $$props.valid }));
+	root.hydrate_assign_locations(div_1);
+	$.append($$anchor, div_1);
+
+	return $.pop($$exports);
+}
+=== 346 packages/svelte/src/doclib/Ace.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 71,
+			"column": 21,
+			"character": 1785
+		},
+		"end": {
+			"line": 71,
+			"column": 32,
+			"character": 1796
+		}
+	}
+]
+
+=== 1204 packages/svelte/src/doclib/Code.svelte	css
+
+  .code.svelte-1g6xvrs {
+    position: relative;
+    border: 1px solid var(--docs-border-color);
+    border-radius: 8px;
+    background-color: var(--bg-code);
+    padding: 1em;
+    overflow: hidden;
+    font-size: 12px;
+
+    & .shiki {
+      border: none;
+    }
+  }
+
+  .code.multi.svelte-1g6xvrs {
+    border-top-left-radius: 0;
+
+    .label:where(.svelte-1g6xvrs) {
+      display: none;
+      opacity: 0;
+    }
+  }
+
+  .util.svelte-1g6xvrs {
+    /* color: var(--fg); */
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    z-index: 10;
+    border-bottom: 1px solid var(--docs-border-color);
+    border-left: 1px solid var(--docs-border-color);
+    border-radius: 0 8px 0 8px;
+    background-color: var(--bg-lighter);
+    padding-inline: 0.5em;
+    padding-block: 0.25em;
+    font-size: 14px;
+    font-size: 12px;
+    font-family: monospace;
+
+    button:where(.svelte-1g6xvrs) {
+      transition: all 250ms linear;
+      border: none;
+      padding: 0;
+      width: 1em;
+      height: 1em;
+
+      &.copied {
+        color: var(--green);
+      }
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+=== 5258 packages/svelte/src/doclib/Code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Code[$.FILENAME] = 'packages/svelte/src/doclib/Code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Copy from '$doclib/icons/Copy.svelte';
+import Inspect from '$lib/Inspect.svelte';
+import { getContext } from 'svelte';
+import { fly } from 'svelte/transition';
+import { highlight } from './shiki.js';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'code',
+	'label',
+	'language',
+	'children'
+]);
+
+var root = $.add_locations($.from_html(`<!> <button>retry</button>`, 1), Code[$.FILENAME], [[42, 4]]);
+var root_1 = $.add_locations($.from_html(`<div class="label svelte-1g6xvrs"> </div>`), Code[$.FILENAME], [[47, 8]]);
+var root_2 = $.add_locations($.from_html(`<div></div>`), Code[$.FILENAME], [[58, 8]]);
+var root_3 = $.add_locations($.from_html(`<div><div class="util svelte-1g6xvrs"><!> <button title="copy code"><!></button></div> <!></div>`), Code[$.FILENAME], [[44, 2, [[45, 4, [[49, 6]]]]]]);
+
+export default function Code($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code);
+
+	let label = $.prop($$props, 'label', 3, 'example'),
+		language = $.prop($$props, 'language', 3, 'svelte'),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const multi = getContext('multi');
+	let highlighted = $.tag($.derived(() => $$props.children ? undefined : highlight($$props.code, language())), 'highlighted');
+	let copied = $.tag($.state(false), 'copied');
+	let timeout;
+
+	async function copyCode() {
+		try {
+			(await $.track_reactivity_loss(navigator.clipboard.writeText($$props.code)))();
+			$.set(copied, true);
+
+			if (timeout) window.clearTimeout(timeout);
+
+			timeout = window.setTimeout(
+				() => {
+					$.set(copied, false);
+				},
+				5000
+			);
+		} catch(e) {
+			console.error(...$.log_if_contains_state('error', e));
+			$.set(copied, false);
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		const failed = $.wrap_snippet(Code, function ($$anchor, error = $.noop, reset = $.noop) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_1 = root();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(
+				() => Inspect(node_1, {
+					get value() {
+						return error();
+					}
+				}),
+				'component',
+				Code,
+				41,
+				4,
+				{ componentTag: 'Inspect' }
+			);
+
+			var button = $.sibling(node_1, 2);
+
+			$.delegated('click', button, function (...$$args) {
+				$.apply(reset, this, $$args, Code, [42, 21]);
+			});
+
+			root.hydrate_assign_locations(fragment_1);
+			$.append($$anchor, fragment_1);
+		});
+
+		$.boundary(node, { failed }, ($$anchor) => {
+			var div = root_3();
+
+			$.attribute_effect(div, () => ({ class: 'code', ...rest, [$.CLASS]: { multi } }), void 0, void 0, void 0, 'svelte-1g6xvrs');
+
+			var div_1 = $.child(div);
+			var node_2 = $.child(div_1);
+
+			{
+				var consequent = ($$anchor) => {
+					var div_2 = root_1();
+					var text = $.only_child(div_2, true);
+
+					$.template_effect(() => $.set_text(text, label()));
+					root_1.hydrate_assign_locations(div_2);
+					$.append($$anchor, div_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if (label()) $$render(consequent);
+					}),
+					'if',
+					Code,
+					46,
+					6
+				);
+			}
+
+			var button_1 = $.sibling(node_2, 2);
+			let classes;
+			var node_3 = $.child(button_1);
+
+			$.add_svelte_meta(() => Copy(node_3, {}), 'component', Code, 49, 64, { componentTag: 'Copy' });
+			$.reset(button_1);
+			$.reset(div_1);
+
+			var node_4 = $.sibling(div_1, 2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var fragment_2 = $.comment();
+					var node_5 = $.first_child(fragment_2);
+
+					$.add_svelte_meta(() => $.snippet(node_5, () => $$props.children), 'render', Code, 53, 6, { snippetName: 'children' });
+					$.append($$anchor, fragment_2);
+				};
+
+				var alternate = ($$anchor) => {
+					var fragment_3 = $.comment();
+					var node_6 = $.first_child(fragment_3);
+
+					$.add_svelte_meta(
+						() => $.await(
+							node_6,
+							() => $.get(highlighted),
+							($$anchor) => {
+								var text_1 = $.text('...');
+
+								$.append($$anchor, text_1);
+							},
+							($$anchor, result) => {
+								var div_3 = root_2();
+
+								$.html(div_3, () => $.get(result), true, void 0, void 0, void 0, [Code[$.FILENAME], 60, 10]);
+								$.reset(div_3);
+								$.transition(1, div_3, () => fly, () => ({ x: -10 }));
+								root_2.hydrate_assign_locations(div_3);
+								$.append($$anchor, div_3);
+							}
+						),
+						'await',
+						Code,
+						55,
+						6
+					);
+
+					$.append($$anchor, fragment_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($$props.children) $$render(consequent_1); else $$render(alternate, -1);
+					}),
+					'if',
+					Code,
+					52,
+					4
+				);
+			}
+
+			$.reset(div);
+			$.template_effect(() => classes = $.set_class(button_1, 1, 'svelte-1g6xvrs', null, classes, { copied: $.get(copied) }));
+			$.delegated('click', button_1, copyCode);
+			root_3.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		});
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1038 packages/svelte/src/doclib/Code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 20,
+			"character": 1242
+		},
+		"end": {
+			"line": 44,
+			"column": 31,
+			"character": 1253
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 14,
+			"character": 1373
+		},
+		"end": {
+			"line": 49,
+			"column": 26,
+			"character": 1385
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 55,
+			"column": 6,
+			"character": 1517
+		},
+		"end": {
+			"line": 62,
+			"column": 14,
+			"character": 1726
+		}
+	}
+]
+
+=== 184 packages/svelte/src/doclib/examples/AllTypes.svelte	css
+
+  label.svelte-1st6fhr {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1ch;
+    margin: 0 !important;
+    width: 100%;
+    font-size: 0.8em;
+  }
+
+=== 12565 packages/svelte/src/doclib/examples/AllTypes.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+AllTypes[$.FILENAME] = 'packages/svelte/src/doclib/examples/AllTypes.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { browser } from '$app/environment';
+import Inspect from '$lib/Inspect.svelte';
+import { Observable, interval } from 'rxjs';
+import { readable, writable } from 'svelte/store';
+import sprite from './media/squirtle.png';
+import audio from './media/squirtle_cry.ogg';
+import { GLOBAL_OPTIONS_CONTEXT } from '$lib/options.svelte.js';
+import { getContext } from 'svelte';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'seeFlashing']);
+var root = $.add_locations($.from_html(`<label class="svelte-1st6fhr">increment number <input type="checkbox"/></label>`), AllTypes[$.FILENAME], [[473, 4, [[479, 6]]]]);
+var root_1 = $.from_html(`DEMO <!>`, 1);
+
+export default function AllTypes($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, AllTypes);
+
+	const // eslint-disable-next-line @typescript-eslint/no-explicit-any
+	// eslint-disable-next-line no-console
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	// throw new Error('yayaya')
+	// elements: browser ? document.body.childNodes.values() : null,
+	// navigator: browser ? navigator : null,
+	heading = $.wrap_snippet(AllTypes, function ($$anchor, collapsed = $.noop) {
+		$.validate_snippet_args(...arguments);
+		$.next();
+
+		var fragment = root_1();
+		var node = $.sibling($.first_child(fragment));
+
+		{
+			var consequent = ($$anchor) => {
+				var label = root();
+				var input = $.sibling($.child(label));
+
+				$.remove_input_defaults(input);
+				$.reset(label);
+
+				$.delegated('click', label, function click(e) {
+					e.stopPropagation();
+				});
+
+				$.bind_checked(
+					input,
+					function get() {
+						return seeFlashing();
+					},
+					function set($$value) {
+						seeFlashing($$value);
+					}
+				);
+
+				root.hydrate_assign_locations(label);
+				$.append($$anchor, label);
+			};
+
+			$.add_svelte_meta(
+				() => $.if(node, ($$render) => {
+					if (!collapsed()) $$render(consequent);
+				}),
+				'if',
+				AllTypes,
+				470,
+				2
+			);
+		}
+
+		$.append($$anchor, fragment);
+	});
+
+	let seeFlashing = $.prop($$props, 'seeFlashing', 15, false),
+		props = $.rest_props($$props, rest_excludes, 'props');
+
+	class Greeter {
+		static staticProperty = 'hi';
+		nonStatic = 'yo';
+		name = 'World';
+
+		constructor(name) {
+			this.name = name;
+		}
+	}
+
+	function* fibonacci() {
+		let current = 1;
+		let next = 1;
+
+		while (true) {
+			yield current;
+			[current, next] = [next, current + next];
+		}
+	}
+
+	const string1 = 'Que ma joie demeure';
+	const segmenterFrGrapheme = new Intl.Segmenter('fr', { granularity: 'word' });
+	const segments = $.tag_proxy($.proxy(segmenterFrGrapheme.segment(string1)[Symbol.iterator]()), 'segments');
+
+	class StringSubclass extends String {
+		static staticprop = { test: 1 };
+		anotherProp = { test: 1 };
+
+		constructor(value) {
+			super(value);
+		}
+	}
+
+	function customStore(initialValue = 0) {
+		let interval;
+
+		let val = writable(initialValue, () => {
+			if (browser) {
+				interval = window.setInterval(
+					() => {
+						val.update((n) => n + 1);
+					},
+					500
+				);
+			}
+
+			return () => {
+				clearInterval(interval);
+			};
+		});
+
+		return {
+			...val,
+			set value(v) {
+				val.set(v);
+			}
+		};
+	}
+
+	const o = new Observable((subscriber) => {
+		subscriber.next(1);
+		subscriber.next(2);
+		subscriber.next(3);
+
+		setTimeout(
+			() => {
+				subscriber.next(4);
+				subscriber.complete();
+			},
+			1000
+		);
+	});
+
+	const fakeStore = { subscribe: () => {} };
+
+	const allTypes = $.tag_proxy(
+		$.proxy({
+			lotsOfChildren: [
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'a\nb',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar',
+				'f00\n\tbar'
+			],
+			stores: {
+				a: readable('test'),
+				ab: writable('test'),
+				b: writable({ testing: 'haha' }),
+				b2: writable({ testing: 'haha' }),
+				c: customStore(),
+				o,
+				interval: interval(1230),
+				fakeStore
+			},
+			strings: {
+				basic: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+				multilineString: 'check\n\tthis\n\t\tout',
+				urlString: 'https://zombo.com',
+				mediaStrings: { image: sprite, audio }
+			},
+			bigint: 9007199254740991n,
+			bools: [true, false],
+			symb: Symbol('abcd'),
+			reg: /([\w.\-_]+)?\w+@[\w-_]+(\.\w+){1,}/gim,
+			nil: [undefined, null, NaN, Infinity],
+			array: [1, 2, 3],
+			set: new Set([1, 2, 3]),
+			map: new Map([
+				[0, 0],
+				['ya', 'yayaya'],
+				[{ id: 123 }, 1],
+				[[1, 2, 3], 2],
+				[Symbol('key'), 'value'],
+				[
+					Promise.resolve('foo'),
+					{
+						get something() {
+							return 'something';
+						}
+					}
+				],
+				[null, 'null'],
+				[undefined, 'undef']
+			]),
+			date: new Date('1970-01-02 03:45:57'),
+			url: new URL('https://alicebob.website/?ref=abcdefg#about'),
+			promise: Promise.resolve({
+				name: 'a',
+				b: { name: 'b', c: { name: 'c', d: { name: 'd' } } },
+				g: [{ name: 'b', c: { name: 'c', d: { name: 'd' } } }],
+				d: {}
+			}),
+
+			nesting: {
+				nestedObjects: {
+					b: { name: 'b', c: { name: 'c', d: { name: 'd' } } },
+					g: [{ test: 1, a: 2, b: 2 }],
+					name: 'a'
+				},
+				nestedPromises: {
+					promises: { a: new Promise(() => {}), b: Promise.resolve('foo') }
+				},
+				nestedArrays: [[[[[[[[[[[[[[[[['end']]]]]]]]]]]]]]]]]
+			},
+			functions: {
+				double: (value) => 2 * value,
+				normalFunction: function (some = 'some', thing) {
+					return some + thing;
+				},
+				asyncOneLiner: async (v) => new Promise((r) => setTimeout(() => r(v), v)),
+				asyncfn: async function () {
+					const boop = (await $.track_reactivity_loss(Promise.resolve('boop')))();
+
+					return boop;
+				},
+				test: eval(`(function* generator() { yield 'a' })`),
+				test2: eval(`(async function* generator() { yield 'a' })`),
+				yieldTwo: function* () {
+					yield 2;
+				},
+
+				asynchronousGenerator: async function* () {
+					yield 2;
+				},
+
+				get asArray() {
+					return Object.values({
+						double: (value) => 2 * value,
+						normalFunction: function (some = 'some', thing) {
+							return some + thing;
+						},
+
+						// eslint-disable-next-line @typescript-eslint/no-explicit-any
+						asyncOneLiner: async (v) => new Promise((r) => setTimeout(() => r(v), v)),
+
+						asyncfn: async function () {
+							const boop = (await $.track_reactivity_loss(Promise.resolve('boop')))();
+
+							return boop;
+						},
+						test: eval(`(function* generator() { yield 'a' })`),
+						test2: eval(`(async function* generator() { yield 'a' })`),
+						yieldTwo: function* () {
+							yield 2;
+						},
+
+						asynchronousGenerator: async function* () {
+							yield 2;
+						}
+					});
+				}
+			},
+			gettersAndSetters: {
+				get anObject() {
+					return { a: { b: { c: { d: { e: 'end' } } } } };
+				},
+				count: 1,
+				get current() {
+					this.getterAccessedTimes++;
+
+					return this.count;
+				},
+
+				set current(value) {
+					this.count = value;
+				},
+
+				get throws() {
+					// eslint-disable-next-line no-console
+					console.trace('throwing getter accessed');
+
+					throw 'yeet';
+				},
+
+				set throws(value) {
+					throw 'throwing';
+				},
+				getterAccessedTimes: 0,
+				get getterWithSideEffect() {
+					this.test += '@';
+
+					return 'something';
+				},
+
+				get throwSomething() {
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any
+					let goof;
+
+					goof.doesNotExist.doesNotExist();
+
+					// throw new Error('yayaya')
+					return 'blah';
+				},
+
+				set throwSomething(value) {
+					JSON.parse('t');
+				},
+
+				get self() {
+					return this;
+				},
+				test: '@'
+			},
+			typedArrays: {
+				eight: new Int8Array([1, 2, 3]),
+				Uint8Array: new Uint8Array([1, 2, 3]),
+				Uint8ClampedArray: new Uint8ClampedArray([1, 2, 3]),
+				sixteen: new Int16Array([1, 2, 3, 4, 5]),
+				Uint16Array: new Uint16Array([1, 2, 3]),
+				thirtytwo: new Int32Array([1, 2, 3, 4, 5]),
+				Uint32Array: new Uint32Array([1, 2, 3]),
+				Float32Array: new Float32Array([1.2, 3.4, 5.6]),
+				Float64Array: new Float64Array([1.2345, 3.4, 5.6]),
+				BigInt64Array: new BigInt64Array([1n, 2n, 3n]),
+				BigUint64Array: new BigUint64Array([1n])
+			},
+			classes: {
+				classCtr: Greeter,
+				classInstance: new Greeter('You'),
+				classNoEntries: class Foo {}
+			},
+			errors: {
+				error: new Error('oh no!'),
+				typeerror: new TypeError('snapple')
+			},
+			body: null,
+			iterators: {
+				array: [1, 2, 3, 4].values(),
+				set: new Set([12, 34, 45]).values(),
+				map: new Map([
+					[0, 0],
+					[{ id: 123 }, 1],
+					[[1, 2, 3], 2],
+					[Symbol('key'), 'value'],
+					[
+						Promise.resolve('foo'),
+						{
+							get something() {
+								return 'something';
+							}
+						}
+					]
+				]).entries(),
+				fib: fibonacci(),
+				stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator](),
+				// elements: browser ? document.body.childNodes.values() : null,
+				segments,
+
+				string: {
+					value: 'test1test2',
+					regExp: /t(e)(st(?<digit>\d?))/g,
+					get matchAll() {
+						return this.value.matchAll(this.regExp);
+					},
+
+					get exec() {
+						return this.regExp.exec(this.value);
+					},
+
+					get match() {
+						return this.value.match(this.regExp);
+					}
+				}
+			},
+			number: 0,
+			weirdKeys: {
+				42: 'numbers are cool',
+				punctuation: {
+					'=': 'eq',
+					'@': 'at',
+					'-': '',
+					':': '',
+					';': '',
+					'.': '',
+					',': '',
+					'!': 1,
+					'?': '',
+					'¡': '¿',
+					'¿': '!',
+					'#': '',
+					'~': 'tilde',
+					'*': 'asterisk'
+				},
+				braces: { '{': '', '}': '', '[': '', ']': '', '<': '', '>': '' },
+				quotes: { '"': 'double quote', "'": 'single quote', '`': 'backtick' },
+				slashesandEscaped: {
+					'\\': 'backslash',
+					'//': { hmm: 'test' },
+					'\n': 'newline',
+					'\t': 'tab',
+					'\r': 'carriage return'
+				},
+				accented: {
+					a: { å: '', à: '', ä: '', á: '', â: '', ã: '', ā: '', ạ: '' },
+					e: { é: 'é', è: 'é', ê: 'ê', ë: '', ė: '' }
+				},
+				à: '',
+				æ: '',
+				whiteSpace: {
+					'': 'empty string key',
+					' ': 'space string key',
+					'  ': 'double space string key',
+					'      starts   ': ' a    ',
+					'spaces in between': ' a    '
+				},
+				_: 'underscores are legit',
+				$: 'dollar signs should be legit',
+				'asdf\\': 'oo',
+				[Symbol('')]: 'agaga'
+			},
+			arbitraryObjects: {
+				notice: 'objects without a defined specialized view component.\nproperties are enumerated and nested.',
+				// navigator: browser ? navigator : null,
+				registry: new FinalizationRegistry(() => {})
+			},
+			empties: {
+				object: {},
+				array: [],
+				set: new Set(),
+				map: new Map(),
+				string: ''
+			},
+			primitiveCtr: {
+				str: new String('yup'),
+				num: new Number(),
+				num2: new Number(1),
+				bool: new Boolean(),
+				strsubclass: new StringSubclass('test'),
+				subclass: StringSubclass
+			}
+		}),
+		'allTypes'
+	);
+
+	$.user_effect(() => {
+		const interval = window.setInterval(
+			() => {
+				if (seeFlashing()) allTypes.number++;
+			},
+			2000
+		);
+
+		return () => window.clearInterval(interval);
+	});
+
+	const globalOptions = getContext(GLOBAL_OPTIONS_CONTEXT);
+
+	const allTypesSearch = $.tag(
+		$.derived(() => {
+			const globalOpts = $.strict_equals(typeof globalOptions, 'function') ? globalOptions() : globalOptions;
+
+			if ($.strict_equals(globalOpts?.search, false)) {
+				return 'highlight';
+			}
+
+			return globalOpts?.search ?? undefined;
+		}),
+		'allTypesSearch'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Inspect($$anchor, $.spread_props(
+			{
+				get heading() {
+					return heading;
+				},
+				name: 'allTypes',
+				get values() {
+					return allTypes;
+				},
+
+				get search() {
+					return $.get(allTypesSearch);
+				}
+			},
+			() => props,
+			{ expandLevel: 0 }
+		)),
+		'component',
+		AllTypes,
+		484,
+		0,
+		{ componentTag: 'Inspect' }
+	);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 2435 packages/svelte/src/doclib/examples/Functions.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Functions[$.FILENAME] = 'packages/svelte/src/doclib/examples/Functions.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Inspect from '$lib/index.js';
+import { getContext } from 'svelte';
+
+var root = $.add_locations($.from_html(`<div class="flex col"><h3 id="functions">Functions</h3> <p>Display bodies of functions with <code>hljs</code> syntax highlighting.</p> <!></div>`), Functions[$.FILENAME], [[50, 0, [[51, 2], [52, 2, [[52, 38]]]]]]);
+
+export default function Functions($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Functions);
+	getContext('toc')?.set('Functions', 'functions');
+
+	const arrowFunction = eval(`(num) => num * 2`);
+	const asyncFn = eval(`async (num) => num * 2`);
+
+	const someFunction = eval(`(function someFunction(some, thing) {
+    if (!some) return thing
+    const obj = {
+      some: thing,
+      thing: some,
+      [Symbol('oh')]: 'doodle',
+    }
+
+    try {
+      Math.random()
+    } catch {
+      const { log } = console
+      log('oh no')
+      log(obj)
+    }
+    return some + ' ' + thing
+  })`);
+
+	const generator = eval(`(function* fibonacci() {
+    let current = 1
+    let next = 1
+    while (true) {
+      yield current
+      ;[current, next] = [next, current + next]
+    }
+  })`);
+
+	const asyncGenerator = eval(`(async function* suspensefulFibonacci() {
+  let current = 1
+  let next = 1
+  while (true) {
+    await new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(undefined)
+      }, 1000)
+    })
+    yield current
+    ;[current, next] = [next, current + next]
+  }
+})`);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var node = $.sibling($.child(div), 4);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Inspect.Values.Expand0, ($$anchor, Inspect_Values_Expand0) => {
+			Inspect_Values_Expand0($$anchor, {
+				get arrowFunction() {
+					return arrowFunction;
+				},
+
+				get asyncFn() {
+					return asyncFn;
+				},
+
+				get someFunction() {
+					return someFunction;
+				},
+
+				get generator() {
+					return generator;
+				},
+
+				get asyncGenerator() {
+					return asyncGenerator;
+				}
+			});
+		}),
+		'component',
+		Functions,
+		54,
+		2,
+		{ componentTag: 'Inspect.Values.Expand0' }
+	);
+
+	$.reset(div);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 3526 packages/svelte/src/doclib/examples/Iterators.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Iterators[$.FILENAME] = 'packages/svelte/src/doclib/examples/Iterators.svelte';
+
+import * as $ from 'svelte/internal/client';
+import _Inspect from '$lib/index.js';
+import { getContext } from 'svelte';
+import Code from '../Code.svelte';
+import Stack from '../Stack.svelte';
+import rawCode from './iterators.txt?raw';
+
+var root = $.add_locations($.from_html(`<!> <div style="flex-basis: 50%"><!></div>`, 1), Iterators[$.FILENAME], [[77, 4]]);
+var root_1 = $.add_locations($.from_html(`<div class="flex col"><h3 id="iterators">Iterators & Generators</h3> <p>Iterators have to be iterated manually since doing so directly affects the source iterator.</p> <!></div>`), Iterators[$.FILENAME], [[68, 0, [[69, 2], [70, 2]]]]);
+
+export default function Iterators($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Iterators);
+
+	function* fibonacci() {
+		let current = 1;
+		let next = 1;
+
+		while (true) {
+			yield current;
+			[current, next] = [next, current + next];
+		}
+	}
+
+	async function* suspensefulFibonacci() {
+		let current = 1;
+		let next = 1;
+
+		while (true) {
+			(await $.track_reactivity_loss(new Promise((resolve) => {
+				setTimeout(
+					() => {
+						resolve(undefined);
+					},
+					Math.ceil(Math.random() * 1000)
+				);
+			})))();
+
+			yield current;
+			[current, next] = [next, current + next];
+		}
+	}
+
+	let iterators = $.tag_proxy(
+		$.proxy({
+			fibonacci: fibonacci(),
+			suspensefulFibonacci: suspensefulFibonacci(),
+			array: [1, 2, 3, 4].values(),
+			set: new Set([12, 34, 45]).values(),
+			map: new Map([
+				[0, 0],
+				[{ id: 123 }, 1],
+				[[1, 2, 3], 2],
+				[Symbol('key'), 'value'],
+				[
+					Promise.resolve('foo'),
+					{
+						get something() {
+							return 'something';
+						}
+					}
+				]
+			]).entries(),
+			stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator]()
+		}),
+		'iterators'
+	);
+
+	getContext('toc')?.set('Iterators & Generators', 'iterators');
+
+	const Inspect = _Inspect.Values.withOptions(() => ({ expandLevel: 0, previewDepth: 20, previewEntries: Infinity }));
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var node = $.sibling($.child(div), 4);
+
+	$.add_svelte_meta(
+		() => Stack(node, {
+			children: $.wrap_snippet(Iterators, ($$anchor, $$slotProps) => {
+				var fragment = root();
+				var node_1 = $.first_child(fragment);
+
+				$.add_svelte_meta(
+					() => Code(node_1, {
+						get code() {
+							return rawCode;
+						},
+
+						children: $.wrap_snippet(Iterators, ($$anchor, $$slotProps) => {
+							var fragment_1 = $.comment();
+							var node_2 = $.first_child(fragment_1);
+
+							$.html(node_2, () => $$props.code, void 0, void 0, void 0, void 0, [Iterators[$.FILENAME], 75, 6]);
+							$.append($$anchor, fragment_1);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Iterators,
+					73,
+					4,
+					{ componentTag: 'Code' }
+				);
+
+				var div_1 = $.sibling(node_1, 2);
+				var node_3 = $.child(div_1);
+
+				$.add_svelte_meta(() => Inspect(node_3, $.spread_props(() => iterators)), 'component', Iterators, 78, 6, { componentTag: 'Inspect' });
+				$.reset(div_1);
+				root.hydrate_assign_locations(fragment);
+				$.append($$anchor, fragment);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Iterators,
+		72,
+		2,
+		{ componentTag: 'Stack' }
+	);
+
+	$.reset(div);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 10616 packages/svelte/src/lib/Wrapper.svelte	css
+
+  @import './vars.css';
+  @import './themes.css';
+
+  @keyframes svelte-nn2nwk-markback {
+    from {
+      scale: 2;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  @keyframes svelte-nn2nwk-block {
+    from {
+      transform: scale(1, 1.2);
+      color: var(--_text-color);
+    }
+    to {
+      transform: scale(1, 1);
+      color: currentColor;
+    }
+  }
+
+   .svelte-inspect-value::selection {
+    background-color: var(--_text-selection-background);
+    color: var(--_text-color);
+  }
+
+   .svelte-inspect-value ::selection {
+    background-color: var(--_text-selection-background);
+    color: var(--_text-color);
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk:not(.noanimate) {
+    transition-duration: var(--__transition-duration);
+    transition-property: color, background-color, border-color, border;
+    transition-timing-function: ease-in-out;
+  }
+
+   .svelte-inspect-value {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+  }
+
+   .svelte-inspect-value.noanimate * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk {
+    position: relative;
+    box-sizing: border-box;
+    box-sizing: border-box;
+    container-type: inline-size;
+    margin: 0;
+    border: 1px solid var(--_border-color);
+    border-radius: var(--_border-radius);
+    background: var(--_background);
+    background-color: var(--_background-color);
+    width: var(--inspect-width, 100%);
+    min-width: var(--inspect-min-width, 360px);
+    max-width: var(--inspect-max-width, 100%);
+    overflow: hidden;
+    color: var(--_text-color);
+    font-size: var(--inspect-font-size, 12px);
+    line-height: 1.5em;
+    font-family: var(--inspect-font, monospace);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-font-smoothing: subpixel-antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    .heading:where(.svelte-nn2nwk) {
+      display: flex;
+      position: relative;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1ch;
+      border-bottom: 1px solid var(--_border-color);
+      padding-inline: 0.25em;
+      padding-block: 0.25em;
+      min-height: 2em;
+      max-height: 2em;
+      overflow: hidden;
+      color: var(--_text-color);
+      font-weight: bold;
+      font-size: calc(var(--inspect-font-size, 12px) - 0px);
+
+      .heading-collapse-button:where(.svelte-nn2nwk) {
+        all: unset;
+        display: flex;
+        flex: 0 1 50%;
+        align-items: center;
+        gap: 0.5em;
+        box-sizing: border-box;
+        padding-right: 0.25em;
+        overflow: hidden;
+
+        &:hover {
+          background-color: transparent;
+        }
+
+        .heading-text:where(.svelte-nn2nwk) {
+          text-overflow: ellipsis;
+        }
+      }
+
+      .heading-extra:where(.svelte-nn2nwk) {
+        display: flex;
+        flex: 1 0 60%;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.5em;
+        max-width: 26em;
+      }
+
+      &.collapsed {
+        border: none;
+      }
+    }
+
+    &.borderless {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+
+      .body:where(.svelte-nn2nwk) {
+        border: none;
+        background-color: transparent;
+        padding: 0;
+      }
+
+      .heading:where(.svelte-nn2nwk) {
+        padding-inline: 0.25em;
+        font-weight: bold;
+      }
+    }
+
+    &.dense {
+      border: none;
+      border-radius: 0;
+
+      .body:where(.svelte-nn2nwk) {
+        border: none;
+        padding: 0;
+      }
+
+      .heading:where(.svelte-nn2nwk) {
+        border-bottom: none;
+        padding-inline: 0.25em;
+      }
+
+      &.in-fixed {
+        .body:where(.svelte-nn2nwk),
+        .heading:where(.svelte-nn2nwk) {
+          border-top: 1px solid var(--_border-color);
+        }
+      }
+    }
+
+    .typebuffer:where(.svelte-nn2nwk) {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.5em;
+      transform: translate(-50%, 0);
+      z-index: 1;
+      border: 1px solid var(--_border-color);
+      border-bottom: none;
+      border-radius: var(--_border-radius) var(--_border-radius) 0 0;
+      background-color: var(--_background-color);
+      padding: 1ch;
+      width: 90%;
+      max-width: 360px;
+      overflow: clip;
+      color: var(--_button-color);
+      font-size: 1em;
+      line-height: 1;
+      text-align: left;
+
+      .block:where(.svelte-nn2nwk) {
+        transform-origin: center 150%;
+        animation-duration: 250ms;
+        animation-timing-function: ease-in;
+        animation-iteration-count: 1;
+        animation-name: svelte-nn2nwk-block;
+        line-height: 1;
+      }
+    }
+
+    &:focus-within .typebuffer:where(.svelte-nn2nwk) {
+      display: flex;
+    }
+  }
+
+  .svelte-inspect-value.in-fixed.svelte-nn2nwk {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk:has(.heading:where(.svelte-nn2nwk)) {
+    min-height: 26px;
+
+    .body:where(.svelte-nn2nwk) {
+      padding-top: 0;
+    }
+  }
+
+  .body.svelte-nn2nwk {
+    /** compact */
+    position: relative;
+    transition: padding-top var(--__transition-duration) ease-in-out;
+    padding: var(--_padding-compact);
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    --__indent: var(--_indent-compact, 0.5em);
+    --line-gap: 0.375em;
+    --unit-display: none;
+
+    @container (inline-size > 360px) {
+      padding: var(--_padding-compact);
+      --__indent: var(--_indent, 0.75em);
+      --line-gap: 0.5em;
+      --unit-display: inline-flex;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .indent {
+    &.string {
+      border-color: var(--_string-value-color);
+      overflow-x: auto;
+    }
+
+    &.function,
+    &.asyncfunction,
+    &.asyncgeneratorfunction,
+    &.generatorfunction {
+      border-color: var(--_function-name-color);
+      overflow-x: auto;
+    }
+
+    &.error {
+      border-color: var(--_error-color);
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .type {
+    flex-shrink: 0;
+    transition: color var(--__transition-duration) ease-in-out;
+    color: var(--_object-type-color);
+    font-weight: 900;
+    font-size: 0.857em;
+
+    &.null,
+    &.undefined {
+      border-radius: 2px;
+      background-color: var(--_niltype-bg-color);
+      padding-inline: 0.5em;
+      height: 1.3em;
+      color: var(--_niltype-text-color);
+      line-height: 1.3em;
+    }
+
+    &.string {
+      color: var(--_string-type-color);
+    }
+
+    &.number {
+      color: var(--_number-type-color);
+    }
+
+    &.boolean {
+      color: var(--_boolean-type-color);
+    }
+
+    &.array {
+      color: var(--_array-type-color);
+    }
+
+    &.object {
+      color: var(--_object-type-color);
+    }
+
+    &.bigint {
+      color: var(--_bigint-type-color);
+    }
+
+    &.error,
+    &.InspectError {
+      color: var(--_error-color);
+    }
+
+    &.regexp {
+      color: var(--_regex-type-color);
+    }
+
+    &.date {
+      color: var(--_date-type-color);
+    }
+
+    &.function,
+    &.asyncfunction,
+    &.asyncgeneratorfunction,
+    &.generatorfunction {
+      color: var(--_function-type-color);
+    }
+
+    &.symbol {
+      color: var(--_symbol-type-color);
+    }
+
+    &.map {
+      color: var(--_map-type-color);
+    }
+
+    &.url {
+      color: var(--_url-type-color);
+    }
+
+    &.urlsearchparams {
+      color: var(--_urlsearchparams-type-color);
+    }
+
+    &.set {
+      color: var(--_set-type-color);
+    }
+
+    &.class {
+      color: var(--_class-type-color);
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .value {
+    transition: color var(--__transition-duration) ease-in-out;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.string {
+      color: var(--_string-value-color);
+    }
+
+    &.multi {
+      padding: var(--_indent);
+      padding-left: 0.75em;
+      overflow-x: auto;
+      overflow-y: clip;
+      line-height: 1;
+      text-overflow: unset;
+      white-space: pre;
+    }
+
+    &.number {
+      color: var(--_number-value-color);
+    }
+
+    &.boolean {
+      color: var(--_boolean-value-color);
+    }
+
+    &.array {
+      color: var(--_array-type-color);
+    }
+
+    &.object {
+      color: var(--_object-type-color);
+    }
+
+    &.bigint {
+      color: var(--_bigint-value-color);
+    }
+
+    &.url {
+      color: var(--_url-type-color);
+    }
+
+    &.urlsearchparams {
+      color: var(--_urlsearchparams-type-color);
+    }
+
+    &.error {
+      color: var(--_error-color);
+    }
+
+    &.regexp {
+      color: var(--_regex-value-color);
+    }
+
+    &.date {
+      color: var(--_date-type-color);
+    }
+
+    &.function {
+      color: var(--_function-name-color);
+    }
+
+    &.symbol {
+      color: var(--_symbol-value-color);
+    }
+
+    &.map {
+      color: var(--_map-type-color);
+    }
+
+    &.class {
+      color: var(--_class-name-color);
+    }
+
+    &.html {
+      padding-inline: 0.5em;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk code {
+    font-size: inherit;
+    font-family: inherit;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk mark {
+    all: unset;
+    box-sizing: border-box;
+    /* outline: 1px solid black; */
+    border-radius: 2px;
+    background-color: var(--_text-search-highlight-color);
+    height: 1em;
+    height: 100%;
+    overflow: visible;
+    color: var(--_background-color);
+    line-height: 1.5;
+    /* text-decoration: underline; */
+    /* text-decoration-style: wavy; */
+    /* text-decoration-color: var(--_text-search-highlight-color); */
+    /* text-decoration */
+    /* text-decoration-thickness: 1px; */
+  }
+
+  .collapse.svelte-nn2nwk {
+    all: unset;
+    all: unset;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: color var(--__transition-duration) ease-in-out;
+    cursor: pointer;
+    margin: 0;
+    border: none;
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    width: 1em;
+    min-width: 1em;
+    max-width: 1em;
+    height: 1em;
+    overflow: visible;
+    color: var(--_caret-color);
+    user-select: none;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--_caret-hover-color);
+    }
+
+    &:focus {
+      color: var(--_caret-focus-color);
+    }
+
+    &:focus-visible {
+      transform: scale(1.2);
+      color: var(--_caret-focus-color);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    :where(.svelte-nn2nwk) {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+=== 16811 packages/svelte/src/lib/Wrapper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Wrapper[$.FILENAME] = 'packages/svelte/src/lib/Wrapper.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext, onDestroy, setContext } from 'svelte';
+import { scope } from './attachments/focus.js';
+import * as i from './components/icons/index.js';
+import NodeActionButton from './components/NodeActionButton.svelte';
+import NodeIconButton from './components/NodeIconButton.svelte';
+import Search from './components/Search.svelte';
+import { setAddDestroyCallback, setSearchContext } from './contexts.js';
+import { useOptions } from './options.svelte.js';
+import { useState } from './state.svelte.js';
+import { fly, slide } from './transition/index.js';
+import { createTypingBufferContext } from './typingbuffer.svelte.js';
+import { wait } from './util.js';
+import { clearSearchCache, parseSearchTerms } from './util/search.js';
+import { tinykeys } from './util/hotkeys.js';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'onlog',
+	'oninspectvaluechange',
+	'showExpandCollapse',
+	'headingExtra',
+	'onhandleclick',
+	'heading',
+	'children',
+	'class'
+]);
+
+var root = $.add_locations($.from_html(`<span class="heading-text svelte-nn2nwk"> </span>`), Wrapper[$.FILENAME], [[204, 10]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.add_locations($.from_html(`<div><button class="heading-collapse-button svelte-nn2nwk"><div class="collapse svelte-nn2nwk"><!></div> <!></button> <div class="heading-extra svelte-nn2nwk"><!> <!> <!></div></div>`), Wrapper[$.FILENAME], [[190, 4, [[195, 6, [[196, 8]]], [211, 6]]]]);
+var root_3 = $.add_locations($.from_html(`<div style="color: var(--_text-color); width: 1ch;" class="svelte-nn2nwk"> </div>`), Wrapper[$.FILENAME], [[247, 12]]);
+var root_4 = $.add_locations($.from_html(`<span class="block svelte-nn2nwk">▊</span>`), Wrapper[$.FILENAME], [[253, 44]]);
+var root_5 = $.add_locations($.from_html(`<div class="typebuffer svelte-nn2nwk"><div style="height: 1em; width: 1em; flex-shrink: 0" class="svelte-nn2nwk"><!></div> <div style="display: flex" class="svelte-nn2nwk"><!><!></div></div>`), Wrapper[$.FILENAME], [[238, 6, [[242, 8], [245, 8]]]]);
+var root_6 = $.from_html(`root error (see console) <!>`, 1);
+var root_7 = $.add_locations($.from_html(`<!> <div class="body svelte-nn2nwk"><!></div>`, 1), Wrapper[$.FILENAME], [[257, 4]]);
+var root_8 = $.add_locations($.from_html(`<div><!> <!></div>`), Wrapper[$.FILENAME], [[180, 0]]);
+
+export default function Wrapper($$anchor, $$props) {
+	const id = $.props_id();
+
+	$.check_target(new.target);
+	$.push($$props, true, Wrapper);
+
+	let showExpandCollapse = $.prop($$props, 'showExpandCollapse', 3, false),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const inFixed = getContext(Symbol.for('siv.fixed'));
+	const collapseState = useState();
+	const options = useOptions();
+	const destroyCallbacks = [];
+	const typingBuffer = createTypingBufferContext(id);
+
+	let $$d = $.derived(() => options.value),
+		search = $.tag($.derived(() => $.get($$d).search), 'search'),
+		animRate = $.tag($.derived(() => $.get($$d).animRate), 'animRate');
+
+	let collapsed = $.tag($.state(false), 'collapsed');
+	let searchInput = $.tag($.state(''), 'searchInput');
+	let matchingPaths = $.tag($.state($.proxy([])), 'matchingPaths');
+	let terms = $.tag($.derived(() => $.get(search) && $.get(searchInput).length ? parseSearchTerms($.get(searchInput)) : []), 'terms');
+	let wrapperEle = $.tag($.state(void 0), 'wrapperEle');
+	let searchEle = $.tag($.state(void 0), 'searchEle');
+	let lastFocusedEle = $.tag($.state(void 0), 'lastFocusedEle');
+	let settingCollapse = $.tag($.state(false), 'settingCollapse');
+
+	setSearchContext(() => ({
+		searching: $.get(searchInput).length > 1,
+		matchingPaths: $.get(matchingPaths),
+		query: $.get(searchInput),
+		terms: $.get(terms)
+	}));
+
+	setContext(Symbol.for('siv.focus-id'), id);
+
+	setAddDestroyCallback((cb) => {
+		destroyCallbacks.push(cb);
+	});
+
+	function activeElementInWrapper() {
+		return $.get(wrapperEle)?.contains(document.activeElement);
+	}
+
+	// set up hotkeys
+	$.user_effect(() => {
+		const { hotkeys } = options;
+		let unbinds = [];
+
+		if (hotkeys) {
+			if (hotkeys.expandTop) {
+				unbinds.push(tinykeys(window, {
+					[hotkeys.expandTop]: (event) => {
+						if (!activeElementInWrapper()) return;
+
+						event.preventDefault();
+						setCollapse(false);
+					}
+				}));
+			}
+
+			if (hotkeys.collapseTop) {
+				unbinds.push(tinykeys(window, {
+					[hotkeys.collapseTop]: (event) => {
+						if (!activeElementInWrapper()) return;
+
+						event.preventDefault();
+						setCollapse(true);
+					}
+				}));
+			}
+
+			if (hotkeys.search && $.get(search)) {
+				unbinds.push(tinykeys(window, {
+					[hotkeys.search]: (event) => {
+						if (!activeElementInWrapper()) return;
+
+						event.preventDefault();
+						$.set(lastFocusedEle, document.activeElement, true);
+						$.get(searchEle)?.focus();
+					}
+				}));
+			}
+		}
+
+		return () => {
+			unbinds.forEach((ub) => ub());
+		};
+	});
+
+	onDestroy(() => {
+		for (const callback of destroyCallbacks) {
+			callback();
+		}
+	});
+
+	function onSearchKeyDown(event) {
+		if ($.strict_equals(event.key, 'Escape') && $.equals($.get(lastFocusedEle), null, false)) {
+			$.get(lastFocusedEle).focus();
+			$.set(lastFocusedEle, null);
+		}
+	}
+
+	function searchWithQuery(queryText) {
+		$.set(searchInput, queryText, true);
+		$.get(searchEle)?.search();
+	}
+
+	let hasExpandedTopLevel = $.tag(
+		$.derived(() => {
+			if (!showExpandCollapse()) return false;
+			if ($.get(settingCollapse)) return true;
+
+			const paths = Object.entries(collapseState.value).map((e) => e[0]);
+
+			for (const p of paths) {
+				if ($.strict_equals(p.split('.').length, 1) && $.strict_equals(collapseState.value[p].collapsed, false)) {
+					return true;
+				}
+			}
+
+			return false;
+		}),
+		'hasExpandedTopLevel'
+	);
+
+	async function setCollapse(collapsed) {
+		if (!$.get(settingCollapse)) {
+			$.set(settingCollapse, collapsed ? 'collapsing' : 'expanding', true);
+
+			const paths = Object.entries(collapseState.value).map((e) => e[0]);
+
+			for (const p of collapsed ? paths.toReversed() : paths) {
+				if ($.strict_equals(p.split('.').length, 1)) {
+					if ($.strict_equals(collapseState.value[p]?.collapsed, collapsed, false)) {
+						collapseState.setCollapse(p, { collapsed });
+						(await $.track_reactivity_loss(wait() // avoid forced reflow (and get nice stagger effect)
+						))();
+					}
+				}
+			}
+
+			$.set(settingCollapse, false);
+		}
+	}
+
+	// FIXME: only works for currently visible values but is the "cheapest" cache bust strat for now
+	function onNestedValueChange() {
+		clearSearchCache();
+		$.get(searchEle)?.clearPrevQuery();
+	}
+
+	var $$exports = {
+		...$.legacy_api(),
+		get searchWithQuery() {
+			return searchWithQuery;
+		}
+	};
+
+	var div = root_8();
+
+	$.attribute_effect(
+		div,
+		() => ({
+			class: ['svelte-inspect-value', inFixed && 'in-fixed', $$props.class],
+			oninspectvaluechange: onNestedValueChange,
+			'data-focus-id': id,
+			...rest,
+			[$.STYLE]: { '--transition-rate': $.get(animRate) }
+		}),
+		void 0,
+		void 0,
+		void 0,
+		'svelte-nn2nwk'
+	);
+
+	var node = $.child(div);
+
+	{
+		var consequent_4 = ($$anchor) => {
+			var div_1 = root_2();
+			let classes;
+			var button = $.child(div_1);
+			var div_2 = $.child(button);
+			var node_1 = $.child(div_2);
+
+			{
+				let $0 = $.derived(() => $.get(collapsed) ? 0 : 90);
+
+				$.add_svelte_meta(
+					() => $.component(node_1, () => i.Caret, ($$anchor, i_Caret) => {
+						i_Caret($$anchor, {
+							get style() {
+								return `rotate: ${$.get($0) ?? ''}deg; transition: rotate var(--__transition-duration) var(--_back-out)`;
+							}
+						});
+					}),
+					'component',
+					Wrapper,
+					197,
+					10,
+					{ componentTag: 'i.Caret' }
+				);
+			}
+
+			$.reset(div_2);
+
+			var node_2 = $.sibling(div_2, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					var span = root();
+					var text = $.only_child(span, true);
+
+					$.template_effect(() => $.set_text(text, $$props.heading));
+					root.hydrate_assign_locations(span);
+					$.append($$anchor, span);
+				};
+
+				var consequent_1 = ($$anchor) => {
+					var fragment = $.comment();
+					var node_3 = $.first_child(fragment);
+
+					$.add_svelte_meta(() => $.snippet(node_3, () => $$props.heading, () => $.get(collapsed)), 'render', Wrapper, 208, 10, { snippetName: 'heading' });
+					$.append($$anchor, fragment);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($.strict_equals(typeof $$props.heading, 'string')) $$render(consequent); else if ($.strict_equals(typeof $$props.heading, 'function')) $$render(consequent_1, 1);
+					}),
+					'if',
+					Wrapper,
+					203,
+					8
+				);
+			}
+
+			$.reset(button);
+
+			var div_3 = $.sibling(button, 2);
+			var node_4 = $.child(div_3);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					$.add_svelte_meta(
+						() => $.bind_this(
+							Search($$anchor, {
+								onkeydown: onSearchKeyDown,
+								get matchingPaths() {
+									return $.get(matchingPaths);
+								},
+
+								set matchingPaths($$value) {
+									$.set(matchingPaths, $$value, true);
+								},
+
+								get query() {
+									return $.get(searchInput);
+								},
+
+								set query($$value) {
+									$.set(searchInput, $$value, true);
+								}
+							}),
+							($$value) => $.set(searchEle, $$value, true),
+							() => $.get(searchEle)
+						),
+						'component',
+						Wrapper,
+						213,
+						10,
+						{ componentTag: 'Search' }
+					);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.get(search) && !$.get(collapsed)) $$render(consequent_2);
+					}),
+					'if',
+					Wrapper,
+					212,
+					8
+				);
+			}
+
+			var node_5 = $.sibling(node_4, 2);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					var fragment_2 = root_1();
+					var node_6 = $.first_child(fragment_2);
+
+					{
+						let $0 = $.derived(() => $.get(hasExpandedTopLevel) ? 'collapse' : 'expand');
+						let $1 = $.derived(() => $.strict_equals($.get(settingCollapse), false, false));
+
+						$.add_svelte_meta(
+							() => NodeIconButton(node_6, {
+								get title() {
+									return `${$.get($0) ?? ''} all`;
+								},
+								onclick: () => setCollapse($.get(hasExpandedTopLevel)),
+								get disabled() {
+									return $.get($1);
+								},
+
+								children: $.wrap_snippet(Wrapper, ($$anchor, $$slotProps) => {
+									var fragment_3 = $.comment();
+									var node_7 = $.first_child(fragment_3);
+
+									{
+										let $0 = $.derived(() => !$.get(hasExpandedTopLevel));
+
+										$.add_svelte_meta(
+											() => $.component(node_7, () => i.ExpandCollapse, ($$anchor, i_ExpandCollapse) => {
+												i_ExpandCollapse($$anchor, {
+													get expand() {
+														return $.get($0);
+													},
+
+													get setting() {
+														return $.get(settingCollapse);
+													}
+												});
+											}),
+											'component',
+											Wrapper,
+											226,
+											12,
+											{ componentTag: 'i.ExpandCollapse' }
+										);
+									}
+
+									$.append($$anchor, fragment_3);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Wrapper,
+							221,
+							10,
+							{ componentTag: 'NodeIconButton' }
+						);
+					}
+
+					var node_8 = $.sibling(node_6, 2);
+
+					$.add_svelte_meta(
+						() => NodeIconButton(node_8, {
+							get onclick() {
+								return $$props.onlog;
+							},
+
+							children: $.wrap_snippet(Wrapper, ($$anchor, $$slotProps) => {
+								var fragment_4 = $.comment();
+								var node_9 = $.first_child(fragment_4);
+
+								$.add_svelte_meta(
+									() => $.component(node_9, () => i.Console, ($$anchor, i_Console) => {
+										i_Console($$anchor, {});
+									}),
+									'component',
+									Wrapper,
+									229,
+									12,
+									{ componentTag: 'i.Console' }
+								);
+
+								$.append($$anchor, fragment_4);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Wrapper,
+						228,
+						10,
+						{ componentTag: 'NodeIconButton' }
+					);
+
+					$.append($$anchor, fragment_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_5, ($$render) => {
+						if (showExpandCollapse() && !$.get(collapsed)) $$render(consequent_3);
+					}),
+					'if',
+					Wrapper,
+					220,
+					8
+				);
+			}
+
+			var node_10 = $.sibling(node_5, 2);
+
+			$.add_svelte_meta(() => $.snippet(node_10, () => $$props.headingExtra ?? $.noop), 'render', Wrapper, 232, 8, { snippetName: 'headingExtra' });
+			$.reset(div_3);
+			$.reset(div_1);
+			$.template_effect(() => classes = $.set_class(div_1, 1, 'heading svelte-nn2nwk', null, classes, { collapsed: $.get(collapsed) }));
+
+			$.delegated('click', button, function click() {
+				return $.set(collapsed, !$.get(collapsed));
+			});
+
+			$.transition(3, div_1, () => slide, () => ({ axis: 'y', duration: options.transitionDuration }));
+			root_2.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.heading || $.get(search)) $$render(consequent_4);
+			}),
+			'if',
+			Wrapper,
+			189,
+			2
+		);
+	}
+
+	var node_11 = $.sibling(node, 2);
+
+	{
+		var consequent_6 = ($$anchor) => {
+			var fragment_5 = root_7();
+			var node_12 = $.first_child(fragment_5);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var div_4 = root_5();
+					var div_5 = $.child(div_4);
+					var node_13 = $.child(div_5);
+
+					$.add_svelte_meta(
+						() => $.component(node_13, () => i.Search, ($$anchor, i_Search) => {
+							i_Search($$anchor, {});
+						}),
+						'component',
+						Wrapper,
+						243,
+						10,
+						{ componentTag: 'i.Search' }
+					);
+
+					$.reset(div_5);
+
+					var div_6 = $.sibling(div_5, 2);
+					var node_14 = $.child(div_6);
+
+					$.add_svelte_meta(
+						() => $.each(node_14, 17, () => typingBuffer.current, $.index, ($$anchor, c, i, $$array) => {
+							var div_7 = root_3();
+							var text_1 = $.only_child(div_7, true);
+
+							$.template_effect(() => $.set_text(text_1, $.get(c)));
+							$.transition(1, div_7, () => slide, () => ({ axis: 'x', duration: options.transitionDuration }));
+							root_3.hydrate_assign_locations(div_7);
+							$.append($$anchor, div_7);
+						}),
+						'each',
+						Wrapper,
+						246,
+						10
+					);
+
+					var node_15 = $.sibling(node_14);
+
+					$.add_svelte_meta(
+						() => $.key(node_15, () => typingBuffer.current, ($$anchor) => {
+							var span_1 = root_4();
+
+							root_4.hydrate_assign_locations(span_1);
+							$.append($$anchor, span_1);
+						}),
+						'key',
+						Wrapper,
+						253,
+						17
+					);
+
+					$.reset(div_6);
+					$.reset(div_4);
+					$.transition(3, div_4, () => fly, () => ({ duration: options.transitionDuration, y: 40, opacity: 0 }));
+					root_5.hydrate_assign_locations(div_4);
+					$.append($$anchor, div_4);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_12, ($$render) => {
+						if (typingBuffer.current.length) $$render(consequent_5);
+					}),
+					'if',
+					Wrapper,
+					237,
+					4
+				);
+			}
+
+			var div_8 = $.sibling(node_12, 2);
+			var node_16 = $.child(div_8);
+
+			{
+				const failed = $.wrap_snippet(Wrapper, function ($$anchor, _ = $.noop, reset = $.noop) {
+					$.validate_snippet_args(...arguments);
+					$.next();
+
+					var fragment_6 = root_6();
+					var node_17 = $.sibling($.first_child(fragment_6));
+
+					$.add_svelte_meta(
+						() => NodeActionButton(node_17, {
+							get onclick() {
+								return reset();
+							},
+
+							children: $.wrap_snippet(Wrapper, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_2 = $.text('reset');
+
+								$.append($$anchor, text_2);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Wrapper,
+						260,
+						35,
+						{ componentTag: 'NodeActionButton' }
+					);
+
+					$.append($$anchor, fragment_6);
+				});
+
+				$.boundary(node_16, { onerror: console.error, failed }, ($$anchor) => {
+					var fragment_7 = $.comment();
+					var node_18 = $.first_child(fragment_7);
+
+					$.add_svelte_meta(() => $.snippet(node_18, () => $$props.children), 'render', Wrapper, 262, 8, { snippetName: 'children' });
+					$.append($$anchor, fragment_7);
+				});
+			}
+
+			$.reset(div_8);
+			$.transition(3, div_8, () => slide, () => ({ duration: options.transitionDuration }));
+			root_7.hydrate_assign_locations(fragment_5);
+			$.append($$anchor, fragment_5);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_11, ($$render) => {
+				if (!$.get(collapsed)) $$render(consequent_6);
+			}),
+			'if',
+			Wrapper,
+			236,
+			2
+		);
+	}
+
+	$.reset(div);
+	$.bind_this(div, ($$value) => $.set(wrapperEle, $$value), () => $.get(wrapperEle));
+	$.attach(div, () => scope(true));
+	root_8.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 347 packages/svelte/src/lib/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 192,
+			"column": 6,
+			"character": 5548
+		},
+		"end": {
+			"line": 192,
+			"column": 21,
+			"character": 5563
+		}
+	}
+]
+
+=== 18316 packages/svelte/src/lib/components/GetterSetter.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+GetterSetter[$.FILENAME] = 'packages/svelte/src/lib/components/GetterSetter.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { tick } from 'svelte';
+import { slide } from '../transition/index.js';
+import { getPreviewLevel, useSearchContext, useValueCache } from '../contexts.js';
+import { useOptions } from '../options.svelte.js';
+import { InspectError } from '../types.js';
+import { descriptorPrefix, nodeActionKeydown, stringifyPath } from '../util.js';
+import Entry from './Entry.svelte';
+import Expandable from './Expandable.svelte';
+import Input from './Input.svelte';
+import InspectErrorView from './InspectErrorView.svelte';
+import Node from './Node.svelte';
+import NodeActionButton from './NodeActionButton.svelte';
+import Preview from './Preview.svelte';
+import CloseIcon from './icons/CloseIcon.svelte';
+import NodeIconButton from './NodeIconButton.svelte';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'value',
+	'display',
+	'key',
+	'path',
+	'descriptor',
+	'children',
+	'keyPrefix',
+	'usedefaults'
+]);
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+
+export default function GetterSetter($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, GetterSetter);
+
+	let prevPath = $.prop($$props, 'path', 19, () => []),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const options = useOptions();
+	const previewLevel = getPreviewLevel();
+	const valueCache = useValueCache();
+	const searchResult = useSearchContext();
+	let valueRetrieved = $.tag($.state(false), 'valueRetrieved');
+	let getterValue = $.tag($.state(void 0), 'getterValue');
+	let error = $.tag($.state(void 0), 'error');
+	let isSetting = $.tag($.state(false), 'isSetting');
+	let inputText = $.tag($.state(''), 'inputText');
+	let inputState = $.tag($.state('untouched'), 'inputState');
+	let inputValue = $.tag($.state(void 0), 'inputValue');
+	let path = $.tag($.derived(() => $.equals($$props.key, null, false) && prevPath() ? [...prevPath(), $$props.key] : ['root']), 'path');
+	let keyPrefix = $.tag($.derived(() => `${$$props.keyPrefix ?? ''} ${descriptorPrefix($$props.descriptor)}`), 'keyPrefix');
+	let inputElement = $.tag($.state(void 0), 'inputElement');
+	let setButton = $.tag($.state(void 0), 'setButton');
+	let stringifiedPath = $.tag($.derived(() => stringifyPath($.get(path))), 'stringifiedPath');
+	let hasCachedValue = $.tag($.derived(() => valueCache.has($.get(stringifiedPath))), 'hasCachedValue');
+
+	let retrievedValue = $.tag(
+		$.derived(() => $.get(valueRetrieved)
+			? $.get(getterValue)
+			: $.get(hasCachedValue) ? valueCache.get($.get(stringifiedPath)) : undefined),
+		'retrievedValue'
+	);
+
+	let match = $.tag($.derived(() => searchResult?.().matchingPaths.includes($.get(stringifiedPath))), 'match');
+
+	function callGetter(e) {
+		e.stopPropagation();
+
+		try {
+			$.set(valueRetrieved, true);
+
+			const newGetterValue = $$props.descriptor.get?.call($$props.value);
+
+			$.set(getterValue, newGetterValue, true);
+			valueCache.set($.get(stringifiedPath), $.get(getterValue));
+		} catch(e) {
+			valueCache.delete($.get(stringifiedPath));
+			$.set(error, new InspectError('getter call failed', $$props.descriptor.get, { cause: e }), true);
+			$.set(valueRetrieved, false);
+		}
+	}
+
+	function callSetter(e) {
+		e.stopPropagation();
+
+		if ($.strict_equals($.get(inputState), 'valid')) {
+			try {
+				$$props.descriptor.set?.call($$props.value, $.get(inputValue));
+
+				// stateContext.setGetterValue(path, inputValue)
+			} catch(e) {
+				$.set(error, new InspectError('setter call failed', $$props.descriptor.set, { cause: e }), true);
+
+				// stateContext.setGetterValue(path, undefined)
+			} finally {
+				$.set(isSetting, false);
+				$.set(inputText, '');
+				$.set(inputValue, undefined);
+				$.set(inputState, 'untouched');
+			}
+		} else {
+			$.set(inputState, 'invalid');
+		}
+	}
+
+	function reset() {
+		$.set(error, undefined);
+		$.set(getterValue, undefined);
+		$.set(valueRetrieved, false);
+		valueCache.delete($.get(stringifiedPath));
+	}
+
+	async function onkeyup(event) {
+		const value = event.currentTarget.value;
+
+		if (value.length) {
+			try {
+				$.set(inputValue, JSON.parse(value), true);
+				$.set(inputState, 'valid');
+			} catch {
+				$.set(inputState, 'invalid');
+			}
+		} else {
+			$.set(inputState, 'untouched');
+		}
+	}
+
+	async function onkeydown(event) {
+		event.stopPropagation();
+
+		if ($.strict_equals(event.key, 'Escape')) {
+			$.set(isSetting, false);
+			$.set(inputText, '');
+			$.set(inputState, 'untouched');
+			(await $.track_reactivity_loss(tick()))();
+			$.get(setButton)?.focus();
+
+			return;
+		}
+
+		if ($.strict_equals(event.key, 'Enter')) {
+			callSetter(event);
+		}
+	}
+
+	async function showInput(e) {
+		e.stopPropagation();
+		$.set(isSetting, true);
+		(await $.track_reactivity_loss(tick()))();
+		$.get(inputElement)?.focus();
+	}
+
+	async function hideInput(e) {
+		e.stopPropagation();
+		$.set(isSetting, false);
+		(await $.track_reactivity_loss(tick()))();
+		$.get(setButton)?.focus();
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(
+				() => InspectErrorView($$anchor, {
+					get keyPrefix() {
+						return $.get(keyPrefix);
+					},
+					reset,
+					get key() {
+						return $$props.key;
+					},
+
+					get path() {
+						return $.get(path);
+					},
+
+					get value() {
+						return $.get(error);
+					}
+				}),
+				'component',
+				GetterSetter,
+				147,
+				2,
+				{ componentTag: 'InspectErrorView' }
+			);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			{
+				const valuePreview = $.wrap_snippet(GetterSetter, function ($$anchor, $$arg0) {
+					$.validate_snippet_args(...arguments);
+
+					let showPreview = () => ($$arg0?.()).showPreview;
+
+					showPreview();
+
+					var fragment_3 = $.comment();
+					var node_1 = $.first_child(fragment_3);
+
+					{
+						var consequent_1 = ($$anchor) => {
+							var fragment_4 = root();
+							var node_2 = $.first_child(fragment_4);
+
+							{
+								let $0 = $.derived(() => ({ axis: 'x', duration: options.transitionDuration }));
+
+								$.add_svelte_meta(
+									() => $.bind_this(
+										Input(node_2, {
+											type: 'text',
+											get class() {
+												return $.get(inputState);
+											},
+
+											get transition() {
+												return slide;
+											},
+
+											get transitionParams() {
+												return $.get($0);
+											},
+											placeholder: 'json',
+											style: 'max-width: 20ch',
+											containerAttrs: { style: 'max-width: 20ch;' },
+											onclick: (e) => {
+												e.stopPropagation();
+											},
+											onkeydown,
+											onkeyup,
+											get value() {
+												return $.get(inputText);
+											},
+
+											set value($$value) {
+												$.set(inputText, $$value, true);
+											}
+										}),
+										($$value) => $.set(inputElement, $$value, true),
+										() => $.get(inputElement)
+									),
+									'component',
+									GetterSetter,
+									163,
+									8,
+									{ componentTag: 'Input' }
+								);
+							}
+
+							var node_3 = $.sibling(node_2, 2);
+
+							{
+								let $0 = $.derived(() => $$props.key?.toString());
+								let $1 = $.derived(() => nodeActionKeydown(callSetter));
+
+								$.add_svelte_meta(
+									() => NodeActionButton(node_3, {
+										get title() {
+											return `set ${$.get($0) ?? ''}`;
+										},
+										onclick: callSetter,
+										get onkeydown() {
+											return $.get($1);
+										},
+										style: 'padding-right: 0.5em',
+										children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+											$.next();
+
+											var text = $.text('set');
+
+											$.append($$anchor, text);
+										}),
+										$$slots: { default: true }
+									}),
+									'component',
+									GetterSetter,
+									179,
+									8,
+									{ componentTag: 'NodeActionButton' }
+								);
+							}
+
+							var node_4 = $.sibling(node_3, 2);
+
+							{
+								let $0 = $.derived(() => nodeActionKeydown(hideInput));
+
+								$.add_svelte_meta(
+									() => NodeIconButton(node_4, {
+										title: 'cancel',
+										onclick: hideInput,
+										get onkeydown() {
+											return $.get($0);
+										},
+
+										children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+											$.add_svelte_meta(() => CloseIcon($$anchor, {}), 'component', GetterSetter, 188, 10, { componentTag: 'CloseIcon' });
+										}),
+										$$slots: { default: true }
+									}),
+									'component',
+									GetterSetter,
+									187,
+									8,
+									{ componentTag: 'NodeIconButton' }
+								);
+							}
+
+							$.append($$anchor, fragment_4);
+						};
+
+						var alternate = ($$anchor) => {
+							var fragment_6 = root_2();
+							var node_5 = $.first_child(fragment_6);
+
+							{
+								var consequent_2 = ($$anchor) => {
+									{
+										let $0 = $.derived(() => $$props.key?.toString());
+										let $1 = $.derived(() => nodeActionKeydown(showInput));
+
+										$.add_svelte_meta(
+											() => $.bind_this(
+												NodeActionButton($$anchor, {
+													get title() {
+														return `set ${$.get($0) ?? ''}`;
+													},
+													onclick: showInput,
+													get onkeydown() {
+														return $.get($1);
+													},
+
+													children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+														$.next();
+
+														var text_1 = $.text('set');
+
+														$.append($$anchor, text_1);
+													}),
+													$$slots: { default: true }
+												}),
+												($$value) => $.set(setButton, $$value, true),
+												() => $.get(setButton)
+											),
+											'component',
+											GetterSetter,
+											192,
+											10,
+											{ componentTag: 'NodeActionButton' }
+										);
+									}
+								};
+
+								$.add_svelte_meta(
+									() => $.if(node_5, ($$render) => {
+										if ($$props.descriptor.set && $.strict_equals(previewLevel, 0)) $$render(consequent_2);
+									}),
+									'if',
+									GetterSetter,
+									191,
+									8
+								);
+							}
+
+							var node_6 = $.sibling(node_5, 2);
+
+							{
+								var consequent_4 = ($$anchor) => {
+									var fragment_8 = root_1();
+									var node_7 = $.first_child(fragment_8);
+
+									{
+										var consequent_3 = ($$anchor) => {
+											{
+												let $0 = $.derived(() => $$props.key?.toString());
+												let $1 = $.derived(() => nodeActionKeydown(callGetter));
+
+												$.add_svelte_meta(
+													() => NodeActionButton($$anchor, {
+														get title() {
+															return `get ${$.get($0) ?? ''}`;
+														},
+														onclick: callGetter,
+														get onkeydown() {
+															return $.get($1);
+														},
+
+														children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+															$.next();
+
+															var text_2 = $.text('get');
+
+															$.append($$anchor, text_2);
+														}),
+														$$slots: { default: true }
+													}),
+													'component',
+													GetterSetter,
+													203,
+													12,
+													{ componentTag: 'NodeActionButton' }
+												);
+											}
+										};
+
+										$.add_svelte_meta(
+											() => $.if(node_7, ($$render) => {
+												if ($.strict_equals(previewLevel, 0)) $$render(consequent_3);
+											}),
+											'if',
+											GetterSetter,
+											202,
+											10
+										);
+									}
+
+									var node_8 = $.sibling(node_7, 2);
+
+									{
+										let $0 = $.derived(() => ($.get(hasCachedValue) || $.get(valueRetrieved)) && showPreview());
+										let $1 = $.derived(() => ({ value: $.get(retrievedValue) }));
+										let $2 = $.derived(() => previewLevel > 0 ? 'margin-left: -0.5em' : '');
+
+										$.add_svelte_meta(
+											() => Preview(node_8, {
+												get usedefaults() {
+													return $$props.usedefaults;
+												},
+
+												get showPreview() {
+													return $.get($0);
+												},
+
+												get singleValue() {
+													return $.get($1);
+												},
+
+												get style() {
+													return $.get($2);
+												},
+												bracketStyle: 'color: var(--_comment-color)',
+												showKey: false,
+												startLevel: 0,
+												prefix: '(',
+												postfix: ')',
+												keyDelim: '',
+												get path() {
+													return $.get(path);
+												}
+											}),
+											'component',
+											GetterSetter,
+											211,
+											10,
+											{ componentTag: 'Preview' }
+										);
+									}
+
+									$.append($$anchor, fragment_8);
+								};
+
+								$.add_svelte_meta(
+									() => $.if(node_6, ($$render) => {
+										if ($$props.descriptor.get) $$render(consequent_4);
+									}),
+									'if',
+									GetterSetter,
+									201,
+									8
+								);
+							}
+
+							$.append($$anchor, fragment_6);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_1, ($$render) => {
+								if ($.get(isSetting)) $$render(consequent_1); else $$render(alternate, -1);
+							}),
+							'if',
+							GetterSetter,
+							162,
+							6
+						);
+					}
+
+					$.append($$anchor, fragment_3);
+				});
+
+				let $0 = $.derived(() => previewLevel > 0 ? '' : ':');
+
+				$.add_svelte_meta(
+					() => Expandable($$anchor, $.spread_props(
+						{
+							get key() {
+								return $$props.key;
+							},
+
+							get keyPrefix() {
+								return $.get(keyPrefix);
+							},
+
+							get path() {
+								return $.get(path);
+							},
+
+							get keyDelim() {
+								return $.get($0);
+							},
+
+							get value() {
+								return $$props.descriptor;
+							},
+							showLength: false,
+							keepPreviewOnExpand: true,
+							length: 1,
+							get match() {
+								return $.get(match);
+							}
+						},
+						() => rest,
+						{
+							valuePreview,
+							children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+								var fragment_10 = root_4();
+								var node_9 = $.first_child(fragment_10);
+
+								{
+									var consequent_5 = ($$anchor) => {
+										var fragment_11 = root_3();
+										var node_10 = $.first_child(fragment_11);
+
+										$.add_svelte_meta(
+											() => Entry(node_10, {
+												i: 0,
+												children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+													$.add_svelte_meta(
+														() => Node($$anchor, {
+															key: 'value',
+															get value() {
+																return $.get(retrievedValue);
+															},
+
+															get path() {
+																return $.get(path);
+															},
+
+															get usedefaults() {
+																return $$props.usedefaults;
+															}
+														}),
+														'component',
+														GetterSetter,
+														230,
+														8,
+														{ componentTag: 'Node' }
+													);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											GetterSetter,
+											229,
+											6,
+											{ componentTag: 'Entry' }
+										);
+
+										var node_11 = $.sibling(node_10, 2);
+
+										$.add_svelte_meta(
+											() => Entry(node_11, {
+												i: 1,
+												children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+													$.add_svelte_meta(
+														() => Node($$anchor, {
+															key: 'getter',
+															get value() {
+																return $$props.descriptor.get;
+															},
+
+															get path() {
+																return $.get(path);
+															},
+
+															get usedefaults() {
+																return $$props.usedefaults;
+															}
+														}),
+														'component',
+														GetterSetter,
+														233,
+														8,
+														{ componentTag: 'Node' }
+													);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											GetterSetter,
+											232,
+											6,
+											{ componentTag: 'Entry' }
+										);
+
+										$.append($$anchor, fragment_11);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_9, ($$render) => {
+											if ($$props.descriptor.get) $$render(consequent_5);
+										}),
+										'if',
+										GetterSetter,
+										228,
+										4
+									);
+								}
+
+								var node_12 = $.sibling(node_9, 2);
+
+								{
+									var consequent_6 = ($$anchor) => {
+										$.add_svelte_meta(
+											() => Entry($$anchor, {
+												i: 2,
+												children: $.wrap_snippet(GetterSetter, ($$anchor, $$slotProps) => {
+													$.add_svelte_meta(
+														() => Node($$anchor, {
+															key: 'setter',
+															get value() {
+																return $$props.descriptor.set;
+															},
+
+															get path() {
+																return $.get(path);
+															},
+
+															get usedefaults() {
+																return $$props.usedefaults;
+															}
+														}),
+														'component',
+														GetterSetter,
+														238,
+														8,
+														{ componentTag: 'Node' }
+													);
+												}),
+												$$slots: { default: true }
+											}),
+											'component',
+											GetterSetter,
+											237,
+											6,
+											{ componentTag: 'Entry' }
+										);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_12, ($$render) => {
+											if ($$props.descriptor.set) $$render(consequent_6);
+										}),
+										'if',
+										GetterSetter,
+										236,
+										4
+									);
+								}
+
+								$.append($$anchor, fragment_10);
+							}),
+							$$slots: { valuePreview: true, default: true }
+						}
+					)),
+					'component',
+					GetterSetter,
+					149,
+					2,
+					{ componentTag: 'Expandable' }
+				);
+			}
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(error)) $$render(consequent); else $$render(alternate_1, -1);
+			}),
+			'if',
+			GetterSetter,
+			146,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 7343 packages/svelte/src/lib/components/IteratorView.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+IteratorView[$.FILENAME] = 'packages/svelte/src/lib/components/IteratorView.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { getPreviewLevel, useValueCache } from '../contexts.js';
+import { stringifyPath } from '../util.js';
+import Expandable from './Expandable.svelte';
+import Node from './Node.svelte';
+import NodeActionButton from './NodeActionButton.svelte';
+import Preview from './Preview.svelte';
+import PropertyList from './PropertyList.svelte';
+import { nodeActionKeydown } from '../util.js';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'value',
+	'key',
+	'type',
+	'path',
+	'showKey'
+]);
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function IteratorView($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, IteratorView);
+
+	let key = $.prop($$props, 'key', 3, undefined),
+		path = $.prop($$props, 'path', 19, () => []),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const valueCache = useValueCache();
+	const previewLevel = getPreviewLevel();
+	let stringifiedPath = $.tag($.derived(() => stringifyPath(path())), 'stringifiedPath');
+	let hasCached = $.tag($.derived(() => valueCache.has($.get(stringifiedPath))), 'hasCached');
+	let unwrap = $.tag($.state($.proxy([])), 'unwrap');
+	let busy = $.tag($.state(false), 'busy');
+	let isDone = $.tag($.state(false), 'isDone');
+
+	onMount(() => {
+		if ($.get(hasCached)) {
+			const cachedValue = valueCache.get($.get(stringifiedPath));
+
+			if (cachedValue) {
+				$.set(unwrap, cachedValue.unwrap, true);
+				$.set(isDone, cachedValue.done, true);
+			}
+		}
+	});
+
+	async function next(e) {
+		e.stopPropagation();
+		$.set(busy, true);
+
+		const { value, done } = (await $.track_reactivity_loss($$props.value.next()))();
+
+		$.set(busy, false);
+
+		if ($.strict_equals(typeof done, 'boolean')) $.set(isDone, done, true);
+
+		if (!done) {
+			$.get(unwrap).push(value);
+		}
+
+		valueCache.set($.get(stringifiedPath), { unwrap: $.snapshot($.get(unwrap)), done: $.get(isDone) });
+	}
+
+	async function complete(e) {
+		e.stopPropagation();
+		$.set(busy, true);
+
+		let result = (await $.track_reactivity_loss($$props.value.next()))();
+		let i = 0;
+
+		while (!result.done && i < 100) {
+			i++;
+			$.get(unwrap).push(result.value);
+			result = (await $.track_reactivity_loss($$props.value.next()))();
+
+			if ($.strict_equals(typeof result.done, 'boolean')) $.set(isDone, result.done, true);
+		}
+
+		$.set(busy, false);
+		valueCache.set($.get(stringifiedPath), { unwrap: $.snapshot($.get(unwrap)), done: $.get(isDone) });
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		const valuePreview = $.wrap_snippet(IteratorView, function ($$anchor, $$arg0) {
+			$.validate_snippet_args(...arguments);
+
+			let showPreview = () => ($$arg0?.()).showPreview;
+
+			showPreview();
+
+			var fragment_1 = root_1();
+			var node = $.first_child(fragment_1);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					var fragment_2 = root();
+					var node_1 = $.first_child(fragment_2);
+
+					{
+						let $0 = $.derived(() => nodeActionKeydown(next));
+
+						$.add_svelte_meta(
+							() => NodeActionButton(node_1, {
+								get busy() {
+									return $.get(busy);
+								},
+
+								get disabled() {
+									return $.get(isDone);
+								},
+								onclick: next,
+								get onkeydown() {
+									return $.get($0);
+								},
+
+								children: $.wrap_snippet(IteratorView, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text = $.text();
+
+									$.template_effect(() => $.set_text(text, $.get(isDone) ? 'done' : 'next'));
+									$.append($$anchor, text);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							IteratorView,
+							74,
+							6,
+							{ componentTag: 'NodeActionButton' }
+						);
+					}
+
+					var node_2 = $.sibling(node_1, 2);
+
+					{
+						var consequent = ($$anchor) => {
+							{
+								let $0 = $.derived(() => nodeActionKeydown(complete));
+
+								$.add_svelte_meta(
+									() => NodeActionButton($$anchor, {
+										get busy() {
+											return $.get(busy);
+										},
+
+										get disabled() {
+											return $.get(isDone);
+										},
+										onclick: complete,
+										get onkeydown() {
+											return $.get($0);
+										},
+
+										children: $.wrap_snippet(IteratorView, ($$anchor, $$slotProps) => {
+											$.next();
+
+											var text_1 = $.text('100');
+
+											$.append($$anchor, text_1);
+										}),
+										$$slots: { default: true }
+									}),
+									'component',
+									IteratorView,
+									78,
+									8,
+									{ componentTag: 'NodeActionButton' }
+								);
+							}
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_2, ($$render) => {
+								if (!$.get(isDone)) $$render(consequent);
+							}),
+							'if',
+							IteratorView,
+							77,
+							6
+						);
+					}
+
+					$.append($$anchor, fragment_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node, ($$render) => {
+						if (!previewLevel) $$render(consequent_1);
+					}),
+					'if',
+					IteratorView,
+					73,
+					4
+				);
+			}
+
+			var node_3 = $.sibling(node, 2);
+
+			$.add_svelte_meta(
+				() => Preview(node_3, {
+					get path() {
+						return path();
+					},
+
+					get list() {
+						return $.get(unwrap);
+					},
+					prefix: '[',
+					postfix: ']',
+					get showPreview() {
+						return showPreview();
+					},
+					showKey: false
+				}),
+				'component',
+				IteratorView,
+				88,
+				4,
+				{ componentTag: 'Preview' }
+			);
+
+			$.append($$anchor, fragment_1);
+		});
+
+		$.add_svelte_meta(
+			() => Expandable($$anchor, $.spread_props(
+				() => ({
+					value: $$props.value,
+					key: key(),
+					type: $$props.type,
+					path: path()
+				}),
+				{
+					get length() {
+						return $.get(unwrap).length;
+					},
+
+					get showKey() {
+						return $$props.showKey;
+					},
+					showLength: false
+				},
+				() => rest,
+				{
+					valuePreview,
+					children: $.wrap_snippet(IteratorView, ($$anchor, $$slotProps) => {
+						{
+							const item = $.wrap_snippet(IteratorView, function ($$anchor, $$arg0) {
+								$.validate_snippet_args(...arguments);
+
+								let key = () => ($$arg0?.()).key;
+
+								key();
+
+								$.add_svelte_meta(
+									() => Node($$anchor, {
+										get key() {
+											return key();
+										},
+
+										get path() {
+											return path();
+										},
+
+										get value() {
+											return $.get(unwrap)[key()];
+										}
+									}),
+									'component',
+									IteratorView,
+									92,
+									6,
+									{ componentTag: 'Node' }
+								);
+							});
+
+							let $0 = $.derived(() => [...$.get(unwrap).keys()]);
+
+							$.add_svelte_meta(
+								() => PropertyList($$anchor, {
+									get value() {
+										return $.get(unwrap);
+									},
+
+									get keys() {
+										return $.get($0);
+									},
+									item,
+									$$slots: { item: true }
+								}),
+								'component',
+								IteratorView,
+								90,
+								2,
+								{ componentTag: 'PropertyList' }
+							);
+						}
+					}),
+					$$slots: { valuePreview: true, default: true }
+				}
+			)),
+			'component',
+			IteratorView,
+			65,
+			0,
+			{ componentTag: 'Expandable' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 8178 packages/svelte/src/lib/components/Search.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Search[$.FILENAME] = 'packages/svelte/src/lib/components/Search.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext, onDestroy } from 'svelte';
+import * as icons from './icons/index.js';
+import { useOptions } from '../options.svelte.js';
+import { useState } from '../state.svelte.js';
+import { wait } from '../util.js';
+import { getAncestorPaths, searchStructuredIndex } from '../util/search.js';
+import Input from './Input.svelte';
+import NodeIconButton from './NodeIconButton.svelte';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'query',
+	'matchingPaths',
+	'onkeydown'
+]);
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Search($$anchor, $$props) {
+	const // svelte-ignore state_referenced_locally
+	id = $.props_id();
+
+	$.check_target(new.target);
+	$.push($$props, true, Search);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	let query = $.prop($$props, 'query', 15, ''),
+		matchingPaths = $.prop($$props, 'matchingPaths', 31, () => $.tag_proxy($.proxy([]), 'matchingPaths')),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const collapseState = useState();
+	const options = useOptions();
+
+	const $$d = $.derived(() => options.value),
+		initialMode = $.tag($.derived(() => $.get($$d).searchMode), 'initialMode'),
+		searchKind = $.tag($.derived(() => $.get($$d).search), 'searchKind');
+
+	let searchEle = $.tag($.state(void 0), 'searchEle');
+	let prevQuery = $.tag($.state(void 0), 'prevQuery');
+	let mode = $.tag($.state($.proxy($.get(initialMode))), 'mode');
+
+	$.user_effect(() => {
+		if ($.strict_equals(query().length, 0) || $.strict_equals($.get(searchKind), false)) {
+			matchingPaths([]);
+		}
+	});
+
+	const buildIndex = getContext(Symbol.for('siv.build-index'));
+
+	async function expandMatchingPaths() {
+		for (const path of matchingPaths()) {
+			collapseState.setCollapse(path, { collapsed: false });
+			(await $.track_reactivity_loss(wait()))();
+		}
+	}
+
+	function searchWithQuery(queryText) {
+		query(queryText);
+		search();
+	}
+
+	function search() {
+		if (query().length) {
+			if ($.strict_equals($.get(prevQuery), query()) && matchingPaths().length > 0 && matchingPaths().length > 0) {
+				expandMatchingPaths();
+				$.set(prevQuery, undefined);
+
+				return;
+			}
+
+			$.set(prevQuery, query(), true);
+
+			const sIndex = buildIndex?.();
+
+			if (sIndex) {
+				const hits = searchStructuredIndex(sIndex, query(), $.get(mode));
+
+				if (hits.length) {
+					let precedingPaths = new Set();
+
+					hits.forEach((p) => {
+						getAncestorPaths(p).forEach((path) => precedingPaths.add(path));
+					});
+
+					matchingPaths([...precedingPaths, ...hits].sort((a, b) => a.length - b.length));
+				} else {
+					matchingPaths([]);
+				}
+			}
+		} else {
+			matchingPaths([]);
+			$.set(prevQuery, undefined);
+		}
+	}
+
+	function onSearchKeyDown(event) {
+		if ($.strict_equals(event.key, 'Enter')) {
+			search();
+		} else if ($.strict_equals(event.key, 'Escape')) {
+			matchingPaths([]);
+			$.set(prevQuery, undefined);
+		}
+
+		$$props.onkeydown?.(event);
+	}
+
+	async function focus() {
+		$.get(searchEle)?.focus();
+	}
+
+	onDestroy(() => {
+		matchingPaths([]);
+	});
+
+	function clearPrevQuery() {
+		$.set(prevQuery, undefined);
+	}
+
+	var $$exports = {
+		...$.legacy_api(),
+		get searchWithQuery() {
+			return searchWithQuery;
+		},
+
+		get search() {
+			return search;
+		},
+
+		get focus() {
+			return focus;
+		},
+
+		get clearPrevQuery() {
+			return clearPrevQuery;
+		}
+	};
+
+	{
+		const icon = $.wrap_snippet(Search, function ($$anchor) {
+			$.validate_snippet_args(...arguments);
+
+			var fragment_1 = root();
+			var node = $.first_child(fragment_1);
+
+			{
+				var consequent = ($$anchor) => {
+					$.add_svelte_meta(
+						() => NodeIconButton($$anchor, {
+							title: 'clear search',
+							onclick: () => {
+								query('');
+							},
+
+							children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+								var fragment_3 = $.comment();
+								var node_1 = $.first_child(fragment_3);
+
+								$.add_svelte_meta(
+									() => $.component(node_1, () => icons.Close, ($$anchor, icons_Close) => {
+										icons_Close($$anchor, {});
+									}),
+									'component',
+									Search,
+									119,
+									8,
+									{ componentTag: 'icons.Close' }
+								);
+
+								$.append($$anchor, fragment_3);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Search,
+						113,
+						6,
+						{ componentTag: 'NodeIconButton' }
+					);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node, ($$render) => {
+						if (matchingPaths().length > 0) $$render(consequent);
+					}),
+					'if',
+					Search,
+					112,
+					4
+				);
+			}
+
+			var node_2 = $.sibling(node, 2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					{
+						let $0 = $.derived(() => $.strict_equals($.get(mode), 'and')
+							? 'AND — node must match all terms'
+							: 'OR — node must match one of the terms');
+
+						$.add_svelte_meta(
+							() => NodeIconButton($$anchor, {
+								'data-testid': 'search-mode-btn',
+								style: 'min-width: 1ch; overflow: hidden;',
+								get title() {
+									return $.get($0);
+								},
+
+								onclick: () => {
+									if ($.strict_equals($.get(mode), 'and')) {
+										$.set(mode, 'or');
+									} else {
+										$.set(mode, 'and');
+									}
+								},
+
+								children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+									var fragment_5 = $.comment();
+									var node_3 = $.first_child(fragment_5);
+
+									$.add_svelte_meta(
+										() => $.component(node_3, () => icons.AndOr, ($$anchor, icons_AndOr) => {
+											icons_AndOr($$anchor, {
+												get mode() {
+													return $.get(mode);
+												}
+											});
+										}),
+										'component',
+										Search,
+										137,
+										8,
+										{ componentTag: 'icons.AndOr' }
+									);
+
+									$.append($$anchor, fragment_5);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Search,
+							123,
+							6,
+							{ componentTag: 'NodeIconButton' }
+						);
+					}
+				};
+
+				var d = $.derived(() => query().split(' ').filter(Boolean).length > 1);
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($.get(d)) $$render(consequent_1);
+					}),
+					'if',
+					Search,
+					122,
+					4
+				);
+			}
+
+			var node_4 = $.sibling(node_2, 2);
+
+			{
+				let $0 = $.derived(() => $.strict_equals(query().length, 0));
+
+				$.add_svelte_meta(
+					() => NodeIconButton(node_4, {
+						onclick: search,
+						get disabled() {
+							return $.get($0);
+						},
+
+						children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+							var fragment_6 = $.comment();
+							var node_5 = $.first_child(fragment_6);
+
+							$.add_svelte_meta(
+								() => $.component(node_5, () => icons.Search, ($$anchor, icons_Search) => {
+									icons_Search($$anchor, {});
+								}),
+								'component',
+								Search,
+								141,
+								6,
+								{ componentTag: 'icons.Search' }
+							);
+
+							$.append($$anchor, fragment_6);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Search,
+					140,
+					4,
+					{ componentTag: 'NodeIconButton' }
+				);
+			}
+
+			$.append($$anchor, fragment_1);
+		});
+
+		let $0 = $.derived(() => $.get(prevQuery) ?? 'search');
+
+		$$ownership_validator.binding('query', Input, query);
+
+		$.add_svelte_meta(
+			() => $.bind_this(
+				Input($$anchor, $.spread_props(
+					{
+						get id() {
+							return id;
+						},
+						type: 'search',
+						transitionParams: { axis: 'x' },
+						onkeydown: onSearchKeyDown,
+						get placeholder() {
+							return $.get($0);
+						},
+						style: 'padding-right: 0; font-size: 0.857em'
+					},
+					() => rest,
+					{
+						get value() {
+							return query();
+						},
+
+						set value($$value) {
+							query($$value);
+						},
+						icon,
+						$$slots: { icon: true }
+					}
+				)),
+				($$value) => $.set(searchEle, $$value, true),
+				() => $.get(searchEle)
+			),
+			'component',
+			Search,
+			100,
+			0,
+			{ componentTag: 'Input' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 774 packages/svelte/src/lib/components/Tools.svelte	css
+
+  .tools.svelte-201b35 {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25em;
+    opacity: 0;
+    z-index: calc(var(--index) + 1);
+    backdrop-filter: blur(1px);
+    transition: opacity var(--__transition-duration) ease-in-out allow-discrete;
+    border-left: 1px solid var(--_tools-border-color);
+    background-color: var(--_tools-background-color);
+    padding-inline: 0.5em;
+    max-height: 1.5em;
+    overflow: clip;
+    font-size: 1em;
+  }
+
+  .line:hover .tools.svelte-201b35,
+  .line:focus-within .tools.svelte-201b35 {
+    display: flex;
+    opacity: 1;
+    transition: opacity var(--__transition-duration) ease-in-out allow-discrete;
+  }
+
+=== 12598 packages/svelte/src/lib/components/Tools.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Tools[$.FILENAME] = 'packages/svelte/src/lib/components/Tools.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getContext } from 'svelte';
+import { globalInspectState } from '../Panel.svelte';
+import { getAddDestroyCallbackFn } from '../contexts.js';
+import { globalValues } from '../global.svelte.js';
+import { copyToClipBoard, logToConsole } from '../hello.svelte.js';
+import { useOptions } from '../options.svelte.js';
+import { useState } from '../state.svelte.js';
+import { isPromise, stringifyPath, wait } from '../util.js';
+import { buildSearchIndex } from '../util/search.js';
+import NodeIconButton from './NodeIconButton.svelte';
+import * as icons from './icons/index.js';
+
+var root = $.add_locations($.from_html(`<div class="tools svelte-201b35"><!> <!> <!> <!> <!></div>`), Tools[$.FILENAME], [[208, 2]]);
+
+export default function Tools($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Tools);
+
+	let type = $.prop($$props, 'type', 3, ''),
+		path = $.prop($$props, 'path', 19, () => []);
+
+	let copied = $.tag($.state(false), 'copied');
+	const SIV_DEBUG = getContext(Symbol.for('SIV.DEBUG'));
+	const fixed = getContext(Symbol.for('siv.fixed'));
+	const addOnDestroyCallback = getAddDestroyCallbackFn();
+	let options = useOptions();
+
+	let $$d = $.derived(() => options.value),
+		onCopy = $.tag($.derived(() => $.get($$d).onCopy), 'onCopy'),
+		canCopy = $.tag($.derived(() => $.get($$d).canCopy), 'canCopy'),
+		onLog = $.tag($.derived(() => $.get($$d).onLog), 'onLog'),
+		showTools = $.tag($.derived(() => $.get($$d).showTools), 'showTools');
+
+	let inspectState = useState();
+	let stringifiedPath = $.tag($.derived(() => stringifyPath(path())), 'stringifiedPath');
+	let level = $.tag($.derived(() => path().length), 'level');
+	let settingCollapse = $.tag($.state(false), 'settingCollapse');
+
+	let showCopyButton = $.tag(
+		$.derived(() => {
+			if ($.get(onCopy)) {
+				if ($.get(canCopy)) return $.get(canCopy)($$props.value, type(), path());
+
+				return true;
+			}
+
+			return [
+				'array',
+				'object',
+				'number',
+				'bigint',
+				'string',
+				'undefined',
+				'null',
+				'date',
+				'boolean'
+			].includes(type() ?? '');
+		}),
+		'showCopyButton'
+	);
+
+	let nodeState = $.tag($.derived(() => inspectState.value[stringifyPath(path())]), 'nodeState');
+	let childNodes = $.tag($.derived(() => Object.entries(inspectState.value).filter(([k]) => k.startsWith($.get(stringifiedPath)) && $.strict_equals(k.split('.').length, $.get(level) + 1))), 'childNodes');
+	let hasExpandedChildren = $.tag($.derived(() => $.get(childNodes).some(([, state]) => !state.collapsed)), 'hasExpandedChildren');
+	let hasChildren = $.tag($.derived(() => $.get(childNodes).length > 0), 'hasChildren');
+	let copyTimeout = $.tag($.state(void 0), 'copyTimeout');
+
+	function onCopySuccess() {
+		$.set(copied, true);
+
+		if ($.get(copyTimeout)) window.clearTimeout($.get(copyTimeout));
+
+		$.set(
+			copyTimeout,
+			window.setTimeout(
+				() => {
+					$.set(copied, false);
+				},
+				5000
+			),
+			true
+		);
+	}
+
+	async function runCustomCopy() {
+		let ret;
+
+		try {
+			ret = $.get(onCopy)($.snapshot($$props.value), $.snapshot(type()), $.snapshot(path()));
+
+			if (isPromise(ret)) {
+				const wasCopied = (await $.track_reactivity_loss(ret))();
+
+				if (wasCopied) onCopySuccess();
+			} else if ($.strict_equals(typeof ret, 'boolean')) {
+				if (ret) onCopySuccess();
+			}
+		} catch(e) {
+			console.error(...$.log_if_contains_state('error', '[Inspect] error running custom onCopy callback:', e));
+			$.set(copied, false);
+		}
+	}
+
+	async function copy() {
+		if ($.get(onCopy)) {
+			runCustomCopy();
+		} else {
+			try {
+				(await $.track_reactivity_loss(copyToClipBoard($$props.value, type())))();
+				onCopySuccess();
+			} catch(e) {
+				console.error(...$.log_if_contains_state('error', e));
+				$.set(copied, false);
+			}
+		}
+	}
+
+	function log() {
+		if ($.get(onLog)) {
+			$.get(onLog)($$props.value, type(), path());
+		} else {
+			logToConsole(path(), $$props.value, type());
+		}
+	}
+
+	const collapseAction = {
+		hint: 'Collapse children',
+		action: async () => {
+			$.set(settingCollapse, 'collapsing');
+
+			for (const [path, state] of $.get(childNodes).toReversed()) {
+				if (!state.collapsed) {
+					inspectState.setCollapse(path, { collapsed: true });
+					(await $.track_reactivity_loss(wait()))();
+				}
+			}
+
+			$.set(settingCollapse, false);
+		},
+		expand: false
+	};
+
+	const expandAction = {
+		hint: 'Expand children',
+		action: async () => {
+			$.set(settingCollapse, 'expanding');
+
+			for (const [path, state] of $.get(childNodes)) {
+				if (state.collapsed) {
+					inspectState.setCollapse(path, { collapsed: false });
+					(await $.track_reactivity_loss(wait()))();
+				}
+			}
+
+			$.set(settingCollapse, false);
+		},
+		expand: true
+	};
+
+	let expandSelfAndChildrenAction = {
+		hint: 'Expand node and children',
+		action: async () => {
+			inspectState.setCollapse($.get(stringifiedPath), { collapsed: false });
+			expandAction.action();
+		},
+		expand: true
+	};
+
+	function getTreeAction(nodeState) {
+		if (nodeState) {
+			if (nodeState.collapsed) {
+				return expandSelfAndChildrenAction;
+			}
+
+			if ($.get(hasChildren)) {
+				return $.get(hasExpandedChildren) ? collapseAction : expandAction;
+			}
+		}
+
+		return undefined;
+	}
+
+	let treeAction = $.tag($.derived(() => getTreeAction($.get(nodeState))), 'treeAction');
+
+	let panelValueAction = $.tag(
+		$.derived(() => {
+			if (globalInspectState.mounted.size) {
+				if (globalValues.has($.get(stringifiedPath))) {
+					return {
+						add: false,
+						hint: 'Remove from panel',
+						action: () => {
+							globalValues.delete($.get(stringifiedPath));
+						}
+					};
+				} else if (!fixed) {
+					return {
+						add: true,
+						hint: 'Add to panel',
+						action: () => {
+							globalValues.set($.get(stringifiedPath), {
+								get value() {
+									return $$props.value;
+								},
+								note: { title: 'Added manually' }
+							});
+
+							addOnDestroyCallback(() => {
+								globalValues.delete($.get(stringifiedPath));
+							});
+						}
+					};
+				}
+			}
+
+			return undefined;
+		}),
+		'panelValueAction'
+	);
+
+	function debugNode() {
+		const { log } = console;
+
+		log({
+			globalInspectState,
+			indexed: buildSearchIndex({ value: $$props.value, options: options.value })
+		});
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent_4 = ($$anchor) => {
+			var div = root();
+			var node_1 = $.child(div);
+
+			{
+				var consequent = ($$anchor) => {
+					$.add_svelte_meta(
+						() => NodeIconButton($$anchor, {
+							onclick: debugNode,
+							children: $.wrap_snippet(Tools, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text = $.text('?');
+
+								$.append($$anchor, text);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tools,
+						210,
+						6,
+						{ componentTag: 'NodeIconButton' }
+					);
+				};
+
+				var d = $.derived(() => SIV_DEBUG?.());
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.get(d)) $$render(consequent);
+					}),
+					'if',
+					Tools,
+					209,
+					4
+				);
+			}
+
+			var node_2 = $.sibling(node_1, 2);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					$.add_svelte_meta(
+						() => NodeIconButton($$anchor, {
+							get title() {
+								return $.get(panelValueAction).hint;
+							},
+
+							get onclick() {
+								return $.get(panelValueAction).action;
+							},
+
+							children: $.wrap_snippet(Tools, ($$anchor, $$slotProps) => {
+								var fragment_3 = $.comment();
+								var node_3 = $.first_child(fragment_3);
+
+								$.add_svelte_meta(
+									() => $.component(node_3, () => icons.PanelValue, ($$anchor, icons_PanelValue) => {
+										icons_PanelValue($$anchor, {
+											get add() {
+												return $.get(panelValueAction).add;
+											}
+										});
+									}),
+									'component',
+									Tools,
+									214,
+									8,
+									{ componentTag: 'icons.PanelValue' }
+								);
+
+								$.append($$anchor, fragment_3);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tools,
+						213,
+						6,
+						{ componentTag: 'NodeIconButton' }
+					);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($.get(panelValueAction)) $$render(consequent_1);
+					}),
+					'if',
+					Tools,
+					212,
+					4
+				);
+			}
+
+			var node_4 = $.sibling(node_2, 2);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					{
+						let $0 = $.derived(() => $.strict_equals($.get(settingCollapse), false, false));
+
+						$.add_svelte_meta(
+							() => NodeIconButton($$anchor, {
+								get disabled() {
+									return $.get($0);
+								},
+
+								get title() {
+									return $.get(treeAction).hint;
+								},
+
+								get 'aria-label'() {
+									return $.get(treeAction).hint;
+								},
+
+								get onclick() {
+									return $.get(treeAction).action;
+								},
+
+								children: $.wrap_snippet(Tools, ($$anchor, $$slotProps) => {
+									var fragment_5 = $.comment();
+									var node_5 = $.first_child(fragment_5);
+
+									{
+										let $0 = $.derived(() => $.get(treeAction)?.expand);
+
+										$.add_svelte_meta(
+											() => $.component(node_5, () => icons.ExpandCollapse, ($$anchor, icons_ExpandCollapse) => {
+												icons_ExpandCollapse($$anchor, {
+													get expand() {
+														return $.get($0);
+													},
+
+													get setting() {
+														return $.get(settingCollapse);
+													}
+												});
+											}),
+											'component',
+											Tools,
+											225,
+											8,
+											{ componentTag: 'icons.ExpandCollapse' }
+										);
+									}
+
+									$.append($$anchor, fragment_5);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Tools,
+							219,
+							6,
+							{ componentTag: 'NodeIconButton' }
+						);
+					}
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.get(treeAction)) $$render(consequent_2);
+					}),
+					'if',
+					Tools,
+					218,
+					4
+				);
+			}
+
+			var node_6 = $.sibling(node_4, 2);
+
+			$.add_svelte_meta(
+				() => NodeIconButton(node_6, {
+					title: 'Log value to console',
+					'aria-label': 'Log value to console',
+					onclick: () => log(),
+					style: 'font-size: 1em;width: 1.5em; height: 1.5em;',
+					children: $.wrap_snippet(Tools, ($$anchor, $$slotProps) => {
+						var fragment_6 = $.comment();
+						var node_7 = $.first_child(fragment_6);
+
+						$.add_svelte_meta(
+							() => $.component(node_7, () => icons.Console, ($$anchor, icons_Console) => {
+								icons_Console($$anchor, {});
+							}),
+							'component',
+							Tools,
+							234,
+							6,
+							{ componentTag: 'icons.Console' }
+						);
+
+						$.append($$anchor, fragment_6);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				Tools,
+				228,
+				4,
+				{ componentTag: 'NodeIconButton' }
+			);
+
+			var node_8 = $.sibling(node_6, 2);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					$.add_svelte_meta(
+						() => NodeIconButton($$anchor, {
+							title: 'Copy value to clipboard',
+							'aria-label': 'Copy value to clipboard',
+							onclick: () => copy(),
+							get success() {
+								return $.get(copied);
+							},
+
+							children: $.wrap_snippet(Tools, ($$anchor, $$slotProps) => {
+								var fragment_8 = $.comment();
+								var node_9 = $.first_child(fragment_8);
+
+								$.add_svelte_meta(
+									() => $.component(node_9, () => icons.Clipboard, ($$anchor, icons_Clipboard) => {
+										icons_Clipboard($$anchor, {
+											get copied() {
+												return $.get(copied);
+											}
+										});
+									}),
+									'component',
+									Tools,
+									243,
+									8,
+									{ componentTag: 'icons.Clipboard' }
+								);
+
+								$.append($$anchor, fragment_8);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Tools,
+						237,
+						6,
+						{ componentTag: 'NodeIconButton' }
+					);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_8, ($$render) => {
+						if ($.get(showCopyButton)) $$render(consequent_3);
+					}),
+					'if',
+					Tools,
+					236,
+					4
+				);
+			}
+
+			$.reset(div);
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(showTools)) $$render(consequent_4);
+			}),
+			'if',
+			Tools,
+			207,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}

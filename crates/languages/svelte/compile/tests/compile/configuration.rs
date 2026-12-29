@@ -40,6 +40,7 @@ fn every_target_and_the_stylesheet_share_one_stylesheet_hash_call() {
             Ok("custom-scope".into())
         })),
         preserve_whitespace: false,
+        experimental_async: false,
         stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
         ..Configuration::default()
     };
@@ -79,6 +80,7 @@ fn components_without_styles_do_not_call_the_hash_function() {
             Err(CallError("must not run".into()))
         })),
         preserve_whitespace: false,
+        experimental_async: false,
         stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
         ..Configuration::default()
     };
@@ -103,6 +105,7 @@ fn failed_or_invalid_hashes_are_diagnostics_and_never_fall_back() {
         let configuration = Configuration {
             css_hash: Some(Function::<CssHash>::new(move |_| result.clone())),
             preserve_whitespace: false,
+            experimental_async: false,
             stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
             ..Configuration::default()
         };

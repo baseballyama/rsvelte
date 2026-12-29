@@ -7949,6 +7949,108 @@
 	}
 ]
 
+=== 3 pattern/async/actions-and-directives-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/await-in-a-binding-is-refused.svelte	json
+[]
+
+=== 3 pattern/async/await-in-a-directive-is-refused.svelte	json
+[]
+
+=== 3 pattern/async/awaits-that-keep-their-context.svelte	json
+[]
+
+=== 3 pattern/async/boundary-with-waiting-content.svelte	json
+[]
+
+=== 3 pattern/async/chained-conditions.svelte	json
+[]
+
+=== 3 pattern/async/component-props-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/component-reads-a-waiting-const.svelte	json
+[]
+
+=== 3 pattern/async/component-reads-a-waiting-declaration.svelte	json
+[]
+
+=== 3 pattern/async/constant-read-by-a-boundary-snippet.svelte	json
+[]
+
+=== 3 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	json
+[]
+
+=== 3 pattern/async/constants-that-wait-for-the-script.svelte	json
+[]
+
+=== 3 pattern/async/debug-reads-waiting-names.svelte	json
+[]
+
+=== 3 pattern/async/declarations-in-an-element-that-waits.svelte	json
+[]
+
+=== 3 pattern/async/dynamic-element-that-awaits-its-tag.svelte	json
+[]
+
+=== 3 pattern/async/dynamic-elements-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	json
+[]
+
+=== 3 pattern/async/head-and-title-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/inspect-tag-that-awaits.svelte	json
+[]
+
+=== 3 pattern/async/inspect-tags-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/keys-and-promises-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/lists-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/loops-that-assign-each-value.svelte	json
+[]
+
+=== 3 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	json
+[]
+
+=== 3 pattern/async/render-tag-that-awaits-its-snippet.svelte	json
+[]
+
+=== 3 pattern/async/slots-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/snippets-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/statements-of-a-waiting-script.svelte	json
+[]
+
+=== 3 pattern/async/stores-that-wait.svelte	json
+[]
+
+=== 3 pattern/async/text-and-markup.svelte	json
+[]
+
+=== 3 pattern/async/title-reads-a-waiting-name.svelte	json
+[]
+
+=== 3 pattern/async/values-of-form-elements.svelte	json
+[]
+
+=== 3 pattern/async/values-of-one-element.svelte	json
+[]
+
+=== 3 pattern/async/waterfall-comments.svelte	json
+[]
+
 === 3 pattern/bind-dashed-name.svelte	json
 []
 

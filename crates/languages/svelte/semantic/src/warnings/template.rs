@@ -29,8 +29,7 @@ pub(super) struct Context<'a> {
     pub(super) runes: bool,
     /// Upstream `analysis.custom_element`: `<svelte:options customElement>` or the option.
     pub(super) custom_element: bool,
-    /// See [`super::Options::server`].
-    pub(super) server: bool,
+    pub(super) options: super::Options,
     /// The component's name and file name, which `<svelte:self>`'s warning suggests.
     pub(super) name: &'a str,
     pub(super) basename: &'a str,
@@ -366,6 +365,14 @@ impl<'a> Template<'a> {
                 catch,
                 ..
             } => {
+                if self.context.options.experimental_async {
+                    let deprecated = "`{#await ...}` blocks are deprecated when \
+                        `experimental.async` is enabled. Use `await` expressions instead";
+                    self.warn(
+                        at,
+                        warning("await_block_deprecated", deprecated, node.span()),
+                    );
+                }
                 self.blocks += 1;
                 for branch in [pending, then, catch] {
                     if let Some(branch) = branch.present() {

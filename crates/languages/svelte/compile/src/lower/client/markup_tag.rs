@@ -22,7 +22,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let NodeKind::Html { expression } = self.compiler_syntax_tree.node(identifier).kind else {
             unreachable!("an html tag")
         };
-        let markup = b.thunk(self.expression(expression));
+        let suspension = self.suspension(expression);
+        let (markup, awaited) = self.awaited(&suspension, self.expression(expression), "$$html");
+        let markup = b.thunk(markup);
         // A controlled tag's element gives the namespace.
         let namespace = (!controlled).then(|| self.plan.namespace(identifier));
         let set = |on: bool| on.then(|| b.boolean(true));
@@ -41,7 +43,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 true,
             ),
         ];
-        l.initializer
-            .push(b.statement(b.runtime_some("html", arguments)));
+        let statement = b.statement(b.runtime_some("html", arguments));
+        l.initializer.push(if suspension.is_async() {
+            self.suspended(node, &suspension, awaited, "$$html", vec![statement])
+        } else {
+            statement
+        });
     }
 }

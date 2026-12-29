@@ -130,6 +130,7 @@ pub(super) fn hoistable(
     input: &CompileInput<'_>,
     res: &Resolution,
     stores: &super::stores::StoreSubscriptions<'_>,
+    body: Option<&super::blockers::InstanceBody>,
 ) -> FxHashSet<SymbolId> {
     let tree = input.component.compiler_syntax_tree;
     let scoping = res.scoping();
@@ -171,7 +172,8 @@ pub(super) fn hoistable(
             .any(|other| module_level(other) && is_runtime(scoping.symbol_flags(other)));
     }
     for symbol in scoping.symbol_ids() {
-        if module_level(symbol) {
+        // A top-level `await` may come before what an import or a module's name holds is ready.
+        if module_level(symbol) && !body.is_some_and(|body| body.symbols.contains_key(&symbol)) {
             continue;
         }
         let read = symbols

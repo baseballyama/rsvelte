@@ -1,10 +1,13 @@
 use oxc_allocator::{CloneIn, GetAllocator};
-use oxc_ast::ast::{BindingPattern, PropertyKey};
+use oxc_ast::ast::{BindingPattern, Expression, PropertyKey};
 use oxc_ast_visit::VisitMut;
+use oxc_span::{SPAN, Span};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind};
 use rsvelte_typescript_tree::DeclarationIdentifier;
 
 use super::{ClientCompilationContext, Lists};
+use crate::input::Target;
+use crate::lower::async_arrow::{Body, async_arrow};
 use crate::lower::builder::Runtime;
 use crate::lower::paths::bound_names;
 use crate::lower::script::{self, Read};
@@ -13,10 +16,21 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `DeclarationTag` (client): declared with the fragment's `{@const}`s.
     pub(super) fn declaration_tag(
         &self,
+        identifier: CompilerNodeIdentifier,
         declaration: DeclarationIdentifier,
-    ) -> Vec<oxc_ast::ast::Statement<'o>> {
+        l: &mut Lists<'o>,
+    ) {
         let declaration = self.javascript.get_declaration(declaration);
-        script::lower_declaration_tag(&mut self.rewriter(), declaration, &self.names)
+        let rewriter = &mut self.rewriter();
+        let Some(scheduled) = self.waits.scheduled(identifier) else {
+            let lowered = script::lower_declaration_tag(rewriter, declaration, &self.names);
+            l.consts.extend(lowered);
+            return;
+        };
+        let step = script::declaration_step(rewriter, declaration, &self.names);
+        l.consts.extend(step.declared);
+        l.steps
+            .push(self.b, &self.waits, Target::Client, scheduled, step.run);
     }
 
     /// Upstream `ConstTag` (client): `const x = $.derived(() => init)`, read through `$.get`. A
@@ -31,9 +45,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let init = d.init.as_ref().expect("a `{@const}` has an initializer");
         if let BindingPattern::BindingIdentifier(id) = &d.id {
             let value = self.rewrite(init.get_inner_expression());
-            let derived = self.tag_const(b.runtime("derived", [b.thunk(value)]), &id.name);
-            l.consts.push(b.const_at(&id.name, id.span, derived));
-            self.read_const(&id.name, l);
+            self.declare_const(
+                identifier,
+                (&id.name, id.span),
+                &id.name,
+                Body::Expression(value),
+                l,
+            );
             self.reads.insert(id.symbol_id(), Read::Get);
             return;
         }
@@ -63,10 +81,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             ]
         };
         let object = self.names.generate("computed_const");
-        let derived = b.runtime("derived", [b.arrow_block(b.parameters([]), body, false)]);
-        let derived = self.tag_const(derived, "[@const]");
-        l.consts.push(b.const_(&object, derived));
-        self.read_const(&object, l);
+        self.declare_const(
+            identifier,
+            (&object, SPAN),
+            "[@const]",
+            Body::Block(body),
+            l,
+        );
         for binding in names {
             self.reads
                 .insert(binding.symbol_id(), Read::Field(object.as_str().into()));
@@ -75,24 +96,45 @@ impl<'o> ClientCompilationContext<'_, 'o> {
 }
 
 impl<'o> ClientCompilationContext<'_, 'o> {
-    /// A development build names the derived after what the tag declares.
-    fn tag_const(
+    /// `const name = $.derived(() => value)`, which a development build names `label` and computes
+    /// at once, so that it fails where it is declared. One that waits is assigned in a step.
+    fn declare_const(
         &self,
-        derived: oxc_ast::ast::Expression<'o>,
+        identifier: CompilerNodeIdentifier,
+        (name, span): (&str, Span),
         label: &str,
-    ) -> oxc_ast::ast::Expression<'o> {
+        value: Body<'o>,
+        l: &mut Lists<'o>,
+    ) {
         let b = self.b;
-        if self.development.dev {
-            b.runtime("tag", [derived, b.string(label)])
+        let dev = self.development.dev;
+        let label = dev.then(|| b.string(label));
+        let awaits = value.awaits();
+        let derived = if awaits {
+            let value = async_arrow(b, b.parameters([]), value);
+            let derived = b.runtime_some("async_derived", vec![Some(value), label]);
+            Expression::new_await_expression(SPAN, derived, b)
         } else {
-            derived
+            let derived = match value {
+                Body::Expression(value) => b.thunk(value),
+                Body::Block(body) => b.arrow_block(b.parameters([]), body, false),
+            };
+            let derived = b.runtime("derived", [derived]);
+            match label {
+                Some(label) => b.runtime("tag", [derived, label]),
+                None => derived,
+            }
+        };
+        if let Some(scheduled) = self.waits.scheduled(identifier) {
+            l.consts.push(b.let_(name, None));
+            let assignment = b.statement(b.assign_name(name, derived));
+            let step = script::step(b, vec![assignment], awaits);
+            l.steps
+                .push(b, &self.waits, Target::Client, scheduled, step);
+            return;
         }
-    }
-
-    /// A development build computes the tag at once, so that it fails where it is declared.
-    fn read_const(&self, name: &str, l: &mut Lists<'o>) {
-        let b = self.b;
-        if self.development.dev {
+        l.consts.push(b.const_at(name, span, derived));
+        if dev {
             l.consts.push(b.statement(b.runtime("get", [b.id(name)])));
         }
     }

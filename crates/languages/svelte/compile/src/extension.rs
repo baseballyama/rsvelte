@@ -31,6 +31,14 @@ enum StylesheetOption {
     Function(FunctionReference),
 }
 
+/// `experimental`, of which only `async` is read.
+#[derive(Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Experimental {
+    #[serde(default, rename = "async")]
+    asynchronous: bool,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Options {
@@ -42,6 +50,8 @@ struct Options {
     preserve_whitespace: bool,
     #[serde(default, rename = "css")]
     stylesheet: Option<StylesheetOption>,
+    #[serde(default)]
+    experimental: Experimental,
 }
 
 fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallError> {
@@ -83,6 +93,7 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
             custom_element: options.value.custom_element,
             preserve_whitespace: options.value.preserve_whitespace,
             stylesheet,
+            experimental_async: options.value.experimental.asynchronous,
         },
     );
     Ok(())

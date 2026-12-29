@@ -99,6 +99,10 @@ harness = false
 name = "corpus"
 harness = false
 
+[[test]]
+name = "corpus_async"
+harness = false
+
 [lints]
 workspace = true
 

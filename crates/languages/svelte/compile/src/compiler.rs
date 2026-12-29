@@ -28,6 +28,10 @@ pub const UNKNOWN_FILENAME: &str = "(unknown)";
 
 /// The official `CompileOptions` that this compiler reads. Components are always in runes mode.
 #[derive(Clone, Debug)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "each is an option of svelte's own"
+)]
 pub struct CompileOptions {
     /// The component's name derives from it, and its CSS hash from it below `root_dir`.
     pub filename: String,
@@ -41,6 +45,9 @@ pub struct CompileOptions {
     pub inject_stylesheet: bool,
     pub css_hash: Option<Function<CssHash>>,
     pub custom_element: bool,
+    /// The `experimental.async` option: `await` at the top level of a component, in its markup
+    /// and in deriveds.
+    pub experimental_async: bool,
 }
 
 impl Default for CompileOptions {
@@ -54,6 +61,7 @@ impl Default for CompileOptions {
             inject_stylesheet: false,
             css_hash: None,
             custom_element: false,
+            experimental_async: false,
         }
     }
 }
@@ -81,6 +89,8 @@ pub struct ModuleCompileOptions {
     pub root_dir: Option<String>,
     pub generate: Target,
     pub dev: bool,
+    /// The `experimental.async` option.
+    pub experimental_async: bool,
 }
 
 impl Default for ModuleCompileOptions {
@@ -90,6 +100,7 @@ impl Default for ModuleCompileOptions {
             root_dir: None,
             generate: Target::Client,
             dev: false,
+            experimental_async: false,
         }
     }
 }
@@ -257,10 +268,11 @@ fn compile_component(
 /// The registry that every [`compile`] with these options and the default CSS hash reads: to build
 /// one takes a fifth of a one-element component's compile.
 fn shared_registry(options: &CompileOptions) -> &'static Registry {
-    static REGISTRIES: [OnceLock<Registry>; 8] = [const { OnceLock::new() }; 8];
+    static REGISTRIES: [OnceLock<Registry>; 16] = [const { OnceLock::new() }; 16];
     let index = usize::from(options.preserve_whitespace)
         | (usize::from(options.inject_stylesheet) << 1)
-        | (usize::from(options.custom_element) << 2);
+        | (usize::from(options.custom_element) << 2)
+        | (usize::from(options.experimental_async) << 3);
     REGISTRIES[index].get_or_init(|| registry(options, None))
 }
 
@@ -276,6 +288,7 @@ fn registry(options: &CompileOptions, stylesheet_hash: Option<Function<CssHash>>
         } else {
             crate::StylesheetPlacement::External
         },
+        experimental_async: options.experimental_async,
     });
     // Every document of this registry is a component, whatever its filename says.
     registry.provide::<CompileConfiguration>(
@@ -321,6 +334,7 @@ fn compile_javascript(source: &str, options: &ModuleCompileOptions) -> Result<Re
         &document,
         options.generate,
         options.dev,
+        options.experimental_async,
         Some(&lines),
     )?;
     let map = module

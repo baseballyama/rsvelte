@@ -175,6 +175,7 @@ svelte/rsvelte/pattern/adversarial/modules/module-default-class-tail.svelte.js	s
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.js	official-rejected
 svelte/rsvelte/pattern/adversarial/modules/module-undefined-export.svelte.ts	official-rejected
 svelte/rsvelte/pattern/adversarial/typescript/ts-module-accessor-field.svelte.ts	official-rejected
+svelte/rsvelte/pattern/async/loops.svelte.js	official-rejected
 svelte/rsvelte/pattern/issues/3069-export-default-class-semicolon.svelte.js	skipped
 svelte/rsvelte/pattern/issues/4079-annotated-private-read-comment-placement.svelte.js	mismatch
 svelte/rsvelte/pattern/module-duplicate-export-after-erasure.svelte.ts	official-rejected

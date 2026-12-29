@@ -1,0 +1,592 @@
+# rsvelte pack 1
+=== 3990 docs/src/components/motion.svelte	js
+import 'svelte/internal/flags/async';
+
+Motion[$.FILENAME] = 'docs/src/components/motion.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { animate as motionAnimate } from "motion";
+import { tick, untrack } from "svelte";
+import { watch } from "runed";
+
+export const animate = (node, { transition, ...keyframes } = {}) => {
+	let animation = motionAnimate(node, keyframes, transition);
+
+	return {
+		update: ({ transition, ...keyframes } = {}) => {
+			animation.stop();
+			animation = motionAnimate(node, keyframes, transition);
+		},
+
+		destroy: () => {
+			animation.cancel();
+		}
+	};
+};
+
+export function generateCssFromInitial(initial) {
+	const transformMap = {
+		x: "translateX",
+		y: "translateY",
+		z: "translateZ",
+		rotateX: "rotateX",
+		rotateY: "rotateY",
+		rotateZ: "rotateZ",
+		scale: "scale",
+		scaleX: "scaleX",
+		scaleY: "scaleY",
+		scaleZ: "scaleZ",
+		skewX: "skewX",
+		skewY: "skewY"
+	};
+
+	const transformProperties = [];
+	const otherStyles = [];
+
+	for (const [key, value] of Object.entries(initial ?? {})) {
+		if (value === undefined || value === null) continue; // Skip undefined or null values
+
+		if (key in transformMap) {
+			// Gestione delle proprietà di transform
+			const transformKey = transformMap[key];
+
+			const transformValue = typeof value === "number" && !["scale", "scaleX", "scaleY", "scaleZ"].includes(key)
+				? `${value}px`
+				: // Aggiungi "px" solo se necessario
+				value;
+
+			transformProperties.push(`${transformKey}(${transformValue})`);
+		} else {
+			// Gestione delle proprietà CSS standard
+			const cssKey = key.replace(/([A-Z])/g, "-$1").toLowerCase(); // Convert camelCase to kebab-case
+
+			const cssValue = typeof value === "number" && key !== "opacity" ? `${value}px` : value; // Aggiungi "px" solo se appropriato
+
+			otherStyles.push(`${cssKey}: ${cssValue};`);
+		}
+	}
+
+	// Combina le proprietà di transform in una singola stringa
+	if (transformProperties.length > 0) {
+		otherStyles.push(`transform: ${transformProperties.join(" ")};`);
+	}
+
+	return otherStyles.join(" ");
+}
+
+function Motion($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const {
+				tag,
+				children,
+				initial,
+				animate,
+				exit,
+				transition,
+				whileHover,
+				whileTap,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			let el = void 0;
+			let ssrStyle = generateCssFromInitial(initial ?? animate);
+			let isHover = false;
+			let isTap = false;
+
+			function runAnimation(keyframes, t, _el = el) {
+				if (!_el) {
+					return;
+				}
+
+				return motionAnimate(_el, keyframes, t);
+			}
+
+			function onExit(node) {
+				const duration = transition?.duration ?? 0.3;
+
+				if (exit) {
+					runAnimation(exit, transition, node);
+
+					return { duration: duration * 1000 };
+				}
+
+				return { duration: 0 };
+			}
+
+			watch(
+				[() => animate, () => el, () => transition],
+				() => {
+					if (!el || !animate) return;
+
+					runAnimation(animate, transition);
+				},
+				{ lazy: true }
+			);
+
+			watch([() => isHover && whileHover, () => isTap && whileTap], () => {
+				if (!el) {
+					return;
+				}
+
+				if (isTap && whileTap) {
+					runAnimation(whileTap, transition);
+				} else if (isHover && whileHover) {
+					runAnimation(whileHover, transition);
+				} else if (initial && (whileTap || whileHover)) {
+					runAnimation(initial, transition);
+				}
+			});
+
+			$.validate_dynamic_element_tag(() => tag);
+			$.validate_void_dynamic_element(() => tag);
+			$.push_element($$renderer, tag, 172, 0);
+
+			$.element(
+				$$renderer,
+				tag,
+				() => {
+					$$renderer.push(`${$.attributes({ style: ssrStyle, ...rest })}`);
+				},
+				() => {
+					$.validate_snippet(children, true)?.($$renderer);
+					$$renderer.push(`<!---->`);
+				}
+			);
+
+			$.pop_element();
+		},
+		Motion
+	);
+}
+
+Motion.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Motion;
+=== 749 docs/src/components/motion.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initial`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 107,
+			"column": 46,
+			"character": 3118
+		},
+		"end": {
+			"line": 107,
+			"column": 53,
+			"character": 3125
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `animate`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 107,
+			"column": 57,
+			"character": 3129
+		},
+		"end": {
+			"line": 107,
+			"column": 64,
+			"character": 3136
+		}
+	}
+]
+
+=== 7730 docs/src/components/transition.svelte	js
+import 'svelte/internal/flags/async';
+
+Transition[$.FILENAME] = 'docs/src/components/transition.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getContext, setContext, tick } from "svelte";
+import { watch } from "runed";
+
+const CTX_KEY = Symbol("transition");
+
+const ctx = {
+	get() {
+		return getContext(CTX_KEY);
+	},
+
+	set(context) {
+		return setContext(CTX_KEY, context);
+	}
+};
+
+class Context {
+	// Observable state for child transitions
+	show = null;
+
+	applyImmediately;
+
+	// number of child transitions that need to be waited before completed
+	count;
+
+	// method to communicate child transition completion
+	completed = () => {};
+
+	constructor(config) {
+		this.applyImmediately = config.applyImmediately ?? false;
+		this.count = config.count ?? 0;
+		this.completed = config.completed ?? (() => {});
+	}
+}
+
+function Transition($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// convert a string of class names into an array, for use with DOM methods
+			function classes(classes) {
+				return classes ? classes.split(" ").filter((x) => x) : [];
+			}
+
+			// to wait until css changes have been appplied we use a double rAF
+			function nextFrame() {
+				const raf = requestAnimationFrame; // help minification
+
+				return new Promise((resolve) => raf(() => raf(resolve)));
+			}
+
+			const {
+				show = null,
+				applyImmediately,
+				unmount,
+				enter = "",
+				enterFrom = "",
+				enterTo = "",
+				leave = "",
+				leaveFrom = "",
+				leaveTo = "",
+				children,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			// convert class strings to arrays, for easier use with DOM elements
+			const enterClasses = $.derived(() => classes(enter));
+
+			const enterFromClasses = $.derived(() => classes(enterFrom));
+			const enterToClasses = $.derived(() => classes(enterTo));
+
+			// if leave, leaveFrom, or leaveTo are not specified then use enter values
+			// as a convenient way to avoid repeating definitions (but reverse To & From)
+			const leaveClasses = $.derived(() => classes(leave === null ? enter : leave));
+
+			const leaveFromClasses = $.derived(() => classes(leaveFrom === null ? enterTo : leaveFrom));
+			const leaveToClasses = $.derived(() => classes(leaveTo === null ? enterFrom : leaveTo));
+
+			// get parent context if we're a child
+			const parent = show === null ? ctx.get() : null;
+
+			// create our own context (which will also become parent for any children)
+			const context = new Context({
+				applyImmediately: parent ? parent.applyImmediately : applyImmediately,
+				count: 0,
+				completed: () => {}
+			});
+
+			// set context for children to use
+			setContext(CTX_KEY, context);
+
+			// set initial state
+			let display = show && !context.applyImmediately ? "contents" : "none";
+
+			let mounted = !unmount || show === true;
+
+			// use action that hooks into our wrapper div and manages everything
+			function transition(node, show) {
+				// the child element that we will be applying classes to
+				// set later once the component has mounted
+				let el;
+
+				function addClasses(...classes) {
+					el.classList.add(...classes);
+				}
+
+				function removeClasses(...classes) {
+					el.classList.remove(...classes);
+				}
+
+				function transitionEnd(transitions) {
+					// return a promise that transitions are complete (resolve immediately if no transitions)
+					return transitions.length
+						? new Promise((resolve) => el.addEventListener(
+							"transitionend",
+							(e) => {
+								e.stopPropagation();
+								resolve();
+							},
+							{ once: true }
+						))
+						: Promise.resolve();
+				}
+
+				function childrenCompleted(parentCompleted) {
+					// return a promise that all children have completed (resolve immediately if no children)
+					// sets the context completed method that children call to a promise that the parent has completed
+					return context.count
+						? new Promise((resolve) => {
+							let count = 0;
+
+							context.completed = () => {
+								if (++count === context.count) {
+									resolve();
+								}
+
+								return parentCompleted;
+							};
+						})
+						: Promise.resolve();
+				}
+
+				async function ensureMountedElement() {
+					if (unmount && !mounted) {
+						mounted = true;
+						await tick(); // give slot chance to render
+					}
+
+					return node.firstElementChild;
+				}
+
+				async function apply(show, base, from, to) {
+					el = await ensureMountedElement();
+
+					let resolveCompleted = () => {};
+
+					const completed = new Promise((resolve) => {
+						resolveCompleted = resolve;
+					});
+
+					const children = childrenCompleted(completed);
+
+					// set state for any child transitions
+					context.show = show;
+
+					addClasses(...base, ...from);
+
+					const transitioned = transitionEnd(base);
+
+					await nextFrame();
+					removeClasses(...from);
+					addClasses(...to);
+					await Promise.all([transitioned, children]);
+
+					if (parent) {
+						await parent.completed();
+					}
+
+					removeClasses(...base, ...to);
+					resolveCompleted();
+				}
+
+				async function enter() {
+					rest.beforeEnter?.();
+					display = "contents";
+					await apply(true, enterClasses(), enterFromClasses(), enterToClasses());
+					rest.afterEnter?.();
+				}
+
+				async function leave() {
+					rest.beforeLeave?.();
+					await apply(false, leaveClasses(), leaveFromClasses(), leaveToClasses());
+					display = "none";
+
+					if (unmount) {
+						mounted = false;
+					}
+
+					rest.afterLeave?.();
+				}
+
+				// execute is always called, even for the initial render, so we use a flag
+				// to prevent a transition running unless applyImmediately is set for animating in
+				let shouldRun = context.applyImmediately;
+
+				// temp fix for Svelte 5 issue #11448
+				let showPrev;
+
+				function execute(show) {
+					// temp fix for Svelte 5 issue #11448 triggering animations when prop hasn't changed
+					if (show === showPrev) {
+						return;
+					}
+
+					showPrev = show;
+
+					// run appropriate transition, set promise for completion
+					function getExecuting() {
+						if (shouldRun) {
+							return show ? executing.then(enter) : executing.then(leave);
+						}
+
+						return Promise.resolve();
+					}
+
+					executing = getExecuting();
+
+					// play transitions on all subsequent calls ...
+					shouldRun = true;
+				}
+
+				// to wait for in-progress transitions to complete
+				let executing = Promise.resolve();
+
+				// if we're a child transition, increment the count on the parent and listen for state notifications
+				if (parent) {
+					parent.count++;
+
+					// child updates happen here, as show propery is updated by the parent, which triggers the transition
+					watch(() => parent.show, execute);
+				} else {
+					// otherwise, first run through to set initial state (and possibly, 'applyImmediately' transition)
+					execute(show);
+				}
+
+				return {
+					update(show) {
+						// top-level updates happen here, as show property is updated, which triggers the transition
+						execute(show);
+					},
+
+					destroy() {
+						// if we're a child and being removed, notify our parent and stop listening for updates
+						if (parent) {
+							parent.count--;
+						}
+					}
+				};
+			}
+
+			$$renderer.push(`<div${$.attr_style('', { display })}>`);
+			$.push_element($$renderer, 'div', 285, 0);
+
+			if (mounted) {
+				$$renderer.push('<!--[0-->');
+				$.validate_snippet(children)($$renderer);
+				$$renderer.push(`<!---->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		Transition
+	);
+}
+
+Transition.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Transition;
+=== 2492 docs/src/components/transition.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 102,
+			"column": 16,
+			"character": 3035
+		},
+		"end": {
+			"line": 102,
+			"column": 20,
+			"character": 3039
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `applyImmediately`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 106,
+			"column": 55,
+			"character": 3232
+		},
+		"end": {
+			"line": 106,
+			"column": 71,
+			"character": 3248
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 115,
+			"column": 22,
+			"character": 3403
+		},
+		"end": {
+			"line": 115,
+			"column": 26,
+			"character": 3407
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `unmount`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 116,
+			"column": 23,
+			"character": 3484
+		},
+		"end": {
+			"line": 116,
+			"column": 30,
+			"character": 3491
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `show`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 116,
+			"column": 34,
+			"character": 3495
+		},
+		"end": {
+			"line": 116,
+			"column": 38,
+			"character": 3499
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 285,
+			"column": 19,
+			"character": 7840
+		},
+		"end": {
+			"line": 285,
+			"column": 40,
+			"character": 7861
+		}
+	},
+	{
+		"code": "script_context_deprecated",
+		"message": "`context=\"module\"` is deprecated, use the `module` attribute instead\nhttps://svelte.dev/e/script_context_deprecated",
+		"start": {
+			"line": 1,
+			"column": 18,
+			"character": 18
+		},
+		"end": {
+			"line": 1,
+			"column": 34,
+			"character": 34
+		}
+	}
+]
+

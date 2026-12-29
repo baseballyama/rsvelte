@@ -16,6 +16,7 @@ use crate::lower::attributes::{
 use crate::lower::builder::Runtime;
 use crate::lower::server::ServerCompilationContext;
 use crate::lower::server::events::{capture_event, capture_load_events, push_captured_events};
+use crate::lower::server::promises::Promises;
 use crate::lower::server::template::Template;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
@@ -25,6 +26,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         identifier: CompilerNodeIdentifier,
         tag: &str,
         list: &'o [Attribute],
+        promises: &mut Promises<'o>,
         template: &mut Template<'_, 'o>,
     ) {
         let source_text = self.source_text;
@@ -36,7 +38,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     && matches!(a.name.text(source_text), "defaultValue" | "defaultChecked"))
         });
         if has_spread {
-            self.spread_attributes(identifier, tag, list, template);
+            self.spread_attributes(identifier, tag, list, promises, template);
             return;
         }
         let hash = if self.an.scoped[identifier] {
@@ -45,6 +47,10 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             None
         };
         let mut events = Vec::new();
+        // Upstream reads the bindings' values before the others'.
+        let mut bound = self
+            .bound_values(identifier, tag, list, promises)
+            .into_iter();
         let class_directives: Vec<&Attribute> = list
             .iter()
             .filter(|a| matches!(a.value, AttributeValue::Class(_)))
@@ -58,8 +64,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             let raw_name = a.name.text(self.source_text);
             match a.value {
                 AttributeValue::Bind(_) => {
-                    if let Some(call) = self.binding(identifier, tag, list, a) {
-                        template.expression(call);
+                    if let Some((name, value)) = bound.next().flatten() {
+                        template.expression(self.bound_attribute(&name, value));
                     }
                     continue;
                 }
@@ -92,18 +98,18 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 Self::literal_attribute(template, &name, v, hash);
                 continue;
             }
-            let value = self.attribute_value(a, trim, raw_name == "class");
-            self.dynamic_attribute(&name, value, directives, hash, template);
+            let value = self.attribute_value(a, trim, raw_name == "class", promises);
+            self.dynamic_attribute(&name, value, directives, hash, promises, template);
         }
         let implicit = implicit_attributes(self.source_text, list, self.an.scoped[identifier]);
         if implicit.class && !class_directives.is_empty() {
-            let call = self.attribute_class(&class_directives, self.b.string(""), hash);
+            let call = self.attribute_class(&class_directives, self.b.string(""), hash, promises);
             template.expression(call);
         } else if implicit.class {
             Self::literal_attribute(template, "class", Some(String::new()), hash);
         }
         if implicit.style {
-            let call = self.attribute_style(&style_directives, self.b.string(""));
+            let call = self.attribute_style(&style_directives, self.b.string(""), promises);
             template.expression(call);
         }
         push_captured_events(template, &events);
@@ -117,6 +123,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         value: Expression<'o>,
         (class_directives, style_directives): (&[&Attribute], &[&Attribute]),
         hash: Option<&str>,
+        promises: &mut Promises<'o>,
         template: &mut Template<'_, 'o>,
     ) {
         let b = self.b;
@@ -137,8 +144,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             return;
         }
         let call = match name {
-            "class" => self.attribute_class(class_directives, value, hash),
-            "style" => self.attribute_style(style_directives, value),
+            "class" => self.attribute_class(class_directives, value, hash, promises),
+            "style" => self.attribute_style(style_directives, value, promises),
             _ => {
                 let mut arguments = vec![b.string(name), value];
                 if is_boolean_attribute(name) {

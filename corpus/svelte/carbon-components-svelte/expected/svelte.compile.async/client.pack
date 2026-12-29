@@ -1,0 +1,2447 @@
+# rsvelte pack 1
+=== 4698 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { CodeSnippet, Stack } from "carbon-components-svelte";
+
+var root = $.from_html(`<div><!></div> <!> <!>`, 1);
+
+export default function CodeSnippetAsync($$anchor, $$props) {
+	$.push($$props, true);
+
+	const displayCode = "npm i carbon-components-svelte";
+	const fullInstallCommand = "npm install --save-dev carbon-components-svelte carbon-icons-svelte";
+	const multiDisplayCode = "export function add(a, b) {\n  return a + b;\n}";
+	const multiFullCode = "export function add(a, b) {\n  return a + b;\n}\n\nexport function subtract(a, b) {\n  return a - b;\n}";
+	let cachedSingleCommand = null;
+	let cachedInlineCommand = null;
+	let cachedMultiCommand = null;
+
+	function logEvent(variant, event) {
+		return () => {
+			console.log(event, variant);
+		};
+	}
+
+	async function prefetchSingle() {
+		if (cachedSingleCommand) return;
+
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		cachedSingleCommand = fullInstallCommand;
+	}
+
+	async function prefetchInline() {
+		if (cachedInlineCommand) return;
+
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		cachedInlineCommand = "rm -rf node_modules/ && npm install";
+	}
+
+	async function prefetchMulti() {
+		if (cachedMultiCommand) return;
+
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		cachedMultiCommand = multiFullCode;
+	}
+
+	async function copySingle() {
+		if (!cachedSingleCommand) await prefetchSingle();
+
+		await navigator.clipboard.writeText(cachedSingleCommand);
+	}
+
+	async function copyInline() {
+		if (!cachedInlineCommand) await prefetchInline();
+
+		await navigator.clipboard.writeText(cachedInlineCommand);
+	}
+
+	async function copyMulti() {
+		if (!cachedMultiCommand) await prefetchMulti();
+
+		await navigator.clipboard.writeText(cachedMultiCommand);
+	}
+
+	function onMouseenterCopyButton(variant, prefetch) {
+		return () => {
+			console.log("mouseenter", variant);
+			prefetch();
+		};
+	}
+
+	Stack($$anchor, {
+		gap: 4,
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root();
+			var div = $.first_child(fragment_1);
+			var node = $.child(div);
+			var event_handler = $.derived(() => onMouseenterCopyButton("inline", prefetchInline));
+			var event_handler_1 = $.derived(() => logEvent("inline", "mouseleave"));
+			var event_handler_2 = $.derived(() => logEvent("inline", "copy"));
+
+			CodeSnippet(node, {
+				type: 'inline',
+				code: 'rm -rf node_modules/',
+				copy: copyInline,
+				$$events: {
+					'mouseenter:copy-button': function (...$$args) {
+						$.get(event_handler)?.apply(this, $$args);
+					},
+
+					'mouseleave:copy-button': function (...$$args) {
+						$.get(event_handler_1)?.apply(this, $$args);
+					},
+
+					copy: function (...$$args) {
+						$.get(event_handler_2)?.apply(this, $$args);
+					},
+
+					'copy:error': (e) => {
+						console.error("copy:error", e.detail.error);
+					}
+				}
+			});
+
+			$.reset(div);
+
+			var node_1 = $.sibling(div, 2);
+			var event_handler_3 = $.derived(() => onMouseenterCopyButton("single", prefetchSingle));
+			var event_handler_4 = $.derived(() => logEvent("single", "mouseleave"));
+			var event_handler_5 = $.derived(() => logEvent("single", "copy"));
+
+			CodeSnippet(node_1, {
+				type: 'single',
+				code: displayCode,
+				copy: copySingle,
+				$$events: {
+					'mouseenter:copy-button': function (...$$args) {
+						$.get(event_handler_3)?.apply(this, $$args);
+					},
+
+					'mouseleave:copy-button': function (...$$args) {
+						$.get(event_handler_4)?.apply(this, $$args);
+					},
+
+					copy: function (...$$args) {
+						$.get(event_handler_5)?.apply(this, $$args);
+					},
+
+					'copy:error': (e) => {
+						console.error("copy:error", e.detail.error);
+					}
+				}
+			});
+
+			var node_2 = $.sibling(node_1, 2);
+			var event_handler_6 = $.derived(() => onMouseenterCopyButton("multi", prefetchMulti));
+			var event_handler_7 = $.derived(() => logEvent("multi", "mouseleave"));
+			var event_handler_8 = $.derived(() => logEvent("multi", "copy"));
+
+			CodeSnippet(node_2, {
+				type: 'multi',
+				code: multiDisplayCode,
+				copy: copyMulti,
+				$$events: {
+					'mouseenter:copy-button': function (...$$args) {
+						$.get(event_handler_6)?.apply(this, $$args);
+					},
+
+					'mouseleave:copy-button': function (...$$args) {
+						$.get(event_handler_7)?.apply(this, $$args);
+					},
+
+					copy: function (...$$args) {
+						$.get(event_handler_8)?.apply(this, $$args);
+					},
+
+					'copy:error': (e) => {
+						console.error("copy:error", e.detail.error);
+					}
+				}
+			});
+
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.pop();
+}
+=== 4195 docs/src/pages/framed/CodeSnippet/CodeSnippetAsync.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 70,
+			"column": 6,
+			"character": 1962
+		},
+		"end": {
+			"line": 70,
+			"column": 82,
+			"character": 2038
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseleave:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 71,
+			"column": 6,
+			"character": 2045
+		},
+		"end": {
+			"line": 71,
+			"column": 66,
+			"character": 2105
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 72,
+			"column": 6,
+			"character": 2112
+		},
+		"end": {
+			"line": 72,
+			"column": 42,
+			"character": 2148
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy:error` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 73,
+			"column": 6,
+			"character": 2155
+		},
+		"end": {
+			"line": 75,
+			"column": 8,
+			"character": 2241
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 83,
+			"column": 4,
+			"character": 2341
+		},
+		"end": {
+			"line": 83,
+			"column": 80,
+			"character": 2417
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseleave:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 84,
+			"column": 4,
+			"character": 2422
+		},
+		"end": {
+			"line": 84,
+			"column": 64,
+			"character": 2482
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 85,
+			"column": 4,
+			"character": 2487
+		},
+		"end": {
+			"line": 85,
+			"column": 40,
+			"character": 2523
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy:error` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 86,
+			"column": 4,
+			"character": 2528
+		},
+		"end": {
+			"line": 88,
+			"column": 6,
+			"character": 2610
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 95,
+			"column": 4,
+			"character": 2702
+		},
+		"end": {
+			"line": 95,
+			"column": 78,
+			"character": 2776
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseleave:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 96,
+			"column": 4,
+			"character": 2781
+		},
+		"end": {
+			"line": 96,
+			"column": 63,
+			"character": 2840
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 97,
+			"column": 4,
+			"character": 2845
+		},
+		"end": {
+			"line": 97,
+			"column": 39,
+			"character": 2880
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy:error` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 98,
+			"column": 4,
+			"character": 2885
+		},
+		"end": {
+			"line": 100,
+			"column": 6,
+			"character": 2967
+		}
+	}
+]
+
+=== 2298 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { ComboBox, InlineLoading, Stack } from "carbon-components-svelte";
+
+var root = $.from_html(`<p></p>`);
+var root_1 = $.from_html(`<p> </p>`);
+var root_2 = $.from_html(`<!> <!>`, 1);
+
+export default function ScrollEndComboBox($$anchor, $$props) {
+	$.push($$props, true);
+
+	const PAGE_SIZE = 40;
+	const TOTAL = 200;
+	let items = [];
+	let loading = false;
+	let hasMore = true;
+
+	function makePage(offset) {
+		return Array.from({ length: PAGE_SIZE }, (_, i) => {
+			const n = offset + i;
+
+			return { id: String(n), text: `Item ${n + 1}` };
+		}).filter((item) => Number(item.id) < TOTAL);
+	}
+
+	async function loadMore() {
+		if (loading || !hasMore) return;
+
+		loading = true;
+		await new Promise((resolve) => setTimeout(resolve, 400));
+
+		const next = makePage(items.length);
+
+		items = [...items, ...next];
+		hasMore = items.length < TOTAL;
+		loading = false;
+	}
+
+	loadMore();
+
+	Stack($$anchor, {
+		gap: 4,
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root_2();
+			var node = $.first_child(fragment_1);
+
+			ComboBox(node, {
+				labelText: 'Load more on scroll',
+				placeholder: 'Open and scroll to the bottom…',
+				get items() {
+					return items;
+				},
+				shouldFilterItem: () => true,
+				virtualize: { containerHeight: 240, threshold: 1 },
+				$$events: { scrollend: loadMore }
+			});
+
+			var node_1 = $.sibling(node, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					InlineLoading($$anchor, { description: 'Loading more…' });
+				};
+
+				var consequent_1 = ($$anchor) => {
+					var p = root();
+
+					p.textContent = 'Loaded all 200 items.';
+					$.append($$anchor, p);
+				};
+
+				var alternate = ($$anchor) => {
+					var p_1 = root_1();
+					var text = $.only_child(p_1);
+
+					$.template_effect(() => $.set_text(text, `${items.length ?? ''}
+      of 200 loaded. Scroll the menu to fetch the next page.`));
+
+					$.append($$anchor, p_1);
+				};
+
+				$.if(node_1, ($$render) => {
+					if (loading) $$render(consequent); else if (!hasMore) $$render(consequent_1, 1); else $$render(alternate, -1);
+				});
+			}
+
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.pop();
+}
+=== 1387 docs/src/pages/framed/ComboBox/ScrollEndComboBox.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:scrollend` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 38,
+			"column": 4,
+			"character": 951
+		},
+		"end": {
+			"line": 38,
+			"column": 27,
+			"character": 974
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`items` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 6,
+			"character": 139
+		},
+		"end": {
+			"line": 7,
+			"column": 11,
+			"character": 144
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`loading` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 8,
+			"column": 6,
+			"character": 157
+		},
+		"end": {
+			"line": 8,
+			"column": 13,
+			"character": 164
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`hasMore` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 6,
+			"character": 180
+		},
+		"end": {
+			"line": 9,
+			"column": 13,
+			"character": 187
+		}
+	}
+]
+
+=== 1994 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { ContextMenu, ContextMenuDivider, ContextMenuOption } from "carbon-components-svelte";
+import Checkmark from "carbon-icons-svelte/lib/Checkmark.svelte";
+import Copy from "carbon-icons-svelte/lib/Copy.svelte";
+import TrashCan from "carbon-icons-svelte/lib/TrashCan.svelte";
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+var root_1 = $.from_html(`<!> <div data-centered=""><p>Right click anywhere on this page</p></div>`, 1);
+
+export default function ContextMenuPreventDefault($$anchor) {
+	let copying = false;
+	let copied = false;
+
+	async function copyToClipboard() {
+		if (copying) return;
+
+		copying = true;
+		copied = false;
+		await navigator.clipboard.writeText("Sample text to copy");
+		copied = true;
+
+		setTimeout(
+			() => {
+				copied = false;
+			},
+			2000
+		);
+
+		copying = false;
+	}
+
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	ContextMenu(node, {
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root();
+			var node_1 = $.first_child(fragment_1);
+
+			{
+				let $0 = $.derived(() => copied ? "Copied!" : "Copy text");
+				let $1 = $.derived(() => copied ? Checkmark : Copy);
+
+				ContextMenuOption(node_1, {
+					indented: true,
+					get labelText() {
+						return $.get($0);
+					},
+
+					get icon() {
+						return $.get($1);
+					},
+
+					get disabled() {
+						return copying;
+					},
+
+					$$events: {
+						click: (e) => {
+							e.preventDefault();
+							copyToClipboard();
+						}
+					}
+				});
+			}
+
+			var node_2 = $.sibling(node_1, 2);
+
+			ContextMenuDivider(node_2, {});
+
+			var node_3 = $.sibling(node_2, 2);
+
+			ContextMenuOption(node_3, {
+				kind: 'danger',
+				labelText: 'Delete item',
+				get icon() {
+					return TrashCan;
+				}
+			});
+
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.next(2);
+	$.append($$anchor, fragment);
+}
+=== 1039 docs/src/pages/framed/ContextMenu/ContextMenuPreventDefault.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 33,
+			"column": 4,
+			"character": 801
+		},
+		"end": {
+			"line": 36,
+			"column": 6,
+			"character": 877
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`copying` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 6,
+			"character": 320
+		},
+		"end": {
+			"line": 11,
+			"column": 13,
+			"character": 327
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`copied` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 343
+		},
+		"end": {
+			"line": 12,
+			"column": 12,
+			"character": 349
+		}
+	}
+]
+
+=== 944 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { CopyButton } from "carbon-components-svelte";
+
+export default function CopyButtonAsync($$anchor, $$props) {
+	$.push($$props, true);
+
+	const content = "Text fetched on demand";
+	let cachedContent = null;
+
+	async function prefetchContent() {
+		if (cachedContent) return;
+
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		cachedContent = content;
+	}
+
+	async function copyContent() {
+		if (!cachedContent) {
+			await prefetchContent();
+		}
+
+		await navigator.clipboard.writeText(cachedContent);
+	}
+
+	CopyButton($$anchor, {
+		iconDescription: 'Copy fetched content',
+		feedback: 'Copied!',
+		copy: copyContent,
+		$$events: {
+			mouseenter: prefetchContent,
+			'copy:error': (e) => {
+				console.error("Copy failed", e.detail.error);
+			}
+		}
+	});
+
+	$.pop();
+}
+=== 688 docs/src/pages/framed/CopyButton/CopyButtonAsync.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 570
+		},
+		"end": {
+			"line": 27,
+			"column": 33,
+			"character": 601
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy:error` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 28,
+			"column": 2,
+			"character": 604
+		},
+		"end": {
+			"line": 30,
+			"column": 4,
+			"character": 682
+		}
+	}
+]
+
+=== 1076 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { CopyInput } from "carbon-components-svelte";
+
+export default function CopyInputAsync($$anchor, $$props) {
+	$.push($$props, true);
+
+	const displayValue = "sk-••••••••••••";
+
+	// For demo purposes only: NEVER hardcode secrets in production.
+	const secretToken = "sk-1234567890abcdef";
+
+	let cachedToken = null;
+
+	async function prefetchToken() {
+		if (cachedToken) return;
+
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		cachedToken = secretToken;
+	}
+
+	async function copyToken() {
+		if (!cachedToken) {
+			await prefetchToken();
+		}
+
+		await navigator.clipboard.writeText(cachedToken);
+	}
+
+	CopyInput($$anchor, {
+		labelText: 'API token',
+		type: 'password',
+		value: displayValue,
+		copy: copyToken,
+		$$events: {
+			'mouseenter:copy-button': prefetchToken,
+			'copy:error': (e) => {
+				console.error("Copy failed", e.detail.error);
+			}
+		}
+	});
+
+	$.pop();
+}
+=== 700 docs/src/pages/framed/CopyInput/CopyInputAsync.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:mouseenter:copy-button` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 31,
+			"column": 2,
+			"character": 668
+		},
+		"end": {
+			"line": 31,
+			"column": 43,
+			"character": 709
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:copy:error` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 32,
+			"column": 2,
+			"character": 712
+		},
+		"end": {
+			"line": 34,
+			"column": 4,
+			"character": 790
+		}
+	}
+]
+
+=== 1764 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { DataTable } from "carbon-components-svelte";
+
+export default function DataTableSortPreventDefault($$anchor, $$props) {
+	$.push($$props, true);
+
+	// Mock data from the server.
+	const unsortedFromServer = [
+		{ id: "1", name: "Charlie", port: 3 },
+		{ id: "2", name: "Alpha", port: 1 },
+		{ id: "3", name: "Bravo", port: 2 }
+	];
+
+	let rows = [...unsortedFromServer];
+	let sortKey = null;
+	let sortDirection = "none";
+
+	// Simulate fetching data from a remote server.
+	function fetchDataFromServer(key, direction) {
+		if (direction === "none" || key == null) {
+			return [...unsortedFromServer];
+		}
+
+		const mul = direction === "ascending" ? 1 : -1;
+
+		return [...unsortedFromServer].sort((a, b) => {
+			const va = a[key];
+			const vb = b[key];
+
+			if (va === vb) return 0;
+
+			return va < vb ? -mul : mul;
+		});
+	}
+
+	function fakeServerSort(key, direction) {
+		return new Promise((resolve) => {
+			setTimeout(() => resolve(fetchDataFromServer(key, direction)), 250);
+		});
+	}
+
+	DataTable($$anchor, {
+		headers: [
+			{ key: "name", value: "Name" },
+			{ key: "port", value: "Port" }
+		],
+
+		get rows() {
+			return rows;
+		},
+		sortable: true,
+		get sortKey() {
+			return sortKey;
+		},
+
+		set sortKey($$value) {
+			sortKey = $$value;
+		},
+
+		get sortDirection() {
+			return sortDirection;
+		},
+
+		set sortDirection($$value) {
+			sortDirection = $$value;
+		},
+
+		$$events: {
+			sort: async (e) => {
+				e.preventDefault();
+
+				const { key, direction } = e.detail;
+
+				rows = await fakeServerSort(key, direction);
+				sortKey = key;
+				sortDirection = direction;
+			}
+		}
+	});
+
+	$.pop();
+}
+=== 1394 docs/src/pages/framed/DataTable/DataTableSortPreventDefault.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:sort` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 2,
+			"character": 1113
+		},
+		"end": {
+			"line": 51,
+			"column": 4,
+			"character": 1305
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`rows` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 6,
+			"character": 266
+		},
+		"end": {
+			"line": 11,
+			"column": 10,
+			"character": 270
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`sortKey` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 6,
+			"character": 304
+		},
+		"end": {
+			"line": 12,
+			"column": 13,
+			"character": 311
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`sortDirection` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 13,
+			"column": 6,
+			"character": 326
+		},
+		"end": {
+			"line": 13,
+			"column": 19,
+			"character": 339
+		}
+	}
+]
+
+=== 6560 docs/src/pages/framed/Modal/ProgressModal.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+import {
+	Button,
+	ComposedModal,
+	ModalBody,
+	ModalFooter,
+	ModalHeader,
+	ProgressIndicator,
+	ProgressStep,
+	Stack,
+	TextInput
+} from "carbon-components-svelte";
+
+import { tick } from "svelte";
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+var root_1 = $.from_html(`<p><strong>Name:</strong> <strong>Region:</strong> </p>`);
+var root_2 = $.from_html(`<p>Review your workspace configuration before creating.</p> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<form id="workspace-form"><!></form>`);
+
+export default function ProgressModal($$anchor, $$props) {
+	$.push($$props, true);
+
+	let open = false;
+	let step = 0;
+	let name = "";
+	let region = "";
+
+	async function goNext() {
+		if (step < 2) {
+			step++;
+			await tick();
+
+			const nextInput = document.querySelector(step === 1
+				? "#region-input"
+				: ".bx--modal-container .bx--btn--primary");
+
+			nextInput?.focus();
+		} else {
+			open = false;
+		}
+	}
+
+	function handleSubmit() {
+		goNext();
+	}
+
+	var fragment = root_3();
+	var node = $.first_child(fragment);
+
+	Button(node, {
+		$$events: {
+			click: () => {
+				open = true;
+				step = 0;
+				name = "";
+				region = "";
+			}
+		},
+
+		children: ($$anchor, $$slotProps) => {
+			$.next();
+
+			var text = $.text('Create workspace');
+
+			$.append($$anchor, text);
+		},
+		$$slots: { default: true }
+	});
+
+	var node_1 = $.sibling(node, 2);
+
+	ComposedModal(node_1, {
+		get open() {
+			return open;
+		},
+
+		set open($$value) {
+			open = $$value;
+		},
+
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root();
+			var node_2 = $.first_child(fragment_1);
+
+			ModalHeader(node_2, { title: 'Create workspace' });
+
+			var node_3 = $.sibling(node_2, 2);
+
+			ModalBody(node_3, {
+				hasForm: true,
+				children: ($$anchor, $$slotProps) => {
+					var form = root_4();
+					var node_4 = $.child(form);
+
+					Stack(node_4, {
+						gap: 6,
+						children: ($$anchor, $$slotProps) => {
+							var fragment_2 = root_3();
+							var node_5 = $.first_child(fragment_2);
+
+							ProgressIndicator(node_5, {
+								get currentIndex() {
+									return step;
+								},
+								spaceEqually: true,
+								preventChangeOnClick: true,
+								children: ($$anchor, $$slotProps) => {
+									var fragment_3 = root();
+									var node_6 = $.first_child(fragment_3);
+
+									{
+										let $0 = $.derived(() => step > 0);
+
+										ProgressStep(node_6, {
+											get complete() {
+												return $.get($0);
+											},
+											label: 'General'
+										});
+									}
+
+									var node_7 = $.sibling(node_6, 2);
+
+									{
+										let $0 = $.derived(() => step > 1);
+
+										ProgressStep(node_7, {
+											get complete() {
+												return $.get($0);
+											},
+											label: 'Configure'
+										});
+									}
+
+									var node_8 = $.sibling(node_7, 2);
+
+									ProgressStep(node_8, { label: 'Review' });
+									$.append($$anchor, fragment_3);
+								},
+								$$slots: { default: true }
+							});
+
+							var node_9 = $.sibling(node_5, 2);
+
+							{
+								var consequent = ($$anchor) => {
+									TextInput($$anchor, {
+										id: 'name-input',
+										labelText: 'Name',
+										placeholder: 'e.g., My workspace',
+										get value() {
+											return name;
+										},
+
+										set value($$value) {
+											name = $$value;
+										}
+									});
+								};
+
+								var consequent_1 = ($$anchor) => {
+									TextInput($$anchor, {
+										id: 'region-input',
+										labelText: 'Region',
+										placeholder: 'e.g., us-east-1',
+										get value() {
+											return region;
+										},
+
+										set value($$value) {
+											region = $$value;
+										}
+									});
+								};
+
+								var alternate = ($$anchor) => {
+									var fragment_6 = root_2();
+									var node_10 = $.sibling($.first_child(fragment_6), 2);
+
+									{
+										var consequent_2 = ($$anchor) => {
+											var p = root_1();
+											var text_1 = $.sibling($.child(p));
+											var text_2 = $.sibling(text_1, 2);
+
+											$.reset(p);
+
+											$.template_effect(() => {
+												$.set_text(text_1, ` ${(name || "(not set)") ?? ''}
+              · `);
+
+												$.set_text(text_2, ` ${(region || "(not set)") ?? ''}`);
+											});
+
+											$.append($$anchor, p);
+										};
+
+										$.if(node_10, ($$render) => {
+											if (name || region) $$render(consequent_2);
+										});
+									}
+
+									$.append($$anchor, fragment_6);
+								};
+
+								$.if(node_9, ($$render) => {
+									if (step === 0) $$render(consequent); else if (step === 1) $$render(consequent_1, 1); else $$render(alternate, -1);
+								});
+							}
+
+							$.append($$anchor, fragment_2);
+						},
+						$$slots: { default: true }
+					});
+
+					$.reset(form);
+					$.event('submit', form, $.preventDefault(handleSubmit));
+					$.append($$anchor, form);
+				},
+				$$slots: { default: true }
+			});
+
+			var node_11 = $.sibling(node_3, 2);
+
+			ModalFooter(node_11, {
+				children: ($$anchor, $$slotProps) => {
+					var fragment_7 = root();
+					var node_12 = $.first_child(fragment_7);
+
+					Button(node_12, {
+						kind: 'ghost',
+						$$events: { click: () => open = false },
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_3 = $.text('Cancel');
+
+							$.append($$anchor, text_3);
+						},
+						$$slots: { default: true }
+					});
+
+					var node_13 = $.sibling(node_12, 2);
+
+					{
+						let $0 = $.derived(() => step === 0);
+
+						Button(node_13, {
+							kind: 'secondary',
+							get disabled() {
+								return $.get($0);
+							},
+							$$events: { click: () => step-- },
+							children: ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_4 = $.text('Previous');
+
+								$.append($$anchor, text_4);
+							},
+							$$slots: { default: true }
+						});
+					}
+
+					var node_14 = $.sibling(node_13, 2);
+
+					Button(node_14, {
+						type: 'submit',
+						form: 'workspace-form',
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_5 = $.text();
+
+							$.template_effect(() => $.set_text(text_5, step < 2 ? "Next" : "Create"));
+							$.append($$anchor, text_5);
+						},
+						$$slots: { default: true }
+					});
+
+					$.append($$anchor, fragment_7);
+				},
+				$$slots: { default: true }
+			});
+
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 2767 docs/src/pages/framed/Modal/ProgressModal.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 39,
+			"column": 2,
+			"character": 668
+		},
+		"end": {
+			"line": 44,
+			"column": 4,
+			"character": 753
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 52,
+			"column": 30,
+			"character": 907
+		},
+		"end": {
+			"line": 52,
+			"column": 69,
+			"character": 946
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 92,
+			"column": 25,
+			"character": 2095
+		},
+		"end": {
+			"line": 92,
+			"column": 56,
+			"character": 2126
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 93,
+			"column": 51,
+			"character": 2194
+		},
+		"end": {
+			"line": 93,
+			"column": 74,
+			"character": 2217
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`open` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 15,
+			"column": 6,
+			"character": 244
+		},
+		"end": {
+			"line": 15,
+			"column": 10,
+			"character": 248
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`step` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 16,
+			"column": 6,
+			"character": 264
+		},
+		"end": {
+			"line": 16,
+			"column": 10,
+			"character": 268
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`name` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 17,
+			"column": 6,
+			"character": 280
+		},
+		"end": {
+			"line": 17,
+			"column": 10,
+			"character": 284
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`region` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 18,
+			"column": 6,
+			"character": 297
+		},
+		"end": {
+			"line": 18,
+			"column": 12,
+			"character": 303
+		}
+	}
+]
+
+=== 1349 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { OverflowMenu, OverflowMenuItem } from "carbon-components-svelte";
+
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function OverflowMenuPreventDefault($$anchor) {
+	let copying = false;
+	let copied = false;
+
+	async function copyToClipboard() {
+		if (copying) return;
+
+		copying = true;
+		copied = false;
+		await navigator.clipboard.writeText("Sample text to copy");
+		copied = true;
+
+		setTimeout(
+			() => {
+				copied = false;
+			},
+			2000
+		);
+
+		copying = false;
+	}
+
+	OverflowMenu($$anchor, {
+		size: 'field',
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root();
+			var node = $.first_child(fragment_1);
+
+			{
+				let $0 = $.derived(() => copied ? "Copied!" : "Copy page");
+
+				OverflowMenuItem(node, {
+					get text() {
+						return $.get($0);
+					},
+
+					get disabled() {
+						return copying;
+					},
+
+					$$events: {
+						click: (e) => {
+							// Prevent menu from closing for this item.
+							e.preventDefault();
+
+							copyToClipboard();
+						}
+					}
+				});
+			}
+
+			var node_1 = $.sibling(node, 2);
+
+			OverflowMenuItem(node_1, { text: 'Close menu' });
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+}
+=== 1034 docs/src/pages/framed/OverflowMenu/OverflowMenuPreventDefault.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 4,
+			"character": 533
+		},
+		"end": {
+			"line": 29,
+			"column": 6,
+			"character": 659
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`copying` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 6,
+			"character": 93
+		},
+		"end": {
+			"line": 4,
+			"column": 13,
+			"character": 100
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`copied` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 6,
+			"character": 116
+		},
+		"end": {
+			"line": 5,
+			"column": 12,
+			"character": 122
+		}
+	}
+]
+
+=== 2072 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { InlineLoading, TreeView } from "carbon-components-svelte";
+
+export default function TreeViewLazyLoad($$anchor, $$props) {
+	$.push($$props, true);
+
+	let nodes = [
+		{ id: "ai", text: "AI / Machine learning", hasChildren: true },
+		{ id: "analytics", text: "Analytics", hasChildren: true },
+		{ id: "blockchain", text: "Blockchain", hasChildren: true }
+	];
+
+	const childrenByParentId = {
+		ai: [
+			{ id: "watson-studio", text: "Watson Studio" },
+			{ id: "watson-assistant", text: "Watson Assistant" }
+		],
+		analytics: [
+			{ id: "analytics-engine", text: "IBM Analytics Engine" },
+			{ id: "cloud-sql-query", text: "IBM Cloud SQL Query" }
+		],
+		blockchain: [
+			{ id: "blockchain-platform", text: "IBM Blockchain Platform" }
+		]
+	};
+
+	function fetchChildren(id) {
+		return new Promise((resolve) => {
+			setTimeout(() => resolve(childrenByParentId[id] ?? []), 1000);
+		});
+	}
+
+	async function handleToggle(event) {
+		const node = event.detail;
+
+		// Only fetch once: a node with `hasChildren` but no `nodes` yet.
+		if (!node.hasChildren || node.nodes) return;
+
+		const children = await fetchChildren(node.id);
+
+		nodes = nodes.map((n) => n.id === node.id ? { ...n, nodes: children } : n);
+	}
+
+	TreeView($$anchor, {
+		labelText: 'Cloud Products (lazy-loaded)',
+		get nodes() {
+			return nodes;
+		},
+		$$events: { toggle: handleToggle },
+		children: $.invalid_default_snippet,
+		$$slots: {
+			default: ($$anchor, $$slotProps) => {
+				const node = $.derived(() => $$slotProps.node);
+
+				$.next();
+
+				var text = $.text();
+
+				$.template_effect(() => $.set_text(text, $.get(node).text));
+				$.append($$anchor, text);
+			},
+
+			childNodes: ($$anchor, $$slotProps) => {
+				const node = $.derived(() => $$slotProps.node);
+
+				InlineLoading($$anchor, {
+					status: 'active',
+					get description() {
+						return `Loading ${$.get(node).text ?? ''}…`;
+					}
+				});
+			}
+		}
+	});
+
+	$.pop();
+}
+=== 1321 docs/src/pages/framed/TreeView/TreeViewLazyLoad.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 47,
+			"column": 2,
+			"character": 1277
+		},
+		"end": {
+			"line": 47,
+			"column": 26,
+			"character": 1301
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 48,
+			"column": 2,
+			"character": 1304
+		},
+		"end": {
+			"line": 48,
+			"column": 10,
+			"character": 1312
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 51,
+			"column": 2,
+			"character": 1331
+		},
+		"end": {
+			"line": 53,
+			"column": 20,
+			"character": 1469
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`nodes` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 6,
+			"character": 86
+		},
+		"end": {
+			"line": 4,
+			"column": 11,
+			"character": 91
+		}
+	}
+]
+
+=== 6617 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { Button, ButtonSet, ContentSwitcher, Stack, Switch, TreeView } from "carbon-components-svelte";
+import { tick } from "svelte";
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!> <!>`, 1);
+var root_2 = $.from_html(`<div> </div> <div> </div> <div> </div>`, 1);
+var root_3 = $.from_html(`<!> <!> <!> <div><!></div>`, 1);
+
+export default function TreeViewPerformance($$anchor, $$props) {
+	$.push($$props, true);
+
+	let treeview = null;
+	let performanceInfo = { expandAll: 0, collapseAll: 0, showNode: 0 };
+
+	function generateLargeTree() {
+		const nodes = [];
+		let idCounter = 0;
+
+		for (let i = 0; i < 10; i++) {
+			const categoryNodes = [];
+
+			for (let j = 0; j < 10; j++) {
+				const subcategoryNodes = [];
+
+				for (let k = 0; k < 10; k++) {
+					subcategoryNodes.push({ id: idCounter++, text: `Item ${i}-${j}-${k}` });
+				}
+
+				categoryNodes.push({
+					id: idCounter++,
+					text: `Subcategory ${i}-${j}`,
+					nodes: subcategoryNodes
+				});
+			}
+
+			nodes.push({ id: idCounter++, text: `Category ${i}`, nodes: categoryNodes });
+		}
+
+		return nodes;
+	}
+
+	function generateDeepTree() {
+		let idCounter = 0;
+		let lastId = 0;
+
+		function createNestedNode(depth, maxDepth) {
+			const node = { id: idCounter++, text: `Level ${depth}` };
+
+			lastId = node.id;
+
+			if (depth < maxDepth) {
+				node.nodes = [createNestedNode(depth + 1, maxDepth)];
+			}
+
+			return node;
+		}
+
+		const rootNode = createNestedNode(0, 100);
+
+		return { nodes: [rootNode], lastId };
+	}
+
+	let nodes = generateLargeTree();
+	let treeType = "large";
+	let lastDeepNodeId = null;
+	let selectedIndex = 0;
+
+	async function handleTreeSwitch(event) {
+		const index = event.detail;
+
+		selectedIndex = index;
+		performanceInfo = { expandAll: 0, collapseAll: 0, showNode: 0 };
+
+		const start = performance.now();
+
+		if (index === 0) {
+			nodes = generateLargeTree();
+			treeType = "large";
+			lastDeepNodeId = null;
+		} else {
+			const { nodes: deepNodes, lastId } = generateDeepTree();
+
+			nodes = deepNodes;
+			lastDeepNodeId = lastId;
+			treeType = "deep";
+		}
+
+		await tick();
+
+		setTimeout(
+			() => {
+				const end = performance.now();
+
+				console.log((index === 0 ? "Large" : "Deep") + " tree generation: " + (end - start).toFixed(2) + "ms");
+			},
+			0
+		);
+	}
+
+	function handleExpandAll() {
+		const start = performance.now();
+
+		treeview?.expandAll();
+
+		const end = performance.now();
+
+		performanceInfo.expandAll = end - start;
+		performanceInfo = performanceInfo;
+	}
+
+	function handleCollapseAll() {
+		const start = performance.now();
+
+		treeview?.collapseAll();
+
+		const end = performance.now();
+
+		performanceInfo.collapseAll = end - start;
+		performanceInfo = performanceInfo;
+	}
+
+	function handleShowNode() {
+		const start = performance.now();
+		const targetId = treeType === "large" ? 999 : lastDeepNodeId === null ? 100 : lastDeepNodeId;
+
+		if (treeview) {
+			treeview.showNode(targetId);
+		}
+
+		const end = performance.now();
+
+		performanceInfo.showNode = end - start;
+		performanceInfo = performanceInfo;
+	}
+
+	Stack($$anchor, {
+		gap: 6,
+		children: ($$anchor, $$slotProps) => {
+			var fragment_1 = root_3();
+			var node_1 = $.first_child(fragment_1);
+
+			ContentSwitcher(node_1, {
+				get selectedIndex() {
+					return selectedIndex;
+				},
+				$$events: { change: handleTreeSwitch },
+				children: ($$anchor, $$slotProps) => {
+					var fragment_2 = root();
+					var node_2 = $.first_child(fragment_2);
+
+					Switch(node_2, { text: 'Large Tree (1000+ nodes)' });
+
+					var node_3 = $.sibling(node_2, 2);
+
+					Switch(node_3, { text: 'Deep Tree (100 levels)' });
+					$.append($$anchor, fragment_2);
+				},
+				$$slots: { default: true }
+			});
+
+			var node_4 = $.sibling(node_1, 2);
+
+			ButtonSet(node_4, {
+				children: ($$anchor, $$slotProps) => {
+					var fragment_3 = root_1();
+					var node_5 = $.first_child(fragment_3);
+
+					Button(node_5, {
+						$$events: { click: handleExpandAll },
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text = $.text('Expand All');
+
+							$.append($$anchor, text);
+						},
+						$$slots: { default: true }
+					});
+
+					var node_6 = $.sibling(node_5, 2);
+
+					Button(node_6, {
+						$$events: { click: handleCollapseAll },
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_1 = $.text('Collapse All');
+
+							$.append($$anchor, text_1);
+						},
+						$$slots: { default: true }
+					});
+
+					var node_7 = $.sibling(node_6, 2);
+
+					Button(node_7, {
+						$$events: { click: handleShowNode },
+						children: ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_2 = $.text('Show Deep Node');
+
+							$.append($$anchor, text_2);
+						},
+						$$slots: { default: true }
+					});
+
+					$.append($$anchor, fragment_3);
+				},
+				$$slots: { default: true }
+			});
+
+			var node_8 = $.sibling(node_4, 2);
+
+			{
+				var consequent = ($$anchor) => {
+					Stack($$anchor, {
+						gap: 2,
+						children: ($$anchor, $$slotProps) => {
+							var fragment_5 = root_2();
+							var div = $.first_child(fragment_5);
+							var text_3 = $.only_child(div);
+							var div_1 = $.sibling(div, 2);
+							var text_4 = $.only_child(div_1);
+							var div_2 = $.sibling(div_1, 2);
+							var text_5 = $.only_child(div_2);
+
+							$.template_effect(
+								($0, $1, $2) => {
+									$.set_text(text_3, `Expand All: ${$0 ?? ''}ms`);
+									$.set_text(text_4, `Collapse All: ${$1 ?? ''}ms`);
+									$.set_text(text_5, `Show Node: ${$2 ?? ''}ms`);
+								},
+								[
+									() => performanceInfo.expandAll.toFixed(2),
+									() => performanceInfo.collapseAll.toFixed(2),
+									() => performanceInfo.showNode.toFixed(2)
+								]
+							);
+
+							$.append($$anchor, fragment_5);
+						},
+						$$slots: { default: true }
+					});
+				};
+
+				$.if(node_8, ($$render) => {
+					if (performanceInfo.expandAll > 0 || performanceInfo.collapseAll > 0 || performanceInfo.showNode > 0) $$render(consequent);
+				});
+			}
+
+			var div_3 = $.sibling(node_8, 2);
+			var node_9 = $.child(div_3);
+
+			{
+				let $0 = $.derived(() => treeType === "large" ? "Large Tree (1000+ nodes)" : "Deep Tree (100 levels)");
+
+				$.bind_this(
+					TreeView(node_9, {
+						get labelText() {
+							return $.get($0);
+						},
+
+						get nodes() {
+							return nodes;
+						}
+					}),
+					($$value) => treeview = $$value,
+					() => treeview
+				);
+			}
+
+			$.reset(div_3);
+			$.append($$anchor, fragment_1);
+		},
+		$$slots: { default: true }
+	});
+
+	$.pop();
+}
+=== 2795 docs/src/pages/framed/TreeView/TreeViewPerformance.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 140,
+			"column": 35,
+			"character": 3167
+		},
+		"end": {
+			"line": 140,
+			"column": 63,
+			"character": 3195
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 146,
+			"column": 12,
+			"character": 3337
+		},
+		"end": {
+			"line": 146,
+			"column": 38,
+			"character": 3363
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 147,
+			"column": 12,
+			"character": 3396
+		},
+		"end": {
+			"line": 147,
+			"column": 40,
+			"character": 3424
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 148,
+			"column": 12,
+			"character": 3459
+		},
+		"end": {
+			"line": 148,
+			"column": 37,
+			"character": 3484
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`performanceInfo` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 13,
+			"column": 6,
+			"character": 205
+		},
+		"end": {
+			"line": 13,
+			"column": 21,
+			"character": 220
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`nodes` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 71,
+			"column": 6,
+			"character": 1423
+		},
+		"end": {
+			"line": 71,
+			"column": 11,
+			"character": 1428
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`treeType` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 72,
+			"column": 6,
+			"character": 1458
+		},
+		"end": {
+			"line": 72,
+			"column": 14,
+			"character": 1466
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`selectedIndex` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 74,
+			"column": 6,
+			"character": 1513
+		},
+		"end": {
+			"line": 74,
+			"column": 19,
+			"character": 1526
+		}
+	}
+]
+
+=== 4417 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { TreeView } from "carbon-components-svelte";
+import Code from "carbon-icons-svelte/lib/Code.svelte";
+import Document from "carbon-icons-svelte/lib/Document.svelte";
+import DocumentBlank from "carbon-icons-svelte/lib/DocumentBlank.svelte";
+import Folder from "carbon-icons-svelte/lib/Folder.svelte";
+import Html from "carbon-icons-svelte/lib/Html.svelte";
+import Image from "carbon-icons-svelte/lib/Image.svelte";
+import Json from "carbon-icons-svelte/lib/Json.svelte";
+
+export default function TreeViewVirtualizeLazy($$anchor, $$props) {
+	$.push($$props, true);
+
+	function iconFor(name) {
+		const ext = name.slice(name.lastIndexOf(".") + 1).toLowerCase();
+
+		if (ext === "ts" || ext === "tsx" || ext === "js" || ext === "jsx") {
+			return Code;
+		}
+
+		if (ext === "json") return Json;
+		if (ext === "html") return Html;
+
+		if (ext === "png" || ext === "jpg" || ext === "svg" || ext === "gif") {
+			return Image;
+		}
+
+		if (ext === "md" || ext === "txt") return Document;
+
+		return DocumentBlank;
+	}
+
+	const fileNames = [
+		"index.ts",
+		"utils.ts",
+		"config.json",
+		"package.json",
+		"styles.scss",
+		"theme.css",
+		"logo.svg",
+		"hero.png",
+		"README.md",
+		"CHANGELOG.md",
+		"App.tsx",
+		"Header.tsx",
+		"index.html",
+		"404.html",
+		"robots.txt"
+	];
+
+	const rootNames = [
+		"src",
+		"tests",
+		"docs",
+		"examples",
+		"scripts",
+		"node_modules",
+		"dist",
+		"build",
+		"public",
+		"static",
+		"assets",
+		"fixtures",
+		"e2e",
+		"lib",
+		"packages",
+		"apps",
+		"types",
+		"config",
+		"tools",
+		"plugins",
+		"themes",
+		"locales",
+		"components",
+		"hooks",
+		"utils",
+		"services",
+		"pages",
+		"layouts",
+		"store",
+		"api",
+		"db",
+		"migrations",
+		"seeds",
+		"internal",
+		"integrations",
+		"cli",
+		"server",
+		"client",
+		"vendor",
+		"workers"
+	];
+
+	const MAX_DEPTH = 4;
+	const FETCH_MS = 500;
+	const fanout = { files: 8, folders: 4 };
+	let nextId = 0;
+	const id = () => nextId++;
+
+	// Roots are unloaded folders; children are fetched on expand.
+	let nodes = rootNames.map((name) => ({
+		id: id(),
+		text: name,
+		icon: Folder,
+		depth: 0,
+		path: name,
+		hasChildren: true
+	}));
+
+	function updateNode(list, nodeId, updater) {
+		return list.map((node) => {
+			if (node.id === nodeId) return updater(node);
+
+			if (node.nodes) {
+				return { ...node, nodes: updateNode(node.nodes, nodeId, updater) };
+			}
+
+			return node;
+		});
+	}
+
+	function makeChildren(parentPath, depth) {
+		const children = [];
+
+		for (let i = 0; i < fanout.files; i++) {
+			const fname = fileNames[(i + depth) % fileNames.length];
+
+			children.push({
+				id: id(),
+				text: fname,
+				icon: iconFor(fname),
+				depth: depth + 1,
+				path: `${parentPath}/${fname}`
+			});
+		}
+
+		if (depth < MAX_DEPTH) {
+			for (let i = 0; i < fanout.folders; i++) {
+				const name = `subfolder-${i}`;
+
+				children.push({
+					id: id(),
+					text: name,
+					icon: Folder,
+					depth: depth + 1,
+					path: `${parentPath}/${name}`,
+					hasChildren: true
+				});
+			}
+		}
+
+		return children;
+	}
+
+	async function fetchChildren(parentPath, depth) {
+		await new Promise((resolve) => setTimeout(resolve, FETCH_MS));
+
+		return makeChildren(parentPath, depth);
+	}
+
+	async function handleToggle(event) {
+		const node = event.detail;
+
+		// Only fetch once: expandable and not yet loaded (placeholder or real).
+		if (!node.hasChildren || node.nodes) return;
+
+		// Virtualized trees do not render the `childNodes` slot. Put a temporary
+		// disabled row under the parent so the expand still shows progress.
+		nodes = updateNode(nodes, node.id, (n) => ({
+			...n,
+			nodes: [{ id: `${n.id}__loading`, text: "Loading…", disabled: true }]
+		}));
+
+		const children = await fetchChildren(node.path ?? node.text, node.depth ?? 0);
+
+		nodes = updateNode(nodes, node.id, (n) => ({ ...n, nodes: children }));
+	}
+
+	TreeView($$anchor, {
+		labelText: 'Project files',
+		get nodes() {
+			return nodes;
+		},
+		virtualize: { containerHeight: 480 },
+		$$events: { toggle: handleToggle },
+		children: $.invalid_default_snippet,
+		$$slots: {
+			default: ($$anchor, $$slotProps) => {
+				const node = $.derived(() => $$slotProps.node);
+
+				$.next();
+
+				var text = $.text();
+
+				$.template_effect(() => $.set_text(text, $.get(node).text));
+				$.append($$anchor, text);
+			}
+		}
+	});
+
+	$.pop();
+}
+=== 1009 docs/src/pages/framed/TreeView/TreeViewVirtualizeLazy.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:toggle` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 180,
+			"column": 2,
+			"character": 4193
+		},
+		"end": {
+			"line": 180,
+			"column": 26,
+			"character": 4217
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 181,
+			"column": 2,
+			"character": 4220
+		},
+		"end": {
+			"line": 181,
+			"column": 10,
+			"character": 4228
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`nodes` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 94,
+			"column": 6,
+			"character": 2049
+		},
+		"end": {
+			"line": 94,
+			"column": 11,
+			"character": 2054
+		}
+	}
+]
+
+=== 94 e2e/fixtures/DataTableOverflowMenuFixture.svelte	css
+
+  .controls.svelte-be61tk {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+=== 2983 e2e/fixtures/DataTableOverflowMenuFixture.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { DataTable, OverflowMenu, OverflowMenuItem } from "carbon-components-svelte";
+import { tick } from "svelte";
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<div class="controls svelte-be61tk"><button type="button" data-testid="open-all-menus">Open all menus</button> <button type="button" data-testid="close-all-menus">Close all menus</button></div> <div data-testid="data-table-overflow"><!></div>`, 1);
+
+export default function DataTableOverflowMenuFixture($$anchor, $$props) {
+	$.push($$props, true);
+
+	const ROW_COUNT = 50;
+
+	const headers = [
+		{ key: "name", value: "Name" },
+		{ key: "overflow", empty: true, width: "72px" }
+	];
+
+	const rows = Array.from({ length: ROW_COUNT }, (_, i) => ({ id: `row-${i}`, name: `Row ${i}` }));
+
+	/** @type {boolean[]} */
+	let openStates = rows.map(() => false);
+
+	async function setAllOpen(open) {
+		for (let i = 0; i < ROW_COUNT; i++) openStates[i] = open;
+
+		openStates = openStates;
+		await tick();
+	}
+
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var button = $.child(div);
+	var button_1 = $.sibling(button, 2);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node = $.child(div_1);
+
+	DataTable(node, {
+		get headers() {
+			return headers;
+		},
+
+		get rows() {
+			return rows;
+		},
+
+		$$slots: {
+			cell: ($$anchor, $$slotProps) => {
+				const cell = $.derived(() => $$slotProps.cell);
+				const rowIndex = $.derived(() => $$slotProps.rowIndex);
+				var fragment_1 = $.comment();
+				var node_1 = $.first_child(fragment_1);
+
+				{
+					var consequent = ($$anchor) => {
+						OverflowMenu($$anchor, {
+							portalMenu: true,
+							flipped: true,
+							get open() {
+								return openStates[$.get(rowIndex)];
+							},
+
+							set open($$value) {
+								openStates[$.get(rowIndex)] = $$value;
+							},
+
+							children: ($$anchor, $$slotProps) => {
+								var fragment_3 = root();
+								var node_2 = $.first_child(fragment_3);
+
+								OverflowMenuItem(node_2, { text: 'Edit' });
+
+								var node_3 = $.sibling(node_2, 2);
+
+								OverflowMenuItem(node_3, { text: 'Delete', danger: true });
+								$.append($$anchor, fragment_3);
+							},
+							$$slots: { default: true }
+						});
+					};
+
+					var alternate = ($$anchor) => {
+						var text = $.text();
+
+						$.template_effect(() => $.set_text(text, $.get(cell).value));
+						$.append($$anchor, text);
+					};
+
+					$.if(node_1, ($$render) => {
+						if ($.get(cell).key === "overflow") $$render(consequent); else $$render(alternate, -1);
+					});
+				}
+
+				$.append($$anchor, fragment_1);
+			}
+		}
+	});
+
+	$.reset(div_1);
+
+	$.event('click', button, (event) => {
+		event.stopPropagation();
+		setAllOpen(true);
+	});
+
+	$.event('click', button_1, (event) => {
+		event.stopPropagation();
+		setAllOpen(false);
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 1378 e2e/fixtures/DataTableOverflowMenuFixture.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 35,
+			"column": 4,
+			"character": 716
+		},
+		"end": {
+			"line": 38,
+			"column": 6,
+			"character": 800
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 45,
+			"column": 4,
+			"character": 902
+		},
+		"end": {
+			"line": 48,
+			"column": 6,
+			"character": 987
+		}
+	},
+	{
+		"code": "svelte_fragment_deprecated",
+		"message": "`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead\nhttps://svelte.dev/e/svelte_fragment_deprecated",
+		"start": {
+			"line": 56,
+			"column": 4,
+			"character": 1107
+		},
+		"end": {
+			"line": 65,
+			"column": 22,
+			"character": 1458
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`openStates` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 22,
+			"column": 6,
+			"character": 431
+		},
+		"end": {
+			"line": 22,
+			"column": 16,
+			"character": 441
+		}
+	}
+]
+

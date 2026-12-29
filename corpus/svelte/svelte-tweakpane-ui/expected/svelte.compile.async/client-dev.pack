@@ -1,0 +1,420 @@
+# rsvelte pack 1
+=== 3591 src/examples/tests/TestImage.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+TestImage[$.FILENAME] = 'src/examples/tests/TestImage.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Button, Image } from '$lib';
+
+var root = $.add_locations($.from_html(`<!> <!> <!> <pre>Value: <span> </span></pre> <pre>Binding 1 Internal: <span> </span></pre> <pre>Binding 1 External: <span> </span></pre> <pre>Binding 2 Internal: <span> </span></pre> <pre>Binding 2 External: <span> </span></pre>`, 1), TestImage[$.FILENAME], [
+	[51, 0, [[51, 12]]],
+	[52, 0, [[52, 25]]],
+	[53, 0, [[53, 25]]],
+	[54, 0, [[54, 25]]],
+	[55, 0, [[55, 25]]]
+]);
+
+export default function TestImage($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TestImage);
+
+	let source = 'placeholder';
+
+	async function getRandomKittenUrl() {
+		const { url } = (await $.track_reactivity_loss(fetch('https://loremflickr.com/800/800/kitten', { method: 'HEAD' })))();
+
+		return url;
+	}
+
+	let binding1InternalEventCount = 0;
+	let binding1ExternalEventCount = 0;
+	let binding2InternalEventCount = 0;
+	let binding2ExternalEventCount = 0;
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			label: 'Random Placeholder',
+			title: 'Load Cat',
+			$$events: {
+				click: async () => {
+					source = (await $.track_reactivity_loss(getRandomKittenUrl()))();
+				}
+			}
+		}),
+		'component',
+		TestImage,
+		19,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Image(node_1, {
+			fit: 'contain',
+			label: 'Image 1',
+			get value() {
+				return source;
+			},
+
+			set value($$value) {
+				source = $$value;
+			},
+
+			$$events: {
+				change: (event) => {
+					if ($.strict_equals(event.detail.origin, 'internal')) {
+						binding1InternalEventCount++;
+					} else {
+						binding1ExternalEventCount++;
+					}
+				}
+			}
+		}),
+		'component',
+		TestImage,
+		26,
+		0,
+		{ componentTag: 'Image' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Image(node_2, {
+			fit: 'contain',
+			label: 'Image 2',
+			get value() {
+				return source;
+			},
+
+			set value($$value) {
+				source = $$value;
+			},
+
+			$$events: {
+				change: (event) => {
+					if ($.strict_equals(event.detail.origin, 'internal')) {
+						binding2InternalEventCount++;
+					} else {
+						binding2ExternalEventCount++;
+					}
+				}
+			}
+		}),
+		'component',
+		TestImage,
+		38,
+		0,
+		{ componentTag: 'Image' }
+	);
+
+	var pre = $.sibling(node_2, 2);
+	var span = $.sibling($.child(pre));
+	var text = $.only_child(span, true);
+
+	$.reset(pre);
+
+	var pre_1 = $.sibling(pre, 2);
+	var span_1 = $.sibling($.child(pre_1));
+	var text_1 = $.only_child(span_1, true);
+
+	$.reset(pre_1);
+
+	var pre_2 = $.sibling(pre_1, 2);
+	var span_2 = $.sibling($.child(pre_2));
+	var text_2 = $.only_child(span_2, true);
+
+	$.reset(pre_2);
+
+	var pre_3 = $.sibling(pre_2, 2);
+	var span_3 = $.sibling($.child(pre_3));
+	var text_3 = $.only_child(span_3, true);
+
+	$.reset(pre_3);
+
+	var pre_4 = $.sibling(pre_3, 2);
+	var span_4 = $.sibling($.child(pre_4));
+	var text_4 = $.only_child(span_4, true);
+
+	$.reset(pre_4);
+
+	$.template_effect(() => {
+		$.set_text(text, source);
+		$.set_text(text_1, binding1InternalEventCount);
+		$.set_text(text_2, binding1ExternalEventCount);
+		$.set_text(text_3, binding2InternalEventCount);
+		$.set_text(text_4, binding2ExternalEventCount);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2837 src/examples/tests/TestImage.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 22,
+			"column": 1,
+			"character": 451
+		},
+		"end": {
+			"line": 24,
+			"column": 3,
+			"character": 516
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 30,
+			"column": 1,
+			"character": 581
+		},
+		"end": {
+			"line": 36,
+			"column": 3,
+			"character": 731
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:change` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 1,
+			"character": 796
+		},
+		"end": {
+			"line": 48,
+			"column": 3,
+			"character": 946
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`source` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 63
+		},
+		"end": {
+			"line": 4,
+			"column": 11,
+			"character": 69
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`binding1InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 13,
+			"column": 5,
+			"character": 246
+		},
+		"end": {
+			"line": 13,
+			"column": 31,
+			"character": 272
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`binding1ExternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 282
+		},
+		"end": {
+			"line": 14,
+			"column": 31,
+			"character": 308
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`binding2InternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 15,
+			"column": 5,
+			"character": 318
+		},
+		"end": {
+			"line": 15,
+			"column": 31,
+			"character": 344
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`binding2ExternalEventCount` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 354
+		},
+		"end": {
+			"line": 16,
+			"column": 31,
+			"character": 380
+		}
+	}
+]
+
+=== 3315 src/examples/tests/TestStoreInitialization.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+TestStoreInitialization[$.FILENAME] = 'src/examples/tests/TestStoreInitialization.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount, tick } from 'svelte';
+import { writable } from 'svelte/store';
+import { Slider } from '$lib';
+
+var root = $.add_locations($.from_html(`<h1>With tick, works in Svelte 4</h1> <p>Native input</p> <input type="range"/> <p>Svelte Tweakpane UI</p> <!> <h1>Without tick, works in Svelte 5</h1> <p>Native input</p> <input type="range"/> <p>Svelte Tweakpane UI</p> <!>`, 1), TestStoreInitialization[$.FILENAME], [
+	[23, 0],
+	[25, 0],
+	[26, 0],
+	[27, 0],
+	[30, 0],
+	[32, 0],
+	[33, 0],
+	[34, 0]
+]);
+
+export default function TestStoreInitialization($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TestStoreInitialization);
+
+	const $bear2 = () => (
+		$.validate_store(bear2, 'bear2'),
+		$.store_get(bear2, '$bear2', $$stores)
+	);
+
+	const $bear = () => (
+		$.validate_store(bear, 'bear'),
+		$.store_get(bear, '$bear', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	// Via https://github.com/kitschpatrol/svelte-tweakpane-ui/issues/15
+	const bear = writable({ apples: 100, name: 'Someone' });
+
+	const bear2 = writable({ apples: 100, name: 'Someone' });
+
+	onMount(async () => {
+		// No tick
+		$.store_mutate(bear2, $.untrack($bear2).apples = 60, $.untrack($bear2));
+
+		// With Tick
+		(await $.track_reactivity_loss(tick()))();
+
+		$.store_mutate(bear, $.untrack($bear).apples = 60, $.untrack($bear));
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var input = $.sibling($.first_child(fragment), 4);
+
+	$.remove_input_defaults(input);
+	$.set_attribute(input, 'max', 100);
+	$.set_attribute(input, 'min', 0);
+	$.set_attribute(input, 'step', 1);
+
+	var node = $.sibling(input, 4);
+
+	$.add_svelte_meta(
+		() => Slider(node, {
+			max: 100,
+			min: 0,
+			step: 1,
+			get value() {
+				return $bear().apples;
+			},
+
+			set value($$value) {
+				$.store_mutate(bear, $.untrack($bear).apples = $$value, $.untrack($bear));
+			}
+		}),
+		'component',
+		TestStoreInitialization,
+		28,
+		0,
+		{ componentTag: 'Slider' }
+	);
+
+	var input_1 = $.sibling(node, 6);
+
+	$.remove_input_defaults(input_1);
+	$.set_attribute(input_1, 'max', 100);
+	$.set_attribute(input_1, 'min', 0);
+	$.set_attribute(input_1, 'step', 1);
+
+	var node_1 = $.sibling(input_1, 4);
+
+	$.add_svelte_meta(
+		() => Slider(node_1, {
+			max: 100,
+			min: 0,
+			step: 1,
+			get value() {
+				return $bear2().apples;
+			},
+
+			set value($$value) {
+				$.store_mutate(bear2, $.untrack($bear2).apples = $$value, $.untrack($bear2));
+			}
+		}),
+		'component',
+		TestStoreInitialization,
+		35,
+		0,
+		{ componentTag: 'Slider' }
+	);
+
+	$.bind_value(
+		input,
+		function get() {
+			return $bear().apples;
+		},
+		function set($$value) {
+			$.store_mutate(bear, $.untrack($bear).apples = $$value, $.untrack($bear));
+		}
+	);
+
+	$.bind_value(
+		input_1,
+		function get() {
+			return $bear2().apples;
+		},
+		function set($$value) {
+			$.store_mutate(bear2, $.untrack($bear2).apples = $$value, $.untrack($bear2));
+		}
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}

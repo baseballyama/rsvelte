@@ -51,6 +51,7 @@ mise exec -- node $F regen --task svelte.compile                # the official o
 cargo test -p rsvelte_command_line --test corpus                # every corpus unit
 CORPUS_MOVES=<file> cargo test -p rsvelte_command_line --test corpus   # every verdict that moved
 CORPUS_ACTUAL=1 cargo test -p rsvelte_command_line --test corpus       # write corpus actual/
+cargo test -p rsvelte_command_line --test corpus_async         # with experimental.async
 cargo fmt && cargo clippy --all-targets -- -D warnings && cargo test
 mise run structure
 pnpm install && pnpm run check    # the site and tools/: rsvelte format, lint and typecheck, knip, the English prose lint
