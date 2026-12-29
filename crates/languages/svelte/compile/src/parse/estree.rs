@@ -271,7 +271,7 @@ impl<'w> Writer<'w> {
 
     /// `span` with the parentheses around it, but for the outermost `outside` pairs.
     pub(super) fn with_parentheses(&self, span: oxc_span::Span, outside: usize) -> oxc_span::Span {
-        let pairs = self.tokens.pairs(self.source, span.start, span.end);
+        let pairs = self.tokens.pairs(span.start, span.end);
         let inside = pairs.len().saturating_sub(outside);
         pairs[..inside]
             .last()
@@ -300,14 +300,14 @@ impl<'w> Writer<'w> {
             return;
         };
         let parentheses = if typed {
-            parenthesized(&shape, self.tokens, self.source)
+            parenthesized(&shape, self.tokens)
         } else {
             Vec::new()
         };
         let enclosing_end = self.enclosing.map(|enclosing| enclosing.end);
         let attached = (!candidates.is_empty()).then(|| {
             if let Some(read) = expression {
-                wrap_expressions(&mut shape, self.tokens, self.source, read);
+                wrap_expressions(&mut shape, self.tokens, read);
             }
             if let Some(stretch) = self.stretch {
                 shape.wrap_assertion(stretch.operand, stretch.to);

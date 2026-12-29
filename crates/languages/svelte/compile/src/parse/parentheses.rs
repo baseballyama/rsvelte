@@ -49,11 +49,10 @@ impl PartTokens<'_> {
     }
 
     /// The pairs of parentheses around what is at `[start, end)`, from the innermost out.
-    pub(super) fn pairs(self, source: &str, mut start: u32, mut end: u32) -> Vec<[u32; 2]> {
+    pub(super) fn pairs(self, mut start: u32, mut end: u32) -> Vec<[u32; 2]> {
         let mut pairs = Vec::new();
-        while may_close(source, end)
+        while let Some(close) = self.closing_after(end)
             && let Some(open) = self.opening_before(start)
-            && let Some(close) = self.closing_after(end)
         {
             (start, end) = (open, close);
             pairs.push([start, end]);
@@ -75,27 +74,15 @@ impl PartTokens<'_> {
     }
 }
 
-/// Whether the token after `end` may be `)`, which saves most nodes the search among the tokens: a
-/// byte that starts no whitespace, comment or `)` rules it out.
-fn may_close(source: &str, end: u32) -> bool {
-    (source.as_bytes()[end as usize..].iter())
-        .find(|byte| !byte.is_ascii_whitespace())
-        .is_some_and(|byte| matches!(byte, b')' | b'/') || !byte.is_ascii_graphic())
-}
-
 /// Each type of `shape` in parentheses, by its order among the nodes, with the span of each pair
 /// from the innermost out.
-pub(super) fn parenthesized(
-    shape: &Shape,
-    tokens: PartTokens<'_>,
-    source: &str,
-) -> Vec<(u32, Vec<[u32; 2]>)> {
+pub(super) fn parenthesized(shape: &Shape, tokens: PartTokens<'_>) -> Vec<(u32, Vec<[u32; 2]>)> {
     let mut found = Vec::new();
     for (index, node) in shape.nodes.iter().enumerate() {
         if !is_type(node.kind) {
             continue;
         }
-        let pairs = tokens.pairs(source, node.start, node.end);
+        let pairs = tokens.pairs(node.start, node.end);
         if !pairs.is_empty() {
             found.push((index as u32, pairs));
         }
@@ -105,12 +92,7 @@ pub(super) fn parenthesized(
 
 /// Wraps each expression of `shape` in the parentheses it has inside `read`, what svelte read as
 /// one expression.
-pub(super) fn wrap_expressions(
-    shape: &mut Shape,
-    tokens: PartTokens<'_>,
-    source: &str,
-    read: oxc_span::Span,
-) {
+pub(super) fn wrap_expressions(shape: &mut Shape, tokens: PartTokens<'_>, read: oxc_span::Span) {
     for index in 0..shape.written() {
         let node = &shape.nodes[index];
         let parent = node.parent.map(|parent| &shape.nodes[parent as usize]);
@@ -121,7 +103,7 @@ pub(super) fn wrap_expressions(
         {
             continue;
         }
-        let mut pairs = tokens.pairs(source, node.start, node.end);
+        let mut pairs = tokens.pairs(node.start, node.end);
         if pairs.is_empty() {
             continue;
         }
