@@ -1,11 +1,11 @@
 //! A `<style>` element's `StyleSheet`, as the official parser writes it.
 
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_stylesheet_syntax::syntax_tree::{
     AttributeOperator, Combinator, ComplexSelector, Declaration, Matcher, RelativeSelector, Rule,
     RuleKind, Simple,
 };
+use rsvelte_stylesheet_syntax::{StyleSheet, argument_selectors};
 
 use super::Printer;
 
@@ -216,7 +216,7 @@ impl Printer<'_> {
             }
             Simple::Nth(span) => {
                 self.out.key("type").kind("Nth");
-                self.out.key("value").string(span.text(source).trim_end());
+                self.out.key("value").string(span.text(source));
             }
             Simple::Class { name, .. } => {
                 self.out.key("type").kind("ClassSelector");
@@ -274,10 +274,12 @@ impl Printer<'_> {
                 self.out.key("type").kind("PseudoClassSelector");
                 self.out.key("name").string(sheet.text(*name, source));
                 self.out.key("args");
-                if arguments.is_some() {
-                    self.selector_list(sheet, selectors);
-                } else {
-                    self.out.null();
+                match arguments {
+                    None => self.out.null(),
+                    Some(_) if selectors.is_empty() => {
+                        self.selector_list(sheet, &argument_selectors(source, simple));
+                    }
+                    Some(_) => self.selector_list(sheet, selectors),
                 }
             }
             Simple::PseudoElement {

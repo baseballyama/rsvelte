@@ -126,3 +126,19 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
 }
+
+#[test]
+fn a_pseudo_class_argument_is_the_selector_list_svelte_reads() {
+    let json = syntax_tree("<style>p:nth-child(1) { color: red }</style>");
+    assert!(json.contains(r#""selectors":[{"type":"Nth","value":"1","start":19,"end":20}]"#));
+    let json = syntax_tree("<style>p:lang(en) { color: red }</style>");
+    assert!(
+        json.contains(r#""selectors":[{"type":"TypeSelector","name":"en","start":14,"end":16}]"#)
+    );
+    // An `of` takes the whitespace after it, and the selectors after it are in its compound.
+    let json = syntax_tree("<style>p:nth-child(2n of .a) { color: red }</style>");
+    assert!(json.contains(concat!(
+        r#""selectors":[{"type":"Nth","value":"2n of ","start":19,"end":25},"#,
+        r#"{"type":"ClassSelector","name":"a","start":25,"end":27}]"#
+    )));
+}
