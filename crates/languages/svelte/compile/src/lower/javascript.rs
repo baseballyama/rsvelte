@@ -31,19 +31,7 @@ pub(crate) fn prop_key<'o>(b: &Builder<'o>, key: &PropertyKey<'_>) -> Option<Exp
 
 /// Upstream's `is_simple_expression`, on the expression with its types erased.
 pub(crate) fn is_simple_expression(e: &Expression<'_>) -> bool {
-    is_simple_expression_in(e, &|_| false)
-}
-
-/// [`is_simple_expression`] where `parenthesized` tells the nodes upstream keeps in parentheses,
-/// which are never simple.
-pub(crate) fn is_simple_expression_in(
-    e: &Expression<'_>,
-    parenthesized: &dyn Fn(&Expression<'_>) -> bool,
-) -> bool {
-    let simple = |e| is_simple_expression_in(e, parenthesized);
-    if parenthesized(e) {
-        return false;
-    }
+    let simple = is_simple_expression;
     match e.get_inner_expression() {
         Expression::StringLiteral(_)
         | Expression::RegExpLiteral(_)

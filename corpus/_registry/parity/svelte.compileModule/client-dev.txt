@@ -1,4 +1,4 @@
-# svelte.compileModule/client-dev: 5952 match
+# svelte.compileModule/client-dev: 5953 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -129,7 +129,6 @@ svelte/test262/expressions/dynamic-import/syntax/valid/nested-block-labeled-impo
 svelte/test262/expressions/dynamic-import/syntax/valid/nested-else-braceless-import-defer-script-code-valid.svelte.js	unexpected
 svelte/test262/expressions/dynamic-import/usage/nested-async-function-await-eval-script-code-host-resolves-module-code.svelte.js	js-equivalent
 svelte/test262/global-code/decl-func-dup.svelte.js	js-equivalent
-svelte/test262/identifiers/val-dollar-sign-via-escape-hex4.svelte.js	mismatch
 svelte/test262/module-code/import-attributes/import-attribute-empty.svelte.js	mismatch
 svelte/test262/reserved-words/await-script.svelte.js	js-equivalent
 svelte/test262/statements/class/decorator/syntax/valid/class-element-decorator-call-expr-identifier-reference.svelte.js	js-equivalent

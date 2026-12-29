@@ -7,6 +7,17 @@ use crate::Resolved;
 use crate::warnings::tests::compiled_with_errors;
 
 #[test]
+fn a_dollar_name_is_read_past_its_escapes() {
+    for (script, code) in [
+        ("var \\u0024 = 1;", "dollar_binding_invalid"),
+        ("var \\u{24}a = 1;", "dollar_prefix_invalid"),
+    ] {
+        let script = format!("<script>{script}</script>");
+        assert_eq!(compiled_with_errors(&script, None).1, [code], "{script}");
+    }
+}
+
+#[test]
 fn an_erased_or_parameter_dollar_name_is_no_binding() {
     // The control: a plain `$` binding is an error.
     assert_eq!(

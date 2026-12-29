@@ -38,6 +38,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 lists.consts.extend(lowered);
                 return Ok(());
             }
+            // The tags the markup writes are items of their region, so this is an inspection.
+            NodeKind::Expression { expression } => {
+                let call = self.expression(expression);
+                lists.initializer.push(self.b.statement(call));
+                return Ok(());
+            }
             NodeKind::Debug { identifiers } => {
                 let b = self.b;
                 let tree = self.compiler_syntax_tree;
@@ -86,7 +92,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 let head = b.runtime_at("head", name, [hash, callback]);
                 lists.initializer.push(b.statement(head));
             }
-            ElementKind::Title => self.title(element, lists),
+            ElementKind::Title => {
+                let inspections = &self.plan.fragment(element.children).hoisted;
+                self.hoisted_elements(inspections, frag, lists)?;
+                self.title(element, lists);
+            }
             ElementKind::Metadata(Some(
                 tag @ (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body),
             )) => {

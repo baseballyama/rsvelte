@@ -51,6 +51,7 @@ pub struct TreeBuilder<'a> {
     patterns: IndexVector<PatternIdentifier, FormalParameter<'a>>,
     parameters: IndexVector<ParametersIdentifier, FormalParameters<'a>>,
     declarations: IndexVector<DeclarationIdentifier, VariableDeclaration<'a>>,
+    assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
@@ -105,6 +106,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: IndexVector::new(),
             parameters: IndexVector::new(),
             declarations: IndexVector::new(),
+            assembled_declarations: Vec::new(),
             type_parameters: IndexVector::new(),
             comments: Vec::new(),
             recorded: RecordedPart {
@@ -166,6 +168,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: self.patterns,
             parameters: self.parameters,
             declarations: self.declarations,
+            assembled_declarations: self.assembled_declarations,
             type_parameters: self.type_parameters,
             comments: self.comments,
             rare: (self.acorn_rejection.is_some()
@@ -231,7 +234,7 @@ impl<'a> TreeBuilder<'a> {
     ) -> Result<(Expression<'a>, u32), SyntaxError> {
         let text = &self.source_text[..limit as usize];
         let parsed = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(false))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(start)
             .map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
@@ -287,7 +290,7 @@ impl<'a> TreeBuilder<'a> {
         source_type: SourceType,
     ) -> Result<(Statement<'a>, u32), SyntaxError> {
         let parsed = Parser::new(self.allocator, self.source_text, source_type)
-            .with_options(parentheses::options(false))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_statement_at(start)
             .map_err(|error| self.fatal(error, (self.source_text, start, 0), source_type))?;
@@ -406,7 +409,6 @@ impl<'a> TreeBuilder<'a> {
             source_type,
             ("function<", 2),
             (">(){}", 5),
-            false,
             ("expected type parameters", |e| {
                 matches!(e, Expression::FunctionExpression(_))
             }),
@@ -435,7 +437,6 @@ impl<'a> TreeBuilder<'a> {
             source_type,
             ("(", 1),
             (")=>0", 3),
-            true,
             ("expected a pattern", |e| {
                 matches!(e, Expression::ArrowFunctionExpression(_))
             }),
@@ -458,7 +459,6 @@ impl<'a> TreeBuilder<'a> {
         source_type: SourceType,
         (open, opening_tokens): (&str, usize),
         (close, closing_tokens): (&str, usize),
-        parenthesized: bool,
         (expected, wrapper): (&str, fn(&Expression<'a>) -> bool),
     ) -> Result<(Expression<'a>, u32), SyntaxError> {
         // The wrapped text's opening stands where the bytes before the range are.
@@ -467,15 +467,11 @@ impl<'a> TreeBuilder<'a> {
         };
         let text =
             (self.allocator).alloc_concat_strs_array([open, range.text(self.source_text), close]);
-        let mut parsed = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(parenthesized))
+        let parsed = Parser::new(self.allocator, text, source_type)
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(0)
             .map_err(|error| self.fatal(error, (text, 0, shift), source_type))?;
-        if parenthesized {
-            let recorded = &mut self.parentheses;
-            parentheses::strip(self.allocator, &mut parsed.expression, shift, recorded);
-        }
         let part = Part::Expression(&parsed.expression);
         self.check(
             &parsed.diagnostics,
@@ -551,6 +547,16 @@ impl<'a> TreeBuilder<'a> {
         declaration: VariableDeclaration<'a>,
     ) -> DeclarationIdentifier {
         self.declarations.push(declaration)
+    }
+
+    /// Keeps a declaration the host put together from a pattern and an expression it read apart.
+    pub fn keep_assembled_declaration(
+        &mut self,
+        declaration: VariableDeclaration<'a>,
+    ) -> DeclarationIdentifier {
+        let identifier = self.declarations.push(declaration);
+        self.assembled_declarations.push(identifier);
+        identifier
     }
 
     /// Keeps `tokens` and `comments`, `shift` bytes later, as the part read last.

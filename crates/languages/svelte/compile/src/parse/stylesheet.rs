@@ -5,7 +5,7 @@ use rsvelte_stylesheet_syntax::syntax_tree::{
     AttributeOperator, Combinator, ComplexSelector, Declaration, Matcher, RelativeSelector, Rule,
     RuleKind, Simple,
 };
-use rsvelte_stylesheet_syntax::{StyleSheet, svelte_identifier};
+use rsvelte_stylesheet_syntax::{StyleSheet, argument_selectors, svelte_identifier};
 
 use super::Printer;
 
@@ -222,7 +222,7 @@ impl Printer<'_> {
             }
             Simple::Nth(span) => {
                 self.out.key("type").kind("Nth");
-                self.out.key("value").string(span.text(source).trim_end());
+                self.out.key("value").string(span.text(source));
             }
             Simple::Class { name, .. } => {
                 self.out.key("type").kind("ClassSelector");
@@ -280,10 +280,12 @@ impl Printer<'_> {
                 self.out.key("type").kind("PseudoClassSelector");
                 self.stylesheet_name(*name);
                 self.out.key("args");
-                if arguments.is_some() {
-                    self.selector_list(selectors);
-                } else {
-                    self.out.null();
+                match arguments {
+                    None => self.out.null(),
+                    Some(_) if selectors.is_empty() => {
+                        self.selector_list(&argument_selectors(source, simple));
+                    }
+                    Some(_) => self.selector_list(selectors),
                 }
             }
             Simple::PseudoElement {

@@ -23,7 +23,7 @@ pub enum Item {
         raw: Text,
     },
     /// The empty comment upstream puts after a lone `<script>`, so the runtime can replace the
-    /// script with one that runs.
+    /// script with one that runs, and in an `{#each}` fallback with no other node.
     Comment,
 }
 
@@ -125,8 +125,10 @@ pub enum Parent<'a> {
     Element(&'a str),
     /// An `{#if}` branch.
     Block,
-    /// The body or the fallback of an `{#each}`.
+    /// The body of an `{#each}`.
     Each,
+    /// The `{:else}` of an `{#each}`, which always needs a node for the items to move before.
+    EachFallback,
     Snippet,
     /// A component's children.
     Component,
@@ -134,7 +136,7 @@ pub enum Parent<'a> {
 
 #[derive(Debug)]
 pub struct Cleaned {
-    pub hoisted: Box<[CompilerNodeIdentifier]>,
+    pub hoisted: Vec<CompilerNodeIdentifier>,
     pub items: Vec<Item>,
     /// Upstream `is_text_first`: the fragment starts with text and needs an anchor comment.
     pub text_first: bool,
@@ -325,6 +327,7 @@ pub fn clean_nodes(
         parent,
         Parent::Root
             | Parent::Each
+            | Parent::EachFallback
             | Parent::Snippet
             | Parent::Component
             | Parent::Element("svelte:boundary")
@@ -333,7 +336,7 @@ pub fn clean_nodes(
         Some(Item::Text { .. } | Item::Expression(_))
     );
     Cleaned {
-        hoisted: hoisted.into_boxed_slice(),
+        hoisted,
         items: trimmed,
         text_first,
     }

@@ -248,7 +248,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 let at = self.res.reference_span(reference);
                 if key_span.is_some_and(|k| k.start <= at.start && at.end <= k.end) {
                     index_use.key = true;
-                } else {
+                } else if !self.plan.is_dropped(at.start) {
                     index_use.body = true;
                 }
             }

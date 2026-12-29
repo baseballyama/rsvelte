@@ -4,7 +4,8 @@
 //! language never translates coordinates.
 
 pub use parser::{
-    ParseError, nth_of_selectors, parse, parse_for_lint, parse_until, svelte_identifier,
+    ParseError, argument_selectors, nth_of_selectors, parse, parse_for_lint, parse_until,
+    svelte_identifier,
 };
 pub use syntax_tree::StyleSheet;
 

@@ -133,7 +133,7 @@ impl<'a> TreeBuilder<'a> {
         let mut at = range.start_offset;
         while at < range.end_offset {
             let read = Parser::new(self.allocator, text, source_type)
-                .with_options(parentheses::options(false))
+                .with_options(parentheses::options())
                 .with_config(TokensParserConfig)
                 .parse_statement_at(at);
             let error = match read {
@@ -200,7 +200,7 @@ impl<'a> TreeBuilder<'a> {
         erase: impl FnOnce(&'a Allocator, &mut Program<'a>, bool) -> Erased,
     ) -> Result<ProgramIdentifier, Box<Read<'a>>> {
         let mut parsed = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(false))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .with_start(start)
             .parse();

@@ -1,6 +1,7 @@
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, Element};
 
 use crate::lower::attributes::synthetic_value;
+use crate::lower::server::special::Hoisted;
 use crate::lower::server::template::Template;
 use crate::lower::server::{R, ServerCompilationContext};
 
@@ -16,13 +17,21 @@ impl<'o> ServerCompilationContext<'_, 'o> {
     ) -> R<()> {
         let b = self.b;
         let compiler_syntax_tree = self.compiler_syntax_tree;
-        let body = if let Some(e) = synthetic_value(compiler_syntax_tree, self.source_text, tag, el)
-        {
+        let synthetic = synthetic_value(
+            compiler_syntax_tree,
+            self.javascript,
+            self.res,
+            self.source_text,
+            tag,
+            el,
+        );
+        let body = if let Some(e) = synthetic {
             self.expression(e)
         } else {
-            let plan = self.plan;
+            let region = self.plan.fragment(el.children);
             let mut inner = Template::new(b);
-            self.process_children(&plan.fragment(el.children).items, &mut inner)?;
+            self.hoisted_elements(&region.hoisted, (Hoisted::All, |_| false), &mut inner)?;
+            self.process_children(&region.items, &mut inner)?;
             let mut statements = inner.finish();
             // Upstream records an option the renderer writes, not a select.
             if tag == "option" {

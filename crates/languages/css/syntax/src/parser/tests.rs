@@ -85,6 +85,25 @@ fn svelte_spells_an_identifier_with_its_escapes() {
 }
 
 #[test]
+fn a_pseudo_class_argument_reads_as_svelte_reads_it() {
+    let source = "li:nth-child( 2n of .a ):lang(en):hover { }";
+    let sheet = parse(source, Span::new(0, source.len() as u32)).expect("parses");
+    let RuleKind::Style { selectors, .. } = &sheet.rules[0].kind else {
+        panic!("a style rule");
+    };
+    let simple: Vec<_> = selectors[0].parts[0].simple.iter().collect();
+    let nth = argument_selectors(source, simple[1]);
+    let Some(Simple::Nth(span)) = nth[0].parts[0].simple.iter().next() else {
+        panic!("an An+B");
+    };
+    assert_eq!(span.text(source), "2n of ");
+    assert_eq!(nth[0].span.text(source), "2n of .a");
+    let lang = argument_selectors(source, simple[2]);
+    assert_eq!(lang[0].span.text(source), "en");
+    assert!(argument_selectors(source, simple[3]).is_empty());
+}
+
+#[test]
 fn a_simple_selector_stays_small() {
     assert_eq!(size_of::<Simple>(), 48);
 }

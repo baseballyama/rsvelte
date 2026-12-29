@@ -6,7 +6,8 @@ use std::borrow::Cow;
 #[cfg(test)]
 mod tests;
 
-/// Upstream `get_component_name` followed by `scope.generate`'s sanitising.
+/// Upstream `get_component_name`, the `_` it puts before a leading `$`, and `scope.generate`'s
+/// sanitising.
 #[must_use]
 pub fn component_name(filename: &str) -> String {
     let mut parts = filename.rsplit(['/', '\\']);
@@ -36,7 +37,12 @@ pub fn component_name(filename: &str) -> String {
     let Some(first) = chars.next() else {
         return String::new();
     };
-    sanitize_chars(first.to_uppercase().chain(chars), name.len())
+    let mut out = sanitize_chars(first.to_uppercase().chain(chars), name.len());
+    // A name that starts with `$` would read as a store.
+    if out.starts_with('$') {
+        out.insert(0, '_');
+    }
+    out
 }
 
 /// `[^a-zA-Z0-9_$]` → `_`, and a leading digit → `_` (upstream `scope.generate`, and the same
