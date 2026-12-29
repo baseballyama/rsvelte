@@ -56,3 +56,17 @@ fn a_declaration_that_runs_to_the_end_of_the_input_is_unclosed() {
         Err(("unexpected_eof".to_owned(), 12, 12))
     );
 }
+
+/// From svelte 5.63.0's `parse`.
+#[test]
+fn a_comment_after_a_declaration_is_not_part_of_it() {
+    for (source, at) in [
+        ("{const z = a /* c */}", 13),
+        ("{const z = (a); /* c */}", 16),
+        ("{let z = a // c\n}", 11),
+    ] {
+        let expected = Err(("expected_token".to_owned(), at, at));
+        assert_eq!(read(source), expected, "{source}");
+    }
+    assert_eq!(read("{const z = a /* c */;}"), Ok(true));
+}
