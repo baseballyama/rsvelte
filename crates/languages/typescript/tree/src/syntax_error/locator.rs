@@ -8,6 +8,7 @@ use oxc_span::GetSpan;
 use super::word::Home;
 use crate::namespace_redeclarations::rewritten;
 
+pub(super) mod arrow;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -42,6 +43,8 @@ pub struct Locator {
     /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
     /// last, with what a parameter of each is.
     parameter_lists: Vec<(oxc_span::Span, Of)>,
+    /// For [`Find::ArrowStop`], what acorn reads of the arrow, where it reads more than oxc.
+    pub(super) arrow: Option<arrow::Read>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -155,6 +158,10 @@ pub(super) enum Find {
     /// annotation, type arguments, an assertion's type or an `implements` clause, and with
     /// `parameters`, type parameters.
     InType { parameters: bool },
+    /// Where acorn ends the expression before the arrow that is the label, which a line break
+    /// keeps it from taking: before the arrow's type parameters or its return type, or at the
+    /// arrow.
+    ArrowStop,
 }
 
 impl Locator {
@@ -172,6 +179,7 @@ impl Locator {
             heads: Vec::new(),
             method_parameters: (oxc_span::Span::new(0, 0), false),
             parameter_lists: Vec::new(),
+            arrow: None,
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -365,6 +373,16 @@ impl Locator {
         }
     }
 
+    fn enter_arrow(&mut self, kind: AstKind<'_>) {
+        let AstKind::ArrowFunctionExpression(it) = kind else {
+            return;
+        };
+        if let Some((stop, read)) = arrow::stop_before(it, self.label) {
+            self.found = Some((stop, kind.ty()));
+            self.arrow = read;
+        }
+    }
+
     /// Takes in a node of the walk, outer nodes before inner ones.
     pub fn enter(&mut self, kind: AstKind<'_>) {
         self.walked = true;
@@ -402,6 +420,9 @@ impl Locator {
         }
         if matches!(self.find, Find::BodilessParameter) {
             return self.enter_bodiless_parameter(kind);
+        }
+        if matches!(self.find, Find::ArrowStop) {
+            return self.enter_arrow(kind);
         }
         let found = match (self.find, kind) {
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))

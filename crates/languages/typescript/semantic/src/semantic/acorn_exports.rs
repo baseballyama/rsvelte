@@ -29,6 +29,7 @@ impl Semantic {
         Some(SyntaxError {
             diagnostic: Diagnostic::error("parse_error", message, Span::new(at, at)),
             acorn_stops_at: None,
+            acorn_head_before_stop: None,
             typescript_code: None,
             redeclared_at: None,
             typescript_eslint_at: TypescriptEslintAt::Label,

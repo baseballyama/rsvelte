@@ -297,7 +297,8 @@ impl<'a> Parser<'a, '_> {
             Err(e) => {
                 let before = &self.source_text[position..e.span.end_offset as usize];
                 let Some(keyword) = last_as(before) else {
-                    let unread = self.unread_expression(position, tokens, mark, b'{');
+                    let failed = e.span.start_offset;
+                    let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
                     return unread.map(|e| self.builder.keep_expression(e)).ok_or(e);
                 };
                 return self.each_expression_before(position, tokens, mark, position + keyword);

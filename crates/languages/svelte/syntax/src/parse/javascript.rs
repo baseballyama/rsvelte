@@ -51,26 +51,27 @@ impl<'a> Parser<'a, '_> {
             self.builder.mark(),
         );
         self.read_strict_expression().or_else(|error| {
-            self.unread_expression(start, tokens, mark, open)
+            let failed = error.span.start_offset;
+            self.unread_expression(start, (tokens, mark, failed), open)
                 .ok_or(error)
         })
     }
 
     /// The loose parser's expression for one at `start` that does not parse: an identifier
     /// without a name, up to the bracket that closes `open`, as upstream's
-    /// `get_loose_identifier`. `tokens` and `mark` are what was read before it.
+    /// `get_loose_identifier`. `tokens` and `mark` are what was read before it, and acorn failed
+    /// at `failed`, keeping the comments it read before.
     pub(super) fn unread_expression(
         &mut self,
         start: usize,
-        tokens: usize,
-        mark: usize,
+        (tokens, mark, failed): (usize, usize, u32),
         open: u8,
     ) -> Option<Expression<'a>> {
         if !self.loose() {
             return None;
         }
         let end = find_matching_bracket(self.source_text, start, open)?;
-        self.builder.rewind(mark);
+        self.builder.rewind_refused(mark, start as u32, failed);
         self.component.tokens.truncate(tokens);
         self.position = end;
         // One token for the text no parser read.
@@ -102,12 +103,23 @@ impl<'a> Parser<'a, '_> {
                     // Acorn's expression ends where it stops, and the template goes on from there.
                     let truncated =
                         (self.builder).read_expression_before(start_offset, stop, source_type);
-                    // Inside brackets the operand alone does not parse, and acorn fails at the
-                    // stop.
-                    let Ok((expression, _)) = truncated else {
-                        return Err(unexpected_token(stop));
-                    };
-                    (expression, stop)
+                    match truncated {
+                        Ok((expression, _)) => (expression, stop),
+                        // An arrow's head acorn reads as the whole expression, such as `(a: T)`,
+                        // which oxc does not: the template rejects what follows it.
+                        Err(_) if error.acorn_head_before_stop == Some(start_offset) => {
+                            self.position = stop as usize;
+                            self.token(
+                                TokenType::JavaScript(oxc_parser::Kind::Undetermined),
+                                start_offset as usize,
+                            );
+                            let span = oxc_span::Span::new(start_offset, stop);
+                            return Ok(Expression::new_identifier(span, "", &self.builder.nodes()));
+                        }
+                        // Inside brackets the operand alone does not parse, and acorn fails at
+                        // the stop.
+                        Err(_) => return Err(unexpected_token(stop)),
+                    }
                 }
             };
         self.javascript_region(start_offset, next);
