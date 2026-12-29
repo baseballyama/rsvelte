@@ -130,8 +130,12 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
-            origin: Origin::new(0, lines, svelte_lines, false),
-            comment_origins: vec![None; comments.len()],
+            origin: Origin::PLAIN,
+            comment_origins: if Origin::plain(lines, svelte_lines) {
+                Vec::new()
+            } else {
+                vec![None; comments.len()]
+            },
             pattern_end: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
@@ -221,7 +225,10 @@ impl<'w> Writer<'w> {
 
     /// Places the `comments` as the parse that starts at `origin` read them.
     pub(super) fn read_comments(&mut self, comments: std::ops::Range<usize>, origin: Origin) {
-        self.comment_origins[comments].fill(Some(origin));
+        // A plain component keeps no origins: every comment takes its own place.
+        if let Some(origins) = self.comment_origins.get_mut(comments) {
+            origins.fill(Some(origin));
+        }
     }
 
     /// A JavaScript part read from `origin`, with the `candidates` of [`Self::comments`] svelte
@@ -317,7 +324,7 @@ impl<'w> Writer<'w> {
         for (index, comment) in comments.iter().enumerate() {
             self.comment_fields(index);
             // svelte's locator places a comment it reads itself; acorn the others.
-            let place = |at: u32| match self.comment_origins[index] {
+            let place = |at: u32| match self.comment_origins.get(index).copied().flatten() {
                 _ if comment.in_tag => self.svelte_lines.line_column(at),
                 Some(origin) => origin.place(at, self.lines),
                 None => self.lines.line_column(at),

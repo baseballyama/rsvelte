@@ -132,9 +132,26 @@ struct Origin {
 }
 
 impl Origin {
+    /// The origin of a component whose only line terminator is `\n`, where acorn places every
+    /// byte as the component's lines do.
+    const PLAIN: Self = Self {
+        at: 0,
+        at_line: 0,
+        line: 0,
+        line_start: 0,
+    };
+
+    /// Whether `\n` is the only line terminator: acorn's lines break at every `\n` too.
+    const fn plain(acorn: &Lines, svelte: &Lines) -> bool {
+        acorn.index.line_count() == svelte.index.line_count()
+    }
+
     /// For a script, svelte gives acorn the text before it as spaces and newlines, so the line
     /// counts only `\n`. For a template part, acorn counts every terminator before the line.
     fn new(at: u32, acorn: &Lines, svelte: &Lines, script: bool) -> Self {
+        if Self::plain(acorn, svelte) {
+            return Self::PLAIN;
+        }
         let start = svelte.line_start(at);
         let begins = acorn.line_column(start);
         Self {
