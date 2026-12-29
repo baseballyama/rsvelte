@@ -2,7 +2,8 @@
 //! own Vue formatter gives each part, as Prettier formats each part from its text.
 
 use oxc_formatter::{
-    ExpressionLayout, ExpressionRoot, JsEmbeddedIn, JsRoot, ProgramLayout, ProgramSemicolons,
+    ExpressionLayout, ExpressionRoot, HostSequence, JsEmbeddedIn, JsRoot, ParamsParens,
+    ProgramLayout, ProgramSemicolons, QuoteStyle,
 };
 use oxc_formatter_core::{FormatElement, normalize_newlines};
 use oxc_span::SourceType;
@@ -20,7 +21,8 @@ const fn expression(layout: ExpressionLayout) -> ExpressionRoot {
         tailwind_classes: false,
         ends_at_double_brace: false,
         reads_as_statements: false,
-        in_parens: false,
+        sequence: HostSequence::Code,
+        regex_start_in_parens: false,
         without_parent: false,
         in_jsx_braces: false,
         host_suffix: 0,
@@ -114,7 +116,6 @@ impl<'x> Printer<'_, '_, 'x> {
             ..expression(ExpressionLayout::Bare)
         });
         let embedded_in = JsEmbeddedIn {
-            in_html_attribute: false,
             inlines_code: true,
             template_expressions_only: false,
             ..JsEmbeddedIn::default()
@@ -125,7 +126,7 @@ impl<'x> Printer<'_, '_, 'x> {
     /// A directive's value at `value`, as oxc's Vue formatter reads a directive of its name.
     pub(super) fn directive_value(&self, name: DirectiveName, value: Span) -> R<FormatElement<'x>> {
         let embedded_in = JsEmbeddedIn {
-            in_html_attribute: true,
+            html_attribute_quote: Some(QuoteStyle::Double),
             inlines_code: true,
             template_expressions_only: false,
             ..JsEmbeddedIn::default()
@@ -138,7 +139,7 @@ impl<'x> Printer<'_, '_, 'x> {
                 let handler = JsRoot::Expression(ExpressionRoot {
                     reads_as_statements: true,
                     // `$event => (…)`
-                    in_parens: true,
+                    sequence: HostSequence::InHostParens,
                     ..expression(ExpressionLayout::Hug { literals: false })
                 });
                 if let Some(d) = self.try_javascript(value, handler, embedded_in) {
@@ -150,7 +151,7 @@ impl<'x> Printer<'_, '_, 'x> {
                 }
             }
             DirectiveName::If | DirectiveName::ElseIf => JsRoot::Expression(ExpressionRoot {
-                in_parens: true,
+                sequence: HostSequence::InHostParens,
                 ..expression(ExpressionLayout::Hug { literals: false })
             }),
             DirectiveName::Else | DirectiveName::For | DirectiveName::Model => {
@@ -168,7 +169,7 @@ impl<'x> Printer<'_, '_, 'x> {
         source: Span,
     ) -> R<()> {
         let embedded_in = JsEmbeddedIn {
-            in_html_attribute: true,
+            html_attribute_quote: Some(QuoteStyle::Double),
             inlines_code: true,
             template_expressions_only: false,
             ..JsEmbeddedIn::default()
@@ -186,7 +187,7 @@ impl<'x> Printer<'_, '_, 'x> {
         let left = self.javascript(
             Span::new(first, last),
             JsRoot::FunctionParams {
-                parens_when_many: true,
+                parens: ParamsParens::WhenMany,
             },
             embedded_in,
         )?;

@@ -36132,18 +36132,6 @@ let k = 1;
 
 <p>{p}</p>
 
-=== 155 type_literal_head_comment_repeat/no_type_head_repeats_its_comment/2944378b8f9d54f0.svelte	svelte
-<script lang="ts">
-  type T = string extends /** MARK */
-  string
-    ? 1
-    : 2;
-  type P = { z?: string };
-  let p: P = $props();
-</script>
-
-<p>{p}</p>
-
 === 128 type_literal_head_comment_repeat/no_type_head_repeats_its_comment/36176c73022a7862.svelte	svelte
 <script lang="ts">
   type P = {

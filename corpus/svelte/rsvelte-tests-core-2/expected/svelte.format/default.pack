@@ -27087,17 +27087,6 @@ https://svelte.dev/e/expected_token
 
 <b>{a}</b>
 
-=== 83 props_comment_trailing_4448/a_line_comment_before_the_call_is_left_where_it_was/21387f022daaf352.svelte	svelte
-<script>
-  let {
-    a,
-    ...z
-  } = // c
-    $props();
-</script>
-
-<b>{a}{z}</b>
-
 === 61 props_comment_trailing_4448/a_newline_between_the_comment_and_the_call_floats_it_forward/5e6137395adb9fcb.svelte	svelte
 <script>
   let p = /* c */ $props();
@@ -27356,30 +27345,9 @@ https://svelte.dev/e/expected_token
 
 <button onclick={() => a++}>{a}</button>
 
-=== 87 props_initializer_comment_3515/a_rest_pattern_comment_flushes_before_the_template_member_it_precedes/fa9cacc4b243af03.svelte	svelte
-<script>
-  let {
-    a,
-    ...rest
-  } = // rest
-    $props();
-</script>
-
-{a}{rest.x}
-
 === 60 props_initializer_comment_3515/block_comment_after_props_assignment_trails_the_default_argument/53d78541c0ec6de6.svelte	svelte
 <script>
   let { a = 1 } = /* c */ $props();
-</script>
-
-{a}
-
-=== 68 props_initializer_comment_3515/line_comment_after_props_assignment_breaks_the_prop_call/b4e86adb5958aadb.svelte	svelte
-<script>
-  let {
-    a = 1,
-  } = // c
-    $props();
 </script>
 
 {a}

@@ -395,6 +395,12 @@ impl<'a> Lowering<'a> {
                     return exported.then_some(container.parameter);
                 }
             }
+            // oxc resolves no value reference to a type-only alias, which TypeScript reads as a
+            // member all the same.
+            let alias = (self.scoping).get_binding(container.scope, id.name);
+            if symbol.is_none() && alias.is_some_and(|alias| self.census.exports_variable(alias)) {
+                return Some(container.parameter);
+            }
             let merged = self.census.merged(container.scope);
             if merged.is_some_and(|names| names.contains(id.name.as_str())) {
                 return Some(container.parameter);
