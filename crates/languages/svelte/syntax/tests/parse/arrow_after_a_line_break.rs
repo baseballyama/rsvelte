@@ -138,6 +138,19 @@ fn a_typed_head_acorn_takes_no_arrow_after_is_an_expression() {
         ("{async\n(a: T): U => a}", "expected_token", 13),
         ("{async\n<T>(a: T) => a}", "expected_token", 17),
         ("{async\n<T,>(a) => a}", "expected_token", 15),
+        // acorn-typescript reads these angle brackets as comparisons, and not as a call's.
+        (
+            "{@render async <T>(a)\n=>}",
+            "render_tag_invalid_expression",
+            9,
+        ),
+        (
+            "{@render async\n<T>(a: T) => a}",
+            "render_tag_invalid_expression",
+            9,
+        ),
+        ("{@render async\n<T>(a) => a}", "expected_token", 22),
+        ("{async <T, U>(a) => +}", "expected_token", 17),
         // An arrow without a body.
         ("{(a: T)\n=>}", "expected_token", 8),
         ("{const a = (b)\n=>}", "expected_token", 15),
@@ -170,6 +183,7 @@ fn acorn_fails_in_a_head_that_is_no_expression() {
         "{f((a: T)\n=> a)}",
         "{f((a: T): U\n=> a)}",
         "{async <T,>(a)\n=>}",
+        "{async <T>()\n=>}",
         "{<T>(a: T) => b, +}",
         "{(a: T) => +}",
         "{const f = x, (a)\n=> a}",
@@ -210,6 +224,30 @@ fn an_each_block_goes_on_from_no_as_where_the_error_is_not_in_its_type() {
         assert_eq!(&*error.code, "js_parse_error", "{source:?}");
         assert!(parse_loose(&source).is_ok(), "loose {source:?}");
     }
-    let source = "<script lang=\"ts\"></script>{#each x as { a, b = 1 }, i}y{/each}";
-    parse(source).expect("the comma in the pattern is the pattern's");
+    for pattern in [
+        "{ a, b = 1 }",
+        "{ a = () => 1, b = 2 }",
+        "{ a = \"}\", b = 1 }",
+    ] {
+        let source = format!("<script lang=\"ts\"></script>{{#each x as {pattern}, i}}y{{/each}}");
+        parse(&source).expect("the comma in the pattern is the pattern's");
+    }
+}
+
+#[test]
+fn the_loose_each_block_reads_a_broken_assertion_in_brackets_as_unread() {
+    for (head, comments) in [
+        ("(a\nas T)", vec![]),
+        ("(a\nas T).b", vec![]),
+        ("f(a\nas T)", vec![]),
+        ("(a /* c\nd */ as T)", vec![(38, 47)]),
+        ("(a // c\nas T)", vec![(38, 42)]),
+    ] {
+        let source = format!("<script lang=\"ts\"></script>\n{{#each {head} as x}}{{/each}}");
+        parse(&source).expect_err("modern fails");
+        let component = parse_loose(&source).expect("the loose parser reads it");
+        let read = component.javascript.comments().iter();
+        let read: Vec<_> = read.map(|c| (c.span.start, c.span.end)).collect();
+        assert_eq!(read, comments, "{source:?}");
+    }
 }

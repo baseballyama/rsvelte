@@ -6,7 +6,6 @@ use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{ExpressionIdentifier, PatternIdentifier};
 
-use super::identifier::is_identifier_continue;
 use super::{Close, End, ParseResult, Parser};
 use crate::syntax_tree::{EachAssertion, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -295,18 +294,21 @@ impl<'a> Parser<'a, '_> {
             // JavaScript has no `as` at all; read only up to the last `as` the error reaches, as
             // upstream does.
             Err(e) => {
-                let before = &self.source_text[position..e.span.end_offset as usize];
-                let keyword = last_as(before).filter(|&at| !has_comma(&before[at..]));
+                let keyword = self.each_keyword(position, mark, e.span.end_offset as usize);
                 let failed = e.span.start_offset;
                 let error = match keyword {
-                    Some(at) => {
-                        match self.each_expression_before(position, tokens, mark, position + at) {
-                            Ok(expression) => return Ok(expression),
-                            Err(error) => error,
-                        }
-                    }
+                    Some(at) => match self.each_expression_before(position, tokens, mark, at) {
+                        Ok(expression) => return Ok(expression),
+                        Err(error) => error,
+                    },
                     None => e,
                 };
+                if keyword.is_some() && self.loose() {
+                    // The comments the loose parser keeps are those of the read upstream does.
+                    self.position = position;
+                    self.builder.rewind(mark);
+                    drop(self.read_strict_expression());
+                }
                 let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
                 return unread
                     .map(|unread| self.builder.keep_expression(unread))
@@ -562,31 +564,6 @@ fn trailing_assertion(e: &Expression<'_>) -> Option<(u32, Span, u32)> {
     find.found
 }
 
-/// The offset of the last `as` keyword in `s` that has whitespace before it.
-fn last_as(s: &str) -> Option<usize> {
-    s.rmatch_indices("as").map(|(i, _)| i).find(|&i| {
-        i > 0
-            && s[..i].ends_with(is_ecmascript_whitespace)
-            && !s[i + 2..]
-                .chars()
-                .next()
-                .is_some_and(is_identifier_continue)
-    })
-}
-
-/// Whether `s`, from an `as`, has a comma outside any bracket, after which upstream reads no type.
-fn has_comma(s: &str) -> bool {
-    let mut depth = 0_i32;
-    s.bytes().any(|byte| {
-        match byte {
-            b'(' | b'[' | b'{' | b'<' => depth += 1,
-            b')' | b']' | b'}' | b'>' => depth -= 1,
-            _ => {}
-        }
-        depth <= 0 && byte == b','
-    })
-}
-
 /// An `{#if}` or `{:else if}` read up to its alternate.
 #[derive(Clone, Copy)]
 struct IfHead {
@@ -595,6 +572,8 @@ struct IfHead {
     test: ExpressionIdentifier,
     consequent: Range,
 }
+
+mod each_keyword;
 
 #[cfg(test)]
 mod tests;

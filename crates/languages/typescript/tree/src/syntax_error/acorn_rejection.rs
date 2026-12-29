@@ -194,7 +194,7 @@ pub(crate) fn acorn_stop(
 ) -> Option<AcornStop> {
     let label = error.labels.first()?;
     let (start, end) = (label.offset(), label.offset() + label.len());
-    let stop = |at| Some(AcornStop { at, operand: None });
+    let stop = |at| Some(AcornStop { at, head: None });
     let read = || tokens.iter().copied().chain(next);
     if error.code.scope.as_deref() != Some("TS") {
         return stops_after_number(error, text, start, read()).and_then(stop);
@@ -208,7 +208,7 @@ pub(crate) fn acorn_stop(
         "8016" | "8037" => stop(start),
         "1200" => visit.map_or_else(
             || stop(start),
-            |visit| arrow_head(start, visit).map(|head| head.stop(start, tokens)),
+            |visit| arrow_head(start, visit).map(|head| head.stop(start, tokens, false)),
         ),
         _ => None,
     }

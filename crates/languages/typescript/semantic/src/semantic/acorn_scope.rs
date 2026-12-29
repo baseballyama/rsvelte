@@ -70,7 +70,7 @@ impl Semantic {
             SyntaxError {
                 diagnostic: Diagnostic::error("parse_error", message, Span::new(at, at)),
                 acorn_stops_at: None,
-                acorn_operand: None,
+                acorn_head: None,
                 typescript_code: None,
                 redeclared_at: Some(at),
                 typescript_eslint_at: TypescriptEslintAt::Label,

@@ -3,12 +3,12 @@
 use oxc_ast::ast::{Expression, Statement};
 use oxc_parser::config::TokensParserConfig;
 use oxc_parser::{Kind, Parser, PartError, Token};
-use oxc_span::{SourceType, Span};
+use oxc_span::SourceType;
 
 use super::number::Reading;
 use super::{Part, TreeBuilder, parentheses};
 use crate::scratch::with_scratch_arena;
-use crate::syntax_error::{AcornStop, ArrowHead, SyntaxError, arrow_head};
+use crate::syntax_error::{AcornStop, ArrowHead, ReadHead, SyntaxError, arrow_head};
 
 /// How many tokens that may start an arrow are tried, the last ones before oxc's error: the
 /// `async`, the `<` and the `(` of one head.
@@ -44,36 +44,26 @@ impl<'a> TreeBuilder<'a> {
         })
     }
 
-    /// What `read` reads up to where acorn stops for `error`, with a number for what oxc cannot
-    /// read there. No host keeps such a part: it goes on from the stop, at the refused arrow.
+    /// What `read` reads up to where acorn stops for `error`, with the head there as acorn reads
+    /// it. No host keeps such a part: it goes on from the stop, at the refused arrow.
     fn read_before_stop<T>(
         &mut self,
         error: &SyntaxError,
         read: impl Fn(&mut Self, u32) -> Option<T>,
     ) -> Option<T> {
         let stop = error.acorn_stops_at?;
-        if let Some(part) = read(self, stop) {
+        let head = error.acorn_head.as_deref();
+        if !head.is_some_and(ReadHead::is_always)
+            && let Some(part) = read(self, stop)
+        {
             return Some(part);
         }
-        let operand = error.acorn_operand?;
         let source_text = self.source_text;
-        let operand = Span::new(operand.start_offset, operand.end_offset);
-        self.source_text = (self.allocator).alloc_str(&with_number(source_text, stop, operand));
+        self.source_text = (self.allocator).alloc_str(&head?.written(source_text, stop));
         let part = read(self, stop);
         self.source_text = source_text;
         part
     }
-}
-
-/// `text` up to `stop`, with a number as long as `operand` for it.
-fn with_number(text: &str, stop: u32, operand: Span) -> String {
-    let (start, end) = (operand.start as usize, operand.end as usize);
-    [
-        &text[..start],
-        &"1".repeat(end - start),
-        &text[end..stop as usize],
-    ]
-    .concat()
 }
 
 /// Where acorn stops before an arrow it does not take in a part of `text` that oxc cannot read,
@@ -92,11 +82,17 @@ pub(super) fn stop_before_arrow(
     let stop = (broken.and_then(|arrow| stop_in_part(text, arrow, (reading, source_type))))
         .or_else(|| stop_in_head(text, (tokens, &outside), source_type))?;
     // acorn stops there only where it reads what comes before.
-    let before = stop.operand.map_or_else(
-        || text[..stop.at as usize].to_owned(),
-        |operand| with_number(text, stop.at, operand),
-    );
-    with_part(&before, (reading, source_type), |_, _| stop).ok()
+    let reads = |before: &str| with_part(before, (reading, source_type), |_, _| stop).ok();
+    let before = &text[..stop.at as usize];
+    let Some(head) = stop.head else {
+        return reads(before);
+    };
+    let as_written = if head.is_always() {
+        None
+    } else {
+        reads(before)
+    };
+    as_written.or_else(|| reads(&head.written(text, stop.at)))
 }
 
 /// The places in `tokens` of those outside any bracket.
@@ -164,7 +160,7 @@ fn stop_in_part(
     let text = with_body(text, *arrow);
     let stop = with_part(&text, (reading, source_type), |part, tokens| {
         let head = arrow_head(arrow.start(), |locator| part.walk(locator))?;
-        (head.is_read_anew(tokens)).then(|| head.stop(arrow.start(), tokens))
+        Some(head.stop(arrow.start(), tokens, true))
     });
     stop.ok().flatten()
 }
@@ -194,11 +190,17 @@ fn stop_in_head(
         }
         let before = index.checked_sub(1).map(|before| tokens[before].kind());
         let after_async = before == Some(Kind::Async) && tokens[index].is_on_new_line();
-        let taken = !(after_async || before.is_some_and(takes_operand));
+        let place = if after_async {
+            Place::AfterAsync
+        } else if before.is_some_and(takes_operand) {
+            Place::Operand
+        } else {
+            Place::Expression
+        };
         let read = |text: &str, body_fails: bool| {
             let part = (Reading::Expression(start), source_type);
             with_part(text, part, |part, tokens| {
-                read_arrow(part, tokens, (taken, body_fails))
+                read_arrow(part, tokens, (place, body_fails))
             })
         };
         let arrow = read(text, false).or_else(|unread| {
@@ -215,12 +217,12 @@ fn stop_in_head(
 }
 
 /// Where the arrow that is all of `part` ends, and where acorn stops in it if it does not take it:
-/// where one is not `taken` there, after a line break, or where its body fails after type
+/// where no arrow may stand in its `place`, after a line break, or where its body fails after type
 /// parameters, which acorn-typescript then reads as something else.
 fn read_arrow(
     part: Part<'_, '_>,
     tokens: &[Token],
-    (taken, body_fails): (bool, bool),
+    (place, body_fails): (Place, bool),
 ) -> Option<(u32, Option<AcornStop>)> {
     let Part::Expression(Expression::ArrowFunctionExpression(arrow)) = part else {
         return None;
@@ -229,9 +231,23 @@ fn read_arrow(
         .filter(|token| token.kind() == Kind::Arrow)
         .find_map(|token| Some((token, ArrowHead::before(arrow, token.start())?)))?;
     let fails = label.is_on_new_line() || (body_fails && arrow.type_parameters.is_some());
-    let refused = !taken || (fails && head.is_read_anew(tokens));
-    let stop = refused.then(|| head.stop(label.start(), tokens));
+    let label = label.start();
+    let stop = match place {
+        Place::AfterAsync => Some(head.after_async().stop(label, tokens, false)),
+        Place::Operand => Some(head.stop(label, tokens, false)),
+        Place::Expression => fails.then(|| head.stop(label, tokens, true)),
+    };
     Some((arrow.span.end, stop))
+}
+
+/// Where an arrow stands.
+#[derive(Clone, Copy)]
+enum Place {
+    /// After an `async` that a line break ends.
+    AfterAsync,
+    /// After an operator, where acorn takes no arrow.
+    Operand,
+    Expression,
 }
 
 /// Whether what follows `kind` is an operand, where acorn takes no arrow.

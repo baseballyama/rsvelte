@@ -22,13 +22,53 @@ struct TypeParameters {
     lone_name: Option<u32>,
 }
 
-/// Where acorn stops before an arrow it does not take.
+/// Where acorn stops before an arrow it does not take, and how it reads the head before it.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct AcornStop {
     pub(crate) at: u32,
-    /// What acorn reads before it as an expression, or as an async call's arguments, and oxc may
-    /// not: the inside of the parameters' parentheses, such as `a: T`, or `<T,>`.
-    pub(crate) operand: Option<Span>,
+    pub(crate) head: Option<ReadHead>,
+}
+
+/// How acorn reads an arrow's head as an expression where oxc does not.
+#[derive(Clone, Copy, Debug)]
+pub struct ReadHead {
+    /// What stands for a value: the inside of the parameters' parentheses, such as `a: T`, or
+    /// type parameters such as `<T,>`.
+    value: Option<Span>,
+    /// The type parameters of an async head, whose angle brackets acorn reads as comparisons.
+    compared: Option<Span>,
+    /// Whether acorn reads it so even where oxc reads the head, as a call.
+    always: bool,
+}
+
+impl ReadHead {
+    pub(crate) const fn is_always(&self) -> bool {
+        self.always
+    }
+
+    /// `text` up to `stop`, with the head as an expression of the same shape and length that oxc
+    /// reads: a number for the value, and `*` for a comparison.
+    pub(crate) fn written(&self, text: &str, stop: u32) -> String {
+        let mut written = text.as_bytes()[..stop as usize].to_vec();
+        if let Some(value) = self.value {
+            written[value.start as usize..value.end as usize].fill(b'1');
+        }
+        if let Some(compared) = self.compared {
+            written[compared.start as usize] = b'*';
+            written[compared.end as usize - 1] = b'*';
+        }
+        String::from_utf8(written).unwrap_or_default()
+    }
+
+    /// The same head in a text `shift` bytes later.
+    pub(crate) fn shifted(self, shift: u32) -> Self {
+        let later = |span: Span| Span::new(span.start + shift, span.end + shift);
+        Self {
+            value: self.value.map(later),
+            compared: self.compared.map(later),
+            ..self
+        }
+    }
 }
 
 impl ArrowHead {
@@ -58,10 +98,18 @@ impl ArrowHead {
         self.is_async && self.type_parameters.is_some()
     }
 
-    /// Where acorn stops, with the `=>` at `label` and the part's `tokens`. It reads `<T>` before
-    /// parameters as a type assertion's, and other type parameters, such as `<T,>`, as an
-    /// expression of their own.
-    pub(crate) fn stop(&self, label: u32, tokens: &[Token]) -> AcornStop {
+    /// The same head after an `async` that a line break ends, which acorn reads as a call's callee.
+    pub(crate) const fn after_async(self) -> Self {
+        Self {
+            is_async: true,
+            ..self
+        }
+    }
+
+    /// Where acorn stops, with the `=>` at `label` and the part's `tokens`; with `failed`, after it
+    /// took the arrow and failed in its body. It reads `<T>` before parameters as a type
+    /// assertion's, and other type parameters, such as `<T,>`, as an expression of their own.
+    pub(crate) fn stop(&self, label: u32, tokens: &[Token], failed: bool) -> AcornStop {
         let first = (tokens.iter()).find(|token| token.start() > self.parameters.start);
         let is_empty = first.is_some_and(|token| token.kind() == Kind::RParen);
         // acorn reads no empty parentheses and no rest element, except as a call's arguments.
@@ -71,25 +119,28 @@ impl ArrowHead {
         if let Some(types) = apart {
             return AcornStop {
                 at: self.parameters.start,
-                operand: Some(types.span),
+                head: Some(ReadHead {
+                    value: Some(types.span),
+                    compared: None,
+                    always: false,
+                }),
             };
         }
         let Span { start, end, .. } = self.parameters;
+        let compared = self.type_parameters.filter(|_| self.is_async);
         // In brackets, acorn-typescript reads the return type before it looks for the arrow.
         AcornStop {
             at: self
                 .returned
                 .filter(|_| !(is_expression && in_brackets(tokens, start)))
                 .unwrap_or(label),
-            operand: (is_expression && !is_empty && start + 2 < end)
-                .then(|| Span::new(start + 1, end - 1)),
+            head: is_expression.then(|| ReadHead {
+                value: (!is_empty && !self.has_rest && start + 2 < end)
+                    .then(|| Span::new(start + 1, end - 1)),
+                compared: compared.map(|types| types.span),
+                always: failed && self.is_taken(),
+            }),
         }
-    }
-
-    /// Whether acorn-typescript, failing in the arrow's body, reads the head as an expression
-    /// anew: it does not where an async arrow's type parameters are no type arguments too.
-    pub(crate) fn is_read_anew(&self, tokens: &[Token]) -> bool {
-        !self.is_taken() || self.type_parameters.is_some_and(|it| it.is_type(tokens))
     }
 }
 
@@ -116,7 +167,7 @@ impl TypeParameters {
         }
     }
 
-    /// Whether they read as a type in angle brackets too, which has no comma after it.
+    /// Whether they read as a type assertion's type too, which has no comma after it.
     fn is_type(&self, tokens: &[Token]) -> bool {
         self.lone_name.is_some_and(|end| {
             let next = tokens.iter().find(|token| token.start() >= end);

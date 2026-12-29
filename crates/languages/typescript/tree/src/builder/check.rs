@@ -3,7 +3,6 @@
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_parser::{PartError, Token};
 use oxc_span::SourceType;
-use rsvelte_kernel::source::positions::Span;
 
 use super::number::{Reading, at_shorter_number};
 use super::refused_arrow::stop_before_arrow;
@@ -68,9 +67,9 @@ impl<'a> TreeBuilder<'a> {
             let errors = diagnostics.iter().skip(first).cloned();
             let mut error = syntax_error(errors, text, &[], fallback, shift);
             error.acorn_stops_at = acorn.map(|acorn| acorn.at + shift);
-            error.acorn_operand = acorn
-                .and_then(|acorn| acorn.operand)
-                .map(|operand| Span::new(operand.start + shift, operand.end + shift));
+            error.acorn_head = acorn
+                .and_then(|acorn| acorn.head)
+                .map(|head| Box::new(head.shifted(shift)));
             let reading = match part {
                 Part::Program(_) => Reading::Program(fallback),
                 Part::Expression(_) => Reading::Expression(fallback),
@@ -118,7 +117,7 @@ impl<'a> TreeBuilder<'a> {
         let mut error = self.fatal(error, (text, start, 0), source_type);
         if let Some(stop) = stop {
             error.acorn_stops_at = Some(stop.at);
-            error.acorn_operand = stop.operand.map(crate::document_span);
+            error.acorn_head = stop.head.map(Box::new);
         }
         error
     }

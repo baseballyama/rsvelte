@@ -24,7 +24,7 @@ pub use builder::{
 };
 mod syntax_error;
 pub use syntax_error::{
-    Locator, Reader, SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, TypescriptEslintAt,
+    Locator, ReadHead, Reader, SyntaxError, TYPESCRIPT_ESLINT_UNCHECKED, TypescriptEslintAt,
     babel_typescript_throws, function_as_body, in_pattern, syntax_error, typescript_eslint_check,
     typescript_eslint_error, typescript_estree_throws,
 };

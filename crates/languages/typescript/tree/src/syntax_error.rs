@@ -16,9 +16,9 @@ pub struct SyntaxError {
     /// at a type assertion's keyword, or inside a number it reads shorter. A template goes on
     /// from there, and a program fails there with "Unexpected token".
     pub acorn_stops_at: Option<u32>,
-    /// What acorn reads as an expression before its stop and oxc may not, in the head of an arrow
-    /// acorn does not take, such as `a: T` in `(a: T)` before an arrow after a line break.
-    pub acorn_operand: Option<Span>,
+    /// How acorn reads the head of an arrow it does not take, before its stop, where oxc may not,
+    /// such as `(a: T)` before an arrow after a line break.
+    pub acorn_head: Option<Box<ReadHead>>,
     /// The number of tsc's diagnostic for it, when oxc gives one.
     pub typescript_code: Option<u32>,
     /// For a name declared twice, where the second declaration is, which oxc labels second.
@@ -63,7 +63,7 @@ pub fn syntax_error(
                 Span::new(fallback, fallback),
             ),
             acorn_stops_at: None,
-            acorn_operand: None,
+            acorn_head: None,
             typescript_code: None,
             redeclared_at: None,
             typescript_eslint_at: TypescriptEslintAt::Label,
@@ -83,7 +83,7 @@ pub fn syntax_error(
         diagnostic: Diagnostic::error("parse_error", error.message.to_string(), span),
         acorn_stops_at: acorn_stop(&error, text, (tokens, None), None::<fn(&mut Locator)>)
             .map(|stop| stop.at + shift),
-        acorn_operand: None,
+        acorn_head: None,
         typescript_code: typescript_code(&error)
             .or_else(|| typescript_eslint::hex_escape_at(&error, text).map(|_| 1125)),
         redeclared_at: (typescript_code(&error) == Some(2300))
@@ -175,6 +175,7 @@ pub(crate) use acorn_rejection::{
     Heads, acorn_stop, arrow_around_this, arrow_head, lexer_failure, reported, shorter_number,
 };
 mod locator;
+pub use locator::arrow::ReadHead;
 pub(crate) use locator::arrow::{AcornStop, ArrowHead};
 mod readers;
 mod unreserved;
