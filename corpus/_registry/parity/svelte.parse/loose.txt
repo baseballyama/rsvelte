@@ -1,4 +1,4 @@
-# svelte.parse/loose: 35641 match
+# svelte.parse/loose: 35650 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	mismatch
@@ -120,8 +120,6 @@ svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_before
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_before_the_call_keeps_optional/e915c60fe8790ffe.svelte	mismatch
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_deeper_in_the_callee_chain_keeps_optional/3479924ac57063d0.svelte	mismatch
 svelte/rsvelte-tests-core-1/call_optional_type_arguments/an_optional_link_deeper_in_the_callee_chain_keeps_optional/72dce9c92e1cc84d.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/2c6c8f2d4ba57e0a.svelte	mismatch
-svelte/rsvelte-tests-core-1/character_references_3337/textarea_does_not_apply_the_semicolonless_legacy_set/7d43e140f6372b45.svelte	mismatch
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/102a420a16c1e5dd.svelte	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/2b77ea4d645bdae8.svelte	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/377743fb28c45c5e.svelte	js-equivalent
@@ -379,11 +377,6 @@ svelte/rsvelte-tests-core-3/template_typescript_mode_3261/typescript_only_expres
 svelte/rsvelte-tests-core-3/template_typescript_mode_3261/typescript_only_expressions_are_accepted_with_lang_ts/c6004bb8d72fc15b.svelte	mismatch
 svelte/rsvelte-tests-core-3/template_typescript_mode_3261/typescript_only_expressions_are_accepted_with_lang_ts/f8b00af246c29dd4.svelte	mismatch
 svelte/rsvelte-tests-core-3/template_typescript_mode_3261/typescript_only_expressions_are_accepted_with_lang_ts/fc466b9b976421cd.svelte	mismatch
-svelte/rsvelte-tests-core-3/textarea_legacy_entity_3205/a_dynamic_textarea_value_uses_the_decoded_data/b8c122a0a94e66d8.svelte	mismatch
-svelte/rsvelte-tests-core-3/textarea_legacy_entity_3205/textarea_keeps_a_semicolon_less_prefix_literal/979b552fec1379d1.svelte	mismatch
-svelte/rsvelte-tests-core-3/textarea_legacy_entity_3205/textarea_keeps_a_semicolon_less_prefix_literal/ab990e4a3cb6d6d5.svelte	mismatch
-svelte/rsvelte-tests-core-3/textarea_legacy_entity_3205/textarea_keeps_a_semicolon_less_prefix_literal/ef87823e19afb7d6.svelte	mismatch
-svelte/rsvelte-tests-core-3/textarea_legacy_entity_3205/underscore_closes_the_word_boundary_in_attribute_mode/dc2d11d0c06b305e.svelte	mismatch
 svelte/rsvelte-tests-core-3/trailing_line_comment_3602/const_tag_destructuring_initializer_survives/1bbc1da7f91ecf2f.svelte	mismatch
 svelte/rsvelte-tests-core-3/trailing_line_comment_3602/const_tag_initializer_survives/7c1cca8553798b5f.svelte	mismatch
 svelte/rsvelte-tests-core-3/ts_class_modifiers_3100_3203/a_modifier_combination_oxc_refuses_is_still_a_parse_error/05ec32a6b2e9719c.svelte	js-equivalent
@@ -614,8 +607,6 @@ svelte/rsvelte/pattern/issues/3201-template-fast-path-reserved.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-strict-param-clash.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-strict-proto.svelte	mismatch
 svelte/rsvelte/pattern/issues/3201-template-strict-with.svelte	mismatch
-svelte/rsvelte/pattern/issues/3205-entity-word-boundary-underscore.svelte	mismatch
-svelte/rsvelte/pattern/issues/3205-textarea-legacy-entity.svelte	mismatch
 svelte/rsvelte/pattern/issues/3210-unterminated-attribute-quote.svelte	refused
 svelte/rsvelte/pattern/issues/acorn-unchecked-ts-grammar-rule-in-a-template.svelte	mismatch
 svelte/rsvelte/pattern/issues/an-enum-declaration-carries-its-members.svelte	mismatch

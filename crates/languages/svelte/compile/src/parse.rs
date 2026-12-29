@@ -142,11 +142,13 @@ struct Printer<'a> {
     out: Writer<'a>,
 }
 
-/// Where an element is, for the type its name gives it.
+/// Where a node is: for the type an element's name gives it, and for how a text decodes.
 #[derive(Clone, Copy, Default)]
 struct Place {
     in_head: bool,
     in_shadow_root: bool,
+    /// In a `<textarea>`, whose text svelte decodes as an attribute value's.
+    in_textarea: bool,
 }
 
 impl<'a> Printer<'a> {
