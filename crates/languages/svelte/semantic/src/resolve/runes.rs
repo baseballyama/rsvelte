@@ -6,6 +6,16 @@ use rsvelte_typescript_semantic::semantic::Semantic;
 
 use crate::typescript::without_typescript;
 
+impl super::Resolution {
+    /// Upstream `is_inspect_tag` of an expression tag's `e`: a development build runs its call
+    /// beside the markup, and any other build drops the tag.
+    #[must_use]
+    pub fn is_inspection(&self, e: &Expression<'_>) -> bool {
+        self.rune(e)
+            .is_some_and(|(rune, _)| matches!(rune, "$inspect" | "$inspect().with"))
+    }
+}
+
 pub const RUNES: &[&str] = &[
     "$state",
     "$state.raw",

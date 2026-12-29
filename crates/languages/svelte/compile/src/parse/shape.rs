@@ -24,6 +24,11 @@ pub(super) struct Shaped {
 }
 
 impl Shape {
+    pub(super) fn clear(&mut self) {
+        self.nodes.clear();
+        self.open.clear();
+    }
+
     pub(super) fn open(&mut self, kind: &'static str, key: &'static str, place: Option<u32>) {
         let index = self.nodes.len() as u32;
         self.nodes.push(Shaped {

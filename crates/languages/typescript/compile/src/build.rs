@@ -199,7 +199,15 @@ impl<'o> Builder<'o> {
     }
 
     pub fn array(&self, elements: impl IntoIterator<Item = Expression<'o>>) -> Expression<'o> {
-        let elements = self.vec(elements.into_iter().map(ArrayExpressionElement::from));
+        self.array_of(elements.into_iter().map(ArrayExpressionElement::from))
+    }
+
+    /// [`Self::array`] of elements that may be spreads.
+    pub fn array_of(
+        &self,
+        elements: impl IntoIterator<Item = ArrayExpressionElement<'o>>,
+    ) -> Expression<'o> {
+        let elements = self.vec(elements);
         Expression::new_array_expression(SPAN, elements, self)
     }
 

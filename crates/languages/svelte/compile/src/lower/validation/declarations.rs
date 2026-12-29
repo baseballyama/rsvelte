@@ -17,6 +17,7 @@ pub(super) fn duplicates(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Rai
     let mut out = Vec::new();
     instance_imports(input, res, &mut out);
     template(input, res, &mut out);
+    block_patterns(input, res, &mut out);
     lets(input, res, &mut out);
     out.extend(module_import_conflict(input));
     out
@@ -175,6 +176,27 @@ fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, D
             };
             if let Some(at) = at {
                 out.push(raised(Section::Template, &name.name, at));
+            }
+        }
+    }
+}
+
+/// A name the pattern of an `{#each}` or an `{#await}` declares twice.
+fn block_patterns(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
+    for node in &input.component.compiler_syntax_tree.nodes {
+        let patterns = match &node.kind {
+            NodeKind::Each(each) => [each.context, None],
+            NodeKind::Await(block) => [block.value, block.error],
+            _ => continue,
+        };
+        for pattern in patterns.into_iter().flatten() {
+            let pattern = &input.component.javascript.get_pattern(pattern).pattern;
+            for name in pattern.get_binding_identifiers() {
+                let again = (name.symbol_id.get())
+                    .is_some_and(|symbol| res.scoping().symbol_span(symbol) != name.span);
+                if again {
+                    out.push(raised(Section::Template, &name.name, name.span));
+                }
             }
         }
     }
