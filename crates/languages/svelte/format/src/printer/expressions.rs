@@ -1,7 +1,6 @@
 //! Template expressions and statements, each formatted from the text the plugin gives Prettier.
 
-use oxc_ast::ast::Expression;
-use oxc_ast_visit::Visit;
+use oxc_ast::ast::{Expression, TSType};
 use oxc_formatter::HostSequence;
 use oxc_formatter_core::FormatElement;
 use oxc_parser::Kind;
@@ -12,7 +11,6 @@ use rsvelte_typescript_tree::{
 };
 
 use super::javascript::{Adjust, LeadingSlash, Part, trim_semicolon};
-use super::patterns::has_typescript;
 use super::{Printer, R, Span, TokenType, Unsupported};
 use crate::options::EmbeddedLanguageFormatting;
 
@@ -253,22 +251,13 @@ impl<'x> Printer<'_, '_, 'x> {
     }
 
     /// A statement in the template (`{let a = 1}`), without the `;` it ends with, as the plugin
-    /// trims it. The trim misses a `;` that Prettier's doc cleanup has merged into the text before
-    /// it, which happens when the statement prints as plain text (`let a;`).
+    /// trims it.
     pub(super) fn template_statement(
         &mut self,
         statement: DeclarationIdentifier,
     ) -> R<FormatElement<'x>> {
         let statement = self.c.javascript.get_declaration(statement);
-        let plain = matches!(statement.declarations.as_slice(), [only] if only.init.is_none());
         let span = document_span(statement.span);
-        // Whether Prettier merges `let a: T;` into one text is not known.
-        if plain && has_typescript(|f| f.visit_variable_declaration(statement)) {
-            return Err(Unsupported::at(
-                "a typed declaration without a value in the template",
-                span,
-            ));
-        }
         let text = span.text(self.source_text);
         let mut ir = self.format_javascript(
             text,
@@ -277,9 +266,21 @@ impl<'x> Printer<'_, '_, 'x> {
             (Part::Statement, HostSequence::Code),
             false,
         )?;
-        if !plain {
-            trim_semicolon(&mut ir);
-        }
+        let last = statement.declarations.last();
+        let annotation = last.and_then(|it| it.type_annotation.as_deref());
+        let grouped = annotation.is_some_and(|it| ends_in_brackets(&it.type_annotation));
+        trim_semicolon(&mut ir, grouped);
         Ok(Embedding::kept(ir))
+    }
+}
+
+/// Whether `ty` ends in a type between brackets, all of which Prettier prints as one group and oxc
+/// as a group between two tokens.
+fn ends_in_brackets(ty: &TSType<'_>) -> bool {
+    match ty {
+        TSType::TSTypeLiteral(_) | TSType::TSMappedType(_) | TSType::TSTupleType(_) => true,
+        TSType::TSTypeOperatorType(it) => ends_in_brackets(&it.type_annotation),
+        TSType::TSParenthesizedType(it) => ends_in_brackets(&it.type_annotation),
+        _ => false,
     }
 }

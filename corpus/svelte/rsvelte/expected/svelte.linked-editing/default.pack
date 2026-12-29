@@ -471,6 +471,10 @@
 0:1 0:2 0:1-0:2 0:28-0:29
 0:28 0:29 0:1-0:2 0:28-0:29
 
+=== 48 format/typed-let-without-a-value.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
 === 186 lint-env/no-sveltekit/src/nav.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 10:2-10:8
 10:2 10:8 0:1-0:7 10:2-10:8

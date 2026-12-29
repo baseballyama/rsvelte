@@ -493,6 +493,11 @@ https://svelte.dev/e/script_reserved_attribute
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error
 
+=== 115 format/typed-let-without-a-value.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+0:8 0:8-0:12 markdown c3c057cf2310ba0b
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
 === 333 lint-env/no-sveltekit/src/nav.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 10:2 10:2-10:8 markdown a8665280a436c6a6
