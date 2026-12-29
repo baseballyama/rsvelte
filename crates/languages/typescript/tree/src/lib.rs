@@ -86,6 +86,8 @@ struct Trees<'a> {
     patterns: IndexVector<PatternIdentifier, FormalParameter<'a>>,
     parameters: IndexVector<ParametersIdentifier, FormalParameters<'a>>,
     declarations: IndexVector<DeclarationIdentifier, VariableDeclaration<'a>>,
+    /// The declarations a host put together from parts read apart, in the order kept.
+    assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     /// The comments of every part but the programs, which keep their own, in document order.
     comments: Vec<Comment>,
@@ -332,6 +334,14 @@ impl Tree {
         &self,
     ) -> impl ExactSizeIterator<Item = (DeclarationIdentifier, &VariableDeclaration<'_>)> {
         self.0.borrow_dependent().declarations.iter_enumerated()
+    }
+
+    /// Whether a host put the declaration together from a pattern and an expression it read apart,
+    /// so that no parser read it as one statement.
+    #[must_use]
+    pub fn is_assembled(&self, identifier: DeclarationIdentifier) -> bool {
+        let assembled = &self.0.borrow_dependent().assembled_declarations;
+        assembled.binary_search(&identifier).is_ok()
     }
 
     /// Every pattern kept apart from a program, with its identifier, in the order kept.

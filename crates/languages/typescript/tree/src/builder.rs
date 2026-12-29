@@ -51,6 +51,7 @@ pub struct TreeBuilder<'a> {
     patterns: IndexVector<PatternIdentifier, FormalParameter<'a>>,
     parameters: IndexVector<ParametersIdentifier, FormalParameters<'a>>,
     declarations: IndexVector<DeclarationIdentifier, VariableDeclaration<'a>>,
+    assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
@@ -105,6 +106,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: IndexVector::new(),
             parameters: IndexVector::new(),
             declarations: IndexVector::new(),
+            assembled_declarations: Vec::new(),
             type_parameters: IndexVector::new(),
             comments: Vec::new(),
             recorded: RecordedPart {
@@ -166,6 +168,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: self.patterns,
             parameters: self.parameters,
             declarations: self.declarations,
+            assembled_declarations: self.assembled_declarations,
             type_parameters: self.type_parameters,
             comments: self.comments,
             rare: (self.acorn_rejection.is_some()
@@ -544,6 +547,16 @@ impl<'a> TreeBuilder<'a> {
         declaration: VariableDeclaration<'a>,
     ) -> DeclarationIdentifier {
         self.declarations.push(declaration)
+    }
+
+    /// Keeps a declaration the host put together from a pattern and an expression it read apart.
+    pub fn keep_assembled_declaration(
+        &mut self,
+        declaration: VariableDeclaration<'a>,
+    ) -> DeclarationIdentifier {
+        let identifier = self.declarations.push(declaration);
+        self.assembled_declarations.push(identifier);
+        identifier
     }
 
     /// Keeps `tokens` and `comments`, `shift` bytes later, as the part read last.

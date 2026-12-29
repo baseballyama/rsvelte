@@ -130,11 +130,27 @@ pub fn read(parsed: Result<Component, ParseError>, loose: bool) -> Result<Compon
     }
 }
 
-/// The template's expressions and declaration tags, which the loose parser goes on after.
+/// What the loose parser goes on after: the template's expressions, `{let}` and `{const}` tags,
+/// and the value of a `{@const}`.
 fn recovered_parts(tree: &Tree) -> Parts {
     let expressions = tree.expressions().map(|(_, expression)| expression.span());
-    let declarations = (tree.declarations()).map(|(_, declaration)| declaration.span);
+    let declarations = tree.declarations().filter_map(|(identifier, declaration)| {
+        if !tree.is_assembled(identifier) {
+            return Some(declaration.span);
+        }
+        Some(declaration.declarations.first()?.init.as_ref()?.span())
+    });
     Parts::new(expressions.chain(declarations))
+}
+
+/// The parts whose names acorn declares as it parses: a snippet's parameters and a `{let}` or
+/// `{const}` tag. Upstream reads the pattern of a `{@const}` as one it assigns to.
+fn declaring_parts(tree: &Tree) -> Parts {
+    let parameters = tree.parameters().map(|(_, parameters)| parameters.span);
+    let declarations = (tree.declarations())
+        .filter(|&(identifier, _)| !tree.is_assembled(identifier))
+        .map(|(_, declaration)| declaration.span);
+    Parts::new(parameters.chain(declarations))
 }
 
 /// Parts of a component, none inside another.
@@ -148,8 +164,12 @@ impl Parts {
     }
 
     fn holds(&self, at: u32) -> bool {
+        self.around(at).is_some()
+    }
+
+    fn around(&self, at: u32) -> Option<oxc_span::Span> {
         let after = self.0.partition_point(|part| part.start <= at);
-        self.0[..after].last().is_some_and(|part| at < part.end)
+        self.0[..after].last().copied().filter(|part| at < part.end)
     }
 }
 
@@ -161,12 +181,19 @@ fn raised_first<'s>(
     semantics: impl IntoIterator<Item = &'s Semantic>,
     keep: impl Fn(&SyntaxError) -> bool,
 ) -> Option<Diagnostic> {
+    // Of the one analysis that covers the template.
+    let redeclared = OnceCell::new();
+    let declaring = OnceCell::new();
     first_of(tree, semantics, |error, redeclared_by| {
         let template = redeclared_by.is_some_and(|semantic| {
             outside_programs(tree, &error.diagnostic)
                 && (error.redeclared_at).is_some_and(|at| {
-                    (semantic.redeclared_in_host_scope(at))
-                        .is_some_and(|before| !in_one_part(tree, before, at))
+                    let before =
+                        (redeclared.get_or_init(|| semantic.redeclared_in_host_scopes())).get(&at);
+                    before.is_some_and(|&before| {
+                        let part = (declaring.get_or_init(|| declaring_parts(tree))).around(at);
+                        part.is_none_or(|part| before < part.start)
+                    })
                 })
         });
         !template && keep(error)
@@ -200,18 +227,6 @@ fn first_of<'s>(
         .filter(|(error, redeclared_by)| keep(error, *redeclared_by))
         .min_by_key(|(error, _)| error.reported_at())
         .map(|(error, _)| error)
-}
-
-/// Whether `before` and `at` are in one snippet's parameters or one `{let}` or `{const}` tag: acorn
-/// rejects two names it declares in one part as it parses, in the template too.
-fn in_one_part(tree: &Tree, before: u32, at: u32) -> bool {
-    let parameters = tree.parameters().map(|(_, parameters)| parameters.span);
-    // Upstream reads the pattern of a `{@const}` as one it assigns to.
-    let source = tree.source_text().as_bytes();
-    let declarations = (tree.declarations())
-        .map(|(_, declaration)| declaration.span)
-        .filter(|span| !source[..span.start as usize].ends_with(b"@"));
-    (parameters.chain(declarations)).any(|part| part.start <= before && at < part.end)
 }
 
 /// Whether `error` is outside the programs of `tree`, the component's scripts.

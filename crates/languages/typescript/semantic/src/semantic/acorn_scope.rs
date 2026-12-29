@@ -8,6 +8,7 @@ use oxc_semantic::{NodeId, ScopeId, SymbolFlags};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{SyntaxError, TypescriptEslintAt};
+use rustc_hash::FxHashMap;
 
 use super::Semantic;
 
@@ -76,20 +77,26 @@ impl Semantic {
         })
     }
 
-    /// Where the name declared again at `at` was declared before it, if it is in a scope a host
-    /// opened, such as the scope of a template block, rather than one its JavaScript opens: acorn
-    /// reads the parts apart, so it sees no name declared twice in two of them.
+    /// Each name declared again in a scope a host opened, such as the scope of a template block,
+    /// rather than one its JavaScript opens: where, with where the name was declared before it.
+    /// Acorn reads the parts apart, so it sees no name declared twice in two of them.
     #[must_use]
-    pub fn redeclared_in_host_scope(&self, at: u32) -> Option<u32> {
+    pub fn redeclared_in_host_scopes(&self) -> FxHashMap<u32, u32> {
         let scoping = self.scoping();
-        scoping.symbol_ids().find_map(|symbol| {
+        let mut redeclared = FxHashMap::default();
+        for symbol in scoping.symbol_ids() {
             let declarations = scoping.symbol_redeclarations(symbol);
-            declarations.iter().find(|it| it.span.start == at)?;
+            if declarations.is_empty() {
+                continue;
+            }
             let scope = scoping.get_node_id(scoping.symbol_scope_id(symbol));
-            matches!(self.nodes().kind(scope), AstKind::Program(_)).then_some(())?;
-            let starts = declarations.iter().map(|it| it.span.start);
-            starts.filter(|&start| start < at).max()
-        })
+            if matches!(self.nodes().kind(scope), AstKind::Program(_)) {
+                let mut starts: Vec<_> = declarations.iter().map(|it| it.span.start).collect();
+                starts.sort_unstable();
+                redeclared.extend(starts.windows(2).map(|pair| (pair[1], pair[0])));
+            }
+        }
+        redeclared
     }
 
     /// Where acorn meets `global` a second time, where a `global` block TypeScript's emit declares

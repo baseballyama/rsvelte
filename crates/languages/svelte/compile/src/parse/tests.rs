@@ -194,4 +194,13 @@ fn both_parsers_throw_what_acorn_throws_in_a_script() {
     // Acorn sees a name declared twice in one tag, and not in two.
     parse("{let a, a}", false).unwrap_err();
     parse("{let a}{let a}", false).expect("parses");
+    parse("{#if p}{ @const { a, a } = p}{/if}", false).expect("parses");
+    // A `{@const}`'s pattern is not one the loose parser goes on after; its value is.
+    parse("{#if p}{@const { a = (b, b) => 1 } = p}{/if}", true).unwrap_err();
+    parse("{#if p}{@const a = (b, b) => 1}{/if}", true).expect("parses loosely");
+    for value in ["super.x", "() => super.x", "super()"] {
+        for loose in [false, true] {
+            parse(&format!("{{#snippet s(x = {value})}}{{/snippet}}"), loose).unwrap_err();
+        }
+    }
 }

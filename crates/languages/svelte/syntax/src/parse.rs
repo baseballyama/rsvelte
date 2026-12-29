@@ -477,11 +477,6 @@ impl<'a> Parser<'a, '_> {
                 "unterminated_string_constant",
                 "Unterminated string constant",
             ),
-            identifier::Unmatched::Comment(offset) => Err(svelte_error(
-                "js_parse_error",
-                "Unterminated comment",
-                at(offset),
-            )),
             identifier::Unmatched::Bracket {
                 at: offset,
                 expected,
