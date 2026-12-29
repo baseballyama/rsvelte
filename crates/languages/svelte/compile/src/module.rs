@@ -158,7 +158,7 @@ pub(crate) fn compiled(
         compiler_syntax_tree: &compiler_syntax_tree,
         style: None,
         filename: &document.path,
-        file: document.given_name(),
+        given: document.given_name(),
         source_text: &document.text,
     });
     // Upstream names the file in the banner as the caller wrote it.

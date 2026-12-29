@@ -127,7 +127,7 @@ pub(crate) fn mapped_stylesheet(
         hash,
         mode,
         // The official map names the file as the caller wrote it.
-        input.file,
+        input.given,
     ))
 }
 

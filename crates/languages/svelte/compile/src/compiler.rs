@@ -133,10 +133,10 @@ pub(crate) struct Reported {
     pub(crate) component_sets: ComponentSets,
 }
 
-/// Which of the `css` and `runes` options a component's `<svelte:options>` sets.
+/// Whether a component's `<svelte:options>` sets the stylesheet option (`css`) and `runes`.
 #[derive(Clone, Copy, Debug, Default)]
 pub(crate) struct ComponentSets {
-    pub(crate) css: bool,
+    pub(crate) stylesheet: bool,
     pub(crate) runes: bool,
 }
 
@@ -176,7 +176,7 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported,
     });
     let component_sets = (context.get::<rsvelte_svelte_syntax::Parsed>().as_ref().ok())
         .map_or_else(ComponentSets::default, |component| ComponentSets {
-            css: component.svelte_option(source, "css").is_some(),
+            stylesheet: component.svelte_option(source, "css").is_some(),
             runes: component.svelte_option(source, "runes").is_some(),
         });
     Ok(Reported {

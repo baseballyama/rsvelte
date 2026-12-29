@@ -127,7 +127,7 @@ pub fn component_input<'a>(context: &'a DocumentContext<'_>) -> Option<input::Co
     let compiler_syntax_tree = context.get::<Lowered>().as_ref()?;
     let document = context.document;
     Some(input::ComponentInput {
-        file: document.given_name(),
+        given: document.given_name(),
         ..input::ComponentInput::new(
             c,
             compiler_syntax_tree,

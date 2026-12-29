@@ -16,7 +16,7 @@ pub struct ComponentInput<'a> {
     /// The name the output and the diagnostics give the file.
     pub filename: &'a str,
     /// The `filename` as the caller wrote it, which the component's name comes from.
-    pub file: &'a str,
+    pub given: &'a str,
     /// The document: HIR spans index into it.
     pub source_text: &'a str,
 }
@@ -38,7 +38,7 @@ impl<'a> ComponentInput<'a> {
             style: c.style.as_ref().and_then(|s| s.sheet.as_ref().ok()),
             source_text,
             filename,
-            file: filename,
+            given: filename,
         }
     }
 

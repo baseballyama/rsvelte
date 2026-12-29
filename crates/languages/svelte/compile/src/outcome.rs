@@ -82,7 +82,7 @@ fn strings(
 
 /// The names of the options a component sets, separated by spaces.
 fn sets(component: ComponentSets) -> String {
-    match (component.css, component.runes) {
+    match (component.stylesheet, component.runes) {
         (false, false) => "",
         (true, false) => "css",
         (false, true) => "runes",

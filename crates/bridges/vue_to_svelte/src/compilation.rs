@@ -54,7 +54,7 @@ impl Translation {
                 style: None,
                 source_text,
                 filename,
-                file: filename,
+                given: filename,
             },
             // Vue's text is already condensed; Svelte's cleaning would condense it again.
             preserve_whitespace: true,
