@@ -28,6 +28,24 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
 }
 
 #[test]
+fn a_typescript_each_expression_ends_its_loose_operators_at_a_context_read_as_a_type() {
+    let positions = |start: u32, end: u32, located_end: u32| {
+        let at = |column: u32| format!(r#"{{"line":1,"column":{column}}}"#);
+        let (from, to) = (at(start), at(located_end));
+        format!(r#""start":{start},"end":{end},"loc":{{"start":{from},"end":{to}}}"#)
+    };
+    let typescript = |each: &str| syntax_tree(&format!("<script lang=\"ts\"></script>{each}"));
+    // The expression's `end` is set again, but neither its `loc` nor the node inside it.
+    let json = typescript("{#each a || b && c as e}{/each}");
+    assert!(json.contains(&positions(39, 50, 50)));
+    assert!(json.contains(&positions(34, 45, 50)));
+    // A default is no type, and parentheses keep the operator whole.
+    assert!(typescript("{#each a || b as { x = 1 }}{/each}").contains(&positions(34, 40, 40)));
+    assert!(typescript("{#each (a || b) as e}{/each}").contains(&positions(35, 41, 41)));
+    assert!(syntax_tree("{#each a || b as e}{/each}").contains(&positions(7, 13, 13)));
+}
+
+#[test]
 fn a_byte_order_mark_moves_no_position() {
     assert_eq!(syntax_tree("\u{feff}<p></p>"), syntax_tree("<p></p>"));
 }
@@ -246,7 +264,7 @@ fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
 
 /// From svelte 5.63.0's `parse`, which adds the type after acorn read the pattern.
 #[test]
-fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_loc_before_it() {
+fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_location_before_it() {
     let tree = |source: &str| -> serde_json::Value {
         serde_json::from_str(&syntax_tree(source)).expect("JSON")
     };
