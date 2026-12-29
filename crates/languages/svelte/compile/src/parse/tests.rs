@@ -28,6 +28,17 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
 }
 
 #[test]
+fn a_css_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none() {
+    let json = syntax_tree(r#"<style>p { font-family: "a" /* c */ serif; }</style>"#);
+    assert!(json.contains(r#""value":"\"a\"  serif""#));
+    assert!(json.contains(r#""value":" c ","start":28,"end":35,"position":4"#));
+    let json = syntax_tree(r#"<style>p { content: "/* no */"; background: url(/*x*/a) }</style>"#);
+    assert!(json.contains(r#""value":"\"/* no */\"""#));
+    assert!(json.contains(r#""value":"url(/*x*/a)""#));
+    assert!(json.contains(r#""comments":[]"#));
+}
+
+#[test]
 fn a_byte_order_mark_moves_no_position() {
     assert_eq!(syntax_tree("\u{feff}<p></p>"), syntax_tree("<p></p>"));
 }

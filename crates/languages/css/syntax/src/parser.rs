@@ -260,6 +260,17 @@ impl Parser<'_> {
         Ok(true)
     }
 
+    /// At the `(` of a `url(`, steps past its `)`: Svelte and `PostCSS` read no comment in it.
+    fn url_argument(&mut self) -> bool {
+        let at = self.position;
+        if !self.b[at.saturating_sub(3)..at].eq_ignore_ascii_case(b"url") {
+            return false;
+        }
+        let close = self.b[at..self.end].iter().position(|&c| c == b')');
+        self.position = close.map_or(self.end, |i| at + i + 1);
+        true
+    }
+
     fn skip_balanced_until(&mut self, stops: &[u8]) -> R<()> {
         let mut depth = 0usize;
         while let Some(c) = self.peek() {
@@ -285,6 +296,7 @@ impl Parser<'_> {
                     self.string()?;
                     continue;
                 }
+                b'(' if self.url_argument() => continue,
                 b'(' | b'[' => depth += 1,
                 b')' | b']' => depth = depth.saturating_sub(1),
                 _ => {}

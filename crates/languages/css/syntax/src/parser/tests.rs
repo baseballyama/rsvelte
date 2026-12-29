@@ -59,6 +59,14 @@ fn an_nth_selector_list_is_read_apart_from_the_matched_selectors() {
 }
 
 #[test]
+fn a_url_argument_holds_no_comment() {
+    let sheet =
+        whole("p { background: url(/*a*/x) /* b */; } @import URL(/*c*/y);").expect("parses");
+    let comments: Vec<_> = sheet.comments.iter().map(|c| c.start_offset).collect();
+    assert_eq!(comments, [28]);
+}
+
+#[test]
 fn a_simple_selector_stays_small() {
     assert_eq!(size_of::<Simple>(), 48);
 }

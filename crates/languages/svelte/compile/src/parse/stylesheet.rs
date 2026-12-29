@@ -1,5 +1,6 @@
 //! A `<style>` element's `StyleSheet`, as the official parser writes it.
 
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_stylesheet_syntax::syntax_tree::{
@@ -50,9 +51,8 @@ impl Printer<'_> {
                 self.out.key("type").kind("Atrule");
                 self.span(rule.span);
                 self.out.key("name").string(sheet.text(*name, self.source));
-                self.out
-                    .key("prelude")
-                    .string(&value(prelude.text(self.source)));
+                let prelude = self.value(sheet, *prelude);
+                self.out.key("prelude").string(&prelude);
                 self.out.key("block");
                 match block {
                     Some(block) => self.block(sheet, rule, *block),
@@ -118,10 +118,42 @@ impl Printer<'_> {
         self.out
             .key("property")
             .string(declaration.property.text(self.source));
-        self.out
-            .key("value")
-            .string(&value(declaration.value.text(self.source)));
+        // svelte's value starts after the whitespace after the colon, at a comment there too.
+        let value = declaration.value;
+        let comments = &sheet.comments;
+        let first = comments.partition_point(|c| c.start_offset < declaration.property.end_offset);
+        let start = comments
+            .get(first)
+            .filter(|comment| comment.end_offset <= value.start_offset)
+            .map_or(value.start_offset, |comment| comment.start_offset);
+        let value = self.value(sheet, Span::new(start, value.end_offset));
+        self.out.key("value").string(&value);
         self.out.end();
+    }
+
+    /// The text of `value` as svelte keeps it: without its comments, trimmed. Each comment in it
+    /// takes its place in that text, counted from the first character that is not whitespace.
+    fn value(&mut self, sheet: &StyleSheet, value: Span) -> String {
+        let comments = &sheet.comments;
+        let first = comments.partition_point(|c| c.start_offset < value.start_offset);
+        let mut text = String::with_capacity(value.len() as usize);
+        let mut places = Vec::new();
+        let mut at = value.start_offset;
+        for (index, comment) in comments.iter().enumerate().skip(first) {
+            if comment.end_offset > value.end_offset {
+                break;
+            }
+            text.push_str(Span::new(at, comment.start_offset).text(self.source));
+            places.push((index, text.encode_utf16().count() as u32));
+            at = comment.end_offset;
+        }
+        text.push_str(Span::new(at, value.end_offset).text(self.source));
+        let kept = text.trim_start_matches(is_ecmascript_whitespace);
+        let leading = text[..text.len() - kept.len()].encode_utf16().count() as u32;
+        for (index, place) in places {
+            self.css_comment_positions[index] = Some(place.saturating_sub(leading));
+        }
+        kept.trim_end_matches(is_ecmascript_whitespace).to_owned()
     }
 
     fn selector_list(&mut self, sheet: &StyleSheet, selectors: &[ComplexSelector]) {
@@ -303,14 +335,17 @@ impl Printer<'_> {
         self.tag_attributes(&style.attributes);
         self.out.key("children");
         match &style.sheet {
-            Ok(sheet) => self.rules(sheet, &sheet.rules),
+            Ok(sheet) => {
+                self.css_comment_positions = vec![None; sheet.comments.len()];
+                self.rules(sheet, &sheet.rules);
+            }
             Err(_) => {
                 self.out.array().end();
             }
         }
         self.out.key("comments").array();
         if let Ok(sheet) = &style.sheet {
-            for &comment in &sheet.comments {
+            for (index, &comment) in sheet.comments.iter().enumerate() {
                 self.out.object();
                 self.out.key("type").kind("CSSComment");
                 let text = comment.text(self.source);
@@ -318,6 +353,9 @@ impl Printer<'_> {
                 let inner = inner.strip_suffix("*/").unwrap_or(inner);
                 self.out.key("value").string(inner);
                 self.span(comment);
+                if let Some(position) = self.css_comment_positions[index] {
+                    self.out.key("position").number(position);
+                }
                 self.out.end();
             }
         }
@@ -388,18 +426,4 @@ impl Printer<'_> {
         self.out.end();
         self.out.end();
     }
-}
-
-/// A value as the official parser keeps it: trimmed, without its comments.
-fn value(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(at) = rest.find("/*") {
-        out.push_str(&rest[..at]);
-        rest = rest[at..]
-            .find("*/")
-            .map_or("", |end| &rest[at + end + 2..]);
-    }
-    out.push_str(rest);
-    out.trim().to_owned()
 }
