@@ -51,26 +51,27 @@ impl<'a> Parser<'a, '_> {
             self.builder.mark(),
         );
         self.read_strict_expression().or_else(|error| {
-            self.unread_expression(start, tokens, mark, open)
+            let failed = error.span.start_offset;
+            self.unread_expression(start, (tokens, mark, failed), open)
                 .ok_or(error)
         })
     }
 
     /// The loose parser's expression for one at `start` that does not parse: an identifier
     /// without a name, up to the bracket that closes `open`, as upstream's
-    /// `get_loose_identifier`. `tokens` and `mark` are what was read before it.
+    /// `get_loose_identifier`. `tokens` and `mark` are what was read before it, and acorn failed
+    /// at `failed`, keeping the comments it read before.
     pub(super) fn unread_expression(
         &mut self,
         start: usize,
-        tokens: usize,
-        mark: usize,
+        (tokens, mark, failed): (usize, usize, u32),
         open: u8,
     ) -> Option<Expression<'a>> {
         if !self.loose() {
             return None;
         }
         let end = find_matching_bracket(self.source_text, start, open)?;
-        self.builder.rewind(mark);
+        self.builder.rewind_refused(mark, start as u32, failed);
         self.component.tokens.truncate(tokens);
         self.position = end;
         // One token for the text no parser read.

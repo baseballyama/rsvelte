@@ -3,6 +3,7 @@
 
 mod acorn_errors;
 mod after_a_number;
+mod arrow_after_a_line_break;
 mod element_boundaries;
 mod invalid_character;
 mod javascript_tokens;

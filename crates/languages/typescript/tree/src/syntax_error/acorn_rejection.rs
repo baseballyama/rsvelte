@@ -172,8 +172,9 @@ fn acorn_accepts(
 
 /// Where acorn stops for `error`, in the part whose text is `text` and whose tokens are `tokens`,
 /// followed by the token after the part that ended it: at the keyword of a type assertion, which
-/// acorn does not read, or after a number it reads shorter, so that the expression before ends
-/// there. `None` for any other error, which oxc reports in its own words.
+/// acorn does not read, at an arrow after a line break, which it reads no head for, or after a
+/// number it reads shorter, so that the expression before ends there. `None` for any other error,
+/// which oxc reports in its own words.
 #[cold]
 pub(crate) fn acorn_stop(
     error: &OxcDiagnostic,
@@ -189,8 +190,9 @@ pub(crate) fn acorn_stop(
     match error.code.number.as_deref()? {
         // tsc labels a statement's lone name that a token follows; acorn stops at the token.
         "1434" | "1435" => read().find(|token| token.start() >= end).map(|t| t.start()),
-        // oxc labels a type assertion's keyword, which acorn does not read.
-        "8016" | "8037" => Some(start),
+        // oxc labels a type assertion's keyword, which acorn does not read, or an arrow after a
+        // line break, before which acorn ends the head.
+        "8016" | "8037" | "1200" => Some(start),
         _ => None,
     }
 }

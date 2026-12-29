@@ -54,6 +54,8 @@ pub struct TreeBuilder<'a> {
     assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     comments: Vec<Comment>,
+    /// The comments of the last expression that oxc read and the host's parser refuses.
+    refused_comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
     unchecked: Unchecked,
     unchecked_errors: Vec<SyntaxError>,
@@ -109,6 +111,7 @@ impl<'a> TreeBuilder<'a> {
             assembled_declarations: Vec::new(),
             type_parameters: IndexVector::new(),
             comments: Vec::new(),
+            refused_comments: Vec::new(),
             recorded: RecordedPart {
                 tokens: &[],
                 comments: &[],
@@ -239,7 +242,7 @@ impl<'a> TreeBuilder<'a> {
             .parse_expression_at(start)
             .map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
         let part = Part::Expression(&parsed.expression);
-        self.check(
+        let checked = self.check(
             &parsed.diagnostics,
             (text, start, 0),
             (
@@ -248,7 +251,12 @@ impl<'a> TreeBuilder<'a> {
                 &parsed.irregular_whitespaces,
             ),
             (part, source_type),
-        )?;
+        );
+        if checked.is_err() {
+            self.refused_comments.clear();
+            self.refused_comments.extend_from_slice(&parsed.comments);
+        }
+        checked?;
         // Upstream refuses a sequence as an attribute's value unless parentheses wrap it.
         if let Expression::SequenceExpression(sequence) = &parsed.expression {
             let pairs = (parsed.tokens.iter())
@@ -276,6 +284,15 @@ impl<'a> TreeBuilder<'a> {
     /// Forgets the comments of the parts read after `mark`, for a host that reads a part again.
     pub fn rewind(&mut self, mark: usize) {
         self.comments.truncate(mark);
+    }
+
+    /// Rewinds to `mark` an expression from `start` that the host's parser failed at `failed`,
+    /// keeping the comments it read before: those of the refused read in between.
+    pub fn rewind_refused(&mut self, mark: usize, start: u32, failed: u32) {
+        self.comments.truncate(mark);
+        let read = |comment: &&Comment| (start..failed).contains(&comment.span.start);
+        self.comments
+            .extend(self.refused_comments.iter().filter(read).cloned());
     }
 
     /// Parses the statement that starts at `start`, such as the declaration of a `{let a = 1}`
