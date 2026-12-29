@@ -290,26 +290,12 @@ impl<'a> Parser<'a, '_> {
         );
         let expression = match self.read_strict_expression() {
             Ok(e) => e,
-            // `{#each x as { y = z }}` reads `as { y = z }` as a type that does not parse, and
-            // JavaScript has no `as` at all; read only up to the last `as` the error reaches, as
-            // upstream does.
-            Err(e) => {
-                let keyword = self.each_keyword(position, mark, e.span.end_offset as usize);
-                let failed = e.span.start_offset;
-                let error = match keyword {
-                    Some(at) => match self.each_expression_before(position, tokens, mark, at) {
-                        Ok(expression) => return Ok(expression),
-                        Err(error) => error,
-                    },
-                    None => e,
-                };
-                if keyword.is_some() && self.loose() {
-                    // The comments the loose parser keeps are those of the read upstream does.
-                    self.position = position;
-                    self.builder.rewind(mark);
-                    drop(self.read_strict_expression());
+            Err(error) => {
+                if let Some(keyword) = self.each_keyword(position, mark, error.span.start_offset) {
+                    return self.each_expression_before(position, tokens, mark, keyword);
                 }
-                let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
+                let read = (tokens, mark, error.span.start_offset);
+                let unread = self.unread_expression(position, read, b'{');
                 return unread
                     .map(|unread| self.builder.keep_expression(unread))
                     .ok_or(error);

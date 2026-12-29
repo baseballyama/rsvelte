@@ -25,10 +25,10 @@ pub use recorded::{Part as RecordedPart, Recorded};
 /// No rule unchecked: the list a host starts with.
 const NOTHING: &[&str] = &[];
 
-use number::Reading;
-
 use crate::acorn_grammar::Stop;
-use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unchecked};
+use crate::syntax_error::{
+    AcornHead, SyntaxError, TypescriptEslintAt, Unchecked, outside_brackets,
+};
 use crate::{
     DeclarationIdentifier, ExpressionIdentifier, ParametersIdentifier, PatternIdentifier,
     ProgramIdentifier, Trees, TypeParametersIdentifier,
@@ -60,6 +60,9 @@ pub struct TreeBuilder<'a> {
     /// The comments of the last expression that oxc read and the host's parser refuses.
     refused_comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
+    /// The tokens of the last expression or statement that the host's parser refuses.
+    refused_tokens: &'a [Token],
+    refused_head: Option<AcornHead>,
     unchecked: Unchecked,
     unchecked_errors: Vec<SyntaxError>,
     as_acorn: Option<TypeScriptReader>,
@@ -120,6 +123,8 @@ impl<'a> TreeBuilder<'a> {
                 comments: &[],
                 shift: 0,
             },
+            refused_tokens: &[],
+            refused_head: None,
             unchecked: Unchecked::Rules(&NOTHING),
             unchecked_errors: Vec::new(),
             as_acorn: None,
@@ -243,9 +248,7 @@ impl<'a> TreeBuilder<'a> {
             .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(start)
-            .map_err(|error| {
-                self.fatal_part(error, text, (Reading::Expression(start), source_type))
-            })?;
+            .map_err(|error| self.fatal_part(error, text, (start, source_type)))?;
         let part = Part::Expression(&parsed.expression);
         let checked = self.check(
             &parsed.diagnostics,
@@ -257,11 +260,12 @@ impl<'a> TreeBuilder<'a> {
             ),
             (part, source_type),
         );
-        if checked.is_err() {
+        if let Err(error) = checked {
             self.refused_comments.clear();
             self.refused_comments.extend_from_slice(&parsed.comments);
+            self.refused_tokens = parsed.tokens.into_arena_slice();
+            return Err(error);
         }
-        checked?;
         // Upstream refuses a sequence as an attribute's value unless parentheses wrap it.
         if let Expression::SequenceExpression(sequence) = &parsed.expression {
             let pairs = (parsed.tokens.iter())
@@ -278,6 +282,19 @@ impl<'a> TreeBuilder<'a> {
             0,
         );
         Ok((parsed.expression, parsed.end))
+    }
+
+    /// The kinds of the tokens outside any bracket, and where they are, in the expression or
+    /// statement refused last.
+    pub fn refused_tokens(&self) -> impl Iterator<Item = (Kind, u32)> + Clone + use<'a> {
+        outside_brackets(self.refused_tokens).map(|(_, token)| (token.kind(), token.start()))
+    }
+
+    /// How acorn reads the expression or statement refused last, up to its stop, where that ends in
+    /// the head of an arrow it does not take, such as `(a: T)` before an arrow after a line break.
+    #[must_use]
+    pub const fn refused_head(&self) -> Option<AcornHead> {
+        self.refused_head
     }
 
     /// How many comments the parts read so far have, to [`Self::rewind`] to.
@@ -317,9 +334,7 @@ impl<'a> TreeBuilder<'a> {
             .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_statement_at(start)
-            .map_err(|error| {
-                self.fatal_part(error, text, (Reading::Statement(start), source_type))
-            })?;
+            .map_err(|error| self.fatal_part(error, text, (start, source_type)))?;
         let part = Part::Statement(&parsed.statement);
         let checked = self.check(
             &parsed.diagnostics,
@@ -331,11 +346,12 @@ impl<'a> TreeBuilder<'a> {
             ),
             (part, source_type),
         );
-        if checked.is_err() {
+        if let Err(error) = checked {
             self.refused_comments.clear();
             self.refused_comments.extend_from_slice(&parsed.comments);
+            self.refused_tokens = parsed.tokens.into_arena_slice();
+            return Err(error);
         }
-        checked?;
         self.comments.extend_from_slice(&parsed.comments);
         self.record(
             parsed.tokens.into_arena_slice(),
@@ -545,7 +561,6 @@ fn refused(message: &str, span: Span) -> SyntaxError {
     SyntaxError {
         diagnostic: Diagnostic::error("parse_error", message, span),
         acorn_stops_at: None,
-        acorn_head: None,
         typescript_code: None,
         redeclared_at: None,
         typescript_eslint_at: TypescriptEslintAt::Label,

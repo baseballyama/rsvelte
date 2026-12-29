@@ -1,68 +1,56 @@
 //! An arrow acorn does not take, whose head it reads as an expression that the part goes on from.
 
-use oxc_ast::ast::{Expression, Statement};
+use oxc_allocator::{Allocator, ArenaVec};
+use oxc_ast::ast::Expression;
 use oxc_parser::config::TokensParserConfig;
-use oxc_parser::{Kind, Parser, PartError, Token};
-use oxc_span::SourceType;
+use oxc_parser::{Kind, Parser, Token};
+use oxc_span::{SourceType, Span};
 
-use super::number::Reading;
-use super::{Part, TreeBuilder, parentheses};
+use super::{TreeBuilder, parentheses};
 use crate::scratch::with_scratch_arena;
-use crate::syntax_error::{AcornStop, ArrowHead, ReadHead, SyntaxError, arrow_head};
+use crate::syntax_error::{AcornHead, AcornShape, AcornStop, ArrowHead, outside_brackets};
 
 /// How many tokens that may start an arrow are tried, the last ones before oxc's error: the
 /// `async`, the `<` and the `(` of one head.
 const STARTS: usize = 3;
 
 impl<'a> TreeBuilder<'a> {
-    /// Reads the expression at `start` again, up to where acorn stops for `error`.
+    /// A node of the shape acorn reads the expression at `start` as, which `head` ends and oxc has
+    /// no tree for. No host keeps it: the template goes on from the refused arrow, and fails.
     #[cold]
-    pub fn read_expression_before_stop(
+    pub fn expression_before_arrow(
         &mut self,
         start: u32,
-        error: &SyntaxError,
+        head: AcornHead,
         source_type: SourceType,
-    ) -> Option<Expression<'a>> {
-        self.read_before_stop(error, |builder, stop| {
-            let read = builder.read_expression_before(start, stop, source_type);
-            read.ok().map(|(expression, _)| expression)
-        })
+    ) -> Expression<'a> {
+        let first = match head.shape {
+            AcornShape::Sequence(comma) => self.read_expression_before(start, comma, source_type),
+            _ => return self.stand_in(start, head),
+        };
+        let last = self.stand_in(start, head);
+        let Ok((first, _)) = first else {
+            return last;
+        };
+        let nodes = self.nodes();
+        let expressions = ArenaVec::from_array_in([first, last], &nodes);
+        Expression::new_sequence_expression(Span::new(start, head.end), expressions, &nodes)
     }
 
-    /// Reads the statement at `start` again, up to where acorn stops for `error`, and returns
-    /// where it ends.
-    #[cold]
-    pub fn read_statement_before_stop(
-        &mut self,
-        start: u32,
-        error: &SyntaxError,
-        source_type: SourceType,
-    ) -> Option<(Statement<'a>, u32)> {
-        self.read_before_stop(error, |builder, stop| {
-            let read = builder.read_statement_before(start, stop, source_type);
-            read.ok()
-        })
-    }
-
-    /// What `read` reads up to where acorn stops for `error`, with the head there as acorn reads
-    /// it. No host keeps such a part: it goes on from the stop, at the refused arrow.
-    fn read_before_stop<T>(
-        &mut self,
-        error: &SyntaxError,
-        read: impl Fn(&mut Self, u32) -> Option<T>,
-    ) -> Option<T> {
-        let stop = error.acorn_stops_at?;
-        let head = error.acorn_head.as_deref();
-        if !head.is_some_and(ReadHead::is_always)
-            && let Some(part) = read(self, stop)
-        {
-            return Some(part);
+    fn stand_in(&self, start: u32, head: AcornHead) -> Expression<'a> {
+        let nodes = self.nodes();
+        let span = match head.shape {
+            AcornShape::Parenthesized => Span::new(start + 1, head.end - 1),
+            _ => Span::new(start, head.end),
+        };
+        let value = Expression::new_null_literal(span, &nodes);
+        match head.shape {
+            AcornShape::Call => {
+                let arguments = ArenaVec::new_in(&nodes);
+                Expression::new_call_expression(span, value, None, arguments, false, &nodes)
+            }
+            _ => value,
         }
-        let source_text = self.source_text;
-        self.source_text = (self.allocator).alloc_str(&head?.written(source_text, stop));
-        let part = read(self, stop);
-        self.source_text = source_text;
-        part
     }
 }
 
@@ -73,187 +61,174 @@ impl<'a> TreeBuilder<'a> {
 pub(super) fn stop_before_arrow(
     text: &str,
     tokens: &[Token],
-    (reading, source_type): (Reading, SourceType),
-) -> Option<AcornStop> {
-    let outside = outside_brackets(tokens);
-    let broken = (outside.iter())
-        .map(|&index| &tokens[index])
-        .find(|token| token.kind() == Kind::Arrow && token.is_on_new_line());
-    let stop = (broken.and_then(|arrow| stop_in_part(text, arrow, (reading, source_type))))
-        .or_else(|| stop_in_head(text, (tokens, &outside), source_type))?;
-    // acorn stops there only where it reads what comes before.
-    let reads = |before: &str| with_part(before, (reading, source_type), |_, _| stop).ok();
-    let before = &text[..stop.at as usize];
-    let Some(head) = stop.head else {
-        return reads(before);
-    };
-    let as_written = if head.is_always() {
-        None
-    } else {
-        reads(before)
-    };
-    as_written.or_else(|| reads(&head.written(text, stop.at)))
-}
-
-/// The places in `tokens` of those outside any bracket.
-fn outside_brackets(tokens: &[Token]) -> Vec<usize> {
-    let mut depth = 0_u32;
-    (tokens.iter().enumerate())
-        .filter(|(_, token)| {
-            let around = depth;
-            match token.kind() {
-                Kind::LParen | Kind::LBrack | Kind::LCurly => depth += 1,
-                Kind::RParen | Kind::RBrack | Kind::RCurly => depth = depth.saturating_sub(1),
-                _ => {}
-            }
-            around == 0
-        })
-        .map(|(index, _)| index)
-        .collect()
-}
-
-/// `text` up to `arrow`, with a body: acorn reads none after an arrow it does not take.
-fn with_body(text: &str, arrow: Token) -> String {
-    [&text[..arrow.end() as usize], " 0"].concat()
-}
-
-/// The first arrow outside any bracket in a part oxc cannot read, and whether oxc stopped in its
-/// body, which a comma ends.
-type Unread = Option<(Token, bool)>;
-
-/// What `take` makes of the part of `text` that `reading` reads and of its tokens.
-fn with_part<T>(
-    text: &str,
-    (reading, source_type): (Reading, SourceType),
-    take: impl FnOnce(Part<'_, '_>, &[Token]) -> T,
-) -> Result<T, Unread> {
-    with_scratch_arena(|allocator| {
-        let parser = Parser::new(allocator, text, source_type)
-            .with_options(parentheses::options())
-            .with_config(TokensParserConfig);
-        let arrow = |error: PartError<'_>| {
-            let outside = outside_brackets(&error.tokens);
-            let mut read = outside.iter().map(|&index| error.tokens[index]);
-            let arrow = read.find(|token| token.kind() == Kind::Arrow)?;
-            Some((arrow, read.all(|token| token.kind() != Kind::Comma)))
-        };
-        match reading {
-            Reading::Expression(start) => {
-                let read = parser.parse_expression_at(start).map_err(arrow)?;
-                Ok(take(Part::Expression(&read.expression), &read.tokens))
-            }
-            Reading::Statement(start) => {
-                let read = parser.parse_statement_at(start).map_err(arrow)?;
-                Ok(take(Part::Statement(&read.statement), &read.tokens))
-            }
-            Reading::Program(_) => Err(None),
-        }
-    })
-}
-
-/// Where acorn stops before `arrow` in the part of `text`.
-fn stop_in_part(
-    text: &str,
-    arrow: &Token,
-    (reading, source_type): (Reading, SourceType),
-) -> Option<AcornStop> {
-    let text = with_body(text, *arrow);
-    let stop = with_part(&text, (reading, source_type), |part, tokens| {
-        let head = arrow_head(arrow.start(), |locator| part.walk(locator))?;
-        Some(head.stop(arrow.start(), tokens, true))
-    });
-    stop.ok().flatten()
-}
-
-/// Where acorn stops in an arrow of `text` whose head oxc stopped in, after an operator that
-/// takes no arrow or an `async` a line break ends, from the part's `tokens` and the places of those
-/// `outside` any bracket.
-fn stop_in_head(
-    text: &str,
-    (tokens, outside): (&[Token], &[usize]),
     source_type: SourceType,
 ) -> Option<AcornStop> {
-    let starts: Vec<usize> = (outside.iter().copied())
-        .filter(|&index| {
-            matches!(
-                tokens[index].kind(),
-                Kind::LParen | Kind::LAngle | Kind::Async
-            )
-        })
-        .collect();
+    // oxc read what comes before the token it stopped at.
+    let read = tokens.split_last()?.1;
+    let mut starts = [None; STARTS];
+    let mut broken = None;
+    for (index, token) in outside_brackets(read) {
+        match token.kind() {
+            Kind::LParen | Kind::LAngle | Kind::Async => {
+                starts.rotate_left(1);
+                starts[STARTS - 1] = Some(index);
+            }
+            Kind::Arrow if broken.is_none() && token.is_on_new_line() => broken = Some(index),
+            _ => {}
+        }
+    }
     let mut read_to = 0;
-    for &index in &starts[starts.len().saturating_sub(STARTS)..] {
-        let start = tokens[index].start();
+    for index in starts.into_iter().flatten() {
+        let (before, start) = (
+            index.checked_sub(1).map(|before| &tokens[before]),
+            tokens[index],
+        );
+        let place = Place::of(before, start);
+        // An arrow that may stand there is refused after a line break, or after type parameters.
+        let may_be_refused =
+            !matches!(place, Place::Expression) || broken.is_some() || start.kind() != Kind::LParen;
         // The parentheses of an arrow read already start none.
-        if start < read_to {
+        if start.start() < read_to || !may_be_refused {
             continue;
         }
-        let before = index.checked_sub(1).map(|before| tokens[before].kind());
-        let after_async = before == Some(Kind::Async) && tokens[index].is_on_new_line();
-        let place = if after_async {
-            Place::AfterAsync
-        } else if before.is_some_and(takes_operand) {
-            Place::Operand
-        } else {
-            Place::Expression
-        };
-        let read = |text: &str, body_fails: bool| {
-            let part = (Reading::Expression(start), source_type);
-            with_part(text, part, |part, tokens| {
-                read_arrow(part, tokens, (place, body_fails))
-            })
-        };
-        let arrow = read(text, false).or_else(|unread| {
-            let (arrow, body_fails) = unread.ok_or(None)?;
-            read(&with_body(text, arrow), body_fails)
+        let stop = with_scratch_arena(|allocator| {
+            let arrow = read_arrow(allocator, text, start, source_type)?;
+            let (label, tokens) = (arrow.label.start(), (tokens, arrow.tokens));
+            match place {
+                Place::AfterAsync(callee) => Some(Ok(arrow
+                    .head
+                    .after_async(callee)
+                    .stop(label, tokens, false))),
+                // Acorn fails at the rest element.
+                Place::Operand if arrow.head.is_only_parameters() => Some(Ok(None)),
+                Place::Operand => Some(Ok(arrow.head.stop(label, tokens, false))),
+                Place::Expression if arrow.fails => Some(Ok(arrow.head.stop(label, tokens, true))),
+                Place::Expression => Some(Err(arrow.end)),
+            }
         });
-        match arrow.ok().flatten() {
-            Some((_, Some(stop))) => return Some(stop),
-            Some((end, None)) => read_to = end,
+        match stop {
+            Some(Ok(stop)) => return stop,
+            Some(Err(end)) => read_to = end,
             None => {}
         }
     }
-    None
+    // A parameter without parentheses.
+    let broken = broken?;
+    let [.., before, parameter] = &tokens[..broken] else {
+        return (broken == 1).then(|| AcornStop {
+            at: tokens[broken].start(),
+            head: None,
+        });
+    };
+    (parameter.kind().is_identifier() && before.kind() != Kind::Async).then(|| AcornStop {
+        at: tokens[broken].start(),
+        head: None,
+    })
 }
 
-/// Where the arrow that is all of `part` ends, and where acorn stops in it if it does not take it:
-/// where no arrow may stand in its `place`, after a line break, or where its body fails after type
-/// parameters, which acorn-typescript then reads as something else.
-fn read_arrow(
-    part: Part<'_, '_>,
-    tokens: &[Token],
-    (place, body_fails): (Place, bool),
-) -> Option<(u32, Option<AcornStop>)> {
-    let Part::Expression(Expression::ArrowFunctionExpression(arrow)) = part else {
+/// An arrow oxc reads apart from what comes before it.
+struct Arrow<'a> {
+    head: ArrowHead,
+    tokens: &'a [Token],
+    label: Token,
+    end: u32,
+    /// Whether acorn fails in it where it may stand: after a line break, or after type parameters
+    /// before a body that does not parse, which acorn-typescript then reads as something else.
+    fails: bool,
+}
+
+/// The arrow that starts at `start`, also one with a body oxc cannot read.
+fn read_arrow<'a>(
+    allocator: &'a Allocator,
+    text: &'a str,
+    start: Token,
+    source_type: SourceType,
+) -> Option<Arrow<'a>> {
+    let parser = || {
+        Parser::new(allocator, text, source_type)
+            .with_options(parentheses::options())
+            .with_config(TokensParserConfig)
+    };
+    let tokens: &[Token] = match parser().parse_expression_at(start.start()) {
+        Ok(read) => {
+            let Expression::ArrowFunctionExpression(arrow) = &read.expression else {
+                return None;
+            };
+            let (label, head) = (read.tokens.iter())
+                .filter(|token| token.kind() == Kind::Arrow)
+                .find_map(|token| Some((*token, ArrowHead::before(arrow, token.start())?)))?;
+            return Some(Arrow {
+                head,
+                label,
+                end: arrow.span.end,
+                tokens: read.tokens.into_arena_slice(),
+                fails: label.is_on_new_line(),
+            });
+        }
+        Err(error) => error.tokens.into_arena_slice(),
+    };
+    let mut outside = outside_brackets(tokens);
+    let label = *outside.find(|(_, token)| token.kind() == Kind::Arrow)?.1;
+    // A comma ends the body, so oxc stopped after it.
+    let body_fails = outside.all(|(_, token)| token.kind() != Kind::Comma);
+    let fails = label.is_on_new_line();
+    let is_async = start.kind() == Kind::Async;
+    let first = tokens.get(usize::from(is_async))?;
+    let types = (first.kind() == Kind::LAngle)
+        .then(|| parser().parse_type_parameters_at(first.start()).ok())
+        .flatten();
+    let types = types.as_ref().and_then(|read| match &read.expression {
+        Expression::ArrowFunctionExpression(arrow) => arrow.type_parameters.as_deref(),
+        _ => None,
+    });
+    let after = |at: u32| tokens.iter().find(|token| token.start() >= at);
+    let opening = after(types.map_or_else(|| first.start(), |types| types.span.end))?;
+    if opening.kind() != Kind::LParen {
+        return None;
+    }
+    let read = parser().parse_parameters_at(opening.start()).ok()?;
+    let Expression::ArrowFunctionExpression(arrow) = &read.expression else {
         return None;
     };
-    let (label, head) = (tokens.iter())
-        .filter(|token| token.kind() == Kind::Arrow)
-        .find_map(|token| Some((token, ArrowHead::before(arrow, token.start())?)))?;
-    let fails = label.is_on_new_line() || (body_fails && arrow.type_parameters.is_some());
-    let label = label.start();
-    let stop = match place {
-        Place::AfterAsync => Some(head.after_async().stop(label, tokens, false)),
-        Place::Operand => Some(head.stop(label, tokens, false)),
-        Place::Expression => fails.then(|| head.stop(label, tokens, true)),
-    };
-    Some((arrow.span.end, stop))
+    let returned = after(arrow.params.span.end).filter(|token| token.kind() == Kind::Colon);
+    let returned = returned.map(Token::start);
+    let start = (start.start(), is_async);
+    Some(Arrow {
+        head: ArrowHead::new(start, types, &arrow.params, returned),
+        label,
+        end: label.end(),
+        tokens,
+        fails: fails || (body_fails && types.is_some()),
+    })
 }
 
 /// Where an arrow stands.
 #[derive(Clone, Copy)]
 enum Place {
-    /// After an `async` that a line break ends.
-    AfterAsync,
+    /// After the `async` here that a line break ends.
+    AfterAsync(u32),
     /// After an operator, where acorn takes no arrow.
     Operand,
     Expression,
 }
 
-/// Whether what follows `kind` is an operand, where acorn takes no arrow.
-const fn takes_operand(kind: Kind) -> bool {
-    kind.is_binary_operator()
-        || kind.is_logical_operator()
-        || kind.is_unary_operator()
-        || matches!(kind, Kind::Await)
+impl Place {
+    /// The place of the arrow whose first token is `first`, `before` which is another.
+    fn of(before: Option<&Token>, first: Token) -> Self {
+        let Some(before) = before else {
+            return Self::Expression;
+        };
+        let kind = before.kind();
+        if kind == Kind::Async && first.is_on_new_line() {
+            Self::AfterAsync(before.start())
+        } else if kind.is_binary_operator()
+            || kind.is_logical_operator()
+            || kind.is_unary_operator()
+            || kind == Kind::Await
+        {
+            Self::Operand
+        } else {
+            Self::Expression
+        }
+    }
 }

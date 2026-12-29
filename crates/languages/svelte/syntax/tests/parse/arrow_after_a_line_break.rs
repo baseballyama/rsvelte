@@ -173,6 +173,17 @@ fn a_typed_head_acorn_takes_no_arrow_after_is_an_expression() {
         ),
         ("{@render async\n<T>(a) => a}", "expected_token", 22),
         ("{async <T, U>(a) => +}", "expected_token", 17),
+        // They end before a constraint.
+        ("{async <T extends U>(a) => +}", "expected_token", 10),
+        ("{x + async <T extends U>(a) => a}", "expected_token", 14),
+        (
+            "{async\n<T extends U = V>(a: T) => a}",
+            "expected_token",
+            10,
+        ),
+        // An `as` whose type does not parse, though a comma follows it.
+        ("{#each x as T>, b}y{/each}", "expected_token", 13),
+        ("{#each x as U + as (T, b}y{/each}", "expected_token", 14),
         // An arrow without a body.
         ("{(a: T)\n=>}", "expected_token", 8),
         ("{const a = (b)\n=>}", "expected_token", 15),
@@ -209,6 +220,12 @@ fn acorn_fails_in_a_head_that_is_no_expression() {
         "{<T>(a: T) => b, +}",
         "{(a: T) => +}",
         "{const f = x, (a)\n=> a}",
+        "{const f = x, async <T>(a)\n=> a}",
+        "{async\n<T>(...r: T[]) => a}",
+        "{const f = async\n<T extends U = V>(a: T): Promise<T> => a}",
+        "{const f = async <T, U>(a)\n=>}",
+        "{f(<T,>(a)\n=> a)}",
+        "{f(<T, U extends T>(a: T): U\n=> a)}",
         "{const f = async\n(a: T) => a}",
     ] {
         let source = format!("<script lang=\"ts\"></script>{source}");
@@ -240,6 +257,10 @@ fn an_each_block_goes_on_from_no_as_where_the_error_is_not_in_its_type() {
         "x as T, b +",
         "x as T, (",
         "a || (b\nas X) as e",
+        "x as T, a > b +",
+        "x as T ? a : +",
+        "a || x as T || (b\nas X)",
+        "x as T, f(a, b) +",
     ] {
         let source = format!("<script lang=\"ts\"></script>{{#each {head}}}y{{/each}}");
         let error = parse(&source).expect_err("modern fails");

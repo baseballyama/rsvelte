@@ -67,9 +67,6 @@ impl<'a> TreeBuilder<'a> {
             let errors = diagnostics.iter().skip(first).cloned();
             let mut error = syntax_error(errors, text, &[], fallback, shift);
             error.acorn_stops_at = acorn.map(|acorn| acorn.at + shift);
-            error.acorn_head = acorn
-                .and_then(|acorn| acorn.head)
-                .map(|head| Box::new(head.shifted(shift)));
             let reading = match part {
                 Part::Program(_) => Reading::Program(fallback),
                 Part::Expression(_) => Reading::Expression(fallback),
@@ -81,10 +78,12 @@ impl<'a> TreeBuilder<'a> {
                 typescript_eslint_at(&diagnostics[first], (text, tokens), Some(visit), shift);
             // acorn throws where it stops first, before an error oxc reports later or at the same
             // place.
-            return Err(match stop {
-                Some(stop) if stop.at <= error.reported_at() => rejection(stop),
-                _ => error,
-            });
+            if let Some(stop) = stop.filter(|stop| stop.at <= error.reported_at()) {
+                self.refused_head = None;
+                return Err(rejection(stop));
+            }
+            self.refused_head = acorn.and_then(|acorn| acorn.head).filter(|_| shift == 0);
+            return Err(error);
         }
         if self.acorn_rejection.is_none() {
             self.acorn_rejection = stop;
@@ -104,20 +103,18 @@ impl<'a> TreeBuilder<'a> {
     /// stops before an arrow it does not take.
     #[cold]
     pub(super) fn fatal_part(
-        &self,
-        error: PartError<'_>,
+        &mut self,
+        error: PartError<'a>,
         text: &str,
-        (reading, source_type): (Reading, SourceType),
+        (start, source_type): (u32, SourceType),
     ) -> SyntaxError {
-        let (Reading::Expression(start) | Reading::Statement(start) | Reading::Program(start)) =
-            reading;
         let stop = (self.as_acorn.is_some())
-            .then(|| stop_before_arrow(text, &error.tokens, (reading, source_type)))
+            .then(|| stop_before_arrow(text, &error.tokens, source_type))
             .flatten();
         let mut error = self.fatal(error, (text, start, 0), source_type);
         if let Some(stop) = stop {
             error.acorn_stops_at = Some(stop.at);
-            error.acorn_head = stop.head.map(Box::new);
+            self.refused_head = stop.head;
         }
         error
     }
@@ -127,16 +124,18 @@ impl<'a> TreeBuilder<'a> {
     #[cold]
     pub(super) fn fatal(
         &mut self,
-        error: PartError<'_>,
+        error: PartError<'a>,
         (text, fallback, shift): (&str, u32, u32),
         source_type: SourceType,
     ) -> SyntaxError {
         // A host that keeps the comments read before the failure takes them from here.
         self.refused_comments.clear();
         self.refused_comments.extend_from_slice(&error.comments);
+        self.refused_head = None;
+        self.refused_tokens = error.tokens.into_arena_slice();
         let stop = (self.as_acorn.is_some())
             .then(|| {
-                let read = read_before_stopping(text, &error.tokens, &error.diagnostics);
+                let read = read_before_stopping(text, self.refused_tokens, &error.diagnostics);
                 let typescript = self.typescript_reader(source_type);
                 lexed(
                     text,
@@ -146,7 +145,13 @@ impl<'a> TreeBuilder<'a> {
                 )
             })
             .flatten();
-        let syntax_error = syntax_error(error.diagnostics, text, &error.tokens, fallback, shift);
+        let syntax_error = syntax_error(
+            error.diagnostics,
+            text,
+            self.refused_tokens,
+            fallback,
+            shift,
+        );
         match stop {
             Some(stop) if stop.at <= syntax_error.reported_at() => rejection(stop),
             _ => syntax_error,

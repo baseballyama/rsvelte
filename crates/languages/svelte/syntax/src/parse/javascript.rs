@@ -101,14 +101,30 @@ impl<'a> Parser<'a, '_> {
                         return Err(self.template_failure(error));
                     };
                     // Acorn's expression ends where it stops, and the template goes on from there.
-                    let truncated = (self.builder).read_expression_before_stop(
-                        start_offset,
-                        &error,
-                        source_type,
-                    );
-                    // Inside brackets the operand alone does not parse, and acorn fails at the
-                    // stop.
-                    (truncated.ok_or_else(|| unexpected_token(stop))?, stop)
+                    let head = self.builder.refused_head();
+                    let truncated = (!head.is_some_and(|head| head.always)).then(|| {
+                        (self.builder).read_expression_before(start_offset, stop, source_type)
+                    });
+                    match (truncated, head) {
+                        (Some(Ok((expression, _))), _) => (expression, stop),
+                        // The template rejects what follows a head only acorn reads.
+                        (_, Some(head)) => {
+                            let expression = self.builder.expression_before_arrow(
+                                start_offset,
+                                head,
+                                source_type,
+                            );
+                            self.position = stop as usize;
+                            self.token(
+                                TokenType::JavaScript(oxc_parser::Kind::Undetermined),
+                                start_offset as usize,
+                            );
+                            return Ok(expression);
+                        }
+                        // Inside brackets the operand alone does not parse, and acorn fails at
+                        // the stop.
+                        _ => return Err(unexpected_token(stop)),
+                    }
                 }
             };
         self.javascript_region(start_offset, next);

@@ -208,14 +208,14 @@ pub(crate) fn acorn_stop(
         "8016" | "8037" => stop(start),
         "1200" => visit.map_or_else(
             || stop(start),
-            |visit| arrow_head(start, visit).map(|head| head.stop(start, tokens, false)),
+            |visit| arrow_head(start, visit)?.stop(start, (tokens, tokens), false),
         ),
         _ => None,
     }
 }
 
 /// The head of the arrow whose `=>` is at `label`, in the tree `visit` walks.
-pub(crate) fn arrow_head(label: u32, visit: impl FnOnce(&mut Locator)) -> Option<ArrowHead> {
+fn arrow_head(label: u32, visit: impl FnOnce(&mut Locator)) -> Option<ArrowHead> {
     let mut locator = Locator::new(label, label, Find::ArrowHead);
     visit(&mut locator);
     locator.arrow
