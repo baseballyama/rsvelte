@@ -132,3 +132,10 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
 }
+
+#[test]
+fn a_textarea_decodes_its_text_as_an_attribute_value() {
+    let json = syntax_tree("<textarea>&notit</textarea><p>&notit</p>");
+    assert!(json.contains(r#""raw":"&notit","data":"&notit""#));
+    assert!(json.contains(r#""raw":"&notit","data":"¬it""#));
+}
