@@ -105,6 +105,10 @@ them in `ignorePatterns` to leave them as they are. Also like oxfmt, `format` re
 a configuration that sets `experimentalTernaries`, which oxc does not print yet. `rsvelte.config`
 does not configure `format`.
 
+Where [Vite+](https://viteplus.dev) runs them with `VP_VERSION`, `lint` and `format` read only the
+`lint` and `fmt` fields of `vite.config.*`, as oxlint and oxfmt do. They load it with the project's
+own `vite-plus`.
+
 With `sortTailwindcss`, `format` sorts Tailwind CSS classes as oxfmt does, with the
 [`prettier-plugin-tailwindcss`](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) of
 the file's project, run by `node`. In a Svelte file, it sorts the classes of `class` and of the

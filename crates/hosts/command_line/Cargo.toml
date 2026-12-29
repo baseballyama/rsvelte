@@ -30,7 +30,7 @@ oxc_linter.workspace = true
 oxc_parser.workspace = true
 oxc_resolver.workspace = true
 oxc_span.workspace = true
-oxlint = { workspace = true, features = ["lsp"] }
+oxlint = { workspace = true, features = ["host_config_loader", "lsp"] }
 rsvelte_configuration_loading.workspace = true
 rsvelte_oxc_extension.workspace = true
 rsvelte_plugin_interface.workspace = true
@@ -64,7 +64,7 @@ rayon.workspace = true
 libc.workspace = true
 fast-glob.workspace = true
 ignore.workspace = true
-oxfmt.workspace = true
+oxfmt = { workspace = true, features = ["host_config_loader"] }
 oxc_language_server.workspace = true
 tower-lsp-server.workspace = true
 tower.workspace = true

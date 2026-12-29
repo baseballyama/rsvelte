@@ -11624,6 +11624,18 @@
 ["svelte/rsvelte-format-boundary/shapes/generic-arrow/ts.svelte".skip]
 "svelte.format" = "oxc formatter: apps/oxfmt/DIVERGENCES.md#ts-in-vue-generic-trailing-comma"
 
+["svelte/rsvelte-format-boundary/shapes/rest-initializer/ts.svelte".skip]
+"svelte.format" = "upstream bug: Prettier 3.10.3 deletes the initializer of a rest parameter"
+
+["svelte/rsvelte-format-boundary/shapes/rest-not-last-parameter/ts.svelte".skip]
+"svelte.format" = "oxc parser: it stops at a parameter after a rest parameter, which typescript-estree reads, so the script stays as written (#5757)"
+
+["svelte/rsvelte-format-boundary/shapes/rest-not-last-pattern/ts.svelte".skip]
+"svelte.format" = "oxc parser: it stops at an element after a rest element, which typescript-estree reads, so the script stays as written (#5757)"
+
+["svelte/rsvelte-format-boundary/shapes/spread-import/ts.svelte".skip]
+"svelte.format" = "oxc parser: it stops at a spread argument of `import()`, which typescript-estree reads, so the script stays as written (#5757)"
+
 ["svelte/svelte/packages/svelte/tests/runtime-legacy/samples/attribute-static-quotemarks/main.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 prints an attribute value's text as written inside double quotes, so a `\"` written inside single quotes ends the value and the output does not compile"
 

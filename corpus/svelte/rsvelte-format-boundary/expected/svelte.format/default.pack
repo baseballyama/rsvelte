@@ -15522,6 +15522,240 @@ https://svelte.dev/e/js_parse_error
 
 <p>{loose}</p>
 
+=== 93 shapes/rest-initializer/head.svelte	svelte
+<svelte:head>
+  <script>
+function f(...a = 1) {}
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 82 shapes/rest-initializer/if.svelte	svelte
+{#if loose}
+  <script>
+function f(...a = 1) {}
+let   loose =  1
+  </script>
+{/if}
+
+=== 83 shapes/rest-initializer/module.svelte	svelte
+<script module>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 76 shapes/rest-initializer/script.svelte	svelte
+<script>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 171 shapes/rest-initializer/template-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a = 1) {}
+  7 | })()}</p>
+
+=== 171 shapes/rest-initializer/template.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a = 1) {}
+  7 | })()}</p>
+
+=== 92 shapes/rest-not-last-parameter/head.svelte	svelte
+<svelte:head>
+  <script>
+function f(...a, b) {}
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 81 shapes/rest-not-last-parameter/if.svelte	svelte
+{#if loose}
+  <script>
+function f(...a, b) {}
+let   loose =  1
+  </script>
+{/if}
+
+=== 82 shapes/rest-not-last-parameter/module.svelte	svelte
+<script module>
+function f(...a, b) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 75 shapes/rest-not-last-parameter/script.svelte	svelte
+<script>
+function f(...a, b) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 199 shapes/rest-not-last-parameter/template-ts.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a, b) {}
+  7 | })()}</p>
+
+=== 199 shapes/rest-not-last-parameter/template.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a, b) {}
+  7 | })()}</p>
+
+=== 88 shapes/rest-not-last-pattern/head.svelte	svelte
+<svelte:head>
+  <script>
+let [...a, b] = c;
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 77 shapes/rest-not-last-pattern/if.svelte	svelte
+{#if loose}
+  <script>
+let [...a, b] = c;
+let   loose =  1
+  </script>
+{/if}
+
+=== 78 shapes/rest-not-last-pattern/module.svelte	svelte
+<script module>
+let [...a, b] = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 71 shapes/rest-not-last-pattern/script.svelte	svelte
+<script>
+let [...a, b] = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 195 shapes/rest-not-last-pattern/template-ts.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | let [...a, b] = c;
+  7 | })()}</p>
+
+=== 195 shapes/rest-not-last-pattern/template.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | let [...a, b] = c;
+  7 | })()}</p>
+
+=== 137 shapes/rest-trailing-comma/head.svelte	svelte
+<svelte:head>
+  <script>
+    function f(...a) {}
+    let [...b] = c;
+    let { ...d } = c;
+    let loose = 1;
+  </script>
+</svelte:head>
+
+=== 126 shapes/rest-trailing-comma/if.svelte	svelte
+{#if loose}
+  <script>
+    function f(...a) {}
+    let [...b] = c;
+    let { ...d } = c;
+    let loose = 1;
+  </script>
+{/if}
+
+=== 119 shapes/rest-trailing-comma/module.svelte	svelte
+<script module>
+  function f(...a) {}
+  let [...b] = c;
+  let { ...d } = c;
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 112 shapes/rest-trailing-comma/script.svelte	svelte
+<script>
+  function f(...a) {}
+  let [...b] = c;
+  let { ...d } = c;
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 204 shapes/rest-trailing-comma/template-ts.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a,) {}
+  7 | let [...b,] = c;
+
+=== 204 shapes/rest-trailing-comma/template.svelte	error.txt
+Comma is not permitted after the rest element
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | function f(...a,) {}
+  7 | let [...b,] = c;
+
+=== 122 shapes/rest-trailing-comma/ts.svelte	svelte
+<script lang="ts">
+  function f(...a) {}
+  let [...b] = c;
+  let { ...d } = c;
+  let loose = 1;
+</script>
+
+<p>{loose}</p>
+
 === 83 shapes/return-top-level/head.svelte	svelte
 <svelte:head>
   <script>
@@ -15645,6 +15879,60 @@ https://svelte.dev/e/js_parse_error
 </script>
 
 <p>{loose}</p>
+
+=== 83 shapes/spread-import/head.svelte	svelte
+<svelte:head>
+  <script>
+import(...a);
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 72 shapes/spread-import/if.svelte	svelte
+{#if loose}
+  <script>
+import(...a);
+let   loose =  1
+  </script>
+{/if}
+
+=== 73 shapes/spread-import/module.svelte	svelte
+<script module>
+import(...a);
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 66 shapes/spread-import/script.svelte	svelte
+<script>
+import(...a);
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 161 shapes/spread-import/template-ts.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | import(...a);
+  7 | })()}</p>
+
+=== 161 shapes/spread-import/template.svelte	error.txt
+Unexpected token
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | import(...a);
+  7 | })()}</p>
 
 === 95 shapes/super-in-function/head.svelte	svelte
 <svelte:head>
@@ -15830,6 +16118,68 @@ https://svelte.dev/e/js_parse_error
 <script lang="ts">
   let t = <string>u;
   let loose = 1;
+</script>
+
+<p>{loose}</p>
+
+=== 77 shapes/unparsed/head.svelte	svelte
+<svelte:head>
+  <script>
+let = ;
+let   loose =  1
+  </script>
+</svelte:head>
+
+=== 66 shapes/unparsed/if.svelte	svelte
+{#if loose}
+  <script>
+let = ;
+let   loose =  1
+  </script>
+{/if}
+
+=== 67 shapes/unparsed/module.svelte	svelte
+<script module>
+let = ;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 60 shapes/unparsed/script.svelte	svelte
+<script>
+let = ;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 168 shapes/unparsed/template-ts.svelte	error.txt
+The keyword 'let' is reserved
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | let = ;
+  7 | })()}</p>
+
+=== 168 shapes/unparsed/template.svelte	error.txt
+The keyword 'let' is reserved
+https://svelte.dev/e/js_parse_error
+  2 | let   loose =  1
+  3 | </script>
+> 4 |
+    | ^
+  5 | <p>{(() => {
+  6 | let = ;
+  7 | })()}</p>
+
+=== 70 shapes/unparsed/ts.svelte	svelte
+<script lang="ts">
+let = ;
+let   loose =  1
 </script>
 
 <p>{loose}</p>
