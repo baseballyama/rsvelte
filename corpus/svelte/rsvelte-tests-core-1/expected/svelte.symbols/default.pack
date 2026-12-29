@@ -4509,6 +4509,8 @@
 [{"name":"p#a.a.a1.a-1.-a.1a","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":47}}},{"name":"style","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":8}}}]
 === 235 css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/df3bbc6236a45f38.svelte	symbols.json
 [{"name":"p#a.a.a1.a-1.-a.1a","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":47}}},{"name":"style","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":8}}}]
+=== 235 css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/fd7f6d7589220824.svelte	symbols.json
+[{"name":"p#a.a.a1.a-1.-a.1a","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":47}}},{"name":"style","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":8}}}]
 === 235 css_identifier_required/a_name_that_merely_contains_or_starts_near_a_digit_is_fine/11e2201304f6baee.svelte	symbols.json
 [{"name":"p#a.a.a1.a-1.-a.1a","containerName":"","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":47}}},{"name":"style","containerName":"","range":{"start":{"line":1,"character":0},"end":{"line":3,"character":8}}}]
 === 235 css_identifier_required/a_name_that_merely_contains_or_starts_near_a_digit_is_fine/15b16d432b2e4389.svelte	symbols.json
