@@ -134,6 +134,11 @@ const $$state_proxy = (value) => {
 const $$v_n0 = $$v_template("<slot>");
 const $$v_n2 = $$v_template("<b>");
 const $$v_n4 = $$v_template(" ");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 const $$v_n7 = $$v_template("<span> </span>");
 const $$v_n10 = $$v_template("<slot>");
 const $$v_n12 = $$v_template("<i>");
@@ -147,7 +152,7 @@ const $$component = $$v_defineVaporComponent({
 		const count = $$ref(0);
 		$$custom_element_bind({});
 		const $$native_slots = Array.from($$custom_element_host().childNodes, ($$slot_node) => $$slot_node.slot || "default");
-		const $$v_n6 = $$v_createIf(() => $$native_slots.includes("named"), () => {
+		const $$v_n6 = $$if_else(() => $$native_slots.includes("named"), () => {
 			const $$v_n1 = $$v_n0();
 			$$v_setAttr($$v_n1, "name", "named");
 			return $$v_n1;
@@ -162,7 +167,7 @@ const $$component = $$v_defineVaporComponent({
 		});
 		const $$v_n8 = $$v_n7();
 		const $$v_n9 = $$v_n8.firstChild;
-		const $$v_n16 = $$v_createIf(() => $$native_slots.includes("default"), () => {
+		const $$v_n16 = $$if_else(() => $$native_slots.includes("default"), () => {
 			const $$v_n11 = $$v_n10();
 			return $$v_n11;
 		}, () => {
@@ -269,7 +274,8 @@ const $$custom_element = (component, options) => {
 						style.textContent = options.styles;
 						this.$$container.prepend(style);
 					}
-					return $$v_createComponent(component, { $: [() => this.$$props] });
+					const dynamicProps = 8;
+					return $$v_createComponent(component, () => this.$$props, null, dynamicProps);
 				}
 			});
 			this.$$app = $$v_createVaporApp(root);

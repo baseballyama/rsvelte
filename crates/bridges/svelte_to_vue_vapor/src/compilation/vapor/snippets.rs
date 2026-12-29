@@ -101,7 +101,7 @@ impl<'o> Emitter<'_, 'o> {
             .into_iter()
             .reduce(|test, condition| b.logical(test, LogicalOperator::And, condition))
         {
-            fragment = self.call("createIf", [self.arrow(test), self.arrow(fragment)]);
+            fragment = self.if_fragment(test, self.arrow(fragment), None);
         }
         b.id(self.declare(fragment, body))
     }

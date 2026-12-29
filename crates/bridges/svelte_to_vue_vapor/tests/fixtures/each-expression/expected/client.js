@@ -139,6 +139,11 @@ const $$v_n9 = $$v_template("<p>");
 const $$v_n11 = $$v_template(" ");
 const $$v_n14 = $$v_template("<p>");
 const $$v_n16 = $$v_template("<span>empty</span>");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 const $$v_n21 = $$v_template("<span> </span>");
 const $$v_n25 = $$v_template("<i>");
 const $$v_n27 = $$v_template("<span>repeat</span>");
@@ -158,7 +163,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n7 = $$v_n6.firstChild;
 		const $$v_n8 = $$v_computed(() => items());
 		const $$v_n20 = $$v_createFor(() => [$$each($$v_n8.value)], ($$each_collection_200) => {
-			const $$v_n19 = $$v_createIf(() => $$each_collection_200.value.length, () => {
+			const $$v_n19 = $$if_else(() => $$each_collection_200.value.length, () => {
 				const $$v_n13 = $$v_createFor(() => $$each_collection_200.value, (item) => {
 					const $$v_n10 = $$v_n9();
 					const $$v_n12 = $$v_n11();

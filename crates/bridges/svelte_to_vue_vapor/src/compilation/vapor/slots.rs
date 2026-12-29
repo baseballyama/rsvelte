@@ -62,7 +62,7 @@ impl<'o> Emitter<'_, 'o> {
         let mut content = Body::default();
         let nodes = self.list(self.tree.children(element.children), &mut content);
         let fallback = self.render_block(content, b.array(nodes), b.parameters([]));
-        let fragment = self.call("createIf", [self.arrow(test), present, fallback]);
+        let fragment = self.if_fragment(test, present, Some(fallback));
         b.id(self.declare(fragment, body))
     }
 

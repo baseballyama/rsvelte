@@ -423,7 +423,8 @@ const $$custom_element = (component, options) => {
 						style.textContent = options.styles;
 						this.$$container.prepend(style);
 					}
-					return $$v_createComponent(component, { $: [() => this.$$props] });
+					const dynamicProps = 8;
+					return $$v_createComponent(component, () => this.$$props, null, dynamicProps);
 				}
 			});
 			this.$$app = $$v_createVaporApp(root);

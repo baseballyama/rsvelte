@@ -175,14 +175,17 @@ const $$boundary_component = $$v_defineVaporComponent({
 			inheritAttrs: false,
 			setup: () => props.children?.() ?? []
 		});
-		return $$v_createIf(() => failure.value !== null, () => {
+		const chain = 2;
+		const fallback = () => {
 			const { error, reset, failed } = failure.value;
 			return failed?.($$v_shallowRef(error), $$v_shallowRef(reset)) ?? [];
-		}, () => {
+		};
+		const children = () => {
 			boundary.initial.value = true;
 			const block = $$v_createComponent(content);
-			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0, () => props.pending?.() ?? [], () => block);
-		});
+			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0 ? 0 : 1, (index) => index === 0 ? props.pending?.() ?? [] : block, chain);
+		};
+		return $$v_createIf(() => failure.value !== null ? 0 : 1, (index) => index === 0 ? fallback() : children(), chain);
 	}
 });
 const $$async_cell = (getter, initialize = false) => {
@@ -594,10 +597,10 @@ export default $$v_defineVaporComponent({
 				$$v_n46
 			];
 		}
-		const $$v_n49 = $$v_createDynamicComponent(() => $$boundary_component, { $: [() => $$component_props({
+		const $$v_n49 = $$v_createDynamicComponent(() => $$boundary_component, () => $$component_props({
 			"pending": $$snippet_5,
 			children: $$children_13
-		})] });
+		}), null, 8);
 		return [
 			$$v_n1,
 			$$v_n7,

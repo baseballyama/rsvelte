@@ -6,6 +6,9 @@ use rsvelte_vue_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKin
 use super::{Body, Emitter};
 use crate::compilation::markers;
 
+/// Vue's `VaporComponentFlags.DYNAMIC_PROPS`: the set of keys can change.
+const DYNAMIC_PROPS: f64 = 8.0;
+
 impl<'a, 'o> Emitter<'a, 'o> {
     fn component_value(
         &self,
@@ -41,10 +44,14 @@ impl<'a, 'o> Emitter<'a, 'o> {
             component = b.conditional(self.copy_output(&props), component, b.null());
         }
         let props = b.call(b.id("$$component_props"), [props]);
-        let sources = b.array([self.arrow(props)]);
         let value = self.call(
             "createDynamicComponent",
-            [self.arrow(component), b.object([b.init("$", sources)])],
+            [
+                self.arrow(component),
+                self.arrow(props),
+                b.null(),
+                b.number(DYNAMIC_PROPS),
+            ],
         );
         let fragment = self.declare(value, body);
         if let Some(setter) = self.bound(identifier, Some(markers::REF_KEY)) {

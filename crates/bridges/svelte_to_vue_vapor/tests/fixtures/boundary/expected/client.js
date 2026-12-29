@@ -175,14 +175,17 @@ const $$boundary_component = $$v_defineVaporComponent({
 			inheritAttrs: false,
 			setup: () => props.children?.() ?? []
 		});
-		return $$v_createIf(() => failure.value !== null, () => {
+		const chain = 2;
+		const fallback = () => {
 			const { error, reset, failed } = failure.value;
 			return failed?.($$v_shallowRef(error), $$v_shallowRef(reset)) ?? [];
-		}, () => {
+		};
+		const children = () => {
 			boundary.initial.value = true;
 			const block = $$v_createComponent(content);
-			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0, () => props.pending?.() ?? [], () => block);
-		});
+			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0 ? 0 : 1, (index) => index === 0 ? props.pending?.() ?? [] : block, chain);
+		};
+		return $$v_createIf(() => failure.value !== null ? 0 : 1, (index) => index === 0 ? fallback() : children(), chain);
 	}
 });
 const $$state_marker = Symbol();
@@ -477,11 +480,11 @@ export default $$v_defineVaporComponent({
 			});
 			return [$$v_n29];
 		}
-		const $$v_n33 = $$v_createDynamicComponent(() => $$boundary_component, { $: [() => $$component_props({
+		const $$v_n33 = $$v_createDynamicComponent(() => $$boundary_component, () => $$component_props({
 			"onerror": (error) => reports.value.push(error.message),
 			"failed": $$snippet_4,
 			children: $$children_7
-		})] });
+		}), null, 8);
 		$$v_renderEffect(() => {
 			$$v_n12.value;
 			$$v_setText($$v_n11, `${$$v_n12.value ?? ""}`);
