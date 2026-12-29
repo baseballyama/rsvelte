@@ -89,6 +89,12 @@ fn parse_has_stack_for_deep_markup() {
 }
 
 #[test]
+fn an_accessor_property_with_a_definite_assignment_assertion_parses() {
+    let json = syntax_tree("<script lang=\"ts\">class C { static accessor z!: number; }</script>");
+    assert!(json.contains("\"definite\":true"), "{json}");
+}
+
+#[test]
 fn an_abstract_or_accessor_member_is_a_plain_member_with_its_modifier() {
     let source = "<script lang=\"ts\">abstract class A { abstract m(): void; abstract p: number; \
                   accessor q = 1; abstract accessor r: string; }</script>";
