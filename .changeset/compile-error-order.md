@@ -2,4 +2,5 @@
 '@rsvelte/cli': patch
 ---
 
-`rsvelte compile` reports the errors of a start tag in the order its attributes are written, reports `unexpected_eof` where code ends with the file, and reports a `for await` that needs `experimental.async`, as Svelte does.
+`rsvelte compile` checks the attributes of a start tag in their order, as Svelte does, so it reports the same error first.
+Code that ends with the file is `unexpected_eof`, and a `for await` needs `experimental.async`.
