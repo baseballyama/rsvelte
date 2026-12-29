@@ -204,6 +204,13 @@ fn a_name_of_another_scope_or_of_a_type_is_no_duplicate() {
         ),
         (
             concat!(
+                "<script module lang=\"ts\">import { a } from \"x\";</script>",
+                "<script lang=\"ts\">declare const a: 1;</script>",
+            ),
+            None,
+        ),
+        (
+            concat!(
                 "<script module lang=\"ts\">type a = 1;</script>",
                 "<script lang=\"ts\">import { a } from \"x\";</script>",
             ),

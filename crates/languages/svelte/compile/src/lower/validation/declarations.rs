@@ -49,6 +49,7 @@ fn module_import_conflict(input: &CompileInput<'_>) -> Option<(Raised, Diagnosti
             },
             _ => None,
         })
+        .filter(|declaration| !declaration.declare)
         .flat_map(|declaration| &declaration.declarations);
     let declarator = declarators.into_iter().find(|d| {
         let mut conflict = false;
