@@ -146,7 +146,8 @@ fn generics_parse_in_place_with_their_own_tokens() {
 fn a_declaration_tag_reads_one_statement() {
     let source = "{let a = /}/.source, b = 2}";
     let (_, (end, declarators)) = Tree::build(source, |builder| {
-        let (statement, end) = builder.read_statement_at(1, SourceType::mjs())?;
+        let (statement, end) =
+            builder.read_statement_before(1, source.len() as u32, SourceType::mjs())?;
         let oxc_ast::ast::Statement::VariableDeclaration(declaration) = statement else {
             panic!("a declaration");
         };

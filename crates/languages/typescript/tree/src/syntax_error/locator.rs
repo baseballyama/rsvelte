@@ -39,6 +39,9 @@ pub struct Locator {
     /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
     /// last, with what a parameter of each is.
     parameter_lists: Vec<(oxc_span::Span, Of)>,
+    /// For [`Find::ArrowStop`], the arrow, if acorn reads its typed head as an expression, which
+    /// oxc does not.
+    pub(super) typed_arrow: Option<oxc_span::Span>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -152,6 +155,10 @@ pub(super) enum Find {
     /// annotation, type arguments, an assertion's type or an `implements` clause, and with
     /// `parameters`, type parameters.
     InType { parameters: bool },
+    /// Where acorn ends the expression before the arrow that is the label, which a line break
+    /// keeps it from taking: before the arrow's type parameters or its return type, or at the
+    /// arrow.
+    ArrowStop,
 }
 
 impl Locator {
@@ -168,6 +175,7 @@ impl Locator {
             heads: Vec::new(),
             method_parameters: (oxc_span::Span::new(0, 0), false),
             parameter_lists: Vec::new(),
+            typed_arrow: None,
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -356,6 +364,30 @@ impl Locator {
         }
     }
 
+    fn enter_arrow(&mut self, kind: AstKind<'_>) {
+        let AstKind::ArrowFunctionExpression(it) = kind else {
+            return;
+        };
+        let head_end = it
+            .return_type
+            .as_ref()
+            .map_or(it.params.span.end, |t| t.span.end);
+        if !(head_end..it.body.span().start).contains(&self.label.start) {
+            return;
+        }
+        let stop = match (&it.type_parameters, &it.return_type) {
+            (Some(_), _) => it.params.span.start,
+            (None, Some(returned)) => returned.span.start,
+            (None, None) => self.label.start,
+        };
+        self.found = Some((stop, kind.ty()));
+        // acorn reads no rest element in a parenthesized expression.
+        let params = &it.params;
+        let typed = (params.items.iter()).any(|parameter| parameter.type_annotation.is_some());
+        let readable = it.type_parameters.is_some() || (typed && params.rest.is_none());
+        self.typed_arrow = readable.then_some(it.span);
+    }
+
     /// Takes in a node of the walk, outer nodes before inner ones.
     pub fn enter(&mut self, kind: AstKind<'_>) {
         self.walked = true;
@@ -393,6 +425,9 @@ impl Locator {
         }
         if matches!(self.find, Find::BodilessParameter) {
             return self.enter_bodiless_parameter(kind);
+        }
+        if matches!(self.find, Find::ArrowStop) {
+            return self.enter_arrow(kind);
         }
         let found = match (self.find, kind) {
             (Find::BodilessAccessor, AstKind::MethodDefinition(it))

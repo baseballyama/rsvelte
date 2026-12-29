@@ -170,30 +170,68 @@ fn acorn_accepts(
     }
 }
 
-/// Where acorn stops for `error`, in the part whose text is `text` and whose tokens are `tokens`,
-/// followed by the token after the part that ended it: at the keyword of a type assertion, which
-/// acorn does not read, at an arrow after a line break, which it reads no head for, or after a
-/// number it reads shorter, so that the expression before ends there. `None` for any other error,
-/// which oxc reports in its own words.
+/// Where acorn stops for an error, and where the typed head it reads before the stop starts.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct AcornStop {
+    pub(crate) at: u32,
+    /// Where the typed head acorn reads as an expression before the stop starts, which oxc does
+    /// not, as `(a: T)` before an arrow it does not take.
+    pub(crate) head: Option<u32>,
+}
+
+/// Where acorn stops for `error`, in the part whose text is `text`, whose tokens are `tokens`,
+/// followed by the token after the part that ended it, and whose tree `visit` walks, if oxc made
+/// one: at the keyword of a type assertion, which acorn does not read, before an arrow after a
+/// line break, whose head it reads as an expression, or after a number it reads shorter, so that
+/// the expression before ends there. `None` for any other error, which oxc reports in its own
+/// words.
 #[cold]
 pub(crate) fn acorn_stop(
     error: &OxcDiagnostic,
     text: &str,
     (tokens, next): (&[Token], Option<Token>),
-) -> Option<u32> {
+    visit: Option<impl FnOnce(&mut Locator)>,
+) -> Option<AcornStop> {
     let label = error.labels.first()?;
     let (start, end) = (label.offset(), label.offset() + label.len());
+    let stop = |at| Some(AcornStop { at, head: None });
     let read = || tokens.iter().copied().chain(next);
     if error.code.scope.as_deref() != Some("TS") {
-        return stops_after_number(error, text, start, read());
+        return stops_after_number(error, text, start, read()).and_then(stop);
     }
     match error.code.number.as_deref()? {
         // tsc labels a statement's lone name that a token follows; acorn stops at the token.
-        "1434" | "1435" => read().find(|token| token.start() >= end).map(|t| t.start()),
-        // oxc labels a type assertion's keyword, which acorn does not read, or an arrow after a
-        // line break, before which acorn ends the head.
-        "8016" | "8037" | "1200" => Some(start),
+        "1434" | "1435" => read()
+            .find(|token| token.start() >= end)
+            .and_then(|t| stop(t.start())),
+        // oxc labels a type assertion's keyword, which acorn does not read.
+        "8016" | "8037" => stop(start),
+        "1200" => Some(before_arrow((start, end), tokens.last(), visit)),
         _ => None,
+    }
+}
+
+/// Where acorn stops before the arrow at `start..end` that a line break keeps it from taking, in
+/// a part whose last token is `last`: at the arrow where oxc made no tree. It reads a typed head
+/// as an expression where the arrow ends the part, outside any bracket.
+fn before_arrow(
+    (start, end): (u32, u32),
+    last: Option<&Token>,
+    visit: Option<impl FnOnce(&mut Locator)>,
+) -> AcornStop {
+    let Some(visit) = visit else {
+        return AcornStop {
+            at: start,
+            head: None,
+        };
+    };
+    let mut locator = Locator::new(start, end, Find::ArrowStop);
+    visit(&mut locator);
+    AcornStop {
+        at: locator.found.map_or(start, |(at, _)| at),
+        head: (locator.typed_arrow)
+            .filter(|arrow| Some(arrow.end) == last.map(Token::end))
+            .map(|arrow| arrow.start),
     }
 }
 

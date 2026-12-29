@@ -103,12 +103,23 @@ impl<'a> Parser<'a, '_> {
                     // Acorn's expression ends where it stops, and the template goes on from there.
                     let truncated =
                         (self.builder).read_expression_before(start_offset, stop, source_type);
-                    // Inside brackets the operand alone does not parse, and acorn fails at the
-                    // stop.
-                    let Ok((expression, _)) = truncated else {
-                        return Err(unexpected_token(stop));
-                    };
-                    (expression, stop)
+                    match truncated {
+                        Ok((expression, _)) => (expression, stop),
+                        // An arrow's head acorn reads as the whole expression, such as `(a: T)`,
+                        // which oxc does not: the template rejects what follows it.
+                        Err(_) if error.acorn_head_before_stop == Some(start_offset) => {
+                            self.position = stop as usize;
+                            self.token(
+                                TokenType::JavaScript(oxc_parser::Kind::Undetermined),
+                                start_offset as usize,
+                            );
+                            let span = oxc_span::Span::new(start_offset, stop);
+                            return Ok(Expression::new_identifier(span, "", &self.builder.nodes()));
+                        }
+                        // Inside brackets the operand alone does not parse, and acorn fails at
+                        // the stop.
+                        Err(_) => return Err(unexpected_token(stop)),
+                    }
                 }
             };
         self.javascript_region(start_offset, next);

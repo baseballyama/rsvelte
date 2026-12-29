@@ -6,13 +6,13 @@ use oxc_ast::ast::{
 use oxc_parser::Kind;
 use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_typescript_tree::{DeclarationIdentifier, document_span};
+use rsvelte_typescript_tree::{DeclarationIdentifier, SyntaxError, document_span};
 
 use super::loose::find_matching_bracket;
 use super::{ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
-impl Parser<'_, '_> {
+impl<'a> Parser<'a, '_> {
     pub(super) fn tag(&mut self) -> ParseResult<TemplateNodeIdentifier> {
         let start_offset = self.position;
         let inner = super::whitespace::trim_whitespace_start(&self.rest()[1..]);
@@ -53,17 +53,26 @@ impl Parser<'_, '_> {
         let start_offset = self.position as u32;
         let source_type = self.source_type();
         let mark = self.builder.mark();
-        let (statement, next) = match self.builder.read_statement_at(start_offset, source_type) {
+        let end = self.source_text.len() as u32;
+        let read = self
+            .builder
+            .read_statement_before(start_offset, end, source_type);
+        let (statement, next) = match read {
             Ok(read) => read,
             // acorn-typescript reads `type as T` as an expression where oxc expects a type alias.
             Err(_) if keyword == "type" && self.expression_ends_tag(start_offset, mark) => {
                 return Ok(None);
             }
             Err(error) => {
-                if let Some(unread) = self.unread_declaration(start_offset, mark) {
-                    return Ok(Some(unread));
+                if let Some(read) = self.statement_before_stop(start_offset, &error) {
+                    read?
+                } else {
+                    let failed = error.reported_at();
+                    if let Some(unread) = self.unread_declaration(start_offset, mark, failed) {
+                        return Ok(Some(unread));
+                    }
+                    return Err(self.template_failure(error));
                 }
-                return Err(self.template_failure(error));
             }
         };
         let declaration = match statement {
@@ -75,7 +84,7 @@ impl Parser<'_, '_> {
                 // Only the word `let` itself, and not a name such as `let$x` it starts.
                 let name = &self.source_text[start_offset as usize..];
                 if super::identifier::identifier_len(name) == "let".len()
-                    && let Some(unread) = self.unread_declaration(start_offset, mark)
+                    && let Some(unread) = self.unread_declaration(start_offset, mark, start_offset)
                 {
                     return Ok(Some(unread));
                 }
@@ -95,14 +104,46 @@ impl Parser<'_, '_> {
         Ok(Some(self.builder.keep_declaration(declaration.unbox())))
     }
 
+    /// The statement acorn reads where it stops before the text oxc rejected: it ends there when
+    /// a line break lets a semicolon in, and the tag goes on from the stop. Where oxc cannot read
+    /// it, as `const f = (a: T)` before an arrow, the tag fails at the stop.
+    fn statement_before_stop(
+        &mut self,
+        start: u32,
+        error: &SyntaxError,
+    ) -> Option<ParseResult<(Statement<'a>, u32)>> {
+        let stop = error.acorn_stops_at?;
+        let source_type = self.source_type();
+        let Ok((statement, end)) = self.builder.read_statement_before(start, stop, source_type)
+        else {
+            // A line break comes before an arrow oxc stops at, and not before a head's types.
+            let at_arrow = self.source_text[stop as usize..].starts_with("=>");
+            if error.acorn_head_before_stop.is_none() || !at_arrow {
+                return None;
+            }
+            self.position = stop as usize;
+            return Some(self.expected_token("}"));
+        };
+        let between = &self.source_text[end as usize..stop as usize];
+        between
+            .contains(['\n', '\r', '\u{2028}', '\u{2029}'])
+            .then_some(Ok((statement, end)))
+    }
+
     /// The loose parser's declaration for one at `start` that does not parse: upstream's, with
-    /// one declarator without a name, up to the tag's `}`.
-    fn unread_declaration(&mut self, start: u32, mark: usize) -> Option<DeclarationIdentifier> {
+    /// one declarator without a name, up to the tag's `}`. acorn failed at `failed`, keeping the
+    /// comments it read before.
+    fn unread_declaration(
+        &mut self,
+        start: u32,
+        mark: usize,
+        failed: u32,
+    ) -> Option<DeclarationIdentifier> {
         if !self.loose() {
             return None;
         }
         let end = find_matching_bracket(self.source_text, start as usize, b'{')?;
-        self.builder.rewind(mark);
+        self.builder.rewind_refused(mark, start, failed);
         self.position = end;
         self.token(TokenType::JavaScript(Kind::Undetermined), start as usize);
         let end = end as u32;

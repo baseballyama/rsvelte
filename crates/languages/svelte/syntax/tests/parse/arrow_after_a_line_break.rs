@@ -1,5 +1,6 @@
-//! acorn reads no arrow after a line break, so the expression before it ends there: a template
-//! then fails where it expects its `}`, in the loose parser too, and a script at the arrow.
+//! acorn reads no arrow after a line break, so the expression before it ends there, before a
+//! typed head's return type or type parameters: a template then fails where it expects its `}`,
+//! in the loose parser too, and a script at the arrow.
 
 use rsvelte_svelte_syntax::parse::{parse, parse_loose};
 
@@ -19,6 +20,27 @@ fn an_arrow_after_a_line_break_ends_the_expression_before_it() {
             "<script>const f = (a)\n=> a;</script>",
             "js_parse_error",
             22,
+        ),
+        ("{const f = (a)\n=> a}", "expected_token", 15),
+        (
+            "<script lang=\"ts\"></script>{(a: T): U\n=> a}",
+            "expected_token",
+            34,
+        ),
+        (
+            "<script lang=\"ts\"></script>{<T,>(a: T)\n=> a}",
+            "expected_token",
+            32,
+        ),
+        (
+            "<script lang=\"ts\"></script>{(a: T)\n=> a}",
+            "expected_token",
+            35,
+        ),
+        (
+            "<script lang=\"ts\"></script>{const f = (a: T)\n=> a}",
+            "expected_token",
+            45,
         ),
     ] {
         for (parser, error) in [
@@ -41,4 +63,9 @@ fn the_loose_parser_keeps_the_comments_acorn_read_before_it_failed() {
     let comments = component.javascript.comments().iter();
     let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
     assert_eq!(comments, [(4, 13)]);
+    let component =
+        parse_loose("{const f = () /* c\nd */ => a}").expect("the loose parser reads it");
+    let comments = component.javascript.comments().iter();
+    let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
+    assert_eq!(comments, [(14, 23)]);
 }
