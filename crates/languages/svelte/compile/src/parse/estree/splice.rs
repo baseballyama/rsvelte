@@ -65,13 +65,16 @@ impl Writer<'_> {
         self.clock
     }
 
+    /// The nodes of the part from the `first`-th on.
+    fn placed_since(&mut self, first: u32) -> &mut [Placed] {
+        self.placed.get_mut(first as usize..).unwrap_or_default()
+    }
+
     /// Keeps of the object written since `mark` only the value of its `key`, which takes back
-    /// the nodes inside it.
-    pub(super) fn keep_field(&mut self, mark: Mark, key: &str) {
-        for placed in &mut self.placed {
-            if placed.at != GONE && placed.at >= mark.at() {
-                placed.at = GONE;
-            }
+    /// its nodes, from the `first`-th on.
+    pub(super) fn keep_field(&mut self, mark: Mark, first: u32, key: &str) {
+        for placed in self.placed_since(first) {
+            placed.at = GONE;
         }
         self.out.keep_field(mark, key);
     }
@@ -106,11 +109,12 @@ impl Writer<'_> {
         self.out.paste(&hoisted.tokens);
     }
 
-    /// Puts the one value written since `mark` in an array, a token before it.
-    pub(super) fn wrap_since(&mut self, mark: Mark) {
-        for placed in &mut self.placed {
+    /// Puts the one value written since `mark`, whose first node is the `first`-th, in an array, a
+    /// token before it.
+    pub(super) fn wrap_since(&mut self, mark: Mark, first: u32) {
+        for placed in self.placed_since(first) {
             for place in [&mut placed.at, &mut placed.close, &mut placed.end] {
-                if *place != GONE && *place >= mark.at() {
+                if *place != GONE {
                     *place += 1;
                 }
             }

@@ -121,7 +121,7 @@ impl<'a> Parser<'a, '_> {
         let stop = error.acorn_stops_at?;
         let source_type = self.source_type();
         let head = self.builder.refused_head();
-        if head.is_some_and(|head| !self.is_in_value(start, head.end)) {
+        if head.is_some_and(|head| !self.is_in_value(start, head)) {
             error.acorn_stops_at = None;
             return None;
         }
@@ -144,28 +144,6 @@ impl<'a> Parser<'a, '_> {
             },
             Ok,
         ))
-    }
-
-    /// Whether what ends at `end` is in a declarator's value, in the declaration at `start` that
-    /// did not parse: after `const f = x, async`, a `<` ends no name.
-    fn is_in_value(&mut self, start: u32, end: u32) -> bool {
-        let source_type = self.source_type();
-        let tokens = self.builder.refused_tokens();
-        let of = |kind| {
-            let tokens = tokens.clone().take_while(move |&(_, at)| at < end);
-            tokens.filter(move |(it, _)| *it == kind).map(|(_, at)| at)
-        };
-        let mut commas: Vec<_> = of(Kind::Comma).collect();
-        let mark = self.builder.mark();
-        while let Some(comma) = commas.pop() {
-            let read = (self.builder).read_statement_before(start, comma, source_type);
-            self.builder.rewind(mark);
-            // The statement up to a comma in type arguments does not parse.
-            if read.is_ok() {
-                return of(Kind::Eq).any(|equals| comma < equals);
-            }
-        }
-        true
     }
 
     /// The loose parser's declaration for one at `start` that does not parse: upstream's, with
@@ -360,3 +338,5 @@ fn leading_word<'w, const N: usize>(rest: &str, words: [&'w str; N]) -> Option<&
 
 #[cfg(test)]
 mod tests;
+
+pub(super) mod declarator;

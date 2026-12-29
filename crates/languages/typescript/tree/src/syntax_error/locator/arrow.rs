@@ -37,9 +37,11 @@ pub(crate) struct AcornStop {
 /// What acorn reads of a part whose end is an arrow's head, which oxc may not read.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct AcornHead {
-    /// Where the head ends.
+    pub start: u32,
     pub end: u32,
     pub shape: AcornShape,
+    /// Whether a comma in the head ends an expression, as in `async <T, U>(a)`.
+    pub is_split: bool,
     /// Whether acorn reads it so even where oxc reads the text: `async <T>(a)` as comparisons,
     /// and not as a call.
     pub always: bool,
@@ -200,6 +202,7 @@ impl ArrowHead {
         let comma = (outside_brackets(tokens).map(|(_, token)| token))
             .take_while(|token| token.start() < self.start)
             .find(|token| token.kind() == Kind::Comma);
+        let is_split = matches!(shape, AcornShape::Sequence(_));
         let alone = tokens.first().is_some_and(|t| t.start() == self.start);
         let shape = match (comma, shape) {
             (Some(comma), _) => AcornShape::Sequence(comma.start()),
@@ -207,8 +210,10 @@ impl ArrowHead {
             (None, shape) => shape,
         };
         AcornHead {
+            start: self.start,
             end,
             shape,
+            is_split,
             always: false,
         }
     }

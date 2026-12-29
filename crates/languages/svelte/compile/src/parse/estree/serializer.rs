@@ -133,9 +133,9 @@ impl StructSerializer for Node<'_, '_> {
         }
         if (self.kind, key) == ("TSTypeParameter", "name") {
             // acorn-typescript names a type parameter with a string.
-            let mark = writer.mark();
+            let (mark, first) = (writer.mark(), writer.seen);
             writer.serialized(value);
-            writer.keep_field(mark, "name");
+            writer.keep_field(mark, first, "name");
             writer.key(key);
             return;
         }
@@ -171,7 +171,7 @@ impl StructSerializer for Node<'_, '_> {
             }
             if self.kind == "ImportExpression" && key == "options" {
                 // acorn-typescript keeps `import()`'s second argument in a list.
-                writer.wrap_since(mark);
+                writer.wrap_since(mark, first);
                 writer.key("arguments");
             } else {
                 writer.key(acorn_key(self.kind, key));

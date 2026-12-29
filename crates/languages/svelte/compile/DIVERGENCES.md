@@ -137,6 +137,8 @@ compiler erases them.
   identifier. rsvelte does so where oxc's parser rejects it too. Where only oxc's checker does, as in
   `{delete x}` or `{(a, a) => 1}`, it keeps the nodes oxc read, which tell an editor more. Both
   throw such an error in a script, a pattern or a snippet's parameters.
+- Svelte reads `x as T = 1` as an assignment. The parser of oxc refuses its target without
+  parentheses, as TypeScript does, so rsvelte reports an error, also in `{#each x as T = 1}`.
 
 ## JavaScript layout
 

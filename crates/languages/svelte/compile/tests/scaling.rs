@@ -238,3 +238,29 @@ fn a_scripts_errors_are_located_in_time_linear_in_their_number() {
         "2000 errors took {short_time:?}, 8000 took {long_time:?}"
     );
 }
+
+#[test]
+fn many_names_in_angle_brackets_are_read_a_bounded_number_of_times() {
+    // Every read of a part allocates its nodes: a few reads take a few hundred bytes per byte of
+    // the source, and one per comma took over 80,000.
+    let sources = [
+        |names: &str| format!("{{const f = <{names}>(a: T)\n=> a}}"),
+        |names: &str| format!("{{const f = x as A<{names}> || (...a)\n=> a}}"),
+        |names: &str| format!("{{#each x as A<{names}> +}}y{{/each}}"),
+        |names: &str| format!("{{#each x as A<{names}>, +}}y{{/each}}"),
+    ];
+    let names: Vec<_> = (0..2000).map(|i| format!("T{i}")).collect();
+    let names = names.join(", ");
+    for source in sources {
+        let source = format!("<script lang=\"ts\"></script>{}", source(&names));
+        let (_, before) = thread_allocations();
+        rsvelte_svelte_syntax::parse::parse(&source).expect_err("no expression ends there");
+        let allocated = thread_allocations().1 - before;
+        assert!(
+            allocated < 1000 * source.len() as u64,
+            "{}…: {allocated} bytes for a source of {}",
+            &source[27..50],
+            source.len()
+        );
+    }
+}

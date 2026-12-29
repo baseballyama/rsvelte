@@ -513,3 +513,11 @@ fn comments_follow_the_order_acorn_sets_the_fields_in() {
         assert_eq!(attachments(source), attached, "{source}");
     }
 }
+
+#[test]
+fn a_comment_after_an_import_source_leaves_its_options_in_a_list() {
+    let json = syntax_tree(r#"<script lang="ts"></script>{import("a" /* s */, {})}"#);
+    assert!(json.contains(
+        r#""trailingComments":[{"type":"Block","value":" s ","start":39,"end":46}]},"arguments":[{"#
+    ));
+}
