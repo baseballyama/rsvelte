@@ -134,6 +134,13 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
+    let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
+    assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
+    assert!(json.contains(r#""type":"ClassSelector","name":"10""#));
+}
+
+#[test]
 fn a_pseudo_class_argument_is_the_selector_list_svelte_reads() {
     let json = syntax_tree("<style>p:nth-child(1) { color: red }</style>");
     assert!(json.contains(r#""selectors":[{"type":"Nth","value":"1","start":19,"end":20}]"#));
