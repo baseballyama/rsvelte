@@ -18,6 +18,7 @@ pub(super) fn duplicates(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Rai
     instance_imports(input, res, &mut out);
     template(input, res, &mut out);
     lets(input, res, &mut out);
+    each_indexes(input, res, &mut out);
     out.extend(module_import_conflict(input));
     out
 }
@@ -164,6 +165,36 @@ fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, D
             if let Some(at) = at {
                 out.push(raised(Section::Template, &name.name, at));
             }
+        }
+    }
+}
+
+/// An `each` block's index that repeats a name of its context, which upstream declares in the
+/// same scope. Upstream reports it without a position, so this one names the index.
+fn each_indexes(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
+    let javascript = input.component.javascript;
+    let scoping = res.scoping();
+    for node in &input.component.compiler_syntax_tree.nodes {
+        let NodeKind::Each(each) = &node.kind else {
+            continue;
+        };
+        let Some(index) = each.index else {
+            continue;
+        };
+        let Some(name) = javascript
+            .get_pattern(index)
+            .pattern
+            .get_binding_identifier()
+        else {
+            continue;
+        };
+        // oxc keeps the context's symbol for the name the index declares again.
+        if name
+            .symbol_id
+            .get()
+            .is_some_and(|symbol| scoping.symbol_span(symbol) != name.span)
+        {
+            out.push(raised(Section::Template, &name.name, name.span));
         }
     }
 }
