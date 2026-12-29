@@ -34,7 +34,7 @@
 	},
 	"allocs": 55339625,
 	"alloc_bytes": 13644626525,
-	"peak_live_growth_bytes": 5284751,
+	"peak_live_growth_bytes": 5284839,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14791,
