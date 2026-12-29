@@ -140,7 +140,23 @@ impl Printer<'_> {
         };
         self.template_tag("EachBlock", id, span, |p| {
             p.out.key("expression");
-            p.expression(expression);
+            let tree = p.component.javascript.get_expression(expression);
+            let assertions = &p.component.each_assertions;
+            let stretch = (assertions.binary_search_by_key(&expression, |a| a.expression))
+                .ok()
+                .map(|at| {
+                    let assertion = assertions[at];
+                    let span = tree.span();
+                    super::estree::Stretch {
+                        root: span.start,
+                        from: span.end,
+                        operand: assertion.operand,
+                        to: assertion.end,
+                    }
+                });
+            p.out.stretch(stretch);
+            p.javascript(tree);
+            p.out.stretch(None);
             p.out.key("body");
             p.range(body, place);
             p.out.key("context");

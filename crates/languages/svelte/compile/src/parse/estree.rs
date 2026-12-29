@@ -28,6 +28,8 @@ pub(super) struct Writer<'w> {
     typescript: bool,
     /// The position of the next `Program`, which svelte sets itself.
     program: Option<ProgramPosition>,
+    /// The nodes of the part being written that acorn-typescript ends at an `{#each}` context.
+    stretch: Option<Stretch>,
     source: &'w str,
     /// Every JavaScript comment, in document order.
     comments: &'w [Comment],
@@ -59,6 +61,36 @@ pub(super) struct Writer<'w> {
     origin: Origin,
     /// Where the parse that read each comment started, once a part offers it.
     comment_origins: Vec<Option<Origin>>,
+}
+
+/// The nodes of an `{#each}` expression that end where upstream's TypeScript parser ended the
+/// assertion it read on the context: each that holds the asserted operand.
+#[derive(Clone, Copy)]
+pub(super) struct Stretch {
+    /// The expression, whose `end` svelte sets again, to the operand's.
+    pub(super) root: u32,
+    /// Where the expression ends in the tree.
+    pub(super) from: u32,
+    pub(super) operand: rsvelte_kernel::source::positions::Span,
+    pub(super) to: u32,
+}
+
+impl Stretch {
+    /// The `end` and the end of the `loc` upstream gives the node at `[start, end)`, if it is one
+    /// of these.
+    fn ends(self, start: u32, end: u32) -> Option<(u32, u32)> {
+        let operand = (self.operand.start_offset, self.operand.end_offset);
+        if end != self.from || start > operand.0 || (start, end) == operand {
+            return None;
+        }
+        // svelte sets the expression's `end` again, but not its `loc`.
+        let written = if start == self.root {
+            operand.1
+        } else {
+            self.to
+        };
+        Some((written, self.to))
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -103,7 +135,13 @@ impl<'w> Writer<'w> {
             svelte_lines,
             typescript,
             program: None,
+            stretch: None,
         }
+    }
+
+    /// Ends the nodes of `stretch` where acorn-typescript does, until it is set again.
+    pub(super) const fn stretch(&mut self, stretch: Option<Stretch>) {
+        self.stretch = stretch;
     }
 
     pub(super) fn finish(self) -> super::SyntaxTree {
@@ -314,6 +352,9 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
+        if let Some(stretched) = self.stretch.and_then(|s| s.ends(start, end)) {
+            return self.stretched_position(start, stretched, location);
+        }
         let (start, end) = (
             self.origin.place(start, self.lines),
             self.origin.place(end, self.lines),
@@ -322,6 +363,21 @@ impl<'w> Writer<'w> {
         self.key("end").number(end.character);
         if location {
             self.key("loc").places(&start, &end, false);
+        }
+    }
+
+    /// [`Self::position`] of a node of [`Stretch`], whose `end` and `loc` end apart.
+    fn stretched_position(&mut self, start: u32, (end, located): (u32, u32), location: bool) {
+        let (origin, lines) = (self.origin, self.lines);
+        let (start, end, located) = (
+            origin.place(start, lines),
+            origin.place(end, lines),
+            origin.place(located, lines),
+        );
+        self.key("start").number(start.character);
+        self.key("end").number(end.character);
+        if location {
+            self.key("loc").places(&start, &located, false);
         }
     }
 
