@@ -36,6 +36,20 @@ fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none(
     assert!(json.contains(r#""value":"\"/* no */\"""#));
     assert!(json.contains(r#""value":"url(/*x*/a)""#));
     assert!(json.contains(r#""comments":[]"#));
+    let json = syntax_tree("<style>p { margin: é/*0*/ 😀/*1*/ c/*2*/ /*3*/d; }</style>");
+    for (comment, place) in [("0", 1), ("1", 4), ("2", 6), ("3", 7)] {
+        let start = json
+            .find(&format!(r#""value":"{comment}","#))
+            .expect(comment);
+        let position = json[start..]
+            .split(r#""position":"#)
+            .nth(1)
+            .expect("placed");
+        assert!(
+            position.starts_with(&place.to_string()),
+            "{comment}: {position}"
+        );
+    }
 }
 
 #[test]

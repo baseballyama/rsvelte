@@ -139,12 +139,15 @@ impl Printer<'_> {
         let mut text = String::with_capacity(value.len() as usize);
         let mut places = Vec::new();
         let mut at = value.start_offset;
+        let mut place = 0;
         for (index, comment) in comments.iter().enumerate().skip(first) {
             if comment.end_offset > value.end_offset {
                 break;
             }
-            text.push_str(Span::new(at, comment.start_offset).text(self.source));
-            places.push((index, text.encode_utf16().count() as u32));
+            let between = Span::new(at, comment.start_offset).text(self.source);
+            text.push_str(between);
+            place += between.encode_utf16().count() as u32;
+            places.push((index, place));
             at = comment.end_offset;
         }
         text.push_str(Span::new(at, value.end_offset).text(self.source));
