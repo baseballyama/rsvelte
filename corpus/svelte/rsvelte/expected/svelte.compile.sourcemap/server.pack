@@ -5147,6 +5147,9 @@
 === 82 pattern/ambient-names/Chart.svelte	js.map
 {"version":3,"mappings":";;;sCAAA,CAAC;;EAOA,GAAG,CAAC,MAAyB,CAAC;;;CAMvB,CAAC;"}
 
+=== 416 pattern/block-pattern-ends.svelte	js.map
+{"version":3,"mappings":";;gEAAA,CAAC;CACA,GAAG,CAAC,EAAE,KAAK,EAAE,OAAO,EAAE,WAAY;;;;wCAG5B,KAAK;;;MAAI,EAAE,CAAC,GAAG,KAAK,EAAE,CAAC,GAAG,GAAG,EAAE;;qCAAE,CAAC,aAAE,CAAC;;;;;0CACrC,KAAK;;;MAAI,CAAC,CAAC,GAAG,OAAO,EAAE,CAAC,GAAG,GAAG,CAAC;;qCAAS,CAAC,aAAE,CAAC,aAAE,CAAC;;;;;qBAC9C,OAAO,aAAM,EAAE,CAAC,GAAG,GAAG,EAAE;8BAAE,CAAC;;;;;KAC9B,OAAO;;;QACH,EAAE,CAAC,GAAG,GAAG,EAAE,GAAG,OAAO;;8BAC5B,CAAC;;;;;;AAPK,CAAC"}
+
 === 86 pattern/class-abstract-modifier-orders.svelte	js.map
 {"version":3,"mappings":";;mEAAA,CAAC;CACA,MAAe,KAAK,CAAC,CAAC,AAMtB,CAAC;AACM,CAAC"}
 

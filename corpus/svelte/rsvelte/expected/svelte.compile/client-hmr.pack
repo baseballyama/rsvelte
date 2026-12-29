@@ -137797,6 +137797,177 @@ export default Chart;
 	}
 }
 
+=== 3193 pattern/block-pattern-ends.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Block_pattern_ends[$.FILENAME] = 'pattern/block-pattern-ends.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<!> <!> <!> <!>`, 1);
+
+function Block_pattern_ends($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Block_pattern_ends);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => $$props.items, $.index, ($$anchor, $$item) => {
+			let a = $.derived_safe_equal(() => $.fallback($.get($$item).a, /[}]/));
+
+			$.get(a);
+
+			let b = $.derived_safe_equal(() => $.fallback($.get($$item).b, /'/));
+
+			$.get(b);
+			$.next();
+
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}`));
+			$.append($$anchor, text);
+		}),
+		'each',
+		Block_pattern_ends,
+		5,
+		0
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => $$props.items, $.index, ($$anchor, $$item, i) => {
+			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
+			let a = $.derived_safe_equal(() => $.fallback($.get($$array)[0], /[\]]/g));
+
+			$.get(a);
+
+			let b = $.derived_safe_equal(() => $.fallback($.get($$array)[1], "]"));
+
+			$.get(b);
+			$.next();
+
+			var text_1 = $.text();
+
+			$.template_effect(() => $.set_text(text_1, `${$.get(a) ?? ''}${$.get(b) ?? ''}${i}`));
+			$.append($$anchor, text_1);
+		}),
+		'each',
+		Block_pattern_ends,
+		6,
+		0
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => $.await(
+			node_2,
+			() => $$props.promise,
+			null,
+			($$anchor, $$source) => {
+				var $$value = $.derived(() => {
+					var { a = /}/ } = $.get($$source);
+
+					return { a };
+				});
+
+				var a = $.derived(() => $.get($$value).a);
+				var text_2 = $.text();
+
+				$.template_effect(() => $.set_text(text_2, $.get(a)));
+				$.append($$anchor, text_2);
+			},
+			($$anchor, $$source) => {
+				var $$value = $.derived(() => {
+					var { b = /\/\// } = $.get($$source);
+
+					return { b };
+				});
+
+				var b = $.derived(() => $.get($$value).b);
+				var text_3 = $.text();
+
+				$.template_effect(() => $.set_text(text_3, $.get(b)));
+				$.append($$anchor, text_3);
+			}
+		),
+		'await',
+		Block_pattern_ends,
+		7,
+		0
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			const computed_const = $.tag(
+				$.derived(() => {
+					const { a = /}/ } = $$props.promise;
+
+					return { a };
+				}),
+				'[@const]'
+			);
+
+			$.get(computed_const);
+
+			var text_4 = $.text();
+
+			$.template_effect(() => $.set_text(text_4, $.get(computed_const).a));
+			$.append($$anchor, text_4);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_3, ($$render) => {
+				if ($$props.promise) $$render(consequent);
+			}),
+			'if',
+			Block_pattern_ends,
+			8,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Block_pattern_ends = $.hmr(Block_pattern_ends);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Block_pattern_ends[$.HMR].update(module.default);
+	});
+}
+
+export default Block_pattern_ends;
+=== 376 pattern/block-pattern-ends.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 1,
+			"character": 258
+		},
+		"end": {
+			"line": 9,
+			"column": 31,
+			"character": 288
+		}
+	}
+]
+
 === 738 pattern/class-abstract-modifier-orders.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';
