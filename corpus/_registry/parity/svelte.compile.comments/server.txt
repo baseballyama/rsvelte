@@ -3822,6 +3822,7 @@ svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/05-module-decoy/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/08-computed-rest/+page.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/09-nested-fn/+page.svelte	official-rejected
+svelte/rsvelte/pattern/abstract-and-accessor-members.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/components/rejected-self-placement.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-keyframes-selector.svelte	official-rejected
 svelte/rsvelte/pattern/adversarial/css/rejected-global-mid-selector.svelte	official-rejected
@@ -3867,6 +3868,7 @@ svelte/rsvelte/pattern/deep-runes-and-patterns/then-await.svelte	official-reject
 svelte/rsvelte/pattern/deferred-interface-body-error.svelte	official-rejected
 svelte/rsvelte/pattern/each-comment-without-as.svelte	official-rejected
 svelte/rsvelte/pattern/each-parenthesized-without-as.svelte	official-rejected
+svelte/rsvelte/pattern/generic-method-type-parameters.svelte	mismatch
 svelte/rsvelte/pattern/issues/2556-public-derived-field-jsdoc.svelte	mismatch
 svelte/rsvelte/pattern/issues/2609-each-collection-parens.svelte	official-rejected
 svelte/rsvelte/pattern/issues/2671-comment-between-assign-and-value.svelte	mismatch

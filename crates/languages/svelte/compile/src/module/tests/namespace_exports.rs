@@ -260,8 +260,16 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
             "varN;(function(N){functiona(){}N.a=a;N.a=1;console.log(N.a);})(N||(N={}));export{};",
         ),
         (
+            "namespace N { export const [a] = [1]; export const [a] = [2]; }",
+            "varN;(function(N){N.a=[1][0];N.a=[2][0];})(N||(N={}));export{};",
+        ),
+        (
+            "namespace N { export const { a } = { \"a\": 1 }; let a = 2; console.log(a); }",
+            "varN;(function(N){N.a=({\"a\":1}).a;leta=2;console.log(N.a);})(N||(N={}));export{};",
+        ),
+        (
             "namespace N { export const a = 1; export const { b: [a] } = { b: [2] }; }",
-            "varN;(function(N){N.a=1;const{b:{0:a}}={b:[2]};N.a=a;})(N||(N={}));export{};",
+            "varN;(function(N){N.a=1;N.a=({b:[2]}).b[0];})(N||(N={}));export{};",
         ),
         (
             "namespace N { export const a = 1; class a {} }",
@@ -290,9 +298,6 @@ fn a_namespace_assigns_a_variable_it_exports_twice_without_declaring_it() {
         // TypeScript binds `a` to the local declared first, which rsvelte does not model yet.
         "namespace N { const a = 1; export const a = 2; console.log(a); }",
         "namespace N { function a() {} export const a = 2; }",
-        // rsvelte keeps the binding of each destructured name, which acorn sees declared twice.
-        "namespace N { export const [a] = [1]; export const [a] = [2]; }",
-        "namespace N { export const { a } = { a: 1 }; let a = 2; }",
         // Only a later variable or class was compared with TypeScript's emit: a function, an enum,
         // or a namespace with values binds the name anew.
         "namespace N { export const a = 2; console.log(a); function a() { return 1; } }",

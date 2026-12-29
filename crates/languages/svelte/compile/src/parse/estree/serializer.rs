@@ -7,6 +7,7 @@ use oxc_estree::{
 };
 
 use super::Writer;
+use super::splice::Hoisted;
 
 impl<'s, 'w> Serializer for &'s mut Writer<'w> {
     type Formatter = CompactFormatter;
@@ -32,6 +33,8 @@ impl<'s, 'w> Serializer for &'s mut Writer<'w> {
             typed: false,
             index: None,
             at,
+            type_parameters: None,
+            hoisted: Hoisting::Off,
         }
     }
 
@@ -72,6 +75,18 @@ pub(in crate::parse) struct Node<'s, 'w> {
     index: Option<u32>,
     /// Where its object's token is.
     at: usize,
+    /// The span of its type parameters, in bytes, when it has them.
+    type_parameters: Option<[u32; 2]>,
+    hoisted: Hoisting,
+}
+
+/// A class method's function, whose type parameters acorn-typescript gives the method.
+enum Hoisting {
+    Off,
+    /// It is one, and has written no type parameters yet.
+    Wanted,
+    /// The type parameters taken out of it for its method.
+    Taken(Hoisted),
 }
 
 impl StructSerializer for Node<'_, '_> {
@@ -82,15 +97,22 @@ impl StructSerializer for Node<'_, '_> {
         let writer = &mut *self.writer;
         if key == "type" {
             value.serialize(&mut *writer);
-            self.kind = writer.types.acorn(writer.out.staged());
+            let (kind, modifiers) = writer.types.acorn(writer.out.staged());
+            self.kind = kind;
             writer.out.discard_staged();
             self.index = Some(writer.seen);
+            if std::mem::take(&mut writer.hoist) {
+                self.hoisted = Hoisting::Wanted;
+            }
             writer.seen += 1;
             if let Some(shape) = &mut writer.shape {
                 shape.open(self.kind, writer.slot.0, writer.slot.1);
                 writer.opened(self.at);
             }
             writer.key("type").kind(self.kind);
+            for &modifier in modifiers {
+                writer.key(modifier).boolean(true);
+            }
             return;
         }
         writer.slot = (key, None);
@@ -117,12 +139,32 @@ impl StructSerializer for Node<'_, '_> {
             writer.key(key);
             return;
         }
+        if key == "value" && matches!(self.kind, "MethodDefinition" | "TSAbstractMethodDefinition")
+        {
+            writer.key(key);
+            writer.hoist = true;
+            writer.serialized(value);
+            if let Some(hoisted) = writer.hoisted.take() {
+                writer.key("typeParameters");
+                writer.paste(&hoisted, self.index);
+            }
+            return;
+        }
         if absent_when_empty(self.kind, key, writer.typescript) {
-            let mark = writer.mark();
+            let (mark, first) = (writer.mark(), writer.seen);
             writer.serialized(value);
             if writer.out.empty_since(mark) {
                 writer.out.truncate(mark);
                 return;
+            }
+            if key == "typeParameters"
+                && matches!(self.kind, "FunctionExpression" | "TSDeclareMethod")
+            {
+                self.type_parameters = Some(writer.type_parameters);
+                if matches!(self.hoisted, Hoisting::Wanted) {
+                    self.hoisted = Hoisting::Taken(writer.hoisted_since(mark, first));
+                    return;
+                }
             }
             if key == "typeArguments" {
                 self.typed = true;
@@ -159,6 +201,16 @@ impl StructSerializer for Node<'_, '_> {
             start += 1;
             end -= if self.tail { 1 } else { 2 };
         }
+        if self.kind == "TSTypeParameterDeclaration" {
+            self.writer.type_parameters = [start, end];
+        }
+        // A method's function starts at its type parameters in oxc's tree and at its parameters
+        // in acorn's.
+        if let Some([parameters_start, parameters_end]) = self.type_parameters
+            && start == parameters_start
+        {
+            start = self.writer.next_token_start(parameters_end);
+        }
         if let Some(shape) = &mut self.writer.shape {
             match self.writer.program {
                 // acorn's program starts at the start of the text it reads.
@@ -176,6 +228,9 @@ impl StructSerializer for Node<'_, '_> {
     }
 
     fn end(self) {
+        if let Hoisting::Taken(hoisted) = self.hoisted {
+            self.writer.hoisted = Some(hoisted);
+        }
         let shaped = self.index.filter(|_| self.writer.shape.is_some());
         if let Some(index) = shaped {
             if let Some(shape) = &mut self.writer.shape {
@@ -231,17 +286,20 @@ impl SequenceSerializer for List<'_, '_> {
 
 /// The `type`s of the nodes written, by the JSON text oxc writes of each, one slot each: there
 /// are a few hundred, and every node asks.
-pub(in crate::parse) struct Types([(&'static str, &'static str); TYPES]);
+pub(in crate::parse) struct Types([(&'static str, Acorn); TYPES]);
+
+/// acorn's name of a type, and the modifiers acorn-typescript writes as fields instead.
+type Acorn = (&'static str, &'static [&'static str]);
 
 const TYPES: usize = 64;
 
 impl Types {
     pub(in crate::parse) const fn new() -> Self {
-        Self([("", ""); TYPES])
+        Self([("", ("", &[])); TYPES])
     }
 
-    /// acorn's name of the type oxc writes as `json`.
-    fn acorn(&mut self, json: &str) -> &'static str {
+    /// acorn's name of the type oxc writes as `json`, and the modifiers it stands for.
+    fn acorn(&mut self, json: &str) -> Acorn {
         let bytes = json.as_bytes();
         let at = |index: usize| usize::from(bytes.get(index).copied().unwrap_or(0));
         let slot = (bytes.len() ^ (at(1) << 2) ^ (at(bytes.len().wrapping_sub(2)) << 4)) % TYPES;
@@ -250,7 +308,7 @@ impl Types {
             return name;
         }
         let oxc = json.trim_matches('"');
-        let name = acorn_type(oxc).unwrap_or_else(|| leak(oxc));
+        let name = acorn_type(oxc).unwrap_or_else(|| (leak(oxc), &[]));
         self.0[slot] = (leak(json), name);
         name
     }
@@ -289,11 +347,16 @@ fn intern(names: &mut rustc_hash::FxHashSet<&'static str>, name: &str) -> &'stat
     })
 }
 
-/// The `type` acorn-typescript gives the node oxc calls `oxc`, where the two differ.
-fn acorn_type(oxc: &str) -> Option<&'static str> {
+/// The `type` acorn-typescript gives the node oxc calls `oxc`, where the two differ, with the
+/// modifiers it writes as fields where oxc's type names them.
+fn acorn_type(oxc: &str) -> Option<Acorn> {
     Some(match oxc {
-        "TSInterfaceHeritage" | "TSClassImplements" => "TSExpressionWithTypeArguments",
-        "TSEmptyBodyFunctionExpression" => "TSDeclareMethod",
+        "TSInterfaceHeritage" | "TSClassImplements" => ("TSExpressionWithTypeArguments", &[]),
+        "TSEmptyBodyFunctionExpression" => ("TSDeclareMethod", &[]),
+        "TSAbstractMethodDefinition" => ("MethodDefinition", &["abstract"]),
+        "TSAbstractPropertyDefinition" => ("PropertyDefinition", &["abstract"]),
+        "AccessorProperty" => ("PropertyDefinition", &["accessor"]),
+        "TSAbstractAccessorProperty" => ("PropertyDefinition", &["abstract", "accessor"]),
         _ => return None,
     })
 }

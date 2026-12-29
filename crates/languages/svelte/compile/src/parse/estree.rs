@@ -45,6 +45,12 @@ pub(super) struct Writer<'w> {
     /// The field the next node is in, and its place when the field is a list.
     slot: (&'static str, Option<u32>),
     types: serializer::Types,
+    /// The next node is a class method's function.
+    hoist: bool,
+    /// The type parameters a class method's function wrote, for the method to write.
+    hoisted: Option<splice::Hoisted>,
+    /// The span of the type parameters written last, in bytes.
+    type_parameters: [u32; 2],
 }
 
 #[derive(Clone, Copy)]
@@ -76,6 +82,9 @@ impl<'w> Writer<'w> {
             seen: 0,
             slot: ("", None),
             types: serializer::Types::new(),
+            hoist: false,
+            hoisted: None,
+            type_parameters: [0, 0],
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -297,6 +306,13 @@ impl<'w> Writer<'w> {
         let numbers =
             |at: &rsvelte_kernel::source::positions::LineColumn| [at.line, at.column, at.character];
         self.out.location(numbers(start), numbers(end), character);
+    }
+
+    /// Where the first token of the program at or after `offset` starts, or `offset` without
+    /// tokens.
+    fn next_token_start(&self, offset: u32) -> u32 {
+        let at = self.tokens.partition_point(|token| token.start() < offset);
+        self.tokens.get(at).map_or(offset, Token::start)
     }
 
     /// Where the output is, to read or take back what is written after it.

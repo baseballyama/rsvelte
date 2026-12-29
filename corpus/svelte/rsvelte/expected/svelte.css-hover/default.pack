@@ -3370,6 +3370,8 @@ https://svelte.dev/e/expected_token
 
 === 0 lsp/Probe.svelte	hover.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	hover.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	hover.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	hover.txt
@@ -6664,6 +6666,8 @@ https://svelte.dev/e/expected_token
 === 0 pattern/generic-accessor-parameters.svelte	hover.txt
 
 === 0 pattern/generic-method-declare.svelte	hover.txt
+
+=== 0 pattern/generic-method-type-parameters.svelte	hover.txt
 
 === 0 pattern/global-focused-bindings.svelte	hover.txt
 

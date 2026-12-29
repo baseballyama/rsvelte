@@ -1,3 +1,5 @@
+use std::borrow::Cow;
+
 use rsvelte_svelte_semantic::compiler_syntax_tree::{ElementKind, MetadataTag};
 use rsvelte_svelte_semantic::identifiers::component_name;
 pub(crate) use rsvelte_svelte_semantic::identifiers::sanitize_identifier;
@@ -21,7 +23,7 @@ impl OutputIdentity {
         if let (Some(style), Some(function)) = (input.style, &configuration.css_hash) {
             let hash = function.call(crate::CssHashInput {
                 name: &identity.name,
-                filename: input.filename,
+                filename: &hashed_name(input.filename),
                 css: style.content.text(input.source_text),
             })?;
             if !is_valid_class_name(&hash) {
@@ -36,23 +38,34 @@ impl OutputIdentity {
 
     #[must_use]
     pub fn build(input: &ComponentInput<'_>) -> Self {
+        let filename = hashed_name(input.filename);
         Self {
             name: component_name(input.filename),
             head_hash: input
                 .compiler_syntax_tree
                 .elements()
                 .any(|(_, element)| element.kind == ElementKind::Metadata(Some(MetadataTag::Head)))
-                .then(|| hash(input.filename)),
+                .then(|| hash(&filename)),
             // A source without a name takes its hash from the stylesheet, as the official one does.
             stylesheet_hash: input.style.map(|style| {
                 let key = if input.filename == crate::UNKNOWN_FILENAME {
                     style.content.text(input.source_text)
                 } else {
-                    input.filename
+                    &filename
                 };
                 format!("svelte-{}", hash(key))
             }),
         }
+    }
+}
+
+/// The name the official compiler hashes: the filename with forward slashes, whichever separator
+/// the caller wrote, so that a Windows path gives the class a forward-slash one does.
+fn hashed_name(filename: &str) -> Cow<'_, str> {
+    if filename.contains('\\') {
+        Cow::Owned(filename.replace('\\', "/"))
+    } else {
+        Cow::Borrowed(filename)
     }
 }
 

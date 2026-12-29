@@ -2809,6 +2809,8 @@
 [{"startLine":0,"endLine":6}]
 === 29 lsp/Probe.svelte	folding.json
 [{"startLine":0,"endLine":2}]
+=== 30 pattern/abstract-and-accessor-members.svelte	folding.json
+[{"startLine":0,"endLine":18}]
 === 88 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	folding.json
 [{"startLine":0,"endLine":2},{"startLine":5,"endLine":17},{"startLine":23,"endLine":33}]
 === 89 pattern/adversarial/attributes/arrow-values-with-braces.svelte	folding.json
@@ -4257,6 +4259,8 @@
 [{"startLine":0,"endLine":10}]
 === 29 pattern/generic-method-declare.svelte	folding.json
 [{"startLine":0,"endLine":6}]
+=== 30 pattern/generic-method-type-parameters.svelte	folding.json
+[{"startLine":0,"endLine":23}]
 === 29 pattern/global-focused-bindings.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 58 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json

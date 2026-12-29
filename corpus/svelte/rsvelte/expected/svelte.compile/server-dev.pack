@@ -52801,6 +52801,22 @@ Probe.render = function () {
 };
 
 export default Probe;
+=== 726 pattern/abstract-and-accessor-members.svelte	error.json
+{
+	"code": "typescript_invalid_feature",
+	"message": "TypeScript language features like accessor fields (related TSC proposal is not stage 4 yet) are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)\nhttps://svelte.dev/e/typescript_invalid_feature",
+	"start": {
+		"line": 5,
+		"column": 2,
+		"character": 107
+	},
+	"end": {
+		"line": 5,
+		"column": 34,
+		"character": 139
+	}
+}
+
 === 1653 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	js
 Aria_and_data_attribute_names[$.FILENAME] = 'pattern/adversarial/attributes/aria-and-data-attribute-names.svelte';
 
@@ -101295,6 +101311,83 @@ Generic_method_declare.render = function () {
 };
 
 export default Generic_method_declare;
+=== 1237 pattern/generic-method-type-parameters.svelte	js
+Generic_method_type_parameters[$.FILENAME] = 'pattern/generic-method-type-parameters.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Generic_method_type_parameters($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			class Shape {
+				// The area, scaled.
+				area(/* unit */ scale /* x */) {
+					class Inner {
+						twice(value) {
+							return value;
+						}
+					}
+
+					return new Inner().twice(1);
+				}
+
+				static make(value) {
+					return value;
+				}
+
+				async *items() {}
+
+				get size() {
+					return 1;
+				}
+
+				render(value) {
+					return String(value);
+				}
+			}
+
+			const helpers = {
+				/* first */ wrap(value) {
+					return value;
+				},
+
+				plain: function (value) {
+					return value;
+				}
+			};
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 27, 0);
+			$$renderer.push(`${$.escape(helpers.wrap(true))}</p>`);
+			$.pop_element();
+		},
+		Generic_method_type_parameters
+	);
+}
+
+Generic_method_type_parameters.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Generic_method_type_parameters;
+=== 292 pattern/generic-method-type-parameters.svelte	warnings.json
+[
+	{
+		"code": "perf_avoid_nested_class",
+		"message": "Avoid declaring classes below the top level scope\nhttps://svelte.dev/e/perf_avoid_nested_class",
+		"start": {
+			"line": 5,
+			"column": 3,
+			"character": 145
+		},
+		"end": {
+			"line": 9,
+			"column": 4,
+			"character": 230
+		}
+	}
+]
+
 === 660 pattern/global-focused-bindings.svelte	js
 Global_focused_bindings[$.FILENAME] = 'pattern/global-focused-bindings.svelte';
 
