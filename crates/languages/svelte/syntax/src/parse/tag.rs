@@ -8,7 +8,6 @@ use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{DeclarationIdentifier, SyntaxError, document_span};
 
-use self::declarator::is_in_value;
 use super::loose::find_matching_bracket;
 use super::{ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
@@ -122,7 +121,7 @@ impl<'a> Parser<'a, '_> {
         let stop = error.acorn_stops_at?;
         let source_type = self.source_type();
         let head = self.builder.refused_head();
-        if head.is_some_and(|head| !is_in_value(self.builder.refused_tokens(), head)) {
+        if head.is_some_and(|head| !self.is_in_value(start, head)) {
             error.acorn_stops_at = None;
             return None;
         }

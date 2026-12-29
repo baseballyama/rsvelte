@@ -190,8 +190,12 @@ fn read_arrow<'a>(
     let Expression::ArrowFunctionExpression(arrow) = &read.expression else {
         return None;
     };
-    let returned = after(arrow.params.span.end).filter(|token| token.kind() == Kind::Colon);
-    let returned = returned.map(Token::start);
+    // A call's arguments or an operand in parentheses is no head of a later arrow.
+    let returned = match after(arrow.params.span.end)? {
+        colon if colon.kind() == Kind::Colon => Some(colon.start()),
+        arrow if arrow.start() == label.start() => None,
+        _ => return None,
+    };
     let start = (start.start(), is_async);
     Some(Arrow {
         head: ArrowHead::new(start, types, &arrow.params, returned),

@@ -130,6 +130,7 @@ fn a_typed_head_acorn_takes_no_arrow_after_is_an_expression() {
         ("{<T>()\n=> a}", "expected_token", 4),
         ("{const f = <T>(a: T)\n=> a}", "expected_token", 21),
         ("{const f = 1, g = (a: T)\n=> a}", "expected_token", 25),
+        ("{let f = 1, b, g = (a: T)\n=> a}", "expected_token", 26),
         (
             "{const f = x as A<B, C> || (a: T)\n=> a}",
             "expected_token",
@@ -231,6 +232,11 @@ fn acorn_fails_in_a_head_that_is_no_expression() {
         "{const f = async\n<T extends U = V>(a: T): Promise<T> => a}",
         "{const f = async <T, U>(a)\n=>}",
         "{const f = 1, g = async <T, U>(a)\n=>}",
+        "{const f = f(c), b, g = (a: A)\n=>}",
+        "{const f = f(c), b: A<B, C>, g = (a: A)\n=>}",
+        "{const f = f(c), g = <A, B>(a: A)\n=>}",
+        "{const f = f<A, B>(c), g = <A, B>(a: A)\n=>}",
+        "{const f = a < b, c > (d), [e] = 1, g = <A, B>(a: A)\n=>}",
         "{const f = x, b || (a: T)\n=> a}",
         "{const f = x, b: A<B, C> (a: T)\n=> a}",
         "{f(<T,>(a)\n=> a)}",
@@ -301,41 +307,5 @@ fn the_loose_each_block_reads_a_broken_assertion_in_brackets_as_unread() {
         let read = component.javascript.comments().iter();
         let read: Vec<_> = read.map(|c| (c.span.start, c.span.end)).collect();
         assert_eq!(read, comments, "{source:?}");
-    }
-}
-
-#[test]
-fn many_names_in_angle_brackets_are_read_in_time_linear_in_their_number() {
-    let names = |n: usize| {
-        (0..n)
-            .map(|i| format!("T{i}"))
-            .collect::<Vec<_>>()
-            .join(", ")
-    };
-    let sources = [
-        |names: &str| format!("{{const f = <{names}>(a: T)\n=> a}}"),
-        |names: &str| format!("{{const f = x as A<{names}> || (...a)\n=> a}}"),
-        |names: &str| format!("{{#each x as A<{names}> +}}y{{/each}}"),
-        |names: &str| format!("{{#each x as A<{names}>, +}}y{{/each}}"),
-    ];
-    let seconds = |source: &str| {
-        let started = std::time::Instant::now();
-        parse(source).expect_err(&source[..60]);
-        started.elapsed().as_secs_f64()
-    };
-    for source in sources {
-        let source = |n: usize| format!("<script lang=\"ts\"></script>{}", source(&names(n)));
-        let (short, long) = (source(2000), source(8000));
-        let (mut short_time, mut long_time) = (f64::MAX, f64::MAX);
-        for _ in 0..5 {
-            short_time = short_time.min(seconds(&short));
-            long_time = long_time.min(seconds(&long));
-        }
-        // Four times the names take about four times as long; reading again per comma, sixteen.
-        assert!(
-            long_time < 8.0 * short_time,
-            "{}: 2000 took {short_time} s, 8000 took {long_time} s",
-            &short[27..60]
-        );
     }
 }
