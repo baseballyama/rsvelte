@@ -3,7 +3,7 @@
 use oxc_ast::ast::VariableDeclaration;
 use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_text};
+use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_attribute, decode_text};
 
 use super::{Place, Printer};
 
@@ -192,7 +192,12 @@ impl Printer<'_> {
                 self.span(span);
                 let raw = self.text(span);
                 self.out.key("raw").string(raw);
-                self.out.key("data").string(&decode_text(raw));
+                let data = if place.in_textarea {
+                    decode_attribute(raw)
+                } else {
+                    decode_text(raw)
+                };
+                self.out.key("data").string(&data);
                 self.out.end();
             }
             &TemplateNode::Comment { span, data } => {
