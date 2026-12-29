@@ -9,10 +9,10 @@
 		"typecheck": "rsvelte typecheck"
 	},
 	"devDependencies": {
-		"@typescript-eslint/scope-manager": "8.75.0",
-		"ajv": "6.14.0",
+		"@typescript-eslint/scope-manager": "8.77.0",
+		"ajv": "6.15.1",
 		"esbuild": "0.28.2",
-		"eslint": "10.12.0",
+		"eslint": "10.17.0",
 		"esquery": "1.7.0"
 	},
 	"engines": {
