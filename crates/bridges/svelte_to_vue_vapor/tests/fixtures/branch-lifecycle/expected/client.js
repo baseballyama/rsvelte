@@ -366,6 +366,11 @@ const $$v_n11 = $$v_template("<p>");
 const $$v_n13 = $$v_template(" ");
 const $$v_n15 = $$v_template("<p>");
 const $$v_n17 = $$v_template(" ");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 const $$v_n20 = $$v_template("<span> </span>");
 const $$v_n23 = $$v_template("<output>");
 const $$v_n25 = $$v_template(" ");
@@ -382,7 +387,7 @@ export default $$v_defineVaporComponent({
 		$$v_on($$v_n1, "click", () => mode.value = (mode.value + 1) % 3);
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
-		const $$v_n19 = $$v_createIf(() => mode.value === 0, () => {
+		const $$v_n19 = $$if_else(() => mode.value === 0, () => {
 			const $$v_n9 = $$v_n8();
 			$$v_on($$v_n9, "input", ($$e) => value.value = $$e.currentTarget.value);
 			const $$v_n10 = ($$el) => {
@@ -396,7 +401,7 @@ export default $$v_defineVaporComponent({
 			$$v_renderEffect(() => $$v_n10($$v_n9));
 			$$v_onScopeDispose(() => $$v_n10(null));
 			return $$v_n9;
-		}, () => $$v_createIf(() => mode.value === 1, () => {
+		}, () => $$if_else(() => mode.value === 1, () => {
 			const $$v_n12 = $$v_n11();
 			const $$v_n14 = $$v_n13();
 			$$v_insert([$$v_n14], $$v_n12);

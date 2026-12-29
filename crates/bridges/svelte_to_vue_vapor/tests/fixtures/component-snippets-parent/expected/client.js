@@ -197,11 +197,11 @@ export default $$v_defineVaporComponent({
 				});
 				return [$$v_n20];
 			}
-			const $$v_n23 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n23 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"value": count.value,
 				"header": $$snippet_3,
 				children: $$children_10
-			})] });
+			}), null, 8);
 			return $$v_n23;
 		});
 		const $$v_n26 = $$v_n25();
@@ -225,11 +225,11 @@ export default $$v_defineVaporComponent({
 				});
 				return [$$v_n33];
 			}
-			const $$v_n36 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n36 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"value": item.value,
 				"header": $$snippet_6,
 				children: $$children_27
-			})] });
+			}), null, 8);
 			return $$v_n36;
 		});
 		$$v_renderEffect(() => {
