@@ -57,7 +57,7 @@ difference and not the projection:
   Under `noUnusedLocals`, TypeScript 6.0.3 reports TS6133 for `x` at 2:12, the `{`, and TS6133
   for `p` and `q` at 4:13 and 4:16. TypeScript 7.1 reports TS6133 for `x` at 2:14, and one TS6198
   `All destructured elements are unused.` at 4:12. For `renamed`, TypeScript 6.0.3 reports
-  TS6133 at 6:12, the `{`, and TypeScript 7.1 at 6:17, the name. An `{#each}` item `{ x }`,
+  TS6133 at 6:12 (the `{`), and TypeScript 7.1 at 6:17 (the name). An `{#each}` item `{ x }`,
   `{ x = 2 }`, `{ a: renamed }` or `[p, q]` gives the same pair, because svelte2tsx writes the
   item as the binding of a `for…of`. An index does not change it: with `[p, q], i` and `i` used,
   svelte-check reports TS6133 at `p` and at `q`, and we report one TS6198 at the `[`.
