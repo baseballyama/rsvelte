@@ -151,7 +151,7 @@ impl Printer<'_> {
         let kept = text.trim_start_matches(is_ecmascript_whitespace);
         let leading = text[..text.len() - kept.len()].encode_utf16().count() as u32;
         for (index, place) in places {
-            self.css_comment_positions[index] = Some(place.saturating_sub(leading));
+            self.stylesheet_comment_positions[index] = Some(place.saturating_sub(leading));
         }
         kept.trim_end_matches(is_ecmascript_whitespace).to_owned()
     }
@@ -336,7 +336,7 @@ impl Printer<'_> {
         self.out.key("children");
         match &style.sheet {
             Ok(sheet) => {
-                self.css_comment_positions = vec![None; sheet.comments.len()];
+                self.stylesheet_comment_positions = vec![None; sheet.comments.len()];
                 self.rules(sheet, &sheet.rules);
             }
             Err(_) => {
@@ -353,7 +353,7 @@ impl Printer<'_> {
                 let inner = inner.strip_suffix("*/").unwrap_or(inner);
                 self.out.key("value").string(inner);
                 self.span(comment);
-                if let Some(position) = self.css_comment_positions[index] {
+                if let Some(position) = self.stylesheet_comment_positions[index] {
                     self.out.key("position").number(position);
                 }
                 self.out.end();

@@ -28,7 +28,7 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
 }
 
 #[test]
-fn a_css_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none() {
+fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none() {
     let json = syntax_tree(r#"<style>p { font-family: "a" /* c */ serif; }</style>"#);
     assert!(json.contains(r#""value":"\"a\"  serif""#));
     assert!(json.contains(r#""value":" c ","start":28,"end":35,"position":4"#));
@@ -142,4 +142,76 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     let function = &body[1]["declarations"][0]["init"]["properties"][0]["value"];
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
+}
+
+#[test]
+fn the_options_hold_the_value_svelte_reads() {
+    for (option, value) in [
+        ("namespace={\"svg\"}", r#""namespace":"svg""#),
+        (
+            "namespace=\"http://www.w3.org/1998/Math/MathML\"",
+            r#""namespace":"mathml""#,
+        ),
+        ("namespace=\"&#115;vg\"", r#""namespace":"svg""#),
+        ("css={\"injected\"}", r#""css":"injected""#),
+    ] {
+        let json = syntax_tree(&format!("<svelte:options {option} />"));
+        assert!(json.contains(value), "{option}: {json}");
+    }
+}
+
+#[test]
+fn a_type_in_parentheses_in_the_template_keeps_them() {
+    for part in [
+        "{a as (B)}",
+        "{@const a: (B) = c}",
+        "{#each a as b: (B) (b)}{/each}",
+        "{#snippet s(a: /* c */ ( B )[])}{/snippet}",
+        "<p a={b as (B)} />",
+    ] {
+        let json = syntax_tree(&format!("<script lang=\"ts\"></script>{part}"));
+        assert!(json.contains("TSParenthesizedType"), "{part}: {json}");
+    }
+    let json = syntax_tree("<script lang=\"ts\"></script>{(a as B)}{f<B>(a)}");
+    assert!(!json.contains("TSParenthesizedType"), "{json}");
+}
+
+#[test]
+fn both_parsers_throw_what_acorn_throws_in_a_script() {
+    for script in [
+        "let a; let a;",
+        "eval = 1;",
+        "with (a) {}",
+        "function f() { super.x }",
+    ] {
+        for loose in [false, true] {
+            let source = format!("<p>é</p><script>{script}</script>");
+            let error = parse(&source, loose).expect_err(script);
+            assert_eq!(error.code, "js_parse_error", "{script}, loose: {loose}");
+        }
+    }
+    // A script's error comes before the error of the sheet or the markup after it.
+    for source in [
+        "<script>delete x</script><style>a{</style>",
+        "<script>delete x</script><p>{/if}",
+    ] {
+        let error = parse(source, false).expect_err(source);
+        assert_eq!(error.code, "js_parse_error", "{source}");
+    }
+    // The loose parser goes on after an expression, but not after a snippet's parameters.
+    parse("{delete x}", false).unwrap_err();
+    parse("{delete x}", true).expect("parses loosely");
+    parse("{#snippet a(b, b)}{/snippet}", true).unwrap_err();
+    // Acorn sees a name declared twice in one tag, and not in two.
+    parse("{let a, a}", false).unwrap_err();
+    parse("{let a}{let a}", false).expect("parses");
+    parse("{#if p}{ @const { a, a } = p}{/if}", false).expect("parses");
+    // A `{@const}`'s pattern is not one the loose parser goes on after; its value is.
+    parse("{#if p}{@const { a = (b, b) => 1 } = p}{/if}", true).unwrap_err();
+    parse("{#if p}{@const a = (b, b) => 1}{/if}", true).expect("parses loosely");
+    for value in ["super.x", "() => super.x", "super()"] {
+        for loose in [false, true] {
+            parse(&format!("{{#snippet s(x = {value})}}{{/snippet}}"), loose).unwrap_err();
+        }
+    }
 }

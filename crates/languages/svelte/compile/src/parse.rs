@@ -46,15 +46,12 @@ pub fn parse(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
 }
 
 fn parse_component(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
-    let component = if loose {
+    let parsed = if loose {
         rsvelte_svelte_syntax::parse::parse_loose(source)
     } else {
         rsvelte_svelte_syntax::parse::parse(source)
     };
-    let component = component.map_err(Diagnostic::from)?;
-    if let Some(error) = component.style_error() {
-        return Err(error.clone());
-    }
+    let component = rsvelte_svelte_semantic::javascript_error::read(parsed, loose)?;
     Ok(print(source, &component))
 }
 
@@ -69,8 +66,15 @@ pub(crate) fn print(source: &str, component: &Component) -> SyntaxTree {
         component,
         lines: &svelte_lines,
         comments: &comments,
-        css_comment_positions: Vec::new(),
-        out: Writer::new(source, &comments, &acorn_lines, &svelte_lines, typescript),
+        stylesheet_comment_positions: Vec::new(),
+        out: Writer::new(
+            source,
+            &comments,
+            &acorn_lines,
+            &svelte_lines,
+            &component.tokens,
+            typescript,
+        ),
     };
     printer.root();
     printer.out.finish()
@@ -136,7 +140,7 @@ struct Printer<'a> {
     comments: &'a [Comment],
     /// For each comment of the style sheet being written, its place in the value svelte read it
     /// in, when it is in a declaration's value or an at-rule's prelude.
-    css_comment_positions: Vec<Option<u32>>,
+    stylesheet_comment_positions: Vec<Option<u32>>,
     /// Lines as svelte's locator counts them, at `\n` only.
     lines: &'a Lines,
     out: Writer<'a>,

@@ -68,8 +68,8 @@ impl Drop for Kept {
 struct Rare {
     acorn_rejection: Option<acorn_grammar::Stop>,
     acorn_rejection_outside_programs: Option<acorn_grammar::Stop>,
-    /// How many pairs of parentheses wrapped each node that had any where upstream's parser keeps
-    /// them, sorted by span.
+    /// How many pairs of parentheses wrapped each root sequence and `bind:` value that had any,
+    /// sorted by span.
     parentheses: Vec<(oxc_span::Span, u8)>,
     /// Where the parts hold whitespace between tokens that ECMAScript does not allow, in order.
     non_ecmascript_whitespace: Vec<u32>,
@@ -86,6 +86,8 @@ struct Trees<'a> {
     patterns: IndexVector<PatternIdentifier, FormalParameter<'a>>,
     parameters: IndexVector<ParametersIdentifier, FormalParameters<'a>>,
     declarations: IndexVector<DeclarationIdentifier, VariableDeclaration<'a>>,
+    /// The declarations a host put together from parts read apart, in the order kept.
+    assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     /// The comments of every part but the programs, which keep their own, in document order.
     comments: Vec<Comment>,
@@ -334,6 +336,14 @@ impl Tree {
         self.0.borrow_dependent().declarations.iter_enumerated()
     }
 
+    /// Whether a host put the declaration together from a pattern and an expression it read apart,
+    /// so that no parser read it as one statement.
+    #[must_use]
+    pub fn is_assembled(&self, identifier: DeclarationIdentifier) -> bool {
+        let assembled = &self.0.borrow_dependent().assembled_declarations;
+        assembled.binary_search(&identifier).is_ok()
+    }
+
     /// Every pattern kept apart from a program, with its identifier, in the order kept.
     pub fn patterns(
         &self,
@@ -363,28 +373,17 @@ impl Tree {
         &self.0.borrow_dependent().comments
     }
 
-    /// Whether any node upstream's parser keeps parentheses around had them.
-    #[must_use]
-    pub fn has_parentheses(&self) -> bool {
-        self.parentheses_table()
-            .is_some_and(|table| !table.is_empty())
-    }
-
-    /// How many pairs of parentheses the source wrapped around the node at `span`, in a snippet's
-    /// parameters or around a `bind:` value, the places upstream's parser keeps them.
+    /// How many pairs of parentheses the source wrapped around the sequence at `span`, the root of
+    /// a template expression, or around a `bind:` value.
     #[must_use]
     pub fn parentheses(&self, span: oxc_span::Span) -> u8 {
-        let Some(parentheses) = self.parentheses_table() else {
+        let Some(rare) = self.0.borrow_dependent().rare.as_deref() else {
             return 0;
         };
+        let parentheses = &rare.parentheses;
         parentheses
             .binary_search_by_key(&(span.start, span.end), |&(s, _)| (s.start, s.end))
             .map_or(0, |i| parentheses[i].1)
-    }
-
-    fn parentheses_table(&self) -> Option<&[(oxc_span::Span, u8)]> {
-        let rare = self.0.borrow_dependent().rare.as_deref()?;
-        Some(&rare.parentheses)
     }
 }
 
