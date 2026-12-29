@@ -8,11 +8,11 @@
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
 
-use super::Lines;
 use super::comments::{Comment, attach};
 use super::parentheses::parenthesized;
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
+use super::{Lines, Origin};
 
 /// Writes the AST: the component's nodes through its own methods, and each JavaScript part
 /// through oxc's serializer.
@@ -51,6 +51,10 @@ pub(super) struct Writer<'w> {
     hoisted: Option<splice::Hoisted>,
     /// The span of the type parameters written last, in bytes.
     type_parameters: [u32; 2],
+    /// Where the parse of the part being written started.
+    origin: Origin,
+    /// Where the parse that read each comment started, once a part offers it.
+    comment_origins: Vec<Option<Origin>>,
 }
 
 #[derive(Clone, Copy)]
@@ -85,6 +89,8 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
+            origin: Origin::new(0, lines, svelte_lines, false),
+            comment_origins: vec![None; comments.len()],
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -160,8 +166,26 @@ impl<'w> Writer<'w> {
         self.out.settle();
     }
 
-    /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
-    pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
+    /// Where an acorn parse that starts reading at `at` places what it reads.
+    pub(super) fn origin(&self, at: u32, script: bool) -> Origin {
+        Origin::new(at, self.lines, self.svelte_lines, script)
+    }
+
+    /// Places the `comments` as the parse that starts at `origin` read them.
+    pub(super) fn read_comments(&mut self, comments: std::ops::Range<usize>, origin: Origin) {
+        self.comment_origins[comments].fill(Some(origin));
+    }
+
+    /// A JavaScript part read from `origin`, with the `candidates` of [`Self::comments`] svelte
+    /// attaches to it.
+    pub(super) fn javascript(
+        &mut self,
+        node: &impl ESTree,
+        candidates: std::ops::Range<usize>,
+        origin: Origin,
+    ) {
+        self.origin = origin;
+        self.read_comments(candidates.clone(), origin);
         // A part with comments, or with types that may be in parentheses, needs its shape, which
         // places them once the part is written.
         let typed = self.typescript && !self.tokens.is_empty();
@@ -226,14 +250,14 @@ impl<'w> Writer<'w> {
         for (index, comment) in comments.iter().enumerate() {
             self.comment_fields(index);
             // svelte's locator places a comment it reads itself; acorn the others.
-            let lines = if comment.in_tag {
-                self.svelte_lines
-            } else {
-                self.lines
+            let place = |at: u32| match self.comment_origins[index] {
+                _ if comment.in_tag => self.svelte_lines.line_column(at),
+                Some(origin) => origin.place(at, self.lines),
+                None => self.lines.line_column(at),
             };
             let (start, end) = (
-                lines.line_column(comment.span.start_offset),
-                lines.line_column(comment.span.end_offset),
+                place(comment.span.start_offset),
+                place(comment.span.end_offset),
             );
             self.key("loc").places(&start, &end, comment.in_tag);
             self.end();
@@ -256,6 +280,7 @@ impl<'w> Writer<'w> {
         tag: rsvelte_kernel::source::positions::Span,
         content_end: u32,
         candidates: std::ops::Range<usize>,
+        origin: Origin,
         markup_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
         tokens: &'w [Token],
     ) {
@@ -268,7 +293,7 @@ impl<'w> Writer<'w> {
         });
         self.program_comments = markup_comments;
         self.tokens = tokens;
-        self.javascript(program, candidates);
+        self.javascript(program, candidates, origin);
         self.program = None;
         self.program_comments.clear();
         self.tokens = &[];
@@ -277,7 +302,10 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
-        let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
+        let (start, end) = (
+            self.origin.place(start, self.lines),
+            self.origin.place(end, self.lines),
+        );
         self.key("start").number(start.character);
         self.key("end").number(end.character);
         if location {

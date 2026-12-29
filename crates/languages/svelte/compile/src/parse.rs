@@ -103,6 +103,68 @@ impl Lines {
         self.line.set(line);
         at
     }
+
+    /// Where the line of `byte` starts, in bytes of the component.
+    fn line_start(&self, byte: u32) -> u32 {
+        let line = self.index.line(byte.saturating_sub(self.start));
+        let span = self.index.line_span(line).expect("a line of the text");
+        span.start_offset + self.start
+    }
+}
+
+/// Where an acorn parse of a JavaScript part starts reading. acorn counts its lines from the last
+/// `\n` before that point, at the line its caller gives there, and then at each ECMAScript line
+/// terminator it reads.
+#[derive(Clone, Copy)]
+struct Origin {
+    /// In bytes.
+    at: u32,
+    /// The line of `at`, counted at every ECMAScript line terminator of the component.
+    at_line: u32,
+    /// The line acorn gives the start of the `\n` line of `at`, and where that line starts, in
+    /// UTF-16 code units.
+    line: u32,
+    line_start: u32,
+}
+
+impl Origin {
+    /// For a script, svelte gives acorn the text before it as spaces and newlines, so the line
+    /// counts only `\n`. For a template part, acorn counts every terminator before the line.
+    fn new(at: u32, acorn: &Lines, svelte: &Lines, script: bool) -> Self {
+        let start = svelte.line_start(at);
+        let begins = acorn.line_column(start);
+        Self {
+            at,
+            at_line: acorn.line_column(at).line,
+            line: if script {
+                svelte.line_column(start).line
+            } else {
+                begins.line
+            },
+            line_start: begins.character,
+        }
+    }
+
+    /// The place acorn gives `byte`, which `acorn` places as if the parse read the component from
+    /// its start. The parse does not read a byte before it, such as an HTML comment before a
+    /// script, which keeps that place.
+    fn place(self, byte: u32, acorn: &Lines) -> LineColumn {
+        let at = acorn.line_column(byte);
+        if byte < self.at {
+            at
+        } else if at.line > self.at_line {
+            LineColumn {
+                line: self.line + at.line - self.at_line,
+                ..at
+            }
+        } else {
+            LineColumn {
+                line: self.line,
+                column: at.character - self.line_start,
+                character: at.character,
+            }
+        }
+    }
 }
 
 /// Every JavaScript comment of the component, in document order.
@@ -201,6 +263,16 @@ impl<'a> Printer<'a> {
         self.out.key("options");
         self.options();
         self.out.key("comments");
+        // The scripts come after the list, which places their comments as their parses do.
+        for script in component.scripts() {
+            let (start, end) = (script.content.start_offset, script.content.end_offset);
+            let read = self
+                .comments
+                .partition_point(|c| c.span.start_offset < start)
+                ..self.comments.partition_point(|c| c.span.start_offset < end);
+            let origin = self.out.origin(start, true);
+            self.out.read_comments(read, origin);
+        }
         self.out.comments();
         if let Some(script) = &component.instance {
             self.out.key("instance");
@@ -246,6 +318,7 @@ impl<'a> Printer<'a> {
             script.span,
             content_end,
             candidates,
+            self.out.origin(script.content.start_offset, true),
             markup_comments,
             self.component.javascript.get_program_tokens(script.program),
         );
@@ -339,7 +412,12 @@ impl<'a> Printer<'a> {
             edge = comments[end].span.end_offset;
             end += 1;
         }
-        self.out.javascript(node, start..end);
+        // svelte's acorn starts at the first comment or token of the part.
+        let first = comments[start..end].first().map(|c| c.span.start_offset);
+        let origin = self
+            .out
+            .origin(first.map_or(span.start, |c| c.min(span.start)), false);
+        self.out.javascript(node, start..end, origin);
     }
 
     /// The HTML comment just before the `<script>` or `<style>` at `start`, with only

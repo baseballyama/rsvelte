@@ -132,3 +132,22 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
 }
+
+#[test]
+fn a_part_counts_lines_from_where_its_parse_starts() {
+    // A template part skips the terminators before it on its `\n` line.
+    let json = syntax_tree("{a}\u{2028}{b + \u{2028}c}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":5,"end":6,"#,
+        r#""loc":{"start":{"line":1,"column":5},"end":{"line":1,"column":6}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"c","start":10,"end":11,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    // A script counts only the `\n` before it.
+    let json = syntax_tree("\u{2028}<script>\nlet a;</script>");
+    assert!(json.contains(
+        r#""start":10,"end":16,"loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":6}}"#
+    ));
+}
