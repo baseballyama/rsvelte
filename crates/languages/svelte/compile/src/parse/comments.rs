@@ -132,17 +132,9 @@ pub(super) fn attach(
             root = index;
         }
     }
-    for (node, children) in shape.nodes.iter().zip(&mut children) {
-        if children.len() > 1 && is_reordered(node.kind) {
-            let child = |&child: &u32| &shape.nodes[child as usize];
-            let generic = (children.iter().map(child))
-                .any(|child| child.key == "typeParameters" && child.start > node.start);
-            children.sort_by_key(|index| walk_order(node.kind, child(index).key, generic));
-        }
-    }
     let mut walk = Walk {
         nodes: &shape.nodes,
-        children: &children,
+        children,
         comments,
         source,
         enclosing_end,
@@ -164,8 +156,13 @@ pub(super) fn attach(
             walk.attached.trailing[root as usize].extend(rest);
         }
     }
-    let mut attached = walk.attached;
-    attached.rest = walk.queue.front().copied().unwrap_or(end);
+    let Walk {
+        mut attached,
+        children,
+        queue,
+        ..
+    } = walk;
+    attached.rest = queue.front().copied().unwrap_or(end);
     // The wrappers of a node are in order from the innermost out.
     for wrapper in (written..count).rev() {
         let (Some(leading), Some(trailing)) = (attached.leading.pop(), attached.trailing.pop())
@@ -216,7 +213,7 @@ fn walk_order(kind: &str, key: &str, generic: bool) -> u8 {
 
 struct Walk<'a> {
     nodes: &'a [Shaped],
-    children: &'a [Vec<u32>],
+    children: Vec<Vec<u32>>,
     comments: &'a [Comment],
     source: &'a str,
     enclosing_end: Option<u32>,
@@ -237,9 +234,21 @@ impl Walk<'_> {
             self.queue.pop_front();
             self.attached.leading[index as usize].push(comment);
         }
-        for &child in &self.children[index as usize] {
+        // The rest of the walk only attaches comments.
+        if self.queue.is_empty() {
+            return;
+        }
+        let mut children = std::mem::take(&mut self.children[index as usize]);
+        if children.len() > 1 && is_reordered(node.kind) {
+            let child = |&child: &u32| &self.nodes[child as usize];
+            let generic = (children.iter().map(child))
+                .any(|child| child.key == "typeParameters" && child.start > node.start);
+            children.sort_by_key(|index| walk_order(node.kind, child(index).key, generic));
+        }
+        for &child in &children {
             self.visit(child);
         }
+        self.children[index as usize] = children;
         let Some(&next) = self.queue.front() else {
             return;
         };
