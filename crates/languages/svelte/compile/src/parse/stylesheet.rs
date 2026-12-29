@@ -49,7 +49,7 @@ impl Printer<'_> {
                 self.out.object();
                 self.out.key("type").kind("Atrule");
                 self.span(rule.span);
-                self.css_name(*name);
+                self.stylesheet_name(*name);
                 self.out
                     .key("prelude")
                     .string(&value(prelude.text(self.source)));
@@ -195,7 +195,7 @@ impl Printer<'_> {
     }
 
     /// A name as svelte's AST spells it, with the escapes it keeps.
-    fn css_name(&mut self, name: Span) {
+    fn stylesheet_name(&mut self, name: Span) {
         let name = svelte_identifier(name.text(self.source));
         self.out.key("name").string(&name);
     }
@@ -206,11 +206,11 @@ impl Printer<'_> {
         match simple {
             Simple::Type(span) | Simple::Universal(span) => {
                 self.out.key("type").kind("TypeSelector");
-                self.css_name(*span);
+                self.stylesheet_name(*span);
             }
             Simple::NamespacedType { span, name } => {
                 self.out.key("type").kind("TypeSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
                 let namespace = &source[span.start_offset as usize..name.start_offset as usize];
                 self.out
                     .key("namespace")
@@ -226,11 +226,11 @@ impl Printer<'_> {
             }
             Simple::Class { name, .. } => {
                 self.out.key("type").kind("ClassSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
             }
             Simple::Identifier { name, .. } => {
                 self.out.key("type").kind("IdSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
             }
             Simple::Attribute {
                 name,
@@ -239,7 +239,7 @@ impl Printer<'_> {
                 ..
             } => {
                 self.out.key("type").kind("AttributeSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
                 if let Some(Matcher {
                     operator, value, ..
                 }) = matcher
@@ -278,7 +278,7 @@ impl Printer<'_> {
                 ..
             } => {
                 self.out.key("type").kind("PseudoClassSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
                 self.out.key("args");
                 if arguments.is_some() {
                     self.selector_list(selectors);
@@ -290,7 +290,7 @@ impl Printer<'_> {
                 name, selectors, ..
             } => {
                 self.out.key("type").kind("PseudoElementSelector");
-                self.css_name(*name);
+                self.stylesheet_name(*name);
                 if !selectors.is_empty() {
                     self.out.key("args");
                     self.selector_list(selectors);

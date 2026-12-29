@@ -134,7 +134,7 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
-fn a_css_name_keeps_an_escape_that_is_not_hexadecimal() {
+fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
     let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
     assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
     assert!(json.contains(r#""type":"ClassSelector","name":"10""#));
