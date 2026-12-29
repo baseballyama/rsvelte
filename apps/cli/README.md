@@ -100,7 +100,8 @@ in Rust, such as TypeScript, JSON, CSS and Markdown files. It formats a `.svelte
 options that oxfmt would give prettier-plugin-svelte, and it sorts imports and formats `/** */`
 comments in its scripts as oxfmt does. It also formats the `svelte` code blocks of a Markdown
 file. `format` never runs Prettier, so it skips the files that oxfmt hands to Prettier.
-`"svelte": false` in the configuration turns Svelte formatting off. Like oxfmt, `format` refuses
+Like oxfmt, `format` formats `.svelte` files whatever `svelte` in the configuration says: list
+them in `ignorePatterns` to leave them as they are. Also like oxfmt, `format` refuses
 a configuration that sets `experimentalTernaries`, which oxc does not print yet. `rsvelte.config`
 does not configure `format`.
 

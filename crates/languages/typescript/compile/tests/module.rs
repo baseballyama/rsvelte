@@ -58,6 +58,25 @@ fn an_import_or_export_of_types_only_stays_without_its_specifiers() {
     }
 }
 
+/// The comments a blank line sets apart at the head of a file stay where the emit erases the first
+/// statement, as TypeScript's detached comments do. A comment right before that statement goes.
+#[test]
+fn the_header_of_a_file_goes_to_the_first_statement_left() {
+    for (source_text, expected) in [
+        (
+            "/** @license MIT */\n\nimport type { X } from \"x\";\nconst a = 1;\n",
+            "/** @license MIT */\nconst a = 1;\nexport {};\n",
+        ),
+        (
+            "// a\n// b\n\ntype X = 1;\nconst a = 1;\n",
+            "\"use strict\";\n// a\n// b\nconst a = 1;\n",
+        ),
+        ("// a\n\n// b\nexport type X = 1;\n", "// a\nexport {};\n"),
+    ] {
+        assert_eq!(emitted(source_text), expected, "{source_text}");
+    }
+}
+
 fn emitted(source_text: &str) -> String {
     let allocator = Allocator::default();
     let parsed = Parser::new(&allocator, source_text, SourceType::ts()).parse();

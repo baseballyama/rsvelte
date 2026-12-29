@@ -112,7 +112,10 @@ fn a_comment_before_a_bound_sequence_goes_with_the_parentheses_the_plugin_keeps(
         ),
         (
             "<input bind:value={\n    /** Foo */\n    x,\n    /** Bar */\n    y\n}/>\n",
-            "<input\n  bind:value={\n    /** Foo */\n    (x,\n    /** Bar */\n    y)\n  }\n/>\n",
+            // Prettier prints `/** Foo */`, `(x,`, `/** Bar */` and `y)` on four lines at one
+            // indentation; oxc indents the lines between the parentheses.
+            "<input\n  bind:value={\n    /** Foo */ (\n      x,\n      /** Bar */\n      y\n    \
+             )\n  }\n/>\n",
         ),
         (
             "<input bind:value={// a\n() => v, (n) => (v = n)}/>\n",
@@ -186,5 +189,13 @@ fn a_comment_is_lost_unless_a_kept_span_holds_it_and_the_first_reason_to_drop_it
             &[(s(2, 3), "first"), (s(2, 3), "second")]
         ),
         Some(("first", s(2, 3)))
+    );
+}
+
+#[test]
+fn a_line_comment_after_a_snippets_last_parameter_leaves_no_space_before_the_brace() {
+    assert_eq!(
+        formatted("{#snippet row(a // note\n)}<p>{a}</p>{/snippet}\n"),
+        "{#snippet row(\n  a, // note\n)}<p>{a}</p>{/snippet}\n"
     );
 }

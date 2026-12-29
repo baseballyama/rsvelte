@@ -5,8 +5,8 @@
 use oxc_allocator::ArenaVec;
 use oxc_ast::ast::{Expression, Program};
 use oxc_formatter::{
-    ExpressionLayout, ExpressionRoot, JsEmbeddedIn, JsFormatOptions, JsRoot, ProgramLayout,
-    ProgramSemicolons, QuoteStyle,
+    ExpressionLayout, ExpressionRoot, HostSequence, JsEmbeddedIn, JsFormatOptions, JsRoot,
+    ProgramLayout, ProgramSemicolons, QuoteStyle,
 };
 use oxc_formatter_core::{FormatElement, LineMode, Tag};
 use oxc_span::SourceType;
@@ -87,18 +87,21 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
         adjust: Adjust,
     ) -> R<FormatElement<'x>> {
         let text = span.text(self.source_text);
-        let ir = self.format_javascript(text, parsed, span, part, adjust.single_quote)?;
+        let sequence = if adjust.remove_parentheses {
+            HostSequence::Values
+        } else {
+            HostSequence::Code
+        };
+        let quote = adjust.single_quote;
+        let ir = self.format_javascript(text, parsed, span, (part, sequence), quote)?;
         // Prettier's `removeLines` means flat; its expanded states that survive it are a quirk.
-        let mut ir = if adjust.single_line {
+        let ir = if adjust.single_line {
             let mut ir = ir;
             break_after_line_comments(&mut ir);
             self.embedder.embedding.remove_soft_lines(ir)
         } else {
             ir
         };
-        if adjust.remove_parentheses {
-            remove_parentheses(&mut ir);
-        }
         let in_parens = adjust.leading_slash == LeadingSlash::ClosesBlock && starts_with_regex(&ir);
         let e = Embedding::kept(ir);
         Ok(if in_parens { self.in_parentheses(e) } else { e })
@@ -114,13 +117,14 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
     }
 
     /// `text`, the code at `span`, formatted as `part`; from `parsed`, the component's tree of
-    /// the expression it is, where that tree is the one the formatter would parse.
+    /// the expression it is, where that tree is the one the formatter would parse. `sequence` is
+    /// how an expression reads at its root.
     pub(super) fn format_javascript(
         &mut self,
         text: &str,
         parsed: Option<&'a Expression<'a>>,
         span: Span,
-        part: Part,
+        (part, sequence): (Part, HostSequence),
         single_quote: bool,
     ) -> R<ArenaVec<'x, FormatElement<'x>>> {
         let parsed = parsed.filter(|_| self.parse_is_the_formatters(span));
@@ -149,7 +153,8 @@ impl<'a, 'x> Printer<'a, '_, 'x> {
             tailwind_classes: false,
             ends_at_double_brace: false,
             reads_as_statements: false,
-            in_parens: false,
+            sequence,
+            regex_start_in_parens: false,
             without_parent: true,
             in_jsx_braces: false,
             host_suffix: 0,
@@ -266,7 +271,13 @@ impl<'x> Printer<'_, '_, 'x> {
     /// the `function ` and the body off.
     pub(super) fn snippet_signature(&mut self, head: Span) -> R<FormatElement<'x>> {
         let text = format!("function {} {{}}", head.text(self.source_text));
-        let mut ir = self.format_javascript(&text, None, head, Part::Statement, false)?;
+        let mut ir = self.format_javascript(
+            &text,
+            None,
+            head,
+            (Part::Statement, HostSequence::Code),
+            false,
+        )?;
         if !strip_function(&mut ir) {
             return Err(Unsupported::at(
                 "a snippet head that oxc prints another way",
@@ -317,11 +328,21 @@ fn strip_function(ir: &mut ArenaVec<'_, FormatElement<'_>>) -> bool {
     if !(end >= 1 && is_token(&ir[end], "}") && is_token(&ir[end - 1], "{")) {
         return false;
     }
-    // oxc writes a space for the return type it does not have and one before the body.
+    // oxc writes a space for the return type it does not have and one before the body, with the
+    // boundary between them that keeps a line comment out of the body.
+    let is_gap = |e: &_| {
+        matches!(
+            e,
+            FormatElement::Space | FormatElement::LineSuffixBoundary { .. }
+        )
+    };
     let body = ir[..end - 1]
         .iter()
-        .rposition(|e| !matches!(e, FormatElement::Space))
+        .rposition(|e| !is_gap(e))
         .map_or(0, |i| i + 1);
+    let boundary = (ir[body..end - 1].iter())
+        .position(|e| matches!(e, FormatElement::LineSuffixBoundary { .. }))
+        .map(|i| ir[body + i].clone());
     let Some(start) = ir
         .iter()
         .position(|e| !matches!(e, FormatElement::Tag(t) if t.is_start()))
@@ -334,30 +355,9 @@ fn strip_function(ir: &mut ArenaVec<'_, FormatElement<'_>>) -> bool {
         return false;
     }
     ir.drain(body..=end);
+    ir.extend(boundary);
     ir.drain(start..start + 2);
     true
-}
-
-/// The plugin's `removeParentheses` on a sequence oxc prints in parentheses (`(a, b)`).
-fn remove_parentheses(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
-    // The comments before the sequence print as texts and lines ahead of its `(`.
-    let start = ir.iter().position(|e| match e {
-        FormatElement::Tag(_)
-        | FormatElement::Text { .. }
-        | FormatElement::Line(_)
-        | FormatElement::ExpandParent => false,
-        FormatElement::Token { text } => !text.as_str().trim().is_empty(),
-        _ => true,
-    });
-    let end = last_content(ir);
-    if let (Some(start), Some(end)) = (start, end)
-        && start < end
-        && is_token(&ir[start], "(")
-        && is_token(&ir[end], ")")
-    {
-        ir.remove(end);
-        ir.remove(start);
-    }
 }
 
 /// Whether the code `ir` prints starts with a regular expression, not with a comment.
@@ -393,7 +393,7 @@ fn break_after_line_comments(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
     let mut pending = false;
     for element in &mut flat {
         match element {
-            FormatElement::Tag(Tag::StartLineSuffix) => in_suffix = true,
+            FormatElement::Tag(Tag::StartLineSuffix(_)) => in_suffix = true,
             FormatElement::Tag(Tag::EndLineSuffix) => in_suffix = false,
             FormatElement::Text { text, .. } if in_suffix && is_line_comment(text.as_str()) => {
                 pending = true;
@@ -402,7 +402,7 @@ fn break_after_line_comments(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
                 *element = FormatElement::Line(LineMode::Hard);
                 pending = false;
             }
-            FormatElement::Line(_) | FormatElement::LineSuffixBoundary => pending = false,
+            FormatElement::Line(_) | FormatElement::LineSuffixBoundary { .. } => pending = false,
             _ => {}
         }
     }

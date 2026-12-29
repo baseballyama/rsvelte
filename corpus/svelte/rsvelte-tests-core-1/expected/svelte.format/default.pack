@@ -2814,17 +2814,6 @@ https://svelte.dev/e/js_parse_error
 <button onclick={bump}>{doubled}</button>
 <Child {value} />
 
-=== 185 async_arrow_body_continuation/a_statement_continued_on_the_next_line_matches_upstream/1d061360fe59382d.svelte	svelte
-<script>
-  let { a } = $props();
-  const first = await Promise.resolve(1);
-  let d = $derived(a);
-  let s = $state(0);
-  const both = a /* note */ || d;
-</script>
-
-<p>{first}{d}{s}</p>
-
 === 185 async_arrow_body_continuation/a_statement_continued_on_the_next_line_matches_upstream/43d9d9cfb4263645.svelte	svelte
 <script>
   let { a } = $props();
@@ -3947,16 +3936,6 @@ https://svelte.dev/e/expected_token
   let x = $state(1);
   async function f() {
     return /** @type {T} */ (await g());
-  }
-</script>
-
-<p>{x}{f}</p>
-
-=== 119 await_comment_run_relocation/a_runes_instance_script_relocates_the_run_too/488c293d3b302fa1.svelte	svelte
-<script>
-  let x = $state(1);
-  async function f() {
-    return /* c */ (await load())();
   }
 </script>
 
@@ -8924,25 +8903,6 @@ class C extends B { f = () => { super(); }; }
 
 <p>ok</p>
 
-=== 241 client_function_body_comment_2527/function_body_comments_are_not_duplicated_into_parameters/d560e79b514c0721.svelte	svelte
-<script>
-  let n = $state(0);
-  function a(x) {
-    return g(/* c */ x);
-  }
-  function b(x) {
-    return (x + /* c */ n) * 2;
-  }
-  function c(x) {
-    return /* c */ x;
-  }
-  function d(x) {
-    return x /* c */;
-  }
-</script>
-
-<p>{n}</p>
-
 === 81 client_read_reactivity_3263_3289_3298/a_direct_function_read_is_not_reactive/f31913f63ad3ff24.svelte	svelte
 <script>
   function a() {
@@ -10917,12 +10877,6 @@ class C extends B { f = () => { super(); }; }
 </script>
 
 <p>{a}</p>
-
-=== 63 compiler/phases/phase3_transform/client/tests/block_comment_before_binary_rhs_keeps_the_rhs_in_the_initializer/9adcef7b09c39fac.svelte	svelte
-<script>
-  let g = 1;
-  let x = g /* ; ) } c */ + h;
-</script>
 
 === 127 compiler/phases/phase3_transform/client/tests/changed_instance_source_falls_back_to_state_transform_reparse/6c7504ceee12c76f.svelte	svelte
 <script>

@@ -11440,6 +11440,7 @@
 "svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
 
 ["svelte/layerchart/packages/layerchart/src/lib/components/graph/Sankey.svelte".skip]
+"svelte.format/default" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#return-member-comment-no-parens"
 "svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
 
 ["svelte/layerchart/packages/layerchart/src/lib/components/hierarchy/Treemap.svelte".skip]
@@ -11661,3 +11662,45 @@
 
 ["svelte/rsvelte/pattern/adversarial/expressions/regex-zoo.svelte".skip]
 "svelte.format" = "upstream bug: prettier-plugin-svelte 4.2.0 drops the parentheses around a regular expression that starts a markup tag (`{(/a/).b}` prints as `{/a/.b}`), which Svelte reads as a block's closing tag, so the output does not compile"
+
+["svelte/rsvelte-tests-core-1/async_arrow_body_continuation/a_statement_continued_on_the_next_line_matches_upstream/1d061360fe59382d.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#mid-line-block-comment"
+
+["svelte/rsvelte-tests-core-1/await_comment_run_relocation/a_runes_instance_script_relocates_the_run_too/488c293d3b302fa1.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#kept-paren-comment-position"
+
+["svelte/rsvelte-tests-core-1/client_function_body_comment_2527/function_body_comments_are_not_duplicated_into_parameters/d560e79b514c0721.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#paren-comment-fixpoint"
+
+["svelte/rsvelte-tests-core-1/compiler/phases/phase3_transform/client/tests/block_comment_before_binary_rhs_keeps_the_rhs_in_the_initializer/9adcef7b09c39fac.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#mid-line-block-comment"
+
+["svelte/rsvelte-tests-core-2/props_comment_trailing_4448/a_line_comment_before_the_call_is_left_where_it_was/21387f022daaf352.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/rsvelte-tests-core-2/props_initializer_comment_3515/a_rest_pattern_comment_flushes_before_the_template_member_it_precedes/fa9cacc4b243af03.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/rsvelte-tests-core-2/props_initializer_comment_3515/line_comment_after_props_assignment_breaks_the_prop_call/b4e86adb5958aadb.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/rsvelte-tests-core-3/type_literal_head_comment_repeat/no_type_head_repeats_its_comment/2944378b8f9d54f0.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#type-own-line-comment"
+
+["svelte/rsvelte/pattern/issues/2705-block-comment-binary-rhs.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#mid-line-block-comment"
+
+["svelte/rsvelte/pattern/issues/3515-props-default-line-comment.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/rsvelte/pattern/issues/3515-props-plain-line-comment.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/rsvelte/pattern/issues/3515-props-rest-line-comment.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#comment-free-layout-kept"
+
+["svelte/svelte-eslint-parser/tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte".skip]
+"svelte.format" = "upstream bug: prettier-plugin-svelte 4.1.1 prints a block header through removeLines, so the line after a line comment in it loses its indent and the closing parenthesis lands at the header's column; we keep that break inside the arguments' indent"
+
+["svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/function-binding-with-comment01-input.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#sequence-indent-in-parens"

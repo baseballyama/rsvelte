@@ -9,6 +9,7 @@ allow-print-in-tests = true
 # graph (petgraph) each take their own hashbrown, and petgraph's takes foldhash 0.1.
 # oxc_allocator takes windows-sys 0.101 and tokio takes windows-link 0.101, while other crates
 # still take windows-sys 0.61 and windows-link 0.2.
+# oxc takes smallvec 2, while parking_lot, idna and serde-saphyr still take smallvec 1.
 allowed-duplicate-crates = [
   "syn",
   "embedded-io",
@@ -16,6 +17,7 @@ allowed-duplicate-crates = [
   "foldhash",
   "windows-sys",
   "windows-link",
+  "smallvec",
 ]
 # A real path reaches TypeScript, the content mapper and the output, and on Windows the
 # standard library gives it as `\\?\C:\…`, which TypeScript 7 refuses.
