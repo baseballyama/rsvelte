@@ -67,24 +67,19 @@ impl<'o> Emitter<'_, 'o> {
         let branch = self.transition_branch(branch);
         let Some(test) = test else { return branch };
         let test = self.source(test);
-        let mut arguments = Vec::with_capacity(3);
-        arguments.push(branch);
-        if branches.len() > 1 {
+        let otherwise = (branches.len() > 1).then(|| {
             let otherwise = self.if_chain(&branches[1..]);
-            arguments.push(
-                if self.structural(branches[1], DirectiveName::Else).is_some() {
-                    otherwise
-                } else {
-                    self.arrow(otherwise)
-                },
-            );
-        }
+            if self.structural(branches[1], DirectiveName::Else).is_some() {
+                otherwise
+            } else {
+                self.arrow(otherwise)
+            }
+        });
         if is_expression_async(test) {
-            return self.async_if(test, arguments);
+            return self.async_if(test, branch, otherwise);
         }
         let test = self.expression(test);
-        arguments.insert(0, self.arrow(test));
-        self.call("createIf", arguments)
+        self.if_fragment(test, branch, otherwise)
     }
 
     fn loop_or_node(

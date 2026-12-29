@@ -180,30 +180,30 @@ export default $$v_defineVaporComponent({
 		});
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
-		const $$v_n8 = $$v_createDynamicComponent(() => UI.value.Button, { $: [() => $$component_props({
+		const $$v_n8 = $$v_createDynamicComponent(() => UI.value.Button, () => $$component_props({
 			"count": value.value,
 			"label": "member"
-		})] });
+		}), null, 8);
 		const $$v_n10 = $$v_n9();
 		const $$v_n11 = $$v_n10.firstChild;
-		const $$v_n12 = $$v_createDynamicComponent(() => UI.value.nested.Button, { $: [() => $$component_props({
+		const $$v_n12 = $$v_createDynamicComponent(() => UI.value.nested.Button, () => $$component_props({
 			"count": value.value,
 			"label": "nested"
-		})] });
+		}), null, 8);
 		const $$v_n14 = $$v_n13();
 		const $$v_n15 = $$v_n14.firstChild;
 		const $$v_n22 = $$v_createFor(() => $$each(items.value), (item) => {
 			const $$v_n21 = $$v_createFor(() => [item.value.component], (Local) => {
-				const $$v_n16 = $$v_createDynamicComponent(() => item.value.component, { $: [() => $$component_props({
+				const $$v_n16 = $$v_createDynamicComponent(() => item.value.component, () => $$component_props({
 					"count": value.value,
 					"label": `item:${item.value.id}`
-				})] });
+				}), null, 8);
 				const $$v_n18 = $$v_n17();
 				const $$v_n19 = $$v_n18.firstChild;
-				const $$v_n20 = $$v_createDynamicComponent(() => Local.value, { $: [() => $$component_props({
+				const $$v_n20 = $$v_createDynamicComponent(() => Local.value, () => $$component_props({
 					"count": value.value,
 					"label": `local:${item.value.id}`
-				})] });
+				}), null, 8);
 				return [
 					$$v_n16,
 					$$v_n19,

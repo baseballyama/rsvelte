@@ -45,7 +45,7 @@ export default $$v_defineVaporComponent({
 	setup(__props) {
 		const $$props = __props;
 		const $$attrs = $$rest_props($$useAttrs());
-		const $$v_n0 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ ...$$attrs })] });
+		const $$v_n0 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ ...$$attrs }), null, 8);
 		return [$$v_n0];
 	}
 });

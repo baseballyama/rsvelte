@@ -149,6 +149,11 @@ const $$v_n33 = $$v_template("<button class=\"item\">");
 const $$v_n35 = $$v_template(" ");
 const $$v_n39 = $$v_template("<p>");
 const $$v_n41 = $$v_template("<span>empty</span>");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 export default $$v_defineVaporComponent({
 	inheritAttrs: false,
 	setup(__props) {
@@ -200,7 +205,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n22 = $$v_n21();
 		const $$v_n23 = $$v_n22.firstChild;
 		const $$v_n45 = $$v_createFor(() => [$$each(groups.value)], ($$each_collection_522) => {
-			const $$v_n44 = $$v_createIf(() => $$each_collection_522.value.length, () => {
+			const $$v_n44 = $$if_else(() => $$each_collection_522.value.length, () => {
 				const $$v_n38 = $$v_createFor(() => $$each_collection_522.value, (group, i) => {
 					const $$v_n25 = $$v_n24();
 					const $$v_n27 = $$v_n26();

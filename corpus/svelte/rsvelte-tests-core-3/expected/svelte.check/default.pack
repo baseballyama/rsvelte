@@ -30546,11 +30546,23 @@
 	}
 ]
 
-=== 431 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/2368aa93251f8c9b.svelte	json
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/2368aa93251f8c9b.svelte	json
 [
 	{
-		"code": 2882,
-		"message": "Cannot find module or type declarations for side-effect import of 'm'.",
+		"code": 1235,
+		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
+		"start": {
+			"line": 1,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"character": 9
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
 		"start": {
 			"line": 1,
 			"character": 21
@@ -30559,7 +30571,11 @@
 			"line": 1,
 			"character": 24
 		}
-	},
+	}
+]
+
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/3b32a555ceac0452.svelte	json
+[
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -30571,14 +30587,10 @@
 			"line": 1,
 			"character": 9
 		}
-	}
-]
-
-=== 423 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/3b32a555ceac0452.svelte	json
-[
+	},
 	{
-		"code": 2307,
-		"message": "Cannot find module 'm' or its corresponding type declarations.",
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
 		"start": {
 			"line": 1,
 			"character": 33
@@ -30586,18 +30598,6 @@
 		"end": {
 			"line": 1,
 			"character": 36
-		}
-	},
-	{
-		"code": 1235,
-		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
-		"start": {
-			"line": 1,
-			"character": 0
-		},
-		"end": {
-			"line": 1,
-			"character": 9
 		}
 	}
 ]
@@ -30618,20 +30618,8 @@
 	}
 ]
 
-=== 423 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/5abb75b1455f44c5.svelte	json
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/5abb75b1455f44c5.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module 'm' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 45
-		},
-		"end": {
-			"line": 1,
-			"character": 48
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -30642,6 +30630,18 @@
 		"end": {
 			"line": 1,
 			"character": 7
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 1,
+			"character": 45
+		},
+		"end": {
+			"line": 1,
+			"character": 48
 		}
 	}
 ]
@@ -30710,20 +30710,8 @@
 	}
 ]
 
-=== 423 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/c367ee99f4d4b92d.svelte	json
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/c367ee99f4d4b92d.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module 'm' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 32
-		},
-		"end": {
-			"line": 1,
-			"character": 35
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -30734,6 +30722,18 @@
 		"end": {
 			"line": 1,
 			"character": 9
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 1,
+			"character": 32
+		},
+		"end": {
+			"line": 1,
+			"character": 35
 		}
 	}
 ]
@@ -30770,20 +30770,8 @@
 	}
 ]
 
-=== 423 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/d491e94ca7c20db5.svelte	json
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/d491e94ca7c20db5.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module 'm' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 28
-		},
-		"end": {
-			"line": 1,
-			"character": 31
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -30794,6 +30782,18 @@
 		"end": {
 			"line": 1,
 			"character": 9
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 1,
+			"character": 28
+		},
+		"end": {
+			"line": 1,
+			"character": 31
 		}
 	}
 ]
@@ -30814,20 +30814,8 @@
 	}
 ]
 
-=== 423 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/fb30f1a4eeed4dc6.svelte	json
+=== 422 ts_grammar_rule_parser_parity/a_namespace_import_or_reexport_is_not_a_parse_error/fb30f1a4eeed4dc6.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module 'm' or its corresponding type declarations.",
-		"start": {
-			"line": 1,
-			"character": 37
-		},
-		"end": {
-			"line": 1,
-			"character": 40
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -30838,6 +30826,18 @@
 		"end": {
 			"line": 1,
 			"character": 9
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 1,
+			"character": 37
+		},
+		"end": {
+			"line": 1,
+			"character": 40
 		}
 	}
 ]
@@ -32767,18 +32767,30 @@
 	}
 ]
 
-=== 221 ts_only_nodes_in_parse_ast_4195/an_external_module_reference_carries_its_literal/766434abf47b9e47.svelte	json
+=== 643 ts_only_nodes_in_parse_ast_4195/an_external_module_reference_carries_its_literal/766434abf47b9e47.svelte	json
 [
 	{
-		"code": 1232,
-		"message": "An import declaration can only be used at the top level of a namespace or module.",
+		"code": 1202,
+		"message": "Import assignment cannot be used when targeting ECMAScript modules. Consider using 'import * as ns from \"mod\"', 'import {a} from \"mod\"', 'import d from \"mod\"', or another module format instead.",
 		"start": {
 			"line": 2,
 			"character": 1
 		},
 		"end": {
 			"line": 2,
-			"character": 7
+			"character": 27
+		}
+	},
+	{
+		"code": 2591,
+		"message": "Cannot find name 'fs'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+		"start": {
+			"line": 2,
+			"character": 21
+		},
+		"end": {
+			"line": 2,
+			"character": 25
 		}
 	}
 ]
@@ -32821,18 +32833,30 @@
 	}
 ]
 
-=== 221 ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/d62b10769928e1c3.svelte	json
+=== 643 ts_only_statements_4196/a_typescript_only_statement_compiles_on_both_targets/d62b10769928e1c3.svelte	json
 [
 	{
-		"code": 1232,
-		"message": "An import declaration can only be used at the top level of a namespace or module.",
+		"code": 1202,
+		"message": "Import assignment cannot be used when targeting ECMAScript modules. Consider using 'import * as ns from \"mod\"', 'import {a} from \"mod\"', 'import d from \"mod\"', or another module format instead.",
 		"start": {
 			"line": 2,
 			"character": 1
 		},
 		"end": {
 			"line": 2,
-			"character": 7
+			"character": 27
+		}
+	},
+	{
+		"code": 2591,
+		"message": "Cannot find name 'fs'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+		"start": {
+			"line": 2,
+			"character": 21
+		},
+		"end": {
+			"line": 2,
+			"character": 25
 		}
 	}
 ]
@@ -33085,18 +33109,18 @@
 	}
 ]
 
-=== 221 ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/1062231930baa241.svelte	json
+=== 204 ts_type_import_value_redeclaration/type_imports_collide_with_value_declarations_at_the_second_name/1062231930baa241.svelte	json
 [
 	{
-		"code": 1232,
-		"message": "An import declaration can only be used at the top level of a namespace or module.",
+		"code": 2307,
+		"message": "Cannot find module 'x' or its corresponding type declarations.",
 		"start": {
 			"line": 1,
-			"character": 0
+			"character": 24
 		},
 		"end": {
 			"line": 1,
-			"character": 6
+			"character": 27
 		}
 	}
 ]

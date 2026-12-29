@@ -223,7 +223,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n38 = $$v_n37();
 		const $$v_n39 = $$v_n38.firstChild;
 		const $$v_n41 = $$v_createIf(() => enabled.value, () => {
-			const $$v_n40 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ "initial": 2 })] });
+			const $$v_n40 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ "initial": 2 }), null, 8);
 			$$v_setTemplateRefBinding($$v_n40, () => ($$component) => child.value = $$component);
 			return $$v_n40;
 		});

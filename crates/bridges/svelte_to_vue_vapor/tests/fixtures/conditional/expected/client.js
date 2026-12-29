@@ -138,6 +138,11 @@ const $$v_n7 = $$v_template("<p class=\"details\">");
 const $$v_n9 = $$v_template("<span>Details are visible.</span>");
 const $$v_n12 = $$v_template("<p class=\"hint\">");
 const $$v_n14 = $$v_template("<span>Nothing to see.</span>");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 export default $$v_defineVaporComponent({
 	inheritAttrs: false,
 	setup(__props) {
@@ -148,7 +153,7 @@ export default $$v_defineVaporComponent({
 		$$v_on($$v_n1, "click", () => open.value = !open.value);
 		const $$v_n5 = $$v_n4();
 		const $$v_n6 = $$v_n5.firstChild;
-		const $$v_n17 = $$v_createIf(() => open.value, () => {
+		const $$v_n17 = $$if_else(() => open.value, () => {
 			const $$v_n8 = $$v_n7();
 			const $$v_n10 = $$v_n9();
 			const $$v_n11 = $$v_n10.firstChild;
