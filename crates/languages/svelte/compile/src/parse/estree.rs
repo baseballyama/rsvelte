@@ -183,11 +183,14 @@ impl<'w> Writer<'w> {
         std::mem::replace(&mut self.enclosing, enclosing)
     }
 
+    /// The comments left for the parts of the node written around them, if there is one.
+    pub(super) fn enclosed_candidates(&self) -> Option<std::ops::Range<usize>> {
+        self.enclosing
+            .map(|enclosing| enclosing.candidates.0..enclosing.candidates.1)
+    }
+
     /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
     pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
-        let candidates = self.enclosing.map_or(candidates, |enclosing| {
-            enclosing.candidates.0..enclosing.candidates.1
-        });
         // A part with comments, or with types that may be in parentheses, needs its shape, which
         // places them once the part is written.
         let typed = self.typescript;

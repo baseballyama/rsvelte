@@ -323,7 +323,10 @@ impl<'a> Printer<'a> {
 
     /// A JavaScript part of the template, with the comments acorn reads around it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
-        let candidates = self.comments_around(node.span());
+        let candidates = self
+            .out
+            .enclosed_candidates()
+            .unwrap_or_else(|| self.comments_around(node.span()));
         self.out.javascript(node, candidates);
     }
 
