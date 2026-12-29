@@ -1,4 +1,4 @@
-# svelte.compile/client: 35363 match
+# svelte.compile/client: 35372 match
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-output.svelte	js-equivalent
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class02-input.svelte	js-equivalent
@@ -112,12 +112,6 @@ svelte/rsvelte-tests-core-2/declaration_tag_keyword_3692/a_keyword_only_declarat
 svelte/rsvelte-tests-core-2/declaration_tag_keyword_3692/a_type_alias_is_a_declaration_only_in_typescript/31d56272e52457e9.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/5795cbd2a480629c.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/declaration_tag_missing_initializer_3705/neighbouring_declaration_shapes_keep_their_existing_outcomes/79df455b3881d80f.svelte	js-equivalent
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/0ad4374cf978561a.svelte	mismatch
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/91ad441c77cc10fb.svelte	mismatch
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/b75801ddec8ea363.svelte	mismatch
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/9c12978853c1530f.svelte	mismatch
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/9dc58d8d7a5bfd31.svelte	mismatch
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/c025d2f89f557bab.svelte	mismatch
 svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/38b2ebf41a65088d.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/b26c8a86fba64e5a.svelte	js-equivalent
 svelte/rsvelte-tests-core-2/duplicate_let_function/let_then_function_errors/eb501f3013b08414.svelte	js-equivalent
@@ -272,9 +266,6 @@ svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/c24a069de8126c33.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_param_default_parens_4384/the_client_matches_the_official_compiler/ee6e11939e921a80.svelte	mismatch
 svelte/rsvelte-tests-core-3/snippet_param_ts_default_4383/the_shapes_that_already_worked_are_unmoved/afaac46756026237.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/350040ccb8abca3b.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/c6376469d14e2c3e.svelte	mismatch
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/d3b64582a1d4fa27.svelte	mismatch
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/await_head_propagates_js_parse_errors/79f5f25882e6934e.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/const_tag_propagates_js_parse_errors/4f3b5e818c6180ec.svelte	js-equivalent
 svelte/rsvelte-tests-core-3/tag_directive_parse_errors/render_tag_propagates_js_parse_errors/a88a72d75ba45a21.svelte	js-equivalent
