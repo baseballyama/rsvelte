@@ -157,6 +157,8 @@ pub enum TemplateNode {
     /// `{@debug a, b}`; the identifiers are in [`Component::debug_identifiers`].
     Debug {
         identifiers: Range,
+        /// Right after `debug`, where the official parser starts to read the identifiers.
+        read: u32,
         span: Span,
     },
     /// `{let …}` or `{const …}`: a variable declaration in the template.

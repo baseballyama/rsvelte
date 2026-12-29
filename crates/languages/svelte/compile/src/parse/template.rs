@@ -221,17 +221,16 @@ impl Printer<'_> {
                     }
                 });
             }
-            &TemplateNode::Debug { identifiers, span } => {
+            &TemplateNode::Debug {
+                identifiers,
+                read,
+                span,
+            } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
-                    // svelte reads them as one expression from the end of `debug`.
-                    let read = p
-                        .text(span)
-                        .find("debug")
-                        .map(|at| span.start_offset + at as u32 + 5);
                     for &identifier in p.component.debug_identifiers(identifiers) {
                         let identifier = p.component.javascript.get_expression(identifier);
-                        p.javascript_read(identifier, read);
+                        p.javascript_read(identifier, Some(read));
                     }
                     p.out.end();
                 });

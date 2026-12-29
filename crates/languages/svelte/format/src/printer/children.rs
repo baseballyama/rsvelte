@@ -321,7 +321,9 @@ impl<'x> Printer<'_, '_, 'x> {
                 self.between("{", d, "}");
                 Ok(())
             }
-            TemplateNode::Debug { identifiers, span } => {
+            TemplateNode::Debug {
+                identifiers, span, ..
+            } => {
                 // The plugin prints the names only and deletes the comments.
                 let comments = (self.c.tokens.within(span).iter())
                     .filter(|t| t.kind == TokenType::JavaScriptComment)
