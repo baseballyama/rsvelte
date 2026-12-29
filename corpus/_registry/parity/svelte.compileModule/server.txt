@@ -1,4 +1,4 @@
-# svelte.compileModule/server: 5682 match
+# svelte.compileModule/server: 5684 match
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/4141f97ded0c1b17.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/await_yield_in_params_2547/the_module_entry_point_rejects_it_too/ad97a54f92d09056.svelte.js	js-equivalent
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/3f444903d7c83c4f.svelte.js	js-equivalent
@@ -109,7 +109,6 @@ svelte/rsvelte/pattern/module-script-is-strict-module-code.svelte.ts	js-equivale
 svelte/rsvelte/pattern/module-top-level-return.svelte.ts	js-equivalent
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-function-declaration-with-var.svelte.js	js-equivalent
 svelte/test262/block-scope/syntax/redeclaration-global/allowed-to-redeclare-var-with-function-declaration.svelte.js	js-equivalent
-svelte/test262/expressions/assignment/dstr/obj-prop-elem-init-evaluation.svelte.js	mismatch
 svelte/test262/expressions/assignmenttargettype/simple-basic-identifierreference-await.svelte.js	js-equivalent
 svelte/test262/expressions/await/await-BindingIdentifier-in-global.svelte.js	js-equivalent
 svelte/test262/expressions/await/await-in-function.svelte.js	js-equivalent
@@ -194,7 +193,6 @@ svelte/typescript/es6/computedProperties/computedPropertyNames26_ES5.svelte.ts	j
 svelte/typescript/es6/computedProperties/computedPropertyNames49_ES6.svelte.ts	js-equivalent
 svelte/typescript/es6/destructuring/emptyVariableDeclarationBindingPatterns02_ES6.svelte.ts	js-equivalent
 svelte/typescript/es6/for-ofStatements/for-of-excess-declarations.svelte.ts	js-equivalent
-svelte/typescript/es6/for-ofStatements/for-of47.svelte.ts	mismatch
 svelte/typescript/es6/for-ofStatements/for-of53.svelte.ts	js-equivalent
 svelte/typescript/es6/functionDeclarations/FunctionDeclaration11_es6.svelte.ts	js-equivalent
 svelte/typescript/es6/functionDeclarations/FunctionDeclaration12_es6.svelte.ts	js-equivalent
