@@ -133,7 +133,7 @@ pub(super) fn attach(
         }
     }
     for (node, children) in shape.nodes.iter().zip(&mut children) {
-        if children.len() > 1 {
+        if children.len() > 1 && is_reordered(node.kind) {
             let child = |&child: &u32| &shape.nodes[child as usize];
             let generic = (children.iter().map(child))
                 .any(|child| child.key == "typeParameters" && child.start > node.start);
@@ -181,6 +181,22 @@ pub(super) fn attach(
     attached
 }
 
+/// Whether [`walk_order`] moves a field of a node of `kind`.
+fn is_reordered(kind: &str) -> bool {
+    matches!(
+        kind,
+        "ArrowFunctionExpression"
+            | "FunctionExpression"
+            | "TemplateLiteral"
+            | "SwitchCase"
+            | "LabeledStatement"
+            | "CallExpression"
+            | "TaggedTemplateExpression"
+            | "MethodDefinition"
+            | "PropertyDefinition"
+    )
+}
+
 /// When svelte walks the field `key` of a node of `kind`: acorn's parser sets some fields in
 /// another order than oxc writes them. `generic` is whether the function starts before its type
 /// parameters, which acorn then sets first.
@@ -193,8 +209,7 @@ fn walk_order(kind: &str, key: &str, generic: bool) -> u8 {
         | ("LabeledStatement", "label")
         | ("CallExpression" | "TaggedTemplateExpression", "typeArguments")
         | ("MethodDefinition", "value") => 2,
-        ("ClassDeclaration" | "ClassExpression", "decorators") => 1,
-        (_, "decorators") => 3,
+        ("MethodDefinition" | "PropertyDefinition", "decorators") => 3,
         _ => 1,
     }
 }

@@ -172,11 +172,10 @@ impl Printer<'_> {
                 match self.value_expression(attribute) {
                     Some(expression) => {
                         // svelte reads a spread right after its `...`.
-                        let start = attribute.span.start_offset as usize;
-                        let read = (attribute.kind == AttributeKind::Spread)
-                            .then(|| self.source[start..].find("...").map(|at| start + at + 3))
-                            .flatten()
-                            .map(|at| at as u32);
+                        let read = (attribute.kind == AttributeKind::Spread).then(|| {
+                            let brace_end = attribute.span.start_offset + 1;
+                            self.out.next_token_start(brace_end) + "...".len() as u32
+                        });
                         let expression = self.component.javascript.get_expression(expression);
                         self.read_expression(expression, read, 0);
                     }
