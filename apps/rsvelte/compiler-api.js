@@ -171,7 +171,7 @@ function asking(options, ask, run) {
 	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
 	if (report?.before === 'runes') return first;
 	// svelte takes an option that `<svelte:options>` sets over the caller's function.
-	const sets = report === undefined ? first[3] : '';
+	const sets = first.length === 1 ? '' : first[3];
 	if (!sets.includes('runes')) ask.runes();
 	if (report?.before === 'css' || sets.includes('css')) return first;
 	const css = ask.css();

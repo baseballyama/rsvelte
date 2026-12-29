@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 import { VERSION } from 'svelte/compiler';
 
-import { compiler, type Compiler } from './compiler-api.js';
+import { compiler, type Compiler, type Outcome } from './compiler-api.js';
 
 const unused = () => {
 	throw new Error('not compiled');
@@ -31,16 +31,16 @@ test('another installed svelte stops the compiler and names both versions', () =
 	assert.equal(typeof compiler(binding('5.63.0'), '5.63.0').compile, 'function');
 });
 
-const COMPILED = ['', '{"version":3,"sources":[],"names":[],"mappings":""}', '[]', ''];
+const COMPILED: Outcome = ['', '{"version":3,"sources":[],"names":[],"mappings":""}', '[]', ''];
 
 /** A binding that gives `outcome` for every component and records the `css` it was given. */
-function compiling(outcome: string[], given: unknown[] = []): Compiler {
+function compiling(outcome: Outcome, given: unknown[] = []): Compiler {
 	const compile = (...options: unknown[]) => (given.push(options[7]), outcome);
 	return { VERSION, compile, compileModule: unused, parse: unused };
 }
 
 /** The outcome of an error that svelte raises before it asks `before`. */
-function failing(before?: 'runes' | 'css') {
+function failing(before?: 'runes' | 'css'): Outcome {
 	const at = { line: 1, column: 0, character: 0 };
 	return [JSON.stringify({ code: 'js_parse_error', message: 'x', start: at, end: at, before })];
 }
@@ -87,7 +87,7 @@ test('an option the component sets is taken over the function for it, as svelte 
 		['runes', ['css']],
 		['css runes', []],
 	] as const) {
-		const outcome = [...COMPILED.slice(0, 3), sets];
+		const outcome: Outcome = ['', COMPILED[1], '[]', sets];
 		const rsvelte = compiler(compiling(outcome), VERSION);
 		const asked: string[] = [];
 		rsvelte.compile('', {
