@@ -1,4 +1,4 @@
-# svelte.compile.comments/client: 31872 match
+# svelte.compile.comments/client: 31877 match
 svelte/appwrite-console/src/lib/components/git/repositories.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
@@ -3843,7 +3843,6 @@ svelte/rsvelte/lint/prefer-writable-derived/18-extra-arguments.svelte	official-r
 svelte/rsvelte/lint/require-each-key/06-decoys.svelte	mismatch
 svelte/rsvelte/lint/require-store-reactive-access/06-directives.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/16-await-shadow.svelte	skipped
-svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	refused
 svelte/rsvelte/lint/shorthand-directive/09-non-binding-kinds.svelte	official-rejected
 svelte/rsvelte/lint/shorthand-directive/opt-key-prefer-always-explicit.svelte	official-rejected
 svelte/rsvelte/lint/sort-attributes/18-this-comment-in-value.svelte	mismatch
