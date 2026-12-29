@@ -5080,20 +5080,8 @@
 	}
 ]
 
-=== 432 rsvelte_projection/svelte2tsx/script/tests/namespace_import_stays_in_its_namespace/25decd71616c26c8.svelte	json
+=== 422 rsvelte_projection/svelte2tsx/script/tests/namespace_import_stays_in_its_namespace/25decd71616c26c8.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './geometry' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 41
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -5104,6 +5092,18 @@
 		"end": {
 			"line": 1,
 			"character": 9
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 2,
+			"character": 29
+		},
+		"end": {
+			"line": 2,
+			"character": 41
 		}
 	}
 ]

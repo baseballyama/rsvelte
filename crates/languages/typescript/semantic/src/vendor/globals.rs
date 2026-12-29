@@ -1,4 +1,4 @@
-// eslint 10.15.0, globals 16.5.0
+// eslint 10.17.0, globals 16.5.0
 
 use rsvelte_kernel::source::packed::{Strings, Text};
 

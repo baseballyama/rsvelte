@@ -170,10 +170,10 @@ export default $$v_defineVaporComponent({
 		});
 		const $$v_n13 = $$v_n12();
 		const $$v_n14 = $$v_n13.firstChild;
-		const $$v_n15 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n15 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"value": value.value,
 			"other": other.value
-		})] });
+		}), null, 8);
 		$$v_renderEffect(() => {
 			$$v_setText($$v_n3, `${value.value ?? ""}/${other.value ?? ""}`);
 		});

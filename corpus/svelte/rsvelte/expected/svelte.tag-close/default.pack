@@ -11528,6 +11528,9 @@
 === 16 pattern/bind-member-name.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 16 pattern/block-pattern-ends.svelte	tag-close.txt
+0:8 $0</script>
+
 === 17 pattern/class-abstract-modifier-orders.svelte	tag-close.txt
 0:18 $0</script>
 

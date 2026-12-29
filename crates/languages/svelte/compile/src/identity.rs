@@ -1,8 +1,8 @@
 use std::borrow::Cow;
 
 use rsvelte_svelte_semantic::compiler_syntax_tree::{ElementKind, MetadataTag};
-use rsvelte_svelte_semantic::identifiers::component_name;
 pub(crate) use rsvelte_svelte_semantic::identifiers::sanitize_identifier;
+use rsvelte_svelte_semantic::identifiers::{component_label, component_name};
 use rsvelte_svelte_semantic::input::ComponentInput;
 
 #[derive(Debug)]
@@ -22,7 +22,8 @@ impl OutputIdentity {
         let mut identity = Self::build(input);
         if let (Some(style), Some(function)) = (input.style, &configuration.css_hash) {
             let hash = function.call(crate::CssHashInput {
-                name: &identity.name,
+                // The official compiler passes the name before it makes an identifier of it.
+                name: &component_label(input.given),
                 filename: &hashed_name(input.filename),
                 css: style.content.text(input.source_text),
             })?;

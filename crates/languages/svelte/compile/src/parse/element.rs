@@ -63,6 +63,7 @@ impl Printer<'_> {
             _ => "RegularElement",
         };
         let mut inner = place;
+        inner.in_textarea = kind == "RegularElement" && name_text == "textarea";
         match kind {
             "SvelteHead" => inner.in_head = true,
             "RegularElement" | "Component" => inner.in_head = false,

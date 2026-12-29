@@ -150,6 +150,21 @@ fn the_filename_names_the_component_even_without_a_svelte_extension() {
     };
     assert!(named("Card.svelte").contains("function Card("));
     assert!(named("(unknown)").contains("function _unknown_("));
+    assert!(named("/root/$foo.svelte").contains("function _$foo("));
+}
+
+#[test]
+fn the_self_import_hint_names_the_component_or_self_without_a_filename() {
+    let hint = |filename: &str| {
+        let options = CompileOptions {
+            filename: filename.to_owned(),
+            ..CompileOptions::default()
+        };
+        let result = compile("{#if a}<svelte:self />{/if}", &options).expect("compiles");
+        result.warnings[0].message.clone()
+    };
+    assert!(hint(UNKNOWN_FILENAME).contains("`import Self from './Self.svelte'`"));
+    assert!(hint("/root/$foo.svelte").contains("`import _$foo from './$foo.svelte'`"));
 }
 
 #[test]
@@ -449,4 +464,40 @@ fn an_unused_rule_escapes_a_comment_closer_in_a_url_argument() {
         stylesheet,
         "/* (unused) b { background: url(\"/*x*\\/a\") url( /*y*\\/ c ) url(/*z*\\/d); }*/"
     );
+}
+
+#[test]
+fn a_stylesheet_hash_function_gets_the_name_before_it_becomes_an_identifier() {
+    let named = |filename: &str| {
+        let seen = Arc::new(std::sync::Mutex::new(String::new()));
+        let sink = Arc::clone(&seen);
+        let options = CompileOptions {
+            filename: filename.to_owned(),
+            css_hash: Some(Function::<CssHash>::new(move |input| {
+                input.name.clone_into(&mut sink.lock().expect("unpoisoned"));
+                Ok("own-hash".to_owned())
+            })),
+            ..CompileOptions::default()
+        };
+        let code = compile(BUTTON, &options).expect("compiles").js.code;
+        let name = seen.lock().expect("unpoisoned").clone();
+        (name, code)
+    };
+    // svelte/compiler 5.63.0 gives these names to `cssHash` and these to the component.
+    for (filename, label, identifier) in [
+        ("Button-group.svelte", "Button-group", "Button_group"),
+        ("button-group/index.svelte", "Button-group", "Button_group"),
+        ("foo.bar.svelte", "Foo.bar", "Foo_bar"),
+        ("1-test.svelte", "1-test", "__test"),
+        ("$foo.svelte", "$foo", "_$foo"),
+        ("😀x.svelte", "😀x", "__x"),
+        (UNKNOWN_FILENAME, "(unknown)", "_unknown_"),
+    ] {
+        let (name, code) = named(filename);
+        assert_eq!(name, label, "{filename}");
+        assert!(
+            code.contains(&format!("function {identifier}(")),
+            "{filename}\n{code}"
+        );
+    }
 }

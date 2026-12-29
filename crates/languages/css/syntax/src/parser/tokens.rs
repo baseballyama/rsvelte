@@ -1,5 +1,8 @@
 //! Identifiers, escapes and strings, as Svelte reads them.
 
+use std::borrow::Cow;
+
+use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 
 use super::{ParseError, Parser, R, selectors};
@@ -152,4 +155,48 @@ impl Parser<'_> {
             span: Span::new(self.end as u32, self.end as u32),
         })
     }
+}
+
+/// An identifier as Svelte's AST spells it: a hexadecimal escape decoded, to `\\` when it is a
+/// backslash, and any other escape kept with its backslash. The sheet's names decode every escape.
+#[must_use]
+pub fn svelte_identifier(text: &str) -> Cow<'_, str> {
+    let Some(first) = text.find('\\') else {
+        return Cow::Borrowed(text);
+    };
+    let mut out = String::with_capacity(text.len());
+    out.push_str(&text[..first]);
+    let mut rest = &text[first..];
+    while let Some(escaped) = rest.strip_prefix('\\') {
+        let digits = escaped
+            .bytes()
+            .take(6)
+            .take_while(u8::is_ascii_hexdigit)
+            .count();
+        rest = if digits > 0 {
+            let code = u32::from_str_radix(&escaped[..digits], 16).ok();
+            match code.and_then(char::from_u32) {
+                Some('\\') => out.push_str("\\\\"),
+                Some(c) => out.push(c),
+                None => out.push('\u{fffd}'),
+            }
+            // The escape takes one whitespace after it, or a CRLF.
+            let after = &escaped[digits..];
+            let mut chars = after.chars();
+            match after.strip_prefix("\r\n") {
+                Some(after) => after,
+                None if chars.next().is_some_and(is_ecmascript_whitespace) => chars.as_str(),
+                None => after,
+            }
+        } else {
+            out.push('\\');
+            let mut chars = escaped.chars();
+            out.extend(chars.next());
+            chars.as_str()
+        };
+        let plain = rest.find('\\').unwrap_or(rest.len());
+        out.push_str(&rest[..plain]);
+        rest = &rest[plain..];
+    }
+    Cow::Owned(out)
 }

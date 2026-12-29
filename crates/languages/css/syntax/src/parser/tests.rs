@@ -83,6 +83,51 @@ fn a_url_argument_ends_where_svelte_ends_it() {
 }
 
 #[test]
+fn svelte_spells_an_identifier_with_its_escapes() {
+    for (text, spelled) in [
+        ("plain", "plain"),
+        (r"b\+", r"b\+"),
+        (r"h1\,h2", r"h1\,h2"),
+        (r"\31 0", "10"),
+        (r"a\5c b", r"a\\b"),
+        ("a\\9\r\nb", "a\tb"),
+        (r"caf\E9", "café"),
+    ] {
+        assert_eq!(svelte_identifier(text), spelled, "{text}");
+    }
+    // The sheet's own reading decodes every escape.
+    let source = r".b\+ { }";
+    let sheet = parse(source, Span::new(0, source.len() as u32)).expect("parses");
+    let RuleKind::Style { selectors, .. } = &sheet.rules[0].kind else {
+        panic!("a style rule");
+    };
+    let Some(Simple::Class { name, .. }) = selectors[0].parts[0].simple.iter().next() else {
+        panic!("a class");
+    };
+    assert_eq!(sheet.text(*name, source), "b+");
+    assert_eq!(svelte_identifier(name.text(source)), r"b\+");
+}
+
+#[test]
+fn a_pseudo_class_argument_reads_as_svelte_reads_it() {
+    let source = "li:nth-child( 2n of .a ):lang(en):hover { }";
+    let sheet = parse(source, Span::new(0, source.len() as u32)).expect("parses");
+    let RuleKind::Style { selectors, .. } = &sheet.rules[0].kind else {
+        panic!("a style rule");
+    };
+    let simple: Vec<_> = selectors[0].parts[0].simple.iter().collect();
+    let nth = argument_selectors(source, simple[1]);
+    let Some(Simple::Nth(span)) = nth[0].parts[0].simple.iter().next() else {
+        panic!("an An+B");
+    };
+    assert_eq!(span.text(source), "2n of ");
+    assert_eq!(nth[0].span.text(source), "2n of .a");
+    let lang = argument_selectors(source, simple[2]);
+    assert_eq!(lang[0].span.text(source), "en");
+    assert!(argument_selectors(source, simple[3]).is_empty());
+}
+
+#[test]
 fn a_simple_selector_stays_small() {
     assert_eq!(size_of::<Simple>(), 48);
 }

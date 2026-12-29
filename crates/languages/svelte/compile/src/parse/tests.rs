@@ -39,6 +39,24 @@ fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none(
 }
 
 #[test]
+fn a_typescript_each_expression_ends_its_loose_operators_at_a_context_read_as_a_type() {
+    let positions = |start: u32, end: u32, located_end: u32| {
+        let at = |column: u32| format!(r#"{{"line":1,"column":{column}}}"#);
+        let (from, to) = (at(start), at(located_end));
+        format!(r#""start":{start},"end":{end},"loc":{{"start":{from},"end":{to}}}"#)
+    };
+    let typescript = |each: &str| syntax_tree(&format!("<script lang=\"ts\"></script>{each}"));
+    // The expression's `end` is set again, but neither its `loc` nor the node inside it.
+    let json = typescript("{#each a || b && c as e}{/each}");
+    assert!(json.contains(&positions(39, 50, 50)));
+    assert!(json.contains(&positions(34, 45, 50)));
+    // A default is no type, and parentheses keep the operator whole.
+    assert!(typescript("{#each a || b as { x = 1 }}{/each}").contains(&positions(34, 40, 40)));
+    assert!(typescript("{#each (a || b) as e}{/each}").contains(&positions(35, 41, 41)));
+    assert!(syntax_tree("{#each a || b as e}{/each}").contains(&positions(7, 13, 13)));
+}
+
+#[test]
 fn a_byte_order_mark_moves_no_position() {
     assert_eq!(syntax_tree("\u{feff}<p></p>"), syntax_tree("<p></p>"));
 }
@@ -145,6 +163,44 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_textarea_decodes_its_text_as_an_attribute_value() {
+    let json = syntax_tree("<textarea>&notit</textarea><p>&notit</p>");
+    assert!(json.contains(r#""raw":"&notit","data":"&notit""#));
+    assert!(json.contains(r#""raw":"&notit","data":"¬it""#));
+}
+
+#[test]
+fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
+    let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
+    assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
+    assert!(json.contains(r#""type":"ClassSelector","name":"10""#));
+}
+
+#[test]
+fn a_pseudo_class_argument_is_the_selector_list_svelte_reads() {
+    let json = syntax_tree("<style>p:nth-child(1) { color: red }</style>");
+    assert!(json.contains(r#""selectors":[{"type":"Nth","value":"1","start":19,"end":20}]"#));
+    let json = syntax_tree("<style>p:lang(en) { color: red }</style>");
+    assert!(
+        json.contains(r#""selectors":[{"type":"TypeSelector","name":"en","start":14,"end":16}]"#)
+    );
+    // An `of` takes the whitespace after it, and the selectors after it are in its compound.
+    let json = syntax_tree("<style>p:nth-child(2n of .a) { color: red }</style>");
+    assert!(json.contains(concat!(
+        r#""selectors":[{"type":"Nth","value":"2n of ","start":19,"end":25},"#,
+        r#"{"type":"ClassSelector","name":"a","start":25,"end":27}]"#
+    )));
+}
+
+#[test]
+fn a_custom_renderer_option_is_read_into_the_options() {
+    let json = syntax_tree("<svelte:options customRenderer=\"x\" />");
+    assert!(json.contains("\"customRenderer\":\"x\""), "{json}");
+    let json = syntax_tree("<svelte:options customRenderer={null} />");
+    assert!(json.contains("\"customRenderer\":null"), "{json}");
+}
+
+#[test]
 fn the_options_hold_the_value_svelte_reads() {
     for (option, value) in [
         ("namespace={\"svg\"}", r#""namespace":"svg""#),
@@ -214,4 +270,37 @@ fn both_parsers_throw_what_acorn_throws_in_a_script() {
             parse(&format!("{{#snippet s(x = {value})}}{{/snippet}}"), loose).unwrap_err();
         }
     }
+}
+
+#[test]
+fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
+    for loose in [false, true] {
+        let error = parse("<script>let a = 1; let a = 2;</script>", loose).expect_err("refuses");
+        assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
+    }
+}
+
+/// From svelte 5.63.0's `parse`, which adds the type after acorn read the pattern.
+#[test]
+fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_location_before_it() {
+    let tree = |source: &str| -> serde_json::Value {
+        serde_json::from_str(&syntax_tree(source)).expect("JSON")
+    };
+    let place = |node: &serde_json::Value| {
+        let at = |key: &str| node[key].as_u64().expect("a position");
+        (
+            at("start"),
+            at("end"),
+            node["loc"]["end"]["column"].as_u64(),
+        )
+    };
+    let each = tree("<script lang=\"ts\"></script>{#each a as { b } : T}{/each}");
+    let pattern = &each["fragment"]["nodes"][0]["context"];
+    assert_eq!(place(pattern), (39, 48, Some(44)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (44, 48, None));
+    let constant = tree("<script lang=\"ts\"></script>{#if a}{@const [b]: T = c}{/if}");
+    let tag = &constant["fragment"]["nodes"][0]["consequent"]["nodes"][0];
+    let pattern = &tag["declaration"]["declarations"][0]["id"];
+    assert_eq!(place(pattern), (42, 48, Some(45)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (45, 48, None));
 }

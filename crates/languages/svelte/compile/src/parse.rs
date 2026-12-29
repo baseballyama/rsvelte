@@ -146,11 +146,13 @@ struct Printer<'a> {
     out: Writer<'a>,
 }
 
-/// Where an element is, for the type its name gives it.
+/// Where a node is: for the type an element's name gives it, and for how a text decodes.
 #[derive(Clone, Copy, Default)]
 struct Place {
     in_head: bool,
     in_shadow_root: bool,
+    /// In a `<textarea>`, whose text svelte decodes as an attribute value's.
+    in_textarea: bool,
 }
 
 impl<'a> Printer<'a> {
@@ -325,10 +327,14 @@ impl<'a> Printer<'a> {
         self.javascript(expression);
     }
 
-    /// A JavaScript part of the template, with the comments acorn reads around it: those
-    /// inside it and those only whitespace apart from it.
+    /// A JavaScript part of the template, with the comments acorn reads around it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
-        let span = node.span();
+        let comments = self.comments_around(node.span());
+        self.out.javascript(node, comments);
+    }
+
+    /// The comments inside `span` and those only whitespace apart from it.
+    fn comments_around(&self, span: oxc_span::Span) -> std::ops::Range<usize> {
         let comments = self.comments;
         let blank = |text: &str| text.chars().all(char::is_whitespace);
         let mut start = comments.partition_point(|comment| comment.span.start_offset < span.start);
@@ -347,7 +353,7 @@ impl<'a> Printer<'a> {
             edge = comments[end].span.end_offset;
             end += 1;
         }
-        self.out.javascript(node, start..end);
+        start..end
     }
 
     /// The HTML comment just before the `<script>` or `<style>` at `start`, with only
