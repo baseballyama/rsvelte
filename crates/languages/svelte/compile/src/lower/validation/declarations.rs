@@ -17,6 +17,7 @@ pub(super) fn duplicates(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Rai
     let mut out = Vec::new();
     instance_imports(input, res, &mut out);
     template(input, res, &mut out);
+    block_patterns(input, res, &mut out);
     lets(input, res, &mut out);
     out.extend(module_import_conflict(input));
     out
@@ -113,15 +114,27 @@ fn instance_imports(
 
 /// A name a `{@const}`, `{let}` or `{const}` declares again in its fragment, or that its block
 /// already declares: a context, a value, a parameter or a `let:` name; at the top, a name of the
-/// instance.
+/// instance. Also an `each` block's index that repeats a name of its context, which upstream
+/// declares in the same scope and reports without a position, so this one names the index.
 fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
     let tree = input.component.compiler_syntax_tree;
     let javascript = input.component.javascript;
     let scoping = res.scoping();
     for node in &tree.nodes {
-        let (NodeKind::Const { declaration } | NodeKind::Declaration { declaration }) = node.kind
-        else {
-            continue;
+        let declaration = match &node.kind {
+            NodeKind::Const { declaration } | NodeKind::Declaration { declaration } => *declaration,
+            NodeKind::Each(each) => {
+                let index = each.index.map(|index| javascript.get_pattern(index));
+                let name = index.and_then(|index| index.pattern.get_binding_identifier());
+                // oxc keeps the context's symbol for the name the index declares again.
+                if let Some(name) = name
+                    && (name.symbol_id.get()).is_some_and(|s| scoping.symbol_span(s) != name.span)
+                {
+                    out.push(raised(Section::Template, &name.name, name.span));
+                }
+                continue;
+            }
+            _ => continue,
         };
         let declaration = javascript.get_declaration(declaration);
         let names = (declaration.declarations.iter()).flat_map(|d| d.id.get_binding_identifiers());
@@ -163,6 +176,27 @@ fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, D
             };
             if let Some(at) = at {
                 out.push(raised(Section::Template, &name.name, at));
+            }
+        }
+    }
+}
+
+/// A name the pattern of an `{#each}` or an `{#await}` declares twice.
+fn block_patterns(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
+    for node in &input.component.compiler_syntax_tree.nodes {
+        let patterns = match &node.kind {
+            NodeKind::Each(each) => [each.context, None],
+            NodeKind::Await(block) => [block.value, block.error],
+            _ => continue,
+        };
+        for pattern in patterns.into_iter().flatten() {
+            let pattern = &input.component.javascript.get_pattern(pattern).pattern;
+            for name in pattern.get_binding_identifiers() {
+                let again = (name.symbol_id.get())
+                    .is_some_and(|symbol| res.scoping().symbol_span(symbol) != name.span);
+                if again {
+                    out.push(raised(Section::Template, &name.name, name.span));
+                }
             }
         }
     }

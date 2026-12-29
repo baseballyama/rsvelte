@@ -11,7 +11,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Attribute, AttributeValue, CompilerSyntaxTree, Element, Modifiers, NodeKind,
 };
 use rsvelte_svelte_semantic::resolve::Resolution;
-use rsvelte_typescript_tree::{ExpressionIdentifier, JavaScriptString};
+use rsvelte_typescript_tree::{ExpressionIdentifier, JavaScriptString, Tree};
 
 use super::Builder;
 use crate::input::Target;
@@ -304,6 +304,8 @@ pub(super) const fn is_behaviour(v: &AttributeValue) -> bool {
 #[must_use]
 pub(super) fn synthetic_value(
     compiler_syntax_tree: &CompilerSyntaxTree,
+    javascript: &Tree,
+    res: &Resolution,
     source_text: &str,
     tag: &str,
     el: &Element,
@@ -318,7 +320,11 @@ pub(super) fn synthetic_value(
     }
     match compiler_syntax_tree.children(el.children) {
         &[only] => match compiler_syntax_tree.node(only).kind {
-            NodeKind::Expression { expression } => Some(expression),
+            NodeKind::Expression { expression }
+                if !res.is_inspection(javascript.get_expression(expression)) =>
+            {
+                Some(expression)
+            }
             _ => None,
         },
         _ => None,

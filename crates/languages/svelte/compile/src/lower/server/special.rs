@@ -50,6 +50,10 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     let lowered = self.declaration_tag(declaration);
                     self.snippets.extend(lowered);
                 }
+                // The tags the markup writes are items of their region, so this is an inspection.
+                &NodeKind::Expression { expression } => {
+                    template.statement(self.b.statement(self.expression(expression)));
+                }
                 &NodeKind::Debug { identifiers } => {
                     let (b, tree) = (self.b, self.compiler_syntax_tree);
                     let body = crate::lower::debug_tag::debug_tag(
@@ -91,10 +95,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 template.statement(b.statement(call));
             }
             ElementKind::Title => {
-                let plan = self.plan;
+                let region = self.plan.fragment(element.children);
+                self.hoisted_elements(&region.hoisted, (Hoisted::All, |_| false), template)?;
                 let mut title = Template::new(b);
                 title.text("<title>");
-                self.process_children(&plan.fragment(element.children).items, &mut title)?;
+                self.process_children(&region.items, &mut title)?;
                 title.text("</title>");
                 let body = title.finish();
                 let callback = b.arrow_block(b.parameters(["$$renderer"]), body, false);

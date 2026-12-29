@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31979 match
+# svelte.compile.sourcemap/client: 31997 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -282,8 +282,6 @@ svelte/networking-toolbox/src/routes/diagnostics/http/headers/+page.svelte	offic
 svelte/networking-toolbox/src/routes/diagnostics/http/perf/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/redirect-trace/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte	official-rejected
-svelte/originui-svelte/src/lib/components/tables/table-12.svelte	mismatch
-svelte/originui-svelte/src/lib/components/tables/table-19.svelte	mismatch
 svelte/primo/src/lib/builder/views/modal/SitePages/Item.svelte	skipped
 svelte/primo/src/lib/builder/views/modal/SitePages/SitePages.svelte	skipped
 svelte/rsvelte-mutants/animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	official-rejected
@@ -1016,9 +1014,6 @@ svelte/rsvelte-tests-core-2/directive_missing_name_3280/every_directive_kind_rep
 svelte/rsvelte-tests-core-2/directive_missing_name_3280/every_directive_kind_reports_directive_missing_name/d371e216f4aa8aae.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_missing_name_3280/every_directive_kind_reports_directive_missing_name/dd3ab697ba14bd4e.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_missing_name_3280/every_directive_kind_reports_directive_missing_name/ef31d233e7dcf0dd.svelte	official-rejected
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/0ad4374cf978561a.svelte	missing
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/91ad441c77cc10fb.svelte	missing
-svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/a_single_important_style_modifier_is_accepted_on_every_host/b75801ddec8ea363.svelte	missing
 svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/an_empty_directive_name_before_a_modifier_is_still_empty/02fd0096fa4622d8.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/an_empty_directive_name_before_a_modifier_is_still_empty/c068435ab89c23e8.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_modifiers_3221_3222_3223/repeated_important_style_modifier_is_rejected_on_every_host/0bae74a61413a544.svelte	official-rejected
@@ -1054,9 +1049,6 @@ svelte/rsvelte-tests-core-2/directive_shorthand_loc/shorthand_directive_expressi
 svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/11505fe0d926f186.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/33a0812c53bcb9d8.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/8b7f5d1d6bff4c3e.svelte	official-rejected
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/9c12978853c1530f.svelte	missing
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/9dc58d8d7a5bfd31.svelte	missing
-svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/c025d2f89f557bab.svelte	missing
 svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/d2fb231a9f541fa6.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_value_3463/a_bad_style_modifier_is_reported_whatever_the_host/fd57e15b1f33ddba.svelte	official-rejected
 svelte/rsvelte-tests-core-2/directive_value_3463/a_directive_value_that_is_not_one_expression_is_directive_invalid_value/0137ccc34dc2ffdc.svelte	official-rejected
@@ -1787,9 +1779,6 @@ svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/a_stray_open_tag_in_the_bl
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_apostrophe_in_an_scss_line_comment_does_not_hide_the_css_error/94b995e04075acf2.svelte	official-rejected
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/an_unterminated_string_still_reports_eof/be2cf9399bb0d3c4.svelte	official-rejected
 svelte/rsvelte-tests-core-3/style_close_tag_scan_3281/balanced_apostrophes_in_scss_line_comments_report_the_eof_upstream_reports/c64bac2b0001728d.svelte	official-rejected
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/350040ccb8abca3b.svelte	missing
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/c6376469d14e2c3e.svelte	missing
-svelte/rsvelte-tests-core-3/style_directive_expression_metadata_3569/every_legal_host_populates_local_call_metadata/d3b64582a1d4fa27.svelte	missing
 svelte/rsvelte-tests-core-3/style_terminator_3593/a_bare_terminator_inside_a_rule_is_a_css_error/ff8caef21871e90a.svelte	official-rejected
 svelte/rsvelte-tests-core-3/style_terminator_3593/an_unterminated_string_is_still_unexpected_eof/126ce10a84e6b1a7.svelte	official-rejected
 svelte/rsvelte-tests-core-3/svelte_component_validation/h046_missing_this_errors/d029d3ebcde7e8d2.svelte	official-rejected
@@ -3762,7 +3751,6 @@ svelte/rsvelte/lint/prefer-destructured-store-props/23-rune-named-store-runes.sv
 svelte/rsvelte/lint/prefer-writable-derived/18-extra-arguments.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/06-directives.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/16-await-shadow.svelte	skipped
-svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	refused
 svelte/rsvelte/lint/shorthand-directive/09-non-binding-kinds.svelte	official-rejected
 svelte/rsvelte/lint/shorthand-directive/opt-key-prefer-always-explicit.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults/+page.svelte	official-rejected
@@ -3997,8 +3985,6 @@ svelte/svelte-eslint-parser/tests/fixtures/parser/error/shorthand02-input.svelte
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/parse-error-input.svelte	official-rejected
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	official-rejected
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/unknown-lang-input.svelte	official-rejected
-svelte/svelte-material-ui/packages/autocomplete/src/Autocomplete.svelte	mismatch
-svelte/svelte-material-ui/packages/site/src/routes/+layout.svelte	mismatch
 svelte/svelte-put/sites/docs/src/packages/async-stack/docs.md.svelte	official-rejected
 svelte/svelte-put/sites/docs/src/packages/avatar/docs.md.svelte	official-rejected
 svelte/svelte-put/sites/docs/src/packages/clickoutside/docs.md.svelte	official-rejected

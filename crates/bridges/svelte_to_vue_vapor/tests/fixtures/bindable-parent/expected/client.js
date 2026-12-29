@@ -183,22 +183,22 @@ export default $$v_defineVaporComponent({
 		const $$v_n21 = $$v_n20();
 		const $$v_n22 = $$v_n21.firstChild;
 		const $$v_n24 = $$v_createIf(() => visible.value, () => {
-			const $$v_n23 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n23 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"value": value.value,
 				"other": other.value,
 				__rsvelte_bindings: {
 					"value": ($$value) => value.value = $$value,
 					"other": ($$value) => other.value = $$value
 				}
-			})] });
+			}), null, 8);
 			return $$v_n23;
 		});
 		const $$v_n26 = $$v_n25();
 		const $$v_n27 = $$v_n26.firstChild;
-		const $$v_n28 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n28 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"value": 20,
 			"other": 30
-		})] });
+		}), null, 8);
 		$$v_renderEffect(() => {
 			$$v_setText($$v_n3, `${value.value ?? ""}/${other.value ?? ""}`);
 		});

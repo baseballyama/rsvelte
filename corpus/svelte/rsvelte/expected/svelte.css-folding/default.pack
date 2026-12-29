@@ -4261,6 +4261,8 @@
 []
 === 2 pattern/each-comment-without-as.svelte	folding.json
 []
+=== 2 pattern/each-else-shared-anchor.svelte	folding.json
+[]
 === 2 pattern/each-parenthesized-without-as.svelte	folding.json
 []
 === 30 pattern/event-directive-named-class.svelte	folding.json
@@ -4276,6 +4278,10 @@
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	folding.json
 []
 === 2 pattern/input-default-value-style-directive.svelte	folding.json
+[]
+=== 2 pattern/inspect-spread.svelte	folding.json
+[]
+=== 2 pattern/inspect-tags.svelte	folding.json
 []
 === 2 pattern/issues/008-comment-props-destructure.svelte	folding.json
 []
@@ -5814,6 +5820,8 @@
 === 2 pattern/server-drops-comments-of-removed-effects.svelte	folding.json
 []
 === 2 pattern/slot-closed-by-parent-end-tag.svelte	folding.json
+[]
+=== 2 pattern/snippet-parameter-default-parentheses.svelte	folding.json
 []
 === 2 pattern/snippet-parameter-defaults-on-the-server.svelte	folding.json
 []

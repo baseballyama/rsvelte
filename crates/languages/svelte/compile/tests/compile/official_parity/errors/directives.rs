@@ -76,6 +76,64 @@ fn an_animated_element_is_the_one_child_of_a_keyed_each() {
 }
 
 #[test]
+fn a_start_tag_raises_the_error_of_the_attribute_written_first() {
+    assert_outcomes(&[
+        (
+            "<div in:a transition:b animate:c></div>",
+            Some(("transition_conflict", (10, 22))),
+        ),
+        (
+            "<div animate:c in:a transition:b></div>",
+            Some(("animation_invalid_placement", (5, 14))),
+        ),
+        (
+            "<div on:click|nope animate:c></div>",
+            Some(("event_handler_invalid_modifier", (5, 18))),
+        ),
+        (
+            "<div animate:c 1a></div>",
+            Some(("animation_invalid_placement", (5, 14))),
+        ),
+        (
+            "<svelte:options runes /><div a={b, c} 1a></div>",
+            Some(("attribute_invalid_sequence_expression", (32, 36))),
+        ),
+        (
+            "<svelte:options runes /><C a={b, c} use:f />",
+            Some(("attribute_invalid_sequence_expression", (30, 34))),
+        ),
+        (
+            "<svelte:window let:z a={b} />",
+            Some(("illegal_element_attribute", (21, 26))),
+        ),
+        (
+            "<svelte:window let:z bind:value={b} />",
+            Some(("let_directive_invalid_placement", (15, 20))),
+        ),
+        (
+            "<div slot=\"a\" 1a></div>",
+            Some(("slot_attribute_invalid_placement", (5, 13))),
+        ),
+        (
+            "<div 1a slot=\"a\"></div>",
+            Some(("attribute_invalid_name", (5, 7))),
+        ),
+        (
+            "<C><b slot={a} onclick=\"b\"></b></C>",
+            Some(("slot_attribute_invalid", (6, 14))),
+        ),
+        (
+            "<C><svelte:fragment slot={a} use:b /></C>",
+            Some(("slot_attribute_invalid", (20, 28))),
+        ),
+        (
+            "<C><C slot={a} use:b /></C>",
+            Some(("slot_attribute_invalid", (6, 14))),
+        ),
+    ]);
+}
+
+#[test]
 fn an_import_runes_mode_forbids_raises_upstreams_error() {
     assert_outcomes(&[
         (

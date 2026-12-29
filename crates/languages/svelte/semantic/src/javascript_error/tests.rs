@@ -465,3 +465,12 @@ fn acorn_typescript_reads_a_type_keyword_as_a_declaration_s_name() {
         assert_eq!(first_error_if_any(&source), None, "{source}");
     }
 }
+
+#[test]
+fn a_loose_component_with_many_recovered_errors_reads_in_linear_time() {
+    use rsvelte_svelte_syntax::parse::parse_loose;
+    let source = "{delete x}\n".repeat(20_000);
+    let start = std::time::Instant::now();
+    super::read(parse_loose(&source), true).expect("goes on past each");
+    assert!(start.elapsed().as_secs() < 5, "{:?}", start.elapsed());
+}

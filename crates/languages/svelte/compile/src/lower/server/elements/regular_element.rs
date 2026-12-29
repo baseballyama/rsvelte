@@ -115,10 +115,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 
         let cleaned = self.plan.fragment(el.children);
         let body = self.element_body(tag, compiler_syntax_tree.attributes(el.attributes));
+        self.hoisted_elements(&cleaned.hoisted, (Hoisted::All, |_| false), template)?;
+        template.optional(push);
         if let Some(body) = body {
             // Upstream renders the children only when the bound content is empty.
             let b = self.b;
-            template.optional(push);
             let id = if let Expression::Identifier(_) = body {
                 body
             } else {
@@ -127,15 +128,12 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 b.id(&name)
             };
             let mut children = Template::new(b);
-            self.hoisted_elements(&cleaned.hoisted, (Hoisted::All, |_| false), &mut children)?;
             self.process_children(&cleaned.items, &mut children)?;
             let mut content = Template::new(b);
             content.expression(id.clone_in(b.allocator()));
             let (content, children) = (content.finish(), children.finish());
             template.statement(b.if_(id, b.block(content), Some(b.block(children))));
         } else {
-            self.hoisted_elements(&cleaned.hoisted, (Hoisted::All, |_| false), template)?;
-            template.optional(push);
             self.process_children(&cleaned.items, template)?;
             // The hydration marker of rich content, which upstream puts after it.
             if matches!(tag, "optgroup" | "select")

@@ -181,12 +181,12 @@ export default $$v_defineVaporComponent({
 		const $$v_n14 = $$v_n13();
 		const $$v_n15 = $$v_n14.firstChild;
 		const $$v_n17 = $$v_createIf(() => visible.value, () => {
-			const $$v_n16 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ "label": "first" })] });
+			const $$v_n16 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ "label": "first" }), null, 8);
 			return $$v_n16;
 		});
 		const $$v_n19 = $$v_n18();
 		const $$v_n20 = $$v_n19.firstChild;
-		const $$v_n21 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ "label": "second" })] });
+		const $$v_n21 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ "label": "second" }), null, 8);
 		return [
 			$$v_n1,
 			$$v_n7,

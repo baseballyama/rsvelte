@@ -6653,6 +6653,8 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 0 pattern/each-else-shared-anchor.svelte	hover.txt
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -6674,6 +6676,10 @@ https://svelte.dev/e/expected_token
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	hover.txt
 
 === 0 pattern/input-default-value-style-directive.svelte	hover.txt
+
+=== 0 pattern/inspect-spread.svelte	hover.txt
+
+=== 0 pattern/inspect-tags.svelte	hover.txt
 
 === 0 pattern/issues/008-comment-props-destructure.svelte	hover.txt
 
@@ -10038,6 +10044,8 @@ https://svelte.dev/e/expected_token
 === 106 pattern/slot-closed-by-parent-end-tag.svelte	error.txt
 `</div>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
+
+=== 0 pattern/snippet-parameter-default-parentheses.svelte	hover.txt
 
 === 0 pattern/snippet-parameter-defaults-on-the-server.svelte	hover.txt
 

@@ -15,21 +15,20 @@ use super::super::{Body, Emitter};
 use super::Rewrite;
 
 impl<'o> Emitter<'_, 'o> {
-    /// `createIf(() => ready, () => createIf(() => value, …branches))` inside a block that
+    /// The fragment of `test`, inside the `createIf` of its readiness and inside a block that
     /// declares the cell.
     pub(in super::super) fn async_if(
         &mut self,
         test: &Expression<'_>,
-        branches: Vec<Expression<'o>>,
+        branch: Expression<'o>,
+        otherwise: Option<Expression<'o>>,
     ) -> Expression<'o> {
         let b = self.b;
         let mut body = Body::default();
         let value = self.async_text(test, &mut body);
         let ready = self.ready(&value);
-        let mut arguments = vec![self.arrow(value)];
-        arguments.extend(branches);
-        let branch = self.call("createIf", arguments);
-        let result = self.call("createIf", [self.arrow(ready), self.arrow(branch)]);
+        let fragment = self.if_fragment(value, branch, otherwise);
+        let result = self.if_fragment(ready, self.arrow(fragment), None);
         let mut statements = body.finish(b);
         statements.push(b.return_(Some(result)));
         self.run(statements, false)

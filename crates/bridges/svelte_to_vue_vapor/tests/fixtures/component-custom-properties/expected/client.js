@@ -165,13 +165,13 @@ export default $$v_defineVaporComponent({
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
 		const $$v_n8 = document.createElement("svelte-css-wrapper");
-		const $$v_n9 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ "count": size.value })] });
+		const $$v_n9 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ "count": size.value }), null, 8);
 		$$v_insert([$$v_n9], $$v_n8);
 		const $$v_n11 = $$v_n10();
 		const $$v_n12 = $$v_n11.firstChild;
 		const $$v_n15 = $$v_createFor(() => $$each([1, 2]), (item) => {
 			const $$v_n13 = document.createElement("svelte-css-wrapper");
-			const $$v_n14 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({ "count": size.value + item.value })] });
+			const $$v_n14 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({ "count": size.value + item.value }), null, 8);
 			$$v_insert([$$v_n14], $$v_n13);
 			$$v_renderEffect(() => $$v_setStyle($$v_n13, {
 				display: "contents",

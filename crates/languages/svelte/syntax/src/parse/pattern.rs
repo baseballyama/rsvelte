@@ -4,7 +4,6 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::PatternIdentifier;
 
 use super::identifier::match_bracket;
-use super::javascript::javascript_failure;
 use super::{ParseResult, Parser};
 
 impl<'a> Parser<'a, '_> {
@@ -48,7 +47,7 @@ impl<'a> Parser<'a, '_> {
         let pattern = self
             .builder
             .read_pattern(span, source_type)
-            .map_err(javascript_failure)?;
+            .map_err(|error| self.template_failure(error))?;
         self.javascript_region(span.start_offset, span.end_offset);
         Ok(pattern)
     }

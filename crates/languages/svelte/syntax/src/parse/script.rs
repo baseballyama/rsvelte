@@ -110,6 +110,9 @@ impl Parser<'_, '_> {
                     } else {
                         None
                     };
+                    if matches!(self.peek(), Some(b'"' | b'\'')) {
+                        return self.expected_token("=");
+                    }
                     let span = Span::new(name.start_offset, self.position as u32);
                     self.unique(super::attribute::Unique::Attribute, name, span)?;
                     attributes.push((name, value));

@@ -57,7 +57,7 @@ fn stops_before(
     with_scratch_arena(|allocator| {
         let parser = || {
             Parser::new(allocator, text, source_type)
-                .with_options(parentheses::options(false))
+                .with_options(parentheses::options())
                 .with_config(TokensParserConfig)
         };
         let fails = |diagnostics: &[OxcDiagnostic]| diagnostics.iter().any(&anew);

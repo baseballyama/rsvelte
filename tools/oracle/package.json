@@ -37,7 +37,7 @@
 		"vue": "3.5.48",
 		"vue-eslint-parser": "10.5.1",
 		"vue-tsc": "3.4.3",
-		"vue-vapor": "npm:vue@3.6.0-rc.15",
+		"vue-vapor": "npm:vue@3.6.0-rc.21",
 		"yaml": "2.9.1"
 	},
 	"devDependencies": {

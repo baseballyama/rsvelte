@@ -140,44 +140,24 @@ fn parent_of(frame: &Frame<'_>, kind: AstKind<'_>) -> Parent {
     }
 }
 
-/// The places of the `.with` callee and the `$inspect(…)` in an `$inspect(…).with(…)` statement
-/// or top-level initializer.
+/// The places of the `.with` callee and the `$inspect(…)` in an `$inspect(…).with(…)`.
 fn inspect_parent(frame: &Frame<'_>, kind: AstKind<'_>) -> Option<Parent> {
-    let is = |span: oxc_span::Span| kind.span() == span;
-    let parent = match (frame.kind, frame.place.parent) {
-        (AstKind::CallExpression(call), Parent::Statement(statement))
-            if is(call.callee.span())
-                && matches!(kind, AstKind::StaticMemberExpression(m) if m.property.name == "with") =>
+    match (frame.kind, kind) {
+        (AstKind::CallExpression(call), AstKind::StaticMemberExpression(callee))
+            if call.callee.span() == callee.span
+                && callee.property.name == "with"
+                && matches!(&callee.object, Expression::CallExpression(inspect)
+                    if matches!(&inspect.callee, Expression::Identifier(i) if i.name == "$inspect")) =>
         {
-            Parent::InspectWith(statement)
+            Some(Parent::InspectWith)
         }
-        (
-            AstKind::CallExpression(call),
-            Parent::Initializer {
-                top: true,
-                named: true,
-                ..
-            },
-        ) if is(call.callee.span())
-            && matches!(kind, AstKind::StaticMemberExpression(m) if m.property.name == "with") =>
+        (AstKind::StaticMemberExpression(_), AstKind::CallExpression(_))
+            if frame.place.parent == Parent::InspectWith =>
         {
-            Parent::InitializerWith
+            Some(Parent::InspectWithObject)
         }
-        (AstKind::StaticMemberExpression(_), Parent::InitializerWith)
-            if matches!(kind, AstKind::CallExpression(c)
-                if matches!(&c.callee, Expression::Identifier(i) if i.name == "$inspect")) =>
-        {
-            Parent::InitializerInspect
-        }
-        (AstKind::StaticMemberExpression(_), Parent::InspectWith(statement))
-            if matches!(kind, AstKind::CallExpression(c)
-                if matches!(&c.callee, Expression::Identifier(i) if i.name == "$inspect")) =>
-        {
-            Parent::Statement(statement)
-        }
-        _ => return None,
-    };
-    Some(parent)
+        _ => None,
+    }
 }
 
 /// Upstream's `this.x`, `this.#x` or `this[<literal>]`.

@@ -7,10 +7,12 @@
 
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
+use rsvelte_kernel::source::tokens::Tokens;
+use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
 use super::Lines;
 use super::comments::{Comment, attach};
-use super::parentheses::parenthesized;
+use super::parentheses::{PartTokens, parenthesized};
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
 
@@ -34,14 +36,16 @@ pub(super) struct Writer<'w> {
     /// The shape of the part being written, when it has comments or types that may be in
     /// parentheses.
     shape: Option<Shape>,
+    /// The last part's, whose memory the next one takes.
+    spare_shape: Shape,
     /// Where each node of that part is written, in the order of [`Self::shape`]'s nodes.
     placed: Vec<splice::Placed>,
     /// Counts the openings and closings of that part's nodes.
     clock: u32,
     /// The HTML comments before the script whose program is being written, in source order.
     program_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
-    /// The tokens of the program being written, which place the parentheses of its types.
-    tokens: &'w [Token],
+    /// The tokens the part is among, which place the parentheses of its types.
+    tokens: PartTokens<'w>,
     /// How many nodes of the part were opened.
     seen: u32,
     /// The field the next node is in, and its place when the field is a list.
@@ -101,16 +105,18 @@ impl<'w> Writer<'w> {
         comments: &'w [Comment],
         lines: &'w Lines,
         svelte_lines: &'w Lines,
+        tokens: &'w Tokens<TokenType>,
         typescript: bool,
     ) -> Self {
         Self {
             source,
             comments,
             shape: None,
+            spare_shape: Shape::default(),
             placed: Vec::new(),
             clock: 0,
             program_comments: Vec::new(),
-            tokens: &[],
+            tokens: PartTokens::Template(tokens),
             seen: 0,
             slot: ("", None),
             types: serializer::Types::new(),
@@ -202,14 +208,14 @@ impl<'w> Writer<'w> {
     pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
         // A part with comments, or with types that may be in parentheses, needs its shape, which
         // places them once the part is written.
-        let typed = self.typescript && !self.tokens.is_empty();
+        let typed = self.typescript;
         if !candidates.is_empty() || typed {
-            self.shape = Some(Shape::default());
+            self.shape = Some(std::mem::take(&mut self.spare_shape));
         }
         let start = self.out.len();
         self.seen = 0;
         self.serialized(node);
-        let Some(shape) = self.shape.take() else {
+        let Some(mut shape) = self.shape.take() else {
             return;
         };
         let attached = (!candidates.is_empty())
@@ -219,7 +225,13 @@ impl<'w> Writer<'w> {
         } else {
             Vec::new()
         };
+        shape.clear();
+        self.spare_shape = shape;
         let program_comments = std::mem::take(&mut self.program_comments);
+        if attached.is_none() && parentheses.is_empty() && program_comments.is_empty() {
+            self.placed.clear();
+            return;
+        }
         self.splice(start, attached.as_ref(), &parentheses, &program_comments);
         self.placed.clear();
     }
@@ -305,11 +317,11 @@ impl<'w> Writer<'w> {
             content_end,
         });
         self.program_comments = markup_comments;
-        self.tokens = tokens;
+        let template = std::mem::replace(&mut self.tokens, PartTokens::Program(tokens));
         self.javascript(program, candidates);
         self.program = None;
         self.program_comments.clear();
-        self.tokens = &[];
+        self.tokens = template;
         self.typescript = outer;
     }
 
@@ -364,11 +376,9 @@ impl<'w> Writer<'w> {
         self.out.location(numbers(start), numbers(end), character);
     }
 
-    /// Where the first token of the program at or after `offset` starts, or `offset` without
-    /// tokens.
+    /// Where the first token at or after `offset` starts.
     fn next_token_start(&self, offset: u32) -> u32 {
-        let at = self.tokens.partition_point(|token| token.start() < offset);
-        self.tokens.get(at).map_or(offset, Token::start)
+        self.tokens.next_start(offset).unwrap_or(offset)
     }
 
     /// Where the output is, to read or take back what is written after it.

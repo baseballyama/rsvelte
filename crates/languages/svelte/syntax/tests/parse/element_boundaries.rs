@@ -130,6 +130,21 @@ fn parse_time_checks_report_upstreams_code_and_point() {
         ("<Foo>\n  </\n", "unexpected_eof", 10),
         ("<\n", "unexpected_eof", 1),
         ("<script lang=\"", "unexpected_eof", 14),
+        (
+            "<script lang=\"ts  lang=\"ts\"></script>",
+            "expected_token",
+            26,
+        ),
+        ("<style a\"b\"></style>", "expected_token", 8),
+        // A comment to the end of the input takes the tag's `}` with it.
+        ("{//if}", "unexpected_eof", 6),
+        ("{#if a}<p>a</p>{//if}\n", "unexpected_eof", 21),
+        ("{@html a + //}", "unexpected_eof", 14),
+        ("{#each a as { b = //}}x", "unexpected_eof", 23),
+        ("{#snippet a(b//)}", "unexpected_eof", 17),
+        ("<p a={f(//)}>", "unexpected_eof", 13),
+        ("{let a = //}", "unexpected_eof", 12),
+        ("{`a", "js_parse_error", 2),
         ("{#nope}x{/nope}", "expected_block_type", 2),
         ("<svelte:component />", "svelte_component_missing_this", 0),
         (
