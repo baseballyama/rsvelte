@@ -253,16 +253,13 @@ fn instantiates(statements: &[Statement<'_>]) -> bool {
 impl Semantic {
     /// Whether `declaration` declares a variable a namespace exports by its name, which
     /// TypeScript's emit, that acorn reads in place of the module, assigns to the namespace instead
-    /// of declaring; a destructured one keeps its binding in rsvelte's emit.
+    /// of declaring, destructured or not.
     fn namespace_export(&self, declaration: NodeId) -> bool {
         if !self.tree().erases_typescript() {
             return false;
         }
         let nodes = self.nodes();
-        let AstKind::VariableDeclarator(declarator) = nodes.kind(declaration) else {
-            return false;
-        };
-        if !declarator.id.is_binding_identifier() {
+        if !matches!(nodes.kind(declaration), AstKind::VariableDeclarator(_)) {
             return false;
         }
         let mut parents = nodes.ancestor_kinds(declaration);

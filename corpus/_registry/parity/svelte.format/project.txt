@@ -1,4 +1,4 @@
-# svelte.format/project: 38392 match
+# svelte.format/project: 38393 match
 svelte/language-tools/packages/language-server/test/plugins/typescript/testfiles/diagnostics/shared-comp.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/javascript-libRoot/src/lib/Test.svelte	refused
 svelte/language-tools/packages/svelte2tsx/test/emitDts/samples/svelte3/src/Test.svelte	refused
@@ -365,7 +365,6 @@ svelte/rsvelte-format-boundary/test262/literals/numeric/numeric-separators/numer
 svelte/rsvelte-format-boundary/test262/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-09-err/script.svelte	refused
 svelte/rsvelte-format-boundary/test262/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-09-err/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/literals/string/S7.8.4_A7.2_T6/script.svelte	refused
-svelte/rsvelte-format-boundary/test262/literals/string/S7.8.4_A7.2_T6/ts.svelte	refused
 svelte/rsvelte-format-boundary/test262/module-code/comment-multi-line-html-close/script.svelte	mismatch
 svelte/rsvelte-format-boundary/test262/module-code/export-expname-unpaired-surrogate/ts.svelte	mismatch
 svelte/rsvelte-format-boundary/test262/module-code/import-attributes/early-dup-attribute-key-export/script.svelte	refused

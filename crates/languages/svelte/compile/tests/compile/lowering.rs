@@ -326,3 +326,28 @@ fn a_name_an_ambient_declaration_declares_and_the_code_reads_is_a_global() {
         assert!(code.contains("function A_1($$anchor"), "{script}\n{code}");
     }
 }
+
+#[test]
+fn a_read_through_a_namespace_the_erasure_removes_is_static_text() {
+    for (script, markup) in [
+        (
+            "namespace A { export declare const x: number }",
+            "<p>{A.x}</p>",
+        ),
+        (
+            "namespace N { export declare function f(): number }",
+            "<p>{N.f()}</p>",
+        ),
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>{markup}");
+        let code = rsvelte_svelte_compile::compile(
+            &source,
+            &rsvelte_svelte_compile::CompileOptions::default(),
+        )
+        .expect("compiles")
+        .js
+        .code;
+        assert!(code.contains("textContent"), "{script}\n{code}");
+        assert!(!code.contains("template_effect"), "{script}\n{code}");
+    }
+}

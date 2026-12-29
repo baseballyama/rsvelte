@@ -4,7 +4,9 @@ use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::diagnostics::{Diagnostic, Unsupported};
 use rsvelte_kernel::source::document::Document;
-use rsvelte_typescript_tree::{Parsed, ParsedForEmit, document_span, first_legacy_octal};
+use rsvelte_typescript_tree::{
+    Parsed, ParsedForEmit, document_span, first_legacy_octal, first_namespace_redeclaration,
+};
 
 use crate::features::{Feature, first_erasure_feature};
 
@@ -65,6 +67,15 @@ impl Task for Compile {
             let refusal = Unsupported::at(feature, document_span(span));
             out.diagnostics
                 .push(refusal.diagnostic("compile_unsupported", Some("type erasure")));
+            return;
+        }
+        // TypeScript's emit reads such a name from its first declaration, which the lowering
+        // does not model.
+        if let Some(span) = first_namespace_redeclaration(program) {
+            let what = "a name a namespace exports and declares again";
+            let refusal = Unsupported::at(what, document_span(span));
+            out.diagnostics
+                .push(refusal.diagnostic("compile_unsupported", None));
             return;
         }
         out.file("js", crate::emit(program));
