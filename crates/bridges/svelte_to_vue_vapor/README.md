@@ -28,7 +28,7 @@ The compiler supports parts of these features:
 constructs return `vuelte_unsupported`.
 
 Client tests use the production browser runtime from
-[Vue `3.6.0-rc.14`](https://github.com/vuejs/core/tree/v3.6.0-rc.14/packages/runtime-vapor).
+[Vue `3.6.0-rc.21`](https://github.com/vuejs/core/tree/v3.6.0-rc.21/packages/runtime-vapor).
 Generated imports use `vue`, as a client bundler does. The fixture tools install this version
 as `vue-vapor`, which keeps it apart from the regular Vue oracle.
 

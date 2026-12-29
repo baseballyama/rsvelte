@@ -175,14 +175,17 @@ const $$boundary_component = $$v_defineVaporComponent({
 			inheritAttrs: false,
 			setup: () => props.children?.() ?? []
 		});
-		return $$v_createIf(() => failure.value !== null, () => {
+		const chain = 2;
+		const fallback = () => {
 			const { error, reset, failed } = failure.value;
 			return failed?.($$v_shallowRef(error), $$v_shallowRef(reset)) ?? [];
-		}, () => {
+		};
+		const children = () => {
 			boundary.initial.value = true;
 			const block = $$v_createComponent(content);
-			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0, () => props.pending?.() ?? [], () => block);
-		});
+			return $$v_createIf(() => boundary.initial.value && boundary.count.value > 0 ? 0 : 1, (index) => index === 0 ? props.pending?.() ?? [] : block, chain);
+		};
+		return $$v_createIf(() => failure.value !== null ? 0 : 1, (index) => index === 0 ? fallback() : children(), chain);
 	}
 });
 const $$state_marker = Symbol();
@@ -446,16 +449,16 @@ export default $$v_defineVaporComponent({
 			return [$$v_n17];
 		}
 		function $$children_7() {
-			const $$v_n21 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+			const $$v_n21 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 				"value": value.value,
 				"work": work
-			})] });
+			}), null, 8);
 			return [$$v_n21];
 		}
-		const $$v_n22 = $$v_createDynamicComponent(() => $$boundary_component, { $: [() => $$component_props({
+		const $$v_n22 = $$v_createDynamicComponent(() => $$boundary_component, () => $$component_props({
 			"pending": $$snippet_8,
 			children: $$children_7
-		})] });
+		}), null, 8);
 		return [
 			$$v_n1,
 			$$v_n7,

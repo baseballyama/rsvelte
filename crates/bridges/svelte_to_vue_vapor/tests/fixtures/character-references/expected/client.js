@@ -1,4 +1,4 @@
-import { createTextNode as $$v_createTextNode, defineVaporComponent as $$v_defineVaporComponent, insert as $$v_insert, on as $$v_on, onScopeDispose as $$v_onScopeDispose, remove as $$v_remove, renderEffect as $$v_renderEffect, setAttr as $$v_setAttr, setText as $$v_setText, template as $$v_template, watchPostEffect as $$v_watchPostEffect } from "vue";
+import { defineVaporComponent as $$v_defineVaporComponent, insert as $$v_insert, on as $$v_on, onScopeDispose as $$v_onScopeDispose, remove as $$v_remove, renderEffect as $$v_renderEffect, setAttr as $$v_setAttr, setText as $$v_setText, template as $$v_template, watchPostEffect as $$v_watchPostEffect } from "vue";
 import { customRef as $$createState } from "vue";
 const $$state_marker = Symbol();
 const $$state_deleted = Symbol();
@@ -189,7 +189,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n38 = $$v_n37.firstChild;
 		const $$v_n40 = $$v_n39();
 		const $$v_n42 = $$v_n41();
-		const $$v_n43 = $$v_createTextNode(".raw::after { content: '&copy; &amp;'; }");
+		const $$v_n43 = document.createTextNode(".raw::after { content: '&copy; &amp;'; }");
 		$$v_insert([$$v_n43], $$v_n42);
 		const $$v_n45 = $$v_n44();
 		const $$v_n47 = $$v_n46();

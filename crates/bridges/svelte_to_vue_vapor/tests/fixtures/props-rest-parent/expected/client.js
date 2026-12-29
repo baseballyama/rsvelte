@@ -166,18 +166,18 @@ export default $$v_defineVaporComponent({
 		});
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
-		const $$v_n8 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n8 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"label": label.value,
 			"count": count.value,
 			...extra.value ? { extra: "yes" } : {}
-		})] });
+		}), null, 8);
 		const $$v_n10 = $$v_n9();
 		const $$v_n11 = $$v_n10.firstChild;
-		const $$v_n12 = $$v_createDynamicComponent(() => $$v_unref(Whole), { $: [() => $$component_props({
+		const $$v_n12 = $$v_createDynamicComponent(() => $$v_unref(Whole), () => $$component_props({
 			"label": label.value,
 			"count": count.value,
 			...extra.value ? { extra: "yes" } : {}
-		})] });
+		}), null, 8);
 		return [
 			$$v_n1,
 			$$v_n7,

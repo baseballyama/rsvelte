@@ -148,7 +148,8 @@ fn nth_of(simple: &Simple, text: &str) -> Specificity {
     let Some(&Simple::Nth(nth)) = first.map(|part| part.simple.first()) else {
         return Specificity::default();
     };
-    let nth = nth.text(text);
+    // The `An+B` ends with its `of`, without the whitespace Svelte reads after it.
+    let nth = nth.text(text).trim_end();
     let word = nth.get(..nth.len() - 2).unwrap_or_default().trim_end();
     if is_word(word) && word != "n" && !(word == "-n" && nth.ends_with("of")) {
         return Specificity::default();

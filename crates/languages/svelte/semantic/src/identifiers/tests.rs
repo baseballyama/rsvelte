@@ -17,6 +17,21 @@ fn component_names_keep_filename_rules() {
 }
 
 #[test]
+fn a_component_label_keeps_the_characters_of_the_file_name() {
+    for (filename, expected) in [
+        ("button-group/index.svelte", "Button-group"),
+        ("foo.bar.svelte", "Foo.bar"),
+        ("1-test.svelte", "1-test"),
+        ("ß.svelte", "SS"),
+        ("a b.svelte", "A b"),
+        ("$foo.svelte", "$foo"),
+        ("(unknown)", "(unknown)"),
+    ] {
+        assert_eq!(super::component_label(filename), expected);
+    }
+}
+
+#[test]
 fn sanitize_identifier_replaces_what_upstream_s_invalid_identifier_regex_does() {
     // Node: `name.replace(/(^[^a-zA-Z_$]|[^a-zA-Z0-9_$])/g, "_")`.
     for (name, expected) in [
