@@ -1,4 +1,4 @@
-# svelte.parse/modern: 35378 match
+# svelte.parse/modern: 35379 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	mismatch
@@ -85,7 +85,6 @@ svelte/layerchart/docs/src/examples/components/ColorRamp/schemes.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Chart/Chart.base.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/force/ForceSimulation.svelte	mismatch
-svelte/layerchart/packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	mismatch
 svelte/networking-toolbox/src/lib/components/tools/PTRSweepPlanner.svelte	mismatch
 svelte/networking-toolbox/src/routes/+error.svelte	mismatch
 svelte/rsvelte-mutants/animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	js-equivalent
