@@ -5,7 +5,7 @@
 		},
 		"oracles": {
 			"svelte": "5.63.0",
-			"svelte-check": "4.7.8",
+			"svelte-check": "4.8.2",
 			"typescript": "6.0.3"
 		}
 	},
@@ -39,7 +39,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-colors": {
@@ -47,7 +47,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-completion": {
@@ -55,7 +55,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-emmet": {
@@ -63,7 +63,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-folding": {
@@ -71,7 +71,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-highlight": {
@@ -79,7 +79,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-hover": {
@@ -87,7 +87,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-selection": {
@@ -95,7 +95,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.css-symbols": {
@@ -103,7 +103,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.emmet": {
@@ -111,7 +111,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.folding": {
@@ -119,7 +119,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.format": {
@@ -136,7 +136,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.linked-editing": {
@@ -144,7 +144,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.lint": {
@@ -153,11 +153,11 @@
 		},
 		"globals": [],
 		"oracles": {
-			"@typescript-eslint/eslint-plugin": "8.73.0",
-			"@typescript-eslint/parser": "8.73.0",
-			"eslint": "10.15.0",
+			"@typescript-eslint/eslint-plugin": "8.77.0",
+			"@typescript-eslint/parser": "8.77.0",
+			"eslint": "10.17.0",
 			"eslint-plugin-svelte": "3.24.1",
-			"svelte-eslint-parser": "1.10.1"
+			"svelte-eslint-parser": "1.13.0"
 		},
 		"rules": [
 			"constructor-super",
@@ -319,7 +319,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.symbols": {
@@ -327,7 +327,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svelte.tag-close": {
@@ -335,7 +335,7 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"svelte-language-server": "0.19.2"
+			"svelte-language-server": "0.19.3"
 		}
 	},
 	"svue.compile": {
@@ -362,11 +362,11 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"@volar/typescript": "2.4.34",
-			"@vue/language-core": "3.4.3",
+			"@volar/typescript": "2.4.36",
+			"@vue/language-core": "3.4.4",
 			"typescript": "6.0.3",
 			"vue": "3.5.48",
-			"vue-tsc": "3.4.3"
+			"vue-tsc": "3.4.4"
 		}
 	},
 	"vue.compile": {
@@ -391,9 +391,9 @@
 			"acorn": "8.19.2"
 		},
 		"oracles": {
-			"@typescript-eslint/parser": "8.73.0",
-			"eslint": "10.15.0",
-			"eslint-plugin-vue": "10.13.0",
+			"@typescript-eslint/parser": "8.77.0",
+			"eslint": "10.17.0",
+			"eslint-plugin-vue": "10.14.0",
 			"vue-eslint-parser": "10.5.1"
 		},
 		"rules": [
@@ -551,6 +551,7 @@
 			"vue/no-deprecated-v-on-native-modifier",
 			"vue/no-deprecated-v-on-number-modifiers",
 			"vue/no-deprecated-vue-config-keycodes",
+			"vue/no-dollar-el",
 			"vue/no-dupe-keys",
 			"vue/no-dupe-v-else-if",
 			"vue/no-duplicate-attr-inheritance",
