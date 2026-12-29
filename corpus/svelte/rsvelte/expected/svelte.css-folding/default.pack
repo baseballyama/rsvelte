@@ -2815,6 +2815,8 @@
 []
 === 2 lsp/Probe.svelte	folding.json
 []
+=== 2 pattern/abstract-and-accessor-members.svelte	folding.json
+[]
 === 2 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	folding.json
 []
 === 2 pattern/adversarial/attributes/arrow-values-with-braces.svelte	folding.json
@@ -4266,6 +4268,8 @@
 === 2 pattern/generic-accessor-parameters.svelte	folding.json
 []
 === 2 pattern/generic-method-declare.svelte	folding.json
+[]
+=== 2 pattern/generic-method-type-parameters.svelte	folding.json
 []
 === 2 pattern/global-focused-bindings.svelte	folding.json
 []

@@ -27472,6 +27472,10 @@ https://svelte.dev/e/props_invalid_placement
 
 === 0 lsp/Probe.svelte	selection.txt
 
+=== 543 pattern/abstract-and-accessor-members.svelte	error.txt
+TypeScript language features like accessor fields (related TSC proposal is not stage 4 yet) are not natively supported, and their use is generally discouraged. Outside of `<script>` tags, these features are not supported. For use within `<script>` tags, you will need to use a preprocessor to convert it to JavaScript before it gets passed to the Svelte compiler. If you are using `vitePreprocess`, make sure to specifically enable preprocessing script tags (`vitePreprocess({ script: true })`)
+https://svelte.dev/e/typescript_invalid_feature
+
 === 3518 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	selection.txt
 3:9 3:9-5:0
 5:0 3:9-5:0
@@ -61438,6 +61442,14 @@ https://svelte.dev/e/expected_token
 9:4 9:4-9:9 9:3-9:10 9:0-9:14
 9:10 9:3-9:10 9:0-9:14
 9:14 9:0-9:14
+
+=== 162 pattern/generic-method-type-parameters.svelte	selection.txt
+24:9 24:9-26:0
+26:0 24:9-26:0
+26:3 26:3-26:23 26:0-26:27
+26:4 26:4-26:11 26:4-26:16 26:4-26:22 26:3-26:23 26:0-26:27
+26:23 26:3-26:23 26:0-26:27
+26:27 26:0-26:27
 
 === 334 pattern/global-focused-bindings.svelte	selection.txt
 2:9 2:9-4:0

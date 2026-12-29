@@ -2809,6 +2809,8 @@
 []
 === 2 lsp/Probe.svelte	symbols.json
 []
+=== 2 pattern/abstract-and-accessor-members.svelte	symbols.json
+[]
 === 2 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	symbols.json
 []
 === 2 pattern/adversarial/attributes/arrow-values-with-braces.svelte	symbols.json
@@ -4252,6 +4254,8 @@
 === 2 pattern/generic-accessor-parameters.svelte	symbols.json
 []
 === 2 pattern/generic-method-declare.svelte	symbols.json
+[]
+=== 2 pattern/generic-method-type-parameters.svelte	symbols.json
 []
 === 2 pattern/global-focused-bindings.svelte	symbols.json
 []

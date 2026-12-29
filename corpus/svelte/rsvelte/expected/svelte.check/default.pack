@@ -5622,6 +5622,9 @@
 === 3 lsp/Probe.svelte	json
 []
 
+=== 3 pattern/abstract-and-accessor-members.svelte	json
+[]
+
 === 3 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	json
 []
 
@@ -8400,6 +8403,22 @@
 		"end": {
 			"line": 2,
 			"character": 42
+		}
+	}
+]
+
+=== 183 pattern/generic-method-type-parameters.svelte	json
+[
+	{
+		"code": 1094,
+		"message": "An accessor cannot have type parameters.",
+		"start": {
+			"line": 15,
+			"character": 6
+		},
+		"end": {
+			"line": 15,
+			"character": 10
 		}
 	}
 ]

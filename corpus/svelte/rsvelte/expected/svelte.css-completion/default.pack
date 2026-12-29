@@ -3634,6 +3634,8 @@ https://svelte.dev/e/expected_token
 
 === 0 lsp/Probe.svelte	completion.txt
 
+=== 0 pattern/abstract-and-accessor-members.svelte	completion.txt
+
 === 0 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	completion.txt
 
 === 0 pattern/adversarial/attributes/arrow-values-with-braces.svelte	completion.txt
@@ -7919,6 +7921,8 @@ https://svelte.dev/e/expected_token
 === 0 pattern/generic-accessor-parameters.svelte	completion.txt
 
 === 0 pattern/generic-method-declare.svelte	completion.txt
+
+=== 0 pattern/generic-method-type-parameters.svelte	completion.txt
 
 === 0 pattern/global-focused-bindings.svelte	completion.txt
 

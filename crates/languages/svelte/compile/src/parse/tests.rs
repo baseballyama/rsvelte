@@ -87,3 +87,42 @@ fn parse_has_stack_for_deep_markup() {
     let thread = std::thread::Builder::new().stack_size(2 << 20).spawn(deep);
     thread.expect("a thread").join().expect("no panic");
 }
+
+#[test]
+fn an_abstract_or_accessor_member_is_a_plain_member_with_its_modifier() {
+    let source = "<script lang=\"ts\">abstract class A { abstract m(): void; abstract p: number; \
+                  accessor q = 1; abstract accessor r: string; }</script>";
+    let tree: serde_json::Value = serde_json::from_str(&syntax_tree(source)).expect("JSON");
+    let members = &tree["instance"]["content"]["body"][0]["body"]["body"];
+    let shape = |index: usize| {
+        let member = &members[index];
+        (
+            member["type"].as_str().expect("a type"),
+            member.get("abstract").is_some(),
+            member.get("accessor").is_some(),
+        )
+    };
+    assert_eq!(shape(0), ("MethodDefinition", true, false));
+    assert_eq!(shape(1), ("PropertyDefinition", true, false));
+    assert_eq!(shape(2), ("PropertyDefinition", false, true));
+    assert_eq!(shape(3), ("PropertyDefinition", true, true));
+}
+
+#[test]
+fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_parameters() {
+    let source = "<script lang=\"ts\">class C { m</* c */ T> (a: T) {} }\
+                  const o = { n<T>() {} };</script>";
+    let tree: serde_json::Value = serde_json::from_str(&syntax_tree(source)).expect("JSON");
+    let body = &tree["instance"]["content"]["body"];
+    let method = &body[0]["body"]["body"][0];
+    let at = |text: &str| source.find(text).expect("in the source");
+    assert_eq!(method["typeParameters"]["start"], at("</*"));
+    assert_eq!(method["value"]["start"], at("(a"));
+    assert!(method["value"].get("typeParameters").is_none());
+    let comment = &method["typeParameters"]["params"][0]["leadingComments"][0]["value"];
+    assert_eq!(comment, " c ");
+    // An object's method keeps them in its function, which starts at its parameters too.
+    let function = &body[1]["declarations"][0]["init"]["properties"][0]["value"];
+    assert_eq!(function["start"], at("() {} }"));
+    assert!(function["typeParameters"].is_object());
+}

@@ -31,6 +31,8 @@ pub use syntax_error::{
 
 mod legacy_octals;
 pub use legacy_octals::first_legacy_octal;
+mod namespace_redeclarations;
+pub use namespace_redeclarations::first_namespace_redeclaration;
 pub mod javascript_string;
 pub use javascript_string::JavaScriptString;
 

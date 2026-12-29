@@ -4509,6 +4509,9 @@ a5dadc7ffb00039313b3a1e9ecfd990ab0e7d3fb4d5c4965cf408c4be33541b5
 === 65 lsp/Probe.svelte	ast.sha256
 5ba6ef3ffcde306350172a8d1c81eaeb46e4bbcee8776f2c7ccd92704b8b4a7f
 
+=== 65 pattern/abstract-and-accessor-members.svelte	ast.sha256
+3b0b5403ed347d889788147ec887d1460657d69fcfe09efffb8b360d86bf0328
+
 === 65 pattern/adversarial/attributes/aria-and-data-attribute-names.svelte	ast.sha256
 c52df85365aacab4e1f98b1fc93711b4cea26d64d53730dc17eb9e41dec7d874
 
@@ -6829,6 +6832,9 @@ ad69150deba8ec6aaa9307261e32744d8f6c911579627abac526faa6c2c5f868
 
 === 65 pattern/generic-method-declare.svelte	ast.sha256
 52abebe9ec13c3446472a3809028d8f6cfb2c290b4ac81993d8067e58fcd6e8a
+
+=== 65 pattern/generic-method-type-parameters.svelte	ast.sha256
+237b12d571e0236feecdb2cefb93d0059485771d98a651ce90d372765cae3790
 
 === 65 pattern/global-focused-bindings.svelte	ast.sha256
 ba1038d01af091bdf543ebf1d102c034ab2336ed7437bfad066fd1ddd5135a92
