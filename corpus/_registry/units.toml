@@ -6469,6 +6469,9 @@
 ["svelte/rsvelte-tests-core-1/css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/ccacca3ee6b046da.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 
+["svelte/rsvelte-tests-core-1/css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/fd7f6d7589220824.svelte".skip]
+"svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
+
 ["svelte/rsvelte-tests-core-1/css_identifier_required/a_pseudo_class_and_an_attribute_still_need_one/82707306ed0bcdd9.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_css/DIVERGENCES.md#grammar-owner-rejected"
 

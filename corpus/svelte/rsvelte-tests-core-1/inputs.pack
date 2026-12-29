@@ -15021,6 +15021,11 @@ p { --tokens: { content: "};"; /* } ; */ escaped: \}; nested: [x; y]; }; color: 
 <style>
 .1a { color: red; }
 </style>
+=== 85 css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/fd7f6d7589220824.svelte	svelte	runes	rejected
+<p class="a a1 a-1 -a 1a" id="a" title="t"></p>
+<style>
+.-1a { color: red; }
+</style>
 === 110 css_identifier_required/a_name_that_merely_contains_or_starts_near_a_digit_is_fine/11e2201304f6baee.svelte	svelte	runes	neutral
 <p class="a a1 a-1 -a 1a" id="a" title="t"></p>
 <style>
@@ -15774,12 +15779,12 @@ ns| { color: red; }
 <style>
 	.a > :has(.b) { color: red }
 </style>
-=== 74 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	svelte	runes	rejected
+=== 74 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/12c6b8beaa21d52d.svelte	svelte	runes	neutral
 <div class="a"></div>
 <style>
 	.a:nth-child(-2n-1) { color: red }
 </style>
-=== 71 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	svelte	runes	rejected
+=== 71 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/1d52c2bf6295517c.svelte	svelte	runes	neutral
 <div class="a"></div>
 <style>
 	.a:nth-child(2N) { color: red }
@@ -15804,7 +15809,7 @@ ns| { color: red; }
 <style>
 	.a:nth-child(3 n) { color: red }
 </style>
-=== 71 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	svelte	runes	rejected
+=== 71 css_pseudo_class_args/invalid_an_plus_b_spellings_are_rejected/d19e82e3c15ba56b.svelte	svelte	runes	neutral
 <div class="a"></div>
 <style>
 	.a:nth-child(-1) { color: red }

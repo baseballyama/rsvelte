@@ -221,8 +221,8 @@
 		"rejected:not-runes-compatible:legacy_reactive_statement_invalid": 38
 	},
 	"rsvelte-tests-core-1": {
-		"admitted": 2796,
-		"claimed": 2804,
+		"admitted": 2797,
+		"claimed": 2805,
 		"duplicate": 8,
 		"rejected:module-rejected:experimental_async": 2,
 		"rejected:not-runes-compatible:each_item_invalid_assignment": 3,
