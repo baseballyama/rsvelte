@@ -175,10 +175,10 @@ export default $$v_defineVaporComponent({
 		});
 		const $$v_n14 = $$v_n13();
 		const $$v_n15 = $$v_n14.firstChild;
-		const $$v_n16 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n16 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"object": object.value,
 			"list": list.value
-		})] });
+		}), null, 8);
 		return [
 			$$v_n1,
 			$$v_n7,
