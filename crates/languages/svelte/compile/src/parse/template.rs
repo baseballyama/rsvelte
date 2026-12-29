@@ -108,12 +108,16 @@ impl Printer<'_> {
             p.identifier(name, None);
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
-            for parameter in &parameters.items {
-                p.javascript(parameter);
-            }
-            if let Some(rest) = &parameters.rest {
-                p.javascript(&**rest);
-            }
+            // svelte reads them all from the `(` as one function's, which it drops.
+            let read = parameters.span.start;
+            p.enclosed(parameters.span, read, |p| {
+                for parameter in &parameters.items {
+                    p.javascript_read(parameter, Some(read));
+                }
+                if let Some(rest) = &parameters.rest {
+                    p.javascript_read(&**rest, Some(read));
+                }
+            });
             p.out.end();
             if let Some(type_parameters) = type_parameters {
                 // svelte keeps the text between the angle brackets.
@@ -244,11 +248,31 @@ impl Printer<'_> {
                     }
                 });
             }
-            &TemplateNode::Debug { identifiers, span } => {
+            &TemplateNode::Debug {
+                identifiers,
+                read,
+                span,
+            } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
-                    for &identifier in p.component.debug_identifiers(identifiers) {
-                        p.expression(identifier);
+                    let identifiers = p.component.debug_identifiers(identifiers);
+                    let write = |p: &mut Self| {
+                        for &identifier in identifiers {
+                            let identifier = p.component.javascript.get_expression(identifier);
+                            p.javascript_read(identifier, Some(read));
+                        }
+                    };
+                    // svelte reads two or more as one sequence, then keeps its expressions.
+                    match (identifiers.first(), identifiers.last()) {
+                        (Some(&first), Some(&last)) if identifiers.len() > 1 => {
+                            let span = |identifier| {
+                                let expression = p.component.javascript.get_expression(identifier);
+                                expression.span()
+                            };
+                            let sequence = oxc_span::Span::new(span(first).start, span(last).end);
+                            p.enclosed(sequence, read, write);
+                        }
+                        _ => write(p),
                     }
                     p.out.end();
                 });
@@ -334,7 +358,8 @@ impl Printer<'_> {
                     annotation,
                 };
                 let comments = self.comments_around(pattern.span());
-                self.out.typed_pattern(&pattern, comments);
+                let origin = self.read_origin(pattern.span(), comments.clone(), None);
+                self.out.typed_pattern(&pattern, comments, origin);
             }
             (_, None) => self.javascript(pattern),
         }

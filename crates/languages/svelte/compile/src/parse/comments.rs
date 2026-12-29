@@ -100,15 +100,21 @@ fn strip_line_starts(value: &str, prefix: &str) -> String {
 pub(super) struct Attached {
     pub(super) leading: Vec<Vec<usize>>,
     pub(super) trailing: Vec<Vec<usize>>,
+    /// The first candidate left for what follows the shape.
+    pub(super) rest: usize,
 }
 
 /// Attaches `candidates`, indices into `comments` in document order, to `shape`'s nodes.
+/// `enclosing_end` is the end of the node acorn read around the shape's root, which svelte drops
+/// after its walk, as a `{@debug}` tag's sequence or a snippet's parameters.
 pub(super) fn attach(
     shape: &Shape,
     comments: &[Comment],
     candidates: Range<usize>,
+    enclosing_end: Option<u32>,
     source: &str,
 ) -> Attached {
+    let end = candidates.end;
     let count = shape.nodes.len();
     let mut children = vec![Vec::new(); count];
     for (index, node) in shape.nodes.iter().enumerate() {
@@ -127,22 +133,26 @@ pub(super) fn attach(
         children: &children,
         comments,
         source,
+        enclosing_end,
         queue: candidates.collect(),
         attached: Attached {
             leading: vec![Vec::new(); count],
             trailing: vec![Vec::new(); count],
+            rest: end,
         },
     };
     if count > 0 {
         walk.visit(0);
         let root = &shape.nodes[0];
-        if let Some(&first) = walk.queue.front()
+        if enclosing_end.is_none()
+            && let Some(&first) = walk.queue.front()
             && (comments[first].span.start_offset >= root.end || root.kind == "Program")
         {
             let rest: Vec<_> = walk.queue.drain(..).collect();
             walk.attached.trailing[0].extend(rest);
         }
     }
+    walk.attached.rest = walk.queue.front().copied().unwrap_or(end);
     walk.attached
 }
 
@@ -151,6 +161,7 @@ struct Walk<'a> {
     children: &'a [Vec<u32>],
     comments: &'a [Comment],
     source: &'a str,
+    enclosing_end: Option<u32>,
     queue: VecDeque<usize>,
     attached: Attached,
 }
@@ -175,7 +186,7 @@ impl Walk<'_> {
             return;
         };
         let parent = node.parent.map(|parent| &self.nodes[parent as usize]);
-        if parent.is_some_and(|parent| parent.end == node.end) {
+        if parent.map_or(self.enclosing_end, |parent| Some(parent.end)) == Some(node.end) {
             return;
         }
         let last = parent.is_some_and(|parent| {

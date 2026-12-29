@@ -154,9 +154,10 @@ pub enum TemplateNode {
         declaration: DeclarationIdentifier,
         span: Span,
     },
-    /// `{@debug a, b}`; the identifiers are in [`Component::debug_identifiers`].
+    /// `{@debug a, b}`, its identifiers in [`Component::debug_identifiers`] read from `read`.
     Debug {
         identifiers: Range,
+        read: u32,
         span: Span,
     },
     /// `{let …}` or `{const …}`: a variable declaration in the template.
