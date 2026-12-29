@@ -36,3 +36,16 @@
 		"typescript": "6.0.3",
 		"vue": "3.5.48",
 		"vue-eslint-parser": "10.5.1",
+		"vue-tsc": "3.4.4",
+		"vue-vapor": "npm:vue@3.6.0-rc.21",
+		"yaml": "2.9.1"
+	},
+	"devDependencies": {
+		"@types/jsdom": "30.0.0",
+		"@types/node": "26.6.12",
+		"typescript-7": "npm:typescript@7.1.2"
+	},
+	"engines": {
+		"node": ">=26"
+	}
+}
