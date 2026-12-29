@@ -185,6 +185,7 @@ impl Parser<'_, '_> {
         }
         if self.eat_marker('@', "debug") {
             let list_start = self.component.debug_identifiers.len();
+            let read = self.position as u32;
             // Upstream reads the expression from right after `debug`.
             if !super::whitespace::trim_whitespace_start(self.rest()).starts_with('}') {
                 let identifiers = match self.read_expression()? {
@@ -207,7 +208,11 @@ impl Parser<'_, '_> {
             self.close_mustache()?;
             let span = Span::new(start_offset as u32, self.position as u32);
             let identifiers = Range::since(&self.component.debug_identifiers, list_start);
-            return Ok(self.push_node(TemplateNode::Debug { identifiers, span }));
+            return Ok(self.push_node(TemplateNode::Debug {
+                identifiers,
+                read,
+                span,
+            }));
         }
         let at = self.sigil().start_offset + 1;
         Self::err_at(

@@ -33385,6 +33385,19 @@ let a = $state({ b: '' });
 
 <input bind:a.b />
 
+=== 299 pattern/block-pattern-ends.svelte	svelte
+<script>
+let { items, promise } = $props();
+</script>
+
+{#each items as { a = /[}]/, b = /'/ }}{a}{b}{/each}
+{#each items as [a = /[\]]/g, b = "]"], i (i)}{a}{b}{i}{/each}
+{#await promise then { a = /}/ }}{a}{:catch { b = /\/\// }}{b}{/await}
+{#if promise}
+	{@const { a = /}/ } = promise}
+	{a}
+{/if}
+
 === 236 pattern/class-abstract-modifier-orders.svelte	svelte
 <script lang="ts">
 abstract class Shape {

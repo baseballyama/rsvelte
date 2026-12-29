@@ -154,9 +154,10 @@ pub enum TemplateNode {
         declaration: DeclarationIdentifier,
         span: Span,
     },
-    /// `{@debug a, b}`; the identifiers are in [`Component::debug_identifiers`].
+    /// `{@debug a, b}`, its identifiers in [`Component::debug_identifiers`] read from `read`.
     Debug {
         identifiers: Range,
+        read: u32,
         span: Span,
     },
     /// `{let …}` or `{const …}`: a variable declaration in the template.
@@ -293,8 +294,10 @@ pub enum Part {
     },
 }
 
+mod each_assertion;
 mod element_end;
 mod tag_attribute;
+pub use each_assertion::EachAssertion;
 pub use tag_attribute::{TagAttributes, tag_attribute_end};
 
 #[derive(Debug)]
@@ -368,6 +371,8 @@ pub struct Component {
     /// The elements and blocks the component ends inside, innermost first, which only the loose
     /// parser reads.
     pub left_open: Vec<TemplateNodeIdentifier>,
+    /// In the order of their expressions.
+    pub each_assertions: Vec<EachAssertion>,
     pub root: Range,
     /// `<script module>`, whose program is in the same [`Tree`].
     pub module: Option<Script>,

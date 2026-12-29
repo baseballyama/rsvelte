@@ -162,9 +162,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.15.0"
+version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
+checksum = "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
 dependencies = [
  "find-msvc-tools",
  "shlex",
@@ -1283,7 +1283,7 @@ dependencies = [
 [[package]]
 name = "oxc_allocator"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "allocator-api2",
  "hashbrown 0.17.2",
@@ -1299,7 +1299,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "oxc_allocator",
@@ -1316,7 +1316,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast_macros"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "phf",
  "proc-macro2",
@@ -1327,7 +1327,7 @@ dependencies = [
 [[package]]
 name = "oxc_ast_visit"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -1338,7 +1338,7 @@ dependencies = [
 [[package]]
 name = "oxc_cfg"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "itertools",
@@ -1351,7 +1351,7 @@ dependencies = [
 [[package]]
 name = "oxc_codegen"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -1373,7 +1373,7 @@ dependencies = [
 [[package]]
 name = "oxc_compat"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "oxc-browserslist",
@@ -1385,7 +1385,7 @@ dependencies = [
 [[package]]
 name = "oxc_config"
 version = "0.0.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bpaf",
  "fast-glob",
@@ -1399,12 +1399,12 @@ dependencies = [
 [[package]]
 name = "oxc_data_structures"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 
 [[package]]
 name = "oxc_diagnostics"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bytecount",
  "cow-utils",
@@ -1421,7 +1421,7 @@ dependencies = [
 [[package]]
 name = "oxc_ecmascript"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "itoa",
  "memchr",
@@ -1442,7 +1442,7 @@ dependencies = [
 [[package]]
 name = "oxc_estree"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "itoa",
  "oxc_data_structures",
@@ -1452,7 +1452,7 @@ dependencies = [
 [[package]]
 name = "oxc_estree_tokens"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "itoa",
  "oxc_ast",
@@ -1467,7 +1467,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "fast-glob",
@@ -1494,7 +1494,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_core"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "memchr",
@@ -1509,7 +1509,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_css"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "oxc-css-parser",
@@ -1525,7 +1525,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_graphql"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "memchr",
@@ -1540,7 +1540,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_htmlish"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "memchr",
@@ -1556,7 +1556,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_json"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -1573,7 +1573,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_markdown"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "memchr",
@@ -1588,7 +1588,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_tests"
 version = "0.62.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "oxc_formatter_core",
@@ -1598,7 +1598,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_toml"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "oxc-toml",
  "oxc_allocator",
@@ -1611,7 +1611,7 @@ dependencies = [
 [[package]]
 name = "oxc_formatter_yaml"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "oxc-yaml-parser",
@@ -1635,7 +1635,7 @@ dependencies = [
 [[package]]
 name = "oxc_jsdoc"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "oxc_ast",
  "oxc_span",
@@ -1646,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "oxc_language_server"
 version = "1.41.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "cow-utils",
  "futures-util",
@@ -1663,7 +1663,7 @@ dependencies = [
 [[package]]
 name = "oxc_linter"
 version = "1.98.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "constcat",
@@ -1717,7 +1717,7 @@ dependencies = [
 [[package]]
 name = "oxc_macros"
 version = "0.0.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "convert_case",
  "itertools",
@@ -1729,7 +1729,7 @@ dependencies = [
 [[package]]
 name = "oxc_napi"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "napi",
  "napi-build",
@@ -1747,7 +1747,7 @@ dependencies = [
 [[package]]
 name = "oxc_parser"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -1772,7 +1772,7 @@ dependencies = [
 [[package]]
 name = "oxc_react_compiler"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -1796,7 +1796,7 @@ dependencies = [
 [[package]]
 name = "oxc_regular_expression"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "oxc_allocator",
@@ -1812,12 +1812,12 @@ dependencies = [
 
 [[package]]
 name = "oxc_resolver"
-version = "11.24.3"
-source = "git+https://github.com/oxc-project/oxc-resolver?rev=f5d7a5c119042553815ca161dee4cfe888eae0dd#f5d7a5c119042553815ca161dee4cfe888eae0dd"
+version = "11.25.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a77ade744b3c140643a9222ee6f948180877760c887135dbbfbb5a95f6fab9b"
 dependencies = [
  "compact_str",
  "dashmap",
- "fast-glob",
  "indexmap",
  "json-strip-comments",
  "memchr",
@@ -1851,7 +1851,7 @@ dependencies = [
 [[package]]
 name = "oxc_semantic"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "itertools",
  "memchr",
@@ -1889,7 +1889,7 @@ dependencies = [
 [[package]]
 name = "oxc_span"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "oxc-schemars",
  "oxc_allocator",
@@ -1901,7 +1901,7 @@ dependencies = [
 [[package]]
 name = "oxc_str"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "compact_str",
  "hashbrown 0.17.2",
@@ -1916,7 +1916,7 @@ dependencies = [
 [[package]]
 name = "oxc_syntax"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bitflags",
  "cow-utils",
@@ -1936,7 +1936,7 @@ dependencies = [
 [[package]]
 name = "oxc_transformer"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "base64",
  "compact_str",
@@ -1966,7 +1966,7 @@ dependencies = [
 [[package]]
 name = "oxc_traverse"
 version = "0.163.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "itoa",
  "oxc_allocator",
@@ -1984,7 +1984,7 @@ dependencies = [
 [[package]]
 name = "oxfmt"
 version = "0.83.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bpaf",
  "cow-utils",
@@ -2020,7 +2020,7 @@ dependencies = [
 [[package]]
 name = "oxlint"
 version = "1.98.0"
-source = "git+https://github.com/baseballyama/oxc?rev=c93a41253ec20b31eee6c6bccbf77468b79192b3#c93a41253ec20b31eee6c6bccbf77468b79192b3"
+source = "git+https://github.com/baseballyama/oxc?rev=135974a0f4301c497cbc21f9373e1bb1689663b7#135974a0f4301c497cbc21f9373e1bb1689663b7"
 dependencies = [
  "bpaf",
  "cow-utils",
@@ -3052,15 +3052,15 @@ checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
 
 [[package]]
 name = "rustix"
-version = "1.1.6"
+version = "1.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
 dependencies = [
  "bitflags",
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -3251,9 +3251,9 @@ checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 
 [[package]]
 name = "siphasher"
-version = "1.0.5"
+version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
+checksum = "cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
 
 [[package]]
 name = "slab"
@@ -3763,54 +3763,56 @@ dependencies = [
 
 [[package]]
 name = "windows"
-version = "0.62.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580"
+checksum = "fa86febe1d5f623619e56067e9c6f84c368cf94f9f36df738875a0dc5affd752"
 dependencies = [
  "windows-collections",
  "windows-core",
  "windows-future",
  "windows-numerics",
+ "windows-reference",
+ "windows-time",
 ]
 
 [[package]]
 name = "windows-collections"
-version = "0.3.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610"
+checksum = "c988c3f56b2a0cf740d2837950f25c43539ea6c004a5244085ce6749e1c61f29"
 dependencies = [
  "windows-core",
 ]
 
 [[package]]
 name = "windows-core"
-version = "0.62.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
+checksum = "27abecb0bac0f1602c4e0d0c885aca58e9a2a25d852135b96e4d0f9daf989aac"
 dependencies = [
  "windows-implement",
  "windows-interface",
- "windows-link 0.2.1",
+ "windows-link 0.101.0",
  "windows-result",
  "windows-strings",
 ]
 
 [[package]]
 name = "windows-future"
-version = "0.3.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb"
+checksum = "6c1de418ec955682054a08c9a2925719c76af9408397fd89fc7c2418bd3b2551"
 dependencies = [
  "windows-core",
- "windows-link 0.2.1",
+ "windows-link 0.101.0",
  "windows-threading",
 ]
 
 [[package]]
 name = "windows-implement"
-version = "0.60.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
+checksum = "33a7f9008fbe08b219a4d9b2db1ceff71b9ed7f0e02472a3bf2046a2b258f933"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3819,9 +3821,9 @@ dependencies = [
 
 [[package]]
 name = "windows-interface"
-version = "0.59.3"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
+checksum = "67d1b654cf5aa8120c8c796fe6c88f0e0407512c341e83ea7bb65b933b596474"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3842,30 +3844,39 @@ checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
 
 [[package]]
 name = "windows-numerics"
-version = "0.3.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26"
+checksum = "5d54e417b9761be91da0ab663a5e393e9e54820e55fa9a1d902b978bda3a71ba"
 dependencies = [
  "windows-core",
- "windows-link 0.2.1",
+]
+
+[[package]]
+name = "windows-reference"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0a017bb8eab108f37103deaa4eaad24ce324c30c6f72628a59250be24c87466"
+dependencies = [
+ "windows-core",
+ "windows-time",
 ]
 
 [[package]]
 name = "windows-result"
-version = "0.4.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
+checksum = "a02baed928b12dbc90e3a37d1504af179d275e13427510f6bcded0607c9251a7"
 dependencies = [
- "windows-link 0.2.1",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
 name = "windows-strings"
-version = "0.5.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
+checksum = "3301e29c2a308301e0e84fe4242684b1310864f3e15aba65b4ae41f1a44f7f95"
 dependencies = [
- "windows-link 0.2.1",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -3888,11 +3899,20 @@ dependencies = [
 
 [[package]]
 name = "windows-threading"
-version = "0.2.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37"
+checksum = "4e1e41d72a0564ebe2cbb9487ed918acfc71d541683b84816a424dc3c7939592"
 dependencies = [
- "windows-link 0.2.1",
+ "windows-link 0.101.0",
+]
+
+[[package]]
+name = "windows-time"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "186ef23b1710095987bf5281bd19e3669934d4353946f24cbdcfd0ed4f2deff6"
+dependencies = [
+ "windows-core",
 ]
 
 [[package]]

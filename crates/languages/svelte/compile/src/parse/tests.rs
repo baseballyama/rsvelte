@@ -5,10 +5,19 @@ fn syntax_tree(source: &str) -> String {
 }
 
 #[test]
-fn a_later_script_takes_the_comments_read_before_it() {
-    let json = syntax_tree("<script module>/* m */ let x;</script>\n<script>let a;</script>");
-    let instance = &json[json.find("\"instance\"").expect("an instance")..];
-    assert!(instance.contains("\"leadingComments\":[{\"type\":\"Block\",\"value\":\" m \""));
+fn a_script_takes_only_its_own_comments() {
+    let script = |json: &str, key: &str| {
+        let start = json.find(key).expect("the script");
+        let end = json[start..].find("\"module\":{").filter(|&at| at > 0);
+        json[start..end.map_or(json.len(), |at| start + at)].to_owned()
+    };
+    let json = syntax_tree("<script module>// m\n</script>\n<script>let a = 1;</script>");
+    assert!(!script(&json, "\"instance\":{").contains("Comments"));
+    let json = syntax_tree("<p>{/* m */ x}</p>\n<script>let a = 1;</script>");
+    assert!(!script(&json, "\"instance\":{").contains("Comments"));
+    let json = syntax_tree("<script>// i\nlet a = 1;</script>\n<script module>let m;</script>");
+    assert!(script(&json, "\"instance\":{").contains("Comments"));
+    assert!(!script(&json, "\"module\":{").contains("Comments"));
 }
 
 #[test]
@@ -25,6 +34,59 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
     );
     let json = syntax_tree("<!-- s --><!-- t --><style></style>");
     assert!(json.contains(r#""comment":{"type":"Comment","start":10,"end":20,"#));
+}
+
+#[test]
+fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none() {
+    let json = syntax_tree(r#"<style>p { font-family: "a" /* c */ serif; }</style>"#);
+    assert!(json.contains(r#""value":"\"a\"  serif""#));
+    assert!(json.contains(r#""value":" c ","start":28,"end":35,"position":4"#));
+    let json = syntax_tree(r#"<style>p { content: "/* no */"; background: url(/*x*/a) }</style>"#);
+    assert!(json.contains(r#""value":"\"/* no */\"""#));
+    assert!(json.contains(r#""value":"url(/*x*/a)""#));
+    assert!(json.contains(r#""comments":[]"#));
+    let json = syntax_tree("<style>p { margin: é/*0*/ 😀/*1*/ c/*2*/ /*3*/d; }</style>");
+    for (comment, place) in [("0", 1), ("1", 4), ("2", 6), ("3", 7)] {
+        let start = json
+            .find(&format!(r#""value":"{comment}","#))
+            .expect(comment);
+        let position = json[start..]
+            .split(r#""position":"#)
+            .nth(1)
+            .expect("placed");
+        assert!(
+            position.starts_with(&place.to_string()),
+            "{comment}: {position}"
+        );
+    }
+}
+
+#[test]
+fn a_script_takes_no_markup_comment_across_another_script() {
+    let json = syntax_tree("<!-- a -->\n<script module>let m;</script>\n<script>let a;</script>");
+    let instance = &json[json.find("\"instance\":{").expect("an instance")..];
+    assert!(!instance[..instance.find("\"module\":{").expect("a module")].contains("Comments"));
+    assert!(
+        json.contains(r#""leadingComments":[{"type":"Line","value":" a ","start":0,"end":10}]"#)
+    );
+}
+
+#[test]
+fn a_typescript_each_expression_ends_its_loose_operators_at_a_context_read_as_a_type() {
+    let positions = |start: u32, end: u32, located_end: u32| {
+        let at = |column: u32| format!(r#"{{"line":1,"column":{column}}}"#);
+        let (from, to) = (at(start), at(located_end));
+        format!(r#""start":{start},"end":{end},"loc":{{"start":{from},"end":{to}}}"#)
+    };
+    let typescript = |each: &str| syntax_tree(&format!("<script lang=\"ts\"></script>{each}"));
+    // The expression's `end` is set again, but neither its `loc` nor the node inside it.
+    let json = typescript("{#each a || b && c as e}{/each}");
+    assert!(json.contains(&positions(39, 50, 50)));
+    assert!(json.contains(&positions(34, 45, 50)));
+    // A default is no type, and parentheses keep the operator whole.
+    assert!(typescript("{#each a || b as { x = 1 }}{/each}").contains(&positions(34, 40, 40)));
+    assert!(typescript("{#each (a || b) as e}{/each}").contains(&positions(35, 41, 41)));
+    assert!(syntax_tree("{#each a || b as e}{/each}").contains(&positions(7, 13, 13)));
 }
 
 #[test]
@@ -131,6 +193,74 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     let function = &body[1]["declarations"][0]["init"]["properties"][0]["value"];
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
+}
+
+#[test]
+fn a_part_counts_lines_from_where_its_parse_starts() {
+    // A template part skips the terminators before it on its `\n` line.
+    let json = syntax_tree("{a}\u{2028}{b + \u{2028}c}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":5,"end":6,"#,
+        r#""loc":{"start":{"line":1,"column":5},"end":{"line":1,"column":6}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"c","start":10,"end":11,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    // A script counts only the `\n` before it.
+    let json = syntax_tree("\u{2028}<script>\nlet a;</script>");
+    assert!(json.contains(
+        r#""start":10,"end":16,"loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":6}}"#
+    ));
+}
+
+#[test]
+fn an_each_expression_acorn_typescript_ends_counts_lines_from_its_read() {
+    let json = syntax_tree("<script lang=\"ts\"></script>x\u{2028}{#each a || b as e}{/each}");
+    assert!(
+        json.contains(concat!(
+            r#""start":36,"end":42,"#,
+            r#""loc":{"start":{"line":1,"column":36},"end":{"line":1,"column":47}}"#
+        )),
+        "{json}"
+    );
+}
+
+#[test]
+fn the_parts_of_one_read_count_the_terminators_between_them() {
+    for (source, b) in [("{@debug a,\u{2028}b}", 11), ("{ @debug a,\u{2028}b}", 12)] {
+        let json = syntax_tree(source);
+        let place = concat!(
+            r#""loc":{"start":{"line":2,"column":0},"#,
+            r#""end":{"line":2,"column":1}}"#
+        );
+        let b = format!(r#""name":"b","start":{b},"end":{},{place}"#, b + 1);
+        assert!(json.contains(&b), "{json}");
+    }
+    // A snippet's parameters are one read and its body is another.
+    let json = syntax_tree("{#snippet s(a,\u{2028}b)}{a}{/snippet}");
+    assert!(json.contains(concat!(
+        r#""name":"b","start":15,"end":16,"#,
+        r#""loc":{"start":{"line":2,"column":0},"end":{"line":2,"column":1}}"#
+    )));
+    assert!(json.contains(concat!(
+        r#""name":"a","start":19,"end":20,"#,
+        r#""loc":{"start":{"line":1,"column":19},"end":{"line":1,"column":20}}"#
+    )));
+}
+
+#[test]
+fn a_textarea_decodes_its_text_as_an_attribute_value() {
+    let json = syntax_tree("<textarea>&notit</textarea><p>&notit</p>");
+    assert!(json.contains(r#""raw":"&notit","data":"&notit""#));
+    assert!(json.contains(r#""raw":"&notit","data":"¬it""#));
+}
+
+#[test]
+fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
+    let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
+    assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
+    assert!(json.contains(r#""type":"ClassSelector","name":"10""#));
 }
 
 #[test]
@@ -252,4 +382,29 @@ fn a_comment_after_a_snippet_parameter_and_its_comma_trails_it() {
     let json = syntax_tree("{#snippet s(a, // c\n b)}{a}{/snippet}");
     assert!(json.contains(r#""column":13}},"trailingComments":[{"type":"Line","value":" c""#));
     assert!(!json.contains("leadingComments"));
+}
+
+/// From svelte 5.63.0's `parse`, which adds the type after acorn read the pattern.
+#[test]
+fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_location_before_it() {
+    let tree = |source: &str| -> serde_json::Value {
+        serde_json::from_str(&syntax_tree(source)).expect("JSON")
+    };
+    let place = |node: &serde_json::Value| {
+        let at = |key: &str| node[key].as_u64().expect("a position");
+        (
+            at("start"),
+            at("end"),
+            node["loc"]["end"]["column"].as_u64(),
+        )
+    };
+    let each = tree("<script lang=\"ts\"></script>{#each a as { b } : T}{/each}");
+    let pattern = &each["fragment"]["nodes"][0]["context"];
+    assert_eq!(place(pattern), (39, 48, Some(44)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (44, 48, None));
+    let constant = tree("<script lang=\"ts\"></script>{#if a}{@const [b]: T = c}{/if}");
+    let tag = &constant["fragment"]["nodes"][0]["consequent"]["nodes"][0];
+    let pattern = &tag["declaration"]["declarations"][0]["id"];
+    assert_eq!(place(pattern), (42, 48, Some(45)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (45, 48, None));
 }

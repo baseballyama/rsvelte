@@ -157,7 +157,9 @@ impl<'w> Walk<'w> {
                 let declaration = component.javascript.get_declaration(declaration);
                 self.inside(span, |walk| javascript::walk(declaration, walk))
             }
-            TemplateNode::Debug { identifiers, span } => self.inside(span, |walk| {
+            TemplateNode::Debug {
+                identifiers, span, ..
+            } => self.inside(span, |walk| {
                 (component.debug_identifiers(identifiers).iter())
                     .any(|&identifier| walk.expression(identifier))
             }),

@@ -21,8 +21,10 @@ pub struct ParseError {
 mod declarations;
 mod selectors;
 mod tokens;
+mod url;
 
 pub use selectors::{argument_selectors, nth_of_selectors};
+pub use tokens::svelte_identifier;
 
 type R<T> = Result<T, ParseError>;
 
@@ -285,6 +287,7 @@ impl Parser<'_> {
                     self.string()?;
                     continue;
                 }
+                b'(' if self.url_argument() => continue,
                 b'(' | b'[' => depth += 1,
                 b')' | b']' => depth = depth.saturating_sub(1),
                 _ => {}

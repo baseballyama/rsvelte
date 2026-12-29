@@ -7,14 +7,15 @@
 
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
+use oxc_span::GetSpan;
 use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
-use super::Lines;
 use super::comments::{Comment, attach};
 use super::parentheses::{PartTokens, parenthesized};
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
+use super::{Lines, Origin};
 
 /// Writes the AST: the component's nodes through its own methods, and each JavaScript part
 /// through oxc's serializer.
@@ -28,6 +29,8 @@ pub(super) struct Writer<'w> {
     typescript: bool,
     /// The position of the next `Program`, which svelte sets itself.
     program: Option<ProgramPosition>,
+    /// The nodes of the part being written that acorn-typescript ends at an `{#each}` context.
+    stretch: Option<Stretch>,
     source: &'w str,
     /// Every JavaScript comment, in document order.
     comments: &'w [Comment],
@@ -55,6 +58,12 @@ pub(super) struct Writer<'w> {
     hoisted: Option<splice::Hoisted>,
     /// The span of the type parameters written last, in bytes.
     type_parameters: [u32; 2],
+    /// Where the parse of the part being written started.
+    origin: Origin,
+    /// Where the parse that read each comment started, once a part offers it.
+    comment_origins: Vec<Option<Origin>>,
+    /// Where the pattern of a [`TypedPattern`] ends, while one is written.
+    pattern_end: Option<u32>,
     /// The node acorn read around the parts being written, which the output drops.
     enclosing: Option<Enclosing>,
 }
@@ -66,6 +75,36 @@ pub(super) struct Enclosing {
     /// The comments not yet attached, from the first after its start.
     pub(super) candidates: (usize, usize),
     pub(super) end: u32,
+}
+
+/// The nodes of an `{#each}` expression that end where upstream's TypeScript parser ended the
+/// assertion it read on the context: each that holds the asserted operand.
+#[derive(Clone, Copy)]
+pub(super) struct Stretch {
+    /// The expression, whose `end` svelte sets again, to the operand's.
+    pub(super) root: u32,
+    /// Where the expression ends in the tree.
+    pub(super) from: u32,
+    pub(super) operand: rsvelte_kernel::source::positions::Span,
+    pub(super) to: u32,
+}
+
+impl Stretch {
+    /// The `end` and the end of the `loc` upstream gives the node at `[start, end)`, if it is one
+    /// of these.
+    fn ends(self, start: u32, end: u32) -> Option<(u32, u32)> {
+        let operand = (self.operand.start_offset, self.operand.end_offset);
+        if end != self.from || start > operand.0 || (start, end) == operand {
+            return None;
+        }
+        // svelte sets the expression's `end` again, but not its `loc`.
+        let written = if start == self.root {
+            operand.1
+        } else {
+            self.to
+        };
+        Some((written, self.to))
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -102,6 +141,13 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
+            origin: Origin::PLAIN,
+            comment_origins: if Origin::plain(lines, svelte_lines) {
+                Vec::new()
+            } else {
+                vec![None; comments.len()]
+            },
+            pattern_end: None,
             enclosing: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
@@ -109,7 +155,13 @@ impl<'w> Writer<'w> {
             svelte_lines,
             typescript,
             program: None,
+            stretch: None,
         }
+    }
+
+    /// Ends the nodes of `stretch` where acorn-typescript does, until it is set again.
+    pub(super) const fn stretch(&mut self, stretch: Option<Stretch>) {
+        self.stretch = stretch;
     }
 
     pub(super) fn finish(self) -> super::SyntaxTree {
@@ -189,8 +241,29 @@ impl<'w> Writer<'w> {
             .map(|enclosing| enclosing.candidates.0..enclosing.candidates.1)
     }
 
-    /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
-    pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
+    /// Where an acorn parse that starts reading at `at` places what it reads.
+    pub(super) fn origin(&self, at: u32, script: bool) -> Origin {
+        Origin::new(at, self.lines, self.svelte_lines, script)
+    }
+
+    /// Places the `comments` as the parse that starts at `origin` read them.
+    pub(super) fn read_comments(&mut self, comments: std::ops::Range<usize>, origin: Origin) {
+        // A plain component keeps no origins: every comment takes its own place.
+        if let Some(origins) = self.comment_origins.get_mut(comments) {
+            origins.fill(Some(origin));
+        }
+    }
+
+    /// A JavaScript part read from `origin`, with the `candidates` of [`Self::comments`] svelte
+    /// attaches to it.
+    pub(super) fn javascript(
+        &mut self,
+        node: &impl ESTree,
+        candidates: std::ops::Range<usize>,
+        origin: Origin,
+    ) {
+        self.origin = origin;
+        self.read_comments(candidates.clone(), origin);
         // A part with comments, or with types that may be in parentheses, needs its shape, which
         // places them once the part is written.
         let typed = self.typescript;
@@ -230,6 +303,19 @@ impl<'w> Writer<'w> {
         }
         self.splice(start, attached.as_ref(), &parentheses, &program_comments);
         self.placed.clear();
+    }
+
+    /// [`Self::javascript`] for a pattern with a type, which svelte adds after acorn placed the
+    /// pattern: the `loc` leaves the type out, and the type has none.
+    pub(super) fn typed_pattern(
+        &mut self,
+        pattern: &TypedPattern<'_, '_>,
+        candidates: std::ops::Range<usize>,
+        origin: Origin,
+    ) {
+        self.pattern_end = Some(pattern.pattern.span().end);
+        self.javascript(pattern, candidates, origin);
+        self.pattern_end = None;
     }
 
     /// The HTML comments before a script, which svelte gives its program.
@@ -272,14 +358,14 @@ impl<'w> Writer<'w> {
         for (index, comment) in comments.iter().enumerate() {
             self.comment_fields(index);
             // svelte's locator places a comment it reads itself; acorn the others.
-            let lines = if comment.in_tag {
-                self.svelte_lines
-            } else {
-                self.lines
+            let place = |at: u32| match self.comment_origins.get(index).copied().flatten() {
+                _ if comment.in_tag => self.svelte_lines.line_column(at),
+                Some(origin) => origin.place(at, self.lines),
+                None => self.lines.line_column(at),
             };
             let (start, end) = (
-                lines.line_column(comment.span.start_offset),
-                lines.line_column(comment.span.end_offset),
+                place(comment.span.start_offset),
+                place(comment.span.end_offset),
             );
             self.key("loc").places(&start, &end, comment.in_tag);
             self.end();
@@ -302,6 +388,7 @@ impl<'w> Writer<'w> {
         tag: rsvelte_kernel::source::positions::Span,
         content_end: u32,
         candidates: std::ops::Range<usize>,
+        origin: Origin,
         markup_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
         tokens: &'w [Token],
     ) {
@@ -314,7 +401,7 @@ impl<'w> Writer<'w> {
         });
         self.program_comments = markup_comments;
         let template = std::mem::replace(&mut self.tokens, PartTokens::Program(tokens));
-        self.javascript(program, candidates);
+        self.javascript(program, candidates, origin);
         self.program = None;
         self.program_comments.clear();
         self.tokens = template;
@@ -323,11 +410,33 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
-        let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
+        if let Some(stretched) = self.stretch.and_then(|s| s.ends(start, end)) {
+            return self.stretched_position(start, stretched, location);
+        }
+        let (start, end) = (
+            self.origin.place(start, self.lines),
+            self.origin.place(end, self.lines),
+        );
         self.key("start").number(start.character);
         self.key("end").number(end.character);
         if location {
             self.key("loc").places(&start, &end, false);
+        }
+    }
+
+    /// [`Self::position`] of a node whose `end` and `loc` end apart, as one of [`Stretch`] or a
+    /// [`TypedPattern`].
+    fn stretched_position(&mut self, start: u32, (end, located): (u32, u32), location: bool) {
+        let (origin, lines) = (self.origin, self.lines);
+        let (start, end, located) = (
+            origin.place(start, lines),
+            origin.place(end, lines),
+            origin.place(located, lines),
+        );
+        self.key("start").number(start.character);
+        self.key("end").number(end.character);
+        if location {
+            self.key("loc").places(&start, &located, false);
         }
     }
 
@@ -367,3 +476,6 @@ impl<'w> Writer<'w> {
 
 mod serializer;
 mod splice;
+mod typed_pattern;
+
+pub(super) use typed_pattern::TypedPattern;

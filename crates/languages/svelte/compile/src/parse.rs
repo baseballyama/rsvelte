@@ -66,6 +66,7 @@ pub(crate) fn print(source: &str, component: &Component) -> SyntaxTree {
         component,
         lines: &svelte_lines,
         comments: &comments,
+        stylesheet_comment_positions: Vec::new(),
         out: Writer::new(
             source,
             &comments,
@@ -107,6 +108,85 @@ impl Lines {
         self.line.set(line);
         at
     }
+
+    /// Where the line of `byte` starts, in bytes of the component.
+    fn line_start(&self, byte: u32) -> u32 {
+        let line = self.index.line(byte.saturating_sub(self.start));
+        let span = self.index.line_span(line).expect("a line of the text");
+        span.start_offset + self.start
+    }
+}
+
+/// Where an acorn parse of a JavaScript part starts reading. acorn counts its lines from the last
+/// `\n` before that point, at the line its caller gives there, and then at each ECMAScript line
+/// terminator it reads.
+#[derive(Clone, Copy)]
+struct Origin {
+    /// In bytes.
+    at: u32,
+    /// The line of `at`, counted at every ECMAScript line terminator of the component.
+    at_line: u32,
+    /// The line acorn gives the start of the `\n` line of `at`, and where that line starts, in
+    /// UTF-16 code units.
+    line: u32,
+    line_start: u32,
+}
+
+impl Origin {
+    /// The origin of a component whose only line terminator is `\n`, where acorn places every
+    /// byte as the component's lines do.
+    const PLAIN: Self = Self {
+        at: 0,
+        at_line: 0,
+        line: 0,
+        line_start: 0,
+    };
+
+    /// Whether `\n` is the only line terminator: acorn's lines break at every `\n` too.
+    const fn plain(acorn: &Lines, svelte: &Lines) -> bool {
+        acorn.index.line_count() == svelte.index.line_count()
+    }
+
+    /// For a script, svelte gives acorn the text before it as spaces and newlines, so the line
+    /// counts only `\n`. For a template part, acorn counts every terminator before the line.
+    fn new(at: u32, acorn: &Lines, svelte: &Lines, script: bool) -> Self {
+        if Self::plain(acorn, svelte) {
+            return Self::PLAIN;
+        }
+        let start = svelte.line_start(at);
+        let begins = acorn.line_column(start);
+        Self {
+            at,
+            at_line: acorn.line_column(at).line,
+            line: if script {
+                svelte.line_column(start).line
+            } else {
+                begins.line
+            },
+            line_start: begins.character,
+        }
+    }
+
+    /// The place acorn gives `byte`, which `acorn` places as if the parse read the component from
+    /// its start. The parse does not read a byte before it, such as an HTML comment before a
+    /// script, which keeps that place.
+    fn place(self, byte: u32, acorn: &Lines) -> LineColumn {
+        let at = acorn.line_column(byte);
+        if byte < self.at {
+            at
+        } else if at.line > self.at_line {
+            LineColumn {
+                line: self.line + at.line - self.at_line,
+                ..at
+            }
+        } else {
+            LineColumn {
+                line: self.line,
+                column: at.character - self.line_start,
+                character: at.character,
+            }
+        }
+    }
 }
 
 /// Every JavaScript comment of the component, in document order.
@@ -137,16 +217,21 @@ struct Printer<'a> {
     source: &'a str,
     component: &'a Component,
     comments: &'a [Comment],
+    /// For each comment of the style sheet being written, its place in the value svelte read it
+    /// in, when it is in a declaration's value or an at-rule's prelude.
+    stylesheet_comment_positions: Vec<Option<u32>>,
     /// Lines as svelte's locator counts them, at `\n` only.
     lines: &'a Lines,
     out: Writer<'a>,
 }
 
-/// Where an element is, for the type its name gives it.
+/// Where a node is: for the type an element's name gives it, and for how a text decodes.
 #[derive(Clone, Copy, Default)]
 struct Place {
     in_head: bool,
     in_shadow_root: bool,
+    /// In a `<textarea>`, whose text svelte decodes as an attribute value's.
+    in_textarea: bool,
 }
 
 impl<'a> Printer<'a> {
@@ -205,6 +290,16 @@ impl<'a> Printer<'a> {
         self.out.key("options");
         self.options();
         self.out.key("comments");
+        // The scripts come after the list, which places their comments as their parses do.
+        for script in component.scripts() {
+            let (start, end) = (script.content.start_offset, script.content.end_offset);
+            let read = self
+                .comments
+                .partition_point(|c| c.span.start_offset < start)
+                ..self.comments.partition_point(|c| c.span.start_offset < end);
+            let origin = self.out.origin(start, true);
+            self.out.read_comments(read, origin);
+        }
         self.out.comments();
         if let Some(script) = &component.instance {
             self.out.key("instance");
@@ -232,10 +327,12 @@ impl<'a> Printer<'a> {
         self.out.key("content");
         let program = self.component.javascript.get_program(script.program);
         let content_end = script.content.end_offset;
-        // svelte attaches every comment read so far, the earlier parts' too.
-        let candidates = 0..self
+        // svelte attaches the comments read inside the script, not the earlier parts'.
+        let starts_before = |at: u32| move |comment: &Comment| comment.span.start_offset < at;
+        let candidates = self
             .comments
-            .partition_point(|comment| comment.span.start_offset < content_end);
+            .partition_point(starts_before(script.content.start_offset))
+            ..self.comments.partition_point(starts_before(content_end));
         let mut markup_comments: Vec<_> = self
             .comments_before(script.span.start_offset, false)
             .into_iter()
@@ -250,6 +347,7 @@ impl<'a> Printer<'a> {
             script.span,
             content_end,
             candidates,
+            self.out.origin(script.content.start_offset, true),
             markup_comments,
             self.component.javascript.get_program_tokens(script.program),
         );
@@ -323,17 +421,26 @@ impl<'a> Printer<'a> {
 
     /// A JavaScript part of the template, with the comments acorn reads around it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
-        let candidates = self
+        self.javascript_read(node, None);
+    }
+
+    /// A part that one acorn read starting at `read` holds with others, as svelte reads the
+    /// identifiers of a `{@debug}` or a snippet's parameters.
+    fn javascript_read(&mut self, node: &(impl ESTree + oxc_span::GetSpan), read: Option<u32>) {
+        let comments = self
             .out
             .enclosed_candidates()
             .unwrap_or_else(|| self.comments_around(node.span()));
-        self.out.javascript(node, candidates);
+        let origin = self.read_origin(node.span(), comments.clone(), read);
+        self.out.javascript(node, comments, origin);
     }
 
-    /// Parts that `write` writes as children of a node at `span` that acorn reads and svelte
-    /// drops, which takes the comments before its start.
-    fn enclosed(&mut self, span: oxc_span::Span, write: impl FnOnce(&mut Self)) {
+    /// Parts that `write` writes as children of a node at `span`, which the acorn read that
+    /// starts at `read` returns and svelte drops: the comments before its start are its own.
+    fn enclosed(&mut self, span: oxc_span::Span, read: u32, write: impl FnOnce(&mut Self)) {
         let candidates = self.comments_around(span);
+        let origin = self.out.origin(read, false);
+        self.out.read_comments(candidates.clone(), origin);
         let first = candidates.start
             + self.comments[candidates.clone()]
                 .partition_point(|comment| comment.span.start_offset < span.start);
@@ -345,8 +452,20 @@ impl<'a> Printer<'a> {
         self.out.enclose(outer);
     }
 
-    /// The comments acorn reads around a part at `span`: those inside it and those only
-    /// whitespace apart from it.
+    /// Where the acorn read of a part starts: at `read`, or by itself at its first comment
+    /// or token.
+    fn read_origin(
+        &self,
+        span: oxc_span::Span,
+        comments: std::ops::Range<usize>,
+        read: Option<u32>,
+    ) -> Origin {
+        let first = self.comments[comments].first().map(|c| c.span.start_offset);
+        let at = read.unwrap_or_else(|| first.map_or(span.start, |c| c.min(span.start)));
+        self.out.origin(at, false)
+    }
+
+    /// The comments inside `span` and those only whitespace apart from it.
     fn comments_around(&self, span: oxc_span::Span) -> std::ops::Range<usize> {
         let comments = self.comments;
         let blank = |text: &str| text.chars().all(char::is_whitespace);
@@ -369,10 +488,9 @@ impl<'a> Printer<'a> {
         start..end
     }
 
-    /// The HTML comment just before the `<script>` or `<style>` at `start`, with only
-    /// whitespace between: its span and its text.
-    /// The HTML comments before a top-level tag at `start`, nearest first, across whitespace;
-    /// svelte stops at the first for a `<style>`.
+    /// The HTML comments before a top-level tag at `start`, nearest first, each span and text,
+    /// across whitespace. svelte stops at the first for a `<style>`, and at a gap between nodes,
+    /// where another script or style is.
     fn comments_before(&self, start: u32, first_only: bool) -> Vec<(Span, Span)> {
         let component = self.component;
         let before = component
@@ -381,10 +499,12 @@ impl<'a> Printer<'a> {
             .map(|&node| component.node(node))
             .filter(|node| node.span().end_offset <= start);
         let mut comments = Vec::new();
-        for (at, node) in before.rev().enumerate() {
-            if at == 0 && node.span().end_offset != start {
+        let mut next_start = start;
+        for node in before.rev() {
+            if node.span().end_offset != next_start {
                 break;
             }
+            next_start = node.span().start_offset;
             match *node {
                 TemplateNode::Comment { span, data } => {
                     comments.push((span, data));

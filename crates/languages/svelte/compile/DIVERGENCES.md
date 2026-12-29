@@ -27,6 +27,8 @@ in their own ways.
 - In a TypeScript component, Svelte compiles `{#each arr as v = 1}`, since acorn-typescript reads an
   assignment to `arr as v`. TypeScript and oxc reject that target, and rsvelte reports
   the `=`.
+- Of two names declared twice, one in an `{#each}` and one in its `{:else}`, Svelte reports the one
+  in the `{:else}`, which it walks first. rsvelte reports the first in the source.
 - The corpus records such a unit as `js-equivalent` rather than `match`
   ([the verdicts](../../../language_independent/corpus/README.md#verdicts)).
 - Tests: `tests/compile/official_parity/outcomes.rs` keeps only the code of a `js_parse_error`.
@@ -155,9 +157,9 @@ The corpus compares JavaScript as a syntax tree
 - The report is [#5387](https://github.com/baseballyama/rsvelte/issues/5387).
 - A plain `.ts` file is not part of this entry. There, TypeScript 6.0.3's emit is the output, and
   `ts.compile` prints it with the parentheses TypeScript keeps
-  ([`parentheses.rs`](../../typescript/compile/src/parentheses.rs)): those of the source, except
-  around a type assertion, plus those its factory adds at the start of a statement, an arrow's
-  body or a default export. The `ts.compile` corpus task compares that emit with parentheses kept
+  ([`parentheses.rs`](../../typescript/compile/src/parentheses.rs)). TypeScript keeps those of the
+  source, except around a type assertion. Its factory adds others at the start of a statement, an
+  arrow's body or a default export. The `ts.compile` corpus task compares that emit with parentheses kept
   as nodes. Two shapes still differ, as [#5389](https://github.com/baseballyama/rsvelte/issues/5389)
   tracks:
   - The parser keeps no parentheses in an assignment target, so `(a) = 1` and `[(a)] = b` print

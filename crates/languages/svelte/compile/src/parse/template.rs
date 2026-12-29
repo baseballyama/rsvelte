@@ -1,10 +1,11 @@
 //! Blocks and the nodes of a fragment.
 
-use oxc_ast::ast::VariableDeclaration;
+use oxc_ast::ast::{BindingPattern, TSTypeAnnotation, VariableDeclaration};
 use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_text};
+use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_attribute, decode_text};
 
+use super::estree::TypedPattern;
 use super::{Place, Printer};
 
 impl Printer<'_> {
@@ -70,7 +71,10 @@ impl Printer<'_> {
                         match pattern {
                             Some(pattern) => {
                                 let pattern = p.component.javascript.get_pattern(pattern);
-                                p.read_pattern(pattern);
+                                p.read_pattern(
+                                    &pattern.pattern,
+                                    pattern.type_annotation.as_deref(),
+                                );
                             }
                             None => p.out.null(),
                         }
@@ -104,13 +108,14 @@ impl Printer<'_> {
             p.identifier(name, None);
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
-            // svelte reads the parameters as one function's, from its `(` to its `)`.
-            p.enclosed(parameters.span, |p| {
+            // svelte reads them all from the `(` as one function's, which it drops.
+            let read = parameters.span.start;
+            p.enclosed(parameters.span, read, |p| {
                 for parameter in &parameters.items {
-                    p.javascript(parameter);
+                    p.javascript_read(parameter, Some(read));
                 }
                 if let Some(rest) = &parameters.rest {
-                    p.javascript(&**rest);
+                    p.javascript_read(&**rest, Some(read));
                 }
             });
             p.out.end();
@@ -141,14 +146,30 @@ impl Printer<'_> {
         };
         self.template_tag("EachBlock", id, span, |p| {
             p.out.key("expression");
-            p.expression(expression);
+            let tree = p.component.javascript.get_expression(expression);
+            let assertions = &p.component.each_assertions;
+            let stretch = (assertions.binary_search_by_key(&expression, |a| a.expression))
+                .ok()
+                .map(|at| {
+                    let assertion = assertions[at];
+                    let span = tree.span();
+                    super::estree::Stretch {
+                        root: span.start,
+                        from: span.end,
+                        operand: assertion.operand,
+                        to: assertion.end,
+                    }
+                });
+            p.out.stretch(stretch);
+            p.javascript(tree);
+            p.out.stretch(None);
             p.out.key("body");
             p.range(body, place);
             p.out.key("context");
             match context {
                 Some(context) => {
                     let pattern = p.component.javascript.get_pattern(context);
-                    p.read_pattern(pattern);
+                    p.read_pattern(&pattern.pattern, pattern.type_annotation.as_deref());
                 }
                 None => p.out.null(),
             }
@@ -177,7 +198,12 @@ impl Printer<'_> {
                 self.span(span);
                 let raw = self.text(span);
                 self.out.key("raw").string(raw);
-                self.out.key("data").string(&decode_text(raw));
+                let data = if place.in_textarea {
+                    decode_attribute(raw)
+                } else {
+                    decode_text(raw)
+                };
+                self.out.key("data").string(&data);
                 self.out.end();
             }
             &TemplateNode::Comment { span, data } => {
@@ -222,13 +248,18 @@ impl Printer<'_> {
                     }
                 });
             }
-            &TemplateNode::Debug { identifiers, span } => {
+            &TemplateNode::Debug {
+                identifiers,
+                read,
+                span,
+            } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
                     let identifiers = p.component.debug_identifiers(identifiers);
                     let write = |p: &mut Self| {
                         for &identifier in identifiers {
-                            p.expression(identifier);
+                            let identifier = p.component.javascript.get_expression(identifier);
+                            p.javascript_read(identifier, Some(read));
                         }
                     };
                     // svelte reads two or more as one sequence, then keeps its expressions.
@@ -239,7 +270,7 @@ impl Printer<'_> {
                                 expression.span()
                             };
                             let sequence = oxc_span::Span::new(span(first).start, span(last).end);
-                            p.enclosed(sequence, write);
+                            p.enclosed(sequence, read, write);
                         }
                         _ => write(p),
                     }
@@ -289,11 +320,7 @@ impl Printer<'_> {
     }
 
     /// An identifier that svelte's parser reads itself, with a `loc` from its locator.
-    pub(super) fn identifier(
-        &mut self,
-        span: Span,
-        annotation: Option<&oxc_ast::ast::TSTypeAnnotation<'_>>,
-    ) {
+    pub(super) fn identifier(&mut self, span: Span, annotation: Option<&TSTypeAnnotation<'_>>) {
         self.out.object();
         self.out.key("type").kind("Identifier");
         self.out.key("name").string(span.text(self.source));
@@ -315,16 +342,26 @@ impl Printer<'_> {
     }
 
     /// A pattern as svelte's `read_pattern` reads it: an identifier itself, a destructuring
-    /// pattern through acorn.
-    pub(super) fn read_pattern(&mut self, parameter: &oxc_ast::ast::FormalParameter<'_>) {
-        match &parameter.pattern {
-            oxc_ast::ast::BindingPattern::BindingIdentifier(id)
-                if parameter.initializer.is_none() =>
-            {
-                let span = Span::new(id.span.start, id.span.end);
-                self.identifier(span, parameter.type_annotation.as_deref());
+    /// pattern through acorn, and then its type.
+    pub(super) fn read_pattern(
+        &mut self,
+        pattern: &BindingPattern<'_>,
+        annotation: Option<&TSTypeAnnotation<'_>>,
+    ) {
+        match (pattern, annotation) {
+            (BindingPattern::BindingIdentifier(id), _) => {
+                self.identifier(Span::new(id.span.start, id.span.end), annotation);
             }
-            _ => self.javascript(parameter),
+            (_, Some(annotation)) => {
+                let pattern = TypedPattern {
+                    pattern,
+                    annotation,
+                };
+                let comments = self.comments_around(pattern.span());
+                let origin = self.read_origin(pattern.span(), comments.clone(), None);
+                self.out.typed_pattern(&pattern, comments, origin);
+            }
+            (_, None) => self.javascript(pattern),
         }
     }
 
@@ -352,13 +389,7 @@ impl Printer<'_> {
         self.out.key("declarations").array().object();
         self.out.key("type").kind("VariableDeclarator");
         self.out.key("id");
-        match &declarator.id {
-            oxc_ast::ast::BindingPattern::BindingIdentifier(id) => {
-                let span = Span::new(id.span.start, id.span.end);
-                self.identifier(span, declarator.type_annotation.as_deref());
-            }
-            pattern => self.javascript(pattern),
-        }
+        self.read_pattern(&declarator.id, declarator.type_annotation.as_deref());
         self.out.key("init");
         match &declarator.init {
             Some(init) => self.javascript(init),

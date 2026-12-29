@@ -7702,6 +7702,9 @@
 === 3 pattern/bind-member-name.svelte	json
 []
 
+=== 3 pattern/block-pattern-ends.svelte	json
+[]
+
 === 973 pattern/class-abstract-modifier-orders.svelte	json
 [
 	{

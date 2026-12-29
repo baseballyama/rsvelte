@@ -4461,6 +4461,8 @@
 
 === 0 pattern/bind-member-name.svelte	colors.txt
 
+=== 0 pattern/block-pattern-ends.svelte	colors.txt
+
 === 0 pattern/class-abstract-modifier-orders.svelte	colors.txt
 
 === 0 pattern/class-member-name.svelte	colors.txt
