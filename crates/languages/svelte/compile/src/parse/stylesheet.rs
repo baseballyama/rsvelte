@@ -1,11 +1,11 @@
 //! A `<style>` element's `StyleSheet`, as the official parser writes it.
 
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_stylesheet_syntax::StyleSheet;
 use rsvelte_stylesheet_syntax::syntax_tree::{
     AttributeOperator, Combinator, ComplexSelector, Declaration, Matcher, RelativeSelector, Rule,
     RuleKind, Simple,
 };
+use rsvelte_stylesheet_syntax::{StyleSheet, svelte_identifier};
 
 use super::Printer;
 
@@ -24,7 +24,7 @@ impl Printer<'_> {
                 self.out.object();
                 self.out.key("type").kind("Rule");
                 self.out.key("prelude");
-                self.selector_list(sheet, selectors);
+                self.selector_list(selectors);
                 self.out.key("block");
                 self.block(sheet, rule, *block);
                 self.span(rule.span);
@@ -49,7 +49,7 @@ impl Printer<'_> {
                 self.out.object();
                 self.out.key("type").kind("Atrule");
                 self.span(rule.span);
-                self.out.key("name").string(sheet.text(*name, self.source));
+                self.css_name(*name);
                 self.out
                     .key("prelude")
                     .string(&value(prelude.text(self.source)));
@@ -124,7 +124,7 @@ impl Printer<'_> {
         self.out.end();
     }
 
-    fn selector_list(&mut self, sheet: &StyleSheet, selectors: &[ComplexSelector]) {
+    fn selector_list(&mut self, selectors: &[ComplexSelector]) {
         self.out.object();
         self.out.key("type").kind("SelectorList");
         let span = selectors
@@ -136,25 +136,25 @@ impl Printer<'_> {
         self.span(span);
         self.out.key("children").array();
         for selector in selectors {
-            self.complex(sheet, selector);
+            self.complex(selector);
         }
         self.out.end();
         self.out.end();
     }
 
-    fn complex(&mut self, sheet: &StyleSheet, selector: &ComplexSelector) {
+    fn complex(&mut self, selector: &ComplexSelector) {
         self.out.object();
         self.out.key("type").kind("ComplexSelector");
         self.span(selector.span);
         self.out.key("children").array();
         for part in &selector.parts {
-            self.relative(sheet, part);
+            self.relative(part);
         }
         self.out.end();
         self.out.end();
     }
 
-    fn relative(&mut self, sheet: &StyleSheet, part: &RelativeSelector) {
+    fn relative(&mut self, part: &RelativeSelector) {
         self.out.object();
         self.out.key("type").kind("RelativeSelector");
         self.out.key("combinator");
@@ -187,28 +187,34 @@ impl Printer<'_> {
         }
         self.out.key("selectors").array();
         for simple in &part.simple {
-            self.simple(sheet, simple);
+            self.simple(simple);
         }
         self.out.end();
         self.span(part.span);
         self.out.end();
     }
 
-    fn simple(&mut self, sheet: &StyleSheet, simple: &Simple) {
+    /// A name as svelte's AST spells it, with the escapes it keeps.
+    fn css_name(&mut self, name: Span) {
+        let name = svelte_identifier(name.text(self.source));
+        self.out.key("name").string(&name);
+    }
+
+    fn simple(&mut self, simple: &Simple) {
         let source = self.source;
         self.out.object();
         match simple {
             Simple::Type(span) | Simple::Universal(span) => {
                 self.out.key("type").kind("TypeSelector");
-                self.out.key("name").string(sheet.text(*span, source));
+                self.css_name(*span);
             }
             Simple::NamespacedType { span, name } => {
                 self.out.key("type").kind("TypeSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
                 let namespace = &source[span.start_offset as usize..name.start_offset as usize];
                 self.out
                     .key("namespace")
-                    .string(namespace.trim_end_matches('|'));
+                    .string(&svelte_identifier(namespace.trim_end_matches('|')));
             }
             Simple::Nesting(_) => {
                 self.out.key("type").kind("NestingSelector");
@@ -220,11 +226,11 @@ impl Printer<'_> {
             }
             Simple::Class { name, .. } => {
                 self.out.key("type").kind("ClassSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
             }
             Simple::Identifier { name, .. } => {
                 self.out.key("type").kind("IdSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
             }
             Simple::Attribute {
                 name,
@@ -233,7 +239,7 @@ impl Printer<'_> {
                 ..
             } => {
                 self.out.key("type").kind("AttributeSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
                 if let Some(Matcher {
                     operator, value, ..
                 }) = matcher
@@ -272,10 +278,10 @@ impl Printer<'_> {
                 ..
             } => {
                 self.out.key("type").kind("PseudoClassSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
                 self.out.key("args");
                 if arguments.is_some() {
-                    self.selector_list(sheet, selectors);
+                    self.selector_list(selectors);
                 } else {
                     self.out.null();
                 }
@@ -284,10 +290,10 @@ impl Printer<'_> {
                 name, selectors, ..
             } => {
                 self.out.key("type").kind("PseudoElementSelector");
-                self.out.key("name").string(sheet.text(*name, source));
+                self.css_name(*name);
                 if !selectors.is_empty() {
                     self.out.key("args");
-                    self.selector_list(sheet, selectors);
+                    self.selector_list(selectors);
                 }
             }
         }
