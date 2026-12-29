@@ -171,6 +171,18 @@ fn a_part_counts_lines_from_where_its_parse_starts() {
 }
 
 #[test]
+fn an_each_expression_acorn_typescript_ends_counts_lines_from_its_read() {
+    let json = syntax_tree("<script lang=\"ts\"></script>x\u{2028}{#each a || b as e}{/each}");
+    assert!(
+        json.contains(concat!(
+            r#""start":36,"end":42,"#,
+            r#""loc":{"start":{"line":1,"column":36},"end":{"line":1,"column":47}}"#
+        )),
+        "{json}"
+    );
+}
+
+#[test]
 fn the_parts_of_one_read_count_the_terminators_between_them() {
     for (source, b) in [("{@debug a,\u{2028}b}", 11), ("{ @debug a,\u{2028}b}", 12)] {
         let json = syntax_tree(source);
