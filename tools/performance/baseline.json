@@ -32,9 +32,9 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 55339332,
-	"alloc_bytes": 13642824227,
-	"peak_live_growth_bytes": 5284630,
+	"allocs": 55330973,
+	"alloc_bytes": 13643004485,
+	"peak_live_growth_bytes": 5284751,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14791,
@@ -463,8 +463,8 @@
 		},
 		"vuelte.vapor": {
 			"calls": 50234,
-			"allocs": 4005409,
-			"alloc_bytes": 865918670
+			"allocs": 3997050,
+			"alloc_bytes": 866098928
 		}
 	},
 	"instructions": {
