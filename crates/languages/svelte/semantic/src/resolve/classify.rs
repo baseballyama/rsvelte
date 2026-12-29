@@ -58,8 +58,10 @@ pub(super) fn initializer(semantic: &Semantic, symbol: SymbolId) -> Option<&Expr
         .map_or_else(|| scoping.symbol_declaration(symbol), |r| r.declaration);
     let nodes = semantic.nodes();
     match nodes.kind(declaration) {
+        // Upstream gives a destructured name no initial value: it is a part of the value.
         AstKind::VariableDeclarator(d)
-            if nodes.get_node(declaration).scope_id() == scoping.symbol_scope_id(symbol) =>
+            if matches!(d.id, BindingPattern::BindingIdentifier(_))
+                && nodes.get_node(declaration).scope_id() == scoping.symbol_scope_id(symbol) =>
         {
             d.init.as_ref()
         }
