@@ -454,7 +454,7 @@ fn a_compile_does_not_see_the_options_of_the_one_before() {
 }
 
 #[test]
-fn a_css_hash_function_gets_the_name_before_it_becomes_an_identifier() {
+fn a_stylesheet_hash_function_gets_the_name_before_it_becomes_an_identifier() {
     let named = |filename: &str| {
         let seen = Arc::new(std::sync::Mutex::new(String::new()));
         let sink = Arc::clone(&seen);

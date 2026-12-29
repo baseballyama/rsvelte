@@ -10,6 +10,37 @@ mod tests;
 /// `index` outside `src`, with its first character in upper case. A `cssHash` function gets it.
 #[must_use]
 pub fn component_label(filename: &str) -> String {
+    let name = stem(filename);
+    let mut chars = name.chars();
+    let Some(first) = chars.next() else {
+        return String::new();
+    };
+    // Room for the rest and for the most bytes an upper case character takes.
+    let mut label = String::with_capacity(name.len() + 3);
+    label.extend(first.to_uppercase());
+    label.push_str(chars.as_str());
+    label
+}
+
+/// The identifier the component's code takes from [`component_label`]: upstream's `_` before a
+/// leading `$`, then `scope.generate`'s sanitising.
+#[must_use]
+pub fn component_name(filename: &str) -> String {
+    let name = stem(filename);
+    let mut chars = name.chars();
+    let Some(first) = chars.next() else {
+        return String::new();
+    };
+    let mut out = sanitize_chars(first.to_uppercase().chain(chars), name.len());
+    // A name that starts with `$` would read as a store.
+    if out.starts_with('$') {
+        out.insert(0, '_');
+    }
+    out
+}
+
+/// [`component_label`] before its first character is in upper case.
+fn stem(filename: &str) -> Cow<'_, str> {
     let mut parts = filename.rsplit(['/', '\\']);
     let basename = parts.next().unwrap_or("");
     let last_dir = parts.next();
@@ -33,27 +64,7 @@ pub fn component_label(filename: &str) -> String {
     {
         name = Cow::Borrowed(dir);
     }
-    let mut chars = name.chars();
-    let Some(first) = chars.next() else {
-        return String::new();
-    };
-    first.to_uppercase().chain(chars).collect()
-}
-
-/// The identifier the component's code takes from [`component_label`]: upstream's `_` before a
-/// leading `$`, then `scope.generate`'s sanitising.
-#[must_use]
-pub fn component_name(filename: &str) -> String {
-    let label = component_label(filename);
-    let mut out = match sanitize_identifier(&label) {
-        Cow::Borrowed(_) => label,
-        Cow::Owned(sanitized) => sanitized,
-    };
-    // A name that starts with `$` would read as a store.
-    if out.starts_with('$') {
-        out.insert(0, '_');
-    }
-    out
+    name
 }
 
 /// `[^a-zA-Z0-9_$]` → `_`, and a leading digit → `_` (upstream `scope.generate`, and the same
