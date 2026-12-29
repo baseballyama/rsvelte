@@ -4,8 +4,8 @@
 use napi::bindgen_prelude::Uint32Array;
 use napi_derive::napi;
 use rsvelte_svelte_compile::{
-    CompileOptions, Development, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME, outcome,
-    report,
+    CompileOptions, Development, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME,
+    module_outcome, outcome, report,
 };
 
 /// # Errors
@@ -13,6 +13,7 @@ use rsvelte_svelte_compile::{
 pub fn compile(
     source: &str,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<&str>,
     development: Development,
     preserve_whitespace: bool,
@@ -22,14 +23,12 @@ pub fn compile(
         generate: target(generate)?,
         development,
         filename: named(filename),
+        root_dir,
         preserve_whitespace,
         inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet)?,
         css_hash: None,
     };
-    Ok(outcome(
-        source,
-        rsvelte_svelte_compile::compile(source, &options),
-    ))
+    Ok(outcome(source, &options))
 }
 
 /// # Errors
@@ -37,6 +36,7 @@ pub fn compile(
 pub fn compile_module(
     source: &str,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<&str>,
     dev: bool,
 ) -> Result<Vec<String>, String> {
@@ -44,11 +44,9 @@ pub fn compile_module(
         generate: target(generate)?,
         dev,
         filename: named(filename),
+        root_dir,
     };
-    Ok(outcome(
-        source,
-        rsvelte_svelte_compile::compile_module(source, &options),
-    ))
+    Ok(module_outcome(source, &options))
 }
 
 fn named(filename: Option<String>) -> String {

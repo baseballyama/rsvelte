@@ -125,12 +125,16 @@ pub fn linting_warnings(
 pub fn component_input<'a>(context: &'a DocumentContext<'_>) -> Option<input::ComponentInput<'a>> {
     let c = fully_parsed(context).ok()?;
     let compiler_syntax_tree = context.get::<Lowered>().as_ref()?;
-    Some(input::ComponentInput::new(
-        c,
-        compiler_syntax_tree,
-        context.source_text(),
-        &context.document.path,
-    ))
+    let document = context.document;
+    Some(input::ComponentInput {
+        given: document.given_name(),
+        ..input::ComponentInput::new(
+            c,
+            compiler_syntax_tree,
+            context.source_text(),
+            &document.path,
+        )
+    })
 }
 
 pub static PLUGIN: Plugin = Plugin {

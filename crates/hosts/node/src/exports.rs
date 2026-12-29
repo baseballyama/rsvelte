@@ -4,6 +4,10 @@
     clippy::needless_pass_by_value,
     reason = "a JavaScript string arrives owned"
 )]
+#![expect(
+    clippy::too_many_arguments,
+    reason = "each property of an options object costs a call into the JavaScript engine"
+)]
 
 use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
@@ -15,8 +19,7 @@ use crate::{check, command, compiler, format, lint};
 #[napi]
 pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 
-/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`. The options come one
-/// by one, because each property of an object costs a call into the JavaScript engine.
+/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`.
 ///
 /// # Errors
 /// An option value this compiler does not take.
@@ -24,6 +27,7 @@ pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 pub fn compile(
     source: String,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
     hmr: Option<bool>,
@@ -37,6 +41,7 @@ pub fn compile(
     compiler::compile(
         &source,
         filename,
+        root_dir,
         generate.as_deref(),
         development,
         preserve_whitespace.unwrap_or(false),
@@ -53,10 +58,12 @@ pub fn compile(
 pub fn compile_module(
     source: String,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
 ) -> napi::Result<Vec<String>> {
-    compiler::compile_module(&source, filename, generate.as_deref(), dev.unwrap_or(false))
+    let dev = dev.unwrap_or(false);
+    compiler::compile_module(&source, filename, root_dir, generate.as_deref(), dev)
         .map_err(napi::Error::from_reason)
 }
 

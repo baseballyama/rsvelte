@@ -14,6 +14,7 @@ use rsvelte_svelte_syntax::Parsed;
 use rsvelte_typescript_compile::print;
 
 use crate::computation::{DevelopmentStylesheet, MappedStylesheet, Validated};
+use crate::rejection::Rejection;
 use crate::{Development, Identified, Planned, ScopedStylesheet, Target, lower};
 
 pub static PLUGIN: Plugin = Plugin {
@@ -169,7 +170,7 @@ impl Task for Compile {
                 }
                 out.diagnostics.extend(compiled.warnings.iter().cloned());
             }
-            Err(diagnostic) => out.diagnostics.push(diagnostic),
+            Err(rejection) => out.diagnostics.push(rejection.diagnostic),
         }
     }
 }
@@ -180,21 +181,24 @@ pub(crate) struct Compiled<'a> {
     pub(crate) javascript: Emitter,
     pub(crate) stylesheet: Option<&'a str>,
     pub(crate) warnings: &'a [Diagnostic],
+    /// How many of `warnings`, from the first, the compiler emits before its analysis.
+    pub(crate) warnings_before_analysis: usize,
 }
 
 /// # Errors
 ///
-/// What [`lower_document`] rejects, then the error that stops the warnings.
+/// What [`lower_document`] rejects, then the error that stops the warnings, with how far the
+/// official compiler had got when it raised it.
 pub(crate) fn compiled<'a>(
     context: &'a DocumentContext<'_>,
     target: Target,
     development: Development,
     mapped: bool,
-) -> Result<Compiled<'a>, Diagnostic> {
+) -> Result<Compiled<'a>, Rejection> {
     let javascript = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
-        let module = lower_document(context, target, development, allocator)?;
+        let module = lowered(context, target, development, allocator)?;
         let _p = measurement::phase("js.print");
-        Ok::<_, Diagnostic>(print::emit_with(
+        Ok::<_, Rejection>(print::emit_with(
             &module.program,
             mapped.then(|| context.lines(LineBreaks::Newline)),
             module.layout(),
@@ -206,15 +210,12 @@ pub(crate) fn compiled<'a>(
     } else {
         stylesheet(context, development.dev)
     };
-    let warnings = context
-        .get::<crate::warnings::Warned>()
-        .as_ref()
-        .map_err(Clone::clone)?
-        .of(target);
+    let shown = (context.get::<crate::warnings::Warned>().as_ref()).map_err(Clone::clone)?;
     Ok(Compiled {
         javascript,
         stylesheet,
-        warnings,
+        warnings: shown.of(target),
+        warnings_before_analysis: shown.before_analysis(target),
     })
 }
 
@@ -237,7 +238,19 @@ pub fn lower_document<'o>(
     development: Development,
     allocator: &'o Allocator,
 ) -> Result<lower::Output<'o>, Diagnostic> {
-    rsvelte_svelte_semantic::javascript_error::fully_parsed(context)?;
+    lowered(context, target, development, allocator).map_err(|rejection| rejection.diagnostic)
+}
+
+/// [`lower_document`], with how far the official compiler had got when it raised its error.
+fn lowered<'o>(
+    context: &'o DocumentContext<'_>,
+    target: Target,
+    development: Development,
+    allocator: &'o Allocator,
+) -> Result<lower::Output<'o>, Rejection> {
+    rsvelte_svelte_semantic::javascript_error::fully_parsed(context).map_err(Rejection::parsing)?;
+    let identity = context.get::<Identified>().as_ref().map_err(Clone::clone)?;
+    let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
     let input =
         crate::computation::compile_input(context).expect("a parsed component is lowered to HIR");
     let res = context
@@ -252,8 +265,6 @@ pub fn lower_document<'o>(
         .get::<Planned>()
         .as_ref()
         .expect("a parsed component has a render plan");
-    let identity = context.get::<Identified>().as_ref().map_err(Clone::clone)?;
-    let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
     // Only a development stylesheet the module injects carries its source map.
     let stylesheet = if development.dev && validated.injects_stylesheet() {
         context.get::<MappedStylesheet>().as_deref()
@@ -283,6 +294,7 @@ pub fn lower_document<'o>(
         target,
         allocator,
     )
+    .map_err(Rejection::from)
 }
 
 /// The scoped stylesheet a build shows: a development one keeps the rules it would empty.
