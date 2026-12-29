@@ -26,6 +26,7 @@ mod method_modifiers;
 mod namespaces;
 mod nested_namespaces;
 mod outcomes;
+mod pattern_ends;
 mod patterns;
 mod props;
 mod radix_numbers;

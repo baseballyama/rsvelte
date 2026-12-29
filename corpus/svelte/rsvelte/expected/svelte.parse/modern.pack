@@ -6529,6 +6529,9 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 === 65 pattern/bind-member-name.svelte	ast.sha256
 fcf546b9a7490fb28e408bbc2c875c8d6a853fe4fa948dda646324c6987700c7
 
+=== 65 pattern/block-pattern-ends.svelte	ast.sha256
+2e4ed4777a9d4030adb8cd8449cf8d9a6e1b2e73700ba476b10fd4ebdc50d11f
+
 === 65 pattern/class-abstract-modifier-orders.svelte	ast.sha256
 4495f9390f1c6c45d517a7a10460a162527496cdecba73763a66044a0fd1d63e
 

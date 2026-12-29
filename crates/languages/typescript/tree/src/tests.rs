@@ -70,27 +70,34 @@ fn a_typescript_file_is_one_program_without_parentheses() {
 
 #[test]
 fn a_pattern_parses_in_place_with_its_type() {
-    let source = "{#each items as { a, b }: Item /* c */}";
-    let range = Span::new(16, 38);
-    let (tree, pattern) = Tree::build(source, |builder| {
-        Ok(builder.pattern(range, SourceType::ts())?)
+    let source = "{#each items as { a, /* } */ b }: Item /* i */, i}";
+    let (tree, (pattern, end)) = Tree::build(source, |builder| {
+        let limit = source.len() as u32;
+        let (pattern, end) = builder.read_pattern_at(16, limit, SourceType::ts())?;
+        Ok((builder.keep_pattern(pattern), end))
     })
     .expect("parses");
     let pattern = tree.get_pattern(pattern);
     let at = |span: oxc_span::Span| &source[span.start as usize..span.end as usize];
-    assert_eq!(at(pattern.pattern.span()), "{ a, b }");
+    assert_eq!(at(pattern.pattern.span()), "{ a, /* } */ b }");
+    assert_eq!(end, 38);
     assert_eq!(
         at(pattern.type_annotation.as_ref().expect("typed").span()),
         ": Item"
     );
-    assert_eq!(at(tree.comments()[0].span), "/* c */");
+    let comments: Vec<_> = tree
+        .comments()
+        .iter()
+        .map(|comment| at(comment.span))
+        .collect();
+    assert_eq!(comments, ["/* } */"]);
 }
 
 #[test]
 fn a_pattern_records_its_own_tokens_only() {
     let source = "{:then [x]}";
     let (_, recorded) = Tree::build(source, |builder| {
-        builder.pattern(Span::new(7, 10), SourceType::mjs())?;
+        builder.read_pattern_at(7, source.len() as u32, SourceType::mjs())?;
         Ok(builder.recorded().iter().collect::<Vec<_>>())
     })
     .expect("parses");
@@ -133,15 +140,6 @@ fn generics_parse_in_place_with_their_own_tokens() {
         .map(|r| r.span.text(source))
         .collect::<Vec<_>>();
     assert_eq!(texts, ["T", "extends", "Item", "=", "Default", ",", "U"]);
-}
-
-#[test]
-fn two_patterns_are_not_one() {
-    let error = Tree::build("{#each x as a, b}", |builder| {
-        Ok(builder.pattern(Span::new(12, 16), SourceType::mjs())?)
-    })
-    .expect_err("two patterns");
-    assert_eq!(error.span, Span::new(12, 16));
 }
 
 #[test]
