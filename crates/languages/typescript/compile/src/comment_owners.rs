@@ -5,7 +5,7 @@ use oxc_ast::{AstKind, Comment};
 use oxc_ast_visit::Visit;
 use oxc_span::{GetSpan, Span};
 use oxc_syntax::node::NodeId;
-use rustc_hash::{FxHashMap, FxHashSet};
+use rustc_hash::{FxBuildHasher, FxHashMap, FxHashSet};
 
 use crate::erased_comments::header;
 
@@ -23,10 +23,7 @@ pub(crate) struct CommentOwners {
 
 impl CommentOwners {
     pub(crate) fn new(program: &Program<'_>) -> Self {
-        let mut spans = Spans {
-            owned: owners(&program.comments).collect(),
-            spans: FxHashMap::default(),
-        };
+        let mut spans = Spans::of_owners(&program.comments);
         if !program.comments.is_empty() {
             spans.visit_program(program);
         }
@@ -48,46 +45,49 @@ impl CommentOwners {
         if self.spans.is_empty() {
             return;
         }
-        let mut kept = Spans {
-            owned: owners(&program.comments).collect(),
-            spans: FxHashMap::default(),
-        };
+        let mut kept = Spans::of_owners(&program.comments);
         kept.visit_program(program);
-        let mut heirs = Heirs {
-            program,
-            lost: FxHashMap::default(),
-        };
-        for (comment, place) in program.comments.iter().zip(self.spans) {
-            let is_kept = (comment.node_id.get()).is_some_and(|id| kept.spans.contains_key(&id));
-            if let Some(place) = place.filter(|_| !is_kept) {
-                heirs.add(comment, place);
-            }
-        }
-        if heirs.lost.is_empty() {
+        let mut lost = (program.comments.iter().zip(self.spans))
+            .filter(|(comment, _)| {
+                (comment.node_id.get()).is_none_or(|owner| !kept.spans.contains_key(&owner))
+            })
+            .filter_map(|(comment, place)| Some(Lost::new(comment, place?)))
+            .collect::<Vec<_>>();
+        if lost.is_empty() {
             return;
         }
+        lost.sort_by_key(|lost| lost.place.start);
+        let mut heirs = Heirs { program, lost };
         heirs.visit_program(program);
         let Some(first) = program.body.first() else {
             return;
         };
-        let lost = std::mem::take(&mut heirs.lost);
-        for lost in lost.into_values().flatten() {
-            if !lost.found && self.header.contains(&lost.comment.span) {
-                heirs.add(lost.comment, first.span());
-            }
+        heirs
+            .lost
+            .retain(|lost| !lost.found && self.header.contains(&lost.comment.span));
+        for lost in &mut heirs.lost {
+            lost.place = first.span();
         }
         heirs.visit_statement(first);
     }
-}
-
-fn owners(comments: &[Comment]) -> impl Iterator<Item = NodeId> {
-    comments.iter().filter_map(|comment| comment.node_id.get())
 }
 
 /// The spans of the nodes that own a comment.
 struct Spans {
     owned: FxHashSet<NodeId>,
     spans: FxHashMap<NodeId, Span>,
+}
+
+impl Spans {
+    /// To find the spans of the nodes that own `comments`.
+    fn of_owners(comments: &[Comment]) -> Self {
+        let mut owned = FxHashSet::with_capacity_and_hasher(comments.len(), FxBuildHasher);
+        owned.extend(comments.iter().filter_map(|comment| comment.node_id.get()));
+        Self {
+            spans: FxHashMap::with_capacity_and_hasher(owned.len(), FxBuildHasher),
+            owned,
+        }
+    }
 }
 
 impl<'a> Visit<'a> for Spans {
@@ -110,23 +110,31 @@ struct Lost<'p> {
     found: bool,
 }
 
+impl<'p> Lost<'p> {
+    const fn new(comment: &'p Comment, place: Span) -> Self {
+        Self {
+            comment,
+            place,
+            inside: None,
+            found: false,
+        }
+    }
+}
+
 /// Finds the outermost node at each lost owner's place: the first one for a comment before the
 /// owner or inside it, and the last one for a comment after it, since one declaration can become
 /// several statements.
 struct Heirs<'p, 'a> {
     program: &'p Program<'a>,
-    /// By where the place starts.
-    lost: FxHashMap<u32, Vec<Lost<'p>>>,
+    /// Sorted by where the place starts, and in source order at one place.
+    lost: Vec<Lost<'p>>,
 }
 
 impl<'p> Heirs<'p, '_> {
-    fn add(&mut self, comment: &'p Comment, place: Span) {
-        self.lost.entry(place.start).or_default().push(Lost {
-            comment,
-            place,
-            inside: None,
-            found: false,
-        });
+    /// The comments whose owner started at `start`.
+    fn at(&mut self, start: u32) -> impl Iterator<Item = &mut Lost<'p>> {
+        let first = self.lost.partition_point(|lost| lost.place.start < start);
+        (self.lost[first..].iter_mut()).take_while(move |lost| lost.place.start == start)
     }
 }
 
@@ -137,7 +145,8 @@ impl<'a> Visit<'a> for Heirs<'_, 'a> {
             return;
         }
         let span = kind.span();
-        for lost in self.lost.get_mut(&span.start).into_iter().flatten() {
+        let program = self.program;
+        for lost in self.at(span.start) {
             let takes = match lost.comment.placement {
                 CommentPlacement::Leading => !lost.found,
                 CommentPlacement::Dangling => !lost.found && span == lost.place,
@@ -147,7 +156,7 @@ impl<'a> Visit<'a> for Heirs<'_, 'a> {
                 continue;
             }
             if kind.node_id() == NodeId::DUMMY {
-                kind.set_node_id(self.program.next_node_id.next_id());
+                kind.set_node_id(program.next_node_id.next_id());
             }
             lost.comment.node_id.set(Some(kind.node_id()));
             lost.inside = Some(kind.node_id());
@@ -156,7 +165,7 @@ impl<'a> Visit<'a> for Heirs<'_, 'a> {
     }
 
     fn leave_node(&mut self, kind: AstKind<'a>) {
-        for lost in (self.lost.get_mut(&kind.span().start).into_iter()).flatten() {
+        for lost in self.at(kind.span().start) {
             if lost.inside == Some(kind.node_id()) {
                 lost.inside = None;
             }
