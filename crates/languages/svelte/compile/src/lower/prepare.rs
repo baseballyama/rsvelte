@@ -1,5 +1,5 @@
 use oxc_ast::AstKind;
-use oxc_semantic::SymbolId;
+use oxc_semantic::{Scoping, SymbolId};
 use oxc_syntax::symbol::SymbolFlags;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -98,12 +98,17 @@ pub(super) fn prepare<'c, 'o>(
 /// The names the source declares or reads, which a generated name avoids.
 pub(super) fn names(res: &Resolution) -> names::Names<'_> {
     let scoping = res.scoping();
-    // Upstream erases types before it builds scopes, so a type's name is free.
+    // Upstream erases types before it builds scopes, so a type's name is free, and so is the name
+    // of an ambient declaration, which the emit removes, or of an enum's member, a property of the
+    // enum rather than a binding. A read of one of those is a read of nothing there, though, and
+    // keeps its name as a global's does.
     let declared = scoping
         .symbol_ids()
         .filter(|&s| {
             let flags = scoping.symbol_flags(s);
-            flags.intersects(SymbolFlags::Value | SymbolFlags::Import) && !declared_in_type(res, s)
+            flags.intersects(SymbolFlags::Value | SymbolFlags::Import)
+                && !erased(scoping, s)
+                && !declared_in_type(res, s)
         })
         .map(|s| scoping.symbol_name(s));
     let referenced = scoping
@@ -114,8 +119,28 @@ pub(super) fn names(res: &Resolution) -> names::Names<'_> {
                 .iter()
                 .any(|&r| scoping.get_reference(r).flags().is_value())
         })
-        .map(|(name, _)| name.as_str());
+        .map(|(name, _)| name.as_str())
+        .chain(erased_references(res));
     names::Names::new(declared, referenced)
+}
+
+/// Whether `symbol` is one upstream's scopes never see: an ambient declaration, which the emit
+/// removes, or an enum's member, a property of its enum rather than a binding.
+fn erased(scoping: &Scoping, symbol: SymbolId) -> bool {
+    (scoping.symbol_flags(symbol)).intersects(SymbolFlags::Ambient | SymbolFlags::EnumMember)
+}
+
+/// The names of those among them that the source reads as values.
+fn erased_references(res: &Resolution) -> impl Iterator<Item = &str> + '_ {
+    let scoping = res.scoping();
+    (scoping.symbol_ids())
+        .filter(|&s| {
+            erased(scoping, s)
+                && (scoping.get_resolved_reference_ids(s))
+                    .iter()
+                    .any(|&r| scoping.get_reference(r).flags().is_value())
+        })
+        .map(|s| scoping.symbol_name(s))
 }
 
 /// Each `{#each}`'s `$$index` name. Upstream takes them from `scope.root.unique` while it builds

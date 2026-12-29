@@ -222,6 +222,35 @@ fn the_props_id_constant_is_declared_at_the_source_identifier() {
 }
 
 #[test]
+fn an_ambient_name_does_not_name_a_component_unless_the_component_reads_it() {
+    // svelte 5.63.0: its scopes never see a member of an ambient enum or an ambient declaration, so
+    // neither takes the name of the component's function; a read of one is a read of no binding
+    // there, and takes it as a global does.
+    let member = concat!(
+        "<script lang=\"ts\" module>\n\tnamespace X {\n\t\texport declare enum E {\n",
+        "\t\t\tA\n\t\t}\n\t}\n</script>\n\n<p>hi</p>\n",
+    );
+    let unread = "<script lang=\"ts\">\n\tdeclare class A {}\n</script>\n\n<p>hi</p>\n";
+    let read = "<script lang=\"ts\">\n\tdeclare class A {}\n</script>\n\n<p>{typeof A}</p>\n";
+    for (source, name) in [(member, "A"), (unread, "A"), (read, "A_1")] {
+        for generate in [Target::Client, Target::Server] {
+            let options = CompileOptions {
+                filename: "a.svelte".to_owned(),
+                generate,
+                ..CompileOptions::default()
+            };
+            let compiled = compile(source, &options).unwrap_or_else(|e| panic!("{e:?}"));
+            let declaration = format!("export default function {name}(");
+            assert!(
+                compiled.js.code.contains(&declaration),
+                "{generate:?}: {}",
+                compiled.js.code
+            );
+        }
+    }
+}
+
+#[test]
 fn a_component_analyzes_its_classes_after_svelte_removes_declare_fields() {
     // svelte 5.62.0: `remove_typescript_nodes` removes an index signature, a `declare` or
     // abstract field and a method without a body before the analysis.
