@@ -37,7 +37,7 @@ pub fn component_name(filename: &str) -> String {
     let Some(first) = chars.next() else {
         return String::new();
     };
-    let mut out = sanitize_chars(first.to_uppercase().chain(chars), name.len() + 1);
+    let mut out = sanitize_chars(first.to_uppercase().chain(chars), name.len());
     // A name that starts with `$` would read as a store.
     if out.starts_with('$') {
         out.insert(0, '_');
