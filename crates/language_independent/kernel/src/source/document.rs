@@ -19,6 +19,9 @@ pub struct Document {
     /// Whether `text` is what the disk holds in `file`, so a program that reads the file, such as
     /// a type checker, reads the same text.
     pub on_disk: bool,
+    /// The name the caller gave, when the output names the document by another `path`, such as
+    /// one below a root directory.
+    pub given: Option<String>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -41,7 +44,21 @@ impl Document {
             text,
             file: None,
             on_disk: false,
+            given: None,
         })
+    }
+
+    /// The document that the caller named `given`, which the output names by `path`.
+    #[must_use]
+    pub fn given_as(mut self, given: String) -> Self {
+        self.given = Some(given);
+        self
+    }
+
+    /// The name the caller gave, else the path.
+    #[must_use]
+    pub fn given_name(&self) -> &str {
+        self.given.as_deref().unwrap_or(&self.path)
     }
 
     /// The document as read from `file`.

@@ -77,6 +77,7 @@ fn the_source_map_names_the_source_by_its_file_name() {
         filename: "src/lib/a.svelte.js".to_owned(),
         generate: Target::Client,
         dev: false,
+        root_dir: None,
     };
     let map = compile_module("export const a = 1;\n", &options)
         .expect("compiles")
@@ -171,6 +172,7 @@ fn compile_module_reads_javascript_whatever_the_name_says() {
             filename: filename.to_owned(),
             generate: Target::Client,
             dev: false,
+            root_dir: None,
         };
         compile_module(source, &options)
     };
@@ -200,6 +202,7 @@ fn a_module_file_store_subscription_is_the_module_error() {
                 filename: "a.svelte.js".to_owned(),
                 generate,
                 dev: false,
+                root_dir: None,
             };
             compile_module(source, &options)
         };
@@ -270,6 +273,79 @@ fn a_filename_with_backslashes_compiles_as_the_same_filename_with_forward_slashe
     let (_, _, stylesheet, _) =
         output("src\\lib\\A.svelte", Target::Client, Development::default());
     assert!(stylesheet.contains("svelte-xznt4m"), "{stylesheet}");
+}
+
+#[test]
+fn the_component_is_named_after_the_file_as_written_and_hashed_below_the_root() {
+    // svelte/compiler 5.63.0 names it `Foo`, after the folder `rootDir` drops.
+    let source = "<p>a</p><style>p { color: red }</style>";
+    let options = CompileOptions {
+        filename: "/root/foo/index.svelte".to_owned(),
+        root_dir: Some("/root/foo".to_owned()),
+        development: Development::DEV,
+        ..CompileOptions::default()
+    };
+    let result = compile(source, &options).expect("it compiles");
+    assert!(
+        result.js.code.contains("function Foo("),
+        "{}",
+        result.js.code
+    );
+    assert!(
+        result
+            .js
+            .code
+            .contains("Foo[$.FILENAME] = \"index.svelte\""),
+        "{}",
+        result.js.code
+    );
+    let stylesheet = result.css.expect("a stylesheet").code;
+    assert!(stylesheet.contains("svelte-49zqbc"), "{stylesheet}");
+}
+
+#[test]
+fn a_report_names_the_file_below_the_root_once_the_source_parses() {
+    let options = |source: &str| {
+        let options = CompileOptions {
+            filename: "C:\\root\\App.svelte".to_owned(),
+            root_dir: Some("C:\\root".to_owned()),
+            ..CompileOptions::default()
+        };
+        crate::outcome(source, &options)
+    };
+    let warned = options(
+        "<script>import { writable } from 'svelte/store'; const state = writable(0); \
+         let a = $state(1);</script><img src=\"a.png\">{a}",
+    );
+    let expected = [
+        r#""code":"store_rune_conflict","#,
+        r#""filename":"C:/root/App.svelte","#,
+        r#""code":"a11y_missing_attribute","#,
+        r#""filename":"App.svelte","#,
+    ];
+    let mut rest = warned[2].as_str();
+    for field in expected {
+        let at = rest
+            .find(field)
+            .unwrap_or_else(|| panic!("{field} in {}", warned[2]));
+        rest = &rest[at + field.len()..];
+    }
+    let [unparsed] = <[String; 1]>::try_from(options("<p>{</p>")).expect("an error");
+    assert!(
+        unparsed.contains(r#""filename":"C:/root/App.svelte""#),
+        "{unparsed}"
+    );
+    assert!(unparsed.ends_with(r#","before":"runes"}"#), "{unparsed}");
+    // svelte/compiler 5.63.0 names these as it does, before and after it drops the root.
+    for (script, reported) in [
+        ("let $a = 1;", r#""filename":"C:/root/App.svelte","#),
+        ("console.log($$b);", r#""filename":"C:/root/App.svelte","#),
+        ("$state(1);", r#""filename":"App.svelte","#),
+    ] {
+        let source = format!("<script>{script}</script>");
+        let [report] = <[String; 1]>::try_from(options(&source)).expect("an error");
+        assert!(report.contains(reported), "{report}");
+    }
 }
 
 #[test]
