@@ -4121,6 +4121,8 @@
 []
 === 2 pattern/bind-member-name.svelte	symbols.json
 []
+=== 2 pattern/block-pattern-ends.svelte	symbols.json
+[]
 === 2 pattern/class-abstract-modifier-orders.svelte	symbols.json
 []
 === 2 pattern/class-member-name.svelte	symbols.json
@@ -4247,6 +4249,8 @@
 []
 === 2 pattern/each-comment-without-as.svelte	symbols.json
 []
+=== 2 pattern/each-else-shared-anchor.svelte	symbols.json
+[]
 === 2 pattern/each-parenthesized-without-as.svelte	symbols.json
 []
 === 114 pattern/event-directive-named-class.svelte	symbols.json
@@ -4262,6 +4266,10 @@
 === 2 pattern/head-title-renders-after-the-rest-of-the-head.svelte	symbols.json
 []
 === 2 pattern/input-default-value-style-directive.svelte	symbols.json
+[]
+=== 2 pattern/inspect-spread.svelte	symbols.json
+[]
+=== 2 pattern/inspect-tags.svelte	symbols.json
 []
 === 2 pattern/issues/008-comment-props-destructure.svelte	symbols.json
 []
@@ -5796,6 +5804,8 @@
 === 2 pattern/server-drops-comments-of-removed-effects.svelte	symbols.json
 []
 === 2 pattern/slot-closed-by-parent-end-tag.svelte	symbols.json
+[]
+=== 2 pattern/snippet-parameter-default-parentheses.svelte	symbols.json
 []
 === 2 pattern/snippet-parameter-defaults-on-the-server.svelte	symbols.json
 []

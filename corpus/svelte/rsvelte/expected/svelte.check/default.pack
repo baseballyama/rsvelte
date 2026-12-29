@@ -6,11 +6,11 @@
 		"message": "Argument of type '{ from: DOMRect; to: DOMRect; }' is not assignable to parameter of type 'string'.",
 		"start": {
 			"line": 11,
-			"character": 15
+			"character": 12
 		},
 		"end": {
 			"line": 11,
-			"character": 15
+			"character": 16
 		}
 	},
 	{
@@ -18,7 +18,7 @@
 		"message": "Argument of type '{ from: DOMRect; to: DOMRect; }' is not assignable to parameter of type 'string'.",
 		"start": {
 			"line": 12,
-			"character": 17
+			"character": 12
 		},
 		"end": {
 			"line": 12,
@@ -7702,6 +7702,9 @@
 === 3 pattern/bind-member-name.svelte	json
 []
 
+=== 3 pattern/block-pattern-ends.svelte	json
+[]
+
 === 973 pattern/class-abstract-modifier-orders.svelte	json
 [
 	{
@@ -8320,6 +8323,9 @@
 	}
 ]
 
+=== 3 pattern/each-else-shared-anchor.svelte	json
+[]
+
 === 193 pattern/each-parenthesized-without-as.svelte	json
 [
 	{
@@ -8430,6 +8436,12 @@
 []
 
 === 3 pattern/input-default-value-style-directive.svelte	json
+[]
+
+=== 3 pattern/inspect-spread.svelte	json
+[]
+
+=== 3 pattern/inspect-tags.svelte	json
 []
 
 === 3 pattern/issues/008-comment-props-destructure.svelte	json
@@ -10490,20 +10502,8 @@
 === 3 pattern/issues/3654-number-of-bigint.svelte	json
 []
 
-=== 433 pattern/issues/3667-namespace-type-only-import.svelte	json
+=== 423 pattern/issues/3667-namespace-type-only-import.svelte	json
 [
-	{
-		"code": 2307,
-		"message": "Cannot find module './geometry' or its corresponding type declarations.",
-		"start": {
-			"line": 2,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"character": 41
-		}
-	},
 	{
 		"code": 1235,
 		"message": "A namespace declaration is only allowed at the top level of a namespace or module.",
@@ -10514,6 +10514,18 @@
 		"end": {
 			"line": 1,
 			"character": 10
+		}
+	},
+	{
+		"code": 1147,
+		"message": "Import declarations in a namespace cannot reference a module.",
+		"start": {
+			"line": 2,
+			"character": 29
+		},
+		"end": {
+			"line": 2,
+			"character": 41
 		}
 	}
 ]
@@ -12198,6 +12210,9 @@
 		}
 	}
 ]
+
+=== 3 pattern/snippet-parameter-default-parentheses.svelte	json
+[]
 
 === 3 pattern/snippet-parameter-defaults-on-the-server.svelte	json
 []

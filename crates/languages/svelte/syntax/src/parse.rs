@@ -463,39 +463,19 @@ impl<'a> Parser<'a, '_> {
         self.err("expected_token", format_args!("Expected token {token}"))
     }
 
-    /// Upstream `match_bracket`'s error for the brackets that start here.
-    #[cold]
-    fn unmatched<T>(&self, why: identifier::Unmatched) -> ParseResult<T> {
-        let at = |offset: usize| {
-            let at = (self.position + offset) as u32;
-            Span::new(at, at)
-        };
-        match why {
-            identifier::Unmatched::End => self.unexpected_eof(),
-            identifier::Unmatched::Quote(offset) => Self::err_at(
-                at(offset),
-                "unterminated_string_constant",
-                "Unterminated string constant",
-            ),
-            identifier::Unmatched::Bracket {
-                at: offset,
-                expected,
-            } => Self::err_at(
-                at(offset),
-                "expected_token",
-                format_args!("Expected token {}", char::from(expected)),
-            ),
-        }
-    }
-
     /// Upstream's `unexpected_eof`, at the end of the input.
     #[cold]
     fn unexpected_eof<T>(&self) -> ParseResult<T> {
+        Err(self.end_of_input())
+    }
+
+    #[cold]
+    fn end_of_input(&self) -> Diagnostic {
         let end = self.source_text.len() as u32;
-        Self::err_at(
-            Span::new(end, end),
+        svelte_error(
             "unexpected_eof",
             "Unexpected end of input",
+            Span::new(end, end),
         )
     }
 

@@ -9,8 +9,25 @@ fn component_names_keep_filename_rules() {
         ("1-test.svelte", "__test"),
         ("ß.svelte", "SS"),
         ("no-extension", "No_extension"),
+        ("/root/$foo.svelte", "_$foo"),
+        ("$$.svelte", "_$$"),
     ] {
         assert_eq!(super::component_name(filename), expected);
+    }
+}
+
+#[test]
+fn a_component_label_keeps_the_characters_of_the_file_name() {
+    for (filename, expected) in [
+        ("button-group/index.svelte", "Button-group"),
+        ("foo.bar.svelte", "Foo.bar"),
+        ("1-test.svelte", "1-test"),
+        ("ß.svelte", "SS"),
+        ("a b.svelte", "A b"),
+        ("$foo.svelte", "$foo"),
+        ("(unknown)", "(unknown)"),
+    ] {
+        assert_eq!(super::component_label(filename), expected);
     }
 }
 

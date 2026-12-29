@@ -22,13 +22,22 @@ fn suspending(code: &str) -> Vec<String> {
 
 #[test]
 fn awaits_suspend_at_the_top_of_the_instance_and_the_template_and_in_a_derived() {
-    let cases: [(&str, &[&str]); 7] = [
+    let cases: [(&str, &[&str]); 10] = [
         ("<p>{x}</p>", &[]),
         ("<p>{await x}</p>", &["await x"]),
         ("<button onclick={async () => await x}></button>", &[]),
         ("<script>let y = await x;</script>", &["await x"]),
         ("<script>async function f() { await x; }</script>", &[]),
         ("<script module>let y = await x;</script>", &[]),
+        (
+            "<script>for await (const y of await x) {}</script>",
+            &["for await (const y of await x) {}", "await x"],
+        ),
+        (
+            "<script>async () => { for await (const y of x) {} }</script>",
+            &[],
+        ),
+        ("<script module>for await (const y of x) {}</script>", &[]),
         (
             "<script module>let y = $derived(await x);</script>",
             &["await x"],

@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/client: 31988 match
+# svelte.compile.sourcemap/client: 31998 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -282,8 +282,6 @@ svelte/networking-toolbox/src/routes/diagnostics/http/headers/+page.svelte	offic
 svelte/networking-toolbox/src/routes/diagnostics/http/perf/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/redirect-trace/+page.svelte	official-rejected
 svelte/networking-toolbox/src/routes/diagnostics/http/security/+page.svelte	official-rejected
-svelte/originui-svelte/src/lib/components/tables/table-12.svelte	mismatch
-svelte/originui-svelte/src/lib/components/tables/table-19.svelte	mismatch
 svelte/primo/src/lib/builder/views/modal/SitePages/Item.svelte	skipped
 svelte/primo/src/lib/builder/views/modal/SitePages/SitePages.svelte	skipped
 svelte/rsvelte-mutants/animotion/bind-sum/bind_invalid_expression/115e576d493188f9.svelte	official-rejected
@@ -3753,7 +3751,6 @@ svelte/rsvelte/lint/prefer-destructured-store-props/23-rune-named-store-runes.sv
 svelte/rsvelte/lint/prefer-writable-derived/18-extra-arguments.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/06-directives.svelte	official-rejected
 svelte/rsvelte/lint/require-store-reactive-access/16-await-shadow.svelte	skipped
-svelte/rsvelte/lint/runes-mode/07-template-only-rune-rule-in-runes.svelte	refused
 svelte/rsvelte/lint/shorthand-directive/09-non-binding-kinds.svelte	official-rejected
 svelte/rsvelte/lint/shorthand-directive/opt-key-prefer-always-explicit.svelte	official-rejected
 svelte/rsvelte/lint/valid-prop-names-in-kit-pages/src/routes/04-renamed-defaults/+page.svelte	official-rejected
@@ -3988,8 +3985,6 @@ svelte/svelte-eslint-parser/tests/fixtures/parser/error/shorthand02-input.svelte
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/parse-error-input.svelte	official-rejected
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/self-closing-style-element-input.svelte	official-rejected
 svelte/svelte-eslint-parser/tests/fixtures/parser/style-context/unknown-lang-input.svelte	official-rejected
-svelte/svelte-material-ui/packages/autocomplete/src/Autocomplete.svelte	mismatch
-svelte/svelte-material-ui/packages/site/src/routes/+layout.svelte	mismatch
 svelte/svelte-put/sites/docs/src/packages/async-stack/docs.md.svelte	official-rejected
 svelte/svelte-put/sites/docs/src/packages/avatar/docs.md.svelte	official-rejected
 svelte/svelte-put/sites/docs/src/packages/clickoutside/docs.md.svelte	official-rejected

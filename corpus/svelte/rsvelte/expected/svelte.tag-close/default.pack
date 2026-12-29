@@ -11528,6 +11528,9 @@
 === 16 pattern/bind-member-name.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 16 pattern/block-pattern-ends.svelte	tag-close.txt
+0:8 $0</script>
+
 === 17 pattern/class-abstract-modifier-orders.svelte	tag-close.txt
 0:18 $0</script>
 
@@ -11761,6 +11764,12 @@
 === 16 pattern/each-comment-without-as.svelte	tag-close.txt
 0:8 $0</script>
 
+=== 53 pattern/each-else-shared-anchor.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</ul>
+11:29 $0</li>
+11:37 ul>
+
 === 16 pattern/each-parenthesized-without-as.svelte	tag-close.txt
 0:8 $0</script>
 
@@ -11791,6 +11800,24 @@
 
 === 16 pattern/input-default-value-style-directive.svelte	tag-close.txt
 0:8 $0</script>
+
+=== 16 pattern/inspect-spread.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 213 pattern/inspect-tags.svelte	tag-close.txt
+0:8 $0</script>
+6:13 $0</svelte:head>
+6:20 $0</title>
+6:52 svelte:head>
+8:3 $0</p>
+9:3 $0</p>
+10:61 $0</b>
+13:7 $0</Child>
+14:8 $0</select>
+14:16 $0</option>
+14:42 select>
+15:29 $0</svelte:element>
+16:51 $0</div>
 
 === 16 pattern/issues/008-comment-props-destructure.svelte	tag-close.txt
 0:8 $0</script>
@@ -15668,6 +15695,9 @@
 0:5 $0</div>
 1:7 $0</slot>
 2:2 slot>
+
+=== 16 pattern/snippet-parameter-default-parentheses.svelte	tag-close.txt
+0:8 $0</script>
 
 === 27 pattern/snippet-parameter-defaults-on-the-server.svelte	tag-close.txt
 0:8 $0</script>

@@ -1,11 +1,14 @@
 //! `<svelte:options>`, as svelte's `read_options` reads it.
 
+use std::borrow::Cow;
+
 use oxc_ast::ast::{Expression, Function, ObjectExpression, ObjectPropertyKind, PropertyKey};
 use rsvelte_svelte_syntax::syntax_tree::{
-    Attribute, AttributeKind, AttributeValue, Part, TemplateNode,
+    Attribute, AttributeKind, AttributeValue, Part, TemplateNode, decode_attribute,
 };
 
 use super::Printer;
+use crate::render_plan::Namespace;
 
 impl<'a> Printer<'a> {
     pub(super) fn options(&mut self) {
@@ -40,9 +43,15 @@ impl<'a> Printer<'a> {
                         .unwrap_or(true);
                     self.out.dynamic_key(name).boolean(value);
                 }
-                "namespace" | "css" => {
+                "namespace" => {
                     if let Some(text) = self.static_value(attribute) {
-                        self.out.dynamic_key(name).string(text);
+                        let namespace = Namespace::parse(&text);
+                        self.out.key("namespace").string(namespace.name());
+                    }
+                }
+                "css" => {
+                    if let Some(text) = self.static_value(attribute) {
+                        self.out.key("css").string(&text);
                     }
                 }
                 "customRenderer" => self.custom_renderer(attribute),
@@ -53,35 +62,38 @@ impl<'a> Printer<'a> {
         self.out.end();
     }
 
-    /// The text of an attribute whose value is one text, as written.
-    fn static_value(&self, attribute: &Attribute) -> Option<&'a str> {
+    /// The string of an attribute whose value is one text or one string literal.
+    fn static_value(&self, attribute: &Attribute) -> Option<Cow<'a, str>> {
         let AttributeValue::Parts(parts) = attribute.value else {
             return None;
         };
         match self.component.parts(parts) {
-            [Part::Text(span)] => Some(self.text(*span)),
-            [] => Some(""),
+            [Part::Text(span)] => Some(decode_attribute(self.text(*span))),
+            [Part::Expression { expression, .. }] => {
+                string(self.component.javascript.get_expression(*expression)).map(Cow::Borrowed)
+            }
+            [] => Some(Cow::Borrowed("")),
             _ => None,
         }
     }
 
     fn custom_renderer(&mut self, attribute: &Attribute) {
         if let Some(text) = self.static_value(attribute) {
-            self.out.key("customRenderer").string(text);
-        } else if let Some(expression) = self.value_expression(attribute) {
-            let expression = self.component.javascript.get_expression(expression);
-            if let Some(text) = string(expression) {
-                self.out.key("customRenderer").string(text);
-            } else if matches!(expression, Expression::NullLiteral(_)) {
-                self.out.key("customRenderer").null();
-            }
+            self.out.key("customRenderer").string(&text);
+        } else if let Some(expression) = self.value_expression(attribute)
+            && matches!(
+                self.component.javascript.get_expression(expression),
+                Expression::NullLiteral(_)
+            )
+        {
+            self.out.key("customRenderer").null();
         }
     }
 
     fn custom_element(&mut self, attribute: &Attribute) {
         if let Some(tag) = self.static_value(attribute) {
             self.out.key("customElement").object();
-            self.out.key("tag").string(tag);
+            self.out.key("tag").string(&tag);
             self.out.end();
             return;
         }

@@ -16,6 +16,15 @@ pub enum Namespace {
 }
 
 impl Namespace {
+    /// The `namespace` option that names it.
+    pub(crate) const fn name(self) -> &'static str {
+        match self {
+            Self::Html => "html",
+            Self::Svg => "svg",
+            Self::Mathml => "mathml",
+        }
+    }
+
     /// Upstream's `NAMESPACE_SVG` and `NAMESPACE_MATHML`.
     #[must_use]
     pub fn from_url(url: &str) -> Option<Self> {
@@ -27,7 +36,7 @@ impl Namespace {
     }
 
     /// The `namespace` option, which also takes the names.
-    fn parse(value: &str) -> Self {
+    pub(crate) fn parse(value: &str) -> Self {
         match value {
             "svg" => Self::Svg,
             "mathml" => Self::Mathml,

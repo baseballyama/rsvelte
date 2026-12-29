@@ -101,7 +101,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 self.javascript,
                 self.res,
                 self.source_text,
-                items,
+                cleaned,
                 self.development.hmr,
             ) {
                 // A lone static component or render tag has no markup to clone, so it mounts at

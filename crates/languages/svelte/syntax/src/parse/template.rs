@@ -7,8 +7,8 @@ use rsvelte_typescript_tree::{SyntaxError, Tree};
 
 use super::Recording;
 use crate::syntax_tree::{
-    Attribute, Component, ImplicitlyClosed, Part, Range, Script, Style, TemplateNode,
-    TemplateNodeIdentifier, TokenType,
+    Attribute, Component, EachAssertion, ImplicitlyClosed, Part, Range, Script, Style,
+    TemplateNode, TemplateNodeIdentifier, TokenType,
 };
 
 const ESTIMATED_BYTES_PER_TOKEN: usize = 4;
@@ -25,6 +25,7 @@ pub(super) struct Template {
     pub(super) tag_comments: Vec<Span>,
     pub(super) implicitly_closed: Vec<ImplicitlyClosed>,
     pub(super) left_open: Vec<TemplateNodeIdentifier>,
+    pub(super) each_assertions: Vec<EachAssertion>,
     pub(super) root: Range,
     pub(super) module: Option<Script>,
     pub(super) instance: Option<Script>,
@@ -51,6 +52,7 @@ impl Template {
             tag_comments: Vec::new(),
             implicitly_closed: Vec::new(),
             left_open: Vec::new(),
+            each_assertions: Vec::new(),
             root: Range::default(),
             module: None,
             instance: None,
@@ -74,6 +76,7 @@ impl Template {
             tag_comments: std::mem::take(&mut self.tag_comments),
             implicitly_closed: std::mem::take(&mut self.implicitly_closed),
             left_open: std::mem::take(&mut self.left_open),
+            each_assertions: std::mem::take(&mut self.each_assertions),
             root: self.root,
             module: self.module.take(),
             instance: self.instance.take(),

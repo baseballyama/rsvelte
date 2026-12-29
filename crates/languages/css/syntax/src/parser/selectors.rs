@@ -218,9 +218,7 @@ impl Parser<'_> {
         // Svelte reads an `An+B` in any pseudo-class.
         if inside_pseudo && let Some(length) = self.nth() {
             self.position += length;
-            let nth = self.span(s);
-            self.whitespace();
-            return Ok(Simple::Nth(nth));
+            return Ok(Simple::Nth(self.span(s)));
         }
         let Some(c) = self.peek() else {
             return Err(if self.end == self.b.len() {
@@ -446,8 +444,8 @@ impl Parser<'_> {
         }
     }
 
-    /// The length of an `An+B` and of the `of` after it, when the selector ends there or an
-    /// `of` selector list follows.
+    /// The length of an `An+B`, and of the `of` and the whitespace after it, when the selector
+    /// ends there or an `of` selector list follows.
     fn nth(&self) -> Option<usize> {
         let start = self.position;
         let rest = &self.b[start..self.end];
@@ -469,7 +467,7 @@ impl Parser<'_> {
             .is_some_and(|of| of.eq_ignore_ascii_case(b"of"));
         let end = start + after + 2;
         (spaces > 0 && of && (self.space(end) > 0 || self.ident_char(end) == 0))
-            .then_some(after + 2)
+            .then(|| after + 2 + self.spaces(end))
     }
 
     /// The length of `odd`, `even`, `B`, `An` or `An+B` as CSS Syntax 3 spells them.
@@ -552,16 +550,35 @@ pub fn nth_of_selectors(source_text: &str, simple: &Simple) -> Vec<ComplexSelect
     if !of || !NTH.iter().any(|nth| name.eq_ignore_ascii_case(nth)) {
         return Vec::new();
     }
-    // The reader ends at the `)` after the argument.
-    let start = arguments.start_offset as usize;
-    let mut p = Parser::new(
-        source_text,
-        start,
-        arguments.end_offset as usize + 1,
-        None,
-        Some(Dialect::Standard),
-    );
-    p.attempt(|p| p.selector_list(true)).unwrap_or_default()
+    read_argument(source_text, *arguments, Some(Dialect::Standard)).unwrap_or_default()
+}
+
+/// The selector list Svelte reads in the argument of a pseudo-class, such as the `An+B` of
+/// `:nth-child(2n)` or the `en` of `:lang(en)`, where the tree keeps no selectors.
+///
+/// The tree keeps only the selectors that match elements. Svelte rejects an argument that is not
+/// a selector list, which the sheet's parse allows, and that argument reads as an empty list.
+#[must_use]
+pub fn argument_selectors(source_text: &str, simple: &Simple) -> Vec<ComplexSelector> {
+    let Simple::PseudoClass {
+        arguments: Some(arguments),
+        ..
+    } = simple
+    else {
+        return Vec::new();
+    };
+    read_argument(source_text, *arguments, None).unwrap_or_default()
+}
+
+/// Reads `arguments` again, up to the `)` after them, as the sheet's parse read them.
+fn read_argument(
+    source_text: &str,
+    arguments: Span,
+    lint: Option<Dialect>,
+) -> Option<Vec<ComplexSelector>> {
+    let (start, end) = (arguments.start_offset, arguments.end_offset + 1);
+    let mut p = Parser::new(source_text, start as usize, end as usize, None, lint);
+    p.attempt(|p| p.selector_list(true))
 }
 
 const NTH: [&str; 4] = [

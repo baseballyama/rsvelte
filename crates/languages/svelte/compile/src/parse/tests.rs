@@ -47,6 +47,24 @@ fn a_script_takes_no_markup_comment_across_another_script() {
 }
 
 #[test]
+fn a_typescript_each_expression_ends_its_loose_operators_at_a_context_read_as_a_type() {
+    let positions = |start: u32, end: u32, located_end: u32| {
+        let at = |column: u32| format!(r#"{{"line":1,"column":{column}}}"#);
+        let (from, to) = (at(start), at(located_end));
+        format!(r#""start":{start},"end":{end},"loc":{{"start":{from},"end":{to}}}"#)
+    };
+    let typescript = |each: &str| syntax_tree(&format!("<script lang=\"ts\"></script>{each}"));
+    // The expression's `end` is set again, but neither its `loc` nor the node inside it.
+    let json = typescript("{#each a || b && c as e}{/each}");
+    assert!(json.contains(&positions(39, 50, 50)));
+    assert!(json.contains(&positions(34, 45, 50)));
+    // A default is no type, and parentheses keep the operator whole.
+    assert!(typescript("{#each a || b as { x = 1 }}{/each}").contains(&positions(34, 40, 40)));
+    assert!(typescript("{#each (a || b) as e}{/each}").contains(&positions(35, 41, 41)));
+    assert!(syntax_tree("{#each a || b as e}{/each}").contains(&positions(7, 13, 13)));
+}
+
+#[test]
 fn a_byte_order_mark_moves_no_position() {
     assert_eq!(syntax_tree("\u{feff}<p></p>"), syntax_tree("<p></p>"));
 }
@@ -150,4 +168,115 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
     let function = &body[1]["declarations"][0]["init"]["properties"][0]["value"];
     assert_eq!(function["start"], at("() {} }"));
     assert!(function["typeParameters"].is_object());
+}
+
+#[test]
+fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
+    let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
+    assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
+    assert!(json.contains(r#""type":"ClassSelector","name":"10""#));
+}
+
+#[test]
+fn a_pseudo_class_argument_is_the_selector_list_svelte_reads() {
+    let json = syntax_tree("<style>p:nth-child(1) { color: red }</style>");
+    assert!(json.contains(r#""selectors":[{"type":"Nth","value":"1","start":19,"end":20}]"#));
+    let json = syntax_tree("<style>p:lang(en) { color: red }</style>");
+    assert!(
+        json.contains(r#""selectors":[{"type":"TypeSelector","name":"en","start":14,"end":16}]"#)
+    );
+    // An `of` takes the whitespace after it, and the selectors after it are in its compound.
+    let json = syntax_tree("<style>p:nth-child(2n of .a) { color: red }</style>");
+    assert!(json.contains(concat!(
+        r#""selectors":[{"type":"Nth","value":"2n of ","start":19,"end":25},"#,
+        r#"{"type":"ClassSelector","name":"a","start":25,"end":27}]"#
+    )));
+}
+
+#[test]
+fn a_custom_renderer_option_is_read_into_the_options() {
+    let json = syntax_tree("<svelte:options customRenderer=\"x\" />");
+    assert!(json.contains("\"customRenderer\":\"x\""), "{json}");
+    let json = syntax_tree("<svelte:options customRenderer={null} />");
+    assert!(json.contains("\"customRenderer\":null"), "{json}");
+}
+
+#[test]
+fn the_options_hold_the_value_svelte_reads() {
+    for (option, value) in [
+        ("namespace={\"svg\"}", r#""namespace":"svg""#),
+        (
+            "namespace=\"http://www.w3.org/1998/Math/MathML\"",
+            r#""namespace":"mathml""#,
+        ),
+        ("namespace=\"&#115;vg\"", r#""namespace":"svg""#),
+        ("css={\"injected\"}", r#""css":"injected""#),
+    ] {
+        let json = syntax_tree(&format!("<svelte:options {option} />"));
+        assert!(json.contains(value), "{option}: {json}");
+    }
+}
+
+#[test]
+fn a_type_in_parentheses_in_the_template_keeps_them() {
+    for part in [
+        "{a as (B)}",
+        "{@const a: (B) = c}",
+        "{#each a as b: (B) (b)}{/each}",
+        "{#snippet s(a: /* c */ ( B )[])}{/snippet}",
+        "<p a={b as (B)} />",
+    ] {
+        let json = syntax_tree(&format!("<script lang=\"ts\"></script>{part}"));
+        assert!(json.contains("TSParenthesizedType"), "{part}: {json}");
+    }
+    let json = syntax_tree("<script lang=\"ts\"></script>{(a as B)}{f<B>(a)}");
+    assert!(!json.contains("TSParenthesizedType"), "{json}");
+}
+
+#[test]
+fn both_parsers_throw_what_acorn_throws_in_a_script() {
+    for script in [
+        "let a; let a;",
+        "eval = 1;",
+        "with (a) {}",
+        "function f() { super.x }",
+    ] {
+        for loose in [false, true] {
+            let source = format!("<p>é</p><script>{script}</script>");
+            let error = parse(&source, loose).expect_err(script);
+            assert_eq!(error.code, "js_parse_error", "{script}, loose: {loose}");
+        }
+    }
+    // A script's error comes before the error of the sheet or the markup after it.
+    for source in [
+        "<script>delete x</script><style>a{</style>",
+        "<script>delete x</script><p>{/if}",
+    ] {
+        let error = parse(source, false).expect_err(source);
+        assert_eq!(error.code, "js_parse_error", "{source}");
+    }
+    // The loose parser goes on after an expression, but not after a snippet's parameters.
+    parse("{delete x}", false).unwrap_err();
+    parse("{delete x}", true).expect("parses loosely");
+    parse("{#snippet a(b, b)}{/snippet}", true).unwrap_err();
+    // Acorn sees a name declared twice in one tag, and not in two.
+    parse("{let a, a}", false).unwrap_err();
+    parse("{let a}{let a}", false).expect("parses");
+    parse("{#if p}{ @const { a, a } = p}{/if}", false).expect("parses");
+    // A `{@const}`'s pattern is not one the loose parser goes on after; its value is.
+    parse("{#if p}{@const { a = (b, b) => 1 } = p}{/if}", true).unwrap_err();
+    parse("{#if p}{@const a = (b, b) => 1}{/if}", true).expect("parses loosely");
+    for value in ["super.x", "() => super.x", "super()"] {
+        for loose in [false, true] {
+            parse(&format!("{{#snippet s(x = {value})}}{{/snippet}}"), loose).unwrap_err();
+        }
+    }
+}
+
+#[test]
+fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
+    for loose in [false, true] {
+        let error = parse("<script>let a = 1; let a = 2;</script>", loose).expect_err("refuses");
+        assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
+    }
 }

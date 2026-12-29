@@ -229,7 +229,7 @@ fn vapor_bindings_dispose_with_their_scope() {
     .unwrap();
     assert!(client.contains("$$v_onScopeDispose("), "{client}");
     assert!(client.contains("el.value = $$el"), "{client}");
-    assert_eq!(client.matches("$$v_createIf(").count(), 2, "{client}");
+    assert_eq!(client.matches("$$if_else(").count(), 2, "{client}");
 }
 
 #[test]

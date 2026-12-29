@@ -55,7 +55,7 @@ playground = [
 [dependencies]
 rsvelte_kernel.workspace = true
 rsvelte_svelte_compile = { workspace = true, optional = true }
-wasm-bindgen = "=0.2.130"
+wasm-bindgen = "=0.2.131"
 oxc_diagnostics = { workspace = true, optional = true }
 oxfmt = { workspace = true, optional = true }
 rsvelte_oxc_extension = { workspace = true, optional = true }

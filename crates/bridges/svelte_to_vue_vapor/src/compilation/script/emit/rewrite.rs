@@ -151,10 +151,14 @@ impl<'r, 't> ScriptRewrite<'r, 't> {
         let Expression::CallExpression(call) = it else {
             return None;
         };
+        // The one rune that takes a spread; a production build evaluates no argument.
+        if runes::inspect(name) {
+            return Some(b.id("undefined"));
+        }
         let mut arguments: Vec<Expression<'t>> = std::mem::replace(&mut call.arguments, b.vec([]))
             .into_iter()
             .map(|a| match a {
-                Argument::SpreadElement(_) => unreachable!("a rune takes no spread"),
+                Argument::SpreadElement(_) => unreachable!("no other rune takes a spread"),
                 a => a.into_expression(),
             })
             .collect();
@@ -163,9 +167,6 @@ impl<'r, 't> ScriptRewrite<'r, 't> {
             let mut argument = arguments.pop()?;
             self.visit_expression(&mut argument);
             return Some(argument);
-        }
-        if runes::inspect(name) {
-            return Some(b.id("undefined"));
         }
         if name == "$props.id" {
             return Some(b.call(b.id("$$props_id"), []));
@@ -184,9 +185,6 @@ impl<'r, 't> ScriptRewrite<'r, 't> {
                 "$effect.root" => return Some(b.arrow_block(b.parameters([]), [], false)),
                 _ => {}
             }
-        }
-        if name == "$inspect.trace" {
-            return Some(b.id("undefined"));
         }
         let local = runes::local(name)?;
         for a in &mut arguments {

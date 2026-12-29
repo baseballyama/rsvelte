@@ -4461,6 +4461,8 @@
 
 === 0 pattern/bind-member-name.svelte	colors.txt
 
+=== 0 pattern/block-pattern-ends.svelte	colors.txt
+
 === 0 pattern/class-abstract-modifier-orders.svelte	colors.txt
 
 === 0 pattern/class-member-name.svelte	colors.txt
@@ -4608,6 +4610,8 @@
 
 === 0 pattern/each-comment-without-as.svelte	colors.txt
 
+=== 0 pattern/each-else-shared-anchor.svelte	colors.txt
+
 === 0 pattern/each-parenthesized-without-as.svelte	colors.txt
 
 === 179 pattern/event-directive-named-class.svelte	colors.txt
@@ -4624,6 +4628,10 @@
 === 0 pattern/head-title-renders-after-the-rest-of-the-head.svelte	colors.txt
 
 === 0 pattern/input-default-value-style-directive.svelte	colors.txt
+
+=== 0 pattern/inspect-spread.svelte	colors.txt
+
+=== 0 pattern/inspect-tags.svelte	colors.txt
 
 === 0 pattern/issues/008-comment-props-destructure.svelte	colors.txt
 
@@ -6466,6 +6474,8 @@
 === 0 pattern/server-drops-comments-of-removed-effects.svelte	colors.txt
 
 === 0 pattern/slot-closed-by-parent-end-tag.svelte	colors.txt
+
+=== 0 pattern/snippet-parameter-default-parentheses.svelte	colors.txt
 
 === 0 pattern/snippet-parameter-defaults-on-the-server.svelte	colors.txt
 

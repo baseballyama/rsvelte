@@ -186,6 +186,11 @@ const $$v_n48 = $$v_template("<i>");
 const $$v_n50 = $$v_template("<span>pending</span>");
 const $$v_n55 = $$v_template("<output>");
 const $$v_n57 = $$v_template(" ");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 const $$v_n61 = $$v_template("<span> </span>");
 const $$v_n65 = $$v_template("<span> </span>");
 const $$v_n69 = $$v_template("<span> </span>");
@@ -301,13 +306,13 @@ export default $$v_defineVaporComponent({
 		const $$v_n46 = $$v_n45();
 		const $$v_n47 = $$v_n46.firstChild;
 		const $$await_671 = $$await_block(() => promise.value, false);
-		const $$v_n60 = $$v_createIf(() => $$await_671.value.status === 0, () => {
+		const $$v_n60 = $$if_else(() => $$await_671.value.status === 0, () => {
 			const $$v_n49 = $$v_n48();
 			const $$v_n51 = $$v_n50();
 			const $$v_n52 = $$v_n51.firstChild;
 			$$v_insert([$$v_n52], $$v_n49);
 			return $$v_n49;
-		}, () => $$v_createIf(() => $$await_671.value.status === 1, () => {
+		}, () => $$if_else(() => $$await_671.value.status === 1, () => {
 			const $$v_n59 = $$v_createFor(() => [$$await_671.value.value], ($$v_n53) => {
 				const $$v_n54 = $$v_computed(() => {
 					const { text, count } = $$v_n53.value;
