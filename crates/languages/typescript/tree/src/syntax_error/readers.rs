@@ -26,9 +26,10 @@ pub enum Reader {
 
 /// tsc's codes of errors oxc or the analysis reports, and whether `babel-ts` throws on each, as
 /// Prettier 3.10.1 does. Where that depends on a pair of modifiers, the pair is in source order.
-const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 76] = [
+const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 79] = [
     (1002, None, true),
     (1010, None, true),
+    (1013, None, false),
     (1015, None, false),
     (1016, None, false),
     (1024, None, true),
@@ -38,6 +39,7 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 76] = [
     (1039, None, true),
     (1040, Some([Kind::Override, Kind::Declare]), true),
     (1047, None, false),
+    (1048, None, true),
     (1049, None, true),
     (1051, None, false),
     (1093, None, false),
@@ -59,6 +61,7 @@ const BABEL_TYPESCRIPT: [(u32, Option<[Kind; 2]>, bool); 76] = [
     (1121, None, false),
     (1127, None, true),
     (1147, None, true),
+    (1186, None, true),
     (1194, None, true),
     (1212, None, false),
     (1221, None, false),

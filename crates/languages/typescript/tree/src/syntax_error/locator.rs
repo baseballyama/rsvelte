@@ -24,6 +24,9 @@ pub struct Locator {
     /// one an enum or a namespace, or the first a value a namespace exports, whose name it reads
     /// from the namespace. The outermost node that decides wins.
     pub(super) rewritten: Option<bool>,
+    /// For [`Find::Redeclared`], whether a declaration is a function without a body, whose name
+    /// acorn does not declare.
+    pub(super) bodiless: bool,
     /// For [`Find::Home`], where acorn reads the name the label is.
     pub(super) home: Option<Home>,
     /// For [`Find::UncheckedName`], whether acorn checks the names of the innermost parameter
@@ -162,6 +165,7 @@ impl Locator {
             found: None,
             first_is_type: false,
             rewritten: None,
+            bodiless: false,
             home: None,
             parameters_checked: None,
             walked: false,
@@ -221,6 +225,11 @@ impl Locator {
         // one that has a body.
         if let Some(checked) = parameters_checked(kind).filter(|_| around) {
             self.found = (!checked).then(|| (kind.span().start, kind.ty()));
+        }
+        if let AstKind::Function(it) = kind {
+            self.bodiless |= it.is_declaration()
+                && it.body.is_none()
+                && (it.id.as_ref()).is_some_and(|id| id.span == self.label || id.span == first);
         }
         let rewritten = match kind {
             // TypeScript binds the name to its first declaration, so the emit reads the namespace's

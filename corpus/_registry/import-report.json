@@ -201,8 +201,8 @@
 		"rejected:not-runes-compatible:runes_mode_invalid_import": 1
 	},
 	"rsvelte-format-boundary": {
-		"admitted": 3555,
-		"claimed": 3555,
+		"admitted": 3597,
+		"claimed": 3597,
 		"duplicate": 0,
 		"rejected:not-runes-compatible:experimental_async": 2
 	},
