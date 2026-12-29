@@ -126,11 +126,14 @@ impl<'a> TreeBuilder<'a> {
     /// ECMAScript does not allow.
     #[cold]
     pub(super) fn fatal(
-        &self,
+        &mut self,
         error: PartError<'_>,
         (text, fallback, shift): (&str, u32, u32),
         source_type: SourceType,
     ) -> SyntaxError {
+        // A host that keeps the comments read before the failure takes them from here.
+        self.refused_comments.clear();
+        self.refused_comments.extend_from_slice(&error.comments);
         let stop = (self.as_acorn.is_some())
             .then(|| {
                 let read = read_before_stopping(text, &error.tokens, &error.diagnostics);
