@@ -97943,6 +97943,83 @@ export default Chart;
 	}
 }
 
+=== 1523 pattern/block-pattern-ends.svelte	js
+Block_pattern_ends[$.FILENAME] = 'pattern/block-pattern-ends.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Block_pattern_ends($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { items, promise } = $$props;
+
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(items);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { a = /[}]/, b = /'/ } = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a)}${$.escape(b)}`);
+			}
+
+			$$renderer.push(`<!--]--> <!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(items);
+
+			for (let i = 0, $$length = each_array_1.length; i < $$length; i++) {
+				let [a = /[\]]/g, b = "]"] = each_array_1[i];
+
+				$$renderer.push(`<!---->${$.escape(a)}${$.escape(b)}${$.escape(i)}`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			$.await($$renderer, promise, () => {}, ({ a = /}/ }) => {
+				$$renderer.push(`${$.escape(a)}`);
+			});
+
+			$$renderer.push(`<!--]--> `);
+
+			if (promise) {
+				$$renderer.push('<!--[0-->');
+
+				const { a = /}/ } = promise;
+
+				$$renderer.push(`${$.escape(a)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Block_pattern_ends
+	);
+}
+
+Block_pattern_ends.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Block_pattern_ends;
+=== 376 pattern/block-pattern-ends.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 1,
+			"character": 258
+		},
+		"end": {
+			"line": 9,
+			"column": 31,
+			"character": 288
+		}
+	}
+]
+
 === 597 pattern/class-abstract-modifier-orders.svelte	js
 Class_abstract_modifier_orders[$.FILENAME] = 'pattern/class-abstract-modifier-orders.svelte';
 

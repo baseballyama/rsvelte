@@ -4,7 +4,7 @@ use oxc_ast::AstKind;
 use oxc_ast::ast::{
     Argument, ExportSpecifier, IdentifierReference, ModuleExportName, Program, Statement,
 };
-use oxc_semantic::{ScopeId, Scoping, SymbolFlags, SymbolId};
+use oxc_semantic::{Scoping, SymbolFlags, SymbolId};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
@@ -17,25 +17,24 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 mod const_references;
 
+use super::declarations::{in_the_instance, is_component_let};
 use super::{Unit, raised_in_scopes_of, raised_in_walk};
 use crate::input::CompileInput;
 use crate::lower::attributes::is_directive;
-use crate::lower::snippets::{is_runtime, render_call, snippet_name};
+use crate::lower::snippets::{render_call, snippet_name};
 use crate::lower::{error, invalid};
 
-/// Upstream's errors of snippets and render tags, with when it raises each: a duplicate name as
+/// Upstream's errors of snippets and render tags, with when it raises each: a name its block has as
 /// it builds the template's scopes, the others as its walk enters a node or, after a snippet's
 /// body, leaves the snippet.
 pub(super) fn errors(input: &CompileInput<'_>, res: &Resolution) -> Vec<(Raised, Diagnostic)> {
     let tree = input.component.compiler_syntax_tree;
     let javascript = input.component.javascript;
     let mut out = Vec::new();
-    // The first snippet of each name in each scope.
-    let mut declared = FxHashMap::default();
     for (identifier, node) in tree.nodes.iter_enumerated() {
         match &node.kind {
             NodeKind::Snippet(snippet) => {
-                snippet_errors(input, res, identifier, snippet, &mut declared, &mut out);
+                snippet_errors(input, res, identifier, snippet, &mut out);
             }
             NodeKind::Element(owner) => child_snippet_errors(input, owner, &mut out),
             &NodeKind::Render { expression } => {
@@ -77,12 +76,11 @@ fn duplicate(name: &str, span: Span) -> Diagnostic {
     )
 }
 
-fn snippet_errors<'a>(
-    input: &CompileInput<'a>,
+fn snippet_errors(
+    input: &CompileInput<'_>,
     res: &Resolution,
     identifier: CompilerNodeIdentifier,
     snippet: &Snippet,
-    declared: &mut FxHashMap<(ScopeId, &'a str), Span>,
     out: &mut Vec<(Raised, Diagnostic)>,
 ) {
     let component = input.component;
@@ -101,23 +99,8 @@ fn snippet_errors<'a>(
     };
     let scoping = res.scoping();
     let scope = scoping.symbol_scope_id(symbol);
-    if let Some(first) = declared.get_mut(&(scope, name)) {
-        let later = if name_span.start_offset > first.start_offset {
-            name_span
-        } else {
-            std::mem::replace(first, name_span)
-        };
-        out.push((raised_in_scopes(later.start_offset), duplicate(name, later)));
-    } else {
-        declared.insert((scope, name), name_span);
-    }
     let Some(parent) = node.parent else {
-        // Upstream declares an import in the module's scope.
-        if component.instance.is_some()
-            && let Some(other) = scoping.get_binding(res.instance_scope(), name.into())
-            && !scoping.symbol_flags(other).is_import()
-            && is_runtime(scoping.symbol_flags(other))
-        {
+        if in_the_instance(input, res, name) {
             out.push((raised_in_walk(after(node.span)), duplicate(name, name_span)));
         }
         return;
@@ -132,7 +115,7 @@ fn snippet_errors<'a>(
     };
     let opened = |scope| res.template_scope(scope) == Some(block);
     let parent_span = tree.node(parent).span;
-    if opened(TemplateScope::Each(parent)) || opened(TemplateScope::Let(parent)) {
+    if opened(TemplateScope::Each(parent)) || is_component_let(input, res, parent, block) {
         out.push((
             raised_in_scopes(name_span.start_offset),
             duplicate(name, name_span),
