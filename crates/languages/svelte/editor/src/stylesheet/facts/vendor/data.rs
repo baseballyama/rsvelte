@@ -1,4 +1,4 @@
-// svelte-language-server 0.19.2, vscode-css-languageservice 6.3.10
+// svelte-language-server 0.19.3, vscode-css-languageservice 6.3.10
 
 use rsvelte_kernel::source::packed::{Run, Strings, Text};
 

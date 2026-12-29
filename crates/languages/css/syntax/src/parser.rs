@@ -23,6 +23,7 @@ mod selectors;
 mod tokens;
 
 pub use selectors::{argument_selectors, nth_of_selectors};
+pub use tokens::svelte_identifier;
 
 type R<T> = Result<T, ParseError>;
 

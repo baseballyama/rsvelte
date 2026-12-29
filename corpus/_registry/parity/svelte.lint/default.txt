@@ -1,4 +1,4 @@
-# svelte.lint/default: 41330 match
+# svelte.lint/default: 41329 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -49,6 +49,7 @@ svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list-runes.v5/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-export-list/input.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-multiple-export/input.svelte	js-equivalent
+svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	mismatch
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-sveltekit-autotypes-$props-rune-unchanged.v5/+page.svelte	js-equivalent
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/ts-typed-export-with-default/input.svelte	js-equivalent
 svelte/rsvelte-mutants/animotion/open-expression/js_parse_error/35da9d6bccd68cc1.svelte	js-equivalent

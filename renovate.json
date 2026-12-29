@@ -69,7 +69,7 @@
 		{
 			"description": "Every oxc crate sits on one revision of the baseballyama/oxc fork; it moves by hand.",
 			"matchManagers": ["cargo"],
-			"matchPackageNames": ["https://github.com/baseballyama/oxc", "oxc_*"],
+			"matchPackageNames": ["https://github.com/baseballyama/oxc", "oxc_*", "!oxc_resolver"],
 			"enabled": false
 		},
 		{
