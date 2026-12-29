@@ -59,6 +59,30 @@ fn an_nth_selector_list_is_read_apart_from_the_matched_selectors() {
 }
 
 #[test]
+fn a_url_argument_holds_no_comment() {
+    let sheet =
+        whole("p { background: url(/*a*/x) /* b */; } @import URL(/*c*/y);").expect("parses");
+    let comments: Vec<_> = sheet.comments.iter().map(|c| c.start_offset).collect();
+    assert_eq!(comments, [28]);
+}
+
+// Svelte ends a `url(` at its first unescaped `)`, quoted or not, and finds `url` without comments.
+#[test]
+fn a_url_argument_ends_where_svelte_ends_it() {
+    for (source, expected) in [
+        (r#"a { b: url(")") /* c */; }"#, vec![16]),
+        (r"a { b: url(a\)/*c*/b); }", vec![]),
+        ("a { b: url/*z*/(/*x*/a); }", vec![10]),
+        (r#"a { b: url( ")" /*c*/ ); }"#, vec![16]),
+        (r#"a { b: url("a" /*c*/); }"#, vec![]),
+    ] {
+        let sheet = whole(source).expect(source);
+        let comments: Vec<_> = sheet.comments.iter().map(|c| c.start_offset).collect();
+        assert_eq!(comments, expected, "{source}");
+    }
+}
+
+#[test]
 fn svelte_spells_an_identifier_with_its_escapes() {
     for (text, spelled) in [
         ("plain", "plain"),

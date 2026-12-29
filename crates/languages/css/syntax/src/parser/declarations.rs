@@ -157,6 +157,7 @@ impl Parser<'_> {
                 b'\'' | b'"' => {
                     self.string()?;
                 }
+                b'(' if self.url_argument() => {}
                 b'(' | b'[' => {
                     self.position += 1;
                     let close = if c == b'(' { b')' } else { b']' };

@@ -37,6 +37,31 @@ fn a_script_takes_every_markup_comment_before_it_and_a_style_the_nearest() {
 }
 
 #[test]
+fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none() {
+    let json = syntax_tree(r#"<style>p { font-family: "a" /* c */ serif; }</style>"#);
+    assert!(json.contains(r#""value":"\"a\"  serif""#));
+    assert!(json.contains(r#""value":" c ","start":28,"end":35,"position":4"#));
+    let json = syntax_tree(r#"<style>p { content: "/* no */"; background: url(/*x*/a) }</style>"#);
+    assert!(json.contains(r#""value":"\"/* no */\"""#));
+    assert!(json.contains(r#""value":"url(/*x*/a)""#));
+    assert!(json.contains(r#""comments":[]"#));
+    let json = syntax_tree("<style>p { margin: é/*0*/ 😀/*1*/ c/*2*/ /*3*/d; }</style>");
+    for (comment, place) in [("0", 1), ("1", 4), ("2", 6), ("3", 7)] {
+        let start = json
+            .find(&format!(r#""value":"{comment}","#))
+            .expect(comment);
+        let position = json[start..]
+            .split(r#""position":"#)
+            .nth(1)
+            .expect("placed");
+        assert!(
+            position.starts_with(&place.to_string()),
+            "{comment}: {position}"
+        );
+    }
+}
+
+#[test]
 fn a_script_takes_no_markup_comment_across_another_script() {
     let json = syntax_tree("<!-- a -->\n<script module>let m;</script>\n<script>let a;</script>");
     let instance = &json[json.find("\"instance\":{").expect("an instance")..];
