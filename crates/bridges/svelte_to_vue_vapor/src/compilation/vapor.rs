@@ -128,6 +128,7 @@ struct Emitter<'a, 'o> {
     vue_imports: BTreeSet<&'static str>,
     next_name: usize,
     exposed: bool,
+    has_if_else: bool,
     /// The names of the `computed` cells memoized reads are, which a merged effect reads first.
     memoized: FxHashSet<&'o str>,
     /// The memoized cells each element callback that only updates the DOM reads.
@@ -150,6 +151,7 @@ impl<'a, 'o> Emitter<'a, 'o> {
             vue_imports: BTreeSet::new(),
             next_name: 0,
             exposed: false,
+            has_if_else: false,
             memoized: FxHashSet::default(),
             dom_callbacks: FxHashMap::default(),
             next_effect_order: 0,
@@ -237,6 +239,26 @@ impl<'a, 'o> Emitter<'a, 'o> {
             return render;
         }
         self.b.call(self.b.id("$$transition_branch"), [render])
+    }
+
+    /// The fragment that renders `branch` while `test` holds, and `otherwise` while it does not.
+    fn if_fragment(
+        &mut self,
+        test: Expression<'o>,
+        branch: Expression<'o>,
+        otherwise: Option<Expression<'o>>,
+    ) -> Expression<'o> {
+        let test = self.arrow(test);
+        let Some(otherwise) = otherwise else {
+            return self.call("createIf", [test, branch]);
+        };
+        self.vue_imports.insert("createIf");
+        if !std::mem::replace(&mut self.has_if_else, true) {
+            self.preamble
+                .push(prelude::marker(self.b, include_str!("vapor/if_else.js")));
+        }
+        self.b
+            .call(self.b.id("$$if_else"), [test, branch, otherwise])
     }
 
     fn keyed_fragment(&mut self, key: Expression<'o>, render: Expression<'o>) -> Expression<'o> {
@@ -328,7 +350,8 @@ impl<'a, 'o> Emitter<'a, 'o> {
         match &self.tree.node(identifier).kind {
             NodeKind::Element(_) => self.element(identifier, body),
             NodeKind::Text(text) => {
-                let node = self.call("createTextNode", [b.string(text.text(self.source_text))]);
+                let create = b.member(b.id("document"), "createTextNode");
+                let node = b.call(create, [b.string(text.text(self.source_text))]);
                 b.id(self.declare(node, body))
             }
             &NodeKind::Interpolation { expression } => {

@@ -166,7 +166,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n7 = $$v_n6.firstChild;
 		const $$v_n9 = $$v_n8();
 		const $$v_n11 = $$v_n10();
-		const $$v_n12 = $$v_createDynamicComponent(() => $$v_unref(Circle), { $: [() => $$component_props({ "radius": radius.value })] });
+		const $$v_n12 = $$v_createDynamicComponent(() => $$v_unref(Circle), () => $$component_props({ "radius": radius.value }), null, 8);
 		$$v_insert([$$v_n12], $$v_n11);
 		$$v_insert([$$v_n11], $$v_n9);
 		$$v_renderEffect(() => {

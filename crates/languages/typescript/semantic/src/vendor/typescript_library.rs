@@ -1,4 +1,4 @@
-// @typescript-eslint/scope-manager 8.73.0
+// @typescript-eslint/scope-manager 8.77.0
 
 use rsvelte_kernel::source::packed::{Strings, Text};
 

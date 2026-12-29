@@ -114,15 +114,27 @@ fn instance_imports(
 
 /// A name a `{@const}`, `{let}` or `{const}` declares again in its fragment, or that its block
 /// already declares: a context, a value, a parameter or a `let:` name; at the top, a name of the
-/// instance.
+/// instance. Also an `each` block's index that repeats a name of its context, which upstream
+/// declares in the same scope and reports without a position, so this one names the index.
 fn template(input: &CompileInput<'_>, res: &Resolution, out: &mut Vec<(Raised, Diagnostic)>) {
     let tree = input.component.compiler_syntax_tree;
     let javascript = input.component.javascript;
     let scoping = res.scoping();
     for node in &tree.nodes {
-        let (NodeKind::Const { declaration } | NodeKind::Declaration { declaration }) = node.kind
-        else {
-            continue;
+        let declaration = match &node.kind {
+            NodeKind::Const { declaration } | NodeKind::Declaration { declaration } => *declaration,
+            NodeKind::Each(each) => {
+                let index = each.index.map(|index| javascript.get_pattern(index));
+                let name = index.and_then(|index| index.pattern.get_binding_identifier());
+                // oxc keeps the context's symbol for the name the index declares again.
+                if let Some(name) = name
+                    && (name.symbol_id.get()).is_some_and(|s| scoping.symbol_span(s) != name.span)
+                {
+                    out.push(raised(Section::Template, &name.name, name.span));
+                }
+                continue;
+            }
+            _ => continue,
         };
         let declaration = javascript.get_declaration(declaration);
         let names = (declaration.declarations.iter()).flat_map(|d| d.id.get_binding_identifiers());

@@ -147,6 +147,11 @@ const $$v_n29 = $$v_template("<span> end</span>");
 const $$v_n32 = $$v_template("<span>hidden </span>");
 const $$v_n35 = $$v_template("<span>");
 const $$v_n37 = $$v_template("<span>text</span>");
+const $$if_else = (test, render, otherwise) => {
+	const branches = [render, otherwise];
+	const chain = 2;
+	return $$v_createIf(() => test() ? 0 : 1, (index) => branches[index](), chain);
+};
 const $$v_n41 = $$v_template("<span> </span>");
 const $$v_n44 = $$v_template(" ");
 const $$v_n46 = $$v_template("<b>");
@@ -175,7 +180,7 @@ export default $$v_defineVaporComponent({
 		$$v_on($$v_n9, "click", () => items.value = []);
 		const $$v_n14 = $$v_n13();
 		const $$v_n15 = $$v_n14.firstChild;
-		const $$v_n40 = $$v_createIf(() => visible.value, () => {
+		const $$v_n40 = $$if_else(() => visible.value, () => {
 			const $$v_n17 = $$v_n16();
 			const $$v_n18 = $$v_n17.firstChild;
 			const $$v_n20 = $$v_n19();
@@ -206,7 +211,7 @@ export default $$v_defineVaporComponent({
 		const $$v_n42 = $$v_n41();
 		const $$v_n43 = $$v_n42.firstChild;
 		const $$v_n64 = $$v_createFor(() => [$$each(items.value)], ($$each_collection_314) => {
-			const $$v_n63 = $$v_createIf(() => $$each_collection_314.value.length, () => {
+			const $$v_n63 = $$if_else(() => $$each_collection_314.value.length, () => {
 				const $$v_n54 = $$v_createFor(() => $$each_collection_314.value, (item) => {
 					const $$v_n45 = $$v_n44();
 					const $$v_n47 = $$v_n46();

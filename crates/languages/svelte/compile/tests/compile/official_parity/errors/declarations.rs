@@ -24,6 +24,19 @@ fn a_name_declared_again_in_its_scope_is_a_duplicate() {
             "{#each items as it}{@const it = 1}x{/each}",
             Some(("declaration_duplicate", (27, 29))),
         ),
+        // Upstream declares the index in the context's scope, and reports it without a position.
+        (
+            "{#each items as x, x}{/each}",
+            Some(("declaration_duplicate", (19, 20))),
+        ),
+        (
+            "{#each items as {a, b}, a}{/each}",
+            Some(("declaration_duplicate", (24, 25))),
+        ),
+        (
+            "{#each items as x, i}{#each items as y, i}{/each}{/each}",
+            None,
+        ),
         (
             "{#each items as item}{@const a = item}{@const a = item}{/each}",
             Some(("declaration_duplicate", (46, 47))),

@@ -6232,13 +6232,15 @@ Rule: "@typescript-eslint/no-unused-vars"
 8:1 8:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 8:6 8:7 no-unused-vars "'B' is defined but never used."
 
-=== 695 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	lint.txt
+=== 794 packages/svelte2tsx/test/svelte2tsx/samples/ts-runes-hoistable-props-false-11.v5/input.svelte	lint.txt
 1:1 13:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:5 svelte/indent "Expected indentation of 2 spaces but found 4 spaces."
 2:11 2:12 no-unused-vars "'a' is assigned a value but only used as a type."
 4:1 4:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+4:11 4:12 no-unused-vars "'A' is defined but never used."
 6:1 6:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 8:1 8:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
+9:10 9:11 no-undef "'A' is not defined."
 10:1 10:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 12:1 12:1 svelte/indent "Expected indentation of 2 spaces but found 0 spaces."
 12:5 12:12 no-empty-pattern "Unexpected empty object pattern."

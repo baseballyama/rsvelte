@@ -32,9 +32,9 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 55338568,
-	"alloc_bytes": 13642621297,
-	"peak_live_growth_bytes": 5284630,
+	"allocs": 55330973,
+	"alloc_bytes": 13643004485,
+	"peak_live_growth_bytes": 5284751,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
 			"calls": 14791,
@@ -44,7 +44,7 @@
 		"js.print": {
 			"calls": 248741,
 			"allocs": 1726489,
-			"alloc_bytes": 1089132361
+			"alloc_bytes": 1089132527
 		},
 		"no-unused-vars": {
 			"calls": 35563,
@@ -68,8 +68,8 @@
 		},
 		"svelte.compile.warnings": {
 			"calls": 75576,
-			"allocs": 709196,
-			"alloc_bytes": 78095363
+			"allocs": 709207,
+			"alloc_bytes": 78095913
 		},
 		"svelte.compile/client": {
 			"calls": 37788,
@@ -194,22 +194,22 @@
 		"svelte.lower.client": {
 			"calls": 148330,
 			"allocs": 21289160,
-			"alloc_bytes": 1745651724
+			"alloc_bytes": 1745651820
 		},
 		"svelte.lower.server": {
 			"calls": 114324,
 			"allocs": 9170597,
-			"alloc_bytes": 665892282
+			"alloc_bytes": 665892354
 		},
 		"svelte.output_identity": {
 			"calls": 35073,
-			"allocs": 77268,
-			"alloc_bytes": 3079202
+			"allocs": 77279,
+			"alloc_bytes": 3079752
 		},
 		"svelte.parse": {
 			"calls": 37788,
-			"allocs": 421513,
-			"alloc_bytes": 100867508
+			"allocs": 421511,
+			"alloc_bytes": 100865884
 		},
 		"svelte.parse.checked": {
 			"calls": 2326,
@@ -223,13 +223,13 @@
 		},
 		"svelte.parse/loose": {
 			"calls": 37788,
-			"allocs": 2667844,
-			"alloc_bytes": 2980979337
+			"allocs": 2668209,
+			"alloc_bytes": 2981079761
 		},
 		"svelte.parse/modern": {
 			"calls": 37788,
-			"allocs": 1713679,
-			"alloc_bytes": 2669352528
+			"allocs": 1714046,
+			"alloc_bytes": 2669454576
 		},
 		"svelte.render_plan": {
 			"calls": 34006,
@@ -458,17 +458,17 @@
 		},
 		"vuelte.translate": {
 			"calls": 52674,
-			"allocs": 4111999,
-			"alloc_bytes": 521204380
+			"allocs": 4112011,
+			"alloc_bytes": 521205028
 		},
 		"vuelte.vapor": {
 			"calls": 50234,
-			"allocs": 4005409,
-			"alloc_bytes": 865918670
+			"allocs": 3997050,
+			"alloc_bytes": 866098928
 		}
 	},
 	"instructions": {
-		"arm64-linux": 5936369144
+		"arm64-linux": 5937440444
 	},
 	"load_instructions": {
 		"arm64-linux": 201270467

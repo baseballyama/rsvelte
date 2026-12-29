@@ -163,11 +163,11 @@ export default $$v_defineVaporComponent({
 		const $$v_n6 = $$v_n5();
 		const $$v_n7 = $$v_n6.firstChild;
 		const $$v_n8 = $$v_computed(() => value.value.toUpperCase());
-		const $$v_n9 = $$v_createDynamicComponent(() => $$v_unref(Child), { $: [() => $$component_props({
+		const $$v_n9 = $$v_createDynamicComponent(() => $$v_unref(Child), () => $$component_props({
 			"A": value.value,
 			"camelCase": $$v_n8.value,
 			"onChange": (next) => received.value = next
-		})] });
+		}), null, 8);
 		const $$v_n11 = $$v_n10();
 		const $$v_n12 = $$v_n11.firstChild;
 		const $$v_n14 = $$v_n13();
