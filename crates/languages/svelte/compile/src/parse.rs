@@ -396,17 +396,34 @@ impl<'a> Printer<'a> {
         self.javascript(expression);
     }
 
-    /// A JavaScript part of the template, with the comments acorn reads around it: those
-    /// inside it and those only whitespace apart from it.
+    /// A JavaScript part of the template, with the comments acorn reads around it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
         self.javascript_read(node, None);
     }
 
     /// A part that one acorn read starting at `read` holds with others, as svelte reads the
-    /// identifiers of a `{@debug}` or a snippet's parameters; by itself, its read starts at
-    /// its first comment or token.
+    /// identifiers of a `{@debug}` or a snippet's parameters.
     fn javascript_read(&mut self, node: &(impl ESTree + oxc_span::GetSpan), read: Option<u32>) {
-        let span = node.span();
+        let comments = self.comments_around(node.span());
+        let origin = self.read_origin(node.span(), comments.clone(), read);
+        self.out.javascript(node, comments, origin);
+    }
+
+    /// Where the acorn read of a part starts: at `read`, or by itself at its first comment
+    /// or token.
+    fn read_origin(
+        &self,
+        span: oxc_span::Span,
+        comments: std::ops::Range<usize>,
+        read: Option<u32>,
+    ) -> Origin {
+        let first = self.comments[comments].first().map(|c| c.span.start_offset);
+        let at = read.unwrap_or_else(|| first.map_or(span.start, |c| c.min(span.start)));
+        self.out.origin(at, false)
+    }
+
+    /// The comments inside `span` and those only whitespace apart from it.
+    fn comments_around(&self, span: oxc_span::Span) -> std::ops::Range<usize> {
         let comments = self.comments;
         let blank = |text: &str| text.chars().all(char::is_whitespace);
         let mut start = comments.partition_point(|comment| comment.span.start_offset < span.start);
@@ -425,11 +442,7 @@ impl<'a> Printer<'a> {
             edge = comments[end].span.end_offset;
             end += 1;
         }
-        // svelte's acorn starts at the first comment or token of the part.
-        let first = comments[start..end].first().map(|c| c.span.start_offset);
-        let at = read.unwrap_or_else(|| first.map_or(span.start, |c| c.min(span.start)));
-        let origin = self.out.origin(at, false);
-        self.out.javascript(node, start..end, origin);
+        start..end
     }
 
     /// The HTML comment just before the `<script>` or `<style>` at `start`, with only
