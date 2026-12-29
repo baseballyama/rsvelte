@@ -184,7 +184,7 @@ fn a_name_of_another_scope_or_of_a_type_is_no_duplicate() {
         ),
         (
             "<script>function a() {}</script>{let a = 2}",
-            Some(("declaration_duplicate", (38, 39))),
+            Some(("declaration_duplicate", (37, 38))),
         ),
         ("<C><p slot=\"x\" let:a>{let a = 1}</p></C>", None),
         (
