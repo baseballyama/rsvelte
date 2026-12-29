@@ -260,14 +260,37 @@ impl Parser<'_> {
         Ok(true)
     }
 
-    /// At the `(` of a `url(`, steps past its `)`: Svelte and `PostCSS` read no comment in it.
+    /// At the `(` of a `url(`, steps past where Svelte's `read_value` ends it: the first
+    /// unescaped `)`, even one in quotes, then past any quote left open.
     fn url_argument(&mut self) -> bool {
-        let at = self.position;
-        if !self.b[at.saturating_sub(3)..at].eq_ignore_ascii_case(b"url") {
+        let mut name_end = self.position;
+        for comment in self.comments.iter().rev() {
+            if comment.end_offset as usize != name_end {
+                break;
+            }
+            name_end = comment.start_offset as usize;
+        }
+        if !self.b[name_end.saturating_sub(3)..name_end].eq_ignore_ascii_case(b"url") {
             return false;
         }
-        let close = self.b[at..self.end].iter().position(|&c| c == b')');
-        self.position = close.map_or(self.end, |i| at + i + 1);
+        let mut quote = None;
+        let mut closed = false;
+        let mut at = self.position + 1;
+        while at < self.end {
+            let c = self.b[at];
+            at += 1;
+            match c {
+                b'\\' => at += 1,
+                _ if Some(c) == quote => quote = None,
+                b')' => closed = true,
+                b'"' | b'\'' if quote.is_none() => quote = Some(c),
+                _ => {}
+            }
+            if closed && quote.is_none() {
+                break;
+            }
+        }
+        self.position = at.min(self.end);
         true
     }
 

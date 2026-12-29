@@ -66,6 +66,22 @@ fn a_url_argument_holds_no_comment() {
     assert_eq!(comments, [28]);
 }
 
+// Svelte ends a `url(` at its first unescaped `)`, quoted or not, and finds `url` without comments.
+#[test]
+fn a_url_argument_ends_where_svelte_ends_it() {
+    for (source, expected) in [
+        (r#"a { b: url(")") /* c */; }"#, vec![16]),
+        (r"a { b: url(a\)/*c*/b); }", vec![]),
+        ("a { b: url/*z*/(/*x*/a); }", vec![10]),
+        (r#"a { b: url( ")" /*c*/ ); }"#, vec![16]),
+        (r#"a { b: url("a" /*c*/); }"#, vec![]),
+    ] {
+        let sheet = whole(source).expect(source);
+        let comments: Vec<_> = sheet.comments.iter().map(|c| c.start_offset).collect();
+        assert_eq!(comments, expected, "{source}");
+    }
+}
+
 #[test]
 fn a_simple_selector_stays_small() {
     assert_eq!(size_of::<Simple>(), 48);
