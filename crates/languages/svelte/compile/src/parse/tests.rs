@@ -212,3 +212,11 @@ fn both_parsers_throw_what_acorn_throws_in_a_script() {
         }
     }
 }
+
+#[test]
+fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
+    for loose in [false, true] {
+        let error = parse("<script>let a = 1; let a = 2;</script>", loose).expect_err("refuses");
+        assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
+    }
+}
