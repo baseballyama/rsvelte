@@ -8,7 +8,13 @@ import path from 'node:path';
 
 interface Addon {
 	// The outputs, or the report of an error alone.
-	compile(source: string, filename: string, generate: string, dev: boolean): string[];
+	compile(
+		source: string,
+		filename: string,
+		rootDir: string | undefined,
+		generate: string,
+		dev: boolean,
+	): string[];
 }
 
 const directory = process.argv[2]!;
@@ -23,6 +29,6 @@ for (const name of fs.globSync('**/*.svelte', { cwd: directory })) {
 	const source = fs.readFileSync(file, 'utf8');
 	for (const generate of ['client', 'server'])
 		for (const dev of [false, true])
-			if (loaded.exports.compile(source, name, generate, dev).length > 1) compiled++;
+			if (loaded.exports.compile(source, name, undefined, generate, dev).length > 1) compiled++;
 }
 if (compiled === 0) throw new Error(`no component below ${directory} compiles`);
