@@ -1,5 +1,57 @@
 # @rsvelte/cli
 
+## 0.14.2
+
+### Patch Changes
+
+- bb455ca: In the AST that `parse` returns, an `abstract` class member and an `accessor` property now take svelte's shape. Each is a `MethodDefinition` or `PropertyDefinition` with `abstract: true` or `accessor: true`, not a node of its own type.
+- 32ebf76: In a `.svelte.ts` module, the compiler now compiles an abstract member with a body and a parameter property with a destructuring pattern, as Svelte does. In a component, it compiles a `declare` or `readonly` method with type parameters.
+- 95f9d00: The compiler now rejects a value given to an `accessor` field in an ambient class, such as `declare class C { accessor x = 1; }`, as Svelte does.
+- a5e8658: In a `.svelte.ts` module, the compiler no longer refuses an ambient class with a field value inside a namespace, such as `namespace N { declare class C { x = 1 } }`, as Svelte does.
+- 14388b6: A name that an ambient declaration declares, such as `declare class Chart`, no longer renames the component function or a generated name. The official compiler erases these declarations before it picks names.
+- 40a2363: Refuse an `import X = require()` below the top level of a `.svelte.ts` module, as svelte does, instead of dropping it.
+- 5414962: `compile` now reads `filename` and `rootDir` as svelte does. The component takes its name from the `filename` as written, so `index.svelte` right in `rootDir` takes the name of its folder. A report raised before svelte checks the names in the source names the file before `rootDir` shortens it. The `runes` and `css` functions are no longer asked for an error that svelte raises before it asks them. They are not asked either for an option that `<svelte:options>` sets.
+- 1dd49b2: `svelte.compile` and `svelte.compileModule` read a `declare function` as the body of an `if`, a loop or a label, as Svelte does.
+- 1ab6962: Refuse a parameter property in a default-exported class in `ts.compile`, as for any other class, instead of dropping the property.
+- 6065f53: `parse` and `compile` now accept a definite assignment assertion wherever svelte's parser does, such as `static y!: number` or `declare let a!: number`. An `accessor` property with one now parses. `compile` refuses it as `typescript_invalid_feature`, the error svelte gives for any `accessor` property.
+- 70f2065: `$derived(read())` now calls the function that `read` holds at that time. Before, it kept the function `read` held at first, so an import that its module reassigns gave an old value.
+- 0044d6a: Compile a const enum that merges with a namespace, and a `var` that shares a name with an enum or a namespace, as svelte does.
+- e5c886d: A template read through a namespace that holds no values, such as `{A.x}` with `namespace A { export declare const x: number }`, now compiles to static text. The official compiler erases such a namespace and treats the name as a global.
+- 88ade42: `compile` now reads a `filename` written with backslashes as svelte does. The scope class, the `<svelte:head>` hash and each diagnostic's `filename` come from the name with forward slashes, so a Windows path gives the same class as one with forward slashes. `rootDir` now strips a backslash path too.
+- c8bb27b: The compiler now prints a destructuring assignment target named as its key in shorthand, as Svelte does: `for ({ y: y = 1 } of a)` prints `for ({ y = 1 } of a)`.
+- fc1d748: `svelte.compile` refuses `get m<T>(a)` and `set m<T>()` as Svelte does, counting the parameters once type parameters are present, and compiles `readonly set m<T>(v)`.
+- f24f3f4: In the AST that `parse` returns, a class method with type parameters now holds them on its `MethodDefinition`, as svelte's parser does. The function of a generic method in a class or an object now starts at its parameters.
+- 54c48f1: Read `global {}` without `declare` as svelte does: a component erases one that holds only types, and a `.svelte.ts` module lowers one with values as a namespace named `global`.
+- 39a6a73: `svelte.lint` reports a parsing error for a decorator on a method without a body, such as an overload or an abstract method, as typescript-eslint does, and runs no rule.
+- fc1d748: `svelte.lint` reports typescript-eslint's parsing error for `declare` or `readonly` on a generic method, which Svelte's compiler accepts.
+- 4e4ede0: `svelte.lint` reports a parsing error for a property access right after type arguments, such as `a<number>.c`, as typescript-eslint does, and runs no rule.
+- b69adf4: `svelte.lint` reports TypeScript's error for type arguments followed by a property access at the `<`, also when a later error stops the parse.
+- b769152: `svelte.lint` words a legacy octal such as `00010` or `-010` as TypeScript does.
+- 158bdf6: `svelte.lint` reports TypeScript's parsing error for an optional chain in what `new` constructs, such as `new a?.b`, in TypeScript's words, naming the expression it constructs.
+- 1d518d2: `svelte.lint` fails the parse on a decorator of a parameter where typescript-eslint does not allow one.
+- b35fb2f: `rsvelte lint` reports the parsing error TypeScript reports for an escape that has too few hexadecimal digits. For an optional chain from `new`, it names the expression to call without the comment before its type arguments.
+- 1d518d2: `svelte.lint` fails the parse on a private name in an optional chain, or a misplaced parameter decorator, in a plain script with TypeScript syntax.
+- 9615379: `svelte.lint` reports TypeScript's scanner errors and a private name in an optional chain in source order, before the errors typescript-eslint finds when it checks the tree.
+- b769152: `svelte.lint` reports a legacy octal that comes before another parsing error, as typescript-eslint does, instead of the later error.
+- 030a33a: `svelte.lint` reports a parsing error for a string, template or `/*` comment that a script leaves open, as typescript-eslint does, and runs no rule.
+- eae97f1: Refuse a `.svelte.ts` namespace whose emit svelte refuses: an `await` in its body, or a namespace declared before a class or function of the same name.
+- aec4d9e: On Linux, `rsvelte` exits without waiting for the kernel to free its memory: a child that shares the memory frees it after the run has exited. Set `RSVELTE_NO_HANDOFF` to free it before exiting.
+- 15c5d58: In a module, the compiler now writes a line comment after a multi-line call or block at the end of that line, as Svelte does. A comment that closes a body follows an empty line.
+- 62f26f8: Stop reporting an error inside an ambient declaration in a namespace of a `.svelte.ts` module, since TypeScript's emit drops the declaration before svelte reads the module.
+- 4e3b17c: Read an array pattern a namespace exports by index, and its rest with `slice`, as TypeScript's emit does, so a `Set` or a generator gives each name the same value.
+- 95f04bd: `ts.compile` writes an import alias in a block inside a namespace as JavaScript, as TypeScript does, instead of keeping the TypeScript syntax.
+- e79aa70: Compile a class that a namespace exports as its default as TypeScript's emit does: as a class assigned to the namespace, named `default_1` when it has no name.
+- 0044d6a: Compile a `.svelte.ts` namespace that exports a variable twice, as TypeScript's emit assigns each to the namespace object and declares nothing twice.
+- f8e67be: Read a name that a namespace's exported declaration binds earlier from its binding, so a default after it gets its value as in TypeScript's emit.
+- f8e67be: `rsvelte compile` refuses a TypeScript namespace that exports a name and declares it again where TypeScript reads the other declaration, instead of reading the namespace's property.
+- 80c11eb: `svelte.compile`, `svelte.compileModule` and `ts.compile` print a nested `if` without an `else` as written, adding braces only where an `else` would otherwise attach to it.
+- 8f43b5b: Compile a namespace or an import alias below the top level of a `.svelte.ts` module as TypeScript's emit does, and read such a namespace in a component as svelte does.
+- fa381ee: `ts.compile` refuses a parameter property marked only `override`, as it refuses one marked `public` or `readonly`, instead of dropping the property.
+- ea8c96c: `rsvelte compile` calls a `$derived` and reads a `$store` in a `class:` or `style:` shorthand in its server output, as Svelte does, instead of passing the function or an unbound name.
+- a6a300e: A component and a `.svelte.ts` module compile a TypeScript declaration that is the body of an `if`, a loop or a label, such as `if (a) type T = 1;`, as Svelte does.
+- 2b72706: Compile a `static` that ends its line before a generic method's `declare` or `readonly` in a component as a modifier, as TypeScript reads it, rather than refusing it.
+- 10c66a7: `ts.compile` stops at a legacy octal number or escape, such as `010`, `08` or `"\01"`, with the error TypeScript's scanner reports.
+
 ## 0.14.1
 
 ### Patch Changes

@@ -30,6 +30,7 @@ pub(super) use runes::{Awaits, check_runes, check_runes_with, rejects_binding, s
 use super::snippets::hoistable;
 use super::{custom_element, stores, unsupported_syntax};
 use crate::input::{CompileInput, Target};
+use crate::rejection::{Reached, Rejection};
 
 /// An error upstream raises as it parses, before any other.
 pub(crate) const fn raised_in_parse() -> Raised {
@@ -97,7 +98,7 @@ impl Validation {
 pub(crate) fn validate(
     input: &CompileInput<'_>,
     res: &Resolution,
-) -> Result<Validation, Diagnostic> {
+) -> Result<Validation, Rejection> {
     validate_unit(input, res, Unit::Component, Erasure::Svelte)
 }
 
@@ -106,7 +107,7 @@ pub(crate) fn validate_erased(
     input: &CompileInput<'_>,
     res: &Resolution,
     erasure: Erasure,
-) -> Result<Validation, Diagnostic> {
+) -> Result<Validation, Rejection> {
     validate_unit(input, res, Unit::Component, erasure)
 }
 
@@ -194,25 +195,25 @@ pub(crate) fn validate_unit(
     res: &Resolution,
     unit: Unit,
     erasure: Erasure,
-) -> Result<Validation, Diagnostic> {
+) -> Result<Validation, Rejection> {
     // Acorn rejects at parse time what oxc's semantic checker finds after the parser.
     if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(res) {
-        return Err(error);
+        return Err(Rejection::parsing(error));
     }
     if res.awaits() {
-        check_awaits(input)?;
+        check_awaits(input).map_err(Rejection::parsing)?;
     }
     if unit == Unit::Module {
-        check_module_exports(input, res)?;
+        check_module_exports(input, res).map_err(Rejection::parsing)?;
     }
     let special_elements::SvelteOptions {
         custom_element,
         stylesheet_injected,
-    } = special_elements::parse_time_checks(input)?;
+    } = special_elements::parse_time_checks(input).map_err(Rejection::parsing)?;
     let typescript = unit == Unit::Component && has_typescript_feature(input, res);
     // Upstream erases the types right after it parses, before it analyzes.
     if typescript {
-        check_typescript(input, res, erasure)?;
+        check_typescript(input, res, erasure).map_err(Rejection::parsing)?;
     }
     let names = stores::StoreSubscriptions::new(input, res);
     let mut errors = snippet_errors::errors(input, res);
@@ -232,7 +233,7 @@ pub(crate) fn validate_unit(
     .and_then(|()| unsupported_syntax::refuse(input, res));
     if let Err(refusal) = refused {
         let script = script_error(input, res, unit, custom_element.is_some());
-        return Err(script.map_or(refusal, |(_, error)| error));
+        return Err(script.map_or(refusal, |(_, error)| error).into());
     }
     Ok(Validation {
         custom_element,
@@ -305,7 +306,7 @@ pub struct CompileErrors {
 ///
 /// # Errors
 ///
-/// The first such error.
+/// The first such error, with how far upstream has got when it raises it.
 pub(super) fn check_analysis(
     input: &CompileInput<'_>,
     res: &Resolution,
@@ -313,7 +314,7 @@ pub(super) fn check_analysis(
     unit: Unit,
     mut errors: Vec<(Raised, Diagnostic)>,
     custom_element: bool,
-) -> Result<(), Diagnostic> {
+) -> Result<(), Rejection> {
     let component = input.component;
     errors.extend(declarations::duplicates(input, res));
     errors.extend(dollar_name_errors(
@@ -365,11 +366,11 @@ pub(super) fn check_analysis(
     errors.sort_by_key(|&(raised, _)| raised);
     let mut errors = errors.into_iter().peekable();
     if let Some((_, error)) = errors.next_if(|(raised, _)| raised.phase == Phase::Scopes) {
-        return Err(error);
+        return Err(Rejection::parsing(error));
     }
-    names.check(input, res, unit)?;
+    (names.check(input, res, unit)).map_err(|error| Rejection::at(Reached::Names, error))?;
     check_legacy_props(input, res)?;
-    errors.next().map_or(Ok(()), |(_, error)| Err(error))
+    errors.next().map_or(Ok(()), |(_, error)| Err(error.into()))
 }
 
 /// The first error upstream's walk over the template raises, which it raises in either mode,

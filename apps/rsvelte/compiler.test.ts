@@ -89,19 +89,66 @@ test('a function for runes gets the filename, as the official compiler asks it',
 	}
 });
 
-test('a filename below rootDir, the working directory by default, is read relative to it, with forward slashes', () => {
-	for (const options of [
-		{ filename: `${process.cwd()}/src/App.svelte` },
-		{ filename: '/project/src/App.svelte', rootDir: '/project' },
+test('the filename and rootDir name the component, its classes and its reports as svelte does', () => {
+	const cwd = process.cwd();
+	const names = [
+		{ filename: `${cwd}/foo/index.svelte` },
+		{ filename: `${cwd}/index.svelte` },
+		{ filename: '/root/foo/index.svelte', rootDir: '/root/foo' },
+		{ filename: '/root/foo/index.svelte', rootDir: '/root' },
+		{ filename: '/root/foo/index.svelte', rootDir: '/rootx' },
 		{ filename: '/elsewhere/App.svelte', rootDir: '/project' },
 		{ filename: 'src\\lib\\A.svelte' },
 		{ filename: 'C:\\a\\b/c\\index.svelte', rootDir: '/project' },
-		{ filename: 'C:\\project\\src\\App.svelte', rootDir: 'C:\\project' },
+		{ filename: 'C:\\root\\foo\\index.svelte', rootDir: 'C:\\root\\foo' },
+		{ filename: 'C:/root/foo/App.svelte', rootDir: 'C:\\root' },
+	];
+	for (const name of names) {
+		for (const dev of [false, true]) {
+			const options = { ...name, dev };
+			const label = JSON.stringify(options);
+			const ours = rsvelte.compile(COMPONENT, options);
+			const theirs = official.compile(COMPONENT, options);
+			assert.equal(ast(ours.js.code), ast(theirs.js.code), label);
+			assert.equal(ours.css?.code, theirs.css?.code, label);
+			assert.deepEqual(ours.warnings.map(fields), theirs.warnings.map(fields), label);
+			// An error svelte raises as it parses, as it reads the scopes, and after.
+			for (const source of [
+				'<div></p>',
+				'<script>let $a = 1;</script>',
+				'<script>$state(1);</script>',
+			]) {
+				const named = (compiler: typeof official) => {
+					const { code, filename } = thrown(() => compiler.compile(source, options));
+					return { code, filename };
+				};
+				assert.deepEqual(named(rsvelte), named(official), `${label} ${source}`);
+			}
+		}
+	}
+});
+
+test('the runes and css functions are asked as far as svelte gets', () => {
+	for (const source of [
+		COMPONENT,
+		'<p>{</p>',
+		'<script>console.log($$b);</script>',
+		'<svelte:options css="injected" runes /><p>a</p><style>p { color: red }</style>',
+		'<script lang="ts">enum E { A }</script>',
 	]) {
-		const ours = rsvelte.compile(COMPONENT, options);
-		const theirs = official.compile(COMPONENT, options);
-		assert.equal(ours.css?.code, theirs.css?.code);
-		assert.deepEqual(ours.warnings.map(fields), theirs.warnings.map(fields));
+		const asked = (compiler: typeof official) => {
+			const calls: string[] = [];
+			const options = {
+				filename: 'App.svelte',
+				runes: () => (calls.push('runes'), true),
+				css: () => (calls.push('css'), 'external' as const),
+			};
+			try {
+				compiler.compile(source, options);
+			} catch {}
+			return calls;
+		};
+		assert.deepEqual(asked(rsvelte), asked(official), source);
 	}
 });
 

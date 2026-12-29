@@ -59,6 +59,9 @@ pub struct CompileWarnings {
     pub runes: bool,
     /// Whether [`Options::server`] changes the warnings.
     pub by_target: bool,
+    /// How many of `warnings`, from the first, the compiler emits before its analysis: it names
+    /// their file as the caller gave it, before it drops `rootDir`.
+    pub before_analysis: usize,
 }
 
 impl CompileWarnings {
@@ -160,6 +163,14 @@ impl CompileWarnings {
             .zip(&self.ignored)
             .filter(|(_, ignored)| !**ignored)
             .map(|(warning, _)| warning)
+    }
+
+    /// How many of [`Self::compiled`], from the first, come before the analysis.
+    #[must_use]
+    pub fn compiled_before_analysis(&self) -> usize {
+        (self.ignored.iter().take(self.before_analysis))
+            .filter(|ignored| !**ignored)
+            .count()
     }
 }
 
@@ -317,7 +328,7 @@ pub fn warnings(
     for (ignored, silenced) in out.ignored.iter_mut().zip(silenced) {
         *ignored |= silenced;
     }
-    out.warnings = found.into_iter().map(|(_, warning)| warning).collect();
+    (out.before_analysis, out.warnings) = found::emitted(found);
     out
 }
 
