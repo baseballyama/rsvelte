@@ -80,6 +80,16 @@ fn the_loose_parser_keeps_the_comments_oxc_read_before_it_stopped() {
         let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
         assert_eq!(comments, [(31, 40)], "{source:?}");
     }
+    // Without TypeScript, oxc stops at the `<`.
+    for (source, comment) in [
+        ("{f(/* c */ <T>(a) => a)}", (3, 10)),
+        ("{f(async /* c */ <T>(a) => a)}", (9, 16)),
+    ] {
+        let component = parse_loose(source).expect("the loose parser reads it");
+        let comments = component.javascript.comments().iter();
+        let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
+        assert_eq!(comments, [comment], "{source:?}");
+    }
 }
 
 #[test]
