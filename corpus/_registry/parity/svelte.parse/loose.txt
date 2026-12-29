@@ -1,4 +1,4 @@
-# svelte.parse/loose: 35637 match
+# svelte.parse/loose: 35641 match
 svelte/appwrite-console/src/lib/components/columnSelector.svelte	mismatch
 svelte/appwrite-console/src/lib/components/multiSelectTable.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/sheetOptions.svelte	mismatch
@@ -80,7 +80,6 @@ svelte/layerchart/docs/src/examples/components/ColorRamp/schemes.svelte	mismatch
 svelte/layerchart/docs/src/routes/+page.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/Chart/Chart.base.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/ChartChildren/ChartChildren.base.svelte	mismatch
-svelte/layerchart/packages/layerchart/src/lib/components/Legend.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/force/ForceSimulation.svelte	mismatch
 svelte/layerchart/packages/layerchart/src/lib/components/tooltip/Tooltip.svelte	mismatch
 svelte/networking-toolbox/src/lib/components/tools/PTRSweepPlanner.svelte	mismatch
@@ -626,8 +625,6 @@ svelte/rsvelte/pattern/javascript-name-escape-of-a-space.svelte	js-equivalent
 svelte/rsvelte/pattern/script-top-level-return-ts.svelte	js-equivalent
 svelte/rsvelte/pattern/script-top-level-return.svelte	js-equivalent
 svelte/shadcn-svelte-extras/src/lib/components/installation.svelte	mismatch
-svelte/svelte-bits/src/lib/components/library/Components/BubbleMenu/BubbleMenu.svelte	mismatch
-svelte/svelte-bits/src/lib/components/library/Components/CardNav/CardNav.svelte	mismatch
 svelte/svelte-bits/src/lib/components/library/Components/MagicBento/MagicBento.svelte	mismatch
 svelte/svelte-canvas/src/routes/_components/NavMenu.svelte	mismatch
 svelte/svelte-lexical/packages/svelte-lexical/src/lib/core/plugins/AutoLink/AutoLinkPluginCore.svelte	mismatch
@@ -660,7 +657,6 @@ svelte/svelte-material-ui/packages/tab/src/Tab.svelte	mismatch
 svelte/svelte-material-ui/packages/textfield/src/Textfield.svelte	mismatch
 svelte/svelte-material-ui/packages/tooltip/src/Tooltip.svelte	mismatch
 svelte/svelte-sites/sites/hn.svelte.dev/src/lib/SubsetHTML.svelte	mismatch
-svelte/svelte-sonner/src/lib/Toaster.svelte	mismatch
 svelte/svelte-virtuallists/src/lib/VirtualListNew.svelte	mismatch
 svelte/svelte/packages/svelte/tests/compiler-errors/samples/malformed-snippet-2/main.svelte	js-equivalent
 svelte/svelte/packages/svelte/tests/css/samples/comment-with-apostrophe/input.svelte	mismatch
