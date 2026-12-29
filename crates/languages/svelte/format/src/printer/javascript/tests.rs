@@ -54,7 +54,12 @@ fn a_line_comment_in_a_block_header_ends_its_line_inside_the_header() {
 
 // Expected outputs from Prettier 3.9.10 with prettier-plugin-svelte 4.1.1, whose typescript
 // parser lets each error pass.
-const RECOVERED: [(u32, &str, &str); 22] = [
+const RECOVERED: [(u32, &str, &str); 23] = [
+    (
+        1013,
+        "function f(...a,) {}",
+        "<script lang=\"ts\">\n  function f(...a) {}\n</script>\n",
+    ),
     (
         1015,
         "function f(a?: number = 1) {}",

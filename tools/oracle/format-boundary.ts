@@ -120,6 +120,12 @@ const SHAPES: Record<string, string> = {
 	'non-null': 'let n = a!;',
 	'satisfies': 'let s = a satisfies B;',
 	'generic-arrow': 'let g = <T,>(t: T) => t;',
+	'unparsed': 'let = ;',
+	'rest-trailing-comma': 'function f(...a,) {}\nlet [...b,] = c;\nlet { ...d, } = c;',
+	'rest-initializer': 'function f(...a = 1) {}',
+	'rest-not-last-parameter': 'function f(...a, b) {}',
+	'rest-not-last-pattern': 'let [...a, b] = c;',
+	'spread-import': 'import(...a);',
 };
 
 /** The test262 tests whose expected result is a syntax error, by their path under `test/language`. */

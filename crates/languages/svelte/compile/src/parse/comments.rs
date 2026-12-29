@@ -2,14 +2,14 @@
 //!
 //! svelte walks each tree acorn reads before it leaves the tree, giving a node the comments
 //! before it and, on the way back, the comment after it. [`attach`] walks the [`Shape`] of the
-//! tree as written the way svelte walks acorn's.
+//! tree as written the way svelte walks acorn's, with the wrappers svelte takes out after.
 
 use std::collections::VecDeque;
 use std::ops::Range;
 
 use rsvelte_kernel::source::positions::Span;
 
-use super::shape::{Shape, Shaped, listed};
+use super::shape::{PARENTHESES, Shape, Shaped, listed};
 
 /// A comment as svelte keeps it.
 pub(super) struct Comment {
@@ -117,20 +117,24 @@ pub(super) fn attach(
     let end = candidates.end;
     let count = shape.nodes.len();
     let mut children = vec![Vec::new(); count];
-    for (index, node) in shape.nodes.iter().enumerate() {
-        if let Some(parent) = node.parent {
-            children[parent as usize].push(index as u32);
+    let written = shape.written();
+    let mut root = 0;
+    for mut index in 0..written as u32 {
+        // A wrapper takes the place of what it wraps among the parent's children.
+        while let Some(parent) = shape.nodes[index as usize].parent {
+            children[parent as usize].push(index);
+            if (parent as usize) < written {
+                break;
+            }
+            index = parent;
         }
-    }
-    // A method's type parameters come before its function, which oxc wrote them in.
-    for (node, children) in shape.nodes.iter().zip(&mut children) {
-        if node.kind.ends_with("MethodDefinition") {
-            children.sort_by_key(|&child| shape.nodes[child as usize].start);
+        if shape.nodes[index as usize].parent.is_none() {
+            root = index;
         }
     }
     let mut walk = Walk {
         nodes: &shape.nodes,
-        children: &children,
+        children,
         comments,
         source,
         enclosing_end,
@@ -142,23 +146,74 @@ pub(super) fn attach(
         },
     };
     if count > 0 {
-        walk.visit(0);
-        let root = &shape.nodes[0];
+        walk.visit(root);
+        let node = &shape.nodes[root as usize];
         if enclosing_end.is_none()
             && let Some(&first) = walk.queue.front()
-            && (comments[first].span.start_offset >= root.end || root.kind == "Program")
+            && (comments[first].span.start_offset >= node.end || node.kind == "Program")
         {
             let rest: Vec<_> = walk.queue.drain(..).collect();
-            walk.attached.trailing[0].extend(rest);
+            walk.attached.trailing[root as usize].extend(rest);
         }
     }
-    walk.attached.rest = walk.queue.front().copied().unwrap_or(end);
-    walk.attached
+    let Walk {
+        mut attached,
+        children,
+        queue,
+        ..
+    } = walk;
+    attached.rest = queue.front().copied().unwrap_or(end);
+    // The wrappers of a node are in order from the innermost out.
+    for wrapper in (written..count).rev() {
+        let (Some(leading), Some(trailing)) = (attached.leading.pop(), attached.trailing.pop())
+        else {
+            break;
+        };
+        if shape.nodes[wrapper].kind == PARENTHESES {
+            let inner = children[wrapper][0] as usize;
+            attached.leading[inner].splice(0..0, leading);
+            attached.trailing[inner].extend(trailing);
+        }
+    }
+    attached
+}
+
+/// Whether [`walk_order`] moves a field of a node of `kind`.
+fn is_reordered(kind: &str) -> bool {
+    matches!(
+        kind,
+        "ArrowFunctionExpression"
+            | "FunctionExpression"
+            | "TemplateLiteral"
+            | "SwitchCase"
+            | "LabeledStatement"
+            | "CallExpression"
+            | "TaggedTemplateExpression"
+            | "MethodDefinition"
+            | "PropertyDefinition"
+    )
+}
+
+/// When svelte walks the field `key` of a node of `kind`: acorn's parser sets some fields in
+/// another order than oxc writes them. `generic` is whether the function starts before its type
+/// parameters, which acorn then sets first.
+fn walk_order(kind: &str, key: &str, generic: bool) -> u8 {
+    match (kind, key) {
+        ("ArrowFunctionExpression", "returnType") if !generic => 0,
+        ("ArrowFunctionExpression" | "FunctionExpression", "typeParameters") if !generic => 2,
+        ("TemplateLiteral", "quasis")
+        | ("SwitchCase", "test")
+        | ("LabeledStatement", "label")
+        | ("CallExpression" | "TaggedTemplateExpression", "typeArguments")
+        | ("MethodDefinition", "value") => 2,
+        ("MethodDefinition" | "PropertyDefinition", "decorators") => 3,
+        _ => 1,
+    }
 }
 
 struct Walk<'a> {
     nodes: &'a [Shaped],
-    children: &'a [Vec<u32>],
+    children: Vec<Vec<u32>>,
     comments: &'a [Comment],
     source: &'a str,
     enclosing_end: Option<u32>,
@@ -179,9 +234,21 @@ impl Walk<'_> {
             self.queue.pop_front();
             self.attached.leading[index as usize].push(comment);
         }
-        for &child in &self.children[index as usize] {
+        // The rest of the walk only attaches comments.
+        if self.queue.is_empty() {
+            return;
+        }
+        let mut children = std::mem::take(&mut self.children[index as usize]);
+        if children.len() > 1 && is_reordered(node.kind) {
+            let child = |&child: &u32| &self.nodes[child as usize];
+            let generic = (children.iter().map(child))
+                .any(|child| child.key == "typeParameters" && child.start > node.start);
+            children.sort_by_key(|index| walk_order(node.kind, child(index).key, generic));
+        }
+        for &child in &children {
             self.visit(child);
         }
+        self.children[index as usize] = children;
         let Some(&next) = self.queue.front() else {
             return;
         };

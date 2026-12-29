@@ -3,7 +3,7 @@
 
 use std::process::{Command, Output};
 
-use crate::Scratch;
+use crate::{Scratch, VITE_PLUS, rsvelte};
 
 struct Project(Scratch);
 
@@ -159,6 +159,72 @@ fn format_reads_a_typescript_configuration_with_node() {
     let read = |name: &str| std::fs::read_to_string(project.0.join(name)).expect("file");
     assert_eq!(read("a.ts"), "y('z')\n");
     assert_eq!(read("App.svelte"), "<script>\n  let a = '1'\n</script>\n");
+}
+
+#[test]
+fn format_reads_vite_config_only_where_vite_plus_runs_it() {
+    let [manifest, loader] = VITE_PLUS;
+    let project = |configuration: &str| {
+        Project::new(&[
+            manifest,
+            loader,
+            ("vite.config.ts", configuration),
+            (".oxfmtrc.json", r#"{ "tabWidth": 4 }"#),
+            ("a.ts", "if (y) {\ny(\"z\");\n}\n"),
+            ("App.svelte", "<script>\nlet   a = \"1\";\n</script>\n"),
+        ])
+    };
+    let read = |project: &Project| {
+        ["a.ts", "App.svelte"]
+            .map(|name| std::fs::read_to_string(project.0.join(name)).expect("file"))
+    };
+    let under_vite_plus = |project: &Project| {
+        rsvelte(&project.0)
+            .arg("format")
+            .env("VP_VERSION", "1.0.0")
+            .output()
+            .expect("run CLI")
+    };
+    let formatted =
+        project("export default { lint: {}, fmt: { semi: false, singleQuote: true } };\n");
+    let output = under_vite_plus(&formatted);
+    assert_eq!(output.status.code(), Some(0), "{}", text(&output.stderr));
+    assert_eq!(
+        read(&formatted),
+        [
+            "if (y) {\n  y('z')\n}\n",
+            "<script>\n  let a = '1'\n</script>\n"
+        ]
+    );
+    // A file without `fmt` configures nothing, and the `.oxfmtrc.json` beside it is not read.
+    let without = project("export default { lint: {} };\n");
+    let output = under_vite_plus(&without);
+    assert_eq!(output.status.code(), Some(0), "{}", text(&output.stderr));
+    assert_eq!(
+        read(&without),
+        [
+            "if (y) {\n  y(\"z\");\n}\n",
+            "<script>\n  let a = \"1\";\n</script>\n"
+        ]
+    );
+    let malformed = project("export default { fmt: [] };\n");
+    let output = under_vite_plus(&malformed);
+    let printed = format!("{}{}", text(&output.stdout), text(&output.stderr));
+    assert_eq!(output.status.code(), Some(1), "{printed}");
+    assert!(
+        printed.contains("The `fmt` field in the default export must be an object."),
+        "{printed}"
+    );
+    let alone = project("export default { fmt: { semi: false } };\n");
+    let output = alone.rsvelte(&["format"]);
+    assert_eq!(output.status.code(), Some(0), "{}", text(&output.stderr));
+    assert_eq!(
+        read(&alone),
+        [
+            "if (y) {\n    y(\"z\");\n}\n",
+            "<script>\n    let a = \"1\";\n</script>\n"
+        ]
+    );
 }
 
 #[test]

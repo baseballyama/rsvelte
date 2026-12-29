@@ -408,3 +408,108 @@ fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_location_before_it
     assert_eq!(place(pattern), (42, 48, Some(45)));
     assert_eq!(place(&pattern["typeAnnotation"]), (45, 48, None));
 }
+
+/// Each comment of `source`'s tree with the side and the node it is attached to.
+fn attachments(source: &str) -> String {
+    fn walk(node: &serde_json::Value, found: &mut Vec<String>) {
+        match node {
+            serde_json::Value::Array(nodes) => nodes.iter().for_each(|node| walk(node, found)),
+            serde_json::Value::Object(fields) => {
+                for side in ["leading", "trailing"] {
+                    let comments = node[format!("{side}Comments")].as_array();
+                    for comment in comments.into_iter().flatten() {
+                        let value = comment["value"].as_str().unwrap_or_default().trim();
+                        let kind = node["type"].as_str().unwrap_or_default();
+                        found.push(format!("{value} {side} {kind}@{}", node["start"]));
+                    }
+                }
+                fields.values().for_each(|node| walk(node, found));
+            }
+            _ => {}
+        }
+    }
+    let tree = serde_json::from_str(&syntax_tree(source)).expect("a tree");
+    let mut found = Vec::new();
+    walk(&tree, &mut found);
+    found.sort();
+    found.join(", ")
+}
+
+/// From svelte 5.63.0's `parse`.
+#[test]
+fn a_node_svelte_takes_out_after_the_walk_still_takes_its_comments() {
+    let typed = "<script lang=\"ts\"></script>";
+    for (source, attached) in [
+        // An assertion or a sequence is dropped with them.
+        (
+            "{#each a || b /* c */ as e}x{/each}",
+            "c trailing Identifier@39",
+        ),
+        ("{#each a || /* c */ b as e}x{/each}", ""),
+        ("{#each /* c */ a as e}x{/each}", ""),
+        ("{#each /* c */ a, i}x{/each}", ""),
+    ] {
+        assert_eq!(
+            attachments(&format!("{typed}{source}")),
+            attached,
+            "{source}"
+        );
+    }
+    for (source, attached) in [
+        // Parentheses give them to their expression.
+        ("{/* c */ (a)}", "c leading Identifier@10"),
+        ("{(a) /* c */}", "c trailing Identifier@2"),
+        ("{((a) /* c */)}", "c trailing Identifier@3"),
+        ("{( /* c */ (a) )}", "c leading Identifier@12"),
+        ("{( a /* c */ /* d */ )}", "c trailing Identifier@3"),
+        (
+            "{/* c */ (a, /* d */ b)}",
+            "c leading SequenceExpression@10, d trailing Identifier@10",
+        ),
+        (
+            "{f(/* c */ (a) /* d */)}",
+            "c leading Identifier@12, d trailing Identifier@12",
+        ),
+        (
+            "{#each a as e (/* c */ (k))}x{/each}",
+            "c leading Identifier@24",
+        ),
+        ("{@debug /* c */ (a)}", "c leading Identifier@17"),
+        ("{() => { if (/* c */ (a)) b; }}", "c leading Identifier@22"),
+        ("<p q={/* c */ (a?.b)}></p>", "c leading ChainExpression@15"),
+        ("{#each /* c */ a, i}x{/each}", ""),
+    ] {
+        assert_eq!(attachments(source), attached, "{source}");
+    }
+}
+
+/// From svelte 5.63.0's `parse`.
+#[test]
+fn comments_follow_the_order_acorn_sets_the_fields_in() {
+    for (source, attached) in [
+        ("{`${/* c */ a}`}", "c leading Identifier@12"),
+        ("{`x${a /* c */}y`}", "c trailing Identifier@5"),
+        (
+            "<script>switch (a) { case /* c */ 1: b; }</script>",
+            "c leading ExpressionStatement@37",
+        ),
+        (
+            "<script>$ /* c */ : a = b;</script>",
+            "c leading ExpressionStatement@20",
+        ),
+        (
+            r#"<script lang="ts">f /* c */ /* d */ <T>(a);</script>"#,
+            "c trailing Identifier@18, d leading Identifier@40",
+        ),
+        (
+            r#"<script lang="ts">x = < /* c */ T>(a): U => a;</script>"#,
+            "c leading TSTypeAnnotation@37",
+        ),
+        (
+            r#"<script lang="ts">x = async < /* c */ T>(a): U => a;</script>"#,
+            "c leading TSTypeParameter@38",
+        ),
+    ] {
+        assert_eq!(attachments(source), attached, "{source}");
+    }
+}
