@@ -4,6 +4,7 @@
 
 use super::Writer;
 use crate::parse::comments::Attached;
+use crate::parse::shape::TYPE_PARENTHESES;
 use crate::parse::transfer::Mark;
 
 /// Where a node of the part is written.
@@ -76,6 +77,9 @@ impl Writer<'_> {
         for placed in self.placed_since(first) {
             placed.at = GONE;
         }
+        if let Some(shape) = &mut self.shape {
+            shape.leave_out(first);
+        }
         self.out.keep_field(mark, key);
     }
 
@@ -122,6 +126,17 @@ impl Writer<'_> {
         self.out.wrap_since(mark);
     }
 
+    fn attached_comments(&mut self, key: &'static str, list: &[usize]) {
+        if list.is_empty() {
+            return;
+        }
+        self.key(key).array();
+        for &comment in list {
+            self.attached_comment(comment);
+        }
+        self.end();
+    }
+
     /// Gives the nodes of the part written from the token `start` on the comments `attached`
     /// to them, the `parentheses` around them, and the first, a program, the HTML comments
     /// `program_comments`.
@@ -154,14 +169,7 @@ impl Writer<'_> {
             let from = self.out.len();
             self.out.reopen(placed.shape);
             for (key, list) in lists {
-                if list.is_empty() {
-                    continue;
-                }
-                self.key(key).array();
-                for &comment in list {
-                    self.attached_comment(comment);
-                }
-                self.end();
+                self.attached_comments(key, list);
             }
             if !comments.is_empty() {
                 self.program_comments(comments);
@@ -170,7 +178,10 @@ impl Writer<'_> {
             self.out.reshape(placed.at, shape);
             insertions.push((placed.close, placed.closed * 2, self.out.cut(from)));
         }
+        let mut wrapper = attached.map_or(0, |attached| attached.types);
         for (index, pairs) in parentheses {
+            let first = wrapper;
+            wrapper += pairs.len();
             let placed = self.placed[*index as usize];
             if placed.at == GONE {
                 continue;
@@ -178,12 +189,16 @@ impl Writer<'_> {
             // Each pair becomes a node around it, whose type and position the tokens before
             // and after the node's are.
             let (mut before, mut after) = (Vec::new(), Vec::new());
-            for &[pair_start, pair_end] in pairs {
+            for (wrapper, &[pair_start, pair_end]) in (first..).zip(pairs) {
                 let from = self.out.len();
                 self.out.reopen(0);
-                self.key("type").kind("TSParenthesizedType");
+                self.key("type").kind(TYPE_PARENTHESES);
                 self.key("typeAnnotation");
                 self.position(pair_start, pair_end, true);
+                if let Some(attached) = attached {
+                    self.attached_comments("leadingComments", &attached.leading[wrapper]);
+                    self.attached_comments("trailingComments", &attached.trailing[wrapper]);
+                }
                 let shape = self.out.close_reopened();
                 let written = self.out.cut(from);
                 before.splice(0..0, [self.out.object_of(shape), written[0]]);
