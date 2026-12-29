@@ -236,3 +236,20 @@ fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
         assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
     }
 }
+
+#[test]
+fn debug_identifiers_share_their_sequence_s_comments() {
+    let json = syntax_tree("{@debug /* c */ a,b}");
+    assert!(!json.contains("leadingComments"));
+    let json = syntax_tree("{@debug a, b /* c */}");
+    assert!(!json.contains("trailingComments"));
+    let json = syntax_tree("{@debug a /* c */}");
+    assert!(json.contains(r#""column":9}},"trailingComments":[{"type":"Block","value":" c ""#));
+}
+
+#[test]
+fn a_comment_after_a_snippet_parameter_and_its_comma_trails_it() {
+    let json = syntax_tree("{#snippet s(a, // c\n b)}{a}{/snippet}");
+    assert!(json.contains(r#""column":13}},"trailingComments":[{"type":"Line","value":" c""#));
+    assert!(!json.contains("leadingComments"));
+}

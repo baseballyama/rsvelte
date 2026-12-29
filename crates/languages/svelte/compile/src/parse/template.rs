@@ -104,12 +104,15 @@ impl Printer<'_> {
             p.identifier(name, None);
             p.out.key("parameters").array();
             let parameters = p.component.javascript.get_parameters(parameters);
-            for parameter in &parameters.items {
-                p.javascript(parameter);
-            }
-            if let Some(rest) = &parameters.rest {
-                p.javascript(&**rest);
-            }
+            // svelte reads the parameters as one function's, from its `(` to its `)`.
+            p.enclosed(parameters.span, |p| {
+                for parameter in &parameters.items {
+                    p.javascript(parameter);
+                }
+                if let Some(rest) = &parameters.rest {
+                    p.javascript(&**rest);
+                }
+            });
             p.out.end();
             if let Some(type_parameters) = type_parameters {
                 // svelte keeps the text between the angle brackets.
@@ -222,8 +225,23 @@ impl Printer<'_> {
             &TemplateNode::Debug { identifiers, span } => {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
-                    for &identifier in p.component.debug_identifiers(identifiers) {
-                        p.expression(identifier);
+                    let identifiers = p.component.debug_identifiers(identifiers);
+                    let write = |p: &mut Self| {
+                        for &identifier in identifiers {
+                            p.expression(identifier);
+                        }
+                    };
+                    // svelte reads two or more as one sequence, then keeps its expressions.
+                    match (identifiers.first(), identifiers.last()) {
+                        (Some(&first), Some(&last)) if identifiers.len() > 1 => {
+                            let span = |identifier| {
+                                let expression = p.component.javascript.get_expression(identifier);
+                                expression.span()
+                            };
+                            let sequence = oxc_span::Span::new(span(first).start, span(last).end);
+                            p.enclosed(sequence, write);
+                        }
+                        _ => write(p),
                     }
                     p.out.end();
                 });

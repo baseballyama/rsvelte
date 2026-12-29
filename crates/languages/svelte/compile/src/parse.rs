@@ -321,10 +321,30 @@ impl<'a> Printer<'a> {
         self.javascript(expression);
     }
 
-    /// A JavaScript part of the template, with the comments acorn reads around it: those
-    /// inside it and those only whitespace apart from it.
+    /// A JavaScript part of the template, with the comments acorn reads around it.
     fn javascript(&mut self, node: &(impl ESTree + oxc_span::GetSpan)) {
-        let span = node.span();
+        let candidates = self.comments_around(node.span());
+        self.out.javascript(node, candidates);
+    }
+
+    /// Parts that `write` writes as children of a node at `span` that acorn reads and svelte
+    /// drops, which takes the comments before its start.
+    fn enclosed(&mut self, span: oxc_span::Span, write: impl FnOnce(&mut Self)) {
+        let candidates = self.comments_around(span);
+        let first = candidates.start
+            + self.comments[candidates.clone()]
+                .partition_point(|comment| comment.span.start_offset < span.start);
+        let outer = self.out.enclose(Some(estree::Enclosing {
+            candidates: (first, candidates.end),
+            end: span.end,
+        }));
+        write(self);
+        self.out.enclose(outer);
+    }
+
+    /// The comments acorn reads around a part at `span`: those inside it and those only
+    /// whitespace apart from it.
+    fn comments_around(&self, span: oxc_span::Span) -> std::ops::Range<usize> {
         let comments = self.comments;
         let blank = |text: &str| text.chars().all(char::is_whitespace);
         let mut start = comments.partition_point(|comment| comment.span.start_offset < span.start);
@@ -343,7 +363,7 @@ impl<'a> Printer<'a> {
             edge = comments[end].span.end_offset;
             end += 1;
         }
-        self.out.javascript(node, start..end);
+        start..end
     }
 
     /// The HTML comment just before the `<script>` or `<style>` at `start`, with only

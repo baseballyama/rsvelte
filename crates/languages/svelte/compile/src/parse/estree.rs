@@ -55,6 +55,17 @@ pub(super) struct Writer<'w> {
     hoisted: Option<splice::Hoisted>,
     /// The span of the type parameters written last, in bytes.
     type_parameters: [u32; 2],
+    /// The node acorn read around the parts being written, which the output drops.
+    enclosing: Option<Enclosing>,
+}
+
+/// A node svelte drops after attaching comments to its children, which therefore share its
+/// comments and end inside it.
+#[derive(Clone, Copy)]
+pub(super) struct Enclosing {
+    /// The comments not yet attached, from the first after its start.
+    pub(super) candidates: (usize, usize),
+    pub(super) end: u32,
 }
 
 #[derive(Clone, Copy)]
@@ -91,6 +102,7 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
+            enclosing: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -166,8 +178,16 @@ impl<'w> Writer<'w> {
         self.out.settle();
     }
 
+    /// Makes the parts written next children of `enclosing`, and gives the one before.
+    pub(super) const fn enclose(&mut self, enclosing: Option<Enclosing>) -> Option<Enclosing> {
+        std::mem::replace(&mut self.enclosing, enclosing)
+    }
+
     /// A JavaScript part, with the `candidates` of [`Self::comments`] svelte attaches to it.
     pub(super) fn javascript(&mut self, node: &impl ESTree, candidates: std::ops::Range<usize>) {
+        let candidates = self.enclosing.map_or(candidates, |enclosing| {
+            enclosing.candidates.0..enclosing.candidates.1
+        });
         // A part with comments, or with types that may be in parentheses, needs its shape, which
         // places them once the part is written.
         let typed = self.typescript;
@@ -180,8 +200,19 @@ impl<'w> Writer<'w> {
         let Some(mut shape) = self.shape.take() else {
             return;
         };
-        let attached = (!candidates.is_empty())
-            .then(|| attach(&shape, self.comments, candidates, self.source));
+        let enclosing_end = self.enclosing.map(|enclosing| enclosing.end);
+        let attached = (!candidates.is_empty()).then(|| {
+            attach(
+                &shape,
+                self.comments,
+                candidates,
+                enclosing_end,
+                self.source,
+            )
+        });
+        if let (Some(enclosing), Some(attached)) = (&mut self.enclosing, &attached) {
+            enclosing.candidates.0 = attached.rest;
+        }
         let parentheses = if typed {
             parenthesized(&shape, self.tokens)
         } else {
