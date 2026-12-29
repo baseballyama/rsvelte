@@ -5,7 +5,7 @@ use rsvelte_svelte_syntax::parse::parse;
 
 #[test]
 fn the_input_ends_before_the_trailing_whitespace() {
-    // What svelte 5.57.3 reports, in bytes of each source.
+    // What svelte 5.63.0 reports, in bytes of each source.
     for (source, code, at) in [
         ("<script>\n", "unexpected_eof", 8),
         ("<script>\u{FEFF}", "unexpected_eof", 8),
@@ -19,7 +19,7 @@ fn the_input_ends_before_the_trailing_whitespace() {
         ("<script>a\u{2029}", "element_unclosed", 9),
         // U+0085 is no JavaScript whitespace, so it is the script's content.
         ("<script>\u{85}", "element_unclosed", 10),
-        ("{@debug \u{A0}", "js_parse_error", 7),
+        ("{@debug \u{A0}", "unexpected_eof", 7),
     ] {
         let error = parse(source).expect_err(source);
         assert_eq!(error.code, code, "{source:?}");

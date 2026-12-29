@@ -7,7 +7,6 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{ExpressionIdentifier, PatternIdentifier};
 
 use super::identifier::is_identifier_continue;
-use super::javascript::javascript_failure;
 use super::{Close, End, ParseResult, Parser};
 use crate::syntax_tree::{Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -285,7 +284,7 @@ impl<'a> Parser<'a, '_> {
         let index = self
             .builder
             .pattern(span, source_type)
-            .map_err(javascript_failure)?;
+            .map_err(|error| self.template_failure(error))?;
         self.javascript_region(span.start_offset, span.end_offset);
         Ok(index)
     }

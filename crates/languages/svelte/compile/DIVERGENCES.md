@@ -21,6 +21,12 @@ in their own ways.
 - A `yield` or a class field's `arguments` can sit inside a target that no one can assign to.
   rsvelte then reports the target, and acorn the inner error. See
   [#5345](https://github.com/baseballyama/rsvelte/issues/5345).
+- oxc reads two forms that acorn 8.19.2 does not, and rsvelte keeps what it reads. `import.defer(…)`
+  compiles as written, where acorn reads only `import.meta`. An `import … with {}` keeps its empty
+  attributes, which mean the same as none, where Svelte prints none.
+- In a TypeScript component, Svelte compiles `{#each arr as v = 1}`, since acorn-typescript reads an
+  assignment to `arr as v`. TypeScript and oxc reject that target, and rsvelte reports
+  the `=`.
 - The corpus records such a unit as `js-equivalent` rather than `match`
   ([the verdicts](../../../language_independent/corpus/README.md#verdicts)).
 - Tests: `tests/compile/official_parity/outcomes.rs` keeps only the code of a `js_parse_error`.
@@ -97,10 +103,36 @@ and from oxc's transform:
   `B = A.B || (A.B = {})` for a dotted namespace, and `E["A"] = f()` for an enum member. rsvelte
   lowers enums and namespaces after svelte's own lowering and keeps the plain assignment, which
   assigns the same value.
+- For the same reason svelte sees a class in a namespace inside the function the emit wraps it in,
+  and warns `perf_avoid_nested_class`. rsvelte does not warn, since the source nests no class in a
+  function.
 - TypeScript writes `export { type T } from "./b";` as `export {} from "./b";`, which still
   loads `./b`. oxc drops the request and writes `export {};`, so `./b` no longer runs.
+- Svelte places an error in the emit, and the emit's source map starts a member after the modifiers
+  it erased. rsvelte places a `duplicate_class_field` at the member's start in the source.
 - rsvelte keeps oxc's emit. Writing TypeScript's text would patch oxc's transform at each of these
   places.
+
+## The syntax tree of `parse`
+
+`parse` gives a component's syntax tree as Svelte's does ([`estree.rs`](src/parse/estree.rs)), with
+the exceptions below. Some TypeScript nodes keep the shape oxc and typescript-eslint give them, where
+Svelte has that of `@sveltejs/acorn-typescript`. Svelte documents no shape for these nodes, and its
+compiler erases them.
+
+- An enum has a `body` and `const`, where Svelte has `members`. A mapped type has `key`,
+  `constraint` and `readonly`, where Svelte has a `typeParameter`. A template literal type is a
+  `TSTemplateLiteralType`, where Svelte has a `TSLiteralType`.
+- rsvelte leaves out Svelte's `extra.trailingComma` of a type parameter list, `optional` of a tuple
+  element, and `isExport` and `importKind` of an import equals.
+- A constructor's parameter property has `static`, and a decorator's call has `optional`.
+- The report is [#5929](https://github.com/baseballyama/rsvelte/issues/5929).
+- Svelte gives an invalid tag in the object of `<svelte:options customElement={…}>` no position, since
+  it passes its error function a pair where a node is due. rsvelte points at the property.
+- In loose mode Svelte reads an expression or a declaration tag that acorn rejects as an empty
+  identifier. rsvelte does so where oxc's parser rejects it too. Where only oxc's checker does, as in
+  `{delete x}` or `{(a, a) => 1}`, it keeps the nodes oxc read, which tell an editor more. Both
+  throw such an error in a script, a pattern or a snippet's parameters.
 
 ## JavaScript layout
 

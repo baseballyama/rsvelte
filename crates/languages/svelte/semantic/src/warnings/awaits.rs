@@ -12,9 +12,9 @@ use rsvelte_typescript_tree::{
 use crate::compiler_syntax_tree::CompilerSyntaxTree;
 use crate::resolve::{Resolution, Roots, TemplateName, TemplateScope, derives_expression};
 
-/// The `await`s that suspend rendering, as upstream raises `experimental_async` at them: at the
-/// top level of the instance script or of a template expression, or in a `$derived(…)` argument
-/// in any script, with no function between.
+/// The `await`s and `for await`s that suspend rendering, as upstream raises `experimental_async` at
+/// them: at the top level of the instance script or of a template expression, or in a `$derived(…)`
+/// argument in any script, with no function between.
 pub(super) fn suspending_awaits(
     component: &Component,
     compiler_syntax_tree: &CompilerSyntaxTree,
@@ -31,6 +31,14 @@ pub(super) fn suspending_awaits(
         deriveds: Vec<u32>,
         out: Vec<Span>,
     }
+    impl Awaits<'_> {
+        /// Keeps the `await` or `for await` at `span` if it suspends.
+        fn suspend(&mut self, span: oxc_span::Span) {
+            if (self.top && self.functions == 0) || self.deriveds.last() == Some(&self.functions) {
+                self.out.push(document_span(span));
+            }
+        }
+    }
     impl<'a> Visit<'a> for Awaits<'_> {
         fn enter_node(&mut self, kind: AstKind<'a>) {
             match kind {
@@ -40,12 +48,8 @@ pub(super) fn suspending_awaits(
                 {
                     self.deriveds.push(self.functions);
                 }
-                AstKind::AwaitExpression(e)
-                    if (self.top && self.functions == 0)
-                        || self.deriveds.last() == Some(&self.functions) =>
-                {
-                    self.out.push(document_span(e.span));
-                }
+                AstKind::AwaitExpression(e) => self.suspend(e.span),
+                AstKind::ForOfStatement(it) if it.r#await => self.suspend(it.span),
                 _ => {}
             }
         }

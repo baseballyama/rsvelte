@@ -3,7 +3,7 @@
 //! Node.js.
 
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Output};
 
 /// The addon and the `rsvelte` executable, built now: cargo builds a cdylib for no test, and an
 /// older one would pass stale code. cargo's report of the build names the files, wherever the
@@ -64,10 +64,26 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
             "lint.test.ts",
         ])
         .current_dir(&package)
-        .env("RSVELTE_BINDING", addon)
+        .env("RSVELTE_BINDING", &addon)
         .env("RSVELTE_COMMAND", executable)
         .output()
         .expect("run node: install Node.js and run `pnpm install` at the repository root");
+    assert_success(&output);
+
+    // The release's profile training calls the addon itself, and only a release runs it.
+    let output = Command::new("node")
+        .args([
+            "tools/release/compile-training.ts",
+            "apps/site/src/lib/playground",
+        ])
+        .current_dir(package.join("../.."))
+        .env("RSVELTE_BINDING", addon)
+        .output()
+        .expect("run node");
+    assert_success(&output);
+}
+
+fn assert_success(output: &Output) {
     assert!(
         output.status.success(),
         "{}{}",

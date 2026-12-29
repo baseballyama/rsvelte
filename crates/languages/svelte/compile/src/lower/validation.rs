@@ -282,7 +282,7 @@ pub(crate) fn mode_independent_errors(
         raised.extend(check_awaits(input).err().map(parse));
     }
     raised.extend(special_elements::parse_time_checks(input).err().map(parse));
-    raised.extend(template_error(input).map(|(at, error)| (raised_in_walk(at), error)));
+    raised.extend(template_error(input, res).map(|(at, error)| (raised_in_walk(at), error)));
     CompileErrors {
         raised,
         after_analysis: (check_typescript(input, res, erasure))
@@ -331,7 +331,7 @@ pub(super) fn check_analysis(
         res,
         true,
     ));
-    errors.extend(template_error(input).map(|(at, error)| (raised_in_walk(at), error)));
+    errors.extend(template_error(input, res).map(|(at, error)| (raised_in_walk(at), error)));
     // Upstream raises these once its walk is done, in this order.
     let after_walk = [
         markup::mixed_syntaxes(input),
@@ -342,9 +342,6 @@ pub(super) fn check_analysis(
             .into_iter()
             .flatten()
             .map(|error| (raised_in_walk(u32::MAX), error)),
-    );
-    errors.extend(
-        markup::unparenthesized_sequence(input).map(|(at, error)| (raised_in_walk(at), error)),
     );
     // The rune walk's template error, which upstream meets in the same walk as the template's.
     let script = (errors.iter())
@@ -375,10 +372,13 @@ pub(super) fn check_analysis(
 
 /// The first error upstream's walk over the template raises, which it raises in either mode,
 /// with where the walk raises it.
-pub(super) fn template_error(input: &CompileInput<'_>) -> Option<(u32, Diagnostic)> {
+pub(super) fn template_error(
+    input: &CompileInput<'_>,
+    res: &Resolution,
+) -> Option<(u32, Diagnostic)> {
     [
-        special_elements::special_element_error(input).map_err(|e| (e.span.start_offset, e)),
-        markup::check(input),
+        special_elements::special_element_error(input),
+        markup::check(input, res),
     ]
     .into_iter()
     .filter_map(Result::err)

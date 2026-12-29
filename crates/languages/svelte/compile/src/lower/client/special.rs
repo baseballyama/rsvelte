@@ -1,5 +1,5 @@
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    AttributeValue, CompilerNodeIdentifier, ElementKind, MetadataTag, NodeKind,
+    AttributeValue, CompilerNodeIdentifier, ElementKind, MetadataTag, NodeKind, Part, StyleValue,
 };
 
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
@@ -36,6 +36,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             NodeKind::Declaration { declaration } => {
                 let lowered = self.declaration_tag(declaration);
                 lists.consts.extend(lowered);
+                return Ok(());
+            }
+            // The tags the markup writes are items of their region, so this is an inspection.
+            NodeKind::Expression { expression } => {
+                let call = self.expression(expression);
+                lists.initializer.push(self.b.statement(call));
                 return Ok(());
             }
             NodeKind::Debug { identifiers } => {
@@ -86,7 +92,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 let head = b.runtime_at("head", name, [hash, callback]);
                 lists.initializer.push(b.statement(head));
             }
-            ElementKind::Title => self.title(element, lists),
+            ElementKind::Title => {
+                let inspections = &self.plan.fragment(element.children).hoisted;
+                self.hoisted_elements(inspections, frag, lists)?;
+                self.title(element, lists);
+            }
             ElementKind::Metadata(Some(
                 tag @ (MetadataTag::Window | MetadataTag::Document | MetadataTag::Body),
             )) => {
@@ -119,8 +129,24 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                             tag,
                             lists,
                         );
+                    } else if let AttributeValue::Style { value, .. } = &attribute.value {
+                        // Upstream sets no style here, yet still reads each `{…}` as a statement.
+                        let mut read = |e| lists.initializer.push(b.statement(self.expression(e)));
+                        match &**value {
+                            &StyleValue::Expression { expression, .. } => read(expression),
+                            StyleValue::Interpolated(parts) => {
+                                for part in parts {
+                                    if let &Part::Expression { expression, .. } = part {
+                                        read(expression);
+                                    }
+                                }
+                            }
+                            StyleValue::Shorthand(_)
+                            | StyleValue::Empty
+                            | StyleValue::Static(_) => {}
+                        }
                     } else {
-                        // Upstream drops a `style:` or `class:` here, having no element to set.
+                        // Upstream drops a `class:` here, having no element to set.
                         lists.after.extend(self.motion(attribute, target));
                     }
                 }

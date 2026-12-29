@@ -105,7 +105,9 @@ impl<'a> Host<'a> for Parts<'a> {
     fn visit(&self, visitor: &mut HostVisitor<'_, 'a>) {
         for (part, scope) in &self.0 {
             let flags = match part {
-                Part::Parameters(_) => ScopeFlags::Function,
+                // oxc looks for the method a `super` is in above a function that is no arrow,
+                // and nothing is above this one.
+                Part::Parameters(_) => ScopeFlags::Function | ScopeFlags::Arrow,
                 _ => ScopeFlags::empty(),
             };
             visitor.enter_scope(flags, scope);

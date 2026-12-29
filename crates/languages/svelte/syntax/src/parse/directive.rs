@@ -3,7 +3,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{ExpressionIdentifier, is_valid_identifier};
 
 use super::identifier::identifier_len;
-use super::{ParseResult, Parser, javascript_failure};
+use super::{ParseResult, Parser};
 use crate::syntax_tree::{Attribute, AttributeKind, AttributeValue, Part};
 
 /// How many parentheses the text between a `{` and its expression opens outside a comment.
@@ -108,7 +108,7 @@ impl<'a> Parser<'a, '_> {
         let (expression, end) = self
             .builder
             .read_expression_before(span.start_offset, span.end_offset, source_type)
-            .map_err(javascript_failure)?;
+            .map_err(|error| self.template_failure(error))?;
         if end != span.end_offset {
             return Self::err_at(span, "parse_error", "expected one expression");
         }

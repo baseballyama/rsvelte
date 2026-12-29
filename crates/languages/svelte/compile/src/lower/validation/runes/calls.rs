@@ -113,7 +113,7 @@ impl RuneWalk<'_> {
                     Parent::Statement(_)
                         | Parent::LoneExpression
                         | Parent::TagExpression
-                        | Parent::InitializerInspect
+                        | Parent::InspectWithObject
                 ) =>
             {
                 (
@@ -168,6 +168,10 @@ impl RuneWalk<'_> {
             }
             _ => false,
         };
+        let inspected = matches!(
+            place.parent,
+            Parent::Statement(_) | Parent::LoneExpression | Parent::TagExpression
+        );
         let supported = lowered
             && !destructured
             && match rune {
@@ -180,25 +184,22 @@ impl RuneWalk<'_> {
                         || self.target == Target::Client
                 }
                 "$inspect" | "$inspect().with" if self.dev => true,
-                // Upstream prints these statements as `;;` outside development, which only a
-                // statement list holds as written, and breaks the code it prints for any other
-                // use. A top-level name it initializes with `.with` takes the inspector on the
-                // server and is not declared on the client.
-                "$inspect" => {
-                    matches!(
-                        place.parent,
-                        Parent::Statement(_) | Parent::InitializerInspect
-                    )
+                // Outside development a statement leaves an empty one and an expression tag
+                // nothing. A top-level name initialized with `.with` takes the inspector on the
+                // server and is not declared on the client. Upstream breaks the code it prints
+                // for any other use.
+                "$inspect" => inspected || place.parent == Parent::InspectWithObject,
+                "$inspect().with" => {
+                    inspected
+                        || matches!(
+                            place.parent,
+                            Parent::Initializer {
+                                top: true,
+                                named: true,
+                                ..
+                            }
+                        )
                 }
-                "$inspect().with" => matches!(
-                    place.parent,
-                    Parent::Statement(_)
-                        | Parent::Initializer {
-                            top: true,
-                            named: true,
-                            ..
-                        }
-                ),
                 "$inspect.trace" => matches!(place.parent, Parent::Statement(_)),
                 _ => false,
             };
