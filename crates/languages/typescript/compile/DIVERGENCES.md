@@ -34,6 +34,15 @@ flattening the pattern with a temporary when the value is not a name.
   read, go through `N` as in TypeScript, so the two give each name the same value.
 - Code: `export_member` in [`lower.rs`](src/lower.rs).
 
+## A comment before the object of a member or the function of a call
+
+TypeScript writes `return ( /*c*/ x as any).y;` as `return /*c*/ x.y;`: it drops the parentheses
+with the type, unless a comment in them ends the line of the `return`.
+
+- rsvelte writes `return (/*c*/ x).y;`, as oxc's codegen prints a comment that belongs to the
+  object or the called function inside parentheses. The two run the same.
+- Code: `print_commented_call_operand` in oxc's codegen.
+
 ## A namespace or an enum as a statement's body
 
 `if (c) namespace N { … }` is an error, TS1235 for a namespace. TypeScript reports it from its

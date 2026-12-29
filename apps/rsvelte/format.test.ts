@@ -50,7 +50,6 @@ for (const options of [{}, { singleQuote: true, useTabs: true, printWidth: 40 }]
 for (const [name, text, options, message] of [
 	['a.unknown', 'x', {}, 'Unsupported file type: a.unknown'],
 	['a.ts', 'x', { printWidth: 1000 }, 'Failed to parse configuration: '],
-	['a.svelte', '<p></p>', { svelte: false }, 'Cannot format `.svelte`'],
 	['a.svelte', '<p>{a +}</p>', {}, 'Unexpected token'],
 ] as const) {
 	test(`format() returns ${name} as it was, and why, when it cannot format it: ${message}`, async () => {

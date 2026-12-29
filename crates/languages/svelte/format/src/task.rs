@@ -96,8 +96,8 @@ pub fn format(source_text: &str, options: &Options) -> Result<String, Diagnostic
         }
         None => source_text,
     };
-    let formatted = formatted(&component, source_text, options, &rejected(&component)?)?;
-    (options.tailwind.as_ref().and_then(Tailwind::take_failure)).map_or(Ok(formatted), |error| {
+    let formatted = formatted(&component, source_text, options, &rejected(&component)?);
+    (options.tailwind.as_ref().and_then(Tailwind::take_failure)).map_or(formatted, |error| {
         Err(Diagnostic::error("format_tailwind", error, Span::new(0, 0)))
     })
 }

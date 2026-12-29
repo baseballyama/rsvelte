@@ -127,9 +127,10 @@
 		sortImports
 	</code>, <code>jsdoc</code> and <code>sortTailwindcss</code> to Svelte files as oxfmt does.
 	<code>sortTailwindcss</code>
-	needs <code>prettier-plugin-tailwindcss</code> 0.8 or later in the project.
-	<code>"svelte": false</code>
-	in the configuration turns Svelte formatting off. Like oxfmt, it refuses a configuration that sets
+	needs <code>prettier-plugin-tailwindcss</code> 0.8 or later in the project. Like oxfmt, it formats
+	Svelte files whatever <code>svelte</code> in the configuration says: list them in
+	<code>ignorePatterns</code>
+	to leave them as they are. Also like oxfmt, it refuses a configuration that sets
 	<code>experimentalTernaries</code>, which oxc does not print yet.
 </p>
 

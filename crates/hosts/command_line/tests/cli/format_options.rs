@@ -177,18 +177,24 @@ fn format_reports_a_typescript_configuration_without_an_object() {
 }
 
 #[test]
-fn format_leaves_svelte_files_a_configuration_turns_off() {
+fn format_leaves_the_svelte_files_a_configuration_ignores_and_no_others() {
     let svelte = "<script>\nlet   a = 1\n</script>\n";
     let project = Project::new(&[
-        (".oxfmtrc.json", r#"{ "svelte": false }"#),
+        (
+            ".oxfmtrc.json",
+            r#"{ "svelte": false, "ignorePatterns": ["Ignored.svelte"] }"#,
+        ),
         ("a.ts", "y(\"z\")\n"),
         ("App.svelte", svelte),
+        ("Ignored.svelte", svelte),
     ]);
     let output = project.rsvelte(&["format"]);
     assert_eq!(output.status.code(), Some(0), "{}", text(&output.stderr));
     let read = |name: &str| std::fs::read_to_string(project.0.join(name)).expect("file");
     assert_eq!(read("a.ts"), "y(\"z\");\n");
-    assert_eq!(read("App.svelte"), svelte);
+    // oxfmt reads `svelte` only as the options of the Svelte formatter.
+    assert_eq!(read("App.svelte"), "<script>\n  let a = 1;\n</script>\n");
+    assert_eq!(read("Ignored.svelte"), svelte);
 }
 
 #[test]

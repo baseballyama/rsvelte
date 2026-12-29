@@ -41,10 +41,7 @@ fn the_svelte_options_are_oxfmts_with_prettiers_defaults() {
 }
 
 #[test]
-fn a_sort_order_that_is_not_one_is_an_error() {
-    let error = svelte(&config(r#"{ "svelte": { "sortOrder": "scripts" } }"#)).unwrap_err();
-    assert!(
-        error.contains("`scripts` is not a svelteSortOrder"),
-        "{error}"
-    );
+fn a_sort_order_of_none_keeps_the_source_order() {
+    let options = svelte(&config(r#"{ "svelte": { "sortOrder": "none" } }"#)).unwrap();
+    assert_eq!(options.svelte_sort_order, SortOrder(None));
 }

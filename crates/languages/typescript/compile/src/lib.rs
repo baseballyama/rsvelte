@@ -12,6 +12,7 @@ mod task;
 pub use task::register;
 
 pub mod build;
+mod comment_owners;
 mod erased_comments;
 pub mod features;
 pub mod instantiation;
@@ -46,6 +47,7 @@ pub fn emit(program: &Program<'_>) -> String {
     program
         .comments
         .retain(|comment| !lowered.leaves_out(comment));
+    let owners = comment_owners::CommentOwners::new(&program);
     // Before the types go: an `import type` still makes the file a module.
     let module = prologue::is_external_module(&program);
     prologue::ensure_use_strict(&allocator, &mut program);
@@ -58,6 +60,7 @@ pub fn emit(program: &Program<'_>) -> String {
     Strip::verbatim(&allocator).visit_program(&mut program);
     prologue::keep_module(&allocator, &mut program, module);
     parentheses::Factory::new(&allocator).visit_program(&mut program);
+    owners.hand_over(&program);
     print::print_with_parentheses(&program)
 }
 

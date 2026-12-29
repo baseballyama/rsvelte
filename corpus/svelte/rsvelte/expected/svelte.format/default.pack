@@ -35938,16 +35938,6 @@ b";
 
 <h1>{name}{n}</h1>
 
-=== 154 pattern/issues/2705-block-comment-binary-rhs.svelte	svelte
-<script>
-  let g = 1;
-  let h = 2;
-  let next_line = g /* ; ) } c */ + h;
-  let same_line = g + /* ; ) } c */ h;
-</script>
-
-<p>{next_line}{same_line}</p>
-
 === 98 pattern/issues/2719-is-argument-specificity.svelte	svelte
 <div class="a"><div class="b"></div></div>
 
@@ -40152,16 +40142,6 @@ https://svelte.dev/e/expected_token
   <p>{$count}</p>
 {/snippet}
 
-=== 78 pattern/issues/3515-props-default-line-comment.svelte	svelte
-<script>
-  let {
-    a = 1,
-  } = // initializer
-    $props();
-</script>
-
-{a}
-
 === 84 pattern/issues/3515-props-default-multiline-comment.svelte	svelte
 <script>
   let { a = 1 } =
@@ -40171,16 +40151,6 @@ https://svelte.dev/e/expected_token
 
 {a}
 
-=== 111 pattern/issues/3515-props-plain-line-comment.svelte	svelte
-<script>
-  let {
-    a,
-  } = // initializer
-    $props();
-</script>
-
-<button onclick={() => a++}>{a}</button>
-
 === 117 pattern/issues/3515-props-plain-multiline-comment.svelte	svelte
 <script>
   let { a } =
@@ -40189,17 +40159,6 @@ https://svelte.dev/e/expected_token
 </script>
 
 <button onclick={() => a++}>{a}</button>
-
-=== 98 pattern/issues/3515-props-rest-line-comment.svelte	svelte
-<script>
-  let {
-    a,
-    ...rest
-  } = // initializer
-    $props();
-</script>
-
-{a}{rest.value}
 
 === 213 pattern/issues/3530-server-const-alias-opaque-write.svelte	svelte
 <script>

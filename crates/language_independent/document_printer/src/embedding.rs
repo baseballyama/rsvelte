@@ -116,7 +116,7 @@ impl<'x> Embedding<'x> {
     ///
     /// # Errors
     ///
-    /// [`Unsupported`] when oxc's printer rejects the document.
+    /// [`Unsupported`] when oxc's printer rejects the document, or the Tailwind CSS sorter fails.
     pub fn finish(
         self,
         elements: ArenaVec<'x, FormatElement<'x>>,
@@ -128,14 +128,15 @@ impl<'x> Embedding<'x> {
             .with_indent_style(options.indent_style)
             .with_indent_width(options.indent_width)
             .with_line_ending(LineEnding::Lf);
-        Ok(
-            Document::new(elements, self.session.take_sorted_tailwind_classes())
-                .print(source_len, print)
-                .map_err(|PrintError::InvalidDocument(_)| {
-                    Unsupported::nowhere("a document oxc's printer rejects")
-                })?
-                .into_code(),
-        )
+        let classes = (self.session.take_sorted_tailwind_classes()).map_err(|_reported| {
+            Unsupported::nowhere("classes the Tailwind CSS sorter fails on")
+        })?;
+        Ok(Document::new(elements, classes)
+            .print(source_len, print)
+            .map_err(|PrintError::InvalidDocument(_)| {
+                Unsupported::nowhere("a document oxc's printer rejects")
+            })?
+            .into_code())
     }
 }
 

@@ -153,7 +153,7 @@ fn between(gaps: &[(u32, u32)], at: u32) -> bool {
 
 /// TypeScript's detached comments: the leading comments of the statement at `start` up to the
 /// first blank line, if a blank line follows them.
-fn header(comments: &[Comment], text: &str, start: u32) -> Vec<Span> {
+pub(crate) fn header(comments: &[Comment], text: &str, start: u32) -> Vec<Span> {
     let blank = |from: u32, to: u32| text[from as usize..to as usize].matches('\n').count() >= 2;
     let leading = comments
         .iter()

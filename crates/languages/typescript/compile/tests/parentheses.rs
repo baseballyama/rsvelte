@@ -8,14 +8,16 @@ use rsvelte_typescript_compile::emit;
 use rsvelte_typescript_compile::print::print_with_parentheses;
 
 /// `source_text` read as a module with its parentheses and printed with them.
+/// `source_text` through the printer, without its comments.
 fn tree(source_text: &str) -> String {
     let allocator = Allocator::default();
-    let parsed = Parser::new(&allocator, source_text, SourceType::mjs()).parse();
+    let mut parsed = Parser::new(&allocator, source_text, SourceType::mjs()).parse();
     assert!(
         parsed.diagnostics.is_empty(),
         "{source_text}: {:?}",
         parsed.diagnostics
     );
+    parsed.program.comments.clear();
     print_with_parentheses(&parsed.program)
 }
 
@@ -143,10 +145,6 @@ fn the_emit_keeps_a_pair_a_comment_ending_a_line_opens_after_return_throw_and_yi
         ("return (//c\n x as any) ? 1 : 2;", "return (x) ? 1 : 2;"),
         ("return ((//c\n x as any));", "return (x);"),
         ("return (//c\n (x as any));", "return (x);"),
-        ("return ( /*c*/ x as any).y;", "return x.y;"),
-        ("return ( /*c*/\n x as any).y;", "return x.y;"),
-        ("return ( /*c\n*/ x as any).y;", "return x.y;"),
-        ("return ( /*a\nb*/ /*c*/ x as any).y;", "return x.y;"),
         ("return (\n x as any).y;", "return x.y;"),
         ("return a + (//c\n x as any);", "return a + x;"),
         ("const g = () => (//c\n x as any);", "const g = () => x;"),
@@ -158,6 +156,18 @@ fn the_emit_keeps_a_pair_a_comment_ending_a_line_opens_after_return_throw_and_yi
     let source_text = "export function* f(x: any) { yield (//c\n x as any); }\n";
     let expected = tree("export function* f(x) { yield (x); }\n");
     assert_eq!(tree(&emitted(source_text)), expected);
+}
+
+/// TypeScript drops these pairs, since no comment in them ends the line of the `return`: it writes
+/// `return /*c*/ x.y;`. oxc keeps every comment on the object of a member inside a pair.
+#[test]
+fn a_comment_before_the_object_of_a_member_prints_in_a_pair() {
+    for comment in ["/*c*/", "/*c*/\n", "/*c\n*/", "/*a\nb*/ /*c*/"] {
+        let source_text =
+            format!("export function f(x: any) {{ return ( {comment} x as any).y; }}\n");
+        let expected = tree("export function f(x) { return (x).y; }\n");
+        assert_eq!(tree(&emitted(&source_text)), expected, "{comment}");
+    }
 }
 
 /// The shapes `DIVERGENCES.md` lists: TypeScript keeps a pair the tree cannot hold. oxc's parser
