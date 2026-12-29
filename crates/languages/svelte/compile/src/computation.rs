@@ -126,7 +126,8 @@ pub(crate) fn mapped_stylesheet(
         &analysis.stylesheet_scoped,
         hash,
         mode,
-        input.filename,
+        // The official map names the file as the caller wrote it.
+        input.file,
     ))
 }
 
@@ -171,7 +172,7 @@ impl Facet for CompileConfiguration {
 pub(crate) struct Validated;
 
 impl Artifact for Validated {
-    type Output = Result<crate::lower::Validation, Diagnostic>;
+    type Output = Result<crate::lower::Validation, crate::rejection::Rejection>;
 
     const NAME: &'static str = "svelte.validate";
 
@@ -229,12 +230,15 @@ pub fn compile_errors(
     };
     let transpiled;
     let validated = match context.get::<Validated>() {
-        Err(error) if erasure != Erasure::Svelte && error.code == TYPESCRIPT_FEATURE => {
+        Err(error) if erasure != Erasure::Svelte && error.diagnostic.code == TYPESCRIPT_FEATURE => {
             transpiled = crate::lower::validate_erased(&input.into(), res, erasure);
             &transpiled
         }
         validated => validated,
     };
+    let validated = validated
+        .as_ref()
+        .map_err(|rejection| &rejection.diagnostic);
     match validated {
         Ok(options) => {
             let raised = crate::lower::rune_error(&input.into(), res, options)

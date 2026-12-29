@@ -14,6 +14,7 @@ mod identity;
 mod module;
 mod outcome;
 mod parse;
+mod rejection;
 mod task;
 mod warnings;
 

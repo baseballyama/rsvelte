@@ -5,11 +5,17 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::positions::LineIndex;
 
-use crate::compiler::{Failure, Filename, compile_module_reported, compile_reported};
+use crate::compiler::{
+    ComponentSets, Filename, Reported, compile_module_reported, compile_reported,
+};
+use crate::rejection::{Reached, Rejection};
 use crate::{CompileOptions, CompileResult, ModuleCompileOptions};
 
-/// A component's compile: the code, its source map and the warnings as a JSON array, then the
-/// stylesheet's code and source map if there is one. A compile error is its report alone.
+/// A component's compile as strings.
+///
+/// They are the code, its source map, the warnings as a JSON array and the options its
+/// `<svelte:options>` sets, then the stylesheet's code and source map if there is one. A compile
+/// error is its report alone.
 #[must_use]
 pub fn outcome(source: &str, options: &CompileOptions) -> Vec<String> {
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
@@ -26,16 +32,22 @@ pub fn module_outcome(source: &str, options: &ModuleCompileOptions) -> Vec<Strin
 fn strings(
     source: &str,
     filename: Filename<'_>,
-    result: Result<CompileResult, Failure>,
+    result: Result<Reported, Rejection>,
 ) -> Vec<String> {
     match result {
-        Ok(CompileResult {
-            js: javascript,
-            css: stylesheet,
-            warnings,
+        Ok(Reported {
+            result:
+                CompileResult {
+                    js: javascript,
+                    css: stylesheet,
+                    warnings,
+                },
+            warnings_before_analysis,
+            component_sets,
         }) => {
-            let warnings = reports(source, filename, &warnings);
-            let mut strings = vec![javascript.code, javascript.map, warnings];
+            let warnings = reports(source, filename, &warnings, warnings_before_analysis);
+            let sets = sets(component_sets);
+            let mut strings = vec![javascript.code, javascript.map, warnings, sets];
             strings.extend(
                 stylesheet
                     .into_iter()
@@ -43,39 +55,40 @@ fn strings(
             );
             strings
         }
-        Err(Failure { diagnostic, parsed }) => {
-            let before = if parsed {
-                stopped_before(&diagnostic.code)
-            } else {
-                Some("runes")
-            };
+        Err(Rejection {
+            reached,
+            diagnostic,
+        }) => {
             let mut json = StructuredDataWriter::new(false);
-            let named = filename.reported(before.is_none());
-            let lines = LineIndex::new(source);
-            write(&mut json, &lines, named.as_deref(), &diagnostic);
-            if let Some(callback) = before {
-                json.key("before").write_string(callback);
-            }
+            let named = filename.reported(reached == Reached::Analysis);
+            write(
+                &mut json,
+                &LineIndex::new(source),
+                named.as_deref(),
+                &diagnostic,
+            );
+            // The first of the `runes` and `css` functions that the official compiler had not
+            // asked.
+            match reached {
+                Reached::Scopes => json.key("before").write_string("runes"),
+                Reached::Names => json.key("before").write_string("css"),
+                Reached::Analysis => &mut json,
+            };
             json.end_object();
             vec![json.finish()]
         }
     }
 }
 
-/// The first of the `runes` and `css` functions that the official compiler has not asked when it
-/// raises the error `code` on a parsed source, which is also before it drops `rootDir` from the
-/// filename. Its scopes raise the first errors, then its check of `$` names.
-fn stopped_before(code: &str) -> Option<&'static str> {
-    match code {
-        "declaration_duplicate" | "dollar_binding_invalid" | "dollar_prefix_invalid" => {
-            Some("runes")
-        }
-        "global_reference_invalid"
-        | "store_invalid_subscription"
-        | "store_invalid_scoped_subscription"
-        | "store_invalid_subscription_module" => Some("css"),
-        _ => None,
+/// The names of the options a component sets, separated by spaces.
+fn sets(component: ComponentSets) -> String {
+    match (component.css, component.runes) {
+        (false, false) => "",
+        (true, false) => "css",
+        (false, true) => "runes",
+        (true, true) => "css runes",
     }
+    .to_owned()
 }
 
 /// A diagnostic as JSON, its ends as the official compiler counts them.
@@ -87,19 +100,24 @@ pub fn report(source: &str, diagnostic: &Diagnostic) -> String {
     json.finish()
 }
 
-fn reports(source: &str, filename: Filename<'_>, diagnostics: &[Diagnostic]) -> String {
+/// The warnings, the first `before_analysis` of which the official compiler emits before it drops
+/// `rootDir` from the filename.
+fn reports(
+    source: &str,
+    filename: Filename<'_>,
+    diagnostics: &[Diagnostic],
+    before_analysis: usize,
+) -> String {
     if diagnostics.is_empty() {
         return "[]".to_owned();
     }
     let lines = LineIndex::new(source);
     let adjusted = filename.reported(true);
-    // The official compiler warns of this one as it checks the `$` names, before it drops
-    // `rootDir`.
     let unadjusted = filename.reported(false);
     let mut json = StructuredDataWriter::new(false);
     json.begin_array();
-    for diagnostic in diagnostics {
-        let named = if diagnostic.code == "store_rune_conflict" {
+    for (index, diagnostic) in diagnostics.iter().enumerate() {
+        let named = if index < before_analysis {
             &unadjusted
         } else {
             &adjusted

@@ -18,8 +18,10 @@ mod tests;
 pub(super) enum Stage {
     /// While parsing, in source order.
     Parse,
-    /// While creating scopes and reading `<svelte:options>`, before any walk.
-    Setup,
+    /// While creating scopes and checking the `$` names, before the analysis.
+    Scopes,
+    /// While reading `<svelte:options>`, once the analysis has begun and before any walk.
+    Options,
     /// The walk of one section: module, instance, then template.
     Walk(Section),
     /// After the walks, about the bindings they visited.
@@ -33,6 +35,16 @@ impl Stage {
     pub(super) const fn ignorable(self) -> bool {
         matches!(self, Self::Walk(_) | Self::Bindings)
     }
+}
+
+/// The warnings of [`Found::finish`], and how many of them, from the first, the compiler emits
+/// before its analysis.
+pub(super) fn emitted(found: Vec<(Stage, Diagnostic)>) -> (usize, Vec<Diagnostic>) {
+    let before_analysis = (found.iter())
+        .take_while(|(stage, _)| *stage <= Stage::Scopes)
+        .count();
+    let warnings = found.into_iter().map(|(_, warning)| warning).collect();
+    (before_analysis, warnings)
 }
 
 /// The warnings found so far, each with where the compiler would emit it.

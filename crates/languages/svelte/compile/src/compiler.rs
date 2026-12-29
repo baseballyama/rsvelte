@@ -14,6 +14,7 @@ use rsvelte_kernel::source::positions::{LineBreaks, Span};
 use rsvelte_plugin_interface::Function;
 
 use crate::computation::CompileConfiguration;
+use crate::rejection::Rejection;
 use crate::{Configuration, CssHash, Development, Target};
 
 /// The version of the official compiler whose output this compiler reproduces.
@@ -117,33 +118,36 @@ pub struct Stylesheet {
 /// The first [`Diagnostic`]: what the official compiler rejects, or what this port does not
 /// handle yet.
 pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
-    compile_reported(source, options).map_err(|failure| failure.diagnostic)
+    (compile_reported(source, options))
+        .map(|reported| reported.result)
+        .map_err(|rejection| rejection.diagnostic)
 }
 
-/// Why a compile failed, and whether the source parsed, which the `filename` of the report
-/// depends on.
-pub(crate) struct Failure {
-    pub(crate) diagnostic: Diagnostic,
-    pub(crate) parsed: bool,
+/// A compile, with what a JavaScript host needs to report it as the official compiler does.
+pub(crate) struct Reported {
+    pub(crate) result: CompileResult,
+    /// How many of the warnings, from the first, the official compiler emits before its analysis.
+    pub(crate) warnings_before_analysis: usize,
+    /// The options that `<svelte:options>` sets, which the official compiler takes over the
+    /// caller's.
+    pub(crate) component_sets: ComponentSets,
 }
 
-impl Failure {
-    const fn unparsed(diagnostic: Diagnostic) -> Self {
-        Self {
-            diagnostic,
-            parsed: false,
-        }
-    }
+/// Which of the `css` and `runes` options a component's `<svelte:options>` sets.
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct ComponentSets {
+    pub(crate) css: bool,
+    pub(crate) runes: bool,
 }
 
 pub(crate) fn compile_reported(
     source: &str,
     options: &CompileOptions,
-) -> Result<CompileResult, Failure> {
+) -> Result<Reported, Rejection> {
     for_text(source.len(), || compile_component(source, options))
 }
 
-fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Failure> {
+fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported, Rejection> {
     let (preserve_whitespace, inject_stylesheet) =
         (options.preserve_whitespace, options.inject_stylesheet);
     let own = (options.css_hash.clone()).map(|stylesheet_hash| {
@@ -157,13 +161,9 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileRe
         .as_ref()
         .unwrap_or_else(|| shared_registry(preserve_whitespace, inject_stylesheet));
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
-    let document = document(filename, source).map_err(Failure::unparsed)?;
+    let document = document(filename, source).map_err(Rejection::parsing)?;
     let context = DocumentContext::new(&document, registry.artifacts());
-    let compiled = crate::task::compiled(&context, options.generate, options.development, true)
-        .map_err(|diagnostic| Failure {
-            diagnostic,
-            parsed: rsvelte_svelte_semantic::javascript_error::fully_parsed(&context).is_ok(),
-        })?;
+    let compiled = crate::task::compiled(&context, options.generate, options.development, true)?;
     let map = compiled.javascript.source_map(
         context.source_text(),
         context.lines(LineBreaks::Newline),
@@ -174,13 +174,22 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileRe
         let (code, map) = crate::computation::mapped_stylesheet(&context, options.development.dev)?;
         Some(Stylesheet { code, map })
     });
-    Ok(CompileResult {
-        js: JavaScript {
-            code: compiled.javascript.out,
-            map,
+    let component_sets = (context.get::<rsvelte_svelte_syntax::Parsed>().as_ref().ok())
+        .map_or_else(ComponentSets::default, |component| ComponentSets {
+            css: component.svelte_option(source, "css").is_some(),
+            runes: component.svelte_option(source, "runes").is_some(),
+        });
+    Ok(Reported {
+        result: CompileResult {
+            js: JavaScript {
+                code: compiled.javascript.out,
+                map,
+            },
+            css: stylesheet,
+            warnings: compiled.warnings.to_vec(),
         },
-        css: stylesheet,
-        warnings: compiled.warnings.to_vec(),
+        warnings_before_analysis: compiled.warnings_before_analysis,
+        component_sets,
     })
 }
 
@@ -228,47 +237,46 @@ pub fn compile_module(
     source: &str,
     options: &ModuleCompileOptions,
 ) -> Result<CompileResult, Diagnostic> {
-    compile_module_reported(source, options).map_err(|failure| failure.diagnostic)
+    (compile_module_reported(source, options))
+        .map(|reported| reported.result)
+        .map_err(|rejection| rejection.diagnostic)
 }
 
 pub(crate) fn compile_module_reported(
     source: &str,
     options: &ModuleCompileOptions,
-) -> Result<CompileResult, Failure> {
+) -> Result<Reported, Rejection> {
     for_text(source.len(), || compile_javascript(source, options))
 }
 
-fn compile_javascript(
-    source: &str,
-    options: &ModuleCompileOptions,
-) -> Result<CompileResult, Failure> {
+fn compile_javascript(source: &str, options: &ModuleCompileOptions) -> Result<Reported, Rejection> {
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
-    let document = document(filename, source).map_err(Failure::unparsed)?;
+    let document = document(filename, source).map_err(Rejection::parsing)?;
     let lines = rsvelte_kernel::source::positions::LineIndex::new(source);
     // The official one reads JavaScript whatever the name says.
     let read =
-        crate::module::read(&document, oxc_span::SourceType::mjs()).map_err(Failure::unparsed)?;
+        crate::module::read(&document, oxc_span::SourceType::mjs()).map_err(Rejection::parsing)?;
     let module = crate::module::compiled(
         &read,
         &document,
         options.generate,
         options.dev,
         Some(&lines),
-    )
-    .map_err(|diagnostic| Failure {
-        diagnostic,
-        parsed: true,
-    })?;
+    )?;
     let map = module
         .javascript
         .source_map(source, &lines, source_name(&options.filename));
-    Ok(CompileResult {
-        js: JavaScript {
-            code: module.javascript.out,
-            map,
+    Ok(Reported {
+        result: CompileResult {
+            js: JavaScript {
+                code: module.javascript.out,
+                map,
+            },
+            css: None,
+            warnings: module.warnings,
         },
-        css: None,
-        warnings: module.warnings,
+        warnings_before_analysis: read.warnings_before_analysis,
+        component_sets: ComponentSets::default(),
     })
 }
 
@@ -295,7 +303,7 @@ fn document(filename: Filename<'_>, source: &str) -> Result<Document, Diagnostic
         },
     )?;
     Ok(if named {
-        document.read_from(filename.written.into())
+        document.given_as(filename.written.to_owned())
     } else {
         document
     })

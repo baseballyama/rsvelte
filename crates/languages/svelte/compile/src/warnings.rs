@@ -6,11 +6,12 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::{LineBreaks, LineColumn, LineIndex};
-use rsvelte_svelte_semantic::warnings::{self, Options};
+use rsvelte_svelte_semantic::warnings::{self, Options, Phase};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 
 use crate::Target;
+use crate::rejection::Rejection;
 
 /// `warnings.json`: what `compile(source, { runes: true })` returns as `warnings`.
 #[derive(Debug)]
@@ -29,6 +30,8 @@ pub(crate) struct Shown {
     client: Vec<Diagnostic>,
     /// The server's, only where the target changes them.
     server: Option<Vec<Diagnostic>>,
+    /// How many of either, from the first, the compiler emits before its analysis.
+    before_analysis: usize,
 }
 
 impl Shown {
@@ -38,6 +41,11 @@ impl Shown {
             _ => &self.client,
         }
     }
+
+    /// How many of [`Self::of`], from the first, the compiler emits before its analysis.
+    pub(crate) const fn before_analysis(&self) -> usize {
+        self.before_analysis
+    }
 }
 
 /// What `compile` reports besides its output: the warnings it shows, or the error that stops it.
@@ -45,18 +53,19 @@ impl Shown {
 pub(crate) struct Warned;
 
 impl Artifact for Warned {
-    type Output = Result<Shown, Diagnostic>;
+    type Output = Result<Shown, Rejection>;
 
     const NAME: &'static str = "svelte.compile.warnings";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        let component = (context.get::<Parsed>().as_ref()).map_err(|error| (**error).clone())?;
+        let component = (context.get::<Parsed>().as_ref())
+            .map_err(|error| Rejection::parsing((**error).clone()))?;
         let Some(resolution) = context.get::<Resolved>().as_ref() else {
             return Ok(Shown::default());
         };
         // The compile fails at parse time, before any warning.
         if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(resolution) {
-            return Err(error);
+            return Err(Rejection::parsing(error));
         }
         let Some(compiler_syntax_tree) = context.get::<Lowered>().as_ref() else {
             return Ok(Shown::default());
@@ -75,17 +84,21 @@ impl Artifact for Warned {
                 analysis,
                 context.source_text(),
                 // The suggested import is named as the component, after the file as written.
-                Some(document.file_path().to_str().unwrap_or(&document.path)),
+                Some(document.given_name()),
                 Options { server, ..OPTIONS },
             )
         };
         let found = find(false);
-        if let Some(error) = found.first_error(component, false) {
-            return Err(error);
+        if let Some((raised, error)) = found.first_raised_error(component, false) {
+            return Err(match raised.phase {
+                Phase::Parse | Phase::Scopes => Rejection::parsing(error),
+                _ => error.into(),
+            });
         }
         Ok(Shown {
             client: found.compiled().cloned().collect(),
             server: (found.by_target).then(|| find(true).compiled().cloned().collect()),
+            before_analysis: found.compiled_before_analysis(),
         })
     }
 }
@@ -108,7 +121,7 @@ impl Task for Warn {
                     json(shown, context.lines(LineBreaks::Newline)),
                 ),
             },
-            Err(error) => out.diagnostics.push(error.clone()),
+            Err(rejection) => out.diagnostics.push(rejection.diagnostic.clone()),
         }
     }
 }
