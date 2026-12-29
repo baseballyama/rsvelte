@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 import { VERSION } from 'svelte/compiler';
 
-import { compiler, type Compiler } from './compiler-api.js';
+import { compiler, type Compiler, type Outcome } from './compiler-api.js';
 
 const unused = () => {
 	throw new Error('not compiled');
@@ -31,8 +31,22 @@ test('another installed svelte stops the compiler and names both versions', () =
 	assert.equal(typeof compiler(binding('5.63.0'), '5.63.0').compile, 'function');
 });
 
+const COMPILED: Outcome = ['', '{"version":3,"sources":[],"names":[],"mappings":""}', '[]', ''];
+
+/** A binding that gives `outcome` for every component and records the `css` it was given. */
+function compiling(outcome: Outcome, given: unknown[] = []): Compiler {
+	const compile = (...options: unknown[]) => (given.push(options[7]), outcome);
+	return { VERSION, compile, compileModule: unused, parse: unused };
+}
+
+/** The outcome of an error that svelte raises before it asks `before`. */
+function failing(before?: 'runes' | 'css'): Outcome {
+	const at = { line: 1, column: 0, character: 0 };
+	return [JSON.stringify({ code: 'js_parse_error', message: 'x', start: at, end: at, before })];
+}
+
 test('a function for runes is asked with the filename as given, and its answer is checked', () => {
-	const rsvelte = compiler(binding(VERSION), VERSION);
+	const rsvelte = compiler(compiling(COMPILED), VERSION);
 	const asked: unknown[] = [];
 	const runes = (answer: unknown) => (options: { filename: string }) => {
 		asked.push(options.filename);
@@ -40,15 +54,60 @@ test('a function for runes is asked with the filename as given, and its answer i
 	};
 	const filename = '/project/src/App.svelte';
 	for (const answer of [true, undefined]) {
-		const options = { filename, rootDir: '/project', runes: runes(answer) };
-		assert.throws(() => rsvelte.compile('', options), /not compiled/);
+		rsvelte.compile('', { filename, rootDir: '/project', runes: runes(answer) });
 	}
 	assert.throws(
 		() => rsvelte.compile('', { filename, runes: runes(false) }),
 		/takes `runes` only as true/,
 	);
-	assert.throws(() => rsvelte.compile('', { runes: runes(true) }), /not compiled/);
+	rsvelte.compile('', { runes: runes(true) });
 	assert.deepEqual(asked, [filename, filename, filename, '(unknown)']);
+});
+
+test('the runes and css functions are not asked for an error svelte raises before them', () => {
+	for (const [before, expected] of [
+		['runes', []],
+		['css', ['runes']],
+		[undefined, ['runes', 'css']],
+	] as const) {
+		const rsvelte = compiler(compiling(failing(before)), VERSION);
+		const asked: string[] = [];
+		const options = {
+			runes: () => (asked.push('runes'), true),
+			css: () => (asked.push('css'), 'external'),
+		};
+		assert.throws(() => rsvelte.compile('', options), { name: 'CompileError' });
+		assert.deepEqual(asked, expected, String(before));
+	}
+});
+
+test('an option the component sets is taken over the function for it, as svelte takes it', () => {
+	for (const [sets, expected] of [
+		['css', ['runes']],
+		['runes', ['css']],
+		['css runes', []],
+	] as const) {
+		const outcome: Outcome = ['', COMPILED[1], '[]', sets];
+		const rsvelte = compiler(compiling(outcome), VERSION);
+		const asked: string[] = [];
+		rsvelte.compile('', {
+			runes: () => (asked.push('runes'), true),
+			css: () => (asked.push('css'), 'external'),
+		});
+		assert.deepEqual(asked, expected, sets);
+	}
+});
+
+test('a css function is compiled with again only when it asks for another css', () => {
+	for (const [answer, expected] of [
+		['external', [undefined]],
+		['injected', [undefined, 'injected']],
+	] as const) {
+		const given: unknown[] = [];
+		const rsvelte = compiler(compiling(COMPILED, given), VERSION);
+		rsvelte.compile('', { css: () => answer });
+		assert.deepEqual(given, expected, answer);
+	}
 });
 
 test('compileModule ignores runes and never asks a function for it, as svelte does', () => {

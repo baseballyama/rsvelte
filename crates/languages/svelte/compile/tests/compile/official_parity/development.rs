@@ -107,6 +107,7 @@ fn a_module_traces_a_function_that_starts_with_inspect_trace() {
         filename: "src/a.svelte.js".to_owned(),
         generate: Target::Client,
         dev: true,
+        ..ModuleCompileOptions::default()
     };
     let source = "export function f() { $inspect.trace(); return 1; }";
     let compiled = compile_module(source, &options).expect("compiles");

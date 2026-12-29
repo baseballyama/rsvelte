@@ -65,6 +65,16 @@ impl CompileWarnings {
         self.first_error_with(component, experimental_async, &[])
     }
 
+    /// [`Self::first_error`], with when the compiler raises it.
+    #[must_use]
+    pub fn first_raised_error(
+        &self,
+        component: &Component,
+        experimental_async: bool,
+    ) -> Option<(Raised, Diagnostic)> {
+        self.first_raised(component, experimental_async, &[])
+    }
+
     /// [`Self::first_error`] among these and the `others` that the compiler raises besides; the
     /// `experimental_async` among `others` are no error when that option is on.
     #[must_use]
@@ -74,6 +84,15 @@ impl CompileWarnings {
         experimental_async: bool,
         others: &[(Raised, Diagnostic)],
     ) -> Option<Diagnostic> {
+        (self.first_raised(component, experimental_async, others)).map(|(_, error)| error)
+    }
+
+    fn first_raised(
+        &self,
+        component: &Component,
+        experimental_async: bool,
+        others: &[(Raised, Diagnostic)],
+    ) -> Option<(Raised, Diagnostic)> {
         let awaits = self
             .awaits
             .iter()
@@ -86,7 +105,7 @@ impl CompileWarnings {
                 };
                 (raised, Err(span))
             });
-        let (_, first) = self
+        let (raised, first) = self
             .errors
             .iter()
             .chain(
@@ -97,7 +116,7 @@ impl CompileWarnings {
             .map(|(raised, error)| (*raised, Ok(error)))
             .chain(awaits)
             .min_by_key(|(raised, _)| *raised)?;
-        Some(first.map_or_else(
+        let first = first.map_or_else(
             |span| {
                 error(
                     "experimental_async",
@@ -107,6 +126,7 @@ impl CompileWarnings {
                 )
             },
             Clone::clone,
-        ))
+        );
+        Some((raised, first))
     }
 }
