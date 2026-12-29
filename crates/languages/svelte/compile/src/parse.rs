@@ -11,7 +11,7 @@ mod template;
 pub(crate) mod transfer;
 
 use comments::Comment;
-use estree::Writer;
+use estree::{Reading, Writer};
 use oxc_estree::ESTree;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::performance::stack::for_text;
@@ -346,8 +346,11 @@ impl<'a> Printer<'a> {
             self.character(content_end),
             script.span,
             content_end,
-            candidates,
-            self.out.origin(script.content.start_offset, true),
+            Reading {
+                candidates,
+                origin: self.out.origin(script.content.start_offset, true),
+                expression: None,
+            },
             markup_comments,
             self.component.javascript.get_program_tokens(script.program),
         );
@@ -416,7 +419,25 @@ impl<'a> Printer<'a> {
 
     fn expression(&mut self, expression: rsvelte_typescript_tree::ExpressionIdentifier) {
         let expression = self.component.javascript.get_expression(expression);
-        self.javascript(expression);
+        self.read_expression(expression, None, 0);
+    }
+
+    /// An expression svelte reads with the parentheses around it, but for the outermost `outside`
+    /// pairs. It started to read at `read`, or at the expression's own start.
+    fn read_expression(
+        &mut self,
+        expression: &(impl ESTree + oxc_span::GetSpan),
+        read: Option<u32>,
+        outside: usize,
+    ) {
+        // Parentheses only place comments, and the start of the read where lines need it.
+        let span = if self.comments.is_empty() && self.out.plain() {
+            expression.span()
+        } else {
+            self.out.with_parentheses(expression.span(), outside)
+        };
+        let reading = self.reading(span, read, Some(span));
+        self.out.javascript(expression, reading);
     }
 
     /// A JavaScript part of the template, with the comments acorn reads around it.
@@ -425,22 +446,42 @@ impl<'a> Printer<'a> {
     }
 
     /// A part that one acorn read starting at `read` holds with others, as svelte reads the
-    /// identifiers of a `{@debug}` or a snippet's parameters.
+    /// parameters of a snippet.
     fn javascript_read(&mut self, node: &(impl ESTree + oxc_span::GetSpan), read: Option<u32>) {
-        let comments = self
-            .out
-            .enclosed_candidates()
-            .unwrap_or_else(|| self.comments_around(node.span()));
-        let origin = self.read_origin(node.span(), comments.clone(), read);
-        self.out.javascript(node, comments, origin);
+        let reading = self.reading(node.span(), read, None);
+        self.out.javascript(node, reading);
     }
 
-    /// Parts that `write` writes as children of a node at `span`, which the acorn read that
-    /// starts at `read` returns and svelte drops: the comments before its start are its own.
-    fn enclosed(&mut self, span: oxc_span::Span, read: u32, write: impl FnOnce(&mut Self)) {
+    /// How svelte reads the part at `span`, from `read` or from its own start.
+    fn reading(
+        &self,
+        span: oxc_span::Span,
+        read: Option<u32>,
+        expression: Option<oxc_span::Span>,
+    ) -> Reading {
+        let candidates =
+            (self.out.enclosed_candidates()).unwrap_or_else(|| self.comments_around(span));
+        let read = read.unwrap_or_else(|| self.read_start(span, candidates.clone()));
+        Reading {
+            origin: self.out.origin(read, false),
+            candidates,
+            expression,
+        }
+    }
+
+    /// Parts that `write` writes as children of a node at `span`, which the acorn read from
+    /// `read`, or from its own start, returns and svelte drops: the comments before its start are
+    /// its own. `write` gets where the read started.
+    fn enclosed(
+        &mut self,
+        span: oxc_span::Span,
+        read: Option<u32>,
+        write: impl FnOnce(&mut Self, u32),
+    ) {
         let candidates = self.comments_around(span);
-        let origin = self.out.origin(read, false);
-        self.out.read_comments(candidates.clone(), origin);
+        let read = read.unwrap_or_else(|| self.read_start(span, candidates.clone()));
+        self.out
+            .read_comments(candidates.clone(), self.out.origin(read, false));
         let first = candidates.start
             + self.comments[candidates.clone()]
                 .partition_point(|comment| comment.span.start_offset < span.start);
@@ -448,21 +489,14 @@ impl<'a> Printer<'a> {
             candidates: (first, candidates.end),
             end: span.end,
         }));
-        write(self);
+        write(self, read);
         self.out.enclose(outer);
     }
 
-    /// Where the acorn read of a part starts: at `read`, or by itself at its first comment
-    /// or token.
-    fn read_origin(
-        &self,
-        span: oxc_span::Span,
-        comments: std::ops::Range<usize>,
-        read: Option<u32>,
-    ) -> Origin {
+    /// Where acorn starts to read a part by itself: at its first comment or token.
+    fn read_start(&self, span: oxc_span::Span, comments: std::ops::Range<usize>) -> u32 {
         let first = self.comments[comments].first().map(|c| c.span.start_offset);
-        let at = read.unwrap_or_else(|| first.map_or(span.start, |c| c.min(span.start)));
-        self.out.origin(at, false)
+        first.map_or(span.start, |comment| comment.min(span.start))
     }
 
     /// The comments inside `span` and those only whitespace apart from it.

@@ -91,6 +91,12 @@ impl Parser<'_, '_> {
                 );
             }
         };
+        // Upstream looks for the `}` from the declaration's end, so a comment after it is an error.
+        let end = declaration.span.end;
+        if (self.builder.recorded().end()).is_some_and(|recorded| recorded > end) {
+            self.position = end as usize;
+            self.close_mustache()?;
+        }
         self.javascript_region(start_offset, next);
         Ok(Some(self.builder.keep_declaration(declaration.unbox())))
     }

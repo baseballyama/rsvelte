@@ -2,11 +2,20 @@
 //! parents. oxc's serializer writes a node's span after its children, so what needs a node's span
 //! before its children reads it from a first pass.
 
+use rsvelte_kernel::source::positions::Span;
+
+/// The wrapper svelte replaces with its expression, which takes its comments.
+pub(super) const PARENTHESES: &str = "ParenthesizedExpression";
+/// The wrapper svelte replaces with its expression, and drops with its comments.
+const ASSERTION: &str = "TSAsExpression";
+
 /// The nodes of one JavaScript part, in the order the serializer opens them.
 #[derive(Default)]
 pub(super) struct Shape {
     pub(super) nodes: Vec<Shaped>,
     open: Vec<u32>,
+    /// How many nodes [`Self::wrap`] added after those the serializer opened.
+    wrappers: usize,
 }
 
 pub(super) struct Shaped {
@@ -27,6 +36,58 @@ impl Shape {
     pub(super) fn clear(&mut self) {
         self.nodes.clear();
         self.open.clear();
+        self.wrappers = 0;
+    }
+
+    /// How many nodes the serializer opened. The rest are wrappers.
+    pub(super) const fn written(&self) -> usize {
+        self.nodes.len() - self.wrappers
+    }
+
+    /// Puts a node of `kind` at `[start, end)` around the node `inner`: one that acorn read, and
+    /// that svelte takes out after it attached the comments.
+    pub(super) fn wrap(&mut self, inner: u32, kind: &'static str, start: u32, end: u32) {
+        let wrapper = self.nodes.len() as u32;
+        let inner = &mut self.nodes[inner as usize];
+        let outer = Shaped {
+            kind,
+            start,
+            end,
+            parent: inner.parent.replace(wrapper),
+            key: std::mem::replace(&mut inner.key, "expression"),
+            place: inner.place.take(),
+            length: 0,
+        };
+        self.nodes.push(outer);
+        self.wrappers += 1;
+    }
+
+    /// The outermost wrapper of the written node `node`, or the node itself.
+    pub(super) fn outermost(&self, mut node: u32) -> u32 {
+        while let Some(parent) = self.nodes[node as usize].parent
+            && parent as usize >= self.written()
+        {
+            node = parent;
+        }
+        node
+    }
+
+    /// Puts back the assertion acorn read on an `{#each}` context: around `operand`, up to `end`,
+    /// where the nodes that hold it end too.
+    pub(super) fn wrap_assertion(&mut self, operand: Span, end: u32) {
+        let is_operand =
+            |node: &Shaped| (node.start, node.end) == (operand.start_offset, operand.end_offset);
+        let Some(node) = self.nodes.iter().position(is_operand) else {
+            return;
+        };
+        let node = self.outermost(node as u32);
+        let mut holder = self.nodes[node as usize].parent;
+        self.wrap(node, ASSERTION, self.nodes[node as usize].start, end);
+        while let Some(index) = holder {
+            let node = &mut self.nodes[index as usize];
+            node.end = end;
+            holder = node.parent;
+        }
     }
 
     pub(super) fn open(&mut self, kind: &'static str, key: &'static str, place: Option<u32>) {
