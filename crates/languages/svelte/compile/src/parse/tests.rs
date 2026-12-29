@@ -156,10 +156,12 @@ fn a_part_counts_lines_from_where_its_parse_starts() {
 fn the_parts_of_one_read_count_the_terminators_between_them() {
     for (source, b) in [("{@debug a,\u{2028}b}", 11), ("{ @debug a,\u{2028}b}", 12)] {
         let json = syntax_tree(source);
-        assert!(json.contains(&format!(
-            r#""name":"b","start":{b},"end":{},"loc":{{"start":{{"line":2,"column":0}},"end":{{"line":2,"column":1}}}}"#,
-            b + 1
-        )), "{json}");
+        let place = concat!(
+            r#""loc":{"start":{"line":2,"column":0},"#,
+            r#""end":{"line":2,"column":1}}"#
+        );
+        let b = format!(r#""name":"b","start":{b},"end":{},{place}"#, b + 1);
+        assert!(json.contains(&b), "{json}");
     }
     // A snippet's parameters are one read and its body is another.
     let json = syntax_tree("{#snippet s(a,\u{2028}b)}{a}{/snippet}");
