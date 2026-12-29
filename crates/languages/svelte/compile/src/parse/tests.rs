@@ -152,6 +152,13 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_textarea_decodes_its_text_as_an_attribute_value() {
+    let json = syntax_tree("<textarea>&notit</textarea><p>&notit</p>");
+    assert!(json.contains(r#""raw":"&notit","data":"&notit""#));
+    assert!(json.contains(r#""raw":"&notit","data":"¬it""#));
+}
+
+#[test]
 fn a_stylesheet_name_keeps_an_escape_that_is_not_hexadecimal() {
     let json = syntax_tree(r"<style>.b\+, .\31 0 { color: red }</style>");
     assert!(json.contains(r#""type":"ClassSelector","name":"b\\+""#));
