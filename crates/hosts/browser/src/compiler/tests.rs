@@ -5,6 +5,7 @@ fn a_component_compiles_to_the_strings_of_its_outcome() {
     let strings = compile(
         "<p>{a}</p><style>p { color: red }</style>",
         Some("App.svelte".to_owned()),
+        None,
         Some("server".to_owned()),
         None,
         None,
@@ -19,7 +20,7 @@ fn a_component_compiles_to_the_strings_of_its_outcome() {
 
 #[test]
 fn a_module_compiles_without_a_stylesheet() {
-    let strings = compile_module("export const a = $state(1);", None, None, None).unwrap();
+    let strings = compile_module("export const a = $state(1);", None, None, None, None).unwrap();
     assert_eq!(strings.len(), 3);
     assert!(strings[0].contains("export const a = 1;"), "{}", strings[0]);
 }

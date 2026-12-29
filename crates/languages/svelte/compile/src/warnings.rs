@@ -66,6 +66,7 @@ impl Artifact for Warned {
         } else {
             None
         };
+        let document = context.document;
         let find = |server| {
             warnings::warnings(
                 component,
@@ -73,7 +74,8 @@ impl Artifact for Warned {
                 resolution,
                 analysis,
                 context.source_text(),
-                Some(&context.document.path),
+                // The suggested import is named as the component, after the file as written.
+                Some(document.file_path().to_str().unwrap_or(&document.path)),
                 Options { server, ..OPTIONS },
             )
         };

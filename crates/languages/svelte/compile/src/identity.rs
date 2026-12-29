@@ -40,7 +40,7 @@ impl OutputIdentity {
     pub fn build(input: &ComponentInput<'_>) -> Self {
         let filename = hashed_name(input.filename);
         Self {
-            name: component_name(input.filename),
+            name: component_name(input.file),
             head_hash: input
                 .compiler_syntax_tree
                 .elements()

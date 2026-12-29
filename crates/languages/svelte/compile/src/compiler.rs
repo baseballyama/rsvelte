@@ -4,6 +4,7 @@
 
 use std::sync::{Arc, OnceLock};
 
+pub(crate) use filename::Filename;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Diagnostic;
@@ -24,8 +25,11 @@ pub const UNKNOWN_FILENAME: &str = "(unknown)";
 /// The official `CompileOptions` that this compiler reads. Components are always in runes mode.
 #[derive(Clone, Debug)]
 pub struct CompileOptions {
-    /// The component name and the default CSS hash derive from it.
+    /// The component's name derives from it, and its CSS hash from it below `root_dir`.
     pub filename: String,
+    /// The official `rootDir`: the hashes, `$.FILENAME` and the diagnostics name the file below
+    /// it.
+    pub root_dir: Option<String>,
     pub generate: Target,
     pub development: Development,
     pub preserve_whitespace: bool,
@@ -38,6 +42,7 @@ impl Default for CompileOptions {
     fn default() -> Self {
         Self {
             filename: UNKNOWN_FILENAME.to_owned(),
+            root_dir: None,
             generate: Target::Client,
             development: Development::default(),
             preserve_whitespace: false,
@@ -67,6 +72,7 @@ pub fn injects_stylesheet(stylesheet: Option<&str>) -> Result<bool, String> {
 #[derive(Clone, Debug)]
 pub struct ModuleCompileOptions {
     pub filename: String,
+    pub root_dir: Option<String>,
     pub generate: Target,
     pub dev: bool,
 }
@@ -75,6 +81,7 @@ impl Default for ModuleCompileOptions {
     fn default() -> Self {
         Self {
             filename: UNKNOWN_FILENAME.to_owned(),
+            root_dir: None,
             generate: Target::Client,
             dev: false,
         }
@@ -110,10 +117,33 @@ pub struct Stylesheet {
 /// The first [`Diagnostic`]: what the official compiler rejects, or what this port does not
 /// handle yet.
 pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
+    compile_reported(source, options).map_err(|failure| failure.diagnostic)
+}
+
+/// Why a compile failed, and whether the source parsed, which the `filename` of the report
+/// depends on.
+pub(crate) struct Failure {
+    pub(crate) diagnostic: Diagnostic,
+    pub(crate) parsed: bool,
+}
+
+impl Failure {
+    const fn unparsed(diagnostic: Diagnostic) -> Self {
+        Self {
+            diagnostic,
+            parsed: false,
+        }
+    }
+}
+
+pub(crate) fn compile_reported(
+    source: &str,
+    options: &CompileOptions,
+) -> Result<CompileResult, Failure> {
     for_text(source.len(), || compile_component(source, options))
 }
 
-fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
+fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileResult, Failure> {
     let (preserve_whitespace, inject_stylesheet) =
         (options.preserve_whitespace, options.inject_stylesheet);
     let own = (options.css_hash.clone()).map(|stylesheet_hash| {
@@ -126,9 +156,14 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<CompileRe
     let registry = own
         .as_ref()
         .unwrap_or_else(|| shared_registry(preserve_whitespace, inject_stylesheet));
-    let document = document(&options.filename, source)?;
+    let filename = Filename::new(&options.filename, options.root_dir.as_deref());
+    let document = document(filename, source).map_err(Failure::unparsed)?;
     let context = DocumentContext::new(&document, registry.artifacts());
-    let compiled = crate::task::compiled(&context, options.generate, options.development, true)?;
+    let compiled = crate::task::compiled(&context, options.generate, options.development, true)
+        .map_err(|diagnostic| Failure {
+            diagnostic,
+            parsed: rsvelte_svelte_semantic::javascript_error::fully_parsed(&context).is_ok(),
+        })?;
     let map = compiled.javascript.source_map(
         context.source_text(),
         context.lines(LineBreaks::Newline),
@@ -193,24 +228,37 @@ pub fn compile_module(
     source: &str,
     options: &ModuleCompileOptions,
 ) -> Result<CompileResult, Diagnostic> {
+    compile_module_reported(source, options).map_err(|failure| failure.diagnostic)
+}
+
+pub(crate) fn compile_module_reported(
+    source: &str,
+    options: &ModuleCompileOptions,
+) -> Result<CompileResult, Failure> {
     for_text(source.len(), || compile_javascript(source, options))
 }
 
 fn compile_javascript(
     source: &str,
     options: &ModuleCompileOptions,
-) -> Result<CompileResult, Diagnostic> {
-    let document = document(&options.filename, source)?;
+) -> Result<CompileResult, Failure> {
+    let filename = Filename::new(&options.filename, options.root_dir.as_deref());
+    let document = document(filename, source).map_err(Failure::unparsed)?;
     let lines = rsvelte_kernel::source::positions::LineIndex::new(source);
     // The official one reads JavaScript whatever the name says.
-    let read = crate::module::read(&document, oxc_span::SourceType::mjs())?;
+    let read =
+        crate::module::read(&document, oxc_span::SourceType::mjs()).map_err(Failure::unparsed)?;
     let module = crate::module::compiled(
         &read,
         &document,
         options.generate,
         options.dev,
         Some(&lines),
-    )?;
+    )
+    .map_err(|diagnostic| Failure {
+        diagnostic,
+        parsed: true,
+    })?;
     let map = module
         .javascript
         .source_map(source, &lines, source_name(&options.filename));
@@ -232,15 +280,27 @@ pub(crate) fn source_name(filename: &str) -> &str {
         .map_or(filename, |at| &filename[at + 1..])
 }
 
-fn document(filename: &str, source: &str) -> Result<Document, Diagnostic> {
-    Document::new(filename.to_owned(), source.to_owned()).map_err(|DocumentError::TooLarge(n)| {
-        Diagnostic::error(
-            "svelte.compile.too_large",
-            format!("the source is {n} bytes, too long for 32-bit positions"),
-            Span::new(0, 0),
-        )
+/// The document named as the output names it, read from the file as the caller wrote it, which
+/// the component's name comes from.
+fn document(filename: Filename<'_>, source: &str) -> Result<Document, Diagnostic> {
+    let relative = filename.relative();
+    let named = relative != filename.written;
+    let document = Document::new(relative.into_owned(), source.to_owned()).map_err(
+        |DocumentError::TooLarge(n)| {
+            Diagnostic::error(
+                "svelte.compile.too_large",
+                format!("the source is {n} bytes, too long for 32-bit positions"),
+                Span::new(0, 0),
+            )
+        },
+    )?;
+    Ok(if named {
+        document.read_from(filename.written.into())
+    } else {
+        document
     })
 }
 
+mod filename;
 #[cfg(test)]
 mod tests;

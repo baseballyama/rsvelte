@@ -150,6 +150,7 @@ pub(crate) fn compiled(
         compiler_syntax_tree: &compiler_syntax_tree,
         style: None,
         filename: &document.path,
+        file: &document.path,
         source_text: &document.text,
     });
     let basename =
