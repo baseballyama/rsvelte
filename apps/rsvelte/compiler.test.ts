@@ -113,7 +113,11 @@ test('the filename and rootDir name the component, its classes and its reports a
 			assert.equal(ours.css?.code, theirs.css?.code, label);
 			assert.deepEqual(ours.warnings.map(fields), theirs.warnings.map(fields), label);
 			// An error svelte raises as it parses, as it reads the scopes, and after.
-			for (const source of ['<div></p>', '<script>let $a = 1;</script>', '<script>$state(1);</script>']) {
+			for (const source of [
+				'<div></p>',
+				'<script>let $a = 1;</script>',
+				'<script>$state(1);</script>',
+			]) {
 				const named = (compiler: typeof official) => {
 					const { code, filename } = thrown(() => compiler.compile(source, options));
 					return { code, filename };
@@ -125,7 +129,13 @@ test('the filename and rootDir name the component, its classes and its reports a
 });
 
 test('the runes and css functions are asked as far as svelte gets', () => {
-	for (const source of [COMPONENT, '<p>{</p>', '<script>console.log($$b);</script>']) {
+	for (const source of [
+		COMPONENT,
+		'<p>{</p>',
+		'<script>console.log($$b);</script>',
+		'<svelte:options css="injected" runes /><p>a</p><style>p { color: red }</style>',
+		'<script lang="ts">enum E { A }</script>',
+	]) {
 		const asked = (compiler: typeof official) => {
 			const calls: string[] = [];
 			const options = {

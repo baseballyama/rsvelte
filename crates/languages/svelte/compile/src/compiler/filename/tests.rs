@@ -37,4 +37,8 @@ fn a_parse_error_names_the_file_before_the_root_is_dropped() {
     assert_eq!(filename.reported(true).as_deref(), Some("App.svelte"));
     let unnamed = Filename::new(crate::UNKNOWN_FILENAME, None);
     assert_eq!(unnamed.reported(true), None);
+    // The official compiler omits the name only while it is still the placeholder.
+    let shortened = Filename::new(crate::UNKNOWN_FILENAME, Some("("));
+    assert_eq!(shortened.reported(false), None);
+    assert_eq!(shortened.reported(true).as_deref(), Some("unknown)"));
 }

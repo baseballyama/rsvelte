@@ -9,7 +9,7 @@ import { held, syntaxTree } from './syntax-tree.js';
  * @typedef {{ line: number, column: number, character: number }} Position
  * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css' }} Report The function svelte has not asked yet when it raises an error.
  * @typedef {{ runes(): void, css(): unknown }} Ask
- * @typedef {[code: string, map: string, warnings: string, stylesheet?: string, stylesheetMap?: string]} Compiled
+ * @typedef {[code: string, map: string, warnings: string, sets: string, stylesheet?: string, stylesheetMap?: string]} Compiled The options `<svelte:options>` sets, `sets`, are separated by spaces.
  * @typedef {Compiled | [error: string]} Outcome The error and the warnings are JSON, a Report and a Report[].
  * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: string | null }} Parsed
  * @typedef {{
@@ -89,7 +89,11 @@ export function compiler(binding, installed) {
 			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
-			return result(source, options, binding.compileModule(source, filename, rootDir, generate, dev));
+			return result(
+				source,
+				options,
+				binding.compileModule(source, filename, rootDir, generate, dev),
+			);
 		},
 		/**
 		 * The modern AST, strict or loose: the legacy one is not supported.
@@ -128,7 +132,8 @@ function taken(options, names) {
 		runes: () => {
 			if (typeof options.runes === 'function') check('runes', options.runes(asked));
 		},
-		css: () => typed('css', 'string', typeof options.css === 'function' ? options.css(asked) : options.css),
+		css: () =>
+			typed('css', 'string', typeof options.css === 'function' ? options.css(asked) : options.css),
 	};
 }
 
@@ -162,11 +167,13 @@ function asking(options, ask, run) {
 	}
 	const given = typeof options.css === 'function' ? undefined : typed('css', 'string', options.css);
 	const first = run(given);
-	/** @type {Report['before']} */
-	const before = first.length === 1 ? JSON.parse(first[0]).before : undefined;
-	if (before === 'runes') return first;
-	ask.runes();
-	if (before === 'css') return first;
+	/** @type {Report | undefined} */
+	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
+	if (report?.before === 'runes') return first;
+	// svelte takes an option that `<svelte:options>` sets over the caller's function.
+	const sets = report === undefined ? first[3] : '';
+	if (!sets.includes('runes')) ask.runes();
+	if (report?.before === 'css' || sets.includes('css')) return first;
 	const css = ask.css();
 	return (css ?? 'external') === (given ?? 'external') ? first : run(css);
 }
@@ -208,7 +215,7 @@ function result(source, options, outcome) {
 	if (outcome.length === 1) {
 		throw compileError(diagnostic(source, JSON.parse(outcome[0])));
 	}
-	const [code, map, warnings, stylesheet, stylesheetMap] = outcome;
+	const [code, map, warnings, , stylesheet, stylesheetMap] = outcome;
 	return {
 		js: { code, map: sourceMap(map, source, options.sourcemap) },
 		css:

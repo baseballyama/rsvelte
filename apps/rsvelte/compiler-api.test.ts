@@ -31,7 +31,7 @@ test('another installed svelte stops the compiler and names both versions', () =
 	assert.equal(typeof compiler(binding('5.63.0'), '5.63.0').compile, 'function');
 });
 
-const COMPILED = ['', '{"version":3,"sources":[],"names":[],"mappings":""}', '[]'];
+const COMPILED = ['', '{"version":3,"sources":[],"names":[],"mappings":""}', '[]', ''];
 
 /** A binding that gives `outcome` for every component and records the `css` it was given. */
 function compiling(outcome: string[], given: unknown[] = []): Compiler {
@@ -78,6 +78,23 @@ test('the runes and css functions are not asked for an error svelte raises befor
 		};
 		assert.throws(() => rsvelte.compile('', options), { name: 'CompileError' });
 		assert.deepEqual(asked, expected, String(before));
+	}
+});
+
+test('an option the component sets is taken over the function for it, as svelte takes it', () => {
+	for (const [sets, expected] of [
+		['css', ['runes']],
+		['runes', ['css']],
+		['css runes', []],
+	] as const) {
+		const outcome = [...COMPILED.slice(0, 3), sets];
+		const rsvelte = compiler(compiling(outcome), VERSION);
+		const asked: string[] = [];
+		rsvelte.compile('', {
+			runes: () => (asked.push('runes'), true),
+			css: () => (asked.push('css'), 'external'),
+		});
+		assert.deepEqual(asked, expected, sets);
 	}
 });
 

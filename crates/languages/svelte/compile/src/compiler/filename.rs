@@ -32,16 +32,15 @@ impl<'a> Filename<'a> {
     }
 
     /// The `filename` of a diagnostic: `state.filename`, which the official compiler shortens by
-    /// `rootDir` only once it has parsed the source and checked its names. `None` for a source
-    /// without a name.
+    /// `rootDir` only once it has parsed the source and checked its names. `None` while it is the
+    /// name of a source without one.
     pub(crate) fn reported(self, adjusted: bool) -> Option<Cow<'a, str>> {
-        (self.written != UNKNOWN_FILENAME).then(|| {
-            if adjusted {
-                self.relative()
-            } else {
-                forward(self.written)
-            }
-        })
+        let name = if adjusted {
+            self.relative()
+        } else {
+            forward(self.written)
+        };
+        (name != UNKNOWN_FILENAME).then_some(name)
     }
 }
 
