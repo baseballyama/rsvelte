@@ -69,3 +69,17 @@ fn the_loose_parser_keeps_the_comments_acorn_read_before_it_failed() {
     let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
     assert_eq!(comments, [(14, 23)]);
 }
+
+#[test]
+fn an_async_generic_arrow_after_a_line_break_parses() {
+    for head in [
+        "async <T>(a: T)",
+        "async <T>(a)",
+        "async <T>()",
+        "async <T>(a: T): Promise<T>",
+    ] {
+        let source = format!("<script lang=\"ts\"></script>{{{head}\n=> a}}");
+        assert!(parse(&source).is_ok(), "modern {source:?}");
+        assert!(parse_loose(&source).is_ok(), "loose {source:?}");
+    }
+}

@@ -5,6 +5,7 @@ use oxc_diagnostics::OxcDiagnostic;
 use oxc_parser::{Kind, Token};
 
 use super::Unchecked;
+use super::locator::arrow::Read;
 use super::locator::{Find, Holder, Locator, Reading, locate};
 use super::word::{Home, home};
 use crate::TypeScriptReader;
@@ -75,6 +76,11 @@ fn acorn_accepts(
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
+        "1200" => {
+            let mut locator = Locator::new(start, end, Find::ArrowStop);
+            visit(&mut locator);
+            matches!(locator.arrow, Some(Read::Whole))
+        }
         // TypeScript's emit keeps an abstract member's body and drops `abstract`, also on a
         // private name that oxc labels instead of the modifier, and lowers a parameter property
         // with a binding pattern as a plain parameter.
@@ -231,9 +237,10 @@ fn before_arrow(
     visit(&mut locator);
     AcornStop {
         at: locator.found.map_or(start, |(at, _)| at),
-        head: (locator.typed_arrow)
-            .filter(|arrow| Some(arrow.end) == last.map(Token::end))
-            .map(|arrow| arrow.start),
+        head: match locator.arrow {
+            Some(Read::Head(arrow)) if Some(arrow.end) == last.map(Token::end) => Some(arrow.start),
+            _ => None,
+        },
     }
 }
 

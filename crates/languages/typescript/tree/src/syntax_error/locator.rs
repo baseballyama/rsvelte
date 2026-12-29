@@ -8,7 +8,7 @@ use oxc_span::GetSpan;
 use super::word::Home;
 use crate::namespace_redeclarations::rewritten;
 
-mod arrow;
+pub(super) mod arrow;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -43,9 +43,8 @@ pub struct Locator {
     /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
     /// last, with what a parameter of each is.
     parameter_lists: Vec<(oxc_span::Span, Of)>,
-    /// For [`Find::ArrowStop`], the arrow, if acorn reads its typed head as an expression, which
-    /// oxc does not.
-    pub(super) typed_arrow: Option<oxc_span::Span>,
+    /// For [`Find::ArrowStop`], what acorn reads of the arrow, where it reads more than oxc.
+    pub(super) arrow: Option<arrow::Read>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -180,7 +179,7 @@ impl Locator {
             heads: Vec::new(),
             method_parameters: (oxc_span::Span::new(0, 0), false),
             parameter_lists: Vec::new(),
-            typed_arrow: None,
+            arrow: None,
             rest: AroundRest {
                 ambient: false,
                 reading: Reading::Binding,
@@ -375,11 +374,12 @@ impl Locator {
     }
 
     fn enter_arrow(&mut self, kind: AstKind<'_>) {
-        if let AstKind::ArrowFunctionExpression(it) = kind
-            && let Some((stop, read)) = arrow::stop_before(it, self.label)
-        {
+        let AstKind::ArrowFunctionExpression(it) = kind else {
+            return;
+        };
+        if let Some((stop, read)) = arrow::stop_before(it, self.label) {
             self.found = Some((stop, kind.ty()));
-            self.typed_arrow = read.then_some(it.span);
+            self.arrow = read;
         }
     }
 
