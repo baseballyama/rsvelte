@@ -234,6 +234,8 @@ unescaped_backticks = "deny"
 # the one the rest of oxc uses.
 [patch.crates-io]
 oxc_allocator = { git = "https://github.com/baseballyama/oxc", rev = "9ac90636d1d459c2a11940ca3d852c3a120c8d59" }
+# The fix of https://github.com/oxc-project/oxc-css-parser/pull/264, until a release has it.
+oxc-css-parser = { git = "https://github.com/baseballyama/oxc-css-parser", rev = "5cc8738f7a280a0936362e4901b8fb4daf874e6a" }
 
 [profile.release]
 debug = "line-tables-only"

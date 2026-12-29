@@ -39291,6 +39291,22 @@ export default function _3c9177aca4c2422($$renderer) {
 	}
 }
 
+=== 254 css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/fd7f6d7589220824.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 3,
+		"column": 1,
+		"character": 57
+	},
+	"end": {
+		"line": 3,
+		"column": 1,
+		"character": 57
+	}
+}
+
 === 62 css_identifier_required/a_name_that_merely_contains_or_starts_near_a_digit_is_fine/11e2201304f6baee.svelte	css
 
 @media (min-width: 1px) { p.svelte-1n93hao { color: red; } }

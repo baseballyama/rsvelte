@@ -6539,6 +6539,10 @@ https://svelte.dev/e/css_expected_identifier
 Expected a valid CSS identifier
 https://svelte.dev/e/css_expected_identifier
 
+=== 77 css_identifier_required/a_name_may_not_start_with_a_digit_or_a_hyphen_digit/fd7f6d7589220824.svelte	error.txt
+Expected a valid CSS identifier
+https://svelte.dev/e/css_expected_identifier
+
 === 197 css_identifier_required/a_name_that_merely_contains_or_starts_near_a_digit_is_fine/11e2201304f6baee.svelte	completion.txt
 2:1 402 0 2f541e8ae49bb912
 2:26 1087 0 53858772d7bde73c
