@@ -162,6 +162,12 @@
 			"enabled": false
 		},
 		{
+			"description": "The bundle of oxlint's JS plugins uses the versions oxlint locks, so these move with the oxc fork.",
+			"matchFileNames": ["tools/oxc-fork/package.json"],
+			"matchDepNames": ["@typescript-eslint/scope-manager", "ajv", "eslint", "esquery"],
+			"enabled": false
+		},
+		{
 			"description": "The performance image reproduces the CI runner, ubuntu-24.04, so its base image moves with the runner.",
 			"matchManagers": ["dockerfile"],
 			"matchDepNames": ["ubuntu"],
