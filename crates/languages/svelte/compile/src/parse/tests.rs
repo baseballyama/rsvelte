@@ -107,3 +107,22 @@ fn an_abstract_or_accessor_member_is_a_plain_member_with_its_modifier() {
     assert_eq!(shape(2), ("PropertyDefinition", false, true));
     assert_eq!(shape(3), ("PropertyDefinition", true, true));
 }
+
+#[test]
+fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_parameters() {
+    let source = "<script lang=\"ts\">class C { m</* c */ T> (a: T) {} }\
+                  const o = { n<T>() {} };</script>";
+    let tree: serde_json::Value = serde_json::from_str(&syntax_tree(source)).expect("JSON");
+    let body = &tree["instance"]["content"]["body"];
+    let method = &body[0]["body"]["body"][0];
+    let at = |text: &str| source.find(text).expect("in the source");
+    assert_eq!(method["typeParameters"]["start"], at("</*"));
+    assert_eq!(method["value"]["start"], at("(a"));
+    assert!(method["value"].get("typeParameters").is_none());
+    let comment = &method["typeParameters"]["params"][0]["leadingComments"][0]["value"];
+    assert_eq!(comment, " c ");
+    // An object's method keeps them in its function, which starts at its parameters too.
+    let function = &body[1]["declarations"][0]["init"]["properties"][0]["value"];
+    assert_eq!(function["start"], at("() {} }"));
+    assert!(function["typeParameters"].is_object());
+}
