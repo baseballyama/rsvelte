@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::Expression;
 use oxc_ast_visit::Visit;
+use oxc_formatter::HostSequence;
 use oxc_formatter_core::FormatElement;
 use oxc_parser::Kind;
 use rsvelte_document_printer::{Embedding, write};
@@ -155,8 +156,9 @@ impl<'x> Printer<'_, '_, 'x> {
     }
 
     /// Whether the plugin's `removeParentheses` keeps a bare sequence's parentheses, by the
-    /// comments before it: it keeps them after a block comment on one line, and removes them after
-    /// a lone other comment. After another comment, it removes only the closing one.
+    /// comments before it: it keeps them after a block comment on one line, and after a lone one
+    /// that ends on the sequence's line, and removes them after a lone other comment. After
+    /// another comment, it removes only the closing one.
     fn sequence_keeps_parentheses(&self, expression: Span) -> R<bool> {
         let mut comments = (self
             .c
@@ -175,7 +177,8 @@ impl<'x> Printer<'_, '_, 'x> {
             lone = false;
         }
         let text = first.span.text(self.source_text);
-        if text.starts_with("/*") && !text.contains(['\n', '\r']) {
+        let block = text.starts_with("/*");
+        if block && !text.contains(['\n', '\r']) {
             return Ok(true);
         }
         if !lone {
@@ -184,7 +187,8 @@ impl<'x> Printer<'_, '_, 'x> {
                 first.span,
             ));
         }
-        Ok(false)
+        let between = Span::new(first.span.end_offset, expression.start_offset);
+        Ok(block && !between.text(self.source_text).contains(['\n', '\r']))
     }
 
     /// The plugin's `getText` of a template expression: from its first leading comment to its
@@ -266,7 +270,13 @@ impl<'x> Printer<'_, '_, 'x> {
             ));
         }
         let text = span.text(self.source_text);
-        let mut ir = self.format_javascript(text, None, span, Part::Statement, false)?;
+        let mut ir = self.format_javascript(
+            text,
+            None,
+            span,
+            (Part::Statement, HostSequence::Code),
+            false,
+        )?;
         if !plain {
             trim_semicolon(&mut ir);
         }

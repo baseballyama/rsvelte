@@ -55,6 +55,8 @@ fn prelude(source: &'static str) -> Prelude {
     let mut parsed = oxc_parser::Parser::new(allocator, source, SourceType::mjs()).parse();
     assert!(parsed.diagnostics.is_empty(), "helper sources parse");
     Unplaced.visit_program(&mut parsed.program);
+    // They explain the helper to its readers here, not to those of a compiled component.
+    parsed.program.comments.clear();
     let text = allocator.alloc_str(&rsvelte_typescript_compile::print::print(&parsed.program));
     let prelude = Prelude {
         source,

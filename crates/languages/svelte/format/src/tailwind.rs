@@ -53,8 +53,8 @@ pub struct Tailwind {
     /// Keeps a class written twice in an attribute.
     pub preserve_duplicates: bool,
     sorter: Arc<dyn ClassSorter>,
-    /// The first failure of the sorter oxc's formatters call, which cannot fail: it leaves the
-    /// classes as they are.
+    /// The first failure of the sorter oxc's formatters call, whose message the printer's own
+    /// error does not carry.
     failure: Arc<Mutex<Option<String>>>,
 }
 
@@ -98,17 +98,19 @@ impl Tailwind {
         let failure = Arc::clone(&self.failure);
         Arc::new(move |lists: Vec<String>| {
             let len = lists.len();
-            match sorter.sort(lists.clone()) {
-                Ok(answer) if answer.len() == len => answer,
-                result => {
-                    let error = result.map_or_else(
-                        |error| error,
-                        |answer| format!("the sorter gave {} class lists for {len}", answer.len()),
-                    );
-                    (failure.lock().unwrap_or_else(PoisonError::into_inner)).get_or_insert(error);
-                    lists
+            let result = sorter.sort(lists).and_then(|answer| {
+                if answer.len() == len {
+                    Ok(answer)
+                } else {
+                    let count = answer.len();
+                    Err(format!("the sorter gave {count} class lists for {len}"))
                 }
+            });
+            if let Err(error) = &result {
+                (failure.lock().unwrap_or_else(PoisonError::into_inner))
+                    .get_or_insert_with(|| error.clone());
             }
+            result
         })
     }
 

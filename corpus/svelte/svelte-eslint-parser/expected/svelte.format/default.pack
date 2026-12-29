@@ -1591,10 +1591,6 @@ https://svelte.dev/e/svelte_options_deprecated_tag
 
 <input bind:va.lue={value} />
 
-=== 47 tests/fixtures/parser/ast/issue327-eslint-plugin-svelte-input.svelte	svelte
-{#each f(//asdf
-  d) as k}<Csdf></Csdf>{/each}
-
 === 952 tests/fixtures/parser/ast/kit-demo-home-input.svelte	svelte
 <script context="module">
   export const prerender = true;
@@ -2992,16 +2988,6 @@ div
 <button on:click={counter.increment}>
   clicks: {counter.count}
 </button>
-
-=== 74 tests/fixtures/parser/ast/svelte5/function-binding-with-comment01-input.svelte	svelte
-<input
-  bind:value={
-    /** Foo */
-    (x,
-    /** Bar */
-    y)
-  }
-/>
 
 === 64 tests/fixtures/parser/ast/svelte5/function-binding-with-comment02-input.svelte	svelte
 <input

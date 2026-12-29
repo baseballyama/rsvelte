@@ -77,7 +77,10 @@ pub(super) fn svelte(config: &FormatConfig) -> Result<Options, String> {
     };
     if let Some(SvelteUserConfig::Object(svelte)) = svelte {
         if let Some(order) = &svelte.sort_order {
-            options.svelte_sort_order = order.parse()?;
+            // oxfmt's enum names each order as `svelteSortOrder` does.
+            options.svelte_sort_order = serde_json::to_value(order)
+                .and_then(serde_json::from_value)
+                .map_err(|error| error.to_string())?;
         }
         if let Some(allow) = svelte.allow_shorthand {
             options.svelte_allow_shorthand = allow;

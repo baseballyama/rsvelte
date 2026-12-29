@@ -35289,16 +35289,6 @@ let n = 0;
 
 <h1>{name}{n}</h1>
 
-=== 146 pattern/issues/2705-block-comment-binary-rhs.svelte	svelte
-<script>
-let g = 1;
-let h = 2;
-let next_line = g /* ; ) } c */ + h;
-let same_line = g + /* ; ) } c */ h;
-</script>
-
-<p>{next_line}{same_line}</p>
-
 === 91 pattern/issues/2719-is-argument-specificity.svelte	svelte
 <div class="a"><div class="b"></div></div>
 
@@ -39478,16 +39468,6 @@ let items = [1];
 	<p>{$count}</p>
 {/snippet}
 
-=== 67 pattern/issues/3515-props-default-line-comment.svelte	svelte
-<script>
-let {
-	a = 1
-} = // initializer
-	$props();
-</script>
-
-{a}
-
 === 79 pattern/issues/3515-props-default-multiline-comment.svelte	svelte
 <script>
 let { a = 1 } =
@@ -39497,16 +39477,6 @@ let { a = 1 } =
 
 {a}
 
-=== 100 pattern/issues/3515-props-plain-line-comment.svelte	svelte
-<script>
-let {
-	a
-} = // initializer
-	$props();
-</script>
-
-<button onclick={() => a++}>{a}</button>
-
 === 112 pattern/issues/3515-props-plain-multiline-comment.svelte	svelte
 <script>
 let { a } =
@@ -39515,17 +39485,6 @@ let { a } =
 </script>
 
 <button onclick={() => a++}>{a}</button>
-
-=== 85 pattern/issues/3515-props-rest-line-comment.svelte	svelte
-<script>
-let {
-	a,
-	...rest
-} = // initializer
-	$props();
-</script>
-
-{a}{rest.value}
 
 === 194 pattern/issues/3530-server-const-alias-opaque-write.svelte	svelte
 <script>

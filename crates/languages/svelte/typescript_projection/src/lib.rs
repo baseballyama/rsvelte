@@ -96,12 +96,17 @@ pub fn unprojected(source: &str, why: Unprojected<'_>) -> String {
 fn is_module(script: &str) -> bool {
     use oxc_ast::ast::{ModuleDeclaration, Statement, TSModuleReference};
     let allocator = oxc_allocator::Allocator::default();
-    let parsed = oxc_parser::Parser::new(&allocator, script, oxc_span::SourceType::ts()).parse();
+    let parsed = oxc_parser::Parser::new(&allocator, script, oxc_span::SourceType::ts())
+        .with_options(oxc_parser::ParseOptions {
+            build_module_record: true,
+            ..oxc_parser::ParseOptions::default()
+        })
+        .parse();
     // oxc keeps nothing of a script that does not parse, where TypeScript's recovery reads on.
     if !parsed.diagnostics.is_empty() && parsed.program.body.is_empty() {
         return false;
     }
-    !parsed.module_record.import_metas.is_empty()
+    (parsed.module_record.as_ref()).is_some_and(|record| !record.import_metas.is_empty())
         || parsed.program.body.iter().any(|statement| match statement {
             Statement::TSImportEqualsDeclaration(declaration) => matches!(
                 declaration.module_reference,
