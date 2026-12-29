@@ -453,6 +453,19 @@ fn a_compile_does_not_see_the_options_of_the_one_before() {
     }
 }
 
+// Svelte escapes each `*/` of an unused rule, including one in a `url(` argument.
+#[test]
+fn an_unused_rule_escapes_a_comment_closer_in_a_url_argument() {
+    let source =
+        "<p></p><style>b { background: url(\"/*x*/a\") url( /*y*/ c ) url(/*z*/d); }</style>";
+    let result = compile(source, &CompileOptions::default()).expect("it compiles");
+    let stylesheet = result.css.expect("a stylesheet").code;
+    assert_eq!(
+        stylesheet,
+        "/* (unused) b { background: url(\"/*x*\\/a\") url( /*y*\\/ c ) url(/*z*\\/d); }*/"
+    );
+}
+
 #[test]
 fn a_stylesheet_hash_function_gets_the_name_before_it_becomes_an_identifier() {
     let named = |filename: &str| {

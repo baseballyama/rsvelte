@@ -66,6 +66,7 @@ pub(crate) fn print(source: &str, component: &Component) -> SyntaxTree {
         component,
         lines: &svelte_lines,
         comments: &comments,
+        stylesheet_comment_positions: Vec::new(),
         out: Writer::new(
             source,
             &comments,
@@ -137,6 +138,9 @@ struct Printer<'a> {
     source: &'a str,
     component: &'a Component,
     comments: &'a [Comment],
+    /// For each comment of the style sheet being written, its place in the value svelte read it
+    /// in, when it is in a declaration's value or an at-rule's prelude.
+    stylesheet_comment_positions: Vec<Option<u32>>,
     /// Lines as svelte's locator counts them, at `\n` only.
     lines: &'a Lines,
     out: Writer<'a>,
