@@ -21179,6 +21179,10 @@ https://svelte.dev/e/js_parse_error
 2:2 2:2-2:8 markdown a8665280a436c6a6
 4:1 4:1-4:6 markdown 01ba790ba8f17476
 
+=== 76 pattern/block-pattern-ends.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
 === 115 pattern/class-abstract-modifier-orders.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b
@@ -21703,6 +21707,14 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 249 pattern/each-else-shared-anchor.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+11:1 11:1-11:3 markdown 88c024ceb6d93417
+11:26 11:26-11:28 markdown 2e61b345764dc70b
+11:37 11:37-11:39 markdown 2e61b345764dc70b
+11:65 11:65-11:67 markdown 88c024ceb6d93417
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -21768,6 +21780,37 @@ https://svelte.dev/e/expected_token
 2:2 2:2-2:8 markdown a8665280a436c6a6
 4:1 4:1-4:6 markdown 01ba790ba8f17476
 5:1 5:1-5:6 markdown 01ba790ba8f17476
+
+=== 206 pattern/inspect-spread.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:7 markdown 600c68a0ae85886c
+12:8 12:8-12:15 markdown b928462069533b30
+12:47 12:47-12:53 markdown 600c68a0ae85886c
+
+=== 912 pattern/inspect-tags.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:12 markdown 948730f17a93de49
+6:14 6:14-6:19 markdown 893e93df97a5536c
+6:52 6:52-6:57 markdown 893e93df97a5536c
+6:60 6:60-6:71 markdown 948730f17a93de49
+8:1 8:1-8:2 markdown d23d57b2c55694f8
+8:24 8:24-8:25 markdown d23d57b2c55694f8
+9:1 9:1-9:2 markdown d23d57b2c55694f8
+9:42 9:42-9:43 markdown d23d57b2c55694f8
+10:59 10:59-10:60 markdown b45b44ace4ce0ca1
+10:69 10:69-10:70 markdown b45b44ace4ce0ca1
+14:1 14:1-14:7 markdown 5432aa4707b8eb9b
+14:9 14:9-14:15 markdown 234f4d8860b3a900
+14:42 14:42-14:48 markdown 234f4d8860b3a900
+14:51 14:51-14:57 markdown 5432aa4707b8eb9b
+15:1 15:1-15:15 markdown 3d8be0dade8bf0ff
+15:51 15:51-15:65 markdown 3d8be0dade8bf0ff
+16:1 16:1-16:4 markdown 4a87e9ccd6f2c172
+16:5 16:5-16:20 markdown ad21cac36e6b05e5
+16:28 16:28-16:42 markdown 4bdadd8616d3d2ed
+16:70 16:70-16:73 markdown 4a87e9ccd6f2c172
 
 === 194 pattern/issues/008-comment-props-destructure.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
@@ -28291,6 +28334,10 @@ https://svelte.dev/e/expected_token
 === 106 pattern/slot-closed-by-parent-end-tag.svelte	error.txt
 `</div>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
+
+=== 76 pattern/snippet-parameter-default-parentheses.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
 
 === 155 pattern/snippet-parameter-defaults-on-the-server.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6

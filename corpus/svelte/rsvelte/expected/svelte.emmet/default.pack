@@ -6483,6 +6483,9 @@ https://svelte.dev/e/js_parse_error
 === 8 pattern/bind-member-name.svelte	emmet.txt
 0 words
 
+=== 8 pattern/block-pattern-ends.svelte	emmet.txt
+0 words
+
 === 8 pattern/class-abstract-modifier-orders.svelte	emmet.txt
 0 words
 
@@ -6690,6 +6693,9 @@ https://svelte.dev/e/expected_token
 Expected token }
 https://svelte.dev/e/expected_token
 
+=== 8 pattern/each-else-shared-anchor.svelte	emmet.txt
+0 words
+
 === 53 pattern/each-parenthesized-without-as.svelte	error.txt
 Expected token }
 https://svelte.dev/e/expected_token
@@ -6713,6 +6719,12 @@ https://svelte.dev/e/expected_token
 2 words
 
 === 8 pattern/input-default-value-style-directive.svelte	emmet.txt
+0 words
+
+=== 8 pattern/inspect-spread.svelte	emmet.txt
+0 words
+
+=== 8 pattern/inspect-tags.svelte	emmet.txt
 0 words
 
 === 8 pattern/issues/008-comment-props-destructure.svelte	emmet.txt
@@ -9119,6 +9131,9 @@ https://svelte.dev/e/expected_token
 === 106 pattern/slot-closed-by-parent-end-tag.svelte	error.txt
 `</div>` attempted to close an element that was not open
 https://svelte.dev/e/element_invalid_closing_tag
+
+=== 8 pattern/snippet-parameter-default-parentheses.svelte	emmet.txt
+0 words
 
 === 8 pattern/snippet-parameter-defaults-on-the-server.svelte	emmet.txt
 0 words

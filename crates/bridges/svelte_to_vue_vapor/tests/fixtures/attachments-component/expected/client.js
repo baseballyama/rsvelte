@@ -315,12 +315,12 @@ export default $$v_defineVaporComponent({
 				const $$v_n33 = $$v_n32.firstChild;
 				return [$$v_n33];
 			}
-			const $$v_n34 = $$v_createDynamicComponent(() => $$v_unref(Wrapper), { $: [() => $$component_props({
+			const $$v_n34 = $$v_createDynamicComponent(() => $$v_unref(Wrapper), () => $$component_props({
 				"title": "wrapper",
 				[$$attachment_868]: enabled.value && direct,
 				...{ [$$v_unref(key)]: programmatic },
 				children: $$children_15
-			})] });
+			}), null, 8);
 			return $$v_n34;
 		});
 		$$v_renderEffect(() => {

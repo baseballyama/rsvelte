@@ -1,13 +1,13 @@
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{
-    AssignmentTarget, Comment, Expression, FormalParameter, FormalParameters, Program, Statement,
+    Comment, Expression, FormalParameter, FormalParameters, Program, Statement,
     TSTypeParameterDeclaration, VariableDeclaration,
 };
 use oxc_ast::builder::DummyAstBuilder;
 use oxc_ast_visit::{Visit, VisitMut};
 use oxc_parser::config::TokensParserConfig;
 use oxc_parser::{Kind, Parser, Token};
-use oxc_span::{GetSpan, SourceType};
+use oxc_span::SourceType;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::index::IndexVector;
 use rsvelte_kernel::source::positions::Span;
@@ -51,6 +51,7 @@ pub struct TreeBuilder<'a> {
     patterns: IndexVector<PatternIdentifier, FormalParameter<'a>>,
     parameters: IndexVector<ParametersIdentifier, FormalParameters<'a>>,
     declarations: IndexVector<DeclarationIdentifier, VariableDeclaration<'a>>,
+    assembled_declarations: Vec<DeclarationIdentifier>,
     type_parameters: IndexVector<TypeParametersIdentifier, TSTypeParameterDeclaration<'a>>,
     comments: Vec<Comment>,
     recorded: RecordedPart<'a>,
@@ -105,6 +106,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: IndexVector::new(),
             parameters: IndexVector::new(),
             declarations: IndexVector::new(),
+            assembled_declarations: Vec::new(),
             type_parameters: IndexVector::new(),
             comments: Vec::new(),
             recorded: RecordedPart {
@@ -166,6 +168,7 @@ impl<'a> TreeBuilder<'a> {
             patterns: self.patterns,
             parameters: self.parameters,
             declarations: self.declarations,
+            assembled_declarations: self.assembled_declarations,
             type_parameters: self.type_parameters,
             comments: self.comments,
             rare: (self.acorn_rejection.is_some()
@@ -231,7 +234,7 @@ impl<'a> TreeBuilder<'a> {
     ) -> Result<(Expression<'a>, u32), SyntaxError> {
         let text = &self.source_text[..limit as usize];
         let parsed = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(false))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(start)
             .map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
@@ -287,7 +290,7 @@ impl<'a> TreeBuilder<'a> {
         source_type: SourceType,
     ) -> Result<(Statement<'a>, u32), SyntaxError> {
         let parsed = Parser::new(self.allocator, self.source_text, source_type)
-            .with_options(parentheses::options(false))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_statement_at(start)
             .map_err(|error| self.fatal(error, (self.source_text, start, 0), source_type))?;
@@ -311,39 +314,6 @@ impl<'a> TreeBuilder<'a> {
         Ok((parsed.statement, parsed.end))
     }
 
-    /// Parses `range` of the document as one binding pattern and its type annotation, such as
-    /// `{ a, b }: Item` after an `{#each … as`.
-    ///
-    /// # Errors
-    ///
-    /// The first syntax error, or a range that is not one pattern.
-    pub fn pattern(
-        &mut self,
-        range: Span,
-        source_type: SourceType,
-    ) -> Result<PatternIdentifier, SyntaxError> {
-        let pattern = self.read_pattern(range, source_type)?;
-        Ok(self.keep_pattern(pattern))
-    }
-
-    /// [`Self::pattern`], for a host that takes the pattern apart.
-    ///
-    /// # Errors
-    ///
-    /// The first syntax error, or a range that is not one pattern.
-    pub fn read_pattern(
-        &mut self,
-        range: Span,
-        source_type: SourceType,
-    ) -> Result<FormalParameter<'a>, SyntaxError> {
-        let parameters = self.read_parameters(range, source_type)?;
-        let mut items = parameters.items.into_iter();
-        match (items.next(), items.next(), parameters.rest) {
-            (Some(pattern), None, None) => Ok(pattern),
-            _ => Err(refused("expected one pattern", range)),
-        }
-    }
-
     /// Parses `range` of the document as a parameter list without its parentheses, such as a
     /// snippet's.
     ///
@@ -358,34 +328,6 @@ impl<'a> TreeBuilder<'a> {
         let parameters = self.read_parameters(range, source_type)?;
         let identifier = self.parameters.push(parameters);
         Ok(identifier)
-    }
-
-    /// Where the type that starts at `start` ends, read as upstream reads a type annotation: the
-    /// type of `_ as …`, with the document up to `limit` after it, before a `=` or a `,` that would
-    /// make it an assignment or a sequence. `None` where that does not read.
-    #[must_use]
-    pub fn type_end(&self, start: u32, limit: u32, source_type: SourceType) -> Option<u32> {
-        const PREFIX: &str = "_ as ";
-        let rest = self.source_text.get(start as usize..limit as usize)?;
-        crate::scratch::with_scratch_arena(|allocator| {
-            let text = allocator.alloc_concat_strs_array([PREFIX, rest]);
-            let parsed = Parser::new(allocator, text, source_type)
-                .parse_expression_at(0)
-                .ok()?;
-            let operand = match &parsed.expression {
-                Expression::SequenceExpression(sequence) => sequence.expressions.first()?,
-                expression => expression,
-            };
-            let annotation = match operand {
-                Expression::TSAsExpression(cast) => &cast.type_annotation,
-                Expression::AssignmentExpression(assignment) => match &assignment.left {
-                    AssignmentTarget::TSAsExpression(cast) => &cast.type_annotation,
-                    _ => return None,
-                },
-                _ => return None,
-            };
-            Some(start + annotation.span().end - PREFIX.len() as u32)
-        })
     }
 
     /// Parses `range` of the document as a type parameter list without its angle brackets, such
@@ -406,7 +348,6 @@ impl<'a> TreeBuilder<'a> {
             source_type,
             ("function<", 2),
             (">(){}", 5),
-            false,
             ("expected type parameters", |e| {
                 matches!(e, Expression::FunctionExpression(_))
             }),
@@ -435,7 +376,6 @@ impl<'a> TreeBuilder<'a> {
             source_type,
             ("(", 1),
             (")=>0", 3),
-            true,
             ("expected a pattern", |e| {
                 matches!(e, Expression::ArrowFunctionExpression(_))
             }),
@@ -458,7 +398,6 @@ impl<'a> TreeBuilder<'a> {
         source_type: SourceType,
         (open, opening_tokens): (&str, usize),
         (close, closing_tokens): (&str, usize),
-        parenthesized: bool,
         (expected, wrapper): (&str, fn(&Expression<'a>) -> bool),
     ) -> Result<(Expression<'a>, u32), SyntaxError> {
         // The wrapped text's opening stands where the bytes before the range are.
@@ -467,15 +406,11 @@ impl<'a> TreeBuilder<'a> {
         };
         let text =
             (self.allocator).alloc_concat_strs_array([open, range.text(self.source_text), close]);
-        let mut parsed = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(parenthesized))
+        let parsed = Parser::new(self.allocator, text, source_type)
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(0)
             .map_err(|error| self.fatal(error, (text, 0, shift), source_type))?;
-        if parenthesized {
-            let recorded = &mut self.parentheses;
-            parentheses::strip(self.allocator, &mut parsed.expression, shift, recorded);
-        }
         let part = Part::Expression(&parsed.expression);
         self.check(
             &parsed.diagnostics,
@@ -551,6 +486,16 @@ impl<'a> TreeBuilder<'a> {
         declaration: VariableDeclaration<'a>,
     ) -> DeclarationIdentifier {
         self.declarations.push(declaration)
+    }
+
+    /// Keeps a declaration the host put together from a pattern and an expression it read apart.
+    pub fn keep_assembled_declaration(
+        &mut self,
+        declaration: VariableDeclaration<'a>,
+    ) -> DeclarationIdentifier {
+        let identifier = self.declarations.push(declaration);
+        self.assembled_declarations.push(identifier);
+        identifier
     }
 
     /// Keeps `tokens` and `comments`, `shift` bytes later, as the part read last.

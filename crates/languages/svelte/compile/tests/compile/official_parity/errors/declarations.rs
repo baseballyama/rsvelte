@@ -24,6 +24,19 @@ fn a_name_declared_again_in_its_scope_is_a_duplicate() {
             "{#each items as it}{@const it = 1}x{/each}",
             Some(("declaration_duplicate", (27, 29))),
         ),
+        // Upstream declares the index in the context's scope, and reports it without a position.
+        (
+            "{#each items as x, x}{/each}",
+            Some(("declaration_duplicate", (19, 20))),
+        ),
+        (
+            "{#each items as {a, b}, a}{/each}",
+            Some(("declaration_duplicate", (24, 25))),
+        ),
+        (
+            "{#each items as x, i}{#each items as y, i}{/each}{/each}",
+            None,
+        ),
         (
             "{#each items as item}{@const a = item}{@const a = item}{/each}",
             Some(("declaration_duplicate", (46, 47))),
@@ -99,6 +112,113 @@ fn a_name_two_let_directives_of_one_element_declare_is_a_duplicate() {
         (
             "<C let:a let:a></C>",
             Some(("declaration_duplicate", (9, 14))),
+        ),
+    ]);
+}
+
+/// From svelte 5.63.0's `compile`.
+#[test]
+fn a_snippet_and_a_declaration_share_the_names_of_their_fragment() {
+    assert_outcomes(&[
+        (
+            "{#if a}{let s = 1}{#snippet s()}{/snippet}{/if}",
+            Some(("declaration_duplicate", (28, 29))),
+        ),
+        (
+            "{let s = 1}{#snippet s()}{/snippet}",
+            Some(("declaration_duplicate", (21, 22))),
+        ),
+        (
+            "{#if a}{#snippet s()}{/snippet}{let s = 1}{/if}",
+            Some(("declaration_duplicate", (36, 37))),
+        ),
+        (
+            "{#if a}{#each b as c}{let s = 1}{/each}{#snippet s()}{/snippet}{/if}",
+            None,
+        ),
+        // Upstream declares the value after it walks the branch.
+        (
+            "{#await p then v}{let v = 1}{let v = 2}{/await}",
+            Some(("declaration_duplicate", (33, 34))),
+        ),
+    ]);
+}
+
+/// From svelte 5.63.0's `compile`.
+#[test]
+fn a_function_declared_again_in_a_functions_body_is_a_duplicate() {
+    assert_outcomes(&[
+        (
+            "<script>function f() { function g() {} function g() {} }</script>",
+            Some(("declaration_duplicate", (48, 49))),
+        ),
+        ("<script>function f(g) { function g() {} }</script>", None),
+        (
+            "<script>function f() { function g() {} var g; function g() {} }</script>",
+            None,
+        ),
+        (
+            concat!(
+                "<script lang=\"ts\">function f() { function g(): void; ",
+                "function g(a?: number) {} }</script>",
+            ),
+            None,
+        ),
+        (
+            "<p onclick={function () { function a() {} function a() {} }}></p>",
+            Some(("declaration_duplicate", (51, 52))),
+        ),
+    ]);
+}
+
+/// From svelte 5.63.0's `compile`: an import is the module's name, a type is none, and the content
+/// of an element that is no component has a scope inside the one of its `let:` names.
+#[test]
+fn a_name_of_another_scope_or_of_a_type_is_no_duplicate() {
+    assert_outcomes(&[
+        ("<script>import a from \"x\";</script>{let a = 2}", None),
+        ("<script module>const a = 1;</script>{let a = 2}", None),
+        (
+            "<script lang=\"ts\">interface a {}</script>{let a = 2}",
+            None,
+        ),
+        (
+            "<script>function a() {}</script>{let a = 2}",
+            Some(("declaration_duplicate", (37, 38))),
+        ),
+        ("<C><p slot=\"x\" let:a>{let a = 1}</p></C>", None),
+        (
+            "<C><p slot=\"x\" let:a>{#snippet a()}{/snippet}</p></C>",
+            None,
+        ),
+        (
+            "<C let:a>{let a = 1}</C>",
+            Some(("declaration_duplicate", (14, 15))),
+        ),
+        (
+            concat!(
+                "<script module lang=\"ts\">import type { a } from \"x\";</script>",
+                "<script lang=\"ts\">let a = 1;</script>",
+            ),
+            None,
+        ),
+        (
+            concat!(
+                "<script module lang=\"ts\">import { a } from \"x\";</script>",
+                "<script lang=\"ts\">declare const a: 1;</script>",
+            ),
+            None,
+        ),
+        (
+            concat!(
+                "<script module lang=\"ts\">type a = 1;</script>",
+                "<script lang=\"ts\">import { a } from \"x\";</script>",
+            ),
+            None,
+        ),
+        (
+            "<script module>var a = 1;</script><script>import { a } from \"x\";</script>",
+            None,
         ),
     ]);
 }

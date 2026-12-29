@@ -1,8 +1,7 @@
 use oxc_ast::ast::Expression;
 use rsvelte_kernel::source::positions::Span;
-use rsvelte_typescript_tree::{ParametersIdentifier, SyntaxError};
+use rsvelte_typescript_tree::ParametersIdentifier;
 
-use super::javascript::javascript_failure;
 use super::{End, ParseResult, Parser};
 use crate::syntax_tree::{TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -27,7 +26,7 @@ impl Parser<'_, '_> {
             let limit = self.source_text.len() as u32;
             let (read, end) = (self.builder)
                 .read_type_parameters_at(start, limit, self.source_type())
-                .or_else(|error| self.header_failure(error))?;
+                .map_err(|error| self.template_failure(error))?;
             type_parameters = Some(Span::new(start, end));
             generics = Some(read);
             // The parameters' read replaces the tokens this one records.
@@ -58,7 +57,7 @@ impl Parser<'_, '_> {
             if self.loose() {
                 let here = Span::new(self.position as u32, self.position as u32);
                 let parameters = self.builder.parameters(here, self.source_type());
-                return parameters.map_err(javascript_failure);
+                return parameters.map_err(|error| self.template_failure(error));
             }
             return self.expected_token("(");
         }
@@ -66,19 +65,8 @@ impl Parser<'_, '_> {
         let limit = self.source_text.len() as u32;
         let (parameters, end) = (self.builder)
             .read_parameters_at(start, limit, self.source_type())
-            .or_else(|error| self.header_failure(error))?;
+            .map_err(|error| self.template_failure(error))?;
         self.javascript_region(start, end);
         Ok(parameters)
-    }
-
-    /// Svelte's error for a list acorn cannot read, which reads one that runs to the end of the
-    /// input as unclosed.
-    #[cold]
-    fn header_failure<T>(&self, error: SyntaxError) -> ParseResult<T> {
-        let failure = javascript_failure(error);
-        if failure.span.start_offset as usize == self.source_text.len() {
-            return self.unexpected_eof();
-        }
-        Err(failure)
     }
 }

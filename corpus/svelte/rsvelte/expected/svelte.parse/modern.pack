@@ -6529,6 +6529,9 @@ e13d26ac9b5e3d93baee9cb6cfe2c3458aa255cc28720f039565736537aafb2a
 === 65 pattern/bind-member-name.svelte	ast.sha256
 fcf546b9a7490fb28e408bbc2c875c8d6a853fe4fa948dda646324c6987700c7
 
+=== 65 pattern/block-pattern-ends.svelte	ast.sha256
+2e4ed4777a9d4030adb8cd8449cf8d9a6e1b2e73700ba476b10fd4ebdc50d11f
+
 === 65 pattern/class-abstract-modifier-orders.svelte	ast.sha256
 4495f9390f1c6c45d517a7a10460a162527496cdecba73763a66044a0fd1d63e
 
@@ -6808,6 +6811,9 @@ bd4be482aa9ad12a6312ee22b595512229e3f2cbf67696bd47da8e43edb77f0f
 	}
 }
 
+=== 65 pattern/each-else-shared-anchor.svelte	ast.sha256
+0fd833b3fa7aa06612557593072a58c7162a0b0d3bb3e7ddc3e420014bd58dd8
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -6844,6 +6850,12 @@ bc852e5016d46996a0b9bb5f334cb0817458ae2fb9fe5fddd8891aa00278a6ee
 
 === 65 pattern/input-default-value-style-directive.svelte	ast.sha256
 5bf1fe75af679bcf7032dd8297b726c69bf9500ccb05ab1ee50be655aacc9216
+
+=== 65 pattern/inspect-spread.svelte	ast.sha256
+b47d15ac6e7dbc9e0972983f55819c89b2b9a89a32178cafb0e105ae87b8f9fb
+
+=== 65 pattern/inspect-tags.svelte	ast.sha256
+ded7a76e984c9c069bbd91ed197a96d4fd9011c4f636cf6caa1e471660250cc3
 
 === 65 pattern/issues/008-comment-props-destructure.svelte	ast.sha256
 2f4d15529331d62334b3ce936534846d10573178c6530bccb4761bfab922ff48
@@ -10217,6 +10229,9 @@ d8f8672fa7491a4960bc8699455bdbc763f777cc1c3e9dc5098fa09620f74c91
 		"character": 14
 	}
 }
+
+=== 65 pattern/snippet-parameter-default-parentheses.svelte	ast.sha256
+a5a83b35aaad2dd3e2dd0e8a99d7a3fcb68cdd07348871ddf36bf95b628ede4d
 
 === 65 pattern/snippet-parameter-defaults-on-the-server.svelte	ast.sha256
 bc1b2949376dc490f92f7626d56c6a9699b8e491bc4c1ff240d0e76f4c273fa9

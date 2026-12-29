@@ -29,7 +29,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let value_attribute = attributes
             .iter()
             .find(|a| !is_directive(&a.value) && a.name.text(source_text) == "value");
-        if let Some(e) = synthetic_value(self.compiler_syntax_tree, source_text, tag, el) {
+        let synthetic = synthetic_value(
+            self.compiler_syntax_tree,
+            self.javascript,
+            self.res,
+            source_text,
+            tag,
+            el,
+        );
+        if let Some(e) = synthetic {
             let meta = self.an.meta(e);
             let built = self.expression(e);
             let value = self.memoize(&mut frag.memo, e, built, false);

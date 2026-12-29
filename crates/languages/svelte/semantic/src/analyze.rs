@@ -199,15 +199,13 @@ impl Roots for Walked<'_, '_> {
     }
 
     fn pattern(&mut self, pattern: PatternIdentifier) {
-        let mut walker =
-            MetadataWalker::<true>::new(self.res, self.values).with_parentheses(self.tree);
+        let mut walker = MetadataWalker::<true>::new(self.res, self.values);
         walker.visit_formal_parameter(self.tree.get_pattern(pattern));
         self.needs_context |= walker.needs_context();
     }
 
     fn parameters(&mut self, parameters: ParametersIdentifier) {
-        let mut walker =
-            MetadataWalker::<true>::new(self.res, self.values).with_parentheses(self.tree);
+        let mut walker = MetadataWalker::<true>::new(self.res, self.values);
         walker.visit_formal_parameters(self.tree.get_parameters(parameters));
         self.needs_context |= walker.needs_context();
     }

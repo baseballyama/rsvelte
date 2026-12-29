@@ -82,6 +82,22 @@ impl<'c> Reader<'c> {
                 ));
             }
             "customElement" => self.custom_element(attribute)?,
+            "customRenderer" => {
+                let valid = match self.parts(attribute) {
+                    [Part::Text(_)] => true,
+                    [Part::Expression { expression, .. }] => matches!(
+                        self.component
+                            .javascript
+                            .get_expression(*expression)
+                            .without_parentheses(),
+                        Expression::StringLiteral(_) | Expression::NullLiteral(_)
+                    ),
+                    _ => false,
+                };
+                if !valid {
+                    return Err(invalid_value(attribute, "a string or null"));
+                }
+            }
             "namespace" => {
                 let value = self.static_string(attribute);
                 let valid = matches!(

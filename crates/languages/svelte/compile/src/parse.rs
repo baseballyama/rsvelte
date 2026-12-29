@@ -46,15 +46,12 @@ pub fn parse(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
 }
 
 fn parse_component(source: &str, loose: bool) -> Result<SyntaxTree, Diagnostic> {
-    let component = if loose {
+    let parsed = if loose {
         rsvelte_svelte_syntax::parse::parse_loose(source)
     } else {
         rsvelte_svelte_syntax::parse::parse(source)
     };
-    let component = component.map_err(Diagnostic::from)?;
-    if let Some(error) = component.style_error() {
-        return Err(error.clone());
-    }
+    let component = rsvelte_svelte_semantic::javascript_error::read(parsed, loose)?;
     Ok(print(source, &component))
 }
 
@@ -69,7 +66,14 @@ pub(crate) fn print(source: &str, component: &Component) -> SyntaxTree {
         component,
         lines: &svelte_lines,
         comments: &comments,
-        out: Writer::new(source, &comments, &acorn_lines, &svelte_lines, typescript),
+        out: Writer::new(
+            source,
+            &comments,
+            &acorn_lines,
+            &svelte_lines,
+            &component.tokens,
+            typescript,
+        ),
     };
     printer.root();
     printer.out.finish()

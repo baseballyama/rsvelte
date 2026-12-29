@@ -22585,6 +22585,14 @@ Rule: "svelte/valid-compile"
 12:1 12:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 648 pattern/block-pattern-ends.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:40 svelte/require-each-key "Each block should have a key"
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:2 9:32 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:2 9:32 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
 === 723 pattern/class-abstract-modifier-orders.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -23211,6 +23219,22 @@ Rule: "svelte/consistent-selector-style"
 === 80 pattern/each-comment-without-as.svelte	lint.txt
 5:13 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
+=== 1164 pattern/each-else-shared-anchor.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:22 svelte/require-each-key "Each block should have a key"
+7:1 7:22 svelte/require-each-key "Each block should have a key"
+8:1 8:22 svelte/require-each-key "Each block should have a key"
+8:35 8:53 svelte/require-each-key "Each block should have a key"
+9:1 9:22 svelte/require-each-key "Each block should have a key"
+9:35 9:47 svelte/no-at-html-tags "`{@html}` can lead to XSS attack."
+10:1 10:22 svelte/require-each-key "Each block should have a key"
+11:1 11:22 svelte/require-each-key "Each block should have a key"
+11:35 11:49 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+11:35 11:49 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+11:43 11:44 no-unused-vars "'a' is assigned a value but never used."
+12:5 12:26 svelte/require-each-key "Each block should have a key"
+
 === 80 pattern/each-parenthesized-without-as.svelte	lint.txt
 5:13 - - "Parsing error: Expected token }\nhttps://svelte.dev/e/expected_token"
 
@@ -23295,6 +23319,41 @@ Rule: "svelte/consistent-selector-style"
 6:27 6:39 svelte/valid-compile "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated(class_directive_deprecated)"
 6:40 6:57 svelte/no-inline-styles "Found disallowed style directive."
 6:40 6:57 svelte/sort-attributes "Attribute 'style:width' should go before 'defaultChecked'."
+
+=== 995 pattern/inspect-spread.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+2:6 2:10 svelte/prefer-const "'list' is never reassigned. Use 'const' instead."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+6:1 6:4 svelte/indent "Expected indentation of 6 spaces but found 3 whitespaces."
+6:4 6:12 svelte/no-inspect "Do not use $inspect directive"
+7:1 7:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:2 9:10 svelte/no-inspect "Do not use $inspect directive"
+10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+10:2 10:10 svelte/no-inspect "Do not use $inspect directive"
+13:1 13:33 svelte/button-has-type "Missing an explicit type attribute for button."
+
+=== 1198 pattern/inspect-tags.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:1 3:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+3:6 3:11 svelte/prefer-const "'items' is never reassigned. Use 'const' instead."
+4:1 4:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:22 7:30 svelte/no-inspect "Do not use $inspect directive"
+8:2 8:10 svelte/no-inspect "Do not use $inspect directive"
+9:6 9:14 svelte/no-inspect "Do not use $inspect directive"
+10:5 10:13 svelte/no-inspect "Do not use $inspect directive"
+10:26 10:33 no-undef "'console' is not defined."
+11:37 11:45 svelte/no-inspect "Do not use $inspect directive"
+12:1 12:22 svelte/require-each-key "Each block should have a key"
+12:36 12:44 svelte/no-inspect "Do not use $inspect directive"
+13:13 13:21 svelte/no-inspect "Do not use $inspect directive"
+14:9 14:17 svelte/no-inspect "Do not use $inspect directive"
+15:18 15:26 svelte/no-inspect "Do not use $inspect directive"
+16:31 16:39 svelte/no-inspect "Do not use $inspect directive"
+17:29 17:51 svelte/max-attributes-per-line "'bind:innerHTML' should be on a new line."
+17:53 17:61 svelte/no-inspect "Do not use $inspect directive"
 
 === 328 pattern/issues/008-comment-props-destructure.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
@@ -31370,6 +31429,9 @@ Rule: "svelte/consistent-selector-style"
 
 === 132 pattern/slot-closed-by-parent-end-tag.svelte	lint.txt
 3:0 - - "Parsing error: `</div>` attempted to close an element that was not open\nhttps://svelte.dev/e/element_invalid_closing_tag"
+
+=== 81 pattern/snippet-parameter-default-parentheses.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
 === 569 pattern/snippet-parameter-defaults-on-the-server.svelte	lint.txt
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

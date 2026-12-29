@@ -13,7 +13,7 @@ use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 use rsvelte_typescript_compile::print;
 
-use crate::computation::{DevelopmentStylesheet, MappedStylesheet, Validated};
+use crate::computation::{DevelopmentPlanned, DevelopmentStylesheet, MappedStylesheet, Validated};
 use crate::rejection::Rejection;
 use crate::{Development, Identified, Planned, ScopedStylesheet, Target, lower};
 
@@ -32,6 +32,7 @@ pub fn register(registry: &mut Registry) {
     registry
         .artifact::<Identified>()
         .artifact::<Planned>()
+        .artifact::<DevelopmentPlanned>()
         .artifact::<ScopedStylesheet>()
         .artifact::<DevelopmentStylesheet>()
         .artifact::<MappedStylesheet>()
@@ -261,10 +262,13 @@ fn lowered<'o>(
         .get::<Analyzed>()
         .as_ref()
         .expect("a parsed component is analysed");
-    let plan = context
-        .get::<Planned>()
-        .as_ref()
-        .expect("a parsed component has a render plan");
+    let plan = if development.dev {
+        context.get::<DevelopmentPlanned>()
+    } else {
+        context.get::<Planned>()
+    }
+    .as_ref()
+    .expect("a parsed component has a render plan");
     // Only a development stylesheet the module injects carries its source map.
     let stylesheet = if development.dev && validated.injects_stylesheet() {
         context.get::<MappedStylesheet>().as_deref()
@@ -318,7 +322,7 @@ pub fn compile_to_javascript(
     an: &rsvelte_svelte_semantic::analyze::Analysis,
     target: Target,
 ) -> Result<String, Diagnostic> {
-    let plan = crate::render_plan::RenderPlan::build(input);
+    let plan = crate::render_plan::RenderPlan::build(input, res, false);
     rsvelte_typescript_tree::with_scratch_arena(|allocator| {
         let module = {
             let _p = measurement::phase(target.lower_phase());

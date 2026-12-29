@@ -4,9 +4,8 @@ use rsvelte_kernel::computation::task::{Task, TaskOutput};
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_compile::render_plan::{Item, Text};
-use rsvelte_svelte_compile::{RenderPlan, Target, lower};
+use rsvelte_svelte_compile::{CompileInput, RenderPlan, Target, lower};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Children, CompilerSyntaxTree, NodeKind};
-use rsvelte_svelte_semantic::input::ComponentInput;
 
 fn text(plan: &RenderPlan, children: Children, source: &str, tree: &CompilerSyntaxTree) -> String {
     plan.fragment(children)
@@ -27,63 +26,64 @@ fn element(tree: &CompilerSyntaxTree, source: &str, name: &str) -> Children {
         .children
 }
 
+/// `read` on the plan of `source` outside development.
+fn planned<R>(source: &str, read: impl FnOnce(&CompileInput<'_>, RenderPlan) -> R) -> R {
+    super::analyzed(source, "App.svelte", |input, resolution, _| {
+        let plan = RenderPlan::build(&input, resolution, false);
+        read(&input, plan)
+    })
+    .expect("parses")
+}
+
 #[test]
 fn whitespace_context_follows_regions_and_does_not_escape_pre() {
     let source = concat!(
         "<pre>\n  {#if show}  yes  {:else}  no  {/if}",
         "{#each items as item}  {item}  {:else}  empty  {/each}</pre><p>  after  </p>"
     );
-    let component = rsvelte_svelte_syntax::parse::parse(source).expect("parses");
-    let tree = rsvelte_svelte_semantic::compiler_syntax_tree::lower(&component, source);
-    let input = rsvelte_svelte_compile::CompileInput::from(ComponentInput::new(
-        &component,
-        &tree,
-        source,
-        "App.svelte",
-    ));
-    let plan = RenderPlan::build(&input);
-    assert_eq!(
-        text(&plan, element(&tree, source, "p"), source, &tree),
-        "after"
-    );
-    for node in &tree.nodes {
-        match &node.kind {
-            NodeKind::If {
-                branches,
-                otherwise,
-            } => {
-                for branch in tree.branches(*branches) {
-                    assert_eq!(text(&plan, branch.body, source, &tree), "  yes  ");
-                    assert!(!plan.fragment(branch.body).text_first);
+    planned(source, |input, plan| {
+        let tree = input.component.compiler_syntax_tree;
+        assert_eq!(
+            text(&plan, element(tree, source, "p"), source, tree),
+            "after"
+        );
+        for node in &tree.nodes {
+            match &node.kind {
+                NodeKind::If {
+                    branches,
+                    otherwise,
+                } => {
+                    for branch in tree.branches(*branches) {
+                        assert_eq!(text(&plan, branch.body, source, tree), "  yes  ");
+                        assert!(!plan.fragment(branch.body).text_first);
+                    }
+                    assert_eq!(
+                        text(&plan, otherwise.expect("has else"), source, tree),
+                        "  no  "
+                    );
                 }
-                assert_eq!(
-                    text(&plan, otherwise.expect("has else"), source, &tree),
-                    "  no  "
-                );
+                NodeKind::Each(each) => {
+                    assert_eq!(text(&plan, each.body, source, tree), "    ");
+                    assert!(plan.fragment(each.body).text_first);
+                    assert_eq!(
+                        text(&plan, each.fallback.expect("has fallback"), source, tree),
+                        "  empty  "
+                    );
+                }
+                _ => {}
             }
-            NodeKind::Each(each) => {
-                assert_eq!(text(&plan, each.body, source, &tree), "    ");
-                assert!(plan.fragment(each.body).text_first);
-                assert_eq!(
-                    text(&plan, each.fallback.expect("has fallback"), source, &tree),
-                    "  empty  "
-                );
-            }
-            _ => {}
         }
-    }
+    });
 }
 
 #[test]
 fn plans_keep_decoded_text_and_markup_separate_and_outlive_the_parse() {
     let (plan, children, source, tree) = {
         let source = String::from("<p>&amp; &#65;</p>");
+        let plan = planned(&source, |_, plan| plan);
         let component = rsvelte_svelte_syntax::parse::parse(&source).expect("parses");
         let tree = rsvelte_svelte_semantic::compiler_syntax_tree::lower(&component, &source);
         let children = element(&tree, &source, "p");
-        let plan = RenderPlan::build(&rsvelte_svelte_compile::CompileInput::from(
-            ComponentInput::new(&component, &tree, &source, "App.svelte"),
-        ));
         (plan, children, source, tree)
     };
     let [Item::Text { data, raw }] = plan.fragment(children).items.as_ref() else {
@@ -96,20 +96,15 @@ fn plans_keep_decoded_text_and_markup_separate_and_outlive_the_parse() {
 
 /// Each text of `element`'s children: its data, then its raw.
 fn texts(source: &str, element_name: &str) -> Vec<(Text, Text)> {
-    let component = rsvelte_svelte_syntax::parse::parse(source).expect("parses");
-    let tree = rsvelte_svelte_semantic::compiler_syntax_tree::lower(&component, source);
-    let plan = RenderPlan::build(&rsvelte_svelte_compile::CompileInput::from(
-        ComponentInput::new(&component, &tree, source, "App.svelte"),
-    ));
-    (plan
-        .fragment(element(&tree, source, element_name))
-        .items
-        .iter())
-    .filter_map(|item| match item {
-        Item::Text { data, raw } => Some((data.clone(), raw.clone())),
-        Item::Node(_) | Item::Expression(_) | Item::Comment => None,
+    planned(source, |input, plan| {
+        let children = element(input.component.compiler_syntax_tree, source, element_name);
+        (plan.fragment(children).items.iter())
+            .filter_map(|item| match item {
+                Item::Text { data, raw } => Some((data.clone(), raw.clone())),
+                Item::Node(_) | Item::Expression(_) | Item::Comment => None,
+            })
+            .collect()
     })
-    .collect()
 }
 
 #[test]
@@ -146,22 +141,18 @@ fn plans_own_a_text_only_where_cleaning_changes_it() {
 #[test]
 fn whitespace_options_produce_separate_plans_without_changing_the_compiler_syntax_tree() {
     let source = "<p>  text  </p>";
-    let component = rsvelte_svelte_syntax::parse::parse(source).expect("parses");
-    let tree = rsvelte_svelte_semantic::compiler_syntax_tree::lower(&component, source);
-    let before = format!("{tree:?}");
-    let children = element(&tree, source, "p");
-    let mut input = rsvelte_svelte_compile::CompileInput::from(ComponentInput::new(
-        &component,
-        &tree,
-        source,
-        "App.svelte",
-    ));
-    let normal = RenderPlan::build(&input);
-    input.preserve_whitespace = true;
-    let preserved = RenderPlan::build(&input);
-    assert_eq!(text(&normal, children, source, &tree), "text");
-    assert_eq!(text(&preserved, children, source, &tree), "  text  ");
-    assert_eq!(format!("{tree:?}"), before);
+    super::analyzed(source, "App.svelte", |mut input, resolution, _| {
+        let tree = input.component.compiler_syntax_tree;
+        let before = format!("{tree:?}");
+        let children = element(tree, source, "p");
+        let normal = RenderPlan::build(&input, resolution, false);
+        input.preserve_whitespace = true;
+        let preserved = RenderPlan::build(&input, resolution, false);
+        assert_eq!(text(&normal, children, source, tree), "text");
+        assert_eq!(text(&preserved, children, source, tree), "  text  ");
+        assert_eq!(format!("{tree:?}"), before);
+    })
+    .expect("parses");
 }
 
 #[test]
@@ -172,16 +163,14 @@ fn empty_regions_are_valid_in_every_parent_context() {
         "<div/><pre/><p/>",
         "{#if show}{:else}{/if}",
     ] {
-        let component = rsvelte_svelte_syntax::parse::parse(source).expect("parses");
-        let tree = rsvelte_svelte_semantic::compiler_syntax_tree::lower(&component, source);
-        let plan = RenderPlan::build(&rsvelte_svelte_compile::CompileInput::from(
-            ComponentInput::new(&component, &tree, source, "App.svelte"),
-        ));
-        for (_, element) in tree.elements() {
-            assert!(plan.fragment(element.children).items.is_empty());
-            assert!(!plan.fragment(element.children).text_first);
-        }
-        assert!(!plan.fragment(tree.root).text_first);
+        planned(source, |input, plan| {
+            let tree = input.component.compiler_syntax_tree;
+            for (_, element) in tree.elements() {
+                assert!(plan.fragment(element.children).items.is_empty());
+                assert!(!plan.fragment(element.children).text_first);
+            }
+            assert!(!plan.fragment(tree.root).text_first);
+        });
     }
 }
 
@@ -239,7 +228,7 @@ fn both_targets_keep_the_oracle_checked_whitespace_modules() {
     let source = include_str!("../preserve_whitespace/App.svelte");
     super::analyzed(source, "App.svelte", |mut input, resolution, analysis| {
         input.preserve_whitespace = true;
-        let plan = RenderPlan::build(&input);
+        let plan = RenderPlan::build(&input, resolution, false);
         for (target, expected) in [
             (
                 Target::Client,
@@ -307,4 +296,20 @@ fn the_mapped_task_writes_the_module_the_compile_task_writes_and_its_map() {
             "{map}"
         );
     }
+}
+
+#[test]
+fn an_inspect_tag_is_planned_in_development_alone() {
+    let source = "<script>let a = $state(1);</script><p>a{$inspect(a)}b</p>";
+    super::analyzed(source, "App.svelte", |input, resolution, _| {
+        let children = element(input.component.compiler_syntax_tree, source, "p");
+        for dev in [false, true] {
+            let plan = RenderPlan::build(&input, resolution, dev);
+            let region = plan.fragment(children);
+            let texts = |item: &Item| matches!(item, Item::Text { .. });
+            assert!(region.items.iter().all(texts), "{:?}", region.items);
+            assert_eq!(region.hoisted.len(), usize::from(dev));
+        }
+    })
+    .expect("parses");
 }

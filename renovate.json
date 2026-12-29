@@ -69,7 +69,7 @@
 		{
 			"description": "Every oxc crate sits on one revision of the baseballyama/oxc fork; it moves by hand.",
 			"matchManagers": ["cargo"],
-			"matchPackageNames": ["https://github.com/baseballyama/oxc", "oxc_*"],
+			"matchPackageNames": ["https://github.com/baseballyama/oxc", "oxc_*", "!oxc_resolver"],
 			"enabled": false
 		},
 		{
@@ -159,6 +159,12 @@
 			"description": "vsce rejects VS Code types newer than the oldest VS Code the extension accepts, its engines.vscode.",
 			"matchFileNames": ["apps/vscode/package.json"],
 			"matchDepNames": ["@types/vscode"],
+			"enabled": false
+		},
+		{
+			"description": "The bundle of oxlint's JS plugins uses the versions oxlint locks, so these move with the oxc fork.",
+			"matchFileNames": ["tools/oxc-fork/package.json"],
+			"matchDepNames": ["@typescript-eslint/scope-manager", "ajv", "eslint", "esquery"],
 			"enabled": false
 		},
 		{

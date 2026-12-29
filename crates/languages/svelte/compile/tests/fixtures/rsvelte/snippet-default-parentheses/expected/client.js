@@ -16,14 +16,14 @@ const unary = ($$anchor, $$arg0) => {
 	$.append($$anchor, span_2);
 };
 const litp = ($$anchor, $$arg0) => {
-	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => 1, true));
+	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), 1));
 	var span_8 = root();
 	var text_8 = $.only_child(span_8, true);
 	$.template_effect(() => $.set_text(text_8, $.get(p)));
 	$.append($$anchor, span_8);
 };
 const arrowp = ($$anchor, $$arg0) => {
-	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => () => 1, true));
+	let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => 1));
 	var span_9 = root();
 	var text_9 = $.only_child(span_9, true);
 	$.template_effect(() => $.set_text(text_9, $.get(p)));
@@ -45,8 +45,7 @@ const obji = ($$anchor, $$arg0) => {
 };
 var root = $.from_html(`<span> </span>`);
 var root_1 = $.from_html(`<!><!><!><!> <!><!><!><!> <!><!><!><!> <!><!><!><!> <!><!><!><!>`, 1);
-export default function Snippet_default_parentheses($$anchor, $$props) {
-	$.push($$props, true);
+export default function Snippet_default_parentheses($$anchor) {
 	const bare = ($$anchor, $$arg0) => {
 		let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => obj.a, true));
 		var span = root();
@@ -90,14 +89,14 @@ export default function Snippet_default_parentheses($$anchor, $$props) {
 		$.append($$anchor, span_7);
 	};
 	const condp = ($$anchor, $$arg0) => {
-		let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => a ? 1 : 2, true));
+		let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), a ? 1 : 2));
 		var span_10 = root();
 		var text_10 = $.only_child(span_10, true);
 		$.template_effect(() => $.set_text(text_10, $.get(p)));
 		$.append($$anchor, span_10);
 	};
 	const logic = ($$anchor, $$arg0) => {
-		let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), () => a ?? (b || c), true));
+		let p = $.derived_safe_equal(() => $.fallback($$arg0?.(), a ?? (b || c)));
 		var span_11 = root();
 		var text_11 = $.only_child(span_11, true);
 		$.template_effect(() => $.set_text(text_11, $.get(p)));
@@ -193,5 +192,4 @@ export default function Snippet_default_parentheses($$anchor, $$props) {
 	var node_19 = $.sibling(node_18);
 	typeo(node_19);
 	$.append($$anchor, fragment);
-	$.pop();
 }
