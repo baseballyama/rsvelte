@@ -334,6 +334,9 @@
 === 11 format/decorator-in-a-template-expression.svelte	tag-close.txt
 0:3 $0</p>
 
+=== 17 format/typed-let-without-a-value.svelte	tag-close.txt
+0:18 $0</script>
+
 === 52 lint-env/no-sveltekit/src/nav.svelte	tag-close.txt
 0:8 $0</script>
 12:24 $0</button>

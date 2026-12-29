@@ -8,7 +8,7 @@ use rsvelte_typescript_tree::{PatternIdentifier, document_span, node_span};
 use super::{Printer, R, Span, TokenType, Unsupported};
 
 /// Whether what `visit` walks holds TypeScript: an annotation, a cast or type arguments.
-pub(super) fn has_typescript(visit: impl FnOnce(&mut TypeScriptFinder)) -> bool {
+fn has_typescript(visit: impl FnOnce(&mut TypeScriptFinder)) -> bool {
     let mut finder = TypeScriptFinder(false);
     visit(&mut finder);
     finder.0

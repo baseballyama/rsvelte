@@ -433,9 +433,16 @@ fn flatten_interned<'a>(ir: &[FormatElement<'a>], flat: &mut Vec<FormatElement<'
 }
 
 /// The plugin's `trimRight([docs], (d) => d === ';')` on a statement: drops the `;` it ends with.
-pub(super) fn trim_semicolon(ir: &mut ArenaVec<'_, FormatElement<'_>>) {
+/// Prettier's doc cleanup merges a `;` into text right before it (`let a;`), and the trim misses
+/// that one. `grouped` says that Prettier prints what stands there as a group, though oxc ends it
+/// with text.
+pub(super) fn trim_semicolon(ir: &mut ArenaVec<'_, FormatElement<'_>>, grouped: bool) {
+    let is_text = |e: &FormatElement<'_>| {
+        matches!(e, FormatElement::Token { .. } | FormatElement::Text { .. })
+    };
     if let Some(i) = last_content(ir)
         && is_token(&ir[i], ";")
+        && (grouped || !ir[..i].last().is_some_and(is_text))
     {
         ir.remove(i);
     }

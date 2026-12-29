@@ -597,6 +597,12 @@ https://svelte.dev/e/script_reserved_attribute
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error
 
+=== 107 format/typed-let-without-a-value.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+
 === 225 lint-env/no-sveltekit/src/nav.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 10:2 127 0 eae3fe223ad9320c

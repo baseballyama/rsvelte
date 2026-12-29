@@ -255,6 +255,9 @@ https://svelte.dev/e/script_reserved_attribute
 Unexpected character '@'
 https://svelte.dev/e/js_parse_error
 
+=== 8 format/typed-let-without-a-value.svelte	emmet.txt
+0 words
+
 === 8 lint-env/no-sveltekit/src/nav.svelte	emmet.txt
 0 words
 

@@ -215,6 +215,9 @@
 ["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#multiline-text-measure"
 
+["svelte/rsvelte/format/typed-let-without-a-value.svelte".skip]
+"svelte.lint" = "upstream bug: svelte/indent throws `Cannot read properties of null (reading 'range')` on this component, so ESLint reports nothing"
+
 ["svelte/rsvelte/lint/no-add-event-listener/06-comment-as-decoy.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#callee-arguments-gap-comment"
 
