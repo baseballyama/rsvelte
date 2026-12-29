@@ -8,6 +8,7 @@ use oxc_span::GetSpan;
 use super::word::Home;
 use crate::namespace_redeclarations::rewritten;
 
+mod arrow;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -374,27 +375,12 @@ impl Locator {
     }
 
     fn enter_arrow(&mut self, kind: AstKind<'_>) {
-        let AstKind::ArrowFunctionExpression(it) = kind else {
-            return;
-        };
-        let head_end = it
-            .return_type
-            .as_ref()
-            .map_or(it.params.span.end, |t| t.span.end);
-        if !(head_end..it.body.span().start).contains(&self.label.start) {
-            return;
+        if let AstKind::ArrowFunctionExpression(it) = kind
+            && let Some((stop, read)) = arrow::stop_before(it, self.label)
+        {
+            self.found = Some((stop, kind.ty()));
+            self.typed_arrow = read.then_some(it.span);
         }
-        let stop = match (&it.type_parameters, &it.return_type) {
-            (Some(_), _) => it.params.span.start,
-            (None, Some(returned)) => returned.span.start,
-            (None, None) => self.label.start,
-        };
-        self.found = Some((stop, kind.ty()));
-        // acorn reads no rest element in a parenthesized expression.
-        let params = &it.params;
-        let typed = (params.items.iter()).any(|parameter| parameter.type_annotation.is_some());
-        let readable = it.type_parameters.is_some() || (typed && params.rest.is_none());
-        self.typed_arrow = readable.then_some(it.span);
     }
 
     /// Takes in a node of the walk, outer nodes before inner ones.
