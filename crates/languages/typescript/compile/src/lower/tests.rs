@@ -3,7 +3,7 @@ use oxc_parser::{ParseOptions, Parser};
 use oxc_span::SourceType;
 
 /// `ts.compile`'s output for `written`.
-fn emitted(written: &str) -> String {
+pub(super) fn emitted(written: &str) -> String {
     let allocator = Allocator::default();
     let parsed = Parser::new(&allocator, written, SourceType::ts()).parse();
     assert!(parsed.diagnostics.is_empty(), "{:?}", parsed.diagnostics);
@@ -27,7 +27,7 @@ fn emitted_below_the_top_level(written: &str) -> String {
 
 /// TypeScript's output, through the same printer and nothing else, since the printer lays code
 /// out in its own way.
-fn printed(javascript: &str) -> String {
+pub(super) fn printed(javascript: &str) -> String {
     let allocator = Allocator::default();
     let options = ParseOptions {
         preserve_parens: true,
@@ -42,7 +42,7 @@ fn printed(javascript: &str) -> String {
 
 /// Each pair is a file and TypeScript 6.0.3's `transpileModule` output for it (`ESNext`,
 /// `verbatimModuleSyntax`).
-fn assert_emits(cases: &[(&str, &str)]) {
+pub(super) fn assert_emits(cases: &[(&str, &str)]) {
     for (typescript, javascript) in cases {
         assert_eq!(emitted(typescript), printed(javascript), "{typescript}");
     }
@@ -310,22 +310,6 @@ fn a_namespace_keeps_its_name_beside_a_name_that_is_no_local_of_it() {
     ]);
 }
 
-/// TypeScript lowers the destructuring itself (`_a = {}.a, N.a = _a === void 0 ? N.v : _a`);
-/// the binding that stays gives each name the same value.
-#[test]
-fn an_exported_destructuring_reads_what_its_namespace_exports() {
-    assert_eq!(
-        emitted(
-            "namespace N { export const v = 1; export const { a = v, [v]: b = v } = {} as any; }"
-        ),
-        printed(
-            "\"use strict\"; \
-             var N; (function (N) { N.v = 1; const { a = N.v, [N.v]: b = N.v } = {}; \
-                N.a = a, N.b = b; })(N || (N = {}));"
-        ),
-    );
-}
-
 #[test]
 fn an_enum_member_reads_a_constant_as_typescript_resolves_its_name() {
     assert_emits(&[
@@ -456,41 +440,6 @@ fn an_enum_or_a_namespace_drops_the_comments_its_function_has_no_place_for() {
         (
             "enum E {\n\t// only\n}\n",
             "\"use strict\";\nvar E;\n(function (E) {\n    // only\n})(E || (E = {}));\n",
-        ),
-    ]);
-}
-
-/// TypeScript reads an exported array pattern by index and its rest by `slice`, where a
-/// destructuring would iterate, so a `Set` or a generator gives each name what TypeScript gives.
-#[test]
-fn an_exported_array_pattern_reads_by_index_as_typescript_does() {
-    assert_emits(&[
-        (
-            "namespace N { export const [a, , b] = o; }",
-            "\"use strict\"; var N; (function (N) { const { 0: a, 2: b } = o; N.a = a, N.b = b; \
-                })(N || (N = {}));",
-        ),
-        (
-            "namespace N { export const [a = 1, [b] = [], { d }] = o; }",
-            "\"use strict\"; var N; (function (N) { const { 0: a = 1, 1: { 0: b } = [], 2: { d } } \
-                = o; N.a = a, N.b = b, N.d = d; })(N || (N = {}));",
-        ),
-        (
-            "namespace N { export const [a, ...r] = f(); }",
-            "\"use strict\"; var N; (function (N) { const _a = f(), { 0: a } = _a, r = \
-                _a.slice(1); N.a = a, N.r = r; })(N || (N = {}));",
-        ),
-        (
-            "namespace N { const _a = 1; export const { k: [m, ...n] = [], z = g() } = o; }",
-            "\"use strict\"; var N; (function (N) { const _a = 1; const _b = o.k, _c = _b === \
-                void 0 ? [] : _b, { 0: m } = _c, n = _c.slice(1), { z = g() } = o; N.m = m, N.n = \
-                n, N.z = z; })(N || (N = {}));",
-        ),
-        // An object's rest leaves out each key before it, so that pattern stays whole.
-        (
-            "namespace N { export const { k: [m, ...n], ...x } = o; }",
-            "\"use strict\"; var N; (function (N) { const { k: [m, ...n], ...x } = o; N.m = m, \
-                N.n = n, N.x = x; })(N || (N = {}));",
         ),
     ]);
 }

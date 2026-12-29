@@ -14,7 +14,6 @@ use oxc_syntax::symbol::{SymbolFlags, SymbolId};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::evaluate::Evaluated;
-use super::namespaces::indexed::holds_rest;
 use crate::instantiation::Instantiation;
 
 /// Whether `program` declares an enum, a namespace or a `global` block outside an ambient
@@ -77,8 +76,8 @@ pub(super) struct Census<'a> {
     renamed: FxHashMap<ScopeId, String>,
     /// The name of each class without one that a namespace exports as its default, by its span.
     default_names: FxHashMap<Span, String>,
-    /// The names in the file, gathered only where a namespace exports an array pattern with a
-    /// rest, whose reads need new names.
+    /// The names in the file, gathered only where a namespace exports a pattern, whose reads need
+    /// new names.
     identifiers: FxHashSet<&'a str>,
     /// How many new names [`Census::temporary`] has tried.
     temporaries: u32,
@@ -111,7 +110,7 @@ impl<'a> Census<'a> {
             enclosing: Vec::new(),
             exported: false,
             anonymous_defaults: Vec::new(),
-            exports_rest: false,
+            exports_pattern: false,
         };
         reader.visit_program(program);
         let Reader {
@@ -120,10 +119,10 @@ impl<'a> Census<'a> {
             namespaces,
             expression_names,
             anonymous_defaults,
-            exports_rest,
+            exports_pattern,
             ..
         } = reader;
-        if exports_rest {
+        if exports_pattern {
             census.identifiers = Identifiers::of(program);
         }
         census
@@ -178,6 +177,12 @@ impl<'a> Census<'a> {
                 return name;
             }
         }
+    }
+
+    /// Starts the new names over at `at`, as each function TypeScript emits names its own from
+    /// `_a`; returns where they were.
+    pub(super) const fn restart_temporaries(&mut self, at: u32) -> u32 {
+        std::mem::replace(&mut self.temporaries, at)
     }
 
     pub(super) fn renamed(&self, scope: ScopeId) -> Option<&str> {
@@ -281,8 +286,8 @@ struct Reader<'a> {
     exported: bool,
     /// The classes without a name the emitted namespaces export as their default, in order.
     anonymous_defaults: Vec<Span>,
-    /// Whether an emitted namespace exports an array pattern with a rest.
-    exports_rest: bool,
+    /// Whether an emitted namespace exports a pattern, which TypeScript reads through new names.
+    exports_pattern: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -341,7 +346,7 @@ impl<'a> Visit<'a> for Reader<'a> {
                 match &export.declaration {
                     Declaration::VariableDeclaration(variables) => {
                         for declarator in &variables.declarations {
-                            self.exports_rest |= holds_rest(&declarator.id);
+                            self.exports_pattern |= !declarator.id.is_binding_identifier();
                             for id in declarator.id.get_binding_identifiers() {
                                 self.census.exported_variables.extend(id.symbol_id.get());
                                 names.push(id.name.as_str());

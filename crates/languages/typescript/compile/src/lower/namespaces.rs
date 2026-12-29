@@ -1,19 +1,20 @@
 //! A namespace's body as the function TypeScript runs it in, with what it exports assigned to the
 //! function's parameter.
 
-use oxc_allocator::{ArenaBox, ArenaVec, TakeIn};
+use oxc_allocator::{ArenaBox, ArenaVec};
 use oxc_ast::ast::{
-    Declaration, Expression, FunctionBody, Statement, TSModuleReference, TSNamespaceDeclaration,
-    TSNamespaceDeclarationBody, TSTypeName, VariableDeclarationKind,
+    BindingPattern, Declaration, Expression, FunctionBody, Statement, TSModuleReference,
+    TSNamespaceDeclaration, TSNamespaceDeclarationBody, TSTypeName, VariableDeclarationKind,
+    VariableDeclarator,
 };
 use oxc_ast_visit::VisitMut;
-use oxc_span::Span;
+use oxc_span::{SPAN, Span};
 use oxc_syntax::scope::ScopeFlags;
 use rustc_hash::FxHashSet;
 
 use super::{Container, Export, Lowering};
 
-pub(super) mod indexed;
+mod flatten;
 
 impl<'a> Lowering<'a> {
     pub(super) fn lower_namespace(
@@ -41,7 +42,16 @@ impl<'a> Lowering<'a> {
             TSNamespaceDeclarationBody::TSModuleBlock(block) => {
                 let mut block = block.unbox();
                 let let_ = VariableDeclarationKind::Let;
+                let outer = std::mem::take(&mut self.temporaries);
+                let counted = self.census.restart_temporaries(0);
                 self.lower_list(&mut block.body, let_, Some(parameter));
+                self.census.restart_temporaries(counted);
+                let temporaries = std::mem::replace(&mut self.temporaries, outer);
+                if !temporaries.is_empty() {
+                    block
+                        .body
+                        .insert(0, self.temporaries_declaration(&temporaries));
+                }
                 FunctionBody::boxed(body_span, block.directives, block.body, &self.b)
             }
             // The inner names of `namespace A.B` are declared as the outer one is.
@@ -67,42 +77,26 @@ impl<'a> Lowering<'a> {
         out: &mut ArenaVec<'a, Statement<'a>>,
     ) {
         match declaration {
-            Declaration::VariableDeclaration(mut variables) if !variables.declare => {
-                // A destructured name keeps its own binding, read once into the object.
-                let mut assignments = Vec::new();
-                let mut kept = Vec::new();
-                for mut declarator in variables.declarations.take_in(&self.b) {
-                    let Some(mut init) = declarator.init.take() else {
+            Declaration::VariableDeclaration(variables) if !variables.declare => {
+                let mut flattened = flatten::Flattened {
+                    assignments: Vec::new(),
+                    temporaries: Vec::new(),
+                };
+                for declarator in variables.unbox().declarations {
+                    let Some(mut init) = declarator.init else {
                         continue;
                     };
                     self.visit_expression(&mut init);
-                    if let Some(name) = declarator.id.get_binding_identifier() {
-                        let target = self.b.member(self.b.id(parameter), &name.name);
-                        assignments.push(self.b.assign_member(target, init));
-                    } else {
-                        // Its defaults and computed keys read what the namespace exports too.
-                        self.visit_binding_pattern(&mut declarator.id);
-                        for name in declarator.id.get_binding_identifiers() {
-                            let target = self.b.member(self.b.id(parameter), &name.name);
-                            let value = self.b.id(&name.name);
-                            assignments.push(self.b.assign_member(target, value));
-                        }
-                        declarator.type_annotation = None;
-                        if indexed::holds_array(&declarator.id)
-                            && indexed::reads_in_order(&declarator.id)
-                        {
-                            let id = declarator.id.take_in(&self.b);
-                            self.indexed_declarators(id, init, &mut kept);
-                        } else {
-                            declarator.init = Some(init);
-                            kept.push(declarator);
-                        }
-                    }
+                    let mut id = declarator.id;
+                    // Its defaults and computed keys read what the namespace exports too.
+                    self.visit_binding_pattern(&mut id);
+                    self.flatten(id, init, parameter, &mut flattened);
                 }
-                if !kept.is_empty() {
-                    variables.declarations = self.b.vec(kept);
-                    out.push(Statement::VariableDeclaration(variables));
-                }
+                let flatten::Flattened {
+                    assignments,
+                    temporaries,
+                } = flattened;
+                self.temporaries.extend(temporaries);
                 if !assignments.is_empty() {
                     // At the declaration's span, so its comments print before it as TypeScript's
                     // `setTextRange` keeps them.
@@ -146,6 +140,23 @@ impl<'a> Lowering<'a> {
             // Types, ambient declarations, and namespaces TypeScript does not emit.
             _ => {}
         }
+    }
+
+    /// `var _a, _b;`, with no values.
+    fn temporaries_declaration(&self, names: &[&'a str]) -> Statement<'a> {
+        let declarators = names.iter().map(|name| {
+            let id = BindingPattern::new_binding_identifier(SPAN, *name, &self.b);
+            VariableDeclarator::new(SPAN, id, None, None, false, &self.b)
+        });
+        let kind = VariableDeclarationKind::Var;
+        let declarators = self.b.vec(declarators);
+        Statement::from(Declaration::new_variable_declaration(
+            SPAN,
+            kind,
+            declarators,
+            false,
+            &self.b,
+        ))
     }
 
     pub(super) fn member_assignment(&self, parameter: &str, name: &str) -> Statement<'a> {

@@ -154,15 +154,16 @@ function typed(name, type, value) {
 }
 
 /**
- * The filename below `rootDir`, which defaults to the working directory where there is one: the
- * CSS hash and the diagnostics read it.
+ * The filename with forward slashes, below `rootDir`, which defaults to the working directory
+ * where there is one: the CSS hash and the diagnostics read it, as svelte's do.
  * @param {Record<string, unknown>} options
  */
 function relative({ filename, rootDir = globalThis.process?.cwd?.() }) {
 	if (typeof filename !== 'string') return undefined;
+	const path = filename.replace(/\\/g, '/');
 	const root = typeof rootDir === 'string' ? rootDir.replace(/\\/g, '/') : undefined;
-	if (root === undefined || !filename.startsWith(root)) return filename;
-	return filename.replace(root, '').replace(/^[/\\]/, '');
+	if (root === undefined || !path.startsWith(root)) return path;
+	return path.replace(root, '').replace(/^[/\\]/, '');
 }
 
 /**
