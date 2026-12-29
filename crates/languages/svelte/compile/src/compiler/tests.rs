@@ -150,6 +150,21 @@ fn the_filename_names_the_component_even_without_a_svelte_extension() {
     };
     assert!(named("Card.svelte").contains("function Card("));
     assert!(named("(unknown)").contains("function _unknown_("));
+    assert!(named("/root/$foo.svelte").contains("function _$foo("));
+}
+
+#[test]
+fn the_self_import_hint_names_the_component_or_self_without_a_filename() {
+    let hint = |filename: &str| {
+        let options = CompileOptions {
+            filename: filename.to_owned(),
+            ..CompileOptions::default()
+        };
+        let result = compile("{#if a}<svelte:self />{/if}", &options).expect("compiles");
+        result.warnings[0].message.clone()
+    };
+    assert!(hint(UNKNOWN_FILENAME).contains("`import Self from './Self.svelte'`"));
+    assert!(hint("/root/$foo.svelte").contains("`import _$foo from './$foo.svelte'`"));
 }
 
 #[test]
