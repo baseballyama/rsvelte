@@ -6,7 +6,6 @@ use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_typescript_tree::{ExpressionIdentifier, PatternIdentifier};
 
-use super::identifier::is_identifier_continue;
 use super::{Close, End, ParseResult, Parser};
 use crate::syntax_tree::{EachAssertion, Range, TemplateNode, TemplateNodeIdentifier, TokenType};
 
@@ -291,17 +290,15 @@ impl<'a> Parser<'a, '_> {
         );
         let expression = match self.read_strict_expression() {
             Ok(e) => e,
-            // `{#each x as { y = z }}` reads `as { y = z }` as a type that does not parse, and
-            // JavaScript has no `as` at all; read only up to the last `as` the error reaches, as
-            // upstream does.
-            Err(e) => {
-                let before = &self.source_text[position..e.span.end_offset as usize];
-                let Some(keyword) = last_as(before) else {
-                    let failed = e.span.start_offset;
-                    let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
-                    return unread.map(|e| self.builder.keep_expression(e)).ok_or(e);
-                };
-                return self.each_expression_before(position, tokens, mark, position + keyword);
+            Err(error) => {
+                if let Some(keyword) = self.each_keyword(position, mark, error.span.start_offset) {
+                    return self.each_expression_before(position, tokens, mark, keyword);
+                }
+                let read = (tokens, mark, error.span.start_offset);
+                let unread = self.unread_expression(position, read, b'{');
+                return unread
+                    .map(|unread| self.builder.keep_expression(unread))
+                    .ok_or(error);
             }
         };
         // The expression ends after its trailing comments, and upstream skips whitespace before
@@ -322,7 +319,7 @@ impl<'a> Parser<'a, '_> {
             if let Some(keyword) = keyword {
                 let keyword = keyword.span.start_offset as usize;
                 let expression =
-                    self.each_expression_until(expression, position, tokens, mark, keyword)?;
+                    self.each_expression_until(expression, position, tokens, mark, keyword);
                 let assertion = EachAssertion {
                     expression,
                     operand,
@@ -341,7 +338,7 @@ impl<'a> Parser<'a, '_> {
                 .trim_start_matches(is_ecmascript_whitespace)
                 .is_empty()
         {
-            return self.each_expression_until(expression, position, tokens, mark, end);
+            return Ok(self.each_expression_until(expression, position, tokens, mark, end));
         }
         Ok(self.builder.keep_expression(expression))
     }
@@ -355,7 +352,7 @@ impl<'a> Parser<'a, '_> {
         tokens: usize,
         mark: usize,
         at: usize,
-    ) -> ParseResult<ExpressionIdentifier> {
+    ) -> ExpressionIdentifier {
         let depth = (self.builder.recorded().iter())
             .take_while(|token| token.span.end_offset as usize <= at)
             .fold(0_i32, |depth, token| match token.kind {
@@ -363,14 +360,16 @@ impl<'a> Parser<'a, '_> {
                 Some(Kind::RParen) => depth - 1,
                 _ => depth,
             });
-        if depth == 0 {
-            return self.each_expression_before(position, tokens, mark, at);
+        if depth == 0
+            && let Ok(before) = self.each_expression_before(position, tokens, mark, at)
+        {
+            return before;
         }
         // Upstream drops the parentheses and goes on inside them, where the block cannot close,
-        // so this path always ends in an error.
+        // so this path always ends in an error. An arrow's head only acorn reads ends in one too.
         self.rewind_tokens(at as u32);
         self.position = at;
-        Ok(self.builder.keep_expression(expression))
+        self.builder.keep_expression(expression)
     }
 
     /// The `{#each}` expression read again from `position`, up to `limit`.
@@ -551,18 +550,6 @@ fn trailing_assertion(e: &Expression<'_>) -> Option<(u32, Span, u32)> {
     find.found
 }
 
-/// The offset of the last `as` keyword in `s` that has whitespace before it.
-fn last_as(s: &str) -> Option<usize> {
-    s.rmatch_indices("as").map(|(i, _)| i).find(|&i| {
-        i > 0
-            && s[..i].ends_with(is_ecmascript_whitespace)
-            && !s[i + 2..]
-                .chars()
-                .next()
-                .is_some_and(is_identifier_continue)
-    })
-}
-
 /// An `{#if}` or `{:else if}` read up to its alternate.
 #[derive(Clone, Copy)]
 struct IfHead {
@@ -571,6 +558,8 @@ struct IfHead {
     test: ExpressionIdentifier,
     consequent: Range,
 }
+
+mod each_keyword;
 
 #[cfg(test)]
 mod tests;

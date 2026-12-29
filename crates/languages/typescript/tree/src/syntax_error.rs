@@ -16,10 +16,6 @@ pub struct SyntaxError {
     /// at a type assertion's keyword, or inside a number it reads shorter. A template goes on
     /// from there, and a program fails there with "Unexpected token".
     pub acorn_stops_at: Option<u32>,
-    /// Where the arrow starts whose typed head acorn reads as an expression before its stop,
-    /// which oxc does not, as `(a: T)` before an arrow after a line break. The arrow ends the
-    /// part.
-    pub acorn_head_before_stop: Option<u32>,
     /// The number of tsc's diagnostic for it, when oxc gives one.
     pub typescript_code: Option<u32>,
     /// For a name declared twice, where the second declaration is, which oxc labels second.
@@ -64,7 +60,6 @@ pub fn syntax_error(
                 Span::new(fallback, fallback),
             ),
             acorn_stops_at: None,
-            acorn_head_before_stop: None,
             typescript_code: None,
             redeclared_at: None,
             typescript_eslint_at: TypescriptEslintAt::Label,
@@ -84,7 +79,6 @@ pub fn syntax_error(
         diagnostic: Diagnostic::error("parse_error", error.message.to_string(), span),
         acorn_stops_at: acorn_stop(&error, text, (tokens, None), None::<fn(&mut Locator)>)
             .map(|stop| stop.at + shift),
-        acorn_head_before_stop: None,
         typescript_code: typescript_code(&error)
             .or_else(|| typescript_eslint::hex_escape_at(&error, text).map(|_| 1125)),
         redeclared_at: (typescript_code(&error) == Some(2300))
@@ -172,8 +166,12 @@ pub(crate) const TYPESCRIPT_PARSER_CODES: [u32; 139] = [
 ];
 
 mod acorn_rejection;
-pub(crate) use acorn_rejection::{Heads, acorn_stop, lexer_failure, reported, shorter_number};
+pub(crate) use acorn_rejection::{
+    Heads, acorn_stop, arrow_around_this, lexer_failure, reported, shorter_number,
+};
 mod locator;
+pub use locator::arrow::{AcornHead, AcornShape};
+pub(crate) use locator::arrow::{AcornStop, ArrowHead, outside_brackets};
 mod readers;
 mod unreserved;
 pub(crate) use unreserved::{Unreserved, UnreservedWords};

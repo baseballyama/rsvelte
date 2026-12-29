@@ -63,8 +63,8 @@ impl<'a> Parser<'a, '_> {
             Err(_) if keyword == "type" && self.expression_ends_tag(start_offset, mark) => {
                 return Ok(None);
             }
-            Err(error) => {
-                if let Some(read) = self.statement_before_stop(start_offset, &error) {
+            Err(mut error) => {
+                if let Some(read) = self.statement_before_stop(start_offset, &mut error) {
                     read?
                 } else {
                     let failed = error.reported_at();
@@ -111,29 +111,61 @@ impl<'a> Parser<'a, '_> {
     }
 
     /// The statement acorn reads where it stops before the text oxc rejected: it ends there when
-    /// a line break lets a semicolon in, and the tag goes on from the stop. Where oxc cannot read
-    /// it, as `const f = (a: T)` before an arrow, the tag fails at the stop.
+    /// a line break lets a semicolon in, and the tag goes on from the stop. Where only acorn reads
+    /// it, as `const f = (a: T)` before an arrow, the tag fails there.
     fn statement_before_stop(
         &mut self,
         start: u32,
-        error: &SyntaxError,
+        error: &mut SyntaxError,
     ) -> Option<ParseResult<(Statement<'a>, u32)>> {
         let stop = error.acorn_stops_at?;
         let source_type = self.source_type();
-        let Ok((statement, end)) = self.builder.read_statement_before(start, stop, source_type)
-        else {
-            // A line break comes before an arrow oxc stops at, and not before a head's types.
-            let at_arrow = self.source_text[stop as usize..].starts_with("=>");
-            if error.acorn_head_before_stop.is_none() || !at_arrow {
-                return None;
-            }
-            self.position = stop as usize;
-            return Some(self.expected_token("}"));
-        };
+        let head = self.builder.refused_head();
+        if head.is_some_and(|head| !self.is_in_value(start, head.end)) {
+            error.acorn_stops_at = None;
+            return None;
+        }
+        let read = (!head.is_some_and(|head| head.always))
+            .then(|| (self.builder).read_statement_before(start, stop, source_type))
+            .and_then(Result::ok);
+        let end = read
+            .as_ref()
+            .map(|(_, end)| *end)
+            .or_else(|| head.map(|head| head.end))?;
         let between = &self.source_text[end as usize..stop as usize];
-        between
-            .contains(['\n', '\r', '\u{2028}', '\u{2029}'])
-            .then_some(Ok((statement, end)))
+        if !between.contains(['\n', '\r', '\u{2028}', '\u{2029}']) {
+            return None;
+        }
+        Some(read.map_or_else(
+            || {
+                self.position = end as usize;
+                self.skip_ws();
+                self.expected_token("}")
+            },
+            Ok,
+        ))
+    }
+
+    /// Whether what ends at `end` is in a declarator's value, in the declaration at `start` that
+    /// did not parse: after `const f = x, async`, a `<` ends no name.
+    fn is_in_value(&mut self, start: u32, end: u32) -> bool {
+        let source_type = self.source_type();
+        let tokens = self.builder.refused_tokens();
+        let of = |kind| {
+            let tokens = tokens.clone().take_while(move |&(_, at)| at < end);
+            tokens.filter(move |(it, _)| *it == kind).map(|(_, at)| at)
+        };
+        let mut commas: Vec<_> = of(Kind::Comma).collect();
+        let mark = self.builder.mark();
+        while let Some(comma) = commas.pop() {
+            let read = (self.builder).read_statement_before(start, comma, source_type);
+            self.builder.rewind(mark);
+            // The statement up to a comma in type arguments does not parse.
+            if read.is_ok() {
+                return of(Kind::Eq).any(|equals| comma < equals);
+            }
+        }
+        true
     }
 
     /// The loose parser's declaration for one at `start` that does not parse: upstream's, with
