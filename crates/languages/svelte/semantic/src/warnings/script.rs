@@ -142,7 +142,7 @@ pub(super) fn walk(
     let mut conflicts = std::mem::take(&mut walk.conflicts);
     conflicts.sort_by_key(|&(order, _)| order);
     for (_, conflict) in conflicts {
-        walk.found.push(Stage::Setup, 0, conflict);
+        walk.found.push(Stage::Scopes, 0, conflict);
     }
 }
 

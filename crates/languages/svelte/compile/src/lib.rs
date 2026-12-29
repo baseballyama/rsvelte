@@ -14,6 +14,7 @@ mod identity;
 mod module;
 mod outcome;
 mod parse;
+mod rejection;
 mod task;
 mod warnings;
 
@@ -30,7 +31,7 @@ pub use identity::OutputIdentity;
 pub use input::{CompileInput, Development, Renderer, Target};
 pub use lower::Erasure;
 pub use module::CompileModule;
-pub use outcome::{outcome, report};
+pub use outcome::{module_outcome, outcome, report};
 pub use parse::transfer::{Tables, Transfer};
 pub use parse::{SyntaxTree, parse};
 pub use render_plan::RenderPlan;

@@ -57,7 +57,7 @@ pub(super) fn warnings(component: &Component, source: &str, options: Options, fo
             ),
             _ => continue,
         };
-        found.push(Stage::Setup, 2, found_one);
+        found.push(Stage::Options, 2, found_one);
     }
 }
 

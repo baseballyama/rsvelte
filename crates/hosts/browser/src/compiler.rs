@@ -9,7 +9,7 @@
 )]
 
 use rsvelte_svelte_compile::{
-    CompileOptions, Development, ModuleCompileOptions, Target, outcome, report,
+    CompileOptions, Development, ModuleCompileOptions, Target, module_outcome, outcome, report,
 };
 use wasm_bindgen::prelude::*;
 
@@ -25,9 +25,14 @@ pub fn version() -> String {
 /// # Errors
 /// A `generate` this compiler does not take.
 #[wasm_bindgen]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "each property of an options object costs a call into the JavaScript engine"
+)]
 pub fn compile(
     source: &str,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
     hmr: Option<bool>,
@@ -41,15 +46,13 @@ pub fn compile(
             hmr: hmr.unwrap_or(false),
         },
         filename: filename.unwrap_or_else(|| CompileOptions::default().filename),
+        root_dir,
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
         inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet.as_deref())
             .map_err(|error| JsError::new(&error))?,
         css_hash: None,
     };
-    Ok(outcome(
-        source,
-        rsvelte_svelte_compile::compile(source, &options),
-    ))
+    Ok(outcome(source, &options))
 }
 
 /// Compiles a `.svelte.js` module.
@@ -60,6 +63,7 @@ pub fn compile(
 pub fn compile_module(
     source: &str,
     filename: Option<String>,
+    root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
 ) -> Result<Vec<String>, JsError> {
@@ -67,11 +71,9 @@ pub fn compile_module(
         generate: target(generate.as_deref())?,
         dev: dev.unwrap_or(false),
         filename: filename.unwrap_or_else(|| ModuleCompileOptions::default().filename),
+        root_dir,
     };
-    Ok(outcome(
-        source,
-        rsvelte_svelte_compile::compile_module(source, &options),
-    ))
+    Ok(module_outcome(source, &options))
 }
 
 /// A component's modern AST as its transfer (see `rsvelte_svelte_compile::Transfer`), or why it

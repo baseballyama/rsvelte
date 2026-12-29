@@ -7,14 +7,15 @@ import { held, syntaxTree } from './syntax-tree.js';
 /**
  * What a binding returns and takes.
  * @typedef {{ line: number, column: number, character: number }} Position
- * @typedef {{ code: string, message: string, start: Position, end: Position }} Report
- * @typedef {[code: string, map: string, warnings: string, stylesheet?: string, stylesheetMap?: string]} Compiled
+ * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css' }} Report The function svelte has not asked yet when it raises an error.
+ * @typedef {{ runes(): void, css(): unknown }} Ask
+ * @typedef {[code: string, map: string, warnings: string, sets: string, stylesheet?: string, stylesheetMap?: string]} Compiled The options `<svelte:options>` sets, `sets`, are separated by spaces.
  * @typedef {Compiled | [error: string]} Outcome The error and the warnings are JSON, a Report and a Report[].
  * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: string | null }} Parsed
  * @typedef {{
  *   VERSION: string,
- *   compile(source: string, filename?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): Outcome,
- *   compileModule(source: string, filename?: unknown, generate?: unknown, dev?: unknown): Outcome,
+ *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): Outcome,
+ *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown): Outcome,
  *   parse(source: string, loose: boolean, epoch: number, known: number): Parsed,
  * }} Compiler
  */
@@ -65,18 +66,16 @@ export function compiler(binding, installed) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compile(source, options = {}) {
-			const css = typed('css', 'string', taken(options, COMPONENT));
-			const filename = relative(options);
+			const ask = taken(options, COMPONENT);
+			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
 			const hmr = typed('hmr', 'boolean', options.hmr);
 			const preserveWhitespace = typed('preserveWhitespace', 'boolean', options.preserveWhitespace);
-			return result(
-				source,
-				filename,
-				options,
-				binding.compile(source, filename, generate, dev, hmr, preserveWhitespace, css),
-			);
+			/** @param {unknown} css */
+			const run = (css) =>
+				binding.compile(source, filename, rootDir, generate, dev, hmr, preserveWhitespace, css);
+			return result(source, options, asking(options, ask, run));
 		},
 		/**
 		 * @param {string} source
@@ -87,14 +86,13 @@ export function compiler(binding, installed) {
 			const module = { ...options };
 			delete module.runes;
 			taken(module, MODULE);
-			const filename = relative(options);
+			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
 			return result(
 				source,
-				filename,
 				options,
-				binding.compileModule(source, filename, generate, dev),
+				binding.compileModule(source, filename, rootDir, generate, dev),
 			);
 		},
 		/**
@@ -107,37 +105,77 @@ export function compiler(binding, installed) {
 				throw new Error('rsvelte/compiler parses to the modern AST only: pass `modern: true`');
 			}
 			const parsed = binding.parse(source, Boolean(loose), ...held());
-			if (parsed.error) throw compileError(diagnostic(source, undefined, JSON.parse(parsed.error)));
+			if (parsed.error) throw compileError(diagnostic(source, JSON.parse(parsed.error)));
 			return syntaxTree(/** @type {import('./syntax-tree.js').Transfer} */ (parsed));
 		},
 	};
 }
 
 /**
- * Throws on an option the binding does not read, unless it is at its default. Returns the `css`
- * option, asked for this component if it is a function.
+ * Throws on an option the binding does not read, unless it is at its default. Returns what asks
+ * the `runes` function and what gives the `css` option, asking it if it is a function.
  * @param {Record<string, unknown>} options
  * @param {Set<string>} names
+ * @returns {Ask}
  */
 function taken(options, names) {
-	// svelte asks a function for the component's filename as given, before rootDir shortens it.
-	const asking = { filename: options.filename ?? '(unknown)' };
 	for (const name of Object.keys(options)) {
-		const given = options[name];
-		const value = name === 'runes' && typeof given === 'function' ? given(asking) : given;
-		if (value === undefined || names.has(name)) continue;
-		if (!Object.hasOwn(DEFAULTS, name)) {
-			throw new Error(`rsvelte/compiler does not take the option \`${name}\` yet`);
-		}
-		if (value !== DEFAULTS[name]) {
-			throw new Error(
-				`rsvelte/compiler takes \`${name}\` only as ${JSON.stringify(DEFAULTS[name])}`,
-			);
-		}
+		const value = options[name];
+		if (names.has(name) || (name === 'runes' && typeof value === 'function')) continue;
+		check(name, value);
 	}
 	if (options.generate === false)
 		throw new Error('rsvelte/compiler does not take `generate: false` yet');
-	return typeof options.css === 'function' ? options.css(asking) : options.css;
+	// svelte asks a function for the component's filename as given, before rootDir shortens it.
+	const asked = { filename: options.filename ?? '(unknown)' };
+	return {
+		runes: () => {
+			if (typeof options.runes === 'function') check('runes', options.runes(asked));
+		},
+		css: () =>
+			typed('css', 'string', typeof options.css === 'function' ? options.css(asked) : options.css),
+	};
+}
+
+/**
+ * Throws unless an option the binding does not read is at its default.
+ * @param {string} name
+ * @param {unknown} value
+ */
+function check(name, value) {
+	if (value === undefined) return;
+	if (!Object.hasOwn(DEFAULTS, name)) {
+		throw new Error(`rsvelte/compiler does not take the option \`${name}\` yet`);
+	}
+	if (value !== DEFAULTS[name]) {
+		throw new Error(`rsvelte/compiler takes \`${name}\` only as ${JSON.stringify(DEFAULTS[name])}`);
+	}
+}
+
+/**
+ * The outcome of `run`, with the `css` option that `ask` gives. svelte asks the `runes` and `css`
+ * functions partway through, and not at all for an error it raises before them, so a compile with
+ * either function runs before they are asked, and again only if the `css` asked for differs.
+ * @param {Record<string, unknown>} options
+ * @param {Ask} ask
+ * @param {(css: unknown) => Outcome} run
+ */
+function asking(options, ask, run) {
+	if (typeof options.runes !== 'function' && typeof options.css !== 'function') {
+		ask.runes();
+		return run(ask.css());
+	}
+	const given = typeof options.css === 'function' ? undefined : typed('css', 'string', options.css);
+	const first = run(given);
+	/** @type {Report | undefined} */
+	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
+	if (report?.before === 'runes') return first;
+	// svelte takes an option that `<svelte:options>` sets over the caller's function.
+	const sets = first.length === 1 ? '' : first[3];
+	if (!sets.includes('runes')) ask.runes();
+	if (report?.before === 'css' || sets.includes('css')) return first;
+	const css = ask.css();
+	return (css ?? 'external') === (given ?? 'external') ? first : run(css);
 }
 
 /**
@@ -154,38 +192,37 @@ function typed(name, type, value) {
 }
 
 /**
- * The filename with forward slashes, below `rootDir`, which defaults to the working directory
- * where there is one: the CSS hash and the diagnostics read it, as svelte's do.
+ * The `filename` and the `rootDir` the binding takes. `rootDir` defaults to the working directory
+ * where there is one, as svelte's does.
  * @param {Record<string, unknown>} options
+ * @returns {[string | undefined, string | undefined]}
  */
-function relative({ filename, rootDir = globalThis.process?.cwd?.() }) {
-	if (typeof filename !== 'string') return undefined;
-	const path = filename.replace(/\\/g, '/');
-	const root = typeof rootDir === 'string' ? rootDir.replace(/\\/g, '/') : undefined;
-	if (root === undefined || !path.startsWith(root)) return path;
-	return path.replace(root, '').replace(/^[/\\]/, '');
+function named({ filename, rootDir = globalThis.process?.cwd?.() }) {
+	return [
+		typeof filename === 'string' ? filename : undefined,
+		typeof rootDir === 'string' ? rootDir : undefined,
+	];
 }
 
 /**
  * The official result. It runs once between two compiles, when the engine's code is out of the
  * processor's caches, so each built-in it calls costs far more than in a loop of its own.
  * @param {string} source
- * @param {string | undefined} filename
  * @param {Record<string, unknown>} options
  * @param {Outcome} outcome
  */
-function result(source, filename, options, outcome) {
+function result(source, options, outcome) {
 	if (outcome.length === 1) {
-		throw compileError(diagnostic(source, filename, JSON.parse(outcome[0])));
+		throw compileError(diagnostic(source, JSON.parse(outcome[0])));
 	}
-	const [code, map, warnings, stylesheet, stylesheetMap] = outcome;
+	const [code, map, warnings, , stylesheet, stylesheetMap] = outcome;
 	return {
 		js: { code, map: sourceMap(map, source, options.sourcemap) },
 		css:
 			stylesheet === undefined || stylesheetMap === undefined
 				? null
 				: { code: stylesheet, map: sourceMap(stylesheetMap, source, options.sourcemap) },
-		warnings: warnings === '[]' ? [] : reported(source, filename, options, warnings),
+		warnings: warnings === '[]' ? [] : reported(source, options, warnings),
 		metadata: { runes: true },
 	};
 }
@@ -193,27 +230,25 @@ function result(source, filename, options, outcome) {
 /**
  * The warnings that `warningFilter` keeps.
  * @param {string} source
- * @param {string | undefined} filename
  * @param {Record<string, unknown>} options
  * @param {string} warnings
  */
-function reported(source, filename, options, warnings) {
+function reported(source, options, warnings) {
 	const filter = /** @type {(warning: unknown) => boolean} */ (
 		typeof options.warningFilter === 'function' ? options.warningFilter : () => true
 	);
 	return /** @type {Report[]} */ (JSON.parse(warnings))
-		.map((warning) => diagnostic(source, filename, warning, 'CompileWarning'))
+		.map((warning) => diagnostic(source, warning, 'CompileWarning'))
 		.filter((warning) => filter(warning));
 }
 
 /**
  * The fields of svelte's CompileDiagnostic.
  * @param {string} source
- * @param {string | undefined} filename
  * @param {Report} report
  * @param {string} [name]
  */
-function diagnostic(source, filename, { code, message, start, end }, name = 'CompileError') {
+function diagnostic(source, { code, message, filename, start, end }, name = 'CompileError') {
 	const fields = {
 		code,
 		message,

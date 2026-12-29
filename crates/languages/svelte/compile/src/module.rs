@@ -16,6 +16,7 @@ use rsvelte_svelte_semantic::warnings::module_warnings;
 use rsvelte_typescript_compile::print;
 use rsvelte_typescript_tree::{ProgramIdentifier, Tree};
 
+use crate::rejection::Rejection;
 use crate::warnings::OPTIONS;
 use crate::{CompileInput, Target, lower};
 
@@ -50,7 +51,10 @@ impl Task for CompileModule {
     fn run(&self, context: &DocumentContext<'_>, out: &mut TaskOutput) {
         let compiled = (context.get::<ReadModule>().as_ref())
             .map_err(Clone::clone)
-            .and_then(|read| compiled(read, context.document, self.target, self.dev, None));
+            .and_then(|read| {
+                compiled(read, context.document, self.target, self.dev, None)
+                    .map_err(|rejection| rejection.diagnostic)
+            });
         match compiled {
             Ok(module) => {
                 out.file("js", module.javascript.out);
@@ -69,6 +73,8 @@ pub(crate) struct Read {
     program: ProgramIdentifier,
     res: Resolution,
     warnings: Vec<Diagnostic>,
+    /// How many of `warnings`, from the first, upstream emits before its analysis.
+    pub(crate) warnings_before_analysis: usize,
 }
 
 /// # Errors
@@ -94,6 +100,7 @@ pub(crate) fn read(document: &Document, source_type: SourceType) -> Result<Read,
         program,
         res,
         warnings,
+        warnings_before_analysis: found.compiled_before_analysis(),
     })
 }
 
@@ -134,12 +141,13 @@ pub(crate) fn compiled(
     target: Target,
     dev: bool,
     lines: Option<&LineIndex>,
-) -> Result<Module, Diagnostic> {
+) -> Result<Module, Rejection> {
     let Read {
         javascript,
         program,
         res,
         warnings,
+        ..
     } = read;
     let compiler_syntax_tree =
         CompilerSyntaxTreeBuilder::new(&document.text, 0, 0).finish(Children::default());
@@ -150,10 +158,12 @@ pub(crate) fn compiled(
         compiler_syntax_tree: &compiler_syntax_tree,
         style: None,
         filename: &document.path,
+        given: document.given_name(),
         source_text: &document.text,
     });
-    let basename =
-        (document.path.rsplit_once(['/', '\\'])).map_or(&*document.path, |(_, name)| name);
+    // Upstream names the file in the banner as the caller wrote it.
+    let given = document.given_name();
+    let basename = (given.rsplit_once(['/', '\\'])).map_or(given, |(_, name)| name);
     let banner = [
         "/* ",
         basename,
@@ -167,7 +177,7 @@ pub(crate) fn compiled(
             lower::lower_module(&input, res, target, dev, allocator)?
         };
         let _p = measurement::phase("js.print");
-        Ok::<_, Diagnostic>(print::emit_after(
+        Ok::<_, Rejection>(print::emit_after(
             &banner,
             &module.program,
             lines,
