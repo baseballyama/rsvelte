@@ -1,10 +1,11 @@
 //! Blocks and the nodes of a fragment.
 
-use oxc_ast::ast::VariableDeclaration;
+use oxc_ast::ast::{BindingPattern, TSTypeAnnotation, VariableDeclaration};
 use oxc_span::GetSpan;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{TemplateNode, decode_attribute, decode_text};
 
+use super::estree::TypedPattern;
 use super::{Place, Printer};
 
 impl Printer<'_> {
@@ -70,7 +71,10 @@ impl Printer<'_> {
                         match pattern {
                             Some(pattern) => {
                                 let pattern = p.component.javascript.get_pattern(pattern);
-                                p.read_pattern(pattern);
+                                p.read_pattern(
+                                    &pattern.pattern,
+                                    pattern.type_annotation.as_deref(),
+                                );
                             }
                             None => p.out.null(),
                         }
@@ -161,7 +165,7 @@ impl Printer<'_> {
             match context {
                 Some(context) => {
                     let pattern = p.component.javascript.get_pattern(context);
-                    p.read_pattern(pattern);
+                    p.read_pattern(&pattern.pattern, pattern.type_annotation.as_deref());
                 }
                 None => p.out.null(),
             }
@@ -292,11 +296,7 @@ impl Printer<'_> {
     }
 
     /// An identifier that svelte's parser reads itself, with a `loc` from its locator.
-    pub(super) fn identifier(
-        &mut self,
-        span: Span,
-        annotation: Option<&oxc_ast::ast::TSTypeAnnotation<'_>>,
-    ) {
+    pub(super) fn identifier(&mut self, span: Span, annotation: Option<&TSTypeAnnotation<'_>>) {
         self.out.object();
         self.out.key("type").kind("Identifier");
         self.out.key("name").string(span.text(self.source));
@@ -318,16 +318,25 @@ impl Printer<'_> {
     }
 
     /// A pattern as svelte's `read_pattern` reads it: an identifier itself, a destructuring
-    /// pattern through acorn.
-    pub(super) fn read_pattern(&mut self, parameter: &oxc_ast::ast::FormalParameter<'_>) {
-        match &parameter.pattern {
-            oxc_ast::ast::BindingPattern::BindingIdentifier(id)
-                if parameter.initializer.is_none() =>
-            {
-                let span = Span::new(id.span.start, id.span.end);
-                self.identifier(span, parameter.type_annotation.as_deref());
+    /// pattern through acorn, and then its type.
+    pub(super) fn read_pattern(
+        &mut self,
+        pattern: &BindingPattern<'_>,
+        annotation: Option<&TSTypeAnnotation<'_>>,
+    ) {
+        match (pattern, annotation) {
+            (BindingPattern::BindingIdentifier(id), _) => {
+                self.identifier(Span::new(id.span.start, id.span.end), annotation);
             }
-            _ => self.javascript(parameter),
+            (_, Some(annotation)) => {
+                let pattern = TypedPattern {
+                    pattern,
+                    annotation,
+                };
+                let comments = self.comments_around(pattern.span());
+                self.out.typed_pattern(&pattern, comments);
+            }
+            (_, None) => self.javascript(pattern),
         }
     }
 
@@ -355,13 +364,7 @@ impl Printer<'_> {
         self.out.key("declarations").array().object();
         self.out.key("type").kind("VariableDeclarator");
         self.out.key("id");
-        match &declarator.id {
-            oxc_ast::ast::BindingPattern::BindingIdentifier(id) => {
-                let span = Span::new(id.span.start, id.span.end);
-                self.identifier(span, declarator.type_annotation.as_deref());
-            }
-            pattern => self.javascript(pattern),
-        }
+        self.read_pattern(&declarator.id, declarator.type_annotation.as_deref());
         self.out.key("init");
         match &declarator.init {
             Some(init) => self.javascript(init),

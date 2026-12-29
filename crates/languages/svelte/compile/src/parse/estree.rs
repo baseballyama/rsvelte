@@ -7,6 +7,7 @@
 
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
+use oxc_span::GetSpan;
 use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
@@ -57,6 +58,8 @@ pub(super) struct Writer<'w> {
     hoisted: Option<splice::Hoisted>,
     /// The span of the type parameters written last, in bytes.
     type_parameters: [u32; 2],
+    /// Where the pattern of a [`TypedPattern`] ends, while one is written.
+    pattern_end: Option<u32>,
 }
 
 /// The nodes of an `{#each}` expression that end where upstream's TypeScript parser ended the
@@ -123,6 +126,7 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
+            pattern_end: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -236,6 +240,18 @@ impl<'w> Writer<'w> {
         self.placed.clear();
     }
 
+    /// [`Self::javascript`] for a pattern with a type, which svelte adds after acorn placed the
+    /// pattern: the `loc` leaves the type out, and the type has none.
+    pub(super) fn typed_pattern(
+        &mut self,
+        pattern: &TypedPattern<'_, '_>,
+        candidates: std::ops::Range<usize>,
+    ) {
+        self.pattern_end = Some(pattern.pattern.span().end);
+        self.javascript(pattern, candidates);
+        self.pattern_end = None;
+    }
+
     /// The HTML comments before a script, which svelte gives its program.
     fn program_comments(&mut self, comments: &[(rsvelte_kernel::source::positions::Span, &str)]) {
         self.key("leadingComments").array();
@@ -338,7 +354,8 @@ impl<'w> Writer<'w> {
         }
     }
 
-    /// [`Self::position`] of a node of [`Stretch`], whose `end` and `loc` end apart.
+    /// [`Self::position`] of a node whose `end` and `loc` end apart, as one of [`Stretch`] or a
+    /// [`TypedPattern`].
     fn stretched_position(&mut self, start: u32, (end, located): (u32, u32), location: bool) {
         let lines = self.lines;
         let (start, end, located) = (
@@ -389,3 +406,6 @@ impl<'w> Writer<'w> {
 
 mod serializer;
 mod splice;
+mod typed_pattern;
+
+pub(super) use typed_pattern::TypedPattern;

@@ -268,3 +268,28 @@ fn a_name_a_script_declares_twice_is_the_parse_error_loose_or_not() {
         assert_eq!(error.code, "js_parse_error", "loose {loose}: {error:?}");
     }
 }
+
+/// From svelte 5.63.0's `parse`, which adds the type after acorn read the pattern.
+#[test]
+fn a_blocks_destructuring_pattern_ends_after_its_type_and_its_location_before_it() {
+    let tree = |source: &str| -> serde_json::Value {
+        serde_json::from_str(&syntax_tree(source)).expect("JSON")
+    };
+    let place = |node: &serde_json::Value| {
+        let at = |key: &str| node[key].as_u64().expect("a position");
+        (
+            at("start"),
+            at("end"),
+            node["loc"]["end"]["column"].as_u64(),
+        )
+    };
+    let each = tree("<script lang=\"ts\"></script>{#each a as { b } : T}{/each}");
+    let pattern = &each["fragment"]["nodes"][0]["context"];
+    assert_eq!(place(pattern), (39, 48, Some(44)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (44, 48, None));
+    let constant = tree("<script lang=\"ts\"></script>{#if a}{@const [b]: T = c}{/if}");
+    let tag = &constant["fragment"]["nodes"][0]["consequent"]["nodes"][0];
+    let pattern = &tag["declaration"]["declarations"][0]["id"];
+    assert_eq!(place(pattern), (42, 48, Some(45)));
+    assert_eq!(place(&pattern["typeAnnotation"]), (45, 48, None));
+}
