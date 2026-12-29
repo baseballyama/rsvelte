@@ -7,6 +7,7 @@
 
 use oxc_estree::{CompactFormatter, ESTree};
 use oxc_parser::Token;
+use oxc_span::GetSpan;
 use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
@@ -55,6 +56,8 @@ pub(super) struct Writer<'w> {
     hoisted: Option<splice::Hoisted>,
     /// The span of the type parameters written last, in bytes.
     type_parameters: [u32; 2],
+    /// Where the pattern of a [`TypedPattern`] ends, while one is written.
+    pattern_end: Option<u32>,
 }
 
 #[derive(Clone, Copy)]
@@ -91,6 +94,7 @@ impl<'w> Writer<'w> {
             hoist: false,
             hoisted: None,
             type_parameters: [0, 0],
+            pattern_end: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -198,6 +202,18 @@ impl<'w> Writer<'w> {
         self.placed.clear();
     }
 
+    /// [`Self::javascript`] for a pattern with a type, which svelte adds after acorn placed the
+    /// pattern: the `loc` leaves the type out, and the type has none.
+    pub(super) fn typed_pattern(
+        &mut self,
+        pattern: &TypedPattern<'_, '_>,
+        candidates: std::ops::Range<usize>,
+    ) {
+        self.pattern_end = Some(pattern.pattern.span().end);
+        self.javascript(pattern, candidates);
+        self.pattern_end = None;
+    }
+
     /// The HTML comments before a script, which svelte gives its program.
     fn program_comments(&mut self, comments: &[(rsvelte_kernel::source::positions::Span, &str)]) {
         self.key("leadingComments").array();
@@ -289,11 +305,17 @@ impl<'w> Writer<'w> {
 
     /// `start`, `end` and `loc` of `[start, end)`, in bytes of the component.
     fn position(&mut self, start: u32, end: u32, location: bool) {
+        self.position_until(start, end, location.then_some(end));
+    }
+
+    /// [`Self::position`] with the `loc` of `[start, located)`, when it has one.
+    fn position_until(&mut self, start: u32, end: u32, located: Option<u32>) {
         let (start, end) = (self.lines.line_column(start), self.lines.line_column(end));
         self.key("start").number(start.character);
         self.key("end").number(end.character);
-        if location {
-            self.key("loc").places(&start, &end, false);
+        if let Some(located) = located {
+            let located = self.lines.line_column(located);
+            self.key("loc").places(&start, &located, false);
         }
     }
 
@@ -333,3 +355,6 @@ impl<'w> Writer<'w> {
 
 mod serializer;
 mod splice;
+mod typed_pattern;
+
+pub(super) use typed_pattern::TypedPattern;

@@ -224,7 +224,12 @@ impl StructSerializer for Node<'_, '_> {
             self.writer.program_position(program);
             return;
         }
-        self.writer.position(start, end, !self.unread);
+        let located = match self.writer.pattern_end {
+            Some(pattern_end) if self.index == Some(0) => Some(pattern_end),
+            Some(pattern_end) if self.kind == "TSTypeAnnotation" && start == pattern_end => None,
+            _ => (!self.unread).then_some(end),
+        };
+        self.writer.position_until(start, end, located);
     }
 
     fn end(self) {
