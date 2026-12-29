@@ -6,8 +6,8 @@ use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
 
 use super::word::Home;
+use crate::namespace_redeclarations::rewritten;
 
-mod exported;
 mod members;
 use members::{field, generic_head, head, public_value};
 
@@ -225,7 +225,7 @@ impl Locator {
         let rewritten = match kind {
             // TypeScript binds the name to its first declaration, so the emit reads the namespace's
             // property only where that one is exported and nothing after it binds the name anew.
-            AstKind::TSModuleBlock(block) => exported::rewritten(block, first),
+            AstKind::TSModuleBlock(block) => rewritten(block, first),
             AstKind::TSEnumDeclaration(it) => {
                 (it.id.span == self.label || it.id.span == first).then_some(true)
             }

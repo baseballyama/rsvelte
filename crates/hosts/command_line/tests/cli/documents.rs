@@ -9,6 +9,7 @@ use rsvelte_typescript_semantic::Resolved;
 use rsvelte_typescript_tree::Parsed;
 
 mod legacy_octals;
+mod namespace_redeclarations;
 mod static_constructors;
 
 fn registry() -> Registry {

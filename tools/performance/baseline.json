@@ -32,8 +32,8 @@
 			"vuelte.compile/server"
 		]
 	},
-	"allocs": 54269349,
-	"alloc_bytes": 13402881171,
+	"allocs": 54269868,
+	"alloc_bytes": 13402928243,
 	"peak_live_growth_bytes": 5224474,
 	"phases": {
 		"@typescript-eslint/no-unused-vars": {
@@ -413,8 +413,8 @@
 		},
 		"ts.compile/default": {
 			"calls": 15080,
-			"allocs": 133144,
-			"alloc_bytes": 483880785
+			"allocs": 133663,
+			"alloc_bytes": 483927857
 		},
 		"ts.format/default": {
 			"calls": 15080,

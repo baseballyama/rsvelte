@@ -58,6 +58,7 @@ pub fn lower<'a>(allocator: &'a Allocator, program: &mut Program<'a>) -> Option<
         bodies: Vec::new(),
         top_level: false,
         kind: VariableDeclarationKind::Var,
+        temporaries: Vec::new(),
     };
     lowering.visit_program(program);
     let Lowering {
@@ -102,6 +103,9 @@ struct Lowering<'a> {
     top_level: bool,
     /// What the statement list being lowered declares an enum or a namespace with.
     kind: VariableDeclarationKind,
+    /// The names the namespace body being lowered reads its exported patterns through, which
+    /// TypeScript declares with one `var` at the body's top.
+    temporaries: Vec<&'a str>,
 }
 
 impl<'a> Lowering<'a> {
