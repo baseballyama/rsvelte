@@ -1,4 +1,4 @@
-# svelte.lint/default: 41329 match
+# svelte.lint/default: 41331 match
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/collection-[collection]/(components)/sonners/suggestions.svelte	mismatch
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/platforms/+page.svelte	unexpected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/ts/ts-class01-input.svelte	js-equivalent
@@ -697,8 +697,6 @@ svelte/typescript/es6/variableDeclarations/VariableDeclaration2_es6.svelte.ts	re
 svelte/typescript/es6/variableDeclarations/VariableDeclaration4_es6.svelte.ts	refused
 svelte/typescript/es6/yieldExpressions/YieldExpression20_es6.svelte.ts	refused
 svelte/typescript/es6/yieldExpressions/generatorInAmbientContext2.svelte.ts	refused
-svelte/typescript/es7/trailingCommasInBindingPatterns.svelte.ts	refused
-svelte/typescript/es7/trailingCommasInFunctionParametersAndArguments.svelte.ts	refused
 svelte/typescript/esDecorators/classDeclaration/accessors/esDecorators-classDeclaration-accessors-nonStaticAbstract.svelte.ts	refused
 svelte/typescript/esDecorators/classDeclaration/esDecorators-classDeclaration-parameterDecorators.svelte.ts	mismatch
 svelte/typescript/esDecorators/classDeclaration/methods/esDecorators-classDeclaration-methods-nonStaticAbstract.svelte.ts	refused

@@ -9,10 +9,15 @@ use oxc_ast_visit::{Visit, walk};
 use oxc_span::{GetSpan, SourceType};
 use oxc_syntax::scope::ScopeFlags;
 use rsvelte_svelte_syntax::syntax_tree::{Component, Script};
+use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::{Reader, SyntaxError, holds_non_ecmascript_whitespace};
 
+use super::awaits::refuse_misread_awaits;
 use super::javascript::{reads_as_jsx, script_errors};
-use super::{R, ScriptParser, Span, Unsupported, in_typescript, javascript_scripts, script_parser};
+use super::{
+    R, ScriptParser, Span, Unsupported, in_typescript, javascript_scripts, module_syntax_errors,
+    parsed, script_parser,
+};
 
 /// How the plugin's parsers read the top-level scripts' bodies.
 pub(super) struct Readings {
@@ -90,6 +95,36 @@ pub(super) fn readings(c: &Component, source_text: &str, rejected: &[SyntaxError
     Ok(Readings {
         kept: unparsed_scripts,
         jsx,
+    })
+}
+
+/// Whether the plugin keeps the body at `content` of a script inside an element, as `parser` throws
+/// on it. Svelte leaves that body unparsed and the plugin reads it as it reads a top-level one, so
+/// it is read here as the only script of a component.
+pub(super) fn keeps_nested_script(
+    content: Span,
+    parser: ScriptParser,
+    source_text: &str,
+) -> R<bool> {
+    let tag = match parser {
+        ScriptParser::BabelTypescript => "<script>",
+        ScriptParser::Typescript => "<script lang=\"ts\">",
+        ScriptParser::Json => "<script type=\"application/json\">",
+    };
+    let script = format!("{tag}{}</script>", content.text(source_text));
+    let read = || {
+        let c = parsed(&script)
+            .map_err(|error| Unsupported::at("a script inside an element", error.span))?;
+        let rejected = module_syntax_errors(&Semantic::of_each_part(&c.javascript));
+        let readings = readings(&c, &script, &rejected)?;
+        refuse_misread_awaits(&c, &script, &readings)?;
+        Ok(!readings.kept.is_empty())
+    };
+    read().map_err(|refusal: Unsupported| {
+        let within = |at: u32| content.start_offset + at.saturating_sub(tag.len() as u32);
+        let span = refusal.span();
+        let (start, end) = (within(span.start_offset), within(span.end_offset));
+        Unsupported::at(refusal.what, Span::new(start, end.min(content.end_offset)))
     })
 }
 

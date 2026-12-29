@@ -28,6 +28,18 @@ fn with_context(
     as_judged(&error)
 }
 
+/// Hands `read` what compile's parse of `source` gives.
+fn with_parsed(
+    source: &str,
+    read: impl FnOnce(Result<(), rsvelte_kernel::diagnostics::Diagnostic>),
+) {
+    let mut registry = Registry::new();
+    crate::register(&mut registry);
+    let document = Document::new("App.svelte".to_owned(), source.to_owned()).expect("small");
+    let context = DocumentContext::new(&document, registry.artifacts());
+    read(super::fully_parsed(&context).map(|_| ()));
+}
+
 /// The code, the first line of the message and the offset of `error`, as the corpus judges it: a
 /// JavaScript syntax error, which oxc words and places, by its code alone.
 fn as_judged(error: &rsvelte_kernel::diagnostics::Diagnostic) -> (String, String, u32) {
@@ -473,4 +485,35 @@ fn a_loose_component_with_many_recovered_errors_reads_in_linear_time() {
     let start = std::time::Instant::now();
     super::read(parse_loose(&source), true).expect("goes on past each");
     assert!(start.elapsed().as_secs() < 5, "{:?}", start.elapsed());
+}
+
+#[test]
+fn acorn_declares_no_function_without_a_body() {
+    // From svelte 5.63.0's `parse`, in a script and in the template.
+    let in_each_part = |body: &str| {
+        [
+            format!("<script lang=\"ts\">{body}</script>"),
+            format!("<script lang=\"ts\"></script>{{(() => {{ {body} }})()}}"),
+        ]
+    };
+    for body in [
+        "declare function f(): void; let f;",
+        "let f; declare function f(): void;",
+        "declare function f(): void; class f {}",
+        "function f(): void; let f;",
+        "{ let f; declare function f(): void; }",
+    ] {
+        for source in in_each_part(body) {
+            with_parsed(&source, |parsed| assert!(parsed.is_ok(), "{source}"));
+        }
+    }
+    for body in [
+        "declare function f(): void; let f; let f;",
+        "declare class f {} let f;",
+        "declare let f: any; let f;",
+    ] {
+        for source in in_each_part(body) {
+            assert_eq!(first_error(&source), javascript(), "{source}");
+        }
+    }
 }

@@ -1,7 +1,6 @@
 //! A `<script>` or `<style>` inside an element, which the plugin embeds as it embeds the root ones.
 
-use rsvelte_typescript_tree::holds_non_ecmascript_whitespace;
-
+use super::super::unparsed::keeps_nested_script;
 use super::super::{ScriptParser, script_parser};
 use super::{
     Attribute, AttributeKind, AttributeValue, ElementKind, Part, Printer, R, Span, TagAttributes,
@@ -47,12 +46,7 @@ impl Printer<'_, '_, '_> {
             self.preformatted(content)
         } else if tag == "script" {
             self.refuse_script_language(&named, content, false)?;
-            if parser.throws_on_non_ecmascript_whitespace()
-                && holds_non_ecmascript_whitespace(
-                    content.text(self.source_text),
-                    oxc_span::SourceType::tsx(),
-                )
-            {
+            if keeps_nested_script(content, parser, self.source_text)? {
                 self.preformatted(content)
             } else if parser == ScriptParser::Json {
                 self.json_body(content)

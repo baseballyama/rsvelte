@@ -14625,6 +14625,252 @@ let   loose =  1
 
 <p>{loose}</p>
 
+=== 89 shapes/rest-initializer/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 78 shapes/rest-initializer/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+{/if}
+
+=== 83 shapes/rest-initializer/module.svelte	svelte	runes	rejected
+<script module>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 76 shapes/rest-initializer/script.svelte	svelte	runes	rejected
+<script>
+function f(...a = 1) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 94 shapes/rest-initializer/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a = 1) {}
+})()}</p>
+
+=== 84 shapes/rest-initializer/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a = 1) {}
+})()}</p>
+
+=== 86 shapes/rest-initializer/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+function f(...a = 1) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 88 shapes/rest-not-last-parameter/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+function f(...a, b) {}
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 77 shapes/rest-not-last-parameter/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+function f(...a, b) {}
+let   loose =  1
+</script>
+{/if}
+
+=== 82 shapes/rest-not-last-parameter/module.svelte	svelte	runes	rejected
+<script module>
+function f(...a, b) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 75 shapes/rest-not-last-parameter/script.svelte	svelte	runes	rejected
+<script>
+function f(...a, b) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 93 shapes/rest-not-last-parameter/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a, b) {}
+})()}</p>
+
+=== 83 shapes/rest-not-last-parameter/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a, b) {}
+})()}</p>
+
+=== 85 shapes/rest-not-last-parameter/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+function f(...a, b) {}
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 84 shapes/rest-not-last-pattern/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+let [...a, b] = c;
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 73 shapes/rest-not-last-pattern/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+let [...a, b] = c;
+let   loose =  1
+</script>
+{/if}
+
+=== 78 shapes/rest-not-last-pattern/module.svelte	svelte	runes	rejected
+<script module>
+let [...a, b] = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 71 shapes/rest-not-last-pattern/script.svelte	svelte	runes	rejected
+<script>
+let [...a, b] = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 89 shapes/rest-not-last-pattern/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+let [...a, b] = c;
+})()}</p>
+
+=== 79 shapes/rest-not-last-pattern/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+let [...a, b] = c;
+})()}</p>
+
+=== 81 shapes/rest-not-last-pattern/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let [...a, b] = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 122 shapes/rest-trailing-comma/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 111 shapes/rest-trailing-comma/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+let   loose =  1
+</script>
+{/if}
+
+=== 116 shapes/rest-trailing-comma/module.svelte	svelte	runes	rejected
+<script module>
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 109 shapes/rest-trailing-comma/script.svelte	svelte	runes	rejected
+<script>
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 127 shapes/rest-trailing-comma/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+})()}</p>
+
+=== 117 shapes/rest-trailing-comma/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+})()}</p>
+
+=== 119 shapes/rest-trailing-comma/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+function f(...a,) {}
+let [...b,] = c;
+let { ...d, } = c;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
 === 73 shapes/return-top-level/head.svelte	svelte	runes	neutral
 <svelte:head>
 <script>
@@ -14736,6 +14982,64 @@ let s = a satisfies B;
 === 85 shapes/satisfies/ts.svelte	svelte	runes	neutral
 <script lang="ts">
 let s = a satisfies B;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 79 shapes/spread-import/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+import(...a);
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 68 shapes/spread-import/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+import(...a);
+let   loose =  1
+</script>
+{/if}
+
+=== 73 shapes/spread-import/module.svelte	svelte	runes	rejected
+<script module>
+import(...a);
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 66 shapes/spread-import/script.svelte	svelte	runes	rejected
+<script>
+import(...a);
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 84 shapes/spread-import/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+import(...a);
+})()}</p>
+
+=== 74 shapes/spread-import/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+import(...a);
+})()}</p>
+
+=== 76 shapes/spread-import/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+import(...a);
 let   loose =  1
 </script>
 
@@ -14910,6 +15214,64 @@ let t = <string>u;
 === 81 shapes/type-assertion/ts.svelte	svelte	runes	neutral
 <script lang="ts">
 let t = <string>u;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 73 shapes/unparsed/head.svelte	svelte	runes	neutral
+<svelte:head>
+<script>
+let = ;
+let   loose =  1
+</script>
+</svelte:head>
+
+=== 62 shapes/unparsed/if.svelte	svelte	runes	neutral
+{#if loose}
+<script>
+let = ;
+let   loose =  1
+</script>
+{/if}
+
+=== 67 shapes/unparsed/module.svelte	svelte	runes	rejected
+<script module>
+let = ;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 60 shapes/unparsed/script.svelte	svelte	runes	rejected
+<script>
+let = ;
+let   loose =  1
+</script>
+
+<p>{loose}</p>
+
+=== 78 shapes/unparsed/template-ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let   loose =  1
+</script>
+
+<p>{(() => {
+let = ;
+})()}</p>
+
+=== 68 shapes/unparsed/template.svelte	svelte	runes	rejected
+<script>
+let   loose =  1
+</script>
+
+<p>{(() => {
+let = ;
+})()}</p>
+
+=== 70 shapes/unparsed/ts.svelte	svelte	runes	rejected
+<script lang="ts">
+let = ;
 let   loose =  1
 </script>
 
