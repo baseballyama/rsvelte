@@ -5,6 +5,7 @@
 
 pub use parser::{
     ParseError, argument_selectors, nth_of_selectors, parse, parse_for_lint, parse_until,
+    svelte_identifier,
 };
 pub use syntax_tree::StyleSheet;
 
