@@ -195,22 +195,16 @@ pub(crate) fn compiled<'a>(
     development: Development,
     mapped: bool,
 ) -> Result<Compiled<'a>, Rejection> {
-    // What `lower_document` checks first, in its order, each where the official compiler raises it.
-    rsvelte_svelte_semantic::javascript_error::fully_parsed(context).map_err(Rejection::parsing)?;
-    context
-        .get::<Identified>()
-        .as_ref()
-        .map_err(|error| Rejection::from(error.clone()))?;
-    let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
     let javascript = rsvelte_typescript_tree::with_scratch_arena(|allocator| {
-        let module = lower_document(context, target, development, allocator)?;
+        let module = lowered(context, target, development, allocator)?;
         let _p = measurement::phase("js.print");
-        Ok::<_, Diagnostic>(print::emit_with(
+        Ok::<_, Rejection>(print::emit_with(
             &module.program,
             mapped.then(|| context.lines(LineBreaks::Newline)),
             module.layout(),
         ))
     })?;
+    let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
     let stylesheet = if validated.injects_stylesheet() {
         None
     } else {
@@ -221,7 +215,7 @@ pub(crate) fn compiled<'a>(
         javascript,
         stylesheet,
         warnings: shown.of(target),
-        warnings_before_analysis: shown.before_analysis(),
+        warnings_before_analysis: shown.before_analysis(target),
     })
 }
 
@@ -244,7 +238,19 @@ pub fn lower_document<'o>(
     development: Development,
     allocator: &'o Allocator,
 ) -> Result<lower::Output<'o>, Diagnostic> {
-    rsvelte_svelte_semantic::javascript_error::fully_parsed(context)?;
+    lowered(context, target, development, allocator).map_err(|rejection| rejection.diagnostic)
+}
+
+/// [`lower_document`], with how far the official compiler had got when it raised its error.
+fn lowered<'o>(
+    context: &'o DocumentContext<'_>,
+    target: Target,
+    development: Development,
+    allocator: &'o Allocator,
+) -> Result<lower::Output<'o>, Rejection> {
+    rsvelte_svelte_semantic::javascript_error::fully_parsed(context).map_err(Rejection::parsing)?;
+    let identity = context.get::<Identified>().as_ref().map_err(Clone::clone)?;
+    let validated = context.get::<Validated>().as_ref().map_err(Clone::clone)?;
     let input =
         crate::computation::compile_input(context).expect("a parsed component is lowered to HIR");
     let res = context
@@ -259,9 +265,6 @@ pub fn lower_document<'o>(
         .get::<Planned>()
         .as_ref()
         .expect("a parsed component has a render plan");
-    let identity = context.get::<Identified>().as_ref().map_err(Clone::clone)?;
-    let validated =
-        (context.get::<Validated>().as_ref()).map_err(|rejection| rejection.diagnostic.clone())?;
     // Only a development stylesheet the module injects carries its source map.
     let stylesheet = if development.dev && validated.injects_stylesheet() {
         context.get::<MappedStylesheet>().as_deref()
@@ -291,6 +294,7 @@ pub fn lower_document<'o>(
         target,
         allocator,
     )
+    .map_err(Rejection::from)
 }
 
 /// The scoped stylesheet a build shows: a development one keeps the rules it would empty.

@@ -27,24 +27,43 @@ pub(crate) const OPTIONS: Options = Options {
 /// The warnings `compile` shows.
 #[derive(Debug, Default)]
 pub(crate) struct Shown {
-    client: Vec<Diagnostic>,
+    client: Listed,
     /// The server's, only where the target changes them.
-    server: Option<Vec<Diagnostic>>,
-    /// How many of either, from the first, the compiler emits before its analysis.
+    server: Option<Listed>,
+}
+
+/// One target's warnings.
+#[derive(Debug, Default)]
+struct Listed {
+    warnings: Vec<Diagnostic>,
+    /// How many of them, from the first, the compiler emits before its analysis.
     before_analysis: usize,
 }
 
+impl Listed {
+    fn of(found: &warnings::CompileWarnings) -> Self {
+        Self {
+            warnings: found.compiled().cloned().collect(),
+            before_analysis: found.compiled_before_analysis(),
+        }
+    }
+}
+
 impl Shown {
-    pub(crate) fn of(&self, target: Target) -> &[Diagnostic] {
+    const fn listed(&self, target: Target) -> &Listed {
         match (target, &self.server) {
             (Target::Server, Some(server)) => server,
             _ => &self.client,
         }
     }
 
+    pub(crate) fn of(&self, target: Target) -> &[Diagnostic] {
+        &self.listed(target).warnings
+    }
+
     /// How many of [`Self::of`], from the first, the compiler emits before its analysis.
-    pub(crate) const fn before_analysis(&self) -> usize {
-        self.before_analysis
+    pub(crate) const fn before_analysis(&self, target: Target) -> usize {
+        self.listed(target).before_analysis
     }
 }
 
@@ -96,9 +115,8 @@ impl Artifact for Warned {
             });
         }
         Ok(Shown {
-            client: found.compiled().cloned().collect(),
-            server: (found.by_target).then(|| find(true).compiled().cloned().collect()),
-            before_analysis: found.compiled_before_analysis(),
+            client: Listed::of(&found),
+            server: (found.by_target).then(|| Listed::of(&find(true))),
         })
     }
 }
