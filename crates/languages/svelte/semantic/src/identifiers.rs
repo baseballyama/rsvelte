@@ -6,10 +6,10 @@ use std::borrow::Cow;
 #[cfg(test)]
 mod tests;
 
-/// Upstream `get_component_name`, the `_` it puts before a leading `$`, and `scope.generate`'s
-/// sanitising.
+/// Upstream `get_component_name`: the file's name without `.svelte`, or its folder's for an
+/// `index` outside `src`, with its first character in upper case. A `cssHash` function gets it.
 #[must_use]
-pub fn component_name(filename: &str) -> String {
+pub fn component_label(filename: &str) -> String {
     let mut parts = filename.rsplit(['/', '\\']);
     let basename = parts.next().unwrap_or("");
     let last_dir = parts.next();
@@ -37,7 +37,18 @@ pub fn component_name(filename: &str) -> String {
     let Some(first) = chars.next() else {
         return String::new();
     };
-    let mut out = sanitize_chars(first.to_uppercase().chain(chars), name.len());
+    first.to_uppercase().chain(chars).collect()
+}
+
+/// The identifier the component's code takes from [`component_label`]: upstream's `_` before a
+/// leading `$`, then `scope.generate`'s sanitising.
+#[must_use]
+pub fn component_name(filename: &str) -> String {
+    let label = component_label(filename);
+    let mut out = match sanitize_identifier(&label) {
+        Cow::Borrowed(_) => label,
+        Cow::Owned(sanitized) => sanitized,
+    };
     // A name that starts with `$` would read as a store.
     if out.starts_with('$') {
         out.insert(0, '_');

@@ -452,3 +452,39 @@ fn a_compile_does_not_see_the_options_of_the_one_before() {
         }
     }
 }
+
+#[test]
+fn a_css_hash_function_gets_the_name_before_it_becomes_an_identifier() {
+    let named = |filename: &str| {
+        let seen = Arc::new(std::sync::Mutex::new(String::new()));
+        let sink = Arc::clone(&seen);
+        let options = CompileOptions {
+            filename: filename.to_owned(),
+            css_hash: Some(Function::<CssHash>::new(move |input| {
+                input.name.clone_into(&mut sink.lock().expect("unpoisoned"));
+                Ok("own-hash".to_owned())
+            })),
+            ..CompileOptions::default()
+        };
+        let code = compile(BUTTON, &options).expect("compiles").js.code;
+        let name = seen.lock().expect("unpoisoned").clone();
+        (name, code)
+    };
+    // svelte/compiler 5.63.0 gives these names to `cssHash` and these to the component.
+    for (filename, label, identifier) in [
+        ("Button-group.svelte", "Button-group", "Button_group"),
+        ("button-group/index.svelte", "Button-group", "Button_group"),
+        ("foo.bar.svelte", "Foo.bar", "Foo_bar"),
+        ("1-test.svelte", "1-test", "__test"),
+        ("$foo.svelte", "$foo", "_$foo"),
+        ("😀x.svelte", "😀x", "__x"),
+        (UNKNOWN_FILENAME, "(unknown)", "_unknown_"),
+    ] {
+        let (name, code) = named(filename);
+        assert_eq!(name, label, "{filename}");
+        assert!(
+            code.contains(&format!("function {identifier}(")),
+            "{filename}\n{code}"
+        );
+    }
+}
