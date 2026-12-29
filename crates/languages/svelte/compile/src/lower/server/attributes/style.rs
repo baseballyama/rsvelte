@@ -39,16 +39,17 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         })
     }
 
-    /// A directive's value, its text trimmed; `style:color` reads `color` as written.
+    /// A directive's value, its text trimmed; `style:color` reads `color` as any read does.
     fn style_value(&self, d: &Attribute) -> Expression<'o> {
         let b = self.b;
         let AttributeValue::Style { value, .. } = &d.value else {
             unreachable!("style directives")
         };
         match value.as_ref() {
-            StyleValue::Shorthand(_) => b.id(d.name.text(self.source_text)),
+            &(StyleValue::Shorthand(expression) | StyleValue::Expression { expression, .. }) => {
+                self.expression(expression)
+            }
             StyleValue::Static(v) => b.string(&attribute_text(v, true)),
-            &StyleValue::Expression { expression, .. } => self.expression(expression),
             StyleValue::Interpolated(parts) => self.interpolated(parts, true),
             StyleValue::Empty => {
                 unreachable!(
