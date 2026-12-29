@@ -3,6 +3,7 @@
 use oxc_parser::Kind;
 
 use super::super::Parser;
+use super::super::tag::declarator::is_only_in_values;
 
 impl Parser<'_, '_> {
     /// The offset of the `as` the expression at `start` ends before, though the parser refused it.
@@ -41,20 +42,56 @@ impl Parser<'_, '_> {
                 precedence(kind).unwrap_or(around)
             }
         });
-        let mut ends = refused.filter(|&(kind, at)| {
-            // A `|` and a `&` after the `as` are the type's.
-            let is_type = matches!(kind, Kind::Pipe | Kind::Amp);
-            let ends =
-                ends_operand(kind) || (!is_type && precedence(kind).is_some_and(|it| it <= around));
-            ends && keyword.is_some_and(|keyword| keyword < at && at < failed)
+        // What does not parse up to the first of them does not up to a later one either.
+        let end = keyword.and_then(|keyword| {
+            let mut after = AfterKeyword::new(around);
+            let mut tokens = refused.skip_while(|&(_, at)| at <= keyword);
+            tokens.find(|&(kind, at)| at < failed && after.ends_at(kind))
         });
-        let keyword = keyword.filter(|_| !ends.any(|(_, at)| parses(at)));
+        let keyword = keyword.filter(|_| !end.is_some_and(|(_, at)| parses(at)));
         if keyword.is_none() && self.loose() {
             // The loose parser keeps the comments of the whole expression.
             self.position = start;
             drop(self.read_strict_expression());
         }
         keyword.map(|at| at as usize)
+    }
+}
+
+/// The tokens after an `as`, for where its right side ends.
+struct AfterKeyword {
+    /// How tightly the operator before its operand binds.
+    around: u8,
+    /// How many angle brackets of the type are open.
+    angles: usize,
+    in_type: bool,
+}
+
+impl AfterKeyword {
+    const fn new(around: u8) -> Self {
+        Self {
+            around,
+            angles: 0,
+            in_type: true,
+        }
+    }
+
+    /// Whether the right side ends before the next token, of `kind`.
+    fn ends_at(&mut self, kind: Kind) -> bool {
+        match kind {
+            Kind::LAngle if self.in_type => self.angles += 1,
+            Kind::RAngle => self.angles = self.angles.saturating_sub(1),
+            Kind::ShiftRight => self.angles = self.angles.saturating_sub(2),
+            Kind::ShiftRight3 => self.angles = self.angles.saturating_sub(3),
+            _ => {}
+        }
+        if self.angles > 0 {
+            return false;
+        }
+        self.in_type &= !is_only_in_values(kind);
+        // A `|` and a `&` are the type's.
+        let is_type = matches!(kind, Kind::Pipe | Kind::Amp);
+        ends_operand(kind) || !is_type && precedence(kind).is_some_and(|it| it <= self.around)
     }
 }
 
