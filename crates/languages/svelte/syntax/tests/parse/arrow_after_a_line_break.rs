@@ -71,6 +71,18 @@ fn the_loose_parser_keeps_the_comments_acorn_read_before_it_failed() {
 }
 
 #[test]
+fn the_loose_parser_keeps_the_comments_oxc_read_before_it_stopped() {
+    // oxc stops on these after the comment and makes no tree; svelte's loose parser keeps it.
+    for operator in ["as T", "satisfies T", "!"] {
+        let source = format!("<script lang=\"ts\"></script>{{(a /* c\nd */ {operator})}}");
+        let component = parse_loose(&source).expect("the loose parser reads it");
+        let comments = component.javascript.comments().iter();
+        let comments: Vec<_> = comments.map(|c| (c.span.start, c.span.end)).collect();
+        assert_eq!(comments, [(31, 40)], "{source:?}");
+    }
+}
+
+#[test]
 fn an_async_generic_arrow_after_a_line_break_parses() {
     for head in [
         "async <T>(a: T)",
