@@ -826,6 +826,7 @@ svelte/rsvelte/errors/js_parse_error_parenthesized_statement_typescript.svelte	j
 svelte/rsvelte/errors/js_parse_error_return_outside_function.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_return_outside_function_typescript.svelte	js-equivalent
 svelte/rsvelte/errors/js_parse_error_unassignable_target_with_inner_error.svelte	js-equivalent
+svelte/rsvelte/format/typed-let-without-a-value.svelte	mismatch
 svelte/rsvelte/lint/block-lang/05-case-insensitive.svelte	js-equivalent
 svelte/rsvelte/lint/no-dupe-on-directives/19-ts-casts-and-generics.svelte	mismatch
 svelte/rsvelte/lint/no-inspect/21-ts-declaration-surfaces.svelte	mismatch

@@ -2303,6 +2303,63 @@ export default A_block_alone_at_the_root;
 	}
 }
 
+=== 1089 format/typed-let-without-a-value.svelte	js
+Typed_let_without_a_value[$.FILENAME] = 'format/typed-let-without-a-value.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Typed_let_without_a_value($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { open } = $$props;
+
+			if (open) {
+				$$renderer.push('<!--[0-->');
+
+				let v0;
+				let v1;
+				let v2;
+				let v3;
+				let v4;
+				let v5;
+				let v6;
+				let v7;
+				let v8;
+				let v9;
+				let v10;
+				let v11;
+				let v12;
+				let v13;
+				let v14;
+				let v15;
+				let v16;
+				let v17;
+				let v18;
+				let v19;
+				let v20;
+				let v21;
+				let v22;
+				let v23;
+				let v24;
+				let v25;
+				let w0, w1;
+				let w2, w3;
+				let w4 = "a";
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Typed_let_without_a_value
+	);
+}
+
+Typed_let_without_a_value.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Typed_let_without_a_value;
 === 893 lint-env/no-sveltekit/src/nav.svelte	js
 Nav[$.FILENAME] = 'lint-env/no-sveltekit/src/nav.svelte';
 
