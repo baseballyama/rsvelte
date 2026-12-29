@@ -43,8 +43,8 @@ pub struct Locator {
     /// For [`Find::Heads`], the parameter lists around the node the walk entered last, innermost
     /// last, with what a parameter of each is.
     parameter_lists: Vec<(oxc_span::Span, Of)>,
-    /// For [`Find::ArrowStop`], what acorn reads of the arrow, where it reads more than oxc.
-    pub(super) arrow: Option<arrow::Read>,
+    /// For [`Find::ArrowHead`], the head of the arrow.
+    pub(super) arrow: Option<arrow::ArrowHead>,
 }
 
 /// What comes before a class member's name or a parameter's pattern, after its decorators.
@@ -158,10 +158,8 @@ pub(super) enum Find {
     /// annotation, type arguments, an assertion's type or an `implements` clause, and with
     /// `parameters`, type parameters.
     InType { parameters: bool },
-    /// Where acorn ends the expression before the arrow that is the label, which a line break
-    /// keeps it from taking: before the arrow's type parameters or its return type, or at the
-    /// arrow.
-    ArrowStop,
+    /// The head of the arrow function whose `=>` is the label.
+    ArrowHead,
 }
 
 impl Locator {
@@ -374,12 +372,9 @@ impl Locator {
     }
 
     fn enter_arrow(&mut self, kind: AstKind<'_>) {
-        let AstKind::ArrowFunctionExpression(it) = kind else {
-            return;
-        };
-        if let Some((stop, read)) = arrow::stop_before(it, self.label) {
-            self.found = Some((stop, kind.ty()));
-            self.arrow = read;
+        if let AstKind::ArrowFunctionExpression(it) = kind {
+            let head = arrow::ArrowHead::before(it, self.label.start);
+            self.arrow = self.arrow.or(head);
         }
     }
 
@@ -421,7 +416,7 @@ impl Locator {
         if matches!(self.find, Find::BodilessParameter) {
             return self.enter_bodiless_parameter(kind);
         }
-        if matches!(self.find, Find::ArrowStop) {
+        if matches!(self.find, Find::ArrowHead) {
             return self.enter_arrow(kind);
         }
         let found = match (self.find, kind) {

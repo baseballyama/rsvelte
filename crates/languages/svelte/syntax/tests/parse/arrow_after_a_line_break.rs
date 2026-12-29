@@ -97,3 +97,119 @@ fn acorn_fails_at_an_arrow_after_async_and_a_bare_parameter() {
         assert!(parse_loose(source).is_ok(), "loose {source:?}");
     }
 }
+
+#[test]
+fn a_typed_head_acorn_takes_no_arrow_after_is_an_expression() {
+    // What svelte 5.63.0 reports, in bytes after the script, in both parsers.
+    for (source, code, at) in [
+        // The type parameters of a type assertion too, and others.
+        ("{<T>(a: T)\n=> a}", "expected_token", 11),
+        ("{<T>(a: T): U\n=> a}", "expected_token", 10),
+        ("{<T>()\n=> a}", "expected_token", 4),
+        ("{const f = <T>(a: T)\n=> a}", "expected_token", 21),
+        // The end of a longer expression.
+        ("{x, (a: T)\n=> a}", "expected_token", 11),
+        ("{() => (a: T): U\n=> a}", "expected_token", 13),
+        ("{() => async (a: T)\n=> a}", "expected_token", 20),
+        (
+            "{#if z}{@const c = x, (a: T)\n=> a}{c}{/if}",
+            "const_tag_invalid_expression",
+            19,
+        ),
+        (
+            "{#each x, (a: T)\n=> a as e}y{/each}",
+            "expected_identifier",
+            10,
+        ),
+        ("{#each <T,>(a)\n=> a}y{/each}", "expected_token", 15),
+        // Heads oxc cannot read because no arrow may start there.
+        ("{x + (a: T)\n=> a}", "expected_token", 12),
+        ("{x + <T,>(a)\n=> a}", "expected_token", 9),
+        ("{x + async <T,>(a)\n=> a}", "expected_token", 19),
+        ("{await (a: T) => a}", "expected_token", 14),
+        // Type parameters before an arrow whose body does not parse.
+        ("{<T>(a: T) => +}", "expected_token", 11),
+        ("{<T,>(a) => +}", "expected_token", 5),
+        // A `this` and a lone `?`.
+        ("{(this: T)\n=> a}", "expected_token", 11),
+        ("{(a?)\n=> a}", "expected_token", 6),
+        // An `async` a line break ends.
+        ("{async\n(a: T) => a}", "expected_token", 14),
+        ("{async\n(a: T): U => a}", "expected_token", 13),
+        ("{async\n<T>(a: T) => a}", "expected_token", 17),
+        ("{async\n<T,>(a) => a}", "expected_token", 15),
+        // An arrow without a body.
+        ("{(a: T)\n=>}", "expected_token", 8),
+        ("{const a = (b)\n=>}", "expected_token", 15),
+        ("{x + (a: T)\n=>}", "expected_token", 12),
+    ] {
+        let script = "<script lang=\"ts\"></script>";
+        let source = format!("{script}{source}");
+        for (parser, error) in [
+            ("modern", parse(&source).err()),
+            ("loose", parse_loose(&source).err()),
+        ] {
+            let error = error.unwrap_or_else(|| panic!("{parser} {source:?} parses"));
+            assert_eq!(
+                (
+                    &*error.code,
+                    error.span.start_offset as usize - script.len()
+                ),
+                (code, at),
+                "{parser} {source:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn acorn_fails_in_a_head_that_is_no_expression() {
+    for source in [
+        "{()\n=> a}",
+        "{x + (...r)\n=> a}",
+        "{f((a: T)\n=> a)}",
+        "{f((a: T): U\n=> a)}",
+        "{async <T,>(a)\n=>}",
+        "{<T>(a: T) => b, +}",
+        "{(a: T) => +}",
+        "{const f = x, (a)\n=> a}",
+        "{const f = async\n(a: T) => a}",
+    ] {
+        let source = format!("<script lang=\"ts\"></script>{source}");
+        let error = parse(&source).expect_err("modern fails");
+        assert_eq!(&*error.code, "js_parse_error", "{source:?}");
+        assert!(parse_loose(&source).is_ok(), "loose {source:?}");
+    }
+}
+
+#[test]
+fn a_comma_after_the_last_type_argument_parses() {
+    for source in [
+        "{f<T,>(a)}",
+        "{new F<T, U,>()}",
+        "{x as A<T,>}",
+        "{async\n<T,>(a)}",
+    ] {
+        let source = format!("<script lang=\"ts\"></script>{source}");
+        assert!(parse(&source).is_ok(), "{source:?}");
+    }
+    let source = "<script lang=\"ts\">class A implements B, {}</script>";
+    parse(source).expect_err("no comma ends the implemented types");
+}
+
+#[test]
+fn an_each_block_goes_on_from_no_as_where_the_error_is_not_in_its_type() {
+    for head in [
+        "x as T, +",
+        "x as T, b +",
+        "x as T, (",
+        "a || (b\nas X) as e",
+    ] {
+        let source = format!("<script lang=\"ts\"></script>{{#each {head}}}y{{/each}}");
+        let error = parse(&source).expect_err("modern fails");
+        assert_eq!(&*error.code, "js_parse_error", "{source:?}");
+        assert!(parse_loose(&source).is_ok(), "loose {source:?}");
+    }
+    let source = "<script lang=\"ts\"></script>{#each x as { a, b = 1 }, i}y{/each}";
+    parse(source).expect("the comma in the pattern is the pattern's");
+}

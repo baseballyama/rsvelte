@@ -3,11 +3,12 @@
 use oxc_ast::AstType;
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_parser::{Kind, Token};
+use oxc_span::Span;
 
-use super::Unchecked;
-use super::locator::arrow::Read;
+use super::locator::arrow::{AcornStop, ArrowHead};
 use super::locator::{Find, Holder, Locator, Reading, locate};
 use super::word::{Home, home};
+use super::{Unchecked, typescript_code};
 use crate::TypeScriptReader;
 
 mod arguments;
@@ -76,10 +77,10 @@ fn acorn_accepts(
     let (start, end) = (label.offset(), label.offset() + label.len());
     match number {
         "1047" => optional_rest(start, end, visit),
-        "1200" => {
-            let mut locator = Locator::new(start, end, Find::ArrowStop);
-            visit(&mut locator);
-            matches!(locator.arrow, Some(Read::Whole))
+        "1200" => arrow_head(start, visit).is_some_and(|head| head.is_taken()),
+        // acorn-typescript reads a comma after the last type argument.
+        "1009" if reader == TypeScriptReader::AcornTypescript => {
+            locate(start, end, Find::InType { parameters: false }, visit).is_some()
         }
         // TypeScript's emit keeps an abstract member's body and drops `abstract`, also on a
         // private name that oxc labels instead of the modifier, and lowers a parameter property
@@ -178,15 +179,6 @@ fn acorn_accepts(
     }
 }
 
-/// Where acorn stops for an error, and where the typed head it reads before the stop starts.
-#[derive(Clone, Copy, Debug)]
-pub(crate) struct AcornStop {
-    pub(crate) at: u32,
-    /// Where the typed head acorn reads as an expression before the stop starts, which oxc does
-    /// not, as `(a: T)` before an arrow it does not take.
-    pub(crate) head: Option<u32>,
-}
-
 /// Where acorn stops for `error`, in the part whose text is `text`, whose tokens are `tokens`,
 /// followed by the token after the part that ended it, and whose tree `visit` walks, if oxc made
 /// one: at the keyword of a type assertion, which acorn does not read, before an arrow after a
@@ -202,7 +194,7 @@ pub(crate) fn acorn_stop(
 ) -> Option<AcornStop> {
     let label = error.labels.first()?;
     let (start, end) = (label.offset(), label.offset() + label.len());
-    let stop = |at| Some(AcornStop { at, head: None });
+    let stop = |at| Some(AcornStop { at, operand: None });
     let read = || tokens.iter().copied().chain(next);
     if error.code.scope.as_deref() != Some("TS") {
         return stops_after_number(error, text, start, read()).and_then(stop);
@@ -214,34 +206,39 @@ pub(crate) fn acorn_stop(
             .and_then(|t| stop(t.start())),
         // oxc labels a type assertion's keyword, which acorn does not read.
         "8016" | "8037" => stop(start),
-        "1200" => before_arrow((start, end), tokens.last(), visit),
+        "1200" => visit.map_or_else(
+            || stop(start),
+            |visit| arrow_head(start, visit).map(|head| head.stop(start, tokens)),
+        ),
         _ => None,
     }
 }
 
-/// Where acorn stops before the arrow at `start..end` that a line break keeps it from taking, in
-/// a part whose last token is `last`: at the arrow where oxc made no tree, and nowhere where it
-/// fails at the arrow. It reads a typed head as an expression where the arrow ends the part,
-/// outside any bracket.
-fn before_arrow(
-    (start, end): (u32, u32),
-    last: Option<&Token>,
-    visit: Option<impl FnOnce(&mut Locator)>,
-) -> Option<AcornStop> {
-    let Some(visit) = visit else {
-        return Some(AcornStop {
-            at: start,
-            head: None,
-        });
-    };
-    let mut locator = Locator::new(start, end, Find::ArrowStop);
+/// The head of the arrow whose `=>` is at `label`, in the tree `visit` walks.
+pub(crate) fn arrow_head(label: u32, visit: impl FnOnce(&mut Locator)) -> Option<ArrowHead> {
+    let mut locator = Locator::new(label, label, Find::ArrowHead);
     visit(&mut locator);
-    let (at, _) = locator.found?;
-    let head = match locator.arrow {
-        Some(Read::Head(arrow)) if Some(arrow.end) == last.map(Token::end) => Some(arrow.start),
-        _ => None,
-    };
-    Some(AcornStop { at, head })
+    locator.arrow
+}
+
+/// The place in `diagnostics` of the arrow after a line break whose head holds the `this` that
+/// the one at `first` is about, if it is: acorn reads that head as an expression.
+pub(crate) fn arrow_around_this(
+    diagnostics: &[OxcDiagnostic],
+    first: usize,
+    visit: impl Fn(&mut Locator),
+) -> Option<usize> {
+    if typescript_code(&diagnostics[first]) != Some(2730) {
+        return None;
+    }
+    let this = diagnostics[first].labels.first()?.offset();
+    (first + 1..diagnostics.len()).find(|&index| {
+        let error = &diagnostics[index];
+        typescript_code(error) == Some(1200)
+            && (error.labels.first())
+                .and_then(|label| arrow_head(label.offset(), &visit))
+                .is_some_and(|head| head.parameters.contains_inclusive(Span::empty(this)))
+    })
 }
 
 /// Whether acorn reads the rest element whose `?` is `question..end` as an optional one.
@@ -263,7 +260,7 @@ fn optional_rest(question: u32, end: u32, visit: impl FnOnce(&mut Locator)) -> b
 
 /// The walk for a name oxc labels at `first` and declares again at `second`.
 fn redeclared(first: (u32, u32), second: (u32, u32), visit: impl FnOnce(&mut Locator)) -> Locator {
-    let first = oxc_span::Span::new(first.0, first.1);
+    let first = Span::new(first.0, first.1);
     let mut locator = Locator::new(second.0, second.1, Find::Redeclared(first));
     visit(&mut locator);
     locator

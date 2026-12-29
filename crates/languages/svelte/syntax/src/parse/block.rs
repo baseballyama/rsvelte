@@ -296,12 +296,21 @@ impl<'a> Parser<'a, '_> {
             // upstream does.
             Err(e) => {
                 let before = &self.source_text[position..e.span.end_offset as usize];
-                let Some(keyword) = last_as(before) else {
-                    let failed = e.span.start_offset;
-                    let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
-                    return unread.map(|e| self.builder.keep_expression(e)).ok_or(e);
+                let keyword = last_as(before).filter(|&at| !has_comma(&before[at..]));
+                let failed = e.span.start_offset;
+                let error = match keyword {
+                    Some(at) => {
+                        match self.each_expression_before(position, tokens, mark, position + at) {
+                            Ok(expression) => return Ok(expression),
+                            Err(error) => error,
+                        }
+                    }
+                    None => e,
                 };
-                return self.each_expression_before(position, tokens, mark, position + keyword);
+                let unread = self.unread_expression(position, (tokens, mark, failed), b'{');
+                return unread
+                    .map(|unread| self.builder.keep_expression(unread))
+                    .ok_or(error);
             }
         };
         // The expression ends after its trailing comments, and upstream skips whitespace before
@@ -322,7 +331,7 @@ impl<'a> Parser<'a, '_> {
             if let Some(keyword) = keyword {
                 let keyword = keyword.span.start_offset as usize;
                 let expression =
-                    self.each_expression_until(expression, position, tokens, mark, keyword)?;
+                    self.each_expression_until(expression, position, tokens, mark, keyword);
                 let assertion = EachAssertion {
                     expression,
                     operand,
@@ -341,7 +350,7 @@ impl<'a> Parser<'a, '_> {
                 .trim_start_matches(is_ecmascript_whitespace)
                 .is_empty()
         {
-            return self.each_expression_until(expression, position, tokens, mark, end);
+            return Ok(self.each_expression_until(expression, position, tokens, mark, end));
         }
         Ok(self.builder.keep_expression(expression))
     }
@@ -355,7 +364,7 @@ impl<'a> Parser<'a, '_> {
         tokens: usize,
         mark: usize,
         at: usize,
-    ) -> ParseResult<ExpressionIdentifier> {
+    ) -> ExpressionIdentifier {
         let depth = (self.builder.recorded().iter())
             .take_while(|token| token.span.end_offset as usize <= at)
             .fold(0_i32, |depth, token| match token.kind {
@@ -363,14 +372,16 @@ impl<'a> Parser<'a, '_> {
                 Some(Kind::RParen) => depth - 1,
                 _ => depth,
             });
-        if depth == 0 {
-            return self.each_expression_before(position, tokens, mark, at);
+        if depth == 0
+            && let Ok(before) = self.each_expression_before(position, tokens, mark, at)
+        {
+            return before;
         }
         // Upstream drops the parentheses and goes on inside them, where the block cannot close,
-        // so this path always ends in an error.
+        // so this path always ends in an error. An arrow's head only acorn reads ends in one too.
         self.rewind_tokens(at as u32);
         self.position = at;
-        Ok(self.builder.keep_expression(expression))
+        self.builder.keep_expression(expression)
     }
 
     /// The `{#each}` expression read again from `position`, up to `limit`.
@@ -560,6 +571,19 @@ fn last_as(s: &str) -> Option<usize> {
                 .chars()
                 .next()
                 .is_some_and(is_identifier_continue)
+    })
+}
+
+/// Whether `s`, from an `as`, has a comma outside any bracket, after which upstream reads no type.
+fn has_comma(s: &str) -> bool {
+    let mut depth = 0_i32;
+    s.bytes().any(|byte| {
+        match byte {
+            b'(' | b'[' | b'{' | b'<' => depth += 1,
+            b')' | b']' | b'}' | b'>' => depth -= 1,
+            _ => {}
+        }
+        depth <= 0 && byte == b','
     })
 }
 

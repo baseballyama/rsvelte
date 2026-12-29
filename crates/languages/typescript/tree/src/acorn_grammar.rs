@@ -533,7 +533,7 @@ pub(crate) fn rejection(Stop { at, why }: Stop) -> SyntaxError {
     SyntaxError {
         diagnostic: Diagnostic::error("parse_error", message.to_string(), Span::new(at, at)),
         acorn_stops_at: None,
-        acorn_head_before_stop: None,
+        acorn_operand: None,
         typescript_code: None,
         redeclared_at: None,
         typescript_eslint_at: TypescriptEslintAt::Label,

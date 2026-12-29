@@ -3,14 +3,17 @@
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_parser::{PartError, Token};
 use oxc_span::SourceType;
+use rsvelte_kernel::source::positions::Span;
 
 use super::number::{Reading, at_shorter_number};
+use super::refused_arrow::stop_before_arrow;
 use super::{Part, TreeBuilder};
 use crate::acorn_grammar::{
     Unsupported, lexed, non_ecmascript_whitespace, read, read_before_stopping, rejection,
 };
 use crate::syntax_error::{
-    Heads, Locator, SyntaxError, acorn_stop, reported, syntax_error, typescript_eslint_at,
+    Heads, Locator, SyntaxError, acorn_stop, arrow_around_this, reported, syntax_error,
+    typescript_eslint_at,
 };
 
 impl<'a> TreeBuilder<'a> {
@@ -39,7 +42,8 @@ impl<'a> TreeBuilder<'a> {
             || (outside_programs && self.acorn_rejection_outside_programs.is_none());
         let heads = Heads::new(tokens, source_type.is_typescript());
         let first = (diagnostics.iter())
-            .position(|error| reported(error, self.unchecked, self.as_acorn, &heads, visit));
+            .position(|error| reported(error, self.unchecked, self.as_acorn, &heads, visit))
+            .map(|first| arrow_around_this(diagnostics, first, visit).unwrap_or(first));
         let stop = if as_acorn && !self.unread_by_acorn && (first.is_some() || unrecorded) {
             let mut unsupported = Unsupported::new(self.typescript_reader(source_type), tokens);
             part.walk(&mut unsupported);
@@ -64,8 +68,9 @@ impl<'a> TreeBuilder<'a> {
             let errors = diagnostics.iter().skip(first).cloned();
             let mut error = syntax_error(errors, text, &[], fallback, shift);
             error.acorn_stops_at = acorn.map(|acorn| acorn.at + shift);
-            error.acorn_head_before_stop =
-                acorn.and_then(|acorn| acorn.head).map(|head| head + shift);
+            error.acorn_operand = acorn
+                .and_then(|acorn| acorn.operand)
+                .map(|operand| Span::new(operand.start + shift, operand.end + shift));
             let reading = match part {
                 Part::Program(_) => Reading::Program(fallback),
                 Part::Expression(_) => Reading::Expression(fallback),
@@ -94,6 +99,28 @@ impl<'a> TreeBuilder<'a> {
                 .map(|error| syntax_error([error.clone()], text, tokens, fallback, shift)),
         );
         Ok(())
+    }
+
+    /// The error of an expression or a statement of the document oxc cannot read, or where acorn
+    /// stops before an arrow it does not take.
+    #[cold]
+    pub(super) fn fatal_part(
+        &self,
+        error: PartError<'_>,
+        text: &str,
+        (reading, source_type): (Reading, SourceType),
+    ) -> SyntaxError {
+        let (Reading::Expression(start) | Reading::Statement(start) | Reading::Program(start)) =
+            reading;
+        let stop = (self.as_acorn.is_some())
+            .then(|| stop_before_arrow(text, &error.tokens, (reading, source_type)))
+            .flatten();
+        let mut error = self.fatal(error, (text, start, 0), source_type);
+        if let Some(stop) = stop {
+            error.acorn_stops_at = Some(stop.at);
+            error.acorn_operand = stop.operand.map(crate::document_span);
+        }
+        error
     }
 
     /// The error of a part oxc cannot read, or where acorn stops before it at whitespace

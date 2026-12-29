@@ -65,7 +65,7 @@ impl<'a> Parser<'a, '_> {
             }
             Err(error) => {
                 if let Some(read) = self.statement_before_stop(start_offset, &error) {
-                    read?
+                    read
                 } else {
                     let failed = error.reported_at();
                     if let Some(unread) = self.unread_declaration(start_offset, mark, failed) {
@@ -111,29 +111,20 @@ impl<'a> Parser<'a, '_> {
     }
 
     /// The statement acorn reads where it stops before the text oxc rejected: it ends there when
-    /// a line break lets a semicolon in, and the tag goes on from the stop. Where oxc cannot read
-    /// it, as `const f = (a: T)` before an arrow, the tag fails at the stop.
+    /// a line break lets a semicolon in, and the tag goes on from the stop.
     fn statement_before_stop(
         &mut self,
         start: u32,
         error: &SyntaxError,
-    ) -> Option<ParseResult<(Statement<'a>, u32)>> {
+    ) -> Option<(Statement<'a>, u32)> {
         let stop = error.acorn_stops_at?;
         let source_type = self.source_type();
-        let Ok((statement, end)) = self.builder.read_statement_before(start, stop, source_type)
-        else {
-            // A line break comes before an arrow oxc stops at, and not before a head's types.
-            let at_arrow = self.source_text[stop as usize..].starts_with("=>");
-            if error.acorn_head_before_stop.is_none() || !at_arrow {
-                return None;
-            }
-            self.position = stop as usize;
-            return Some(self.expected_token("}"));
-        };
+        let (statement, end) =
+            (self.builder).read_statement_before_stop(start, error, source_type)?;
         let between = &self.source_text[end as usize..stop as usize];
         between
             .contains(['\n', '\r', '\u{2028}', '\u{2029}'])
-            .then_some(Ok((statement, end)))
+            .then_some((statement, end))
     }
 
     /// The loose parser's declaration for one at `start` that does not parse: upstream's, with

@@ -18,11 +18,14 @@ mod number;
 mod parentheses;
 mod program;
 mod recorded;
+mod refused_arrow;
 pub use program::{Erased, Holes, Rejected, WithHoles};
 pub use recorded::{Part as RecordedPart, Recorded};
 
 /// No rule unchecked: the list a host starts with.
 const NOTHING: &[&str] = &[];
+
+use number::Reading;
 
 use crate::acorn_grammar::Stop;
 use crate::syntax_error::{SyntaxError, TypescriptEslintAt, Unchecked};
@@ -240,7 +243,9 @@ impl<'a> TreeBuilder<'a> {
             .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_expression_at(start)
-            .map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
+            .map_err(|error| {
+                self.fatal_part(error, text, (Reading::Expression(start), source_type))
+            })?;
         let part = Part::Expression(&parsed.expression);
         let checked = self.check(
             &parsed.diagnostics,
@@ -312,7 +317,9 @@ impl<'a> TreeBuilder<'a> {
             .with_options(parentheses::options())
             .with_config(TokensParserConfig)
             .parse_statement_at(start)
-            .map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
+            .map_err(|error| {
+                self.fatal_part(error, text, (Reading::Statement(start), source_type))
+            })?;
         let part = Part::Statement(&parsed.statement);
         let checked = self.check(
             &parsed.diagnostics,
@@ -538,7 +545,7 @@ fn refused(message: &str, span: Span) -> SyntaxError {
     SyntaxError {
         diagnostic: Diagnostic::error("parse_error", message, span),
         acorn_stops_at: None,
-        acorn_head_before_stop: None,
+        acorn_operand: None,
         typescript_code: None,
         redeclared_at: None,
         typescript_eslint_at: TypescriptEslintAt::Label,
