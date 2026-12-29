@@ -279,14 +279,8 @@ impl<'a> Parser<'a, '_> {
         if len == 0 {
             return self.err("expected_identifier", "Expected an identifier");
         }
-        let span = Span::new(self.position as u32, (self.position + len) as u32);
-        let source_type = self.source_type();
-        let index = self
-            .builder
-            .pattern(span, source_type)
-            .map_err(|error| self.template_failure(error))?;
-        self.javascript_region(span.start_offset, span.end_offset);
-        Ok(index)
+        let index = self.binding_name(len)?;
+        Ok(self.builder.keep_pattern(index))
     }
 
     fn each_expression(&mut self) -> ParseResult<ExpressionIdentifier> {

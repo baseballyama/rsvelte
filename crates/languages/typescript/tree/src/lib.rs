@@ -131,7 +131,7 @@ rsvelte_kernel::newtype_index!(
     pub struct ExpressionIdentifier;
 );
 rsvelte_kernel::newtype_index!(
-    /// A binding pattern with its type annotation, parsed by [`TreeBuilder::pattern`].
+    /// A binding pattern with its type annotation, parsed by [`TreeBuilder::read_pattern_at`].
     pub struct PatternIdentifier;
 );
 rsvelte_kernel::newtype_index!(

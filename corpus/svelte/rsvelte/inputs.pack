@@ -36389,6 +36389,19 @@ export const y = N.b;
 
 <input bind:a.b />
 
+=== 300 pattern/block-pattern-ends.svelte	svelte	runes	runes
+<script>
+	let { items, promise } = $props();
+</script>
+
+{#each items as { a = /[}]/, b = /'/ }}{a}{b}{/each}
+{#each items as [a = /[\]]/g, b = "]"], i (i)}{a}{b}{i}{/each}
+{#await promise then { a = /}/ }}{a}{:catch { b = /\/\// }}{b}{/await}
+{#if promise}
+	{@const { a = /}/ } = promise}
+	{a}
+{/if}
+
 === 243 pattern/class-abstract-modifier-orders.svelte	svelte	runes	neutral
 <script lang="ts">
 	abstract class Shape {

@@ -21179,6 +21179,10 @@ https://svelte.dev/e/js_parse_error
 2:2 2:2-2:8 markdown a8665280a436c6a6
 4:1 4:1-4:6 markdown 01ba790ba8f17476
 
+=== 76 pattern/block-pattern-ends.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
 === 115 pattern/class-abstract-modifier-orders.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 0:8 0:8-0:12 markdown c3c057cf2310ba0b

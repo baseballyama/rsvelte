@@ -22585,6 +22585,14 @@ Rule: "svelte/valid-compile"
 12:1 12:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
 13:1 13:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
 
+=== 648 pattern/block-pattern-ends.svelte	lint.txt
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+5:1 5:40 svelte/require-each-key "Each block should have a key"
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:2 9:32 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+9:2 9:32 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+10:1 10:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
 === 723 pattern/class-abstract-modifier-orders.svelte	lint.txt
 1:1 9:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
