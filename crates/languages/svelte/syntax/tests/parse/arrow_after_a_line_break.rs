@@ -83,3 +83,17 @@ fn an_async_generic_arrow_after_a_line_break_parses() {
         assert!(parse_loose(&source).is_ok(), "loose {source:?}");
     }
 }
+
+#[test]
+fn acorn_fails_at_an_arrow_after_async_and_a_bare_parameter() {
+    for source in [
+        "{async a\n=> a}",
+        "<script lang=\"ts\"></script>{async a\n=> { return a }}",
+        "<button onclick={() => async a\n=> a}></button>",
+        "{#if z}{@const c = async a\n=> a}{c}{/if}",
+    ] {
+        let error = parse(source).expect_err("modern fails");
+        assert_eq!(&*error.code, "js_parse_error", "{source:?}");
+        assert!(parse_loose(source).is_ok(), "loose {source:?}");
+    }
+}

@@ -20,6 +20,11 @@ pub(super) fn stop_before(
     label: oxc_span::Span,
 ) -> Option<(u32, Option<Read>)> {
     let parameters = &arrow.params;
+    // acorn fails at the `=>` after `async a` instead of ending the expression before it.
+    let bare = (parameters.items.first()).is_some_and(|first| first.span == parameters.span);
+    if arrow.r#async && bare {
+        return None;
+    }
     let head_end = (arrow.return_type.as_ref()).map_or(parameters.span.end, |t| t.span.end);
     if !(head_end..arrow.body.span().start).contains(&label.start) {
         return None;

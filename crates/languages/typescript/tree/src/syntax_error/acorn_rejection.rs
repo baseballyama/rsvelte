@@ -214,34 +214,34 @@ pub(crate) fn acorn_stop(
             .and_then(|t| stop(t.start())),
         // oxc labels a type assertion's keyword, which acorn does not read.
         "8016" | "8037" => stop(start),
-        "1200" => Some(before_arrow((start, end), tokens.last(), visit)),
+        "1200" => before_arrow((start, end), tokens.last(), visit),
         _ => None,
     }
 }
 
 /// Where acorn stops before the arrow at `start..end` that a line break keeps it from taking, in
-/// a part whose last token is `last`: at the arrow where oxc made no tree. It reads a typed head
-/// as an expression where the arrow ends the part, outside any bracket.
+/// a part whose last token is `last`: at the arrow where oxc made no tree, and nowhere where it
+/// fails at the arrow. It reads a typed head as an expression where the arrow ends the part,
+/// outside any bracket.
 fn before_arrow(
     (start, end): (u32, u32),
     last: Option<&Token>,
     visit: Option<impl FnOnce(&mut Locator)>,
-) -> AcornStop {
+) -> Option<AcornStop> {
     let Some(visit) = visit else {
-        return AcornStop {
+        return Some(AcornStop {
             at: start,
             head: None,
-        };
+        });
     };
     let mut locator = Locator::new(start, end, Find::ArrowStop);
     visit(&mut locator);
-    AcornStop {
-        at: locator.found.map_or(start, |(at, _)| at),
-        head: match locator.arrow {
-            Some(Read::Head(arrow)) if Some(arrow.end) == last.map(Token::end) => Some(arrow.start),
-            _ => None,
-        },
-    }
+    let (at, _) = locator.found?;
+    let head = match locator.arrow {
+        Some(Read::Head(arrow)) if Some(arrow.end) == last.map(Token::end) => Some(arrow.start),
+        _ => None,
+    };
+    Some(AcornStop { at, head })
 }
 
 /// Whether acorn reads the rest element whose `?` is `question..end` as an optional one.
