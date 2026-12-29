@@ -238,10 +238,12 @@ impl<'a> Printer<'a> {
         self.out.key("content");
         let program = self.component.javascript.get_program(script.program);
         let content_end = script.content.end_offset;
-        // svelte attaches every comment read so far, the earlier parts' too.
-        let candidates = 0..self
+        // svelte attaches the comments read inside the script, not the earlier parts'.
+        let starts_before = |at: u32| move |comment: &Comment| comment.span.start_offset < at;
+        let candidates = self
             .comments
-            .partition_point(|comment| comment.span.start_offset < content_end);
+            .partition_point(starts_before(script.content.start_offset))
+            ..self.comments.partition_point(starts_before(content_end));
         let mut markup_comments: Vec<_> = self
             .comments_before(script.span.start_offset, false)
             .into_iter()
@@ -356,10 +358,9 @@ impl<'a> Printer<'a> {
         start..end
     }
 
-    /// The HTML comment just before the `<script>` or `<style>` at `start`, with only
-    /// whitespace between: its span and its text.
-    /// The HTML comments before a top-level tag at `start`, nearest first, across whitespace;
-    /// svelte stops at the first for a `<style>`.
+    /// The HTML comments before a top-level tag at `start`, nearest first, each span and text,
+    /// across whitespace. svelte stops at the first for a `<style>`, and at a gap between nodes,
+    /// where another script or style is.
     fn comments_before(&self, start: u32, first_only: bool) -> Vec<(Span, Span)> {
         let component = self.component;
         let before = component
@@ -368,10 +369,12 @@ impl<'a> Printer<'a> {
             .map(|&node| component.node(node))
             .filter(|node| node.span().end_offset <= start);
         let mut comments = Vec::new();
-        for (at, node) in before.rev().enumerate() {
-            if at == 0 && node.span().end_offset != start {
+        let mut next_start = start;
+        for node in before.rev() {
+            if node.span().end_offset != next_start {
                 break;
             }
+            next_start = node.span().start_offset;
             match *node {
                 TemplateNode::Comment { span, data } => {
                     comments.push((span, data));

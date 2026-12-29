@@ -5,10 +5,19 @@ fn syntax_tree(source: &str) -> String {
 }
 
 #[test]
-fn a_later_script_takes_the_comments_read_before_it() {
-    let json = syntax_tree("<script module>/* m */ let x;</script>\n<script>let a;</script>");
-    let instance = &json[json.find("\"instance\"").expect("an instance")..];
-    assert!(instance.contains("\"leadingComments\":[{\"type\":\"Block\",\"value\":\" m \""));
+fn a_script_takes_only_its_own_comments() {
+    let script = |json: &str, key: &str| {
+        let start = json.find(key).expect("the script");
+        let end = json[start..].find("\"module\":{").filter(|&at| at > 0);
+        json[start..end.map_or(json.len(), |at| start + at)].to_owned()
+    };
+    let json = syntax_tree("<script module>// m\n</script>\n<script>let a = 1;</script>");
+    assert!(!script(&json, "\"instance\":{").contains("Comments"));
+    let json = syntax_tree("<p>{/* m */ x}</p>\n<script>let a = 1;</script>");
+    assert!(!script(&json, "\"instance\":{").contains("Comments"));
+    let json = syntax_tree("<script>// i\nlet a = 1;</script>\n<script module>let m;</script>");
+    assert!(script(&json, "\"instance\":{").contains("Comments"));
+    assert!(!script(&json, "\"module\":{").contains("Comments"));
 }
 
 #[test]
@@ -50,6 +59,16 @@ fn a_stylesheet_comment_in_a_value_has_its_place_and_a_string_or_url_holds_none(
             "{comment}: {position}"
         );
     }
+}
+
+#[test]
+fn a_script_takes_no_markup_comment_across_another_script() {
+    let json = syntax_tree("<!-- a -->\n<script module>let m;</script>\n<script>let a;</script>");
+    let instance = &json[json.find("\"instance\":{").expect("an instance")..];
+    assert!(!instance[..instance.find("\"module\":{").expect("a module")].contains("Comments"));
+    assert!(
+        json.contains(r#""leadingComments":[{"type":"Line","value":" a ","start":0,"end":10}]"#)
+    );
 }
 
 #[test]
