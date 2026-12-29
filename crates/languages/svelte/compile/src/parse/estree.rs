@@ -12,7 +12,7 @@ use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
 use super::comments::{Comment, attach};
-use super::parentheses::{PartTokens, parenthesized};
+use super::parentheses::{PartTokens, parenthesized, wrap_expressions};
 use super::shape::Shape;
 use super::transfer::{Builder, Mark};
 use super::{Lines, Origin};
@@ -66,6 +66,16 @@ pub(super) struct Writer<'w> {
     pattern_end: Option<u32>,
     /// The node acorn read around the parts being written, which the output drops.
     enclosing: Option<Enclosing>,
+}
+
+/// How svelte read a JavaScript part.
+pub(super) struct Reading {
+    /// The comments it attaches to the part, of [`Writer::comments`].
+    pub(super) candidates: std::ops::Range<usize>,
+    /// Where the read started.
+    pub(super) origin: Origin,
+    /// The span of an expression, whose parentheses svelte keeps until it attached the comments.
+    pub(super) expression: Option<oxc_span::Span>,
 }
 
 /// A node svelte drops after attaching comments to its children, which therefore share its
@@ -241,6 +251,11 @@ impl<'w> Writer<'w> {
             .map(|enclosing| enclosing.candidates.0..enclosing.candidates.1)
     }
 
+    /// Whether every read places its lines as the component does, wherever it starts.
+    pub(super) const fn plain(&self) -> bool {
+        Origin::plain(self.lines, self.svelte_lines)
+    }
+
     /// Where an acorn parse that starts reading at `at` places what it reads.
     pub(super) fn origin(&self, at: u32, script: bool) -> Origin {
         Origin::new(at, self.lines, self.svelte_lines, script)
@@ -254,14 +269,22 @@ impl<'w> Writer<'w> {
         }
     }
 
-    /// A JavaScript part read from `origin`, with the `candidates` of [`Self::comments`] svelte
-    /// attaches to it.
-    pub(super) fn javascript(
-        &mut self,
-        node: &impl ESTree,
-        candidates: std::ops::Range<usize>,
-        origin: Origin,
-    ) {
+    /// `span` with the parentheses around it, but for the outermost `outside` pairs.
+    pub(super) fn with_parentheses(&self, span: oxc_span::Span, outside: usize) -> oxc_span::Span {
+        let pairs = self.tokens.pairs(span.start, span.end);
+        let inside = pairs.len().saturating_sub(outside);
+        pairs[..inside]
+            .last()
+            .map_or(span, |&[start, end]| oxc_span::Span::new(start, end))
+    }
+
+    /// A JavaScript part, with the comments svelte attaches to it.
+    pub(super) fn javascript(&mut self, node: &impl ESTree, reading: Reading) {
+        let Reading {
+            candidates,
+            origin,
+            expression,
+        } = reading;
         self.origin = origin;
         self.read_comments(candidates.clone(), origin);
         // A part with comments, or with types that may be in parentheses, needs its shape, which
@@ -276,8 +299,19 @@ impl<'w> Writer<'w> {
         let Some(mut shape) = self.shape.take() else {
             return;
         };
+        let parentheses = if typed {
+            parenthesized(&shape, self.tokens)
+        } else {
+            Vec::new()
+        };
         let enclosing_end = self.enclosing.map(|enclosing| enclosing.end);
         let attached = (!candidates.is_empty()).then(|| {
+            if let Some(read) = expression {
+                wrap_expressions(&mut shape, self.tokens, read);
+            }
+            if let Some(stretch) = self.stretch {
+                shape.wrap_assertion(stretch.operand, stretch.to);
+            }
             attach(
                 &shape,
                 self.comments,
@@ -289,11 +323,6 @@ impl<'w> Writer<'w> {
         if let (Some(enclosing), Some(attached)) = (&mut self.enclosing, &attached) {
             enclosing.candidates.0 = attached.rest;
         }
-        let parentheses = if typed {
-            parenthesized(&shape, self.tokens)
-        } else {
-            Vec::new()
-        };
         shape.clear();
         self.spare_shape = shape;
         let program_comments = std::mem::take(&mut self.program_comments);
@@ -307,14 +336,9 @@ impl<'w> Writer<'w> {
 
     /// [`Self::javascript`] for a pattern with a type, which svelte adds after acorn placed the
     /// pattern: the `loc` leaves the type out, and the type has none.
-    pub(super) fn typed_pattern(
-        &mut self,
-        pattern: &TypedPattern<'_, '_>,
-        candidates: std::ops::Range<usize>,
-        origin: Origin,
-    ) {
+    pub(super) fn typed_pattern(&mut self, pattern: &TypedPattern<'_, '_>, reading: Reading) {
         self.pattern_end = Some(pattern.pattern.span().end);
-        self.javascript(pattern, candidates, origin);
+        self.javascript(pattern, reading);
         self.pattern_end = None;
     }
 
@@ -387,8 +411,7 @@ impl<'w> Writer<'w> {
         end: u32,
         tag: rsvelte_kernel::source::positions::Span,
         content_end: u32,
-        candidates: std::ops::Range<usize>,
-        origin: Origin,
+        reading: Reading,
         markup_comments: Vec<(rsvelte_kernel::source::positions::Span, &'w str)>,
         tokens: &'w [Token],
     ) {
@@ -401,7 +424,7 @@ impl<'w> Writer<'w> {
         });
         self.program_comments = markup_comments;
         let template = std::mem::replace(&mut self.tokens, PartTokens::Program(tokens));
-        self.javascript(program, candidates, origin);
+        self.javascript(program, reading);
         self.program = None;
         self.program_comments.clear();
         self.tokens = template;

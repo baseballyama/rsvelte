@@ -1,12 +1,14 @@
-//! The parentheses around a type, which acorn-typescript keeps as a `TSParenthesizedType` and
-//! the tree drops. In a type, parentheses wrap a type, a function type's parameters or an import
-//! type's string, so a type the part's tokens enclose in `(` and `)` had them.
+//! The parentheses the tree drops: around an expression svelte reads, which it attaches comments
+//! to before it takes them out, and around a type, which acorn-typescript keeps as a
+//! `TSParenthesizedType` and the tree drops. In a type, parentheses wrap a type, a function type's
+//! parameters or an import type's string, so a type the part's tokens enclose in `(` and `)` had
+//! them.
 
 use oxc_parser::{Kind, Token};
 use rsvelte_kernel::source::tokens::Tokens;
 use rsvelte_svelte_syntax::syntax_tree::TokenType;
 
-use super::shape::Shape;
+use super::shape::{PARENTHESES, Shape, Shaped};
 
 /// The tokens a JavaScript part is among: its program's, or the component's.
 #[derive(Clone, Copy)]
@@ -46,6 +48,18 @@ impl PartTokens<'_> {
         }
     }
 
+    /// The pairs of parentheses around what is at `[start, end)`, from the innermost out.
+    pub(super) fn pairs(self, mut start: u32, mut end: u32) -> Vec<[u32; 2]> {
+        let mut pairs = Vec::new();
+        while let Some(open) = self.opening_before(start)
+            && let Some(close) = self.closing_after(end)
+        {
+            (start, end) = (open, close);
+            pairs.push([start, end]);
+        }
+        pairs
+    }
+
     /// Where the first token at or after `offset` starts.
     pub(super) fn next_start(self, offset: u32) -> Option<u32> {
         match self {
@@ -68,19 +82,57 @@ pub(super) fn parenthesized(shape: &Shape, tokens: PartTokens<'_>) -> Vec<(u32, 
         if !is_type(node.kind) {
             continue;
         }
-        let mut pairs = Vec::new();
-        let (mut start, mut end) = (node.start, node.end);
-        while let Some(open) = tokens.opening_before(start)
-            && let Some(close) = tokens.closing_after(end)
-        {
-            (start, end) = (open, close);
-            pairs.push([start, end]);
-        }
+        let pairs = tokens.pairs(node.start, node.end);
         if !pairs.is_empty() {
             found.push((index as u32, pairs));
         }
     }
     found
+}
+
+/// Wraps each expression of `shape` in the parentheses it has inside `read`, what svelte read as
+/// one expression.
+pub(super) fn wrap_expressions(shape: &mut Shape, tokens: PartTokens<'_>, read: oxc_span::Span) {
+    for index in 0..shape.written() {
+        let node = &shape.nodes[index];
+        let parent = node.parent.map(|parent| &shape.nodes[parent as usize]);
+        // Of the nodes at one span, as a chain and its member, the outermost has them.
+        if is_type(node.kind)
+            || matches!(node.key, "params" | "parameters" | "param")
+            || parent.is_some_and(|parent| (parent.start, parent.end) == (node.start, node.end))
+        {
+            continue;
+        }
+        let mut pairs = tokens.pairs(node.start, node.end);
+        pairs.retain(|&[start, end]| {
+            start >= read.start
+                && end <= read.end
+                && !parent.is_some_and(|parent| belongs_to(parent, node.key, end))
+        });
+        // A statement's own pair is the outermost.
+        if parent.is_some_and(|parent| has_head(parent.kind, node.key)) {
+            pairs.pop();
+        }
+        for [start, end] in pairs {
+            shape.wrap(shape.outermost(index as u32), PARENTHESES, start, end);
+        }
+    }
+}
+
+/// Whether the parentheses that end at `end` around `parent`'s field `key` are the call's own.
+fn belongs_to(parent: &Shaped, key: &str, end: u32) -> bool {
+    matches!(key, "arguments" | "source") && parent.end == end
+}
+
+/// Whether a statement of `kind` has its field `key` in parentheses of its own.
+fn has_head(kind: &str, key: &str) -> bool {
+    matches!(
+        (kind, key),
+        (
+            "IfStatement" | "WhileStatement" | "DoWhileStatement",
+            "test"
+        ) | ("SwitchStatement", "discriminant")
+    )
 }
 
 /// Whether a node of `kind` is a type.

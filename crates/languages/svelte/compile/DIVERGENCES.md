@@ -131,6 +131,8 @@ compiler erases them.
 - The report is [#5929](https://github.com/baseballyama/rsvelte/issues/5929).
 - Svelte gives an invalid tag in the object of `<svelte:options customElement={…}>` no position, since
   it passes its error function a pair where a node is due. rsvelte points at the property.
+- Svelte reads the key of `{#each a, i (/* c */ k)}` twice, first as a part of the sequence
+  `a, i(k)`, and so gives a comment in it twice. rsvelte gives it once.
 - In loose mode Svelte reads an expression or a declaration tag that acorn rejects as an empty
   identifier. rsvelte does so where oxc's parser rejects it too. Where only oxc's checker does, as in
   `{delete x}` or `{(a, a) => 1}`, it keeps the nodes oxc read, which tell an editor more. Both

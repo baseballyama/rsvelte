@@ -110,7 +110,7 @@ impl Printer<'_> {
             let parameters = p.component.javascript.get_parameters(parameters);
             // svelte reads them all from the `(` as one function's, which it drops.
             let read = parameters.span.start;
-            p.enclosed(parameters.span, read, |p| {
+            p.enclosed(parameters.span, Some(read), |p, read| {
                 for parameter in &parameters.items {
                     p.javascript_read(parameter, Some(read));
                 }
@@ -160,8 +160,20 @@ impl Printer<'_> {
                         to: assertion.end,
                     }
                 });
+            // Without an `as` of its own, svelte reads the index as the end of a sequence.
+            let sequence = (index.filter(|_| context.is_none() || stretch.is_some()))
+                .map(|index| p.component.javascript.get_pattern(index).span.end);
             p.out.stretch(stretch);
-            p.javascript(tree);
+            match sequence {
+                Some(end) => {
+                    let start = p.out.with_parentheses(tree.span(), 0).start;
+                    let sequence = oxc_span::Span::new(start, end);
+                    p.enclosed(sequence, None, |p, read| {
+                        p.read_expression(tree, Some(read), 0);
+                    });
+                }
+                None => p.read_expression(tree, None, 0),
+            }
             p.out.stretch(None);
             p.out.key("body");
             p.range(body, place);
@@ -180,7 +192,8 @@ impl Printer<'_> {
             }
             if let Some(key) = key {
                 p.out.key("key");
-                p.expression(key);
+                let key = p.component.javascript.get_expression(key);
+                p.read_expression(key, None, 1);
             }
             if has_fallback {
                 p.out.key("fallback");
@@ -256,10 +269,10 @@ impl Printer<'_> {
                 self.tag("DebugTag", span, |p| {
                     p.out.key("identifiers").array();
                     let identifiers = p.component.debug_identifiers(identifiers);
-                    let write = |p: &mut Self| {
+                    let write = |p: &mut Self, read| {
                         for &identifier in identifiers {
                             let identifier = p.component.javascript.get_expression(identifier);
-                            p.javascript_read(identifier, Some(read));
+                            p.read_expression(identifier, Some(read), 0);
                         }
                     };
                     // svelte reads two or more as one sequence, then keeps its expressions.
@@ -267,12 +280,12 @@ impl Printer<'_> {
                         (Some(&first), Some(&last)) if identifiers.len() > 1 => {
                             let span = |identifier| {
                                 let expression = p.component.javascript.get_expression(identifier);
-                                expression.span()
+                                p.out.with_parentheses(expression.span(), 0)
                             };
                             let sequence = oxc_span::Span::new(span(first).start, span(last).end);
-                            p.enclosed(sequence, read, write);
+                            p.enclosed(sequence, Some(read), write);
                         }
-                        _ => write(p),
+                        _ => write(p, read),
                     }
                     p.out.end();
                 });
@@ -357,9 +370,8 @@ impl Printer<'_> {
                     pattern,
                     annotation,
                 };
-                let comments = self.comments_around(pattern.span());
-                let origin = self.read_origin(pattern.span(), comments.clone(), None);
-                self.out.typed_pattern(&pattern, comments, origin);
+                let reading = self.reading(pattern.span(), None, None);
+                self.out.typed_pattern(&pattern, reading);
             }
             (_, None) => self.javascript(pattern),
         }
@@ -377,12 +389,7 @@ impl Printer<'_> {
             self.out.null();
             return;
         };
-        // The tag's `}`, and the end of the expression before the space ahead of it, or of the
-        // loose parser's unread one, which takes the space.
         let close = tag.end_offset - 1;
-        let inside = &self.source[..close as usize];
-        let init_end = (inside.trim_end().len() as u32)
-            .max(declarator.init.as_ref().map_or(0, |init| init.span().end));
         self.out.object();
         self.out.key("type").kind("VariableDeclaration");
         self.out.key("kind").string("const");
@@ -392,11 +399,13 @@ impl Printer<'_> {
         self.read_pattern(&declarator.id, declarator.type_annotation.as_deref());
         self.out.key("init");
         match &declarator.init {
-            Some(init) => self.javascript(init),
+            Some(init) => self.read_expression(init, None, 0),
             None => self.out.null(),
         }
-        let id_start = declarator.span.start;
-        self.span(Span::new(id_start, init_end));
+        let end = (declarator.init.as_ref()).map_or(declarator.span.end, |init| {
+            self.out.with_parentheses(init.span(), 0).end
+        });
+        self.span(Span::new(declarator.span.start, end));
         self.out.end().end();
         self.span(Span::new(tag.start_offset + 2, close));
         self.out.end();
