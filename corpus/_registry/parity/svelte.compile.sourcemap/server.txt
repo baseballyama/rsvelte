@@ -1,4 +1,4 @@
-# svelte.compile.sourcemap/server: 31940 match
+# svelte.compile.sourcemap/server: 31943 match
 svelte/appwrite-console/src/routes/(console)/onboarding/create-organization/+page.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(entity)/views/layouts/empty.svelte	official-rejected
 svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/databases/database-[database]/(suggestions)/empty.svelte	official-rejected
@@ -116,7 +116,6 @@ svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/v
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/babel/babel-function-bind01-input.svelte	official-rejected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/valid/svelte3-options-custom-element-input.svelte	official-rejected
 svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/valid-style-parse/invalid/invalid-scss01-input.svelte	official-rejected
-svelte/flare/src/lib/components/nodes/detail/MetadataTagListItem.svelte	mismatch
 svelte/gitlight/src/routes/+page.svelte	skipped
 svelte/headscale-ui/src/routes/devices.html/+page.svelte	official-rejected
 svelte/headscale-ui/src/routes/users.html/+page.svelte	official-rejected
@@ -243,7 +242,6 @@ svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/unclosed-tag-c
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/uses-$store/input.svelte	official-rejected
 svelte/language-tools/packages/svelte2tsx/test/svelte2tsx/samples/uses-svelte-components/input.svelte	official-rejected
 svelte/layerchart/docs/src/routes/+page.svelte	skipped
-svelte/layerchart/packages/layerchart/src/lib/components/Chart/Chart.base.svelte	mismatch
 svelte/networking-toolbox/src/lib/components/furniture/Header.svelte	official-rejected
 svelte/networking-toolbox/src/lib/components/furniture/TopNav.svelte	official-rejected
 svelte/networking-toolbox/src/lib/components/global/GlobalSearch.svelte	official-rejected
@@ -677,7 +675,6 @@ svelte/rsvelte-tests-core-1/block_header_pattern_validation/illegal_block_header
 svelte/rsvelte-tests-core-1/block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/fcd166a10c4c9714.svelte	official-rejected
 svelte/rsvelte-tests-core-1/block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/fdf1ebe07a434567.svelte	official-rejected
 svelte/rsvelte-tests-core-1/block_header_pattern_validation/illegal_block_headers_are_rejected_with_upstream_fields/fe4e2936e04f085e.svelte	official-rejected
-svelte/rsvelte-tests-core-1/class_directive_shorthand_spread_4117/an_explicit_self_named_value_beside_a_spread_is_passed_uncalled/c7e90a096a2ab3d9.svelte	missing
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/102a420a16c1e5dd.svelte	official-rejected
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/2b77ea4d645bdae8.svelte	official-rejected
 svelte/rsvelte-tests-core-1/class_field_super_4549/super_is_legal_exactly_where_acorn_enters_scope_super/377743fb28c45c5e.svelte	official-rejected

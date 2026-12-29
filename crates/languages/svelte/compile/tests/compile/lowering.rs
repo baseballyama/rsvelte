@@ -328,6 +328,32 @@ fn a_name_an_ambient_declaration_declares_and_the_code_reads_is_a_global() {
 }
 
 #[test]
+fn an_accessor_property_with_a_definite_assignment_assertion_is_an_unsupported_feature() {
+    let source = "<script lang=\"ts\">class C { static accessor z!: number; }</script>";
+    let error =
+        rsvelte_svelte_compile::compile(source, &rsvelte_svelte_compile::CompileOptions::default())
+            .expect_err("refuses an accessor");
+    assert_eq!(error.code, "typescript_invalid_feature", "{error:?}");
+}
+
+#[test]
+fn a_definite_assignment_assertion_compiles_wherever_a_type_annotation_may_stand() {
+    for script in [
+        "class C { static y!: number; }",
+        "abstract class C { abstract y!: number; }",
+        "declare let a!: number;",
+        "declare class D { y!: number; }",
+        "class C { y!: number = 1; }",
+        "let a!;",
+    ] {
+        let source = format!("<script lang=\"ts\">{script}</script>");
+        let options = rsvelte_svelte_compile::CompileOptions::default();
+        let result = rsvelte_svelte_compile::compile(&source, &options);
+        assert!(result.is_ok(), "{script}: {:?}", result.err());
+    }
+}
+
+#[test]
 fn a_read_through_a_namespace_the_erasure_removes_is_static_text() {
     for (script, markup) in [
         (
