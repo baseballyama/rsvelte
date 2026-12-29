@@ -134,6 +134,14 @@ fn a_class_method_holds_its_type_parameters_and_its_function_starts_at_its_param
 }
 
 #[test]
+fn a_custom_renderer_option_is_read_into_the_options() {
+    let json = syntax_tree("<svelte:options customRenderer=\"x\" />");
+    assert!(json.contains("\"customRenderer\":\"x\""), "{json}");
+    let json = syntax_tree("<svelte:options customRenderer={null} />");
+    assert!(json.contains("\"customRenderer\":null"), "{json}");
+}
+
+#[test]
 fn the_options_hold_the_value_svelte_reads() {
     for (option, value) in [
         ("namespace={\"svg\"}", r#""namespace":"svg""#),
