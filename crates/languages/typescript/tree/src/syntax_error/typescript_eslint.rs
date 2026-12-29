@@ -15,7 +15,7 @@ use super::{
 /// The message of a code, where `{0}` stands for the name or token oxc's message quotes. Those of
 /// 1070, 1071, 1090, 1267, 1450, 2404, 2483 and 2499 are typescript-eslint's words, the others
 /// tsc's.
-const MESSAGES: [(u32, &str); 43] = [
+const MESSAGES: [(u32, &str); 44] = [
     (1002, "Unterminated string literal."),
     (1005, "'{0}' expected."),
     (1010, "'*/' expected."),
@@ -44,6 +44,7 @@ const MESSAGES: [(u32, &str); 43] = [
     (1099, "Type argument list cannot be empty."),
     (1109, "Expression expected."),
     (1110, "Type expected."),
+    (1125, "Hexadecimal digit expected."),
     (1127, "Invalid character."),
     (1160, "Unterminated template literal."),
     (1161, "Unterminated regular expression literal."),
@@ -175,6 +176,9 @@ pub(crate) fn typescript_eslint_at(
     visit: Option<impl FnOnce(&mut Locator)>,
     shift: u32,
 ) -> TypescriptEslintAt {
+    if let Some(at) = hex_escape_at(error, text) {
+        return TypescriptEslintAt::Offset(at + shift);
+    }
     let find = match typescript_code(error) {
         Some(code @ (1002 | 1010 | 1160)) => {
             let Some(label) = error.labels.first() else {
@@ -267,13 +271,41 @@ fn ending_line_break(read: &str) -> u32 {
     }
 }
 
+/// Where tsc expects the hexadecimal digit that `error`, oxc's escape left short in a string of
+/// `text` such as `"\x`, lacks: after the digits there are. tsc reports it as 1125.
+pub(crate) fn hex_escape_at(error: &OxcDiagnostic, text: &str) -> Option<u32> {
+    if error.code.number.is_some() || error.message != "Invalid escape sequence" {
+        return None;
+    }
+    let start = error.labels.first()?.offset();
+    let escape = text.get(start as usize..)?;
+    let digits: u8 = match escape.as_bytes() {
+        [b'\\', b'x', ..] => 2,
+        [b'\\', b'u', b'{', ..] => return None,
+        [b'\\', b'u', ..] => 4,
+        _ => return None,
+    };
+    let hex = |b: &&u8| b.is_ascii_hexdigit();
+    let found = (escape.as_bytes()[2..]
+        .iter()
+        .take(digits.into())
+        .take_while(hex))
+    .fold(0_u8, |count, _| count + 1);
+    (found < digits).then_some(start + 2 + u32::from(found))
+}
+
 /// The error of `errors`, oxc's in its order, that typescript-eslint throws.
 ///
 /// It is the first of tsc's parser's errors, or else the first of the checks typescript-eslint
 /// makes, unless an error whose code is unknown comes before it; `None` for no errors.
 #[must_use]
 pub fn typescript_eslint_error(errors: &[SyntaxError]) -> Option<&SyntaxError> {
-    let at = |error: &&SyntaxError| error.diagnostic.span.start_offset;
+    // tsc reports its errors as it reads, so in the order of where it reports them, and a token
+    // left open once it has read to where it stops.
+    let at = |error: &&SyntaxError| {
+        let left_open = matches!(error.typescript_code, Some(1002 | 1010 | 1160));
+        (error.typescript_eslint_offset(), left_open)
+    };
     let first = |keep: &dyn Fn(u32) -> bool| {
         errors
             .iter()
