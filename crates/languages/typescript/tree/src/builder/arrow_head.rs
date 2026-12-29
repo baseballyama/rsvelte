@@ -57,22 +57,14 @@ impl<'a> TreeBuilder<'a> {
     ) -> Result<(ArrowFunctionExpression<'a>, u32), SyntaxError> {
         let text = &self.source_text[..limit as usize];
         let parser = Parser::new(self.allocator, text, source_type)
-            .with_options(parentheses::options(!types))
+            .with_options(parentheses::options())
             .with_config(TokensParserConfig);
         let read = if types {
             parser.parse_type_parameters_at(start)
         } else {
             parser.parse_parameters_at(start)
         };
-        let mut parsed = read.map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
-        if !types {
-            parentheses::strip(
-                self.allocator,
-                &mut parsed.expression,
-                0,
-                &mut self.parentheses,
-            );
-        }
+        let parsed = read.map_err(|error| self.fatal(error, (text, start, 0), source_type))?;
         let part = Part::Expression(&parsed.expression);
         self.check(
             &parsed.diagnostics,

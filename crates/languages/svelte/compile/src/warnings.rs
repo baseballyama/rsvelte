@@ -102,8 +102,9 @@ impl Artifact for Warned {
                 resolution,
                 analysis,
                 context.source_text(),
-                // The suggested import is named as the component, after the file as written.
-                Some(document.given_name()),
+                // The suggested import is named as the component, after the file as written; the
+                // official compiler names a source without a name `Self`.
+                (document.path != crate::UNKNOWN_FILENAME).then(|| document.given_name()),
                 Options { server, ..OPTIONS },
             )
         };

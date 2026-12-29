@@ -9,6 +9,8 @@ fn component_names_keep_filename_rules() {
         ("1-test.svelte", "__test"),
         ("ß.svelte", "SS"),
         ("no-extension", "No_extension"),
+        ("/root/$foo.svelte", "_$foo"),
+        ("$$.svelte", "_$$"),
     ] {
         assert_eq!(super::component_name(filename), expected);
     }

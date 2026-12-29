@@ -65,7 +65,6 @@ pub fn dollar_name_errors(
     resolution: &Resolution,
     runes: bool,
 ) -> Vec<(Raised, Diagnostic)> {
-    let source = javascript.source_text();
     let holds = |program: Option<ProgramIdentifier>, offset: u32| {
         program.is_some_and(|p| {
             let span = javascript.get_program(p).span;
@@ -75,7 +74,7 @@ pub fn dollar_name_errors(
     let mut out = Vec::new();
     let scoping = resolution.scoping();
     let nodes = resolution.semantic().nodes();
-    let mut found: Vec<(Raised, Span)> = Vec::new();
+    let mut found: Vec<(Raised, &str, Span)> = Vec::new();
     // TypeScript erases types and `declare`d names; an enum stays, as a variable.
     let erased = SymbolFlags::Ambient
         | SymbolFlags::TypeImport
@@ -165,10 +164,10 @@ pub fn dollar_name_errors(
             section,
             at: document_span(at).start_offset,
         };
-        found.push((raised, document_span(span)));
+        found.push((raised, name, document_span(span)));
     }
-    for (raised, span) in found {
-        out.push((raised, reserved(span, source)));
+    for (raised, name, span) in found {
+        out.push((raised, reserved(name, span)));
     }
     out
 }
@@ -254,9 +253,9 @@ fn function_depth(resolution: &Resolution, mut scope: ScopeId, instance: bool) -
     depth
 }
 
-/// The error a reserved name declared at `span` raises.
-fn reserved(span: Span, source: &str) -> Diagnostic {
-    if span.text(source) == "$" {
+/// The error the reserved `name` declared at `span` raises.
+fn reserved(name: &str, span: Span) -> Diagnostic {
+    if name == "$" {
         error(
             "dollar_binding_invalid",
             "The $ name is reserved, and cannot be used for variables and imports",

@@ -21,8 +21,9 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     AttributeValue, Children, CompilerNodeIdentifier, Element, NodeKind,
 };
 use rsvelte_svelte_semantic::markup_tree::{Ancestors, invalid_with_parent};
+use rsvelte_svelte_semantic::resolve::Resolution;
 use rsvelte_svelte_semantic::typescript::without_typescript;
-use rsvelte_svelte_semantic::warnings::{TransitionDirections, slot_name_error};
+use rsvelte_svelte_semantic::warnings::slot_name_error;
 pub(in crate::lower) use slot_snippets::slot_snippet_conflict;
 
 use crate::input::CompileInput;
@@ -56,9 +57,13 @@ struct Placement<'a> {
 /// `node_invalid_placement` or `bind_invalid_expression`, at the first node in document order
 /// that has one, with where upstream's walk raises it: an element's own checks where the walk
 /// enters it, before its directives' expressions.
-pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), (u32, Diagnostic)> {
+pub(in crate::lower) fn check(
+    input: &CompileInput<'_>,
+    res: &Resolution,
+) -> Result<(), (u32, Diagnostic)> {
     walk(
         input,
+        res,
         input.component.compiler_syntax_tree.root,
         None,
         &Placement::default(),
@@ -67,6 +72,7 @@ pub(in crate::lower) fn check(input: &CompileInput<'_>) -> Result<(), (u32, Diag
 
 fn walk<'a>(
     input: &CompileInput<'a>,
+    res: &Resolution,
     children: Children,
     owner: Option<Owner>,
     placement: &Placement<'a>,
@@ -78,7 +84,9 @@ fn walk<'a>(
         let node = tree.node(identifier);
         let here = |e: Diagnostic| (node.span.start_offset, e);
         let text = match &node.kind {
-            NodeKind::Expression { .. } => true,
+            &NodeKind::Expression { expression } => {
+                !res.is_inspection(input.component.javascript.get_expression(expression))
+            }
             kind => kind
                 .text(source)
                 .is_some_and(|text| text.contains(|c| !is_template_whitespace(c))),
@@ -129,50 +137,10 @@ fn walk<'a>(
             _ => (owner, *placement),
         };
         for children in tree.child_lists(identifier) {
-            walk(input, children, inner, &inner_placement)?;
+            walk(input, res, children, inner, &inner_placement)?;
         }
     }
     Ok(())
-}
-
-/// Upstream's `attribute_invalid_sequence_expression`, which it raises in runes mode only: an
-/// attribute's expression, or a component's attachment, that is a sequence without parentheses of
-/// its own. Each error comes with the start of its element, where the walk raises it.
-pub(in crate::lower) fn unparenthesized_sequence(
-    input: &CompileInput<'_>,
-) -> Option<(u32, Diagnostic)> {
-    let tree = input.component.compiler_syntax_tree;
-    let javascript = input.component.javascript;
-    (tree.elements())
-        .filter(|(_, el)| {
-            el.kind.renders_component()
-                || matches!(
-                    el.kind,
-                    ElementKind::Regular | ElementKind::Metadata(Some(MetadataTag::Element))
-                )
-        })
-        .filter_map(|(identifier, el)| {
-            let sequence = tree.attributes(el.attributes).iter().find_map(|a| {
-                let expression = match a.value {
-                    AttributeValue::Expression { expression, .. } => expression,
-                    AttributeValue::Attach(expression) if el.kind.renders_component() => expression,
-                    _ => return None,
-                };
-                let expression = javascript.get_expression(expression);
-                let span = oxc_span::GetSpan::span(expression);
-                (matches!(expression, Expression::SequenceExpression(_))
-                    && javascript.parentheses(span) == 0)
-                    .then_some(span)
-            })?;
-            let error = crate::lower::error(
-                "attribute_invalid_sequence_expression",
-                "Comma-separated expressions are not allowed as attribute/directive values in \
-                    runes mode, unless wrapped in parentheses",
-                document_span(sequence),
-            );
-            Some((tree.node(identifier).span.start_offset, error))
-        })
-        .min_by_key(|&(at, _)| at)
 }
 
 /// How the block tells its items apart.
@@ -287,61 +255,14 @@ fn element<'a>(
             node.span,
         );
     }
-    lets::fragment(el, attributes)?;
-    attributes::element_attributes(source, el, attributes)?;
-    let slot = attributes
-        .iter()
-        .find(|a| !is_directive(&a.value) && a.name.text(source) == "slot");
-    if let Some(slot) = slot
-        && matches!(
-            el.kind,
-            ElementKind::Regular
-                | ElementKind::Metadata(Some(MetadataTag::Element | MetadataTag::Fragment))
-        )
-        && !matches!(parent, Some(NodeKind::Snippet(_)))
-        && !match owner {
-            Some(Owner::Component(component)) => node.parent == Some(component),
-            Some(Owner::Element) => true,
-            None => false,
-        }
-    {
-        return invalid(
-            "slot_attribute_invalid_placement",
-            "Element with a slot='...' attribute must be a child of a component or a descendant of \
-                a custom element",
-            slot.span,
-        );
-    }
-    let fills = match owner {
-        Some(Owner::Component(component)) => node.parent == Some(component),
-        _ => false,
+    let start_tag = attributes::StartTag {
+        input,
+        el,
+        node,
+        parent,
+        owner,
     };
-    // Upstream's `SlotElement` checks no `slot` attribute of its own.
-    if let Some(slot) = slot
-        && el.kind != ElementKind::Slot
-        && (fills || matches!(parent, Some(NodeKind::Snippet(_))))
-    {
-        slots::check(input, slot, node.parent.filter(|_| fills), slots)?;
-    }
-    if matches!(
-        el.kind,
-        ElementKind::Regular | ElementKind::Metadata(Some(MetadataTag::Element))
-    ) {
-        animation(input, parent, attributes)?;
-        let mut directions = TransitionDirections::default();
-        if let Some(error) = attributes.iter().find_map(|a| match a.value {
-            AttributeValue::Transition { intro, outro, .. } => {
-                directions.visit(intro, outro, a.span)
-            }
-            _ => None,
-        }) {
-            return Err(error);
-        }
-        event_modifiers(attributes)?;
-    }
-    if el.kind.renders_component() {
-        component_attributes(attributes)?;
-    }
+    start_tag.check(slots)?;
     if el.kind == ElementKind::Slot {
         slot_attributes(attributes, source)?;
     }
@@ -368,120 +289,6 @@ fn element<'a>(
         _ => owner,
     };
     Ok((owner, placement))
-}
-
-/// Upstream's `animate:` checks: the element is the one child of a keyed `{#each}`, with one
-/// such directive.
-fn animation(
-    input: &CompileInput<'_>,
-    parent: Option<&NodeKind>,
-    attributes: &[Attribute],
-) -> Result<(), Diagnostic> {
-    const PLACEMENT: &str = "An element that uses the `animate:` directive must be the only child \
-        of a keyed `{#each ...}` block";
-    let tree = input.component.compiler_syntax_tree;
-    let source = input.component.source_text;
-    let mut animated = false;
-    for a in attributes
-        .iter()
-        .filter(|a| matches!(a.value, AttributeValue::Animate { .. }))
-    {
-        let Some(NodeKind::Each(each)) = parent else {
-            return invalid("animation_invalid_placement", PLACEMENT, a.span);
-        };
-        if each.key.is_none() {
-            return invalid(
-                "animation_missing_key",
-                format!("{PLACEMENT}. Did you forget to add a key to your each block?"),
-                a.span,
-            );
-        }
-        let children = (tree.children(each.body).iter())
-            .map(|&child| &tree.node(child).kind)
-            .filter(|kind| {
-                !matches!(
-                    kind,
-                    NodeKind::Comment { .. }
-                        | NodeKind::Const { .. }
-                        | NodeKind::Declaration { .. }
-                ) && !kind.is_blank_text(source)
-            })
-            .count();
-        if children > 1 {
-            return invalid("animation_invalid_placement", PLACEMENT, a.span);
-        }
-        if animated {
-            return invalid(
-                "animation_duplicate",
-                "An element can only have one 'animate' directive",
-                a.span,
-            );
-        }
-        animated = true;
-    }
-    Ok(())
-}
-
-/// The `on:` modifiers an element takes, as upstream's `validate_element` checks them.
-fn event_modifiers(attributes: &[Attribute]) -> Result<(), Diagnostic> {
-    for a in attributes {
-        let AttributeValue::On { modifiers, .. } = a.value else {
-            continue;
-        };
-        if modifiers.contains(Modifiers::NOT_AN_EVENT_MODIFIER) {
-            return invalid(
-                "event_handler_invalid_modifier",
-                "Valid event modifiers are preventDefault, stopPropagation, \
-                    stopImmediatePropagation, capture, once, passive, nonpassive, self or trusted",
-                a.span,
-            );
-        }
-        for (conflict, name) in [
-            (Modifiers::PASSIVE_AND_NONPASSIVE, "nonpassive"),
-            (Modifiers::PASSIVE_AND_PREVENT_DEFAULT, "preventDefault"),
-        ] {
-            if modifiers.contains(conflict) {
-                return invalid(
-                    "event_handler_invalid_modifier_combination",
-                    format!("The 'passive' and '{name}' modifiers cannot be used together"),
-                    a.span,
-                );
-            }
-        }
-    }
-    Ok(())
-}
-
-/// Upstream's component checks of each attribute: a directive's kind, an `on:` modifier but one
-/// `once`, and an unquoted value of several parts.
-fn component_attributes(attributes: &[Attribute]) -> Result<(), Diagnostic> {
-    for a in attributes {
-        attributes::unquoted_sequence(a)?;
-        match a.value {
-            AttributeValue::Use { .. }
-            | AttributeValue::Transition { .. }
-            | AttributeValue::Animate { .. }
-            | AttributeValue::Style { .. }
-            | AttributeValue::Class(_) => {
-                return invalid(
-                    "component_invalid_directive",
-                    "This type of directive is not valid on components",
-                    a.span,
-                );
-            }
-            AttributeValue::On { modifiers, .. }
-                if ![Modifiers::default(), Modifiers::ONCE].contains(&modifiers) =>
-            {
-                return invalid(
-                    "event_handler_invalid_component_modifier",
-                    "Event modifiers other than 'once' can only be used on DOM elements",
-                    a.span,
-                );
-            }
-            _ => {}
-        }
-    }
-    Ok(())
 }
 
 /// Upstream's `SlotElement`: attributes, spreads and `let:` only, and a static `name` that is not

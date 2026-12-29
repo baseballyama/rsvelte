@@ -11,6 +11,18 @@ use crate::names::is_reserved;
 use crate::syntax_tree::TokenType;
 
 impl<'a> Parser<'a, '_> {
+    /// Svelte's error for JavaScript in the template that acorn cannot read, which reads the rest
+    /// of the input when nothing ends it.
+    #[cold]
+    pub(super) fn template_failure(&self, error: SyntaxError) -> Diagnostic {
+        let failure = javascript_failure(error);
+        // A pattern is read inside brackets, whose own error lies past the input.
+        if failure.span.start_offset as usize >= self.source_text.len() {
+            return self.end_of_input();
+        }
+        failure
+    }
+
     pub(super) fn close_mustache(&mut self) -> ParseResult<()> {
         self.skip_ws();
         if self.peek() != Some(b'}') {
@@ -85,7 +97,7 @@ impl<'a> Parser<'a, '_> {
                 Ok(read) => read,
                 Err(error) => {
                     let Some(stop) = error.acorn_stops_at else {
-                        return Err(javascript_failure(error));
+                        return Err(self.template_failure(error));
                     };
                     // Acorn's expression ends where it stops, and the template goes on from there.
                     let truncated =

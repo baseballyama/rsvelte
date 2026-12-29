@@ -19,7 +19,7 @@ use super::builder::Runtime;
 use super::javascript::member_root;
 use super::snippets::{is_dynamic_render, render_call};
 use crate::input::Target;
-use crate::render_plan::Item;
+use crate::render_plan::{Item, Region};
 
 #[derive(Clone, Copy)]
 pub(super) enum Prop<'t> {
@@ -207,12 +207,15 @@ pub(super) fn standalone(
     javascript: &Tree,
     res: &Resolution,
     source_text: &str,
-    items: &[Item],
+    region: &Region,
     hmr: bool,
 ) -> Option<Standalone> {
-    let &[Item::Node(identifier)] = items else {
+    let &[Item::Node(identifier)] = region.items.as_ref() else {
         return None;
     };
+    if !region.shares_anchor {
+        return None;
+    }
     match &compiler_syntax_tree.node(identifier).kind {
         NodeKind::Element(element)
             if element.kind == ElementKind::Component

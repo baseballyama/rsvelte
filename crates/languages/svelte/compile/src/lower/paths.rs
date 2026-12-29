@@ -10,7 +10,7 @@ use oxc_ast::ast::{
 
 use super::Builder;
 use super::builder::Runtime;
-use super::javascript::{is_simple_expression_in, literal_key_name};
+use super::javascript::{is_simple_expression, literal_key_name};
 
 /// What a temporary of a pattern holds, which decides its name.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -40,11 +40,6 @@ pub(super) trait Destructure<'a, 'o> {
 
     /// Declares a name the pattern binds, which only then gets its transform.
     fn path(&mut self, path: Path<'a, 'o>);
-
-    /// How many pairs of parentheses upstream keeps around `e`, which make it no simple value.
-    fn parentheses(&self, _e: &Expression<'_>) -> u8 {
-        0
-    }
 
     /// Whether `object.key` reads `$$props` instead, as upstream reads a rest prop's member.
     fn reads_props(&self, _object: &Expression<'o>, _key: &str) -> bool {
@@ -146,16 +141,13 @@ impl<'a, 'b, 'o, D: Destructure<'a, 'o>> Paths<'b, 'o, D> {
     /// Upstream `build_fallback`: `value`, or `fallback` when it is `undefined`.
     fn fallback(&mut self, fallback: &'a Expression<'a>, value: Expression<'o>) -> Expression<'o> {
         let b = self.b;
-        let parenthesized = self.hooks.parentheses(fallback) > 0;
-        let hooks = &self.hooks;
-        if is_simple_expression_in(fallback, &|e| hooks.parentheses(e) > 0) {
+        if is_simple_expression(fallback) {
             return b.runtime("fallback", [value, self.hooks.rewrite(fallback)]);
         }
         // Upstream makes the thunk before it rewrites the fallback, so `() => f()` is `f`.
         let thunk = match fallback.get_inner_expression() {
             Expression::CallExpression(call)
-                if !parenthesized
-                    && call.arguments.is_empty()
+                if call.arguments.is_empty()
                     && !call.optional
                     && matches!(call.callee, Expression::Identifier(_)) =>
             {
