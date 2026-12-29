@@ -427,9 +427,29 @@ impl<'a> Printer<'a> {
     /// A part that one acorn read starting at `read` holds with others, as svelte reads the
     /// identifiers of a `{@debug}` or a snippet's parameters.
     fn javascript_read(&mut self, node: &(impl ESTree + oxc_span::GetSpan), read: Option<u32>) {
-        let comments = self.comments_around(node.span());
+        let comments = self
+            .out
+            .enclosed_candidates()
+            .unwrap_or_else(|| self.comments_around(node.span()));
         let origin = self.read_origin(node.span(), comments.clone(), read);
         self.out.javascript(node, comments, origin);
+    }
+
+    /// Parts that `write` writes as children of a node at `span`, which the acorn read that
+    /// starts at `read` returns and svelte drops: the comments before its start are its own.
+    fn enclosed(&mut self, span: oxc_span::Span, read: u32, write: impl FnOnce(&mut Self)) {
+        let candidates = self.comments_around(span);
+        let origin = self.out.origin(read, false);
+        self.out.read_comments(candidates.clone(), origin);
+        let first = candidates.start
+            + self.comments[candidates.clone()]
+                .partition_point(|comment| comment.span.start_offset < span.start);
+        let outer = self.out.enclose(Some(estree::Enclosing {
+            candidates: (first, candidates.end),
+            end: span.end,
+        }));
+        write(self);
+        self.out.enclose(outer);
     }
 
     /// Where the acorn read of a part starts: at `read`, or by itself at its first comment

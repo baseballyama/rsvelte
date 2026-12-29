@@ -64,6 +64,17 @@ pub(super) struct Writer<'w> {
     comment_origins: Vec<Option<Origin>>,
     /// Where the pattern of a [`TypedPattern`] ends, while one is written.
     pattern_end: Option<u32>,
+    /// The node acorn read around the parts being written, which the output drops.
+    enclosing: Option<Enclosing>,
+}
+
+/// A node svelte drops after attaching comments to its children, which therefore share its
+/// comments and end inside it.
+#[derive(Clone, Copy)]
+pub(super) struct Enclosing {
+    /// The comments not yet attached, from the first after its start.
+    pub(super) candidates: (usize, usize),
+    pub(super) end: u32,
 }
 
 /// The nodes of an `{#each}` expression that end where upstream's TypeScript parser ended the
@@ -137,6 +148,7 @@ impl<'w> Writer<'w> {
                 vec![None; comments.len()]
             },
             pattern_end: None,
+            enclosing: None,
             out: Builder::new(source.len()),
             formatter: CompactFormatter,
             lines,
@@ -218,6 +230,17 @@ impl<'w> Writer<'w> {
         self.out.settle();
     }
 
+    /// Makes the parts written next children of `enclosing`, and gives the one before.
+    pub(super) const fn enclose(&mut self, enclosing: Option<Enclosing>) -> Option<Enclosing> {
+        std::mem::replace(&mut self.enclosing, enclosing)
+    }
+
+    /// The comments left for the parts of the node written around them, if there is one.
+    pub(super) fn enclosed_candidates(&self) -> Option<std::ops::Range<usize>> {
+        self.enclosing
+            .map(|enclosing| enclosing.candidates.0..enclosing.candidates.1)
+    }
+
     /// Where an acorn parse that starts reading at `at` places what it reads.
     pub(super) fn origin(&self, at: u32, script: bool) -> Origin {
         Origin::new(at, self.lines, self.svelte_lines, script)
@@ -253,8 +276,19 @@ impl<'w> Writer<'w> {
         let Some(mut shape) = self.shape.take() else {
             return;
         };
-        let attached = (!candidates.is_empty())
-            .then(|| attach(&shape, self.comments, candidates, self.source));
+        let enclosing_end = self.enclosing.map(|enclosing| enclosing.end);
+        let attached = (!candidates.is_empty()).then(|| {
+            attach(
+                &shape,
+                self.comments,
+                candidates,
+                enclosing_end,
+                self.source,
+            )
+        });
+        if let (Some(enclosing), Some(attached)) = (&mut self.enclosing, &attached) {
+            enclosing.candidates.0 = attached.rest;
+        }
         let parentheses = if typed {
             parenthesized(&shape, self.tokens)
         } else {
