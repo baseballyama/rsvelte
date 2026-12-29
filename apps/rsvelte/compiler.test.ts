@@ -89,11 +89,14 @@ test('a function for runes gets the filename, as the official compiler asks it',
 	}
 });
 
-test('a filename below rootDir, the working directory by default, is read relative to it', () => {
+test('a filename below rootDir, the working directory by default, is read relative to it, with forward slashes', () => {
 	for (const options of [
 		{ filename: `${process.cwd()}/src/App.svelte` },
 		{ filename: '/project/src/App.svelte', rootDir: '/project' },
 		{ filename: '/elsewhere/App.svelte', rootDir: '/project' },
+		{ filename: 'src\\lib\\A.svelte' },
+		{ filename: 'C:\\a\\b/c\\index.svelte', rootDir: '/project' },
+		{ filename: 'C:\\project\\src\\App.svelte', rootDir: 'C:\\project' },
 	]) {
 		const ours = rsvelte.compile(COMPONENT, options);
 		const theirs = official.compile(COMPONENT, options);

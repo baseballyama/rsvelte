@@ -236,6 +236,43 @@ fn the_stylesheet_hash_comes_from_the_filename_or_else_from_the_stylesheet() {
 }
 
 #[test]
+fn a_filename_with_backslashes_compiles_as_the_same_filename_with_forward_slashes() {
+    let source = "<p>a</p><svelte:head><title>t</title></svelte:head>\n\
+                  <style>p { color: red }</style>\n";
+    let output = |filename: &str, generate: Target, development: Development| {
+        let options = CompileOptions {
+            filename: filename.to_owned(),
+            generate,
+            development,
+            ..CompileOptions::default()
+        };
+        let result = compile(source, &options).expect("it compiles");
+        let stylesheet = result.css.expect("a stylesheet");
+        (
+            result.js.code,
+            result.js.map,
+            stylesheet.code,
+            stylesheet.map,
+        )
+    };
+    for (written, posix) in [
+        ("C:\\a\\b\\App.svelte", "C:/a/b/App.svelte"),
+        ("a\\b/c\\index.svelte", "a/b/c/index.svelte"),
+    ] {
+        for generate in [Target::Client, Target::Server] {
+            for development in [Development::default(), Development::DEV] {
+                let ours = output(written, generate, development);
+                assert_eq!(ours, output(posix, generate, development), "{written}");
+            }
+        }
+    }
+    // svelte/compiler 5.63.0 gives this class for either spelling.
+    let (_, _, stylesheet, _) =
+        output("src\\lib\\A.svelte", Target::Client, Development::default());
+    assert!(stylesheet.contains("svelte-xznt4m"), "{stylesheet}");
+}
+
+#[test]
 fn an_injected_stylesheet_is_in_the_module_and_no_file() {
     let options = CompileOptions {
         filename: "Button.svelte".to_owned(),
