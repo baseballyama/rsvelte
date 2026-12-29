@@ -1,6 +1,5 @@
 use oxc_ast::ast::{BindingPattern, Expression, FormalParameter, Statement};
 use oxc_semantic::SymbolId;
-use oxc_span::GetSpan;
 use rsvelte_svelte_semantic::compiler_syntax_tree::Snippet;
 
 use crate::lower::builder::Runtime;
@@ -82,10 +81,6 @@ impl<'o> Destructure<'o, 'o> for Hooks<'_, '_, 'o> {
 
     fn rewrite(&mut self, e: &'o Expression<'o>) -> Expression<'o> {
         self.context.rewrite(e)
-    }
-
-    fn parentheses(&self, e: &Expression<'_>) -> u8 {
-        self.context.javascript.parentheses(e.span())
     }
 
     fn temporary_name(&mut self, kind: Temporary) -> String {

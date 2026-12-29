@@ -2,11 +2,13 @@
 //! `await` and `console` wraps, and the member writes `$.assign` leaves as they are.
 
 use oxc_allocator::TakeIn;
-use oxc_ast::ast::{Argument, BinaryOperator, Expression, MemberExpression};
+use oxc_ast::ast::{
+    Argument, ArrayExpressionElement, BinaryOperator, Expression, MemberExpression,
+};
 use oxc_ast_visit::VisitMut;
 use oxc_span::Span;
 
-use super::{ScriptRewrite, arguments_to_expressions};
+use super::ScriptRewrite;
 use crate::input::Target;
 use crate::lower::builder::Runtime;
 
@@ -66,9 +68,9 @@ impl<'o> ScriptRewrite<'_, 'o> {
             let inspector = inspector.drain(..).next().map(Argument::into_expression);
             (inner.arguments.take_in(b), inspector)
         };
-        let mut values: Vec<Expression<'o>> = arguments_to_expressions(values).collect();
+        let mut values = values;
         for value in &mut values {
-            self.visit_expression(value);
+            self.visit_argument(value);
         }
         let inspector = inspector.map(|mut inspector| {
             self.visit_expression(&mut inspector);
@@ -79,7 +81,10 @@ impl<'o> ScriptRewrite<'_, 'o> {
             Target::Client => {
                 let logs = call(b, inspector, [spread(b, b.id("$$args"))]);
                 let mut arguments = vec![
-                    b.arrow(b.parameters([]), b.array(values)),
+                    b.arrow(
+                        b.parameters([]),
+                        b.array_of(values.into_iter().map(element)),
+                    ),
                     rest_arrow(b, "$$args", logs),
                 ];
                 if plain {
@@ -88,12 +93,15 @@ impl<'o> ScriptRewrite<'_, 'o> {
                 b.runtime("inspect", arguments)
             }
             Target::Server if plain => {
-                let arguments = std::iter::once(b.string("$inspect("))
+                let arguments = std::iter::once(b.string("$inspect(").into())
                     .chain(values)
-                    .chain([b.string(")")]);
-                b.call(inspector, arguments)
+                    .chain([b.string(")").into()]);
+                call(b, inspector, arguments)
             }
-            Target::Server => b.call(inspector, std::iter::once(b.string("init")).chain(values)),
+            Target::Server => {
+                let arguments = std::iter::once(b.string("init").into()).chain(values);
+                call(b, inspector, arguments)
+            }
         }
     }
 
@@ -260,5 +268,12 @@ impl Exempt {
             arrow: in_fragment,
             sequence: true,
         }
+    }
+}
+
+fn element(argument: Argument<'_>) -> ArrayExpressionElement<'_> {
+    match argument {
+        Argument::SpreadElement(spread) => ArrayExpressionElement::SpreadElement(spread),
+        argument => argument.into_expression().into(),
     }
 }

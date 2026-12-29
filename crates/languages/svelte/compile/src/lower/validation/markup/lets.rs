@@ -7,31 +7,19 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 };
 
 use crate::input::CompileInput;
+use crate::lower::attributes::is_directive;
 use crate::lower::invalid;
 
 /// `<svelte:fragment>` takes attributes and `let:` directives, nothing else.
-pub(super) fn fragment(el: &Element, attributes: &[Attribute]) -> Result<(), Diagnostic> {
-    if el.kind != ElementKind::Metadata(Some(MetadataTag::Fragment)) {
+pub(super) fn fragment(a: &Attribute) -> Result<(), Diagnostic> {
+    if !is_directive(&a.value) || matches!(a.value, AttributeValue::Let(_)) {
         return Ok(());
     }
-    let other = attributes.iter().find(|a| {
-        !matches!(
-            a.value,
-            AttributeValue::Boolean
-                | AttributeValue::Static(_)
-                | AttributeValue::Expression { .. }
-                | AttributeValue::Shorthand(_)
-                | AttributeValue::Interpolated(_)
-                | AttributeValue::Let(_)
-        )
-    });
-    other.map_or(Ok(()), |a| {
-        invalid(
-            "svelte_fragment_invalid_attribute",
-            "`<svelte:fragment>` can only have a slot attribute and (optionally) a let: directive",
-            a.span,
-        )
-    })
+    invalid(
+        "svelte_fragment_invalid_attribute",
+        "`<svelte:fragment>` can only have a slot attribute and (optionally) a let: directive",
+        a.span,
+    )
 }
 
 /// Upstream's `LetDirective`: a `let:` goes on a component, an element, a `<slot>` or

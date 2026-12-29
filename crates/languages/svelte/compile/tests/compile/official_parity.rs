@@ -387,7 +387,6 @@ fn an_await_while_rendering_needs_async_mode() {
             true,
         ),
         ("<script>let a = 1;</script>{await a}", true),
-        // Upstream prints this `for await` into the component function, which is not async.
         ("<script>for await (const a of []) {}</script>", true),
         (
             "<script>async function f() { for await (const a of []) {} }</script>",
@@ -407,13 +406,12 @@ fn an_await_while_rendering_needs_async_mode() {
 }
 
 #[test]
-fn an_await_in_a_for_await_is_reported_before_the_loop() {
-    // Upstream's analysis meets only the `await`; the port's own refusal of the loop comes last.
-    let source = "<script>\nfor await (const x of y) g(await f(x));\n</script>";
+fn a_for_await_is_reported_before_what_it_holds() {
+    let source = "<script>\nfor await (const x of $state(y)) g(await f(x));\n</script>";
     for target in [Target::Client, Target::Server] {
         assert_eq!(
             compile_at(source, target).err(),
-            Some(("experimental_async".to_owned(), (36, 46))),
+            Some(("experimental_async".to_owned(), (9, 56))),
             "{target:?}"
         );
     }

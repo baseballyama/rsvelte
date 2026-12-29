@@ -101138,6 +101138,194 @@ export default Destructure_iife_comment_cursor;
 	}
 }
 
+=== 4390 pattern/each-else-shared-anchor.svelte	js
+Each_else_shared_anchor[$.FILENAME] = 'pattern/each-else-shared-anchor.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Child from './Child.svelte';
+
+function Each_else_shared_anchor($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { items, other, html } = $$props;
+			const each_array = $.ensure_array_like(items);
+
+			if (each_array.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let item = each_array[$$index];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+				Child($$renderer, {});
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_1 = $.ensure_array_like(items);
+
+			if (each_array_1.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+					let item = each_array_1[$$index_1];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+
+				if (other) {
+					$$renderer.push(`<!--[0-->a`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_2 = $.ensure_array_like(items);
+
+			if (each_array_2.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_3 = 0, $$length = each_array_2.length; $$index_3 < $$length; $$index_3++) {
+					let item = each_array_2[$$index_3];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+
+				const each_array_3 = $.ensure_array_like(other);
+
+				if (each_array_3.length !== 0) {
+					$$renderer.push('<!--[-->');
+
+					for (let $$index_2 = 0, $$length = each_array_3.length; $$index_2 < $$length; $$index_2++) {
+						let o = each_array_3[$$index_2];
+
+						$$renderer.push(`<!---->${$.escape(o)}`);
+					}
+				} else {
+					$$renderer.push('<!--[!-->');
+					Child($$renderer, {});
+					$$renderer.push(`<!---->`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_4 = $.ensure_array_like(items);
+
+			if (each_array_4.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_4 = 0, $$length = each_array_4.length; $$index_4 < $$length; $$index_4++) {
+					let item = each_array_4[$$index_4];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push(`<!--[!-->${$.html(html)}`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_5 = $.ensure_array_like(items);
+
+			if (each_array_5.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
+					let item = each_array_5[$$index_5];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_6 = $.ensure_array_like(items);
+
+			if (each_array_6.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_6 = 0, $$length = each_array_6.length; $$index_6 < $$length; $$index_6++) {
+					let item = each_array_6[$$index_6];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+
+				const a = 1;
+
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]--> <ul>`);
+			$.push_element($$renderer, 'ul', 12, 0);
+
+			const each_array_7 = $.ensure_array_like(items);
+
+			if (each_array_7.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_7 = 0, $$length = each_array_7.length; $$index_7 < $$length; $$index_7++) {
+					let item = each_array_7[$$index_7];
+
+					$$renderer.push(`<li>`);
+					$.push_element($$renderer, 'li', 12, 25);
+					$$renderer.push(`${$.escape(item)}</li>`);
+					$.pop_element();
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+				Child($$renderer, {});
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]--></ul>`);
+			$.pop_element();
+		},
+		Each_else_shared_anchor
+	);
+}
+
+Each_else_shared_anchor.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Each_else_shared_anchor;
+=== 379 pattern/each-else-shared-anchor.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 34,
+			"character": 439
+		},
+		"end": {
+			"line": 11,
+			"column": 48,
+			"character": 453
+		}
+	}
+]
+
 === 223 pattern/each-parenthesized-without-as.svelte	error.json
 {
 	"code": "expected_token",
@@ -101503,6 +101691,163 @@ export default Input_default_value_style_directive;
 	}
 ]
 
+=== 815 pattern/inspect-spread.svelte	js
+Inspect_spread[$.FILENAME] = 'pattern/inspect-spread.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Inspect_spread($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let list = [1];
+
+			function f(a) {
+				if (a) {
+					console.log('$inspect(', ...a, ')');
+				}
+			}
+
+			console.log('$inspect(', ...list, ')');
+			f('init', 1, ...list);
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 13, 0);
+			$$renderer.push(`${$.escape(list.length)}</button>`);
+			$.pop_element();
+		},
+		Inspect_spread
+	);
+}
+
+Inspect_spread.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Inspect_spread;
+=== 3296 pattern/inspect-tags.svelte	js
+Inspect_tags[$.FILENAME] = 'pattern/inspect-tags.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Child from './Child.svelte';
+
+function Inspect_tags($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let items = [1];
+			let value = 1;
+
+			$.validate_dynamic_element_tag(() => value);
+			$.validate_void_dynamic_element(() => value);
+
+			$.head('h39g3d', $$renderer, ($$renderer) => {
+				console.log('$inspect(', value, ')');
+
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>title ${$.escape(value)}</title>`);
+				});
+			});
+
+			console.log('$inspect(', value, ')');
+			$$renderer.push(`<p>`);
+			console.log('$inspect(', value, ')');
+			$.push_element($$renderer, 'p', 9, 0);
+			$$renderer.push(`ab</p>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			console.trace('init', value);
+			$.push_element($$renderer, 'p', 10, 0);
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array = $.ensure_array_like(items);
+
+			for (let index = 0, $$length = each_array.length; index < $$length; index++) {
+				let item = each_array[index];
+
+				console.log('$inspect(', item, index, ')');
+				$$renderer.push(`<b>`);
+				$.push_element($$renderer, 'b', 11, 58);
+				$$renderer.push(`${$.escape(item)}</b>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			const each_array_1 = $.ensure_array_like(items);
+
+			if (each_array_1.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+					let item = each_array_1[$$index_1];
+
+					$$renderer.push(`<!---->${$.escape(item)}`);
+				}
+			} else {
+				$$renderer.push('<!--[!-->');
+				console.log('$inspect(', value, ')');
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (value) {
+				$$renderer.push('<!--[0-->');
+				console.log('$inspect(', value, ')');
+				Child($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			Child($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					console.log('$inspect(', value, ')');
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> <select>`);
+			$.push_element($$renderer, 'select', 15, 0);
+
+			$$renderer.option({}, ($$renderer) => {
+				$.push_element($$renderer, 'option', 15, 8);
+				console.log('$inspect(', value, ')');
+				$$renderer.push(`${$.escape(value)}`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`</select>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			$.push_element($$renderer, value, 16, 0);
+
+			$.element($$renderer, value, void 0, () => {
+				console.log('$inspect(', ...items, ')');
+			});
+
+			$.pop_element();
+			$$renderer.push(` <div contenteditable="true">`);
+			console.log('$inspect(', value, ')');
+			$.push_element($$renderer, 'div', 17, 0);
+
+			if (value) {
+				$$renderer.push(`${value}`);
+			} else {}
+
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Inspect_tags
+	);
+}
+
+Inspect_tags.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Inspect_tags;
 === 858 pattern/issues/008-comment-props-destructure.svelte	js
 _08_comment_props_destructure[$.FILENAME] = 'pattern/issues/008-comment-props-destructure.svelte';
 
@@ -135821,6 +136166,44 @@ export default Server_drops_comments_of_removed_effects;
 	}
 }
 
+=== 1212 pattern/snippet-parameter-default-parentheses.svelte	js
+Snippet_parameter_default_parentheses[$.FILENAME] = 'pattern/snippet-parameter-default-parentheses.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Snippet_parameter_default_parentheses($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { value } = $$props;
+
+			$.prevent_snippet_stringification(a);
+
+			function a($$renderer, x = 1, y = value, z = value.b) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<!---->${$.escape(x)}${$.escape(y)}${$.escape(z)}`);
+			}
+
+			$.prevent_snippet_stringification(b);
+
+			function b($$renderer, { x = value, y = (1, 2) }, [z = value.c]) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<!---->${$.escape(x)}${$.escape(y)}${$.escape(z)}`);
+			}
+
+			a($$renderer);
+			$$renderer.push(`<!----> `);
+			b($$renderer, {}, []);
+			$$renderer.push(`<!---->`);
+		},
+		Snippet_parameter_default_parentheses
+	);
+}
+
+Snippet_parameter_default_parentheses.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Snippet_parameter_default_parentheses;
 === 1115 pattern/state-wrapped-store-reference.svelte	js
 State_wrapped_store_reference[$.FILENAME] = 'pattern/state-wrapped-store-reference.svelte';
 

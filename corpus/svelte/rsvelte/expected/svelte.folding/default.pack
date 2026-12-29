@@ -4251,6 +4251,8 @@
 [{"startLine":0,"endLine":11}]
 === 29 pattern/each-comment-without-as.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 pattern/each-else-shared-anchor.svelte	folding.json
+[{"startLine":0,"endLine":2}]
 === 29 pattern/each-parenthesized-without-as.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 58 pattern/event-directive-named-class.svelte	folding.json
@@ -4267,6 +4269,10 @@
 [{"startLine":0,"endLine":1},{"startLine":4,"endLine":10}]
 === 29 pattern/input-default-value-style-directive.svelte	folding.json
 [{"startLine":0,"endLine":1}]
+=== 29 pattern/inspect-spread.svelte	folding.json
+[{"startLine":0,"endLine":9}]
+=== 29 pattern/inspect-tags.svelte	folding.json
+[{"startLine":0,"endLine":3}]
 === 29 pattern/issues/008-comment-props-destructure.svelte	folding.json
 [{"startLine":0,"endLine":3}]
 === 30 pattern/issues/008-comment-shadowed-state.svelte	folding.json
@@ -5804,6 +5810,8 @@
 === 30 pattern/server-drops-comments-of-removed-effects.svelte	folding.json
 [{"startLine":0,"endLine":23}]
 === 29 pattern/slot-closed-by-parent-end-tag.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 pattern/snippet-parameter-default-parentheses.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/snippet-parameter-defaults-on-the-server.svelte	folding.json
 [{"startLine":0,"endLine":5}]
