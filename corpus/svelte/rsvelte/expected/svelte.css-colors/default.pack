@@ -23,6 +23,16 @@
 
 === 0 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	colors.txt
 
+=== 0 check/key-block-shadowed-expression/project/src/Const.svelte	colors.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/ConstTag.svelte	colors.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Error.svelte	colors.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Let.svelte	colors.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Snippet.svelte	colors.txt
+
 === 0 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	colors.txt
 
 === 0 check/kit-jsdoc-longtail-js/project/src/routes/+page.svelte	colors.txt

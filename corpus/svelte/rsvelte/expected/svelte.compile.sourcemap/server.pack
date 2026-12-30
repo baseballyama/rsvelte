@@ -32,6 +32,21 @@
 === 99 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js.map
 {"version":3,"mappings":";;iDAAA,CAAC;CACA,GAAG,CAAC,EAAE,KAAK,EAAqB,WAAY;;gCAGzC,KAAK;AAFD,CAAC"}
 
+=== 131 check/key-block-shadowed-expression/project/src/Const.svelte	js.map
+{"version":3,"mappings":";;mDAAA,CAAC;CACA,GAAG,CAAC,EAAE,IAAI,EAAoB,WAAY;;;;;EAIzC,KAAK,CAAC,IAAI,GAAG,OAAO,CAAA;;;;;;AAHd,CAAC"}
+
+=== 116 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js.map
+{"version":3,"mappings":";;sDAAA,CAAC;CACA,GAAG,CAAC,EAAE,IAAI,EAAoB,WAAY;;;;;QAIlC,IAAI,GAAG,CAAC;;;;;;AAHT,CAAC"}
+
+=== 134 check/key-block-shadowed-expression/project/src/Error.svelte	js.map
+{"version":3,"mappings":";;;sCAAA,CAAC;EACA,GAAG,CAAC,EAAE,IAAI,EAAoB,WAAY;;;;;GAIzC,KAAK,CAAC,IAAY,GAAG,OAAO,CAAA;;;;;;CAHtB,CAAC;"}
+
+=== 142 check/key-block-shadowed-expression/project/src/Let.svelte	js.map
+{"version":3,"mappings":";;iDAAA,CAAC;CACA,GAAG,CAAC,EAAE,IAAI,EAAoB,WAAY;;;;;EAIzC,GAAG,CAAC,IAAI,GAAU,EAAE,CAAC;;2CACH,IAAI;;;;AAJhB,CAAC"}
+
+=== 117 check/key-block-shadowed-expression/project/src/Snippet.svelte	js.map
+{"version":3,"mappings":";;qDAAA,CAAC;CACA,GAAG,CAAC,EAAE,IAAI,EAAoB,WAAY;;;;;WAIhC,IAAI;;;;EAGL,IAAI;;;;AANN,CAAC"}
+
 === 99 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js.map
 {"version":3,"mappings":";;mDAAA,CAAC;CACA,GAAG,CAAC,EAAE,IAAI,EAAqB,WAAY;;gCAGxC,IAAI;AAFA,CAAC"}
 

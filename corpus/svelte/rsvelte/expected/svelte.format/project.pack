@@ -138,6 +138,58 @@ let { label }: { label: string } = $props();
 
 <p>{label}</p>
 
+=== 131 check/key-block-shadowed-expression/project/src/Const.svelte	svelte
+<script lang="ts">
+let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{const page = 'inner'}
+	<p>{page}</p>
+{/key}
+
+=== 126 check/key-block-shadowed-expression/project/src/ConstTag.svelte	svelte
+<script lang="ts">
+let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{@const page = 1}
+	<p>{page}</p>
+{/key}
+
+=== 147 check/key-block-shadowed-expression/project/src/Error.svelte	svelte
+<script lang="ts">
+let { page }: { page: number } = $props();
+</script>
+
+{#key page.missing}
+	{const page: number = 'inner'}
+	<p>{page}</p>
+{/key}
+
+=== 146 check/key-block-shadowed-expression/project/src/Let.svelte	svelte
+<script lang="ts">
+let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{let page = $state('')}
+	<input bind:value={page} />
+{/key}
+
+=== 156 check/key-block-shadowed-expression/project/src/Snippet.svelte	svelte
+<script lang="ts">
+let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{#snippet page()}
+		<p>inner</p>
+	{/snippet}
+	{@render page()}
+{/key}
+
 === 88 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	svelte
 <script lang="ts">
 let { data }: { data: unknown } = $props();

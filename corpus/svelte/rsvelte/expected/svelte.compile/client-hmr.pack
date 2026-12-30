@@ -537,6 +537,287 @@ if (import.meta.hot) {
 }
 
 export default App;
+=== 991 check/key-block-shadowed-expression/project/src/Const.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Const[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Const.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p></p>`), Const[$.FILENAME], [[7, 1]]);
+
+function Const($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Const);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.key(node, () => $$props.page, ($$anchor) => {
+			const page = 'inner';
+			var p = root();
+
+			p.textContent = 'inner';
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'key',
+		Const,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Const = $.hmr(Const);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Const[$.HMR].update(module.default);
+	});
+}
+
+export default Const;
+=== 1069 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+ConstTag[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/ConstTag.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p></p>`), ConstTag[$.FILENAME], [[7, 1]]);
+
+function ConstTag($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ConstTag);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.key(node, () => $$props.page, ($$anchor) => {
+			const page = $.tag($.derived(() => 1), 'page');
+
+			$.get(page);
+
+			var p = root();
+
+			p.textContent = $.get(page);
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'key',
+		ConstTag,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	ConstTag = $.hmr(ConstTag);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		ConstTag[$.HMR].update(module.default);
+	});
+}
+
+export default ConstTag;
+=== 375 check/key-block-shadowed-expression/project/src/ConstTag.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 87
+		},
+		"end": {
+			"line": 6,
+			"column": 18,
+			"character": 104
+		}
+	}
+]
+
+=== 999 check/key-block-shadowed-expression/project/src/Error.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Error[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Error.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p></p>`), Error[$.FILENAME], [[7, 1]]);
+
+function Error($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Error);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.key(node, () => $$props.page.missing, ($$anchor) => {
+			const page = 'inner';
+			var p = root();
+
+			p.textContent = 'inner';
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'key',
+		Error,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Error = $.hmr(Error);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Error[$.HMR].update(module.default);
+	});
+}
+
+export default Error;
+=== 1158 check/key-block-shadowed-expression/project/src/Let.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Let[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Let.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<input/>`), Let[$.FILENAME], [[7, 1]]);
+
+function Let($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Let);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.key(node, () => $$props.page, ($$anchor) => {
+			let page = $.tag($.state(''), 'page');
+			var input = root();
+
+			$.remove_input_defaults(input);
+
+			$.bind_value(
+				input,
+				function get() {
+					return $.get(page);
+				},
+				function set($$value) {
+					$.set(page, $$value);
+				}
+			);
+
+			root.hydrate_assign_locations(input);
+			$.append($$anchor, input);
+		}),
+		'key',
+		Let,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Let = $.hmr(Let);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Let[$.HMR].update(module.default);
+	});
+}
+
+export default Let;
+=== 1174 check/key-block-shadowed-expression/project/src/Snippet.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Snippet[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Snippet.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p>inner</p>`), Snippet[$.FILENAME], [[7, 2]]);
+
+function Snippet($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Snippet);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.key(node, () => $$props.page, ($$anchor) => {
+			const page = $.wrap_snippet(Snippet, function ($$anchor) {
+				$.validate_snippet_args(...arguments);
+
+				var p = root();
+
+				root.hydrate_assign_locations(p);
+				$.append($$anchor, p);
+			});
+
+			$.add_svelte_meta(() => page($$anchor), 'render', Snippet, 9, 1, { snippetName: 'page' });
+		}),
+		'key',
+		Snippet,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Snippet = $.hmr(Snippet);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		Snippet[$.HMR].update(module.default);
+	});
+}
+
+export default Snippet;
 === 810 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

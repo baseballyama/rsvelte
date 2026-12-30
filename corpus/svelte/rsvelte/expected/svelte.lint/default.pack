@@ -109,6 +109,40 @@
 
 === 0 check/js-rune-module-without-allow-js-loose/project/src/lib/counter.svelte.js	lint.txt
 
+=== 332 check/key-block-shadowed-expression/project/src/Const.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 671 check/key-block-shadowed-expression/project/src/ConstTag.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:2 6:19 svelte/no-at-const-tags "Use `{const ...}` declaration tag instead of legacy `{@const ...}`."
+6:2 6:19 svelte/valid-compile "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated(const_tag_deprecated)"
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 332 check/key-block-shadowed-expression/project/src/Error.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 332 check/key-block-shadowed-expression/project/src/Let.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
+=== 495 check/key-block-shadowed-expression/project/src/Snippet.svelte	lint.txt
+1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
+2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+6:1 6:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+7:1 7:3 svelte/indent "Expected indentation of 4 spaces but found 2 whitespaces."
+8:1 8:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+9:1 9:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."
+
 === 170 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	lint.txt
 1:1 3:10 svelte/block-lang "The lang attribute of the <script> block should be omitted."
 2:1 2:2 svelte/indent "Expected indentation of 2 spaces but found 1 whitespace."

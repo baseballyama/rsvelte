@@ -23,6 +23,16 @@
 
 === 0 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	hover.txt
 
+=== 0 check/key-block-shadowed-expression/project/src/Const.svelte	hover.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/ConstTag.svelte	hover.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Error.svelte	hover.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Let.svelte	hover.txt
+
+=== 0 check/key-block-shadowed-expression/project/src/Snippet.svelte	hover.txt
+
 === 0 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	hover.txt
 
 === 0 check/kit-jsdoc-longtail-js/project/src/routes/+page.svelte	hover.txt

@@ -367,6 +367,188 @@ App.render = function () {
 };
 
 export default App;
+=== 724 check/key-block-shadowed-expression/project/src/Const.svelte	js
+Const[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Const.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Const($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { page } = $$props;
+
+			$$renderer.push(`<!---->`);
+
+			{
+				const page = 'inner';
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 7, 1);
+				$$renderer.push(`inner</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!---->`);
+		},
+		Const
+	);
+}
+
+Const.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Const;
+=== 732 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js
+ConstTag[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/ConstTag.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function ConstTag($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { page } = $$props;
+
+			$$renderer.push(`<!---->`);
+
+			{
+				const page = 1;
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 7, 1);
+				$$renderer.push(`1</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!---->`);
+		},
+		ConstTag
+	);
+}
+
+ConstTag.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ConstTag;
+=== 375 check/key-block-shadowed-expression/project/src/ConstTag.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 87
+		},
+		"end": {
+			"line": 6,
+			"column": 18,
+			"character": 104
+		}
+	}
+]
+
+=== 724 check/key-block-shadowed-expression/project/src/Error.svelte	js
+Error[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Error.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Error($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { page } = $$props;
+
+			$$renderer.push(`<!---->`);
+
+			{
+				const page = 'inner';
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 7, 1);
+				$$renderer.push(`inner</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!---->`);
+		},
+		Error
+	);
+}
+
+Error.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Error;
+=== 704 check/key-block-shadowed-expression/project/src/Let.svelte	js
+Let[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Let.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Let($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { page } = $$props;
+
+			$$renderer.push(`<!---->`);
+
+			{
+				let page = '';
+
+				$$renderer.push(`<input${$.attr('value', page)}/>`);
+				$.push_element($$renderer, 'input', 7, 1);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!---->`);
+		},
+		Let
+	);
+}
+
+Let.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Let;
+=== 862 check/key-block-shadowed-expression/project/src/Snippet.svelte	js
+Snippet[$.FILENAME] = 'check/key-block-shadowed-expression/project/src/Snippet.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Snippet($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { page } = $$props;
+
+			$$renderer.push(`<!---->`);
+
+			{
+				$.prevent_snippet_stringification(page);
+
+				function page($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 7, 2);
+					$$renderer.push(`inner</p>`);
+					$.pop_element();
+				}
+
+				page($$renderer);
+			}
+
+			$$renderer.push(`<!---->`);
+		},
+		Snippet
+	);
+}
+
+Snippet.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Snippet;
 === 627 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js
 _page[$.FILENAME] = 'check/kit-hooks-arrow-ts/project/src/routes/+page.svelte';
 

@@ -44,6 +44,25 @@
 0:18 $0</script>
 4:3 $0</p>
 
+=== 28 check/key-block-shadowed-expression/project/src/Const.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</p>
+
+=== 28 check/key-block-shadowed-expression/project/src/ConstTag.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</p>
+
+=== 28 check/key-block-shadowed-expression/project/src/Error.svelte	tag-close.txt
+0:18 $0</script>
+6:4 $0</p>
+
+=== 17 check/key-block-shadowed-expression/project/src/Let.svelte	tag-close.txt
+0:18 $0</script>
+
+=== 28 check/key-block-shadowed-expression/project/src/Snippet.svelte	tag-close.txt
+0:18 $0</script>
+6:5 $0</p>
+
 === 28 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	tag-close.txt
 0:18 $0</script>
 4:3 $0</p>
