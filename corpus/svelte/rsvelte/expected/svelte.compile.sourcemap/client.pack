@@ -32,6 +32,21 @@
 === 88 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	js.map
 {"version":3,"mappings":";;;;;;+CAAA,CAAC;KAIA,CAAC;yBAAD,CAAC;;;oBAAD,CAAC;AAFM,CAAC"}
 
+=== 129 check/key-block-shadowed-expression/project/src/Const.svelte	js.map
+{"version":3,"mappings":";;;;;;iDAAA,CAAC;;;;;EAKC,KAAK,CAAC,IAAI,GAAG,OAAO,CAAA;MACpB,CAAC;;EAAD,CAAC;qBAAD,CAAC;;;;AAJK,CAAC"}
+
+=== 125 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js.map
+{"version":3,"mappings":";;;;;;oDAAA,CAAC;;;;;QAKQ,IAAI,mBAAG,CAAC;MACf,CAAC;;EAAD,CAAC,qBAAE,IAAI;qBAAP,CAAC;;;;AAJK,CAAC"}
+
+=== 148 check/key-block-shadowed-expression/project/src/Error.svelte	js.map
+{"version":3,"mappings":";;;;;;iDAAA,CAAC;;;;;;mBAIK,aAAK,OAAO;EAChB,KAAK,CAAC,IAAY,GAAG,OAAO,CAAA;MAC5B,CAAC;;EAAD,CAAC;qBAAD,CAAC;;;;;AAJK,CAAC"}
+
+=== 172 check/key-block-shadowed-expression/project/src/Let.svelte	js.map
+{"version":3,"mappings":";;;;;;+CAAA,CAAC;;;;;EAKC,GAAG,CAAC,IAAI,GAAG,OAAM,CAAC,EAAE,EAAC;MACrB,KAAK;;0BAAL,KAAK;eAAL,KAAK,cAAa,IAAI,sBAAJ,IAAI;qBAAtB,KAAK;;;;AAJC,CAAC"}
+
+=== 105 check/key-block-shadowed-expression/project/src/Snippet.svelte	js.map
+{"version":3,"mappings":";;;;;;mDAAA,CAAC;;;;;QAKU,IAAI;OACZ,CAAC;;sBAAD,CAAC;;;EAEM,IAAI;;;;AANN,CAAC"}
+
 === 88 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js.map
 {"version":3,"mappings":";;;;;;iDAAA,CAAC;KAIA,CAAC;yBAAD,CAAC;;;oBAAD,CAAC;AAFM,CAAC"}
 

@@ -93,6 +93,22 @@ fn control_flow_is_represented_in_the_output_tree() {
 }
 
 #[test]
+fn a_key_expression_is_outside_the_scope_of_the_content() {
+    let (tree, _) = project("{#key page}{const page = 'inner'}<p>{page}</p>{/key}");
+    let Node::Block { body } = tree.node(template_nodes(&tree)[0]) else {
+        panic!("a key block is a block");
+    };
+    let &[expression, content] = tree.children(body) else {
+        panic!("the key block holds its expression and its content");
+    };
+    assert!(matches!(tree.node(expression), Node::Expression(_)));
+    assert!(
+        matches!(tree.node(content), Node::Block { .. }),
+        "the content's declarations have their own block"
+    );
+}
+
+#[test]
 fn element_and_attachment_semantics_are_lowered_before_printing() {
     let source = "<p {@attach attach} />";
     let (tree, output) = project(source);

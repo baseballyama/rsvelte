@@ -207,6 +207,108 @@ export default function App($$renderer, $$props) {
 
 	$$renderer.push(`<p>${$.escape(label)}</p>`);
 }
+=== 252 check/key-block-shadowed-expression/project/src/Const.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Const($$renderer, $$props) {
+	let { page } = $$props;
+
+	$$renderer.push(`<!---->`);
+
+	{
+		const page = 'inner';
+
+		$$renderer.push(`<p>inner</p>`);
+	}
+
+	$$renderer.push(`<!---->`);
+}
+=== 245 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function ConstTag($$renderer, $$props) {
+	let { page } = $$props;
+
+	$$renderer.push(`<!---->`);
+
+	{
+		const page = 1;
+
+		$$renderer.push(`<p>1</p>`);
+	}
+
+	$$renderer.push(`<!---->`);
+}
+=== 375 check/key-block-shadowed-expression/project/src/ConstTag.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 87
+		},
+		"end": {
+			"line": 6,
+			"column": 18,
+			"character": 104
+		}
+	}
+]
+
+=== 304 check/key-block-shadowed-expression/project/src/Error.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Error($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { page } = $$props;
+
+		$$renderer.push(`<!---->`);
+
+		{
+			const page = 'inner';
+
+			$$renderer.push(`<p>inner</p>`);
+		}
+
+		$$renderer.push(`<!---->`);
+	});
+}
+=== 263 check/key-block-shadowed-expression/project/src/Let.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Let($$renderer, $$props) {
+	let { page } = $$props;
+
+	$$renderer.push(`<!---->`);
+
+	{
+		let page = '';
+
+		$$renderer.push(`<input${$.attr('value', page)}/>`);
+	}
+
+	$$renderer.push(`<!---->`);
+}
+=== 285 check/key-block-shadowed-expression/project/src/Snippet.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Snippet($$renderer, $$props) {
+	let { page } = $$props;
+
+	$$renderer.push(`<!---->`);
+
+	{
+		function page($$renderer) {
+			$$renderer.push(`<p>inner</p>`);
+		}
+
+		page($$renderer);
+	}
+
+	$$renderer.push(`<!---->`);
+}
 === 172 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js
 import * as $ from 'svelte/internal/server';
 

@@ -103,6 +103,46 @@
 4:1 131 0 c182bc2179b1632c
 4:12 127 0 9a490e30b4dd8aa6
 
+=== 162 check/key-block-shadowed-expression/project/src/Const.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+6:2 131 0 1b4f2a628520f969
+6:12 127 0 2268d5663dc17899
+
+=== 162 check/key-block-shadowed-expression/project/src/ConstTag.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+6:2 131 0 1b4f2a628520f969
+6:12 127 0 2268d5663dc17899
+
+=== 162 check/key-block-shadowed-expression/project/src/Error.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+6:2 131 0 1b4f2a628520f969
+6:12 127 0 2268d5663dc17899
+
+=== 161 check/key-block-shadowed-expression/project/src/Let.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+6:2 131 0 894cb45c52bb9772
+6:8 286 0 975ce421698db839
+
+=== 162 check/key-block-shadowed-expression/project/src/Snippet.svelte	completion.txt
+0:1 132 0 5d736634c4cbd6eb
+0:8 259 0 b696ece9927ed8b1
+0:14 0 0 e3b0c44298fc1c14
+2:2 127 0 74e7c4816e86ba72
+6:3 131 0 be9ceafd11981e69
+6:12 127 0 2268d5663dc17899
+
 === 162 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	completion.txt
 0:1 132 0 5d736634c4cbd6eb
 0:8 259 0 b696ece9927ed8b1

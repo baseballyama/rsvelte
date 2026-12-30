@@ -35,6 +35,21 @@ a9bce336674e1c42f39fc470b9c669c9b79b1d64492f55fd627b2e458e4a57c1
 === 65 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	ast.sha256
 6cc61923641d79e847e6e789bb55ec24663c75f6e82ed2568e1c34d5f917cc2e
 
+=== 65 check/key-block-shadowed-expression/project/src/Const.svelte	ast.sha256
+2f26217575b2e4522b35d46a13f6bca063d73da09a1fd6ccccffd9033cd7e598
+
+=== 65 check/key-block-shadowed-expression/project/src/ConstTag.svelte	ast.sha256
+fe95258c75bb6128b28b003770c22854f270925a086820d24d757fa2bf8d2cfa
+
+=== 65 check/key-block-shadowed-expression/project/src/Error.svelte	ast.sha256
+95267730b6e3416b28fac9db9539a98640587e056e78c0476342aa478fc2987b
+
+=== 65 check/key-block-shadowed-expression/project/src/Let.svelte	ast.sha256
+5ace471b14ae1e8a4e0fbde35b33e498e2b5e1e2e8f3226809764190414f0743
+
+=== 65 check/key-block-shadowed-expression/project/src/Snippet.svelte	ast.sha256
+743fac86adebc7bcd74bd7fc38d4bd7191580f42a668b01f644ce756b2557efd
+
 === 65 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	ast.sha256
 38455079e757526a637952cce0b29b36fc361a280cd7f3a1698c48db1a880758
 

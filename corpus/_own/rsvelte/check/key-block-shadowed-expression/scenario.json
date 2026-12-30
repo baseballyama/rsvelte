@@ -1,0 +1,5 @@
+{
+	"description": "A `{#key}` block whose content declares the name its expression reads. Svelte reads the expression outside the block, so no declaration in the block shadows it.",
+	"workspace": ".",
+	"tsconfig": "tsconfig.json"
+}

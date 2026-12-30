@@ -159,6 +159,58 @@ import { alsoGone } from './lib/gone.svelte';
 
 export const parts = [Gone, alsoGone];
 
+=== 132 check/key-block-shadowed-expression/project/src/Const.svelte	svelte	runes	runes
+<script lang="ts">
+	let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{const page = 'inner'}
+	<p>{page}</p>
+{/key}
+
+=== 127 check/key-block-shadowed-expression/project/src/ConstTag.svelte	svelte	runes	runes
+<script lang="ts">
+	let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{@const page = 1}
+	<p>{page}</p>
+{/key}
+
+=== 148 check/key-block-shadowed-expression/project/src/Error.svelte	svelte	runes	runes
+<script lang="ts">
+	let { page }: { page: number } = $props();
+</script>
+
+{#key page.missing}
+	{const page: number = 'inner'}
+	<p>{page}</p>
+{/key}
+
+=== 147 check/key-block-shadowed-expression/project/src/Let.svelte	svelte	runes	runes
+<script lang="ts">
+	let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{let page = $state('')}
+	<input bind:value={page} />
+{/key}
+
+=== 157 check/key-block-shadowed-expression/project/src/Snippet.svelte	svelte	runes	runes
+<script lang="ts">
+	let { page }: { page: number } = $props();
+</script>
+
+{#key page}
+	{#snippet page()}
+		<p>inner</p>
+	{/snippet}
+	{@render page()}
+{/key}
+
 === 97 check/kit-hooks-arrow-ts/project/src/hooks.client.ts	ts	module	-
 export const handleError = ({ error, event }) => {
 	console.error(error, event.url.pathname);

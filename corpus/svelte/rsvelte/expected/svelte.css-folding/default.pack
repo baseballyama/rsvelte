@@ -23,6 +23,16 @@
 []
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	folding.json
 []
+=== 2 check/key-block-shadowed-expression/project/src/Const.svelte	folding.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/ConstTag.svelte	folding.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Error.svelte	folding.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Let.svelte	folding.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Snippet.svelte	folding.json
+[]
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	folding.json
 []
 === 2 check/kit-jsdoc-longtail-js/project/src/routes/+page.svelte	folding.json

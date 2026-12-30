@@ -274,6 +274,135 @@ export default function App($$anchor, $$props) {
 	$.template_effect(() => $.set_text(text, $$props.label));
 	$.append($$anchor, p);
 }
+=== 467 check/key-block-shadowed-expression/project/src/Const.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Const($$anchor, $$props) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.key(node, () => $$props.page, ($$anchor) => {
+		const page = 'inner';
+		var p = root();
+
+		p.textContent = 'inner';
+		$.append($$anchor, p);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 485 check/key-block-shadowed-expression/project/src/ConstTag.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function ConstTag($$anchor, $$props) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.key(node, () => $$props.page, ($$anchor) => {
+		const page = $.derived(() => 1);
+		var p = root();
+
+		p.textContent = $.get(page);
+		$.append($$anchor, p);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 375 check/key-block-shadowed-expression/project/src/ConstTag.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 87
+		},
+		"end": {
+			"line": 6,
+			"column": 18,
+			"character": 104
+		}
+	}
+]
+
+=== 510 check/key-block-shadowed-expression/project/src/Error.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Error($$anchor, $$props) {
+	$.push($$props, true);
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.key(node, () => $$props.page.missing, ($$anchor) => {
+		const page = 'inner';
+		var p = root();
+
+		p.textContent = 'inner';
+		$.append($$anchor, p);
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 560 check/key-block-shadowed-expression/project/src/Let.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<input/>`);
+
+export default function Let($$anchor, $$props) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.key(node, () => $$props.page, ($$anchor) => {
+		let page = $.state('');
+		var input = root();
+
+		$.remove_input_defaults(input);
+		$.bind_value(input, () => $.get(page), ($$value) => $.set(page, $$value));
+		$.append($$anchor, input);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 480 check/key-block-shadowed-expression/project/src/Snippet.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p>inner</p>`);
+
+export default function Snippet($$anchor, $$props) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.key(node, () => $$props.page, ($$anchor) => {
+		const page = ($$anchor) => {
+			var p = root();
+
+			$.append($$anchor, p);
+		};
+
+		page($$anchor);
+	});
+
+	$.append($$anchor, fragment);
+}
 === 355 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	js
 import 'svelte/internal/init-operations';
 import 'svelte/internal/disclose-version';

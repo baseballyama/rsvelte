@@ -65,6 +65,34 @@
 4:1 4:2 4:1-4:2 4:12-4:13
 4:12 4:13 4:1-4:2 4:12-4:13
 
+=== 102 check/key-block-shadowed-expression/project/src/Const.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+6:2 6:3 6:2-6:3 6:12-6:13
+6:12 6:13 6:2-6:3 6:12-6:13
+
+=== 102 check/key-block-shadowed-expression/project/src/ConstTag.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+6:2 6:3 6:2-6:3 6:12-6:13
+6:12 6:13 6:2-6:3 6:12-6:13
+
+=== 102 check/key-block-shadowed-expression/project/src/Error.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+6:2 6:3 6:2-6:3 6:12-6:13
+6:12 6:13 6:2-6:3 6:12-6:13
+
+=== 48 check/key-block-shadowed-expression/project/src/Let.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+
+=== 102 check/key-block-shadowed-expression/project/src/Snippet.svelte	linked-editing.txt
+0:1 0:7 0:1-0:7 2:2-2:8
+2:2 2:8 0:1-0:7 2:2-2:8
+6:3 6:4 6:3-6:4 6:12-6:13
+6:12 6:13 6:3-6:4 6:12-6:13
+
 === 102 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	linked-editing.txt
 0:1 0:7 0:1-0:7 2:2-2:8
 2:2 2:8 0:1-0:7 2:2-2:8

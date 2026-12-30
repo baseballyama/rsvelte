@@ -17,7 +17,9 @@ impl Builder<'_> {
                 let start = self.scratch.len();
                 let value = source_expression(node_span(self.expression(expression)), None);
                 self.scratch.push(self.tree.push(Node::Expression(value)));
-                self.append_children(body)?;
+                // Its own block, so that no name the content declares shadows the expression.
+                let body = self.children(body)?;
+                self.scratch.push(self.tree.push(Node::Block { body }));
                 let body = self.finish_list(start);
                 Node::Block { body }
             }

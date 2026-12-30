@@ -23,6 +23,16 @@
 []
 === 2 check/js-rune-module-without-allow-js-loose/project/src/App.svelte	symbols.json
 []
+=== 2 check/key-block-shadowed-expression/project/src/Const.svelte	symbols.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/ConstTag.svelte	symbols.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Error.svelte	symbols.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Let.svelte	symbols.json
+[]
+=== 2 check/key-block-shadowed-expression/project/src/Snippet.svelte	symbols.json
+[]
 === 2 check/kit-hooks-arrow-ts/project/src/routes/+page.svelte	symbols.json
 []
 === 2 check/kit-jsdoc-longtail-js/project/src/routes/+page.svelte	symbols.json
