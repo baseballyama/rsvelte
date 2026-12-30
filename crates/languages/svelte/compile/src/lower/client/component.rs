@@ -9,16 +9,17 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use rsvelte_svelte_semantic::evaluate::Evaluator;
 use rsvelte_svelte_semantic::resolve::BindingKind;
 
+use super::template::Template;
 use super::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, R};
 use crate::input::Target;
+use crate::lower::Builder;
 use crate::lower::builder::Runtime;
 use crate::lower::component::{
-    Callee, DefaultSlot, Entry, Prop, bind_this, callee, child_snippets, keyed_at, props,
-    props_expression, push_accessors, push_binding, push_children,
+    Callee, DefaultSlot, Entry, Prop, bind_this, callee, child_snippets, component_blockers,
+    keyed_at, props, props_expression, push_accessors, push_binding, push_children,
 };
-use crate::lower::derived::callback;
 use crate::lower::script::{Bound, Exempt, Held};
-use crate::render_plan::slot_name;
+use crate::render_plan::{Namespace, slot_name};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `build_component`; a `standalone` component is its fragment's only node, so it
@@ -66,7 +67,85 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             &mut parts,
             &mut accessors,
         );
-        let (mut statements, snippets) =
+        // A slot filler's own directives stand before it.
+        let children_lets = if fills_slot {
+            Vec::new()
+        } else {
+            std::mem::take(&mut lets)
+        };
+        let mut statements = self.push_slots(identifier, element, children_lets, &mut parts)?;
+        let snippets = statements.len();
+        let props = props_expression(b, parts, Target::Client);
+        (memo.blockers).extend(&component_blockers(
+            tree,
+            &self.waits,
+            element,
+            invocation.callee,
+        ));
+        let stylesheet_wrapper = (!custom_properties.is_empty())
+            .then(|| self.stylesheet_wrapper(identifier, memo.suspends()));
+        // Upstream mounts a component with CSS custom properties in an element that holds them.
+        let anchor = (stylesheet_wrapper.as_ref())
+            .map_or_else(|| node.id(b), |wrapper| wrapper.last_child(b, node));
+        // Upstream checks a dynamic component's bindings each time it changes.
+        let ownership = if intermediate.is_some() {
+            ownership
+        } else {
+            statements.extend(ownership);
+            b.vec([])
+        };
+        let call = self.instantiate(
+            element,
+            invocation,
+            anchor,
+            props,
+            ownership,
+            (exempt, bound),
+        );
+        match stylesheet_wrapper {
+            None => {
+                if !standalone {
+                    frag.tpl.push_comment();
+                }
+                let start = tree.node(identifier).span.start_offset;
+                let tag = Some(("componentTag", element.name.text(self.source_text)));
+                statements.push(self.svelte_meta(call, start, "component", tag));
+            }
+            Some(wrapper) => {
+                self.mount_wrapped(
+                    wrapper,
+                    node,
+                    custom_properties,
+                    call,
+                    frag,
+                    &mut statements,
+                );
+            }
+        }
+        let statements = self.memoized(memo, node, "$$anchor", statements, snippets, standalone);
+        lists.initializer.append(&mut accessors);
+        // Upstream declares a slot filler's own directives before it, where its attributes see
+        // them.
+        if fills_slot {
+            lists.initializer.append(&mut lets);
+        }
+        lists
+            .initializer
+            .push(super::single_or_block(b, statements));
+        Ok(())
+    }
+
+    /// Passes the component's children to it; returns the declarations of its snippets. The
+    /// default slot's content sees the names of `lets`.
+    fn push_slots(
+        &mut self,
+        identifier: CompilerNodeIdentifier,
+        element: &'o Element,
+        mut lets: Vec<Statement<'o>>,
+        parts: &mut Vec<Entry<'o>>,
+    ) -> R<Vec<Statement<'o>>> {
+        let (b, tree) = (self.b, self.compiler_syntax_tree);
+        let (statements, snippets) =
             child_snippets(tree, self.javascript, element.children, |snippet| {
                 self.snippet_declaration(snippet).map(std::iter::once)
             })?;
@@ -87,54 +166,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let callbacks = plan
             .slots(identifier, element.children)
             .map(|(name, region)| {
-                let mut body = self.region_without(region, is_snippet)?;
-                if name == "default" && !fills_slot && !body.is_empty() {
+                let mut body = self.region_without(region, |_, kind| is_snippet(kind))?;
+                if name == "default" && !body.is_empty() {
                     body.splice(0..0, std::mem::take(&mut lets));
                 }
                 Ok((name, b.parameters(["$$anchor", "$$slotProps"]), body))
             });
-        push_children(b, &mut parts, &snippets, callbacks, default, children)?;
-        let props = props_expression(b, parts, Target::Client);
-        statements.extend(self.memo_deriveds(memo));
-        // Upstream mounts a component with CSS custom properties in an element that holds them.
-        let anchor = if custom_properties.is_empty() {
-            node.id(b)
-        } else {
-            b.member(node.id(b), "lastChild")
-        };
-        // Upstream checks a dynamic component's bindings each time it changes.
-        let ownership = if intermediate.is_some() {
-            ownership
-        } else {
-            statements.extend(ownership);
-            b.vec([])
-        };
-        let call = self.instantiate(
-            element,
-            invocation,
-            anchor,
-            props,
-            ownership,
-            (exempt, bound),
-        );
-        match self.mount(identifier, node, custom_properties, standalone, frag) {
-            None => {
-                let start = tree.node(identifier).span.start_offset;
-                let tag = Some(("componentTag", element.name.text(self.source_text)));
-                statements.push(self.svelte_meta(call, start, "component", tag));
-            }
-            Some((set, reset)) => statements.extend([set, b.statement(call), reset]),
-        }
-        lists.initializer.append(&mut accessors);
-        // Upstream declares a slot filler's own directives before it, where its attributes see
-        // them.
-        if fills_slot {
-            lists.initializer.append(&mut lets);
-        }
-        lists
-            .initializer
-            .push(super::single_or_block(b, statements));
-        Ok(())
+        push_children(b, parts, &snippets, callbacks, default, children)?;
+        Ok(statements)
     }
 
     /// What renders the component, and the name a component that may change is bound to.
@@ -180,38 +219,64 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         (exempt, bound)
     }
 
-    /// Mounts the component at `node`, or in an element around it that holds its CSS custom
-    /// properties, then the statements that set and reset them around the call.
-    fn mount(
+    /// The element that holds the component's CSS custom properties. One that waits has a
+    /// template of its own, which is mounted once it is ready.
+    fn stylesheet_wrapper(
         &self,
         identifier: CompilerNodeIdentifier,
+        suspends: bool,
+    ) -> StylesheetWrapper {
+        let svg = self.plan.namespace(identifier) == Namespace::Svg;
+        StylesheetWrapper {
+            name: suspends.then(|| self.names.generate("css_wrapper")),
+            namespace: self.plan.namespace(identifier),
+            tag: if svg { "g" } else { "svelte-css-wrapper" },
+            start: self.compiler_syntax_tree.node(identifier).span.start_offset,
+        }
+    }
+
+    /// Sets the CSS custom properties on `wrapper` around `call`, which mounts the component in
+    /// it.
+    fn mount_wrapped(
+        &mut self,
+        wrapper: StylesheetWrapper,
         node: &NodeVar,
         custom_properties: Vec<ObjectPropertyKind<'o>>,
-        standalone: bool,
+        call: Expression<'o>,
         frag: &mut Frag<'o>,
-    ) -> Option<(Statement<'o>, Statement<'o>)> {
+        statements: &mut Vec<Statement<'o>>,
+    ) {
         let b = self.b;
-        if custom_properties.is_empty() {
-            if !standalone {
-                frag.tpl.push_comment();
-            }
-            None
+        let mut own = Template::default();
+        let tpl = if wrapper.name.is_some() {
+            &mut own
         } else {
-            let svg = self.plan.namespace(identifier) == crate::render_plan::Namespace::Svg;
-            let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
-            frag.tpl
-                .push_element(if svg { "g" } else { "svelte-css-wrapper" }, start, false);
-            if !svg {
-                frag.tpl
-                    .set_prop("style", Some("display: contents".to_owned()));
-            }
+            &mut frag.tpl
+        };
+        tpl.push_element(wrapper.tag, wrapper.start, false);
+        if wrapper.namespace != Namespace::Svg {
+            tpl.set_prop("style", Some("display: contents".to_owned()));
+        }
+        tpl.push_comment();
+        tpl.pop_element();
+        let mounted = wrapper.name.map(|name| {
             frag.tpl.push_comment();
-            frag.tpl.pop_element();
-            let properties = b.thunk(b.object(custom_properties));
-            Some((
-                b.statement(b.runtime("css_props", [node.id(b), properties])),
-                b.statement(b.runtime("reset", [node.id(b)])),
-            ))
+            let template = self.transform_template(&own, wrapper.namespace, "root", 0);
+            let element = NodeVar::bare(name);
+            let locations = self.hydrate_locations(&own, &template, &element);
+            statements.push(element.declare(b, b.call(template, [])));
+            (element, locations)
+        });
+        let element = mounted.as_ref().map_or(node, |(element, _)| element);
+        let properties = b.thunk(b.object(custom_properties));
+        statements.extend([
+            b.statement(b.runtime("css_props", [element.id(b), properties])),
+            b.statement(call),
+            b.statement(b.runtime("reset", [element.id(b)])),
+        ]);
+        if let Some((element, locations)) = mounted {
+            statements.extend(locations);
+            statements.push(self.append(&element));
         }
     }
 
@@ -377,17 +442,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         parts.push(Entry::Property(b.init("$$events", b.object(properties))));
     }
 
-    /// Upstream `Memoizer.deriveds`: `let $0 = $.derived(() => value)` for each memoized value.
-    pub(super) fn memo_deriveds(&self, memo: Memo<'o>) -> impl Iterator<Item = Statement<'o>> {
-        let b = self.b;
-        memo.entries.into_iter().map(move |m| {
-            let source =
-                (m.source).map(|s| self.javascript.get_expression(s).get_inner_expression());
-            let thunk = callback(b, self.res, source, m.value);
-            b.let_(&m.name, Some(b.runtime("derived", [thunk])))
-        })
-    }
-
     /// A prop as a property or a spread; memoized values become deriveds in `memo`.
     fn push_prop(
         &self,
@@ -444,11 +498,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             Prop::Spread(e) => {
                 let built = self.expression(e);
                 let value = self.memoize(memo, e, built, false);
-                parts.push(Entry::Spread(if self.an.meta(e).has_state {
-                    b.thunk(value)
-                } else {
-                    value
-                }));
+                let suspension = self.suspension(e);
+                parts.push(Entry::Spread(
+                    if self.an.meta(e).has_state || suspension.awaits {
+                        b.thunk(value)
+                    } else {
+                        value
+                    },
+                ));
             }
             Prop::Bind(a, target) => {
                 let value = self.expression(target);
@@ -500,6 +557,23 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             ),
             _ => false,
         }
+    }
+}
+
+/// The element around a component with CSS custom properties.
+struct StylesheetWrapper {
+    /// Its variable, unless it is the node the component is mounted at.
+    name: Option<String>,
+    namespace: Namespace,
+    tag: &'static str,
+    start: u32,
+}
+
+impl StylesheetWrapper {
+    /// The node in the wrapper, which stands at `node`, that the component mounts at.
+    fn last_child<'o>(&self, b: &Builder<'o>, node: &NodeVar) -> Expression<'o> {
+        let wrapper = (self.name.as_deref()).map_or_else(|| node.id(b), |name| b.id(name));
+        b.member(wrapper, "lastChild")
     }
 }
 

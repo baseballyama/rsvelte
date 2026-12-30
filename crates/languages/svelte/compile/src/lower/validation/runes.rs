@@ -2,8 +2,8 @@
 
 use oxc_ast::AstKind;
 use oxc_ast::ast::{
-    AssignmentTarget, BindingPattern, Expression, ForStatementLeft, FormalParameters,
-    MemberExpression, MethodDefinitionKind, VariableDeclaration,
+    AssignmentTarget, BindingPattern, Expression, FormalParameters, MemberExpression,
+    MethodDefinitionKind, VariableDeclaration,
 };
 use oxc_ast_visit::Visit;
 use oxc_span::GetSpan;
@@ -17,8 +17,8 @@ use rsvelte_typescript_tree::{ExpressionIdentifier, Tree, document_span, node_sp
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use crate::input::{CompileInput, Target};
+use crate::lower::async_arrow::pattern_awaits;
 use crate::lower::attributes::event_attribute;
-use crate::lower::script::awaits_in_pattern;
 use crate::lower::validation::Unit;
 
 mod assignments;
@@ -125,6 +125,19 @@ pub(in crate::lower) enum Awaits {
     Here,
     /// The analysis's warnings, where `experimental.async` decides it.
     Analysis,
+    /// Nothing: `experimental.async` is on.
+    Nowhere,
+}
+
+impl Awaits {
+    /// `self`, unless `input` is compiled with `experimental.async`.
+    const fn under(self, input: &CompileInput<'_>) -> Self {
+        if input.experimental_async {
+            Self::Nowhere
+        } else {
+            self
+        }
+    }
 }
 
 /// Upstream's rune and assignment checks over the scripts and the template expressions, in
@@ -346,7 +359,7 @@ fn walk_scripts<'a>(
         target,
         dev,
         custom_element,
-        awaits,
+        awaits: awaits.under(input),
         props_met: [false; 2],
         root: place(false, false),
         frames: Vec::new(),
@@ -405,6 +418,7 @@ impl<'a> RuneWalk<'a> {
     /// Raises `experimental_async` at an `await` or a `for await` that suspends rendering.
     fn check_await(&self, kind: AstKind<'a>, place: Place) -> Result<(), Diagnostic> {
         let suspends = match kind {
+            _ if self.awaits == Awaits::Nowhere => false,
             AstKind::AwaitExpression(_) => true,
             AstKind::ForOfStatement(f) => f.r#await,
             _ => false,
@@ -487,7 +501,7 @@ impl<'a> RuneWalk<'a> {
                 // Each path of the pattern is read in a synchronous derived.
                 if rune.is_some_and(is_derived_rune)
                     && !declarator.id.is_binding_identifier()
-                    && awaits_in_pattern(&declarator.id)
+                    && pattern_awaits(&declarator.id)
                 {
                     return crate::lower::invalid(
                         "derived_invalid_await",
@@ -531,6 +545,8 @@ impl<'a> RuneWalk<'a> {
             }
             // Upstream prints any non-plain head as invalid JavaScript, on the server too.
             AstKind::ForInStatement(f) => self.check_head(node_span(f), &f.left)?,
+            // The instance script assigns each value of a `for await` in the loop's body.
+            AstKind::ForOfStatement(f) if f.r#await && self.in_instance_code() => {}
             AstKind::ForOfStatement(f) => self.check_head(node_span(f), &f.left)?,
             _ => {}
         }
@@ -575,11 +591,5 @@ impl<'a> RuneWalk<'a> {
             return state_field_invalid_assignment(document_span(at));
         }
         Ok(())
-    }
-
-    fn check_head(&self, span: Span, left: &ForStatementLeft<'_>) -> Result<(), Diagnostic> {
-        left.as_assignment_target().map_or(Ok(()), |target| {
-            self.check_pattern_assignment(span, target, Target::Client)
-        })
     }
 }

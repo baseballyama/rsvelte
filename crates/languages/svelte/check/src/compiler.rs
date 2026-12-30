@@ -65,6 +65,7 @@ impl Artifact for Compiled {
                 runes: config.runes,
                 custom_element: false,
                 server: false,
+                experimental_async,
             },
         );
         let languages = checked_scripts(source).languages;

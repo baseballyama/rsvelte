@@ -48,6 +48,7 @@ fn compile_and_warn(source: &str) -> (Option<Diagnostic>, Option<Diagnostic>) {
     let compiled = compile_to_javascript(&input, &resolution, &analysis, Target::Client).err();
     let options = Options {
         server: false,
+        experimental_async: false,
         runes: Some(true),
         custom_element: false,
     };

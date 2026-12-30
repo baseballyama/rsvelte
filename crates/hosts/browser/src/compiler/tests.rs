@@ -13,6 +13,7 @@ fn a_component_compiles_to_the_strings_of_its_outcome() {
         None,
         None,
         None,
+        None,
     )
     .unwrap();
     assert_eq!(strings.len(), 6);
@@ -22,7 +23,8 @@ fn a_component_compiles_to_the_strings_of_its_outcome() {
 
 #[test]
 fn a_module_compiles_without_a_stylesheet() {
-    let strings = compile_module("export const a = $state(1);", None, None, None, None).unwrap();
+    let strings =
+        compile_module("export const a = $state(1);", None, None, None, None, None).unwrap();
     assert_eq!(strings.len(), 4);
     assert!(strings[0].contains("export const a = 1;"), "{}", strings[0]);
 }

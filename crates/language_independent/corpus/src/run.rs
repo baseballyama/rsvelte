@@ -287,8 +287,8 @@ impl Conformance {
         }
         if moved > 0 {
             eprintln!(
-                "{moved} task(s) moved from the ledger (corpus/_registry/parity/); to record: \
-                 {UPDATE}=1 cargo test -p rsvelte_command_line --test corpus"
+                "{moved} task(s) moved from the ledger (corpus/_registry/parity/); to record, \
+                 run this test with {UPDATE}=1"
             );
         }
         Ok(moved == 0)

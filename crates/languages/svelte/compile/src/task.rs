@@ -78,7 +78,7 @@ pub fn register_with_configuration(registry: &mut Registry, configuration: crate
     let configuration = std::sync::Arc::new(configuration);
     registry.provide::<crate::computation::CompileConfiguration>(
         "svelte",
-        rsvelte_svelte_syntax::matches,
+        |document| rsvelte_svelte_syntax::matches(document) || crate::module::matches(document),
         move |_| std::sync::Arc::clone(&configuration),
     );
 }

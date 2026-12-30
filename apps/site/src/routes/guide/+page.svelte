@@ -302,8 +302,8 @@ export default defineConfig({
 	></pre>
 
 <p>
-	The compiler throws on an option it does not support, such as <code>customElement: true</code>,
-	<code>cssHash</code> or <code>experimental</code>.
+	The compiler takes <code>experimental.async</code>. It throws on an option it does not support,
+	such as <code>customElement: true</code> or <code>cssHash</code>.
 </p>
 
 <p>

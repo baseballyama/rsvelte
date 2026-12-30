@@ -7593,6 +7593,74 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/ambient-names/Chart.svelte	completion.txt
 
+=== 0 pattern/async/actions-and-directives-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/await-in-a-binding-is-refused.svelte	completion.txt
+
+=== 0 pattern/async/await-in-a-directive-is-refused.svelte	completion.txt
+
+=== 0 pattern/async/awaits-that-keep-their-context.svelte	completion.txt
+
+=== 0 pattern/async/boundary-with-waiting-content.svelte	completion.txt
+
+=== 0 pattern/async/chained-conditions.svelte	completion.txt
+
+=== 0 pattern/async/component-props-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/component-reads-a-waiting-const.svelte	completion.txt
+
+=== 0 pattern/async/component-reads-a-waiting-declaration.svelte	completion.txt
+
+=== 0 pattern/async/constant-read-by-a-boundary-snippet.svelte	completion.txt
+
+=== 0 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	completion.txt
+
+=== 0 pattern/async/constants-that-wait-for-the-script.svelte	completion.txt
+
+=== 0 pattern/async/debug-reads-waiting-names.svelte	completion.txt
+
+=== 0 pattern/async/declarations-in-an-element-that-waits.svelte	completion.txt
+
+=== 0 pattern/async/dynamic-element-that-awaits-its-tag.svelte	completion.txt
+
+=== 0 pattern/async/dynamic-elements-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	completion.txt
+
+=== 0 pattern/async/head-and-title-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/inspect-tag-that-awaits.svelte	completion.txt
+
+=== 0 pattern/async/inspect-tags-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/keys-and-promises-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/lists-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/loops-that-assign-each-value.svelte	completion.txt
+
+=== 0 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	completion.txt
+
+=== 0 pattern/async/render-tag-that-awaits-its-snippet.svelte	completion.txt
+
+=== 0 pattern/async/slots-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/snippets-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/statements-of-a-waiting-script.svelte	completion.txt
+
+=== 0 pattern/async/stores-that-wait.svelte	completion.txt
+
+=== 0 pattern/async/text-and-markup.svelte	completion.txt
+
+=== 0 pattern/async/title-reads-a-waiting-name.svelte	completion.txt
+
+=== 0 pattern/async/values-of-form-elements.svelte	completion.txt
+
+=== 0 pattern/async/values-of-one-element.svelte	completion.txt
+
+=== 0 pattern/async/waterfall-comments.svelte	completion.txt
+
 === 0 pattern/bind-dashed-name.svelte	completion.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	completion.txt

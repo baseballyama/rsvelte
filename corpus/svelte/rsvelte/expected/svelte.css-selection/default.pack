@@ -7593,6 +7593,74 @@ https://svelte.dev/e/js_parse_error
 
 === 0 pattern/ambient-names/Chart.svelte	selection.txt
 
+=== 0 pattern/async/actions-and-directives-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/await-in-a-binding-is-refused.svelte	selection.txt
+
+=== 0 pattern/async/await-in-a-directive-is-refused.svelte	selection.txt
+
+=== 0 pattern/async/awaits-that-keep-their-context.svelte	selection.txt
+
+=== 0 pattern/async/boundary-with-waiting-content.svelte	selection.txt
+
+=== 0 pattern/async/chained-conditions.svelte	selection.txt
+
+=== 0 pattern/async/component-props-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/component-reads-a-waiting-const.svelte	selection.txt
+
+=== 0 pattern/async/component-reads-a-waiting-declaration.svelte	selection.txt
+
+=== 0 pattern/async/constant-read-by-a-boundary-snippet.svelte	selection.txt
+
+=== 0 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	selection.txt
+
+=== 0 pattern/async/constants-that-wait-for-the-script.svelte	selection.txt
+
+=== 0 pattern/async/debug-reads-waiting-names.svelte	selection.txt
+
+=== 0 pattern/async/declarations-in-an-element-that-waits.svelte	selection.txt
+
+=== 0 pattern/async/dynamic-element-that-awaits-its-tag.svelte	selection.txt
+
+=== 0 pattern/async/dynamic-elements-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	selection.txt
+
+=== 0 pattern/async/head-and-title-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/inspect-tag-that-awaits.svelte	selection.txt
+
+=== 0 pattern/async/inspect-tags-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/keys-and-promises-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/lists-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/loops-that-assign-each-value.svelte	selection.txt
+
+=== 0 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	selection.txt
+
+=== 0 pattern/async/render-tag-that-awaits-its-snippet.svelte	selection.txt
+
+=== 0 pattern/async/slots-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/snippets-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/statements-of-a-waiting-script.svelte	selection.txt
+
+=== 0 pattern/async/stores-that-wait.svelte	selection.txt
+
+=== 0 pattern/async/text-and-markup.svelte	selection.txt
+
+=== 0 pattern/async/title-reads-a-waiting-name.svelte	selection.txt
+
+=== 0 pattern/async/values-of-form-elements.svelte	selection.txt
+
+=== 0 pattern/async/values-of-one-element.svelte	selection.txt
+
+=== 0 pattern/async/waterfall-comments.svelte	selection.txt
+
 === 0 pattern/bind-dashed-name.svelte	selection.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	selection.txt

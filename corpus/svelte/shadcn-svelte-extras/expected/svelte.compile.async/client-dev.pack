@@ -1,0 +1,3850 @@
+# rsvelte pack 1
+=== 3070 src/lib/components/button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Button_1[$.FILENAME] = 'src/lib/components/button.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Button } from '$lib/components/ui/button';
+import { Spinner } from '$lib/components/ui/spinner';
+import { cn } from '$lib/utils.js';
+
+export const sizeMap = {
+	default: { icon: 'icon', normal: 'default' },
+	xs: { icon: 'icon-xs', normal: 'xs' },
+	sm: { icon: 'icon-sm', normal: 'sm' },
+	lg: { icon: 'icon-lg', normal: 'lg' }
+};
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'ref',
+	'loading',
+	'onClickPromise',
+	'onclick',
+	'disabled',
+	'class',
+	'children'
+]);
+
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function Button_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Button_1);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	let ref = $.prop($$props, 'ref', 15, null),
+		loadingProp = $.prop($$props, 'loading', 3, false),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	let pending = $.tag($.state(false), 'pending');
+	const loading = $.tag($.derived(() => loadingProp() || $.get(pending)), 'loading');
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(() => cn($.get(loading) && '[&_svg:not([data-loading-icon])]:hidden', $$props.class));
+		let $1 = $.derived(() => $.get(loading) || $$props.disabled);
+
+		$$ownership_validator.binding('ref', Button, ref);
+
+		$.add_svelte_meta(
+			() => Button($$anchor, $.spread_props(
+				{
+					get class() {
+						return $.get($0);
+					},
+
+					get disabled() {
+						return $.get($1);
+					},
+
+					onclick: async (e) => {
+						$$props.onclick?.(e);
+
+						if ($$props.onClickPromise) {
+							$.set(pending, true);
+
+							try {
+								(await $.track_reactivity_loss($$props.onClickPromise(e)))();
+							} finally {
+								$.set(pending, false);
+							}
+						}
+					}
+				},
+				() => restProps,
+				{
+					get ref() {
+						return ref();
+					},
+
+					set ref($$value) {
+						ref($$value);
+					},
+
+					children: $.wrap_snippet(Button_1, ($$anchor, $$slotProps) => {
+						var fragment_1 = root();
+						var node = $.first_child(fragment_1);
+
+						{
+							var consequent = ($$anchor) => {
+								$.add_svelte_meta(() => Spinner($$anchor, { 'data-icon': 'inline-start', 'data-loading-icon': true }), 'component', Button_1, 80, 2, { componentTag: 'Spinner' });
+							};
+
+							$.add_svelte_meta(
+								() => $.if(node, ($$render) => {
+									if ($.get(loading)) $$render(consequent);
+								}),
+								'if',
+								Button_1,
+								79,
+								1
+							);
+						}
+
+						var node_1 = $.sibling(node, 2);
+
+						$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children ?? $.noop), 'render', Button_1, 82, 1, { snippetName: 'children' });
+						$.append($$anchor, fragment_1);
+					}),
+					$$slots: { default: true }
+				}
+			)),
+			'component',
+			Button_1,
+			61,
+			0,
+			{ componentTag: 'Button' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 7142 src/lib/components/demo.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Demo_1[$.FILENAME] = 'src/lib/components/demo.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as Demo from '$lib/components/ui/demo';
+import { cn } from '$lib/utils';
+import { Spinner } from './ui/spinner';
+
+var root = $.from_html(`<!> <!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.add_locations($.from_html(`<div data-toc-ignore=""><!></div>`), Demo_1[$.FILENAME], [[30, 2]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function Demo_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Demo_1);
+
+	const ComponentPromise = $.tag($.derived(() => import(`$lib/demos/${$$props.demo}.svelte`).then(({ default: Component }) => Component)), 'ComponentPromise');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Demo.Root, ($$anchor, Demo_Root) => {
+			Demo_Root($$anchor, {
+				class: 'mt-6',
+				children: $.wrap_snippet(Demo_1, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_3();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => $.component(node_1, () => Demo.ActionsGroup, ($$anchor, Demo_ActionsGroup) => {
+							Demo_ActionsGroup($$anchor, {
+								class: 'justify-between',
+								children: $.wrap_snippet(Demo_1, ($$anchor, $$slotProps) => {
+									var fragment_2 = root_1();
+									var node_2 = $.first_child(fragment_2);
+
+									$.add_svelte_meta(
+										() => $.component(node_2, () => Demo.Tabs, ($$anchor, Demo_Tabs) => {
+											Demo_Tabs($$anchor, {});
+										}),
+										'component',
+										Demo_1,
+										20,
+										2,
+										{ componentTag: 'Demo.Tabs' }
+									);
+
+									var node_3 = $.sibling(node_2, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_3, () => Demo.ActionsGroup, ($$anchor, Demo_ActionsGroup_1) => {
+											Demo_ActionsGroup_1($$anchor, {
+												children: $.wrap_snippet(Demo_1, ($$anchor, $$slotProps) => {
+													var fragment_3 = $.comment();
+													var node_4 = $.first_child(fragment_3);
+
+													$.add_svelte_meta(
+														() => $.component(node_4, () => Demo.ControlGroup, ($$anchor, Demo_ControlGroup) => {
+															Demo_ControlGroup($$anchor, {
+																children: $.wrap_snippet(Demo_1, ($$anchor, $$slotProps) => {
+																	var fragment_4 = root();
+																	var node_5 = $.first_child(fragment_4);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_5, () => Demo.Fullscreen, ($$anchor, Demo_Fullscreen) => {
+																			Demo_Fullscreen($$anchor, {});
+																		}),
+																		'component',
+																		Demo_1,
+																		23,
+																		4,
+																		{ componentTag: 'Demo.Fullscreen' }
+																	);
+
+																	var node_6 = $.sibling(node_5, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_6, () => Demo.ControlGroupSeparator, ($$anchor, Demo_ControlGroupSeparator) => {
+																			Demo_ControlGroupSeparator($$anchor, {});
+																		}),
+																		'component',
+																		Demo_1,
+																		24,
+																		4,
+																		{ componentTag: 'Demo.ControlGroupSeparator' }
+																	);
+
+																	var node_7 = $.sibling(node_6, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_7, () => Demo.ControlRefresh, ($$anchor, Demo_ControlRefresh) => {
+																			Demo_ControlRefresh($$anchor, {});
+																		}),
+																		'component',
+																		Demo_1,
+																		25,
+																		4,
+																		{ componentTag: 'Demo.ControlRefresh' }
+																	);
+
+																	$.append($$anchor, fragment_4);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Demo_1,
+														22,
+														3,
+														{ componentTag: 'Demo.ControlGroup' }
+													);
+
+													$.append($$anchor, fragment_3);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Demo_1,
+										21,
+										2,
+										{ componentTag: 'Demo.ActionsGroup' }
+									);
+
+									$.append($$anchor, fragment_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Demo_1,
+						19,
+						1,
+						{ componentTag: 'Demo.ActionsGroup' }
+					);
+
+					var node_8 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_8, () => Demo.Preview, ($$anchor, Demo_Preview) => {
+							Demo_Preview($$anchor, {
+								type: 'component',
+								get demo() {
+									return $$props.demo;
+								},
+
+								children: $.wrap_snippet(Demo_1, ($$anchor, $$slotProps) => {
+									var div = root_2();
+									var node_9 = $.child(div);
+
+									$.add_svelte_meta(
+										() => $.await(
+											node_9,
+											() => $.get(ComponentPromise),
+											($$anchor) => {
+												$.add_svelte_meta(() => Spinner($$anchor, {}), 'component', Demo_1, 35, 4, { componentTag: 'Spinner' });
+											},
+											($$anchor, Component) => {
+												var fragment_5 = $.comment();
+												var node_10 = $.first_child(fragment_5);
+
+												$.add_svelte_meta(
+													() => $.component(node_10, () => $.get(Component), ($$anchor, Component_1) => {
+														Component_1($$anchor, {});
+													}),
+													'component',
+													Demo_1,
+													37,
+													4,
+													{ componentTag: 'Component' }
+												);
+
+												$.append($$anchor, fragment_5);
+											}
+										),
+										'await',
+										Demo_1,
+										34,
+										3
+									);
+
+									$.reset(div);
+
+									$.template_effect(($0) => $.set_class(div, 1, $0), [
+										() => $.clsx(cn('flex h-full w-full max-w-full items-center justify-center p-4', $$props.class))
+									]);
+
+									root_2.hydrate_assign_locations(div);
+									$.append($$anchor, div);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Demo_1,
+						29,
+						1,
+						{ componentTag: 'Demo.Preview' }
+					);
+
+					var node_11 = $.sibling(node_8, 2);
+
+					{
+						let $0 = $.derived(() => import(`$lib/demos/${$$props.demo}.svelte?raw`).then(({ default: Code }) => Code));
+
+						$.add_svelte_meta(
+							() => $.component(node_11, () => Demo.Code, ($$anchor, Demo_Code) => {
+								Demo_Code($$anchor, {
+									get code() {
+										return $.get($0);
+									}
+								});
+							}),
+							'component',
+							Demo_1,
+							41,
+							1,
+							{ componentTag: 'Demo.Code' }
+						);
+					}
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Demo_1,
+		18,
+		0,
+		{ componentTag: 'Demo.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 350 src/lib/components/demo.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 34,
+			"column": 3,
+			"character": 835
+		},
+		"end": {
+			"line": 38,
+			"column": 11,
+			"character": 927
+		}
+	}
+]
+
+=== 7813 src/lib/components/docs/command/command.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Command_1[$.FILENAME] = 'src/lib/components/docs/command/command.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as Dialog from '$lib/components/ui/dialog';
+import * as Command from '$lib/components/ui/command';
+import { goto } from '$app/navigation';
+import { commandContext } from '$lib/context';
+import { groupedDocs } from '$lib/features/docs/docs';
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function Command_1($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Command_1);
+
+	const commandState = commandContext.get();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.validate_binding('bind:open={commandState.current}', [], () => commandState, () => 'current', 11, 13);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Dialog.Root, ($$anchor, Dialog_Root) => {
+			Dialog_Root($$anchor, {
+				get open() {
+					return commandState.current;
+				},
+
+				set open($$value) {
+					commandState.current = $$value;
+				},
+
+				children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+					var fragment_1 = $.comment();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => $.component(node_1, () => Dialog.Content, ($$anchor, Dialog_Content) => {
+							Dialog_Content($$anchor, {
+								class: 'top-[35%] p-0',
+								showCloseButton: false,
+								children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+									var fragment_2 = $.comment();
+									var node_2 = $.first_child(fragment_2);
+
+									$.add_svelte_meta(
+										() => $.component(node_2, () => Command.Root, ($$anchor, Command_Root) => {
+											Command_Root($$anchor, {
+												children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+													var fragment_3 = root_1();
+													var node_3 = $.first_child(fragment_3);
+
+													$.add_svelte_meta(
+														() => $.component(node_3, () => Command.Input, ($$anchor, Command_Input) => {
+															Command_Input($$anchor, { placeholder: 'Search for extras...' });
+														}),
+														'component',
+														Command_1,
+														14,
+														3,
+														{ componentTag: 'Command.Input' }
+													);
+
+													var node_4 = $.sibling(node_3, 2);
+
+													$.add_svelte_meta(
+														() => $.component(node_4, () => Command.List, ($$anchor, Command_List) => {
+															Command_List($$anchor, {
+																class: 'min-h-[300px]',
+																children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+																	var fragment_4 = root();
+																	var node_5 = $.first_child(fragment_4);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_5, () => Command.Empty, ($$anchor, Command_Empty) => {
+																			Command_Empty($$anchor, {
+																				children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+																					$.next();
+
+																					var text = $.text('No results found.');
+
+																					$.append($$anchor, text);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Command_1,
+																		16,
+																		4,
+																		{ componentTag: 'Command.Empty' }
+																	);
+
+																	var node_6 = $.sibling(node_5, 2);
+
+																	$.add_svelte_meta(
+																		() => $.each(node_6, 17, () => Object.entries(groupedDocs), ([group, routes]) => group, ($$anchor, $$item) => {
+																			let $$array = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
+																			let group = () => $.get($$array)[0];
+
+																			group();
+
+																			let routes = () => $.get($$array)[1];
+
+																			routes();
+
+																			var fragment_5 = $.comment();
+																			var node_7 = $.first_child(fragment_5);
+
+																			$.add_svelte_meta(
+																				() => $.component(node_7, () => Command.Group, ($$anchor, Command_Group) => {
+																					Command_Group($$anchor, {
+																						get heading() {
+																							return group();
+																						},
+
+																						children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+																							var fragment_6 = $.comment();
+																							var node_8 = $.first_child(fragment_6);
+
+																							$.add_svelte_meta(
+																								() => $.each(node_8, 17, routes, (route) => route.title, ($$anchor, route) => {
+																									var fragment_7 = $.comment();
+																									var node_9 = $.first_child(fragment_7);
+
+																									$.add_svelte_meta(
+																										() => $.component(node_9, () => Command.Item, ($$anchor, Command_Item) => {
+																											Command_Item($$anchor, {
+																												onclick: async () => {
+																													(await $.track_reactivity_loss(goto($.get(route).href)))();
+																													commandState.setFalse();
+																												},
+
+																												children: $.wrap_snippet(Command_1, ($$anchor, $$slotProps) => {
+																													$.next();
+
+																													var text_1 = $.text();
+
+																													$.template_effect(() => $.set_text(text_1, $.get(route).title));
+																													$.append($$anchor, text_1);
+																												}),
+																												$$slots: { default: true }
+																											});
+																										}),
+																										'component',
+																										Command_1,
+																										20,
+																										7,
+																										{ componentTag: 'Command.Item' }
+																									);
+
+																									$.append($$anchor, fragment_7);
+																								}),
+																								'each',
+																								Command_1,
+																								19,
+																								6
+																							);
+
+																							$.append($$anchor, fragment_6);
+																						}),
+																						$$slots: { default: true }
+																					});
+																				}),
+																				'component',
+																				Command_1,
+																				18,
+																				5,
+																				{ componentTag: 'Command.Group' }
+																			);
+
+																			$.append($$anchor, fragment_5);
+																		}),
+																		'each',
+																		Command_1,
+																		17,
+																		4
+																	);
+
+																	$.append($$anchor, fragment_4);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Command_1,
+														15,
+														3,
+														{ componentTag: 'Command.List' }
+													);
+
+													$.append($$anchor, fragment_3);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Command_1,
+										13,
+										2,
+										{ componentTag: 'Command.Root' }
+									);
+
+									$.append($$anchor, fragment_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Command_1,
+						12,
+						1,
+						{ componentTag: 'Dialog.Content' }
+					);
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Command_1,
+		11,
+		0,
+		{ componentTag: 'Dialog.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 6711 src/lib/components/docs/examples/file-drop-zone.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+File_drop_zone[$.FILENAME] = 'src/lib/components/docs/examples/file-drop-zone.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import * as FileDropZone from '$lib/components/ui/file-drop-zone';
+import { Progress } from '$lib/components/ui/progress';
+import { sleep } from '$lib/utils/sleep';
+import XIcon from '@lucide/svelte/icons/x';
+import { onDestroy } from 'svelte';
+import { toast } from 'svelte-sonner';
+import { SvelteDate } from 'svelte/reactivity';
+
+var root = $.add_locations($.from_html(`<div class="relative size-9 overflow-clip"><img class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-clip"/></div>`), File_drop_zone[$.FILENAME], [[89, 6, [[90, 7]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="border-border flex place-items-center justify-between gap-2 rounded-md border p-2"><div class="flex place-items-center gap-2"><!> <div class="flex flex-col"><span class="text-nowrap"> </span> <span class="text-muted-foreground text-xs"> </span></div></div> <!></div>`), File_drop_zone[$.FILENAME], [[84, 3, [[87, 4, [[97, 5, [[98, 6], [99, 6]]]]]]]]);
+var root_2 = $.add_locations($.from_html(`<div class="flex w-full flex-col gap-2"><!> <div class="flex flex-col gap-2"></div></div>`), File_drop_zone[$.FILENAME], [[71, 0, [[82, 1]]]]);
+
+export default function File_drop_zone($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, File_drop_zone);
+
+	const onUpload = async (files) => {
+		(await $.track_reactivity_loss(Promise.allSettled(files.map((file) => uploadFile(file)))))();
+	};
+
+	const onFileRejected = async ({ reason, file }) => {
+		toast.error(`${file.name} failed to upload!`, { description: reason });
+	};
+
+	const uploadFile = async (file) => {
+		// don't upload duplicate files
+		if ($.get(files).find((f) => $.strict_equals(f.name, file.name))) return;
+
+		const urlPromise = new Promise((resolve) => {
+			// add some fake loading time
+			sleep(1000).then(() => resolve(URL.createObjectURL(file)));
+		});
+
+		$.get(files).push({
+			name: file.name,
+			type: file.type,
+			size: file.size,
+			uploadedAt: Date.now(),
+			url: urlPromise
+		});
+
+		// we await since we don't want the onUpload to be complete until the files are actually uploaded
+		(await $.track_reactivity_loss(urlPromise))();
+	};
+
+	let files = $.tag($.state($.proxy([])), 'files');
+	let date = new SvelteDate();
+
+	onDestroy(async () => {
+		for (const file of $.get(files)) {
+			URL.revokeObjectURL((await $.track_reactivity_loss(file.url))());
+		}
+	});
+
+	$.user_effect(() => {
+		const interval = setInterval(
+			() => {
+				date.setTime(Date.now());
+			},
+			10
+		);
+
+		return () => {
+			clearInterval(interval);
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => 3 * FileDropZone.MEGABYTE);
+
+		$.add_svelte_meta(
+			() => $.component(node, () => FileDropZone.Root, ($$anchor, FileDropZone_Root) => {
+				FileDropZone_Root($$anchor, {
+					onUpload,
+					onFileRejected,
+					get maxFileSize() {
+						return $.get($0);
+					},
+					accept: 'image/*',
+					maxFiles: 4,
+					get fileCount() {
+						return $.get(files).length;
+					},
+
+					children: $.wrap_snippet(File_drop_zone, ($$anchor, $$slotProps) => {
+						var fragment = $.comment();
+						var node_1 = $.first_child(fragment);
+
+						$.add_svelte_meta(
+							() => $.component(node_1, () => FileDropZone.Trigger, ($$anchor, FileDropZone_Trigger) => {
+								FileDropZone_Trigger($$anchor, {});
+							}),
+							'component',
+							File_drop_zone,
+							80,
+							2,
+							{ componentTag: 'FileDropZone.Trigger' }
+						);
+
+						$.append($$anchor, fragment);
+					}),
+					$$slots: { default: true }
+				});
+			}),
+			'component',
+			File_drop_zone,
+			72,
+			1,
+			{ componentTag: 'FileDropZone.Root' }
+		);
+	}
+
+	var div_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_1, 23, () => $.get(files), (file) => file.name, ($$anchor, file, i) => {
+			var div_2 = root_1();
+			var div_3 = $.child(div_2);
+			var node_2 = $.child(div_3);
+
+			$.add_svelte_meta(
+				() => $.await(node_2, () => $.get(file).url, null, ($$anchor, src) => {
+					var div_4 = root();
+					var img = $.only_child(div_4);
+
+					$.template_effect(() => {
+						$.set_attribute(img, 'src', $.get(src));
+						$.set_attribute(img, 'alt', $.get(file).name);
+					});
+
+					root.hydrate_assign_locations(div_4);
+					$.append($$anchor, div_4);
+				}),
+				'await',
+				File_drop_zone,
+				88,
+				5
+			);
+
+			var div_5 = $.sibling(node_2, 2);
+			var span = $.child(div_5);
+			var text = $.only_child(span, true);
+			var span_1 = $.sibling(span, 2);
+			var text_1 = $.only_child(span_1, true);
+
+			$.reset(div_5);
+			$.reset(div_3);
+
+			var node_3 = $.sibling(div_3, 2);
+
+			$.add_svelte_meta(
+				() => $.await(
+					node_3,
+					() => $.get(file).url,
+					($$anchor) => {
+						{
+							let $0 = $.derived(() => (date.getTime() - $.get(file).uploadedAt) / 1000 * 100);
+
+							$.add_svelte_meta(
+								() => Progress($$anchor, {
+									class: 'h-2 w-full grow',
+									get value() {
+										return $.get($0);
+									},
+									max: 100
+								}),
+								'component',
+								File_drop_zone,
+								103,
+								5,
+								{ componentTag: 'Progress' }
+							);
+						}
+					},
+					($$anchor, url) => {
+						$.add_svelte_meta(
+							() => Button($$anchor, {
+								variant: 'outline',
+								size: 'icon',
+								onclick: () => {
+									URL.revokeObjectURL($.get(url));
+
+									$.set(
+										files,
+										[
+											...$.get(files).slice(0, $.get(i)),
+											...$.get(files).slice($.get(i) + 1)
+										],
+										true
+									);
+								},
+
+								children: $.wrap_snippet(File_drop_zone, ($$anchor, $$slotProps) => {
+									$.add_svelte_meta(() => XIcon($$anchor, {}), 'component', File_drop_zone, 117, 6, { componentTag: 'XIcon' });
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							File_drop_zone,
+							109,
+							5,
+							{ componentTag: 'Button' }
+						);
+					}
+				),
+				'await',
+				File_drop_zone,
+				102,
+				4
+			);
+
+			$.reset(div_2);
+
+			$.template_effect(
+				($0) => {
+					$.set_text(text, $.get(file).name);
+					$.set_text(text_1, $0);
+				},
+				[() => FileDropZone.displaySize($.get(file).size)]
+			);
+
+			root_1.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		}),
+		'each',
+		File_drop_zone,
+		83,
+		2
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 703 src/lib/components/docs/examples/file-drop-zone.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 88,
+			"column": 5,
+			"character": 2250
+		},
+		"end": {
+			"line": 96,
+			"column": 13,
+			"character": 2503
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 102,
+			"column": 4,
+			"character": 2710
+		},
+		"end": {
+			"line": 119,
+			"column": 12,
+			"character": 3109
+		}
+	}
+]
+
+=== 18719 src/lib/components/docs/examples/github-merge.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Github_merge[$.FILENAME] = 'src/lib/components/docs/examples/github-merge.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as SplitButton from '$lib/components/ui/split-button';
+import { Separator } from '$lib/components/ui/separator';
+import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
+import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
+
+var root = $.add_locations($.from_html(`<span class="font-medium">Update with merge commit</span> <span class="text-muted-foreground text-xs">The merge commit will be associated with your account.</span>`, 1), Github_merge[$.FILENAME], [[54, 7], [55, 7]]);
+
+var root_1 = $.add_locations(
+	$.from_html(
+		`<span class="font-medium">Update with rebase</span> <span class="text-muted-foreground text-xs">This pull request will be rebased on top of the latest changes and then force
+								pushed.</span>`,
+		1
+	),
+	Github_merge[$.FILENAME],
+	[[60, 7], [61, 7]]
+);
+
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!> <!>`, 1);
+var root_5 = $.add_locations($.from_html(`<span class="font-medium">Create a merge commit</span> <span class="text-muted-foreground text-xs">All commits from this branch will be added to the base branch via a merge commit.</span>`, 1), Github_merge[$.FILENAME], [[89, 7], [90, 7]]);
+var root_6 = $.add_locations($.from_html(`<span class="font-medium">Squash and merge</span> <span class="text-muted-foreground text-xs">The 1 commit from this branch will be added to the base branch.</span>`, 1), Github_merge[$.FILENAME], [[95, 7], [96, 7]]);
+var root_7 = $.add_locations($.from_html(`<span class="font-medium">Rebase and merge</span> <span class="text-muted-foreground text-xs">The 1 commit from this branch will be rebased and added to the base branch.</span>`, 1), Github_merge[$.FILENAME], [[101, 7], [102, 7]]);
+var root_8 = $.from_html(`<!> <!> <!>`, 1);
+var root_9 = $.from_html(`<!> <!>`, 1);
+var root_10 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+var root_11 = $.add_locations($.from_html(`<div class="bg-card text-card-foreground relative flex flex-col overflow-hidden rounded-lg border shadow-xs"><div class="flex items-start gap-3 p-4"><!> <div class="flex-1"><h3 class="text-sm font-semibold">All checks have passed</h3> <p class="text-muted-foreground text-xs">1 skipped, 6 successful checks</p></div></div> <!> <div class="flex items-start gap-3 p-4"><!> <div class="flex-1"><h3 class="text-sm font-semibold">No conflicts with base branch</h3> <p class="text-muted-foreground text-xs">It's <span class="text-foreground underline underline-offset-2">12 commits</span> behind (base commit: <code class="text-xs">28c320c</code>)</p></div> <!></div> <!> <div class="flex flex-wrap items-center gap-3 p-4"><!> <p class="text-muted-foreground flex-1 text-xs">You can also merge this with the command line. <a href="#/" class="text-foreground underline underline-offset-2">View command line instructions.</a></p></div> <div class="text-muted-foreground flex justify-end px-4 pb-3 text-xs">Still in progress?&nbsp;<a href="#/" class="underline underline-offset-2">Convert to draft</a></div></div>`), Github_merge[$.FILENAME], [
+	[
+		15,
+		0,
+		[
+			[18, 1, [[20, 2, [[21, 3], [22, 3]]]]],
+			[28, 1, [[30, 2, [[31, 3], [32, 3, [[33, 9], [34, 25]]]]]]],
+			[74, 1, [[110, 2, [[112, 3]]]]],
+			[118, 1, [[119, 26]]]
+		]
+	]
+]);
+
+export default function Github_merge($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Github_merge);
+
+	let primary = $.tag($.state('squash'), 'primary');
+	let update = $.tag($.state('merge'), 'update');
+
+	function sleep(ms) {
+		return new Promise((resolve) => setTimeout(resolve, ms));
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_11();
+	var div_1 = $.child(div);
+	var node = $.child(div_1);
+
+	$.add_svelte_meta(() => CircleDashedIcon(node, { class: 'mt-0.5 size-5 shrink-0 text-green-500' }), 'component', Github_merge, 19, 2, { componentTag: 'CircleDashedIcon' });
+	$.next(2);
+	$.reset(div_1);
+
+	var node_1 = $.sibling(div_1, 2);
+
+	$.add_svelte_meta(() => Separator(node_1, {}), 'component', Github_merge, 26, 1, { componentTag: 'Separator' });
+
+	var div_2 = $.sibling(node_1, 2);
+	var node_2 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => CircleCheckIcon(node_2, {
+			class: 'mt-0.5 size-5 shrink-0 fill-green-500/15 text-green-500'
+		}),
+		'component',
+		Github_merge,
+		29,
+		2,
+		{ componentTag: 'CircleCheckIcon' }
+	);
+
+	var node_3 = $.sibling(node_2, 4);
+
+	$.add_svelte_meta(
+		() => $.component(node_3, () => SplitButton.Root, ($$anchor, SplitButton_Root) => {
+			SplitButton_Root($$anchor, {
+				onClickPromise: async () => {
+					(await $.track_reactivity_loss(sleep(1000)))();
+				},
+
+				get value() {
+					return $.get(update);
+				},
+
+				set value($$value) {
+					$.set(update, $$value, true);
+				},
+
+				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+					var fragment = root_4();
+					var node_4 = $.first_child(fragment);
+
+					$.add_svelte_meta(
+						() => $.component(node_4, () => SplitButton.Action, ($$anchor, SplitButton_Action) => {
+							SplitButton_Action($$anchor, {
+								value: 'merge',
+								size: 'sm',
+								variant: 'outline',
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text = $.text('Update branch');
+
+									$.append($$anchor, text);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						43,
+						3,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_5 = $.sibling(node_4, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_5, () => SplitButton.Action, ($$anchor, SplitButton_Action_1) => {
+							SplitButton_Action_1($$anchor, {
+								value: 'rebase',
+								size: 'sm',
+								variant: 'outline',
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_1 = $.text('Rebase branch');
+
+									$.append($$anchor, text_1);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						46,
+						3,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_6 = $.sibling(node_5, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_6, () => SplitButton.Select, ($$anchor, SplitButton_Select) => {
+							SplitButton_Select($$anchor, {
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									var fragment_1 = root_3();
+									var node_7 = $.first_child(fragment_1);
+
+									$.add_svelte_meta(
+										() => $.component(node_7, () => SplitButton.SelectTrigger, ($$anchor, SplitButton_SelectTrigger) => {
+											SplitButton_SelectTrigger($$anchor, { size: 'sm', variant: 'outline' });
+										}),
+										'component',
+										Github_merge,
+										50,
+										4,
+										{ componentTag: 'SplitButton.SelectTrigger' }
+									);
+
+									var node_8 = $.sibling(node_7, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_8, () => SplitButton.SelectContent, ($$anchor, SplitButton_SelectContent) => {
+											SplitButton_SelectContent($$anchor, {
+												class: 'max-w-64',
+												children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+													var fragment_2 = $.comment();
+													var node_9 = $.first_child(fragment_2);
+
+													$.add_svelte_meta(
+														() => $.component(node_9, () => SplitButton.SelectGroup, ($$anchor, SplitButton_SelectGroup) => {
+															SplitButton_SelectGroup($$anchor, {
+																children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																	var fragment_3 = root_2();
+																	var node_10 = $.first_child(fragment_3);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_10, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction) => {
+																			SplitButton_SelectAction($$anchor, {
+																				value: 'merge',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																					var fragment_4 = root();
+
+																					$.next(2);
+																					root.hydrate_assign_locations(fragment_4);
+																					$.append($$anchor, fragment_4);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Github_merge,
+																		53,
+																		6,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	var node_11 = $.sibling(node_10, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_11, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_1) => {
+																			SplitButton_SelectAction_1($$anchor, {
+																				value: 'rebase',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																					var fragment_5 = root_1();
+
+																					$.next(2);
+																					root_1.hydrate_assign_locations(fragment_5);
+																					$.append($$anchor, fragment_5);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Github_merge,
+																		59,
+																		6,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	$.append($$anchor, fragment_3);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Github_merge,
+														52,
+														5,
+														{ componentTag: 'SplitButton.SelectGroup' }
+													);
+
+													$.append($$anchor, fragment_2);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Github_merge,
+										51,
+										4,
+										{ componentTag: 'SplitButton.SelectContent' }
+									);
+
+									$.append($$anchor, fragment_1);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						49,
+						3,
+						{ componentTag: 'SplitButton.Select' }
+					);
+
+					$.append($$anchor, fragment);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Github_merge,
+		37,
+		2,
+		{ componentTag: 'SplitButton.Root' }
+	);
+
+	$.reset(div_2);
+
+	var node_12 = $.sibling(div_2, 2);
+
+	$.add_svelte_meta(() => Separator(node_12, {}), 'component', Github_merge, 72, 1, { componentTag: 'Separator' });
+
+	var div_3 = $.sibling(node_12, 2);
+	var node_13 = $.child(div_3);
+
+	$.add_svelte_meta(
+		() => $.component(node_13, () => SplitButton.Root, ($$anchor, SplitButton_Root_1) => {
+			SplitButton_Root_1($$anchor, {
+				onClickPromise: async () => {
+					(await $.track_reactivity_loss(sleep(1000)))();
+				},
+
+				get value() {
+					return $.get(primary);
+				},
+
+				set value($$value) {
+					$.set(primary, $$value, true);
+				},
+
+				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+					var fragment_6 = root_10();
+					var node_14 = $.first_child(fragment_6);
+
+					$.add_svelte_meta(
+						() => $.component(node_14, () => SplitButton.Action, ($$anchor, SplitButton_Action_2) => {
+							SplitButton_Action_2($$anchor, {
+								value: 'merge',
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_2 = $.text('Merge changes');
+
+									$.append($$anchor, text_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						81,
+						3,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_15 = $.sibling(node_14, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_15, () => SplitButton.Action, ($$anchor, SplitButton_Action_3) => {
+							SplitButton_Action_3($$anchor, {
+								value: 'squash',
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_3 = $.text('Squash and merge');
+
+									$.append($$anchor, text_3);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						82,
+						3,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_16 = $.sibling(node_15, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_16, () => SplitButton.Action, ($$anchor, SplitButton_Action_4) => {
+							SplitButton_Action_4($$anchor, {
+								value: 'rebase',
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_4 = $.text('Rebase and merge');
+
+									$.append($$anchor, text_4);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						83,
+						3,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_17 = $.sibling(node_16, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_17, () => SplitButton.Select, ($$anchor, SplitButton_Select_1) => {
+							SplitButton_Select_1($$anchor, {
+								children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+									var fragment_7 = root_9();
+									var node_18 = $.first_child(fragment_7);
+
+									$.add_svelte_meta(
+										() => $.component(node_18, () => SplitButton.SelectTrigger, ($$anchor, SplitButton_SelectTrigger_1) => {
+											SplitButton_SelectTrigger_1($$anchor, {});
+										}),
+										'component',
+										Github_merge,
+										85,
+										4,
+										{ componentTag: 'SplitButton.SelectTrigger' }
+									);
+
+									var node_19 = $.sibling(node_18, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_19, () => SplitButton.SelectContent, ($$anchor, SplitButton_SelectContent_1) => {
+											SplitButton_SelectContent_1($$anchor, {
+												class: 'max-w-72',
+												children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+													var fragment_8 = $.comment();
+													var node_20 = $.first_child(fragment_8);
+
+													$.add_svelte_meta(
+														() => $.component(node_20, () => SplitButton.SelectGroup, ($$anchor, SplitButton_SelectGroup_1) => {
+															SplitButton_SelectGroup_1($$anchor, {
+																children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																	var fragment_9 = root_8();
+																	var node_21 = $.first_child(fragment_9);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_21, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_2) => {
+																			SplitButton_SelectAction_2($$anchor, {
+																				value: 'merge',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																					var fragment_10 = root_5();
+
+																					$.next(2);
+																					root_5.hydrate_assign_locations(fragment_10);
+																					$.append($$anchor, fragment_10);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Github_merge,
+																		88,
+																		6,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	var node_22 = $.sibling(node_21, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_22, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_3) => {
+																			SplitButton_SelectAction_3($$anchor, {
+																				value: 'squash',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																					var fragment_11 = root_6();
+
+																					$.next(2);
+																					root_6.hydrate_assign_locations(fragment_11);
+																					$.append($$anchor, fragment_11);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Github_merge,
+																		94,
+																		6,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	var node_23 = $.sibling(node_22, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_23, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_4) => {
+																			SplitButton_SelectAction_4($$anchor, {
+																				value: 'rebase',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Github_merge, ($$anchor, $$slotProps) => {
+																					var fragment_12 = root_7();
+
+																					$.next(2);
+																					root_7.hydrate_assign_locations(fragment_12);
+																					$.append($$anchor, fragment_12);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Github_merge,
+																		100,
+																		6,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	$.append($$anchor, fragment_9);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Github_merge,
+														87,
+														5,
+														{ componentTag: 'SplitButton.SelectGroup' }
+													);
+
+													$.append($$anchor, fragment_8);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Github_merge,
+										86,
+										4,
+										{ componentTag: 'SplitButton.SelectContent' }
+									);
+
+									$.append($$anchor, fragment_7);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Github_merge,
+						84,
+						3,
+						{ componentTag: 'SplitButton.Select' }
+					);
+
+					$.append($$anchor, fragment_6);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Github_merge,
+		75,
+		2,
+		{ componentTag: 'SplitButton.Root' }
+	);
+
+	$.next(2);
+	$.reset(div_3);
+	$.next(2);
+	$.reset(div);
+	root_11.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 11290 src/lib/components/docs/examples/signup-form.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Signup_form[$.FILENAME] = 'src/lib/components/docs/examples/signup-form.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import { Label } from '$lib/components/ui/label';
+import * as Card from '$lib/components/ui/card';
+import * as Password from '$lib/components/ui/password';
+import { Input } from '$lib/components/ui/input';
+import { sleep } from '$lib/utils/sleep';
+import { enhance } from '$app/forms';
+import * as Field from '$lib/components/ui/field';
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+var root_5 = $.add_locations($.from_html(`<form method="POST" class="flex flex-col gap-4"><!> <!></form>`), Signup_form[$.FILENAME], [[28, 2]]);
+var root_6 = $.from_html(`<!> <!>`, 1);
+
+export default function Signup_form($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Signup_form);
+
+	let loading = $.tag($.state(false), 'loading');
+
+	async function submit() {
+		$.set(loading, true);
+		(await $.track_reactivity_loss(sleep(500)))();
+		$.set(loading, false);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Card.Root, ($$anchor, Card_Root) => {
+			Card_Root($$anchor, {
+				children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_6();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => $.component(node_1, () => Card.Header, ($$anchor, Card_Header) => {
+							Card_Header($$anchor, {
+								children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+									var fragment_2 = root();
+									var node_2 = $.first_child(fragment_2);
+
+									$.add_svelte_meta(
+										() => $.component(node_2, () => Card.Title, ($$anchor, Card_Title) => {
+											Card_Title($$anchor, {
+												children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+													$.next();
+
+													var text = $.text('Create an account');
+
+													$.append($$anchor, text);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Signup_form,
+										24,
+										2,
+										{ componentTag: 'Card.Title' }
+									);
+
+									var node_3 = $.sibling(node_2, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_3, () => Card.Description, ($$anchor, Card_Description) => {
+											Card_Description($$anchor, {
+												children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+													$.next();
+
+													var text_1 = $.text('Enter your email below to create your account');
+
+													$.append($$anchor, text_1);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Signup_form,
+										25,
+										2,
+										{ componentTag: 'Card.Description' }
+									);
+
+									$.append($$anchor, fragment_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Signup_form,
+						23,
+						1,
+						{ componentTag: 'Card.Header' }
+					);
+
+					var node_4 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_4, () => Card.Content, ($$anchor, Card_Content) => {
+							Card_Content($$anchor, {
+								class: 'flex flex-col gap-4',
+								children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+									var form = root_5();
+									var node_5 = $.child(form);
+
+									$.add_svelte_meta(
+										() => $.component(node_5, () => Field.Group, ($$anchor, Field_Group) => {
+											Field_Group($$anchor, {
+												children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+													var fragment_3 = root_4();
+													var node_6 = $.first_child(fragment_3);
+
+													$.add_svelte_meta(
+														() => $.component(node_6, () => Field.Field, ($$anchor, Field_Field) => {
+															Field_Field($$anchor, {
+																children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																	var fragment_4 = root_1();
+																	var node_7 = $.first_child(fragment_4);
+
+																	$.add_svelte_meta(
+																		() => Label(node_7, {
+																			children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																				$.next();
+
+																				var text_2 = $.text('Email');
+
+																				$.append($$anchor, text_2);
+																			}),
+																			$$slots: { default: true }
+																		}),
+																		'component',
+																		Signup_form,
+																		39,
+																		5,
+																		{ componentTag: 'Label' }
+																	);
+
+																	var node_8 = $.sibling(node_7, 2);
+
+																	$.add_svelte_meta(
+																		() => Input(node_8, {
+																			name: 'email',
+																			type: 'email',
+																			placeholder: 'm@example.com',
+																			required: true
+																		}),
+																		'component',
+																		Signup_form,
+																		40,
+																		5,
+																		{ componentTag: 'Input' }
+																	);
+
+																	$.append($$anchor, fragment_4);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Signup_form,
+														38,
+														4,
+														{ componentTag: 'Field.Field' }
+													);
+
+													var node_9 = $.sibling(node_6, 2);
+
+													$.add_svelte_meta(
+														() => $.component(node_9, () => Field.Field, ($$anchor, Field_Field_1) => {
+															Field_Field_1($$anchor, {
+																children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																	var fragment_5 = root_3();
+																	var node_10 = $.first_child(fragment_5);
+
+																	$.add_svelte_meta(
+																		() => Label(node_10, {
+																			children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																				$.next();
+
+																				var text_3 = $.text('Password');
+
+																				$.append($$anchor, text_3);
+																			}),
+																			$$slots: { default: true }
+																		}),
+																		'component',
+																		Signup_form,
+																		43,
+																		5,
+																		{ componentTag: 'Label' }
+																	);
+
+																	var node_11 = $.sibling(node_10, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_11, () => Password.Root, ($$anchor, Password_Root) => {
+																			Password_Root($$anchor, {
+																				children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																					var fragment_6 = root_2();
+																					var node_12 = $.first_child(fragment_6);
+
+																					$.add_svelte_meta(
+																						() => $.component(node_12, () => Password.Input, ($$anchor, Password_Input) => {
+																							Password_Input($$anchor, {
+																								name: 'password',
+																								required: true,
+																								placeholder: 'Password',
+																								children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+																									var fragment_7 = $.comment();
+																									var node_13 = $.first_child(fragment_7);
+
+																									$.add_svelte_meta(
+																										() => $.component(node_13, () => Password.ToggleVisibility, ($$anchor, Password_ToggleVisibility) => {
+																											Password_ToggleVisibility($$anchor, {});
+																										}),
+																										'component',
+																										Signup_form,
+																										46,
+																										7,
+																										{ componentTag: 'Password.ToggleVisibility' }
+																									);
+
+																									$.append($$anchor, fragment_7);
+																								}),
+																								$$slots: { default: true }
+																							});
+																						}),
+																						'component',
+																						Signup_form,
+																						45,
+																						6,
+																						{ componentTag: 'Password.Input' }
+																					);
+
+																					var node_14 = $.sibling(node_12, 2);
+
+																					$.add_svelte_meta(
+																						() => $.component(node_14, () => Password.Strength, ($$anchor, Password_Strength) => {
+																							Password_Strength($$anchor, {});
+																						}),
+																						'component',
+																						Signup_form,
+																						48,
+																						6,
+																						{ componentTag: 'Password.Strength' }
+																					);
+
+																					$.append($$anchor, fragment_6);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Signup_form,
+																		44,
+																		5,
+																		{ componentTag: 'Password.Root' }
+																	);
+
+																	$.append($$anchor, fragment_5);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Signup_form,
+														42,
+														4,
+														{ componentTag: 'Field.Field' }
+													);
+
+													$.append($$anchor, fragment_3);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Signup_form,
+										37,
+										3,
+										{ componentTag: 'Field.Group' }
+									);
+
+									var node_15 = $.sibling(node_5, 2);
+
+									$.add_svelte_meta(
+										() => Button(node_15, {
+											type: 'submit',
+											class: 'w-full',
+											get loading() {
+												return $.get(loading);
+											},
+
+											children: $.wrap_snippet(Signup_form, ($$anchor, $$slotProps) => {
+												$.next();
+
+												var text_4 = $.text('Create account');
+
+												$.append($$anchor, text_4);
+											}),
+											$$slots: { default: true }
+										}),
+										'component',
+										Signup_form,
+										52,
+										3,
+										{ componentTag: 'Button' }
+									);
+
+									$.reset(form);
+									$.action(form, ($$node) => enhance?.($$node));
+
+									$.event('submit', form, function submit_1(e) {
+										e.preventDefault();
+										submit();
+									});
+
+									root_5.hydrate_assign_locations(form);
+									$.append($$anchor, form);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Signup_form,
+						27,
+						1,
+						{ componentTag: 'Card.Content' }
+					);
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Signup_form,
+		22,
+		0,
+		{ componentTag: 'Card.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 308 src/lib/components/docs/examples/signup-form.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 34,
+			"column": 3,
+			"character": 859
+		},
+		"end": {
+			"line": 34,
+			"column": 14,
+			"character": 870
+		}
+	}
+]
+
+=== 4540 src/lib/components/site-header.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Site_header[$.FILENAME] = 'src/lib/components/site-header.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Logo from './logo.svelte';
+import { LightSwitch } from './ui/light-switch';
+import LayoutToggle from './layout-toggle.svelte';
+import { Separator } from './ui/separator';
+import MobileSheet from './mobile-sheet.svelte';
+import { GitHubButton, getStars } from './ui/github-button';
+import { onMount } from 'svelte';
+
+const HeaderLink = $.wrap_snippet(Site_header, function ($$anchor, $$arg0) {
+	$.validate_snippet_args(...arguments);
+
+	let href = () => ($$arg0?.()).href;
+
+	href();
+
+	let name = () => ($$arg0?.()).name;
+
+	name();
+
+	var a = root();
+	var text = $.only_child(a, true);
+
+	$.template_effect(() => {
+		$.set_attribute(a, 'href', href());
+		$.set_text(text, name());
+	});
+
+	root.hydrate_assign_locations(a);
+	$.append($$anchor, a);
+});
+
+var root = $.add_locations($.from_html(`<a class="hover:bg-secondary flex h-7 items-center justify-center rounded-md px-2.5 text-sm transition-all"> </a>`), Site_header[$.FILENAME], [[44, 1]]);
+var root_1 = $.add_locations($.from_html(`<header class="bg-background sticky top-0 z-10 flex flex-col items-center"><div class="site-container flex h-(--header-height) w-full items-center justify-between"><!> <div class="hidden items-center md:flex"><a href="/"><!></a> <!> <!> <!> <!></div> <div class="flex items-center gap-2 **:data-[slot=separator]:h-4!"><!> <!> <!> <!> <!></div></div></header>`), Site_header[$.FILENAME], [[21, 0, [[22, 1, [[24, 2, [[25, 3]]], [33, 2]]]]]]);
+
+export default function Site_header($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Site_header);
+
+	const STARS_FALLBACK = 525;
+	let stars = $.tag($.state(STARS_FALLBACK), 'stars');
+	const repo = { owner: 'ieedan', repo: 'shadcn-svelte-extras' };
+
+	onMount(async () => {
+		$.set(stars, (await $.track_reactivity_loss(getStars({ ...repo, fallback: STARS_FALLBACK })))(), true);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var header = root_1();
+	var div = $.child(header);
+	var node = $.child(div);
+
+	$.add_svelte_meta(() => MobileSheet(node, {}), 'component', Site_header, 23, 2, { componentTag: 'MobileSheet' });
+
+	var div_1 = $.sibling(node, 2);
+	var a_1 = $.child(div_1);
+	var node_1 = $.child(a_1);
+
+	$.add_svelte_meta(() => Logo(node_1, { class: 'mr-2 size-6' }), 'component', Site_header, 26, 4, { componentTag: 'Logo' });
+	$.reset(a_1);
+
+	var node_2 = $.sibling(a_1, 2);
+
+	$.add_svelte_meta(() => HeaderLink(node_2, () => ({ href: '/docs', name: 'Docs' })), 'render', Site_header, 28, 3, { snippetName: 'HeaderLink' });
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(() => HeaderLink(node_3, () => ({ href: '/components', name: 'Components' })), 'render', Site_header, 29, 3, { snippetName: 'HeaderLink' });
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(() => HeaderLink(node_4, () => ({ href: '/hooks', name: 'Hooks' })), 'render', Site_header, 30, 3, { snippetName: 'HeaderLink' });
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(() => HeaderLink(node_5, () => ({ href: '/actions', name: 'Actions' })), 'render', Site_header, 31, 3, { snippetName: 'HeaderLink' });
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_6 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => GitHubButton(node_6, {
+			variant: 'ghost',
+			size: 'sm',
+			get repo() {
+				return repo;
+			},
+
+			get stars() {
+				return $.get(stars);
+			}
+		}),
+		'component',
+		Site_header,
+		34,
+		3,
+		{ componentTag: 'GitHubButton' }
+	);
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(() => Separator(node_7, { orientation: 'vertical' }), 'component', Site_header, 35, 3, { componentTag: 'Separator' });
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.add_svelte_meta(() => LayoutToggle(node_8, { class: 'hidden xl:flex' }), 'component', Site_header, 36, 3, { componentTag: 'LayoutToggle' });
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.add_svelte_meta(() => Separator(node_9, { orientation: 'vertical', class: 'hidden xl:block' }), 'component', Site_header, 37, 3, { componentTag: 'Separator' });
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.add_svelte_meta(() => LightSwitch(node_10, { variant: 'ghost', size: 'sm' }), 'component', Site_header, 38, 3, { componentTag: 'LightSwitch' });
+	$.reset(div_2);
+	$.reset(div);
+	$.reset(header);
+	root_1.hydrate_assign_locations(header);
+	$.append($$anchor, header);
+
+	return $.pop($$exports);
+}
+=== 5818 src/lib/components/ui/copy-button/copy-button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Copy_button[$.FILENAME] = 'src/lib/components/ui/copy-button/copy-button.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import { UseClipboard } from '$lib/hooks/use-clipboard.svelte';
+import { cn } from '$lib/utils.js';
+import { mergeProps } from 'bits-ui';
+import CheckIcon from '@lucide/svelte/icons/check';
+import CopyIcon from '@lucide/svelte/icons/copy';
+import XIcon from '@lucide/svelte/icons/x';
+import { scale } from 'svelte/transition';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'ref',
+	'text',
+	'icon',
+	'animationDuration',
+	'variant',
+	'size',
+	'onCopy',
+	'class',
+	'tabindex',
+	'children'
+]);
+
+var root = $.add_locations($.from_html(`<div><!> <span class="sr-only">Copied</span></div>`), Copy_button[$.FILENAME], [[75, 2, [[77, 3]]]]);
+var root_1 = $.add_locations($.from_html(`<div><!> <span class="sr-only">Failed to copy</span></div>`), Copy_button[$.FILENAME], [[80, 2, [[82, 3]]]]);
+var root_2 = $.add_locations($.from_html(`<div><!> <span class="sr-only">Copy</span></div>`), Copy_button[$.FILENAME], [[85, 2, [[91, 3]]]]);
+var root_3 = $.from_html(`<!> <!>`, 1);
+
+export default function Copy_button($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Copy_button);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	let ref = $.prop($$props, 'ref', 15, null),
+		animationDuration = $.prop($$props, 'animationDuration', 3, 500),
+		variant = $.prop($$props, 'variant', 3, 'ghost'),
+		size = $.prop($$props, 'size', 7, 'icon'),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	// this way if the user passes text then the button will be the default size
+	// svelte-ignore state_referenced_locally
+	if ($.strict_equals(size(), 'icon') && $$props.children) {
+		size('default');
+	}
+
+	const clipboard = new UseClipboard();
+
+	const merged = $.tag(
+		$.derived(() => mergeProps(rest, {
+			onclick: async () => {
+				const status = (await $.track_reactivity_loss(clipboard.copy($$props.text)))();
+
+				$$props.onCopy?.(status);
+			}
+		})),
+		'merged'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+
+	{
+		let $0 = $.derived(() => cn('flex items-center gap-2', $$props.class));
+
+		$$ownership_validator.binding('ref', Button, ref);
+
+		$.add_svelte_meta(
+			() => Button($$anchor, $.spread_props(
+				{
+					get variant() {
+						return variant();
+					},
+
+					get size() {
+						return size();
+					},
+
+					get tabindex() {
+						return $$props.tabindex;
+					},
+
+					get class() {
+						return $.get($0);
+					},
+					type: 'button',
+					name: 'copy'
+				},
+				() => $.get(merged),
+				{
+					get ref() {
+						return ref();
+					},
+
+					set ref($$value) {
+						ref($$value);
+					},
+
+					children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+						var fragment_1 = root_3();
+						var node = $.first_child(fragment_1);
+
+						{
+							var consequent = ($$anchor) => {
+								var div = root();
+								var node_1 = $.child(div);
+
+								$.add_svelte_meta(() => CheckIcon(node_1, { tabindex: -1 }), 'component', Copy_button, 76, 3, { componentTag: 'CheckIcon' });
+								$.next(2);
+								$.reset(div);
+								$.transition(1, div, () => scale, () => ({ duration: animationDuration(), start: 0.85 }));
+								root.hydrate_assign_locations(div);
+								$.append($$anchor, div);
+							};
+
+							var consequent_1 = ($$anchor) => {
+								var div_1 = root_1();
+								var node_2 = $.child(div_1);
+
+								$.add_svelte_meta(() => XIcon(node_2, { tabindex: -1 }), 'component', Copy_button, 81, 3, { componentTag: 'XIcon' });
+								$.next(2);
+								$.reset(div_1);
+								$.transition(1, div_1, () => scale, () => ({ duration: animationDuration(), start: 0.85 }));
+								root_1.hydrate_assign_locations(div_1);
+								$.append($$anchor, div_1);
+							};
+
+							var alternate_1 = ($$anchor) => {
+								var div_2 = root_2();
+								var node_3 = $.child(div_2);
+
+								{
+									var consequent_2 = ($$anchor) => {
+										var fragment_2 = $.comment();
+										var node_4 = $.first_child(fragment_2);
+
+										$.add_svelte_meta(() => $.snippet(node_4, () => $$props.icon), 'render', Copy_button, 87, 4, { snippetName: 'icon' });
+										$.append($$anchor, fragment_2);
+									};
+
+									var alternate = ($$anchor) => {
+										$.add_svelte_meta(() => CopyIcon($$anchor, { tabindex: -1 }), 'component', Copy_button, 89, 4, { componentTag: 'CopyIcon' });
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_3, ($$render) => {
+											if ($$props.icon) $$render(consequent_2); else $$render(alternate, -1);
+										}),
+										'if',
+										Copy_button,
+										86,
+										3
+									);
+								}
+
+								$.next(2);
+								$.reset(div_2);
+								$.transition(1, div_2, () => scale, () => ({ duration: animationDuration(), start: 0.85 }));
+								root_2.hydrate_assign_locations(div_2);
+								$.append($$anchor, div_2);
+							};
+
+							$.add_svelte_meta(
+								() => $.if(node, ($$render) => {
+									if ($.strict_equals(clipboard.status, 'success')) $$render(consequent); else if ($.strict_equals(clipboard.status, 'failure')) $$render(consequent_1, 1); else $$render(alternate_1, -1);
+								}),
+								'if',
+								Copy_button,
+								74,
+								1
+							);
+						}
+
+						var node_5 = $.sibling(node, 2);
+
+						$.add_svelte_meta(() => $.snippet(node_5, () => $$props.children ?? $.noop), 'render', Copy_button, 94, 1, { snippetName: 'children' });
+						$.append($$anchor, fragment_1);
+					}),
+					$$slots: { default: true }
+				}
+			)),
+			'component',
+			Copy_button,
+			64,
+			0,
+			{ componentTag: 'Button' }
+		);
+	}
+
+	return $.pop($$exports);
+}
+=== 3243 src/lib/components/ui/demo/demo-code.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Demo_code[$.FILENAME] = 'src/lib/components/ui/demo/demo-code.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as Tabs from '$lib/components/ui/tabs';
+import { cn } from '$lib/utils';
+import { Portal } from 'bits-ui';
+import * as Code from '$lib/components/ui/code';
+import { useDemoCode } from './demo.svelte.js';
+import { box } from 'svelte-toolbelt';
+
+var rest_excludes = new Set(['$$slots', '$$events', '$$legacy', 'code', 'class']);
+var root = $.from_html(`<!> <!>`, 1);
+
+export default function Demo_code($$anchor, $$props) {
+	const uid = $.props_id();
+
+	$.check_target(new.target);
+	$.push($$props, true, Demo_code);
+
+	let rest = $.rest_props($$props, rest_excludes, 'rest');
+	const codeState = useDemoCode({ code: box.with(() => $$props.code) });
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => cn('border-border rounded-md border', $$props.class));
+
+		$.add_svelte_meta(
+			() => $.component(node, () => Tabs.Content, ($$anchor, Tabs_Content) => {
+				Tabs_Content($$anchor, $.spread_props(
+					{
+						get id() {
+							return `${uid}-code`;
+						},
+						value: 'code',
+						get class() {
+							return $.get($0);
+						}
+					},
+					() => rest
+				));
+			}),
+			'component',
+			Demo_code,
+			30,
+			0,
+			{ componentTag: 'Tabs.Content' }
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Portal(node_1, {
+			get to() {
+				return `#${uid}-code`;
+			},
+
+			children: $.wrap_snippet(Demo_code, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_2 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.await(node_2, () => codeState.code, null, ($$anchor, code) => {
+						var fragment_2 = $.comment();
+						var node_3 = $.first_child(fragment_2);
+
+						$.add_svelte_meta(
+							() => $.component(node_3, () => Code.Root, ($$anchor, Code_Root) => {
+								Code_Root($$anchor, {
+									lang: 'svelte',
+									get code() {
+										return $.get(code);
+									},
+									class: 'aspect-video border-none [&_pre]:aspect-video',
+									children: $.wrap_snippet(Demo_code, ($$anchor, $$slotProps) => {
+										var fragment_3 = $.comment();
+										var node_4 = $.first_child(fragment_3);
+
+										$.add_svelte_meta(
+											() => $.component(node_4, () => Code.CopyButton, ($$anchor, Code_CopyButton) => {
+												Code_CopyButton($$anchor, {});
+											}),
+											'component',
+											Demo_code,
+											40,
+											3,
+											{ componentTag: 'Code.CopyButton' }
+										);
+
+										$.append($$anchor, fragment_3);
+									}),
+									$$slots: { default: true }
+								});
+							}),
+							'component',
+							Demo_code,
+							39,
+							2,
+							{ componentTag: 'Code.Root' }
+						);
+
+						$.append($$anchor, fragment_2);
+					}),
+					'await',
+					Demo_code,
+					38,
+					1
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Demo_code,
+		37,
+		0,
+		{ componentTag: 'Portal' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 350 src/lib/components/ui/demo/demo-code.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 38,
+			"column": 1,
+			"character": 899
+		},
+		"end": {
+			"line": 42,
+			"column": 9,
+			"character": 1069
+		}
+	}
+]
+
+=== 1507 src/lib/components/ui/phone-input/flag.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Flag[$.FILENAME] = 'src/lib/components/ui/phone-input/flag.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getFlag } from './flags';
+
+var root = $.add_locations($.from_html(`<span class="bg-foreground/20 flex h-4 w-6 shrink-0 overflow-clip rounded-sm [&amp;>svg]:h-4! [&amp;>svg]:w-6!"><!></span>`), Flag[$.FILENAME], [[12, 0]]);
+
+export default function Flag($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Flag);
+
+	let country = $.prop($$props, 'country', 3, null);
+	var $$exports = { ...$.legacy_api() };
+	var span = root();
+	var node = $.child(span);
+
+	$.add_svelte_meta(
+		() => $.await(node, () => getFlag(country()), null, ($$anchor, flag) => {
+			var fragment = $.comment();
+			var node_1 = $.first_child(fragment);
+
+			{
+				var consequent = ($$anchor) => {
+					var fragment_1 = $.comment();
+					var node_2 = $.first_child(fragment_1);
+
+					$.html(node_2, () => $.get(flag), void 0, void 0, void 0, void 0, [Flag[$.FILENAME], 18, 3]);
+					$.append($$anchor, fragment_1);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.get(flag)) $$render(consequent);
+					}),
+					'if',
+					Flag,
+					16,
+					2
+				);
+			}
+
+			$.append($$anchor, fragment);
+		}),
+		'await',
+		Flag,
+		15,
+		1
+	);
+
+	$.reset(span);
+	root.hydrate_assign_locations(span);
+	$.append($$anchor, span);
+
+	return $.pop($$exports);
+}
+=== 349 src/lib/components/ui/phone-input/flag.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 325
+		},
+		"end": {
+			"line": 20,
+			"column": 9,
+			"character": 467
+		}
+	}
+]
+
+=== 1007 src/lib/demos/button-on-click-promise.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Button_on_click_promise[$.FILENAME] = 'src/lib/demos/button-on-click-promise.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import { sleep } from '$lib/utils/sleep';
+
+export default function Button_on_click_promise($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Button_on_click_promise);
+
+	async function work() {
+		(await $.track_reactivity_loss(sleep(1000)))();
+	}
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => Button($$anchor, {
+			onClickPromise: work,
+			children: $.wrap_snippet(Button_on_click_promise, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Save');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Button_on_click_promise,
+		10,
+		0,
+		{ componentTag: 'Button' }
+	);
+
+	return $.pop($$exports);
+}
+=== 2302 src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog_skip_confirmation[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import { ConfirmDeleteDialog, confirmDelete } from '$lib/components/ui/confirm-delete-dialog';
+import { sleep } from '$lib/utils/sleep';
+import { toast } from 'svelte-sonner';
+
+var root = $.add_locations($.from_html(`<!> <div class="flex flex-col items-center justify-center gap-2"><!> <span class="text-muted-foreground text-sm">Shift + Click to skip confirmation.</span></div>`, 1), Confirm_delete_dialog_skip_confirmation[$.FILENAME], [[19, 0, [[35, 1]]]]);
+
+export default function Confirm_delete_dialog_skip_confirmation($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Confirm_delete_dialog_skip_confirmation);
+
+	let loading = $.tag($.state(false), 'loading');
+
+	async function submit() {
+		$.set(loading, true);
+		(await $.track_reactivity_loss(sleep(500)))();
+		toast.success('Deleted!');
+		$.set(loading, false);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => ConfirmDeleteDialog(node, {}), 'component', Confirm_delete_dialog_skip_confirmation, 17, 0, { componentTag: 'ConfirmDeleteDialog' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			get loading() {
+				return $.get(loading);
+			},
+			variant: 'destructive',
+			size: 'lg',
+			onclick: (e) => {
+				confirmDelete({
+					title: 'Delete',
+					description: 'Are you sure you want to delete this item?',
+					skipConfirmation: e.shiftKey,
+					onConfirm: submit
+				});
+			},
+
+			children: $.wrap_snippet(Confirm_delete_dialog_skip_confirmation, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Delete');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Confirm_delete_dialog_skip_confirmation,
+		20,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	$.next(2);
+	$.reset(div);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1960 src/lib/demos/confirm-delete-dialog-with-text.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog_with_text[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog-with-text.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import { ConfirmDeleteDialog, confirmDelete } from '$lib/components/ui/confirm-delete-dialog';
+import { sleep } from '$lib/utils/sleep';
+import { toast } from 'svelte-sonner';
+
+var root = $.add_locations($.from_html(`<!> <div class="flex items-center justify-center"><!></div>`, 1), Confirm_delete_dialog_with_text[$.FILENAME], [[10, 0]]);
+
+export default function Confirm_delete_dialog_with_text($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Confirm_delete_dialog_with_text);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => ConfirmDeleteDialog(node, {}), 'component', Confirm_delete_dialog_with_text, 8, 0, { componentTag: 'ConfirmDeleteDialog' });
+
+	var div = $.sibling(node, 2);
+	var node_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			variant: 'destructive',
+			size: 'lg',
+			onclick: () => {
+				confirmDelete({
+					title: 'Delete',
+					description: 'Are you sure you want to delete this item?',
+					input: { confirmationText: 'Please' },
+					onConfirm: async () => {
+						(await $.track_reactivity_loss(sleep(500)))();
+						toast.success('Deleted!');
+					}
+				});
+			},
+
+			children: $.wrap_snippet(Confirm_delete_dialog_with_text, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text = $.text('Delete');
+
+				$.append($$anchor, text);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Confirm_delete_dialog_with_text,
+		11,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 11125 src/lib/demos/confirm-delete-dialog.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { buttonVariants } from '$lib/components/ui/button';
+import { confirmDelete, ConfirmDeleteDialog } from '$lib/components/ui/confirm-delete-dialog';
+import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
+import * as Avatar from '$lib/components/ui/avatar';
+import { Badge } from '$lib/components/ui/badge';
+import Github from '$lib/components/logos/github.svelte';
+import { sleep } from '$lib/utils/sleep';
+
+var root = $.from_html(`<!> <!> <!> <!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> `, 1);
+var root_3 = $.add_locations($.from_html(`<div class="hover:bg-accent/50 border-border relative flex w-full flex-col gap-2 rounded-md border p-4 transition-colors"><div class="flex items-center justify-between"><a href="#/" class="flex items-center gap-2"><!> <div class="flex flex-col"><span class="text-sm font-medium"> </span> <span class="text-muted-foreground text-xs"> </span></div></a> <!></div> <!></div>`), Confirm_delete_dialog[$.FILENAME], [[51, 3, [[54, 4, [[55, 5, [[59, 6, [[60, 7], [61, 7]]]]]]]]]]);
+var root_4 = $.add_locations($.from_html(`<!> <div class="@container w-full p-6"><div class="grid w-full grid-cols-1 gap-2 @sm:grid-cols-2 @2xl:grid-cols-3"></div></div>`, 1), Confirm_delete_dialog[$.FILENAME], [[48, 0, [[49, 1]]]]);
+
+export default function Confirm_delete_dialog($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Confirm_delete_dialog);
+
+	let projects = $.tag(
+		$.state($.proxy([
+			{
+				name: 'shadcn-svelte',
+				url: 'https://shadcn-svelte.com',
+				githubUrl: 'https://github.com/huntabyte/shadcn-svelte',
+				faviconUrl: 'https://shadcn-svelte.com/favicon.ico'
+			},
+
+			{
+				name: 'shadcn-svelte-extras',
+				url: 'https://shadcn-svelte-extras.com',
+				githubUrl: 'https://github.com/ieedan/shadcn-svelte-extras',
+				faviconUrl: 'https://shadcn-svelte-extras.com/favicon.svg'
+			},
+
+			{
+				name: 'jsrepo.dev',
+				url: 'https://jsrepo.dev',
+				githubUrl: 'https://github.com/jsrepojs/jsrepo',
+				faviconUrl: 'https://jsrepo.com/favicon.png'
+			},
+
+			{
+				name: 'jsrepo.com',
+				url: 'https://jsrepo.com',
+				githubUrl: 'https://github.com/jsrepojs/jsrepo.com',
+				faviconUrl: 'https://jsrepo.com/favicon.png'
+			}
+		])),
+		'projects'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_4();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => ConfirmDeleteDialog(node, {}), 'component', Confirm_delete_dialog, 46, 0, { componentTag: 'ConfirmDeleteDialog' });
+
+	var div = $.sibling(node, 2);
+	var div_1 = $.child(div);
+
+	$.add_svelte_meta(
+		() => $.each(div_1, 21, () => $.get(projects), (project) => project.url, ($$anchor, project) => {
+			var div_2 = root_3();
+			var div_3 = $.child(div_2);
+			var a = $.child(div_3);
+			var node_1 = $.child(a);
+
+			$.add_svelte_meta(
+				() => $.component(node_1, () => Avatar.Root, ($$anchor, Avatar_Root) => {
+					Avatar_Root($$anchor, {
+						class: 'rounded-md',
+						children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+							var fragment_1 = $.comment();
+							var node_2 = $.first_child(fragment_1);
+
+							$.add_svelte_meta(
+								() => $.component(node_2, () => Avatar.Image, ($$anchor, Avatar_Image) => {
+									Avatar_Image($$anchor, {
+										get src() {
+											return $.get(project).faviconUrl;
+										}
+									});
+								}),
+								'component',
+								Confirm_delete_dialog,
+								57,
+								7,
+								{ componentTag: 'Avatar.Image' }
+							);
+
+							$.append($$anchor, fragment_1);
+						}),
+						$$slots: { default: true }
+					});
+				}),
+				'component',
+				Confirm_delete_dialog,
+				56,
+				6,
+				{ componentTag: 'Avatar.Root' }
+			);
+
+			var div_4 = $.sibling(node_1, 2);
+			var span = $.child(div_4);
+			var text = $.only_child(span, true);
+			var span_1 = $.sibling(span, 2);
+			var text_1 = $.only_child(span_1, true);
+
+			$.reset(div_4);
+			$.reset(a);
+
+			var node_3 = $.sibling(a, 2);
+
+			$.add_svelte_meta(
+				() => $.component(node_3, () => DropdownMenu.Root, ($$anchor, DropdownMenu_Root) => {
+					DropdownMenu_Root($$anchor, {
+						children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+							var fragment_2 = root_1();
+							var node_4 = $.first_child(fragment_2);
+
+							{
+								let $0 = $.derived(() => buttonVariants({ variant: 'ghost', size: 'icon' }));
+
+								$.add_svelte_meta(
+									() => $.component(node_4, () => DropdownMenu.Trigger, ($$anchor, DropdownMenu_Trigger) => {
+										DropdownMenu_Trigger($$anchor, {
+											get class() {
+												return $.get($0);
+											},
+
+											children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+												$.add_svelte_meta(() => EllipsisIcon($$anchor, { class: 'size-4' }), 'component', Confirm_delete_dialog, 66, 7, { componentTag: 'EllipsisIcon' });
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Confirm_delete_dialog,
+									65,
+									6,
+									{ componentTag: 'DropdownMenu.Trigger' }
+								);
+							}
+
+							var node_5 = $.sibling(node_4, 2);
+
+							$.add_svelte_meta(
+								() => $.component(node_5, () => DropdownMenu.Content, ($$anchor, DropdownMenu_Content) => {
+									DropdownMenu_Content($$anchor, {
+										align: 'end',
+										children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+											var fragment_4 = root();
+											var node_6 = $.first_child(fragment_4);
+
+											$.add_svelte_meta(
+												() => $.component(node_6, () => DropdownMenu.Item, ($$anchor, DropdownMenu_Item) => {
+													DropdownMenu_Item($$anchor, {
+														children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+															$.next();
+
+															var text_2 = $.text('Add Favorite');
+
+															$.append($$anchor, text_2);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												Confirm_delete_dialog,
+												69,
+												7,
+												{ componentTag: 'DropdownMenu.Item' }
+											);
+
+											var node_7 = $.sibling(node_6, 2);
+
+											$.add_svelte_meta(
+												() => $.component(node_7, () => DropdownMenu.Item, ($$anchor, DropdownMenu_Item_1) => {
+													DropdownMenu_Item_1($$anchor, {
+														children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+															$.next();
+
+															var text_3 = $.text('View Logs');
+
+															$.append($$anchor, text_3);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												Confirm_delete_dialog,
+												70,
+												7,
+												{ componentTag: 'DropdownMenu.Item' }
+											);
+
+											var node_8 = $.sibling(node_7, 2);
+
+											$.add_svelte_meta(
+												() => $.component(node_8, () => DropdownMenu.Item, ($$anchor, DropdownMenu_Item_2) => {
+													DropdownMenu_Item_2($$anchor, {
+														children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+															$.next();
+
+															var text_4 = $.text('Archive');
+
+															$.append($$anchor, text_4);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												Confirm_delete_dialog,
+												71,
+												7,
+												{ componentTag: 'DropdownMenu.Item' }
+											);
+
+											var node_9 = $.sibling(node_8, 2);
+
+											$.add_svelte_meta(
+												() => $.component(node_9, () => DropdownMenu.Separator, ($$anchor, DropdownMenu_Separator) => {
+													DropdownMenu_Separator($$anchor, {});
+												}),
+												'component',
+												Confirm_delete_dialog,
+												72,
+												7,
+												{ componentTag: 'DropdownMenu.Separator' }
+											);
+
+											var node_10 = $.sibling(node_9, 2);
+
+											$.add_svelte_meta(
+												() => $.component(node_10, () => DropdownMenu.Item, ($$anchor, DropdownMenu_Item_3) => {
+													DropdownMenu_Item_3($$anchor, {
+														variant: 'destructive',
+														onSelect: () => {
+															confirmDelete({
+																title: 'Delete repository',
+																description: 'Are you sure you want to delete this repository?',
+																onConfirm: async () => {
+																	(await $.track_reactivity_loss(sleep(250)))();
+																	$.set(projects, $.get(projects).filter((p) => $.strict_equals(p.url, $.get(project).url, false)), true);
+																}
+															});
+														},
+
+														children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+															$.next();
+
+															var text_5 = $.text('Delete');
+
+															$.append($$anchor, text_5);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												Confirm_delete_dialog,
+												73,
+												7,
+												{ componentTag: 'DropdownMenu.Item' }
+											);
+
+											$.append($$anchor, fragment_4);
+										}),
+										$$slots: { default: true }
+									});
+								}),
+								'component',
+								Confirm_delete_dialog,
+								68,
+								6,
+								{ componentTag: 'DropdownMenu.Content' }
+							);
+
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					});
+				}),
+				'component',
+				Confirm_delete_dialog,
+				64,
+				5,
+				{ componentTag: 'DropdownMenu.Root' }
+			);
+
+			$.reset(div_3);
+
+			var node_11 = $.sibling(div_3, 2);
+
+			$.add_svelte_meta(
+				() => Badge(node_11, {
+					variant: 'secondary',
+					class: 'w-fit',
+					children: $.wrap_snippet(Confirm_delete_dialog, ($$anchor, $$slotProps) => {
+						var fragment_5 = root_2();
+						var node_12 = $.first_child(fragment_5);
+
+						$.add_svelte_meta(() => Github(node_12, { class: 'size-4' }), 'component', Confirm_delete_dialog, 92, 5, { componentTag: 'Github' });
+
+						var text_6 = $.sibling(node_12);
+
+						$.template_effect(($0) => $.set_text(text_6, ` ${$0 ?? ''}`), [
+							() => $.get(project).githubUrl.slice(('https://github.com/').length)
+						]);
+
+						$.append($$anchor, fragment_5);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				Confirm_delete_dialog,
+				91,
+				4,
+				{ componentTag: 'Badge' }
+			);
+
+			$.reset(div_2);
+
+			$.template_effect(() => {
+				$.set_text(text, $.get(project).name);
+				$.set_text(text_1, new URL($.get(project).url).hostname);
+			});
+
+			root_3.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		}),
+		'each',
+		Confirm_delete_dialog,
+		50,
+		2
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+	root_4.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 6660 src/lib/demos/file-drop-zone.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+File_drop_zone[$.FILENAME] = 'src/lib/demos/file-drop-zone.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Button from '$lib/components/button.svelte';
+import * as FileDropZone from '$lib/components/ui/file-drop-zone';
+import { Progress } from '$lib/components/ui/progress';
+import { sleep } from '$lib/utils/sleep';
+import XIcon from '@lucide/svelte/icons/x';
+import { onDestroy } from 'svelte';
+import { toast } from 'svelte-sonner';
+import { SvelteDate } from 'svelte/reactivity';
+
+var root = $.add_locations($.from_html(`<div class="relative size-9 overflow-clip"><img class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-clip"/></div>`), File_drop_zone[$.FILENAME], [[87, 6, [[88, 7]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="flex place-items-center justify-between gap-2"><div class="flex place-items-center gap-2"><!> <div class="flex flex-col"><span class="text-nowrap"> </span> <span class="text-muted-foreground text-xs"> </span></div></div> <!></div>`), File_drop_zone[$.FILENAME], [[84, 3, [[85, 4, [[95, 5, [[96, 6], [97, 6]]]]]]]]);
+var root_2 = $.add_locations($.from_html(`<div class="flex w-full flex-col gap-2 p-6"><!> <div class="flex flex-col gap-2"></div></div>`), File_drop_zone[$.FILENAME], [[71, 0, [[82, 1]]]]);
+
+export default function File_drop_zone($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, File_drop_zone);
+
+	const onUpload = async (files) => {
+		(await $.track_reactivity_loss(Promise.allSettled(files.map((file) => uploadFile(file)))))();
+	};
+
+	const onFileRejected = async ({ reason, file }) => {
+		toast.error(`${file.name} failed to upload!`, { description: reason });
+	};
+
+	const uploadFile = async (file) => {
+		// don't upload duplicate files
+		if ($.get(files).find((f) => $.strict_equals(f.name, file.name))) return;
+
+		const urlPromise = new Promise((resolve) => {
+			// add some fake loading time
+			sleep(1000).then(() => resolve(URL.createObjectURL(file)));
+		});
+
+		$.get(files).push({
+			name: file.name,
+			type: file.type,
+			size: file.size,
+			uploadedAt: Date.now(),
+			url: urlPromise
+		});
+
+		// we await since we don't want the onUpload to be complete until the files are actually uploaded
+		(await $.track_reactivity_loss(urlPromise))();
+	};
+
+	let files = $.tag($.state($.proxy([])), 'files');
+	let date = new SvelteDate();
+
+	onDestroy(async () => {
+		for (const file of $.get(files)) {
+			URL.revokeObjectURL((await $.track_reactivity_loss(file.url))());
+		}
+	});
+
+	$.user_effect(() => {
+		const interval = setInterval(
+			() => {
+				date.setTime(Date.now());
+			},
+			10
+		);
+
+		return () => {
+			clearInterval(interval);
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+	var node = $.child(div);
+
+	{
+		let $0 = $.derived(() => 3 * FileDropZone.MEGABYTE);
+
+		$.add_svelte_meta(
+			() => $.component(node, () => FileDropZone.Root, ($$anchor, FileDropZone_Root) => {
+				FileDropZone_Root($$anchor, {
+					onUpload,
+					onFileRejected,
+					get maxFileSize() {
+						return $.get($0);
+					},
+					accept: 'image/*',
+					maxFiles: 4,
+					get fileCount() {
+						return $.get(files).length;
+					},
+
+					children: $.wrap_snippet(File_drop_zone, ($$anchor, $$slotProps) => {
+						var fragment = $.comment();
+						var node_1 = $.first_child(fragment);
+
+						$.add_svelte_meta(
+							() => $.component(node_1, () => FileDropZone.Trigger, ($$anchor, FileDropZone_Trigger) => {
+								FileDropZone_Trigger($$anchor, {});
+							}),
+							'component',
+							File_drop_zone,
+							80,
+							2,
+							{ componentTag: 'FileDropZone.Trigger' }
+						);
+
+						$.append($$anchor, fragment);
+					}),
+					$$slots: { default: true }
+				});
+			}),
+			'component',
+			File_drop_zone,
+			72,
+			1,
+			{ componentTag: 'FileDropZone.Root' }
+		);
+	}
+
+	var div_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_1, 23, () => $.get(files), (file) => file.name, ($$anchor, file, i) => {
+			var div_2 = root_1();
+			var div_3 = $.child(div_2);
+			var node_2 = $.child(div_3);
+
+			$.add_svelte_meta(
+				() => $.await(node_2, () => $.get(file).url, null, ($$anchor, src) => {
+					var div_4 = root();
+					var img = $.only_child(div_4);
+
+					$.template_effect(() => {
+						$.set_attribute(img, 'src', $.get(src));
+						$.set_attribute(img, 'alt', $.get(file).name);
+					});
+
+					root.hydrate_assign_locations(div_4);
+					$.append($$anchor, div_4);
+				}),
+				'await',
+				File_drop_zone,
+				86,
+				5
+			);
+
+			var div_5 = $.sibling(node_2, 2);
+			var span = $.child(div_5);
+			var text = $.only_child(span, true);
+			var span_1 = $.sibling(span, 2);
+			var text_1 = $.only_child(span_1, true);
+
+			$.reset(div_5);
+			$.reset(div_3);
+
+			var node_3 = $.sibling(div_3, 2);
+
+			$.add_svelte_meta(
+				() => $.await(
+					node_3,
+					() => $.get(file).url,
+					($$anchor) => {
+						{
+							let $0 = $.derived(() => (date.getTime() - $.get(file).uploadedAt) / 1000 * 100);
+
+							$.add_svelte_meta(
+								() => Progress($$anchor, {
+									class: 'h-2 w-full grow',
+									get value() {
+										return $.get($0);
+									},
+									max: 100
+								}),
+								'component',
+								File_drop_zone,
+								101,
+								5,
+								{ componentTag: 'Progress' }
+							);
+						}
+					},
+					($$anchor, url) => {
+						$.add_svelte_meta(
+							() => Button($$anchor, {
+								variant: 'outline',
+								size: 'icon',
+								onclick: () => {
+									URL.revokeObjectURL($.get(url));
+
+									$.set(
+										files,
+										[
+											...$.get(files).slice(0, $.get(i)),
+											...$.get(files).slice($.get(i) + 1)
+										],
+										true
+									);
+								},
+
+								children: $.wrap_snippet(File_drop_zone, ($$anchor, $$slotProps) => {
+									$.add_svelte_meta(() => XIcon($$anchor, {}), 'component', File_drop_zone, 115, 6, { componentTag: 'XIcon' });
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							File_drop_zone,
+							107,
+							5,
+							{ componentTag: 'Button' }
+						);
+					}
+				),
+				'await',
+				File_drop_zone,
+				100,
+				4
+			);
+
+			$.reset(div_2);
+
+			$.template_effect(
+				($0) => {
+					$.set_text(text, $.get(file).name);
+					$.set_text(text_1, $0);
+				},
+				[() => FileDropZone.displaySize($.get(file).size)]
+			);
+
+			root_1.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		}),
+		'each',
+		File_drop_zone,
+		83,
+		2
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 703 src/lib/demos/file-drop-zone.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 86,
+			"column": 5,
+			"character": 2210
+		},
+		"end": {
+			"line": 94,
+			"column": 13,
+			"character": 2463
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 100,
+			"column": 4,
+			"character": 2670
+		},
+		"end": {
+			"line": 117,
+			"column": 12,
+			"character": 3069
+		}
+	}
+]
+
+=== 1004 src/lib/demos/github-button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Github_button[$.FILENAME] = 'src/lib/demos/github-button.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { GitHubButton, getStars } from '$lib/components/ui/github-button';
+
+export default function Github_button($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Github_button);
+
+	let stars = $.tag($.state(500), 'stars');
+	const repo = { owner: 'ieedan', repo: 'shadcn-svelte-extras' };
+
+	onMount(async () => {
+		$.set(stars, (await $.track_reactivity_loss(getStars({ ...repo, fallback: 500 })))(), true);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => GitHubButton($$anchor, {
+			get repo() {
+				return repo;
+			},
+
+			get stars() {
+				return $.get(stars);
+			}
+		}),
+		'component',
+		Github_button,
+		14,
+		0,
+		{ componentTag: 'GitHubButton' }
+	);
+
+	return $.pop($$exports);
+}
+=== 4952 src/lib/demos/image-cropper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Image_cropper[$.FILENAME] = 'src/lib/demos/image-cropper.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getFileFromUrl } from '$lib/components/ui/image-cropper';
+import * as ImageCropper from '$lib/components/ui/image-cropper';
+import { toast } from 'svelte-sonner';
+
+var root = $.from_html(`<!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!>`, 1);
+
+export default function Image_cropper($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Image_cropper);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => ImageCropper.Root, ($$anchor, ImageCropper_Root) => {
+			ImageCropper_Root($$anchor, {
+				src: 'https://github.com/shadcn.png',
+				onCropped: async (url) => {
+					// if you need the file for a form you can call getFileFromUrl with the cropped url
+					const file = (await $.track_reactivity_loss(getFileFromUrl(url)))();
+
+					console.log(...$.log_if_contains_state('log', file));
+				},
+
+				onUnsupportedFile: (file) => {
+					toast.error(`Unsupported file type: ${file.type}`);
+				},
+
+				children: $.wrap_snippet(Image_cropper, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_2();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => $.component(node_1, () => ImageCropper.UploadTrigger, ($$anchor, ImageCropper_UploadTrigger) => {
+							ImageCropper_UploadTrigger($$anchor, {
+								children: $.wrap_snippet(Image_cropper, ($$anchor, $$slotProps) => {
+									var fragment_2 = $.comment();
+									var node_2 = $.first_child(fragment_2);
+
+									$.add_svelte_meta(
+										() => $.component(node_2, () => ImageCropper.Preview, ($$anchor, ImageCropper_Preview) => {
+											ImageCropper_Preview($$anchor, {});
+										}),
+										'component',
+										Image_cropper,
+										20,
+										2,
+										{ componentTag: 'ImageCropper.Preview' }
+									);
+
+									$.append($$anchor, fragment_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Image_cropper,
+						19,
+						1,
+						{ componentTag: 'ImageCropper.UploadTrigger' }
+					);
+
+					var node_3 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_3, () => ImageCropper.Dialog, ($$anchor, ImageCropper_Dialog) => {
+							ImageCropper_Dialog($$anchor, {
+								children: $.wrap_snippet(Image_cropper, ($$anchor, $$slotProps) => {
+									var fragment_3 = root_1();
+									var node_4 = $.first_child(fragment_3);
+
+									$.add_svelte_meta(
+										() => $.component(node_4, () => ImageCropper.Cropper, ($$anchor, ImageCropper_Cropper) => {
+											ImageCropper_Cropper($$anchor, {});
+										}),
+										'component',
+										Image_cropper,
+										23,
+										2,
+										{ componentTag: 'ImageCropper.Cropper' }
+									);
+
+									var node_5 = $.sibling(node_4, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_5, () => ImageCropper.Controls, ($$anchor, ImageCropper_Controls) => {
+											ImageCropper_Controls($$anchor, {
+												children: $.wrap_snippet(Image_cropper, ($$anchor, $$slotProps) => {
+													var fragment_4 = root();
+													var node_6 = $.first_child(fragment_4);
+
+													$.add_svelte_meta(
+														() => $.component(node_6, () => ImageCropper.Cancel, ($$anchor, ImageCropper_Cancel) => {
+															ImageCropper_Cancel($$anchor, {});
+														}),
+														'component',
+														Image_cropper,
+														25,
+														3,
+														{ componentTag: 'ImageCropper.Cancel' }
+													);
+
+													var node_7 = $.sibling(node_6, 2);
+
+													$.add_svelte_meta(
+														() => $.component(node_7, () => ImageCropper.Crop, ($$anchor, ImageCropper_Crop) => {
+															ImageCropper_Crop($$anchor, {});
+														}),
+														'component',
+														Image_cropper,
+														26,
+														3,
+														{ componentTag: 'ImageCropper.Crop' }
+													);
+
+													$.append($$anchor, fragment_4);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Image_cropper,
+										24,
+										2,
+										{ componentTag: 'ImageCropper.Controls' }
+									);
+
+									$.append($$anchor, fragment_3);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Image_cropper,
+						22,
+						1,
+						{ componentTag: 'ImageCropper.Dialog' }
+					);
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Image_cropper,
+		7,
+		0,
+		{ componentTag: 'ImageCropper.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 9007 src/lib/demos/split-button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Split_button[$.FILENAME] = 'src/lib/demos/split-button.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as SplitButton from '$lib/components/ui/split-button';
+
+var root = $.add_locations($.from_html(`<span>Create a merge commit</span> <span class="text-muted-foreground text-xs">All commits from this branch will be added to the base branch via a merge commit.</span>`, 1), Split_button[$.FILENAME], [[22, 5], [23, 5]]);
+var root_1 = $.add_locations($.from_html(`<span>Squash and merge</span> <span class="text-muted-foreground text-xs">The 2 commits from this branch will be combined into one commit in the base branch.</span>`, 1), Split_button[$.FILENAME], [[28, 5], [29, 5]]);
+var root_2 = $.add_locations($.from_html(`<span>Rebase this branch onto the base branch</span> <span class="text-muted-foreground text-xs">The 2 commits from this branch will be rebased and added to the base branch.</span>`, 1), Split_button[$.FILENAME], [[34, 5], [35, 5]]);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+var root_5 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+export default function Split_button($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Split_button);
+
+	function sleep(ms) {
+		return new Promise((resolve) => setTimeout(resolve, ms));
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => SplitButton.Root, ($$anchor, SplitButton_Root) => {
+			SplitButton_Root($$anchor, {
+				onClickPromise: async () => {
+					(await $.track_reactivity_loss(sleep(1000)))();
+				},
+
+				children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_5();
+					var node_1 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => $.component(node_1, () => SplitButton.Action, ($$anchor, SplitButton_Action) => {
+							SplitButton_Action($$anchor, {
+								value: 'merge',
+								children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text = $.text('Merge changes');
+
+									$.append($$anchor, text);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Split_button,
+						14,
+						1,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_2 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_2, () => SplitButton.Action, ($$anchor, SplitButton_Action_1) => {
+							SplitButton_Action_1($$anchor, {
+								value: 'squash',
+								children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_1 = $.text('Squash and merge');
+
+									$.append($$anchor, text_1);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Split_button,
+						15,
+						1,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_3 = $.sibling(node_2, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_3, () => SplitButton.Action, ($$anchor, SplitButton_Action_2) => {
+							SplitButton_Action_2($$anchor, {
+								value: 'rebase',
+								children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+									$.next();
+
+									var text_2 = $.text('Rebase and merge');
+
+									$.append($$anchor, text_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Split_button,
+						16,
+						1,
+						{ componentTag: 'SplitButton.Action' }
+					);
+
+					var node_4 = $.sibling(node_3, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_4, () => SplitButton.Select, ($$anchor, SplitButton_Select) => {
+							SplitButton_Select($$anchor, {
+								children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+									var fragment_2 = root_4();
+									var node_5 = $.first_child(fragment_2);
+
+									$.add_svelte_meta(
+										() => $.component(node_5, () => SplitButton.SelectTrigger, ($$anchor, SplitButton_SelectTrigger) => {
+											SplitButton_SelectTrigger($$anchor, {});
+										}),
+										'component',
+										Split_button,
+										18,
+										2,
+										{ componentTag: 'SplitButton.SelectTrigger' }
+									);
+
+									var node_6 = $.sibling(node_5, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_6, () => SplitButton.SelectContent, ($$anchor, SplitButton_SelectContent) => {
+											SplitButton_SelectContent($$anchor, {
+												class: 'max-w-64',
+												children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+													var fragment_3 = $.comment();
+													var node_7 = $.first_child(fragment_3);
+
+													$.add_svelte_meta(
+														() => $.component(node_7, () => SplitButton.SelectGroup, ($$anchor, SplitButton_SelectGroup) => {
+															SplitButton_SelectGroup($$anchor, {
+																children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+																	var fragment_4 = root_3();
+																	var node_8 = $.first_child(fragment_4);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_8, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction) => {
+																			SplitButton_SelectAction($$anchor, {
+																				value: 'merge',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+																					var fragment_5 = root();
+
+																					$.next(2);
+																					root.hydrate_assign_locations(fragment_5);
+																					$.append($$anchor, fragment_5);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Split_button,
+																		21,
+																		4,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	var node_9 = $.sibling(node_8, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_9, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_1) => {
+																			SplitButton_SelectAction_1($$anchor, {
+																				value: 'squash',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+																					var fragment_6 = root_1();
+
+																					$.next(2);
+																					root_1.hydrate_assign_locations(fragment_6);
+																					$.append($$anchor, fragment_6);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Split_button,
+																		27,
+																		4,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	var node_10 = $.sibling(node_9, 2);
+
+																	$.add_svelte_meta(
+																		() => $.component(node_10, () => SplitButton.SelectAction, ($$anchor, SplitButton_SelectAction_2) => {
+																			SplitButton_SelectAction_2($$anchor, {
+																				value: 'rebase',
+																				class: 'flex flex-col gap-0.5',
+																				children: $.wrap_snippet(Split_button, ($$anchor, $$slotProps) => {
+																					var fragment_7 = root_2();
+
+																					$.next(2);
+																					root_2.hydrate_assign_locations(fragment_7);
+																					$.append($$anchor, fragment_7);
+																				}),
+																				$$slots: { default: true }
+																			});
+																		}),
+																		'component',
+																		Split_button,
+																		33,
+																		4,
+																		{ componentTag: 'SplitButton.SelectAction' }
+																	);
+
+																	$.append($$anchor, fragment_4);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Split_button,
+														20,
+														3,
+														{ componentTag: 'SplitButton.SelectGroup' }
+													);
+
+													$.append($$anchor, fragment_3);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Split_button,
+										19,
+										2,
+										{ componentTag: 'SplitButton.SelectContent' }
+									);
+
+									$.append($$anchor, fragment_2);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Split_button,
+						17,
+						1,
+						{ componentTag: 'SplitButton.Select' }
+					);
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Split_button,
+		9,
+		0,
+		{ componentTag: 'SplitButton.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 3578 src/routes/demos/[...path]/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/demos/[...path]/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import Delayed from '$lib/components/delayed.svelte';
+import { Spinner } from '$lib/components/ui/spinner/index.js';
+import { page } from '$app/state';
+import { Button } from '$lib/components/ui/button';
+import { MinimizeIcon } from '@lucide/svelte';
+
+var root = $.add_locations($.from_html(`<span class="text-muted-foreground flex items-center gap-2"><!> Loading...</span>`), _page[$.FILENAME], [[19, 3]]);
+var root_1 = $.add_locations($.from_html(`<div class="fixed top-4 right-4"><!></div>`), _page[$.FILENAME], [[28, 1]]);
+var root_2 = $.add_locations($.from_html(`<div class="flex min-h-dvh place-items-center justify-center"><!></div> <!>`, 1), _page[$.FILENAME], [[15, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const ComponentPromise = import(`$lib/demos/${$$props.data.path}.svelte`);
+	const from = $.tag($.derived(() => page.url.searchParams.get('from')), 'from');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => $.await(
+			node,
+			() => ComponentPromise,
+			($$anchor) => {
+				$.add_svelte_meta(
+					() => Delayed($$anchor, {
+						delay: 1000,
+						children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+							var span = root();
+							var node_2 = $.child(span);
+
+							$.add_svelte_meta(() => Spinner(node_2, {}), 'component', _page, 20, 4, { componentTag: 'Spinner' });
+							$.next();
+							$.reset(span);
+							root.hydrate_assign_locations(span);
+							$.append($$anchor, span);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					_page,
+					18,
+					2,
+					{ componentTag: 'Delayed' }
+				);
+			},
+			($$anchor, $$source) => {
+				var $$value = $.derived(() => {
+					var { default: Component } = $.get($$source);
+
+					return { Component };
+				});
+
+				var Component = $.derived(() => $.get($$value).Component);
+				var fragment_1 = $.comment();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.component(node_1, () => $.get(Component), ($$anchor, Component_1) => {
+						Component_1($$anchor, {});
+					}),
+					'component',
+					_page,
+					24,
+					2,
+					{ componentTag: 'Component' }
+				);
+
+				$.append($$anchor, fragment_1);
+			}
+		),
+		'await',
+		_page,
+		16,
+		1
+	);
+
+	$.reset(div);
+
+	var node_3 = $.sibling(div, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root_1();
+			var node_4 = $.child(div_1);
+
+			$.add_svelte_meta(
+				() => Button(node_4, {
+					get href() {
+						return $.get(from);
+					},
+					size: 'icon',
+					variant: 'ghost',
+					children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+						$.add_svelte_meta(() => MinimizeIcon($$anchor, {}), 'component', _page, 30, 3, { componentTag: 'MinimizeIcon' });
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				_page,
+				29,
+				2,
+				{ componentTag: 'Button' }
+			);
+
+			$.reset(div_1);
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_3, ($$render) => {
+				if ($.strict_equals($.get(from), null, false)) $$render(consequent);
+			}),
+			'if',
+			_page,
+			27,
+			0
+		);
+	}
+
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 715 src/routes/demos/[...path]/+page.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 10,
+			"column": 47,
+			"character": 350
+		},
+		"end": {
+			"line": 10,
+			"column": 51,
+			"character": 354
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 506
+		},
+		"end": {
+			"line": 25,
+			"column": 9,
+			"character": 798
+		}
+	}
+]
+

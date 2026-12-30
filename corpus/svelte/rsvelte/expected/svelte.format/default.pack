@@ -34036,6 +34036,704 @@ plain text with no script, no markup elements and no expressions
 
 <canvas bind:this={canvas}></canvas>
 
+=== 708 pattern/async/actions-and-directives-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import { fade } from "svelte/transition";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<div
+  use:second.action={first}
+  {@attach second.attach}
+  bind:clientWidth={second.width}
+></div>
+<div transition:fade={first.options} onclick={second.click}></div>
+<div in:fade={{ delay: first }} out:fade bind:this={second.element}></div>
+{#each second.list as item (item)}
+  <div animate:second.flip={first}></div>
+{/each}
+<svelte:window onkeydown={second.click} bind:scrollY={second.y} />
+
+=== 150 pattern/async/await-in-a-binding-is-refused.svelte	svelte
+<script>
+  import { load } from "./data.js";
+  let value = $state({});
+</script>
+
+<input bind:value={async () => await load(), (v) => (value = v)} />
+
+=== 143 pattern/async/await-in-a-directive-is-refused.svelte	svelte
+<script>
+  import { load } from "./data.js";
+  import { fade } from "svelte/transition";
+</script>
+
+<div transition:fade={await load()}></div>
+
+=== 772 pattern/async/awaits-that-keep-their-context.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const total = $derived((await load(1)) + (await load(id)) + id);
+  const text = $derived(
+    `${await load(2)} ${(await load(3)) ? await load(4) : id}`,
+  );
+  const nested = $derived(await other(await load(5), id));
+  const member = $derived((await load(6)).name);
+  const pair = $derived([await load(7), await load(8)]);
+  const object = $derived({
+    [await load(9)]: 1,
+    get [await load(10)]() {
+      return 1;
+    },
+    ...(await load(11)),
+  });
+  let { extra } = $props();
+</script>
+
+<p>{total} {text} {nested} {member} {pair} {object}</p>
+<p>
+  {(await load(12)) + (await load(13))}{(await load(14)).name}{extra ??
+    (await load(15))}
+</p>
+
+=== 580 pattern/async/boundary-with-waiting-content.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<svelte:boundary>
+  {@const value = await load(1)}
+  <p>{value}</p>
+  {#snippet pending()}
+    <p>loading</p>
+  {/snippet}
+  {#snippet failed(error)}
+    <p>{error.message}</p>
+  {/snippet}
+</svelte:boundary>
+<svelte:boundary failed={second.failed} onerror={second.report}>
+  {await load(2)}
+</svelte:boundary>
+
+=== 507 pattern/async/chained-conditions.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+{#if first}
+  a
+{:else if first.b}
+  b
+{:else if second}
+  c
+{:else if await load(1)}
+  d
+{:else if plain}
+  e
+{:else}
+  f
+{/if}
+{#if await load(2)}
+  <p>g</p>
+{:else if plain}
+  h
+{/if}
+{#if plain}
+  i
+{:else if await load(3)}
+  j
+{/if}
+
+=== 727 pattern/async/component-props-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<Child
+  value={await load(1)}
+  other={await load(await other(2))}
+  label="a {first}"
+/>
+<Child bind:value={second.name} />
+<Child bind:value={() => second.name, (v) => (second.name = v)} />
+<Child bind:this={second.child} />
+<Child {...await load(3)} {...second} />
+<Child --color={await load(4)} --size={first} />
+<second.Part {plain} />
+<Child>
+  {await load(5)}
+  {#snippet header()}
+    {first}
+  {/snippet}
+</Child>
+<Child {@attach second.attach} />
+
+=== 309 pattern/async/component-reads-a-waiting-const.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  let { extra } = $props();
+</script>
+
+{#if id}
+  {@const value = await load(id)}
+  {@const next = other(value)}
+  <Child {value} />
+  <Child name={next.name} />
+  <p>{value} and {next}</p>
+{/if}
+
+=== 374 pattern/async/component-reads-a-waiting-declaration.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  let { extra } = $props();
+</script>
+
+{#each [1, 2] as item}
+  {const value = await load(item)}
+  {let count = $state(value.length)}
+  {const double = $derived(count * 2)}
+  <Child {value} {double} />
+  <button onclick={() => count++}>{count}</button>
+{/each}
+
+=== 228 pattern/async/constant-read-by-a-boundary-snippet.svelte	svelte
+<script>
+  import { load } from "./load.js";
+
+  const count = await load();
+</script>
+
+<svelte:boundary>
+  {@const double = count * 2}
+  <p>{double}</p>
+
+  {#snippet failed()}
+    <p>{double}</p>
+  {/snippet}
+</svelte:boundary>
+
+=== 282 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	svelte
+<script>
+  import { load } from "./load.js";
+
+  const count = await load();
+</script>
+
+<svelte:boundary>
+  {@const double = count * 2}
+
+  {#snippet row()}
+    <p>{double}</p>
+  {/snippet}
+
+  {@render row()}
+
+  {#snippet pending()}
+    <p>{count}</p>
+  {/snippet}
+</svelte:boundary>
+
+=== 540 pattern/async/constants-that-wait-for-the-script.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+{#if plain}
+  {@const one = first.a + second.b}
+  {@const { x, y } = await load(1)}
+  {@const three = one + x}
+  {@const free = 1}
+  <p>{one} {x} {y} {three} {free}</p>
+{/if}
+{#snippet show(value)}
+  {@const copy = first[value]}
+  {copy}
+{/snippet}
+{@render show(plain)}
+
+=== 329 pattern/async/debug-reads-waiting-names.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+{@debug first, second, plain}
+{@debug plain}
+<p>{first}</p>
+
+=== 373 pattern/async/declarations-in-an-element-that-waits.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  let { extra } = $props();
+</script>
+
+<div title={await load(1)}>
+  {const value = await load(2)}
+  {const { a, b = value } = await load(3)}
+  {const later = value.name}
+  <p>{value} {a} {b} {later}</p>
+</div>
+<section>
+  {let plain = 1}
+  {plain}
+</section>
+
+=== 115 pattern/async/dynamic-element-that-awaits-its-tag.svelte	svelte
+<script>
+  import { load } from "./data.js";
+</script>
+
+<svelte:element this={await load(1)}>text</svelte:element>
+
+=== 434 pattern/async/dynamic-elements-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<svelte:element this={first.tag} class={await load(1)} title={plain}>
+  {await load(2)}
+</svelte:element>
+<svelte:element this={plain} {...second}></svelte:element>
+
+=== 279 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	svelte
+<script>
+  let { user } = $props();
+</script>
+
+{#if user}
+  {@const name = await user}
+  {@const label = `${name}!`}
+  <div>
+    {name}
+    {#snippet row()}<b>{label}</b>{/snippet}
+    {@render row()}
+  </div>
+  <p>{label}{#snippet other()}x{/snippet}{@render other()}</p>
+{/if}
+
+=== 408 pattern/async/head-and-title-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<svelte:head>
+  <title>{await load(1)} {plain}</title>
+  <meta name="description" content={await load(2)} />
+</svelte:head>
+<p>{first}</p>
+
+=== 81 pattern/async/inspect-tag-that-awaits.svelte	svelte
+<script>
+  import { load } from "./load.js";
+</script>
+
+{$inspect(await load())}
+
+=== 133 pattern/async/inspect-tags-that-wait.svelte	svelte
+<script>
+  import { load } from "./load.js";
+
+  const user = await load();
+</script>
+
+{$inspect(user)}
+<p>{user}{$inspect(user)}</p>
+
+=== 540 pattern/async/keys-and-promises-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+{#key await load(1)}
+  <p>a</p>
+{/key}
+{#key second.id}
+  <Child />
+{/key}
+{#await second.promise}
+  waiting
+{:then value}
+  {value}
+{:catch error}
+  {error}
+{/await}
+{#await await load(2) then value}
+  {value}
+{/await}
+{#await load(3) then { a = first }}
+  {a}
+{/await}
+
+=== 529 pattern/async/lists-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<ul>
+  {#each await load(1) as item, index (item.id)}
+    <li>{index}: {item.name}</li>
+  {:else}
+    <li>none</li>
+  {/each}
+</ul>
+{#each second.list as { a, b = first }}
+  {a}{b}
+{/each}
+{#each second.list as item}
+  <input bind:value={item.name} />
+{/each}
+
+=== 638 pattern/async/loops-that-assign-each-value.svelte	svelte
+<script>
+  import { load, use, writable } from "./load.js";
+
+  const store = writable(0);
+  let { items } = $props();
+  let target = {};
+  let latest = $state(0);
+  let first, second;
+
+  for await (var last of items) {
+    use(last);
+  }
+  for await (target.value of items) use(target);
+  for await (latest of items);
+  for await ({ first, rest: latest } of items) {
+    use(first);
+  }
+  for await ([second = await load()] of items) use(second);
+  for await ($store of items) use($store);
+  for await (const { name } of items) use(name);
+  for await (const plain of items);
+</script>
+
+{last}{target.value}{latest}{first}{second}{$store}
+
+=== 578 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	svelte
+<script>
+  import { load, use } from "./data.js";
+
+  const data = await load("/api", { first: 1, second: 2 });
+  const total = data.items
+    .filter((item) => item.ok)
+    .map((item) => item.price)
+    .reduce((a, b) => a + b, 0);
+  use(total, `a ${total} b`);
+  const { name = await load("name"), ...others } = data,
+    [head, , tail = total] = data.items;
+  let label = $derived(total > 1 ? "many" : "one");
+  class Box {
+    value = $state(total);
+  }
+  function box() {
+    return new Box();
+  }
+</script>
+
+<p>{name} {head} {tail} {label} {others.kind} {box().value}</p>
+
+=== 108 pattern/async/render-tag-that-awaits-its-snippet.svelte	svelte
+<script>
+  import { load } from "./data.js";
+</script>
+
+<div>{@render (await load(1))(await load(2))}</div>
+
+=== 229 pattern/async/slots-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  let { extra } = $props();
+</script>
+
+<Child>
+  <p slot="named" title={await load(1)}>{await load(2)}</p>
+</Child>
+
+=== 567 pattern/async/snippets-that-wait.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+{#snippet row(item, { size = second.size } = {})}
+  <b>{item}{size}</b>
+{/snippet}
+
+{#snippet body()}
+  {await load(1)}
+{/snippet}
+
+{@render row(await load(2), await load(3))}
+{@render row(first)}
+{@render body()}
+{@render second.snippet?.(plain)}
+<div>{@render first.snippet(await load(5))}</div>
+
+=== 1033 pattern/async/statements-of-a-waiting-script.svelte	svelte
+<script module>
+  export const shared = await import("./data.js");
+</script>
+
+<script>
+  import { load, use } from "./data.js";
+
+  let before = $state(0);
+  let { value, bound = $bindable(1), ...rest } = $props();
+  const id = $props.id();
+  await load("a");
+  use(before);
+  if (value) use(rest);
+  for (const item of await load("list")) {
+    use(item);
+  }
+  for await (const item of load("stream")) use(item);
+  let count = $state(await load("count"));
+  let list = $state([]);
+  let raw = $state.raw(await load("raw"));
+  const sum = $derived(count + (await load(before)));
+  const by = $derived.by(() => count * 2);
+  const {
+    a,
+    b: [c],
+  } = $derived(await load("pair"));
+  $effect(() => {
+    use(count);
+  });
+  $effect.pre(() => use(raw));
+  $inspect(count);
+  count = await load("again");
+  list.push(count);
+  export function reset() {
+    count = 0;
+  }
+  export const later = sum;
+</script>
+
+<button onclick={() => count++} {id}>
+  {count}
+  {sum}
+  {by}
+  {a}
+  {c}
+  {list.length}
+  {raw}
+  {bound}
+</button>
+
+=== 270 pattern/async/stores-that-wait.svelte	svelte
+<script>
+  import { load } from "./data.js";
+  import { other } from "./store.js";
+
+  const store = await load("store");
+  const doubled = $derived($store * 2);
+  function set() {
+    $store = 3;
+  }
+</script>
+
+<button onclick={set}>{$store} {doubled} {$other}</button>
+
+=== 433 pattern/async/text-and-markup.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<h1>{await load(1)}, {plain} and {first}</h1>
+{first}
+{@html await load(2)}
+{@html second.html}
+<div>{@html await load(3)}</div>
+<div>{@html first}</div>
+{derived}
+
+=== 323 pattern/async/title-reads-a-waiting-name.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<svelte:head>
+  <title>{first}</title>
+</svelte:head>
+
+=== 930 pattern/async/values-of-form-elements.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  const first = await load(id);
+  const second = await other(first);
+  let plain = $state("p");
+  const derived = $derived(second.name + plain);
+</script>
+
+<input value={await load(1)} checked={await load(2)} />
+<input type="checkbox" bind:checked={second.ok} />
+<input type="checkbox" bind:group={second.list} value={first} />
+<input bind:value={second.name} title={first} />
+<textarea value={await load(3)}></textarea>
+<textarea bind:value={second.name}></textarea>
+<div contenteditable="true" bind:innerHTML={second.html}></div>
+<select value={await load(4)}>
+  <option value={await load(5)}>{await load(6)}</option>
+  <option>{await load(7)}</option>
+  <option>{first}</option>
+</select>
+<select bind:value={second.name}>
+  {#each second.list as item}
+    <option value={item}>{item}</option>
+  {/each}
+</select>
+
+=== 616 pattern/async/values-of-one-element.svelte	svelte
+<script>
+  import { load, other } from "./data.js";
+  import Child from "./Child.svelte";
+
+  let id = $state(1);
+  let { extra } = $props();
+</script>
+
+<div
+  title={await load(1)}
+  class={[await load(2), "b"]}
+  class:active={await load(3)}
+  style:color={await load(4)}
+  style:width|important="{await load(5)}px"
+  data-id="a {await load(6)} {id}"
+  {...await load(7)}
+>
+  {await load(8)}
+</div>
+<p id={await load(await other(id))} lang={id} hidden={await load(9)}>text</p>
+<p class="a {await load(10)}" style="color: {await load(11)}">text</p>
+<p class:on={await load(12)} style:color={await load(13)}>text</p>
+
+=== 458 pattern/async/waterfall-comments.svelte	svelte
+<script>
+  import { load } from "./data.js";
+
+  let id = $state(1);
+  // svelte-ignore await_waterfall
+  const a = $derived(await load(id));
+  // svelte-ignore await_waterfall
+  const b = $derived(await load(id));
+  async function stream() {
+    for await (const part of load(id)) {
+      id += part;
+    }
+    // svelte-ignore await_reactivity_loss
+    for await (const part of load(id)) id += part;
+  }
+</script>
+
+<button onclick={stream}>{a} {b}</button>
+
 === 60 pattern/bind-dashed-name.svelte	svelte
 <script>
   let a = $state(0);

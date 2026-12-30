@@ -1,8 +1,9 @@
 //! Upstream's `validate_assignment`, and the pattern assignments this port does not lower.
 
+use oxc_ast::AstKind;
 use oxc_ast::ast::{
     AssignmentTarget, AssignmentTargetMaybeDefault, AssignmentTargetProperty, Expression,
-    IdentifierReference, MemberExpression, SimpleAssignmentTarget,
+    ForStatementLeft, IdentifierReference, MemberExpression, SimpleAssignmentTarget,
 };
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
@@ -210,6 +211,27 @@ fn for_each_written<'a>(target: &'a AssignmentTarget<'a>, f: &mut impl FnMut(Wri
 }
 
 impl RuneWalk<'_> {
+    /// Whether the innermost node is the instance script's own code, outside any function.
+    pub(super) fn in_instance_code(&self) -> bool {
+        self.frames.first().is_some_and(|f| !f.place.module)
+            && !self.frames.iter().any(|f| {
+                matches!(
+                    f.kind,
+                    AstKind::Function(_) | AstKind::ArrowFunctionExpression(_)
+                )
+            })
+    }
+
+    pub(super) fn check_head(
+        &self,
+        span: Span,
+        left: &ForStatementLeft<'_>,
+    ) -> Result<(), Diagnostic> {
+        left.as_assignment_target().map_or(Ok(()), |target| {
+            self.check_pattern_assignment(span, target, Target::Client)
+        })
+    }
+
     /// Refuses a `pattern`, written by the node at `span`, that writes a name the `target` reads
     /// through a signal or a call, or a member of a `$bindable` prop: a destructuring assignment
     /// needs upstream's per-path assignment, and upstream prints a `for … in` or `for … of` head

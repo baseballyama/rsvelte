@@ -19,7 +19,6 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         unquoted: bool,
         memo: &mut Memo<'o>,
     ) -> (Expression<'o>, bool) {
-        let meta = self.an.meta(expression);
         let mut built = self.expression(expression);
         if unquoted
             && needs_clsx(
@@ -30,7 +29,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         {
             built = self.b.runtime("clsx", [built]);
         }
-        (self.memoize(memo, expression, built, false), meta.has_state)
+        let has_state = self.may_change(expression);
+        (self.memoize(memo, expression, built, false), has_state)
     }
 
     /// Upstream `build_class_directives_object`: `{ name: value }`, memoized; whether a value reads
@@ -45,7 +45,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let AttributeValue::Class(e) = d.value else {
                 unreachable!("class directives")
             };
-            has_state |= self.an.meta(e).has_state;
+            has_state |= self.may_change(e);
             let built = self.expression(e);
             self.b.init(
                 d.name.text(self.source_text),

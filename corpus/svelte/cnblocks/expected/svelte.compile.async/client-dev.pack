@@ -1,0 +1,708 @@
+# rsvelte pack 1
+=== 4620 src/lib/components/base/InfoPopover.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+InfoPopover[$.FILENAME] = 'src/lib/components/base/InfoPopover.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { scale } from "svelte/transition";
+import { onMount, tick } from "svelte";
+
+var root = $.add_locations($.from_html(`<div class="fixed z-50 w-64 rounded-lg border border-border bg-card p-3 text-sm leading-normal text-foreground shadow-lg"> </div>`), InfoPopover[$.FILENAME], [[106, 2]]);
+var root_1 = $.add_locations($.from_html(`<div class="relative ml-1.5 inline-flex items-center align-middle"><button class="text-foreground/70 transition-[color] duration-150 ease-out hover:text-foreground" aria-label="More info"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"></path></svg></button> <!></div>`), InfoPopover[$.FILENAME], [[85, 0, [[86, 1, [[92, 2, [[99, 4]]]]]]]]);
+
+export default function InfoPopover($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, InfoPopover);
+
+	let isOpen = $.tag($.state(false), 'isOpen');
+	let popoverRef = $.tag($.state(void 0), 'popoverRef');
+	let triggerRef = $.tag($.state(void 0), 'triggerRef');
+	let coords = $.tag_proxy($.proxy({ top: 0, left: 0 }), 'coords');
+	let transform = $.tag($.state("translate(-50%, -100%)"), 'transform');
+
+	function toggle() {
+		$.set(isOpen, !$.get(isOpen));
+	}
+
+	async function updatePosition() {
+		if (!$.get(triggerRef)) return;
+		if (!$.get(popoverRef)) (await $.track_reactivity_loss(tick()))();
+		if (!$.get(popoverRef)) return;
+
+		const triggerRect = $.get(triggerRef).getBoundingClientRect();
+		const popoverRect = $.get(popoverRef).getBoundingClientRect();
+		const padding = 10;
+		let left = triggerRect.left + triggerRect.width / 2;
+		const halfWidth = popoverRect.width / 2;
+
+		if (left - halfWidth < padding) {
+			left = padding + halfWidth;
+		} else if (left + halfWidth > window.innerWidth - padding) {
+			left = window.innerWidth - padding - halfWidth;
+		}
+
+		coords.left = left;
+
+		const gap = 8;
+		const spaceAbove = triggerRect.top - gap - padding;
+		const spaceBelow = window.innerHeight - (triggerRect.bottom + gap + padding);
+		let top = triggerRect.top - gap;
+		let trans = "translate(-50%, -100%)";
+
+		if (spaceAbove < popoverRect.height && spaceBelow > spaceAbove) {
+			top = triggerRect.bottom + gap;
+			trans = "translate(-50%, 0)";
+		}
+
+		coords.top = top;
+		$.set(transform, trans, true);
+	}
+
+	function handleClickOutside(event) {
+		if ($.get(isOpen) && $.get(popoverRef) && !$.get(popoverRef).contains(event.target) && $.get(triggerRef) && !$.get(triggerRef).contains(event.target)) {
+			$.set(isOpen, false);
+		}
+	}
+
+	$.user_effect(() => {
+		if ($.get(isOpen)) {
+			updatePosition();
+			window.addEventListener("scroll", updatePosition, true);
+			window.addEventListener("resize", updatePosition);
+
+			return () => {
+				window.removeEventListener("scroll", updatePosition, true);
+				window.removeEventListener("resize", updatePosition);
+			};
+		}
+	});
+
+	onMount(() => {
+		document.addEventListener("click", handleClickOutside);
+
+		return () => {
+			document.removeEventListener("click", handleClickOutside);
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var button = $.child(div);
+
+	$.bind_this(button, ($$value) => $.set(triggerRef, $$value), () => $.get(triggerRef));
+
+	var node = $.sibling(button, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root();
+			var text = $.only_child(div_1, true);
+
+			$.bind_this(div_1, ($$value) => $.set(popoverRef, $$value), () => $.get(popoverRef));
+
+			$.template_effect(() => {
+				$.set_style(div_1, `top: ${coords.top ?? ''}px; left: ${coords.left ?? ''}px; transform: ${$.get(transform) ?? ''};`);
+				$.set_text(text, $$props.description);
+			});
+
+			$.transition(3, div_1, () => scale, () => ({ duration: 150, start: 0.95 }));
+			root.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(isOpen)) $$render(consequent);
+			}),
+			'if',
+			InfoPopover,
+			105,
+			1
+		);
+	}
+
+	$.reset(div);
+	$.delegated('click', button, toggle);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 5424 src/lib/components/ui/button/button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Button[$.FILENAME] = 'src/lib/components/ui/button/button.svelte';
+
+import { tv } from "tailwind-variants";
+import * as $ from 'svelte/internal/client';
+import { cn } from "$lib/utils.js";
+import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
+
+export const buttonVariants = tv({
+	base: "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+	variants: {
+		variant: {
+			default: "border border-primary bg-radial-[at_52%_-52%] from-primary/70 to-primary/95 text-sm text-primary-foreground shadow-md ring-0 inset-shadow-2xs shadow-zinc-950/30 inset-shadow-white/25 transition-[filter] duration-200 **:[text-shadow:0_1px_0_var(--color-primary)] active:brightness-95 dark:border-0 dark:from-primary dark:to-primary/70 dark:inset-shadow-white dark:hover:to-primary",
+			destructive: "text-destructive-foreground bg-destructive shadow-xs hover:bg-destructive/90",
+			outline: "border border-zinc-300 bg-linear-to-t from-muted to-background shadow-xs shadow-zinc-950/10 duration-200 hover:to-muted dark:border-border dark:from-muted/50 dark:hover:to-muted/50",
+			secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
+			ghost: "hover:bg-accent hover:text-accent-foreground",
+			link: "text-primary underline-offset-4 hover:underline",
+			neutral: "bg-foreground text-background hover:brightness-95",
+			mdefault: "bg-primary text-primary-foreground hover:brightness-95"
+		},
+		size: {
+			default: "h-9 px-4 py-2",
+			sm: "h-8 rounded-md px-3 text-xs",
+			lg: "h-10 rounded-md px-8",
+			extralg: "h-10 rounded-md px-8 md:h-12",
+			icon: "h-9 w-9"
+		}
+	},
+	defaultVariants: { variant: "default", size: "default" }
+});
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'ref',
+	'variant',
+	'size',
+	'href',
+	'type',
+	'loading',
+	'disabled',
+	'tabindex',
+	'onclick',
+	'onClickPromise',
+	'class',
+	'data-slot',
+	'children'
+]);
+
+var root = $.add_locations($.from_html(`<div class="flex animate-spin place-items-center justify-center"><!></div> <span class="sr-only">Loading</span>`, 1), Button[$.FILENAME], [[143, 2], [146, 2]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function Button($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Button);
+
+	let ref = $.prop($$props, 'ref', 15, null),
+		variant = $.prop($$props, 'variant', 3, "default"),
+		size = $.prop($$props, 'size', 3, "default"),
+		href = $.prop($$props, 'href', 3, undefined),
+		type = $.prop($$props, 'type', 3, "button"),
+		loading = $.prop($$props, 'loading', 7, false),
+		disabled = $.prop($$props, 'disabled', 3, false),
+		tabindex = $.prop($$props, 'tabindex', 3, 0),
+		dataSlot = $.prop($$props, 'data-slot', 3, "button"),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		$.validate_dynamic_element_tag(() => href() ? "a" : "button");
+		$.validate_void_dynamic_element(() => href() ? "a" : "button");
+
+		$.element(
+			node,
+			() => href() ? "a" : "button",
+			false,
+			($$element, $$anchor) => {
+				$.bind_this($$element, ($$value) => ref($$value), () => ref());
+
+				var event_handler = async (e) => {
+					$$props.onclick?.(e);
+
+					if ($.strict_equals(type(), undefined)) return;
+
+					if ($$props.onClickPromise) {
+						loading(true);
+						(await $.track_reactivity_loss($$props.onClickPromise(e)))();
+						loading(false);
+					}
+				};
+
+				$.attribute_effect(
+					$$element,
+					($0) => ({
+						...rest,
+						'data-slot': dataSlot(),
+						type: href() ? undefined : type(),
+						href: href() && !disabled() ? href() : undefined,
+						disabled: href() ? undefined : disabled() || loading(),
+						'aria-disabled': href() ? disabled() : undefined,
+						role: href() && disabled() ? "link" : undefined,
+						tabindex: href() && disabled() ? -1 : tabindex(),
+						class: $0,
+						onclick: event_handler
+					}),
+					[
+						() => cn(buttonVariants({ variant: variant(), size: size() }), $$props.class)
+					]
+				);
+
+				var fragment_1 = root_1();
+				var node_1 = $.first_child(fragment_1);
+
+				{
+					var consequent = ($$anchor) => {
+						var fragment_2 = root();
+						var div = $.first_child(fragment_2);
+						var node_2 = $.child(div);
+
+						$.add_svelte_meta(() => LoaderCircleIcon(node_2, { class: 'size-4' }), 'component', Button, 144, 3, { componentTag: 'LoaderCircleIcon' });
+						$.reset(div);
+						$.next(2);
+						root.hydrate_assign_locations(fragment_2);
+						$.append($$anchor, fragment_2);
+					};
+
+					$.add_svelte_meta(
+						() => $.if(node_1, ($$render) => {
+							if ($.strict_equals(type(), undefined, false) && loading()) $$render(consequent);
+						}),
+						'if',
+						Button,
+						142,
+						1
+					);
+				}
+
+				var node_3 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(() => $.snippet(node_3, () => $$props.children ?? $.noop), 'render', Button, 148, 1, { snippetName: 'children' });
+				$.append($$anchor, fragment_1);
+			},
+			void 0,
+			[113, 0]
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 7634 src/lib/components/ui/copy-button/copy-button.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Copy_button[$.FILENAME] = 'src/lib/components/ui/copy-button/copy-button.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "$lib/components/ui/tooltip";
+import { Button } from "$lib/components/ui/button";
+import { UseClipboard } from "$lib/hooks/use-clipboard.svelte";
+import { cn } from "$lib/utils.js";
+import { scale } from "svelte/transition";
+import Check from "@lucide/svelte/icons/check";
+import Copy from "@lucide/svelte/icons/copy";
+import X from "@lucide/svelte/icons/x";
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'text',
+	'icon',
+	'animationDuration',
+	'variant',
+	'size',
+	'onCopy',
+	'class'
+]);
+
+var root = $.add_locations($.from_html(`<div><!> <span class="sr-only">Copied</span></div>`), Copy_button[$.FILENAME], [[58, 5, [[60, 6]]]]);
+var root_1 = $.add_locations($.from_html(`<div><!> <span class="sr-only">Failed to copy</span></div>`), Copy_button[$.FILENAME], [[63, 5, [[65, 6]]]]);
+var root_2 = $.add_locations($.from_html(`<div><!> <span class="sr-only">Copy</span></div>`), Copy_button[$.FILENAME], [[68, 5, [[74, 6]]]]);
+var root_3 = $.from_html(`<!> <!>`, 1);
+
+export default function Copy_button($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Copy_button);
+
+	// interface Props extends Omit<ButtonProps, "href"> {
+	// 	text: string;
+	// 	icon?: Snippet<[]>;
+	// 	animationDuration?: number;
+	// 	onCopy?: (status: UseClipboard["status"]) => void;
+	// }
+	let animationDuration = $.prop($$props, 'animationDuration', 3, 300),
+		variant = $.prop($$props, 'variant', 3, "ghost"),
+		size = $.prop($$props, 'size', 3, "icon"),
+		restProps = $.rest_props($$props, rest_excludes, 'restProps');
+
+	const clipboard = new UseClipboard({ delay: 1500 });
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => TooltipProvider($$anchor, {
+			delayDuration: 200,
+			children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+				$.add_svelte_meta(
+					() => Tooltip($$anchor, {
+						children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+							var fragment_2 = root_3();
+							var node = $.first_child(fragment_2);
+
+							$.add_svelte_meta(
+								() => TooltipTrigger(node, {
+									get class() {
+										return $$props.class;
+									},
+
+									children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+										{
+											let $0 = $.derived(() => cn("z-50 h-8 w-8"));
+
+											$.add_svelte_meta(
+												() => Button($$anchor, $.spread_props(() => restProps, {
+													get variant() {
+														return variant();
+													},
+
+													get size() {
+														return size();
+													},
+
+													get class() {
+														return $.get($0);
+													},
+													type: 'button',
+													name: 'copy',
+													tabindex: -1,
+													onclick: async () => {
+														const status = (await $.track_reactivity_loss(clipboard.copy($$props.text)))();
+
+														$$props.onCopy?.(status);
+													},
+
+													children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+														var fragment_4 = $.comment();
+														var node_1 = $.first_child(fragment_4);
+
+														{
+															var consequent = ($$anchor) => {
+																var div = root();
+																var node_2 = $.child(div);
+
+																$.add_svelte_meta(() => Check(node_2, { class: 'size-3.5! text-[#10B981]' }), 'component', Copy_button, 59, 6, { componentTag: 'Check' });
+																$.next(2);
+																$.reset(div);
+																$.transition(1, div, () => scale, () => ({ duration: animationDuration(), start: 0.5 }));
+																root.hydrate_assign_locations(div);
+																$.append($$anchor, div);
+															};
+
+															var consequent_1 = ($$anchor) => {
+																var div_1 = root_1();
+																var node_3 = $.child(div_1);
+
+																$.add_svelte_meta(() => X(node_3, { class: 'size-3.5!' }), 'component', Copy_button, 64, 6, { componentTag: 'X' });
+																$.next(2);
+																$.reset(div_1);
+																$.transition(1, div_1, () => scale, () => ({ duration: animationDuration(), start: 0.5 }));
+																root_1.hydrate_assign_locations(div_1);
+																$.append($$anchor, div_1);
+															};
+
+															var alternate_1 = ($$anchor) => {
+																var div_2 = root_2();
+																var node_4 = $.child(div_2);
+
+																{
+																	var consequent_2 = ($$anchor) => {
+																		var fragment_5 = $.comment();
+																		var node_5 = $.first_child(fragment_5);
+
+																		$.add_svelte_meta(() => $.snippet(node_5, () => $$props.icon), 'render', Copy_button, 70, 7, { snippetName: 'icon' });
+																		$.append($$anchor, fragment_5);
+																	};
+
+																	var alternate = ($$anchor) => {
+																		$.add_svelte_meta(() => Copy($$anchor, { class: 'size-3.5! opacity-50' }), 'component', Copy_button, 72, 7, { componentTag: 'Copy' });
+																	};
+
+																	$.add_svelte_meta(
+																		() => $.if(node_4, ($$render) => {
+																			if ($$props.icon) $$render(consequent_2); else $$render(alternate, -1);
+																		}),
+																		'if',
+																		Copy_button,
+																		69,
+																		6
+																	);
+																}
+
+																$.next(2);
+																$.reset(div_2);
+																$.transition(1, div_2, () => scale, () => ({ duration: animationDuration(), start: 0.5 }));
+																root_2.hydrate_assign_locations(div_2);
+																$.append($$anchor, div_2);
+															};
+
+															$.add_svelte_meta(
+																() => $.if(node_1, ($$render) => {
+																	if ($.strict_equals(clipboard.status, "success")) $$render(consequent); else if ($.strict_equals(clipboard.status, "failure")) $$render(consequent_1, 1); else $$render(alternate_1, -1);
+																}),
+																'if',
+																Copy_button,
+																57,
+																4
+															);
+														}
+
+														$.append($$anchor, fragment_4);
+													}),
+													$$slots: { default: true }
+												})),
+												'component',
+												Copy_button,
+												44,
+												3,
+												{ componentTag: 'Button' }
+											);
+										}
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Copy_button,
+								43,
+								2,
+								{ componentTag: 'TooltipTrigger' }
+							);
+
+							var node_6 = $.sibling(node, 2);
+
+							$.add_svelte_meta(
+								() => TooltipContent(node_6, {
+									align: 'center',
+									side: 'top',
+									class: 'z-50 px-2 py-1 text-[10px]',
+									children: $.wrap_snippet(Copy_button, ($$anchor, $$slotProps) => {
+										$.next();
+
+										var text_1 = $.text('Copy Code');
+
+										$.append($$anchor, text_1);
+									}),
+									$$slots: { default: true }
+								}),
+								'component',
+								Copy_button,
+								79,
+								2,
+								{ componentTag: 'TooltipContent' }
+							);
+
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Copy_button,
+					42,
+					1,
+					{ componentTag: 'Tooltip' }
+				);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Copy_button,
+		41,
+		0,
+		{ componentTag: 'TooltipProvider' }
+	);
+
+	return $.pop($$exports);
+}
+=== 5980 src/lib/web/docs/DocsCodeBlock.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+DocsCodeBlock[$.FILENAME] = 'src/lib/web/docs/DocsCodeBlock.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { UseClipboard } from "$lib/hooks/use-clipboard.svelte";
+import { cn } from "$lib/utils";
+import CodeIcon from "@lucide/svelte/icons/code";
+import { Svelte, Terminal, CSS, TypeScript } from "$lib/components/icons";
+import CheckIcon from "@lucide/svelte/icons/check";
+import CopyIcon from "@lucide/svelte/icons/copy";
+import Code from "$lib/components/ui/code/code.svelte";
+import { scale } from "svelte/transition";
+
+var root = $.add_locations($.from_html(`<span><!></span>`), DocsCodeBlock[$.FILENAME], [[59, 5]]);
+var root_1 = $.add_locations($.from_html(`<span><!></span>`), DocsCodeBlock[$.FILENAME], [[63, 5]]);
+var root_2 = $.add_locations($.from_html(`<div class="flex h-10 items-center justify-between border-b border-neutral-300/50 bg-neutral-200/30 pr-2.5 pl-4 dark:border-neutral-800/60 dark:bg-neutral-900/30"><div class="flex items-center gap-2"><!> <span class="text-[13px] leading-none font-medium text-neutral-500"> </span></div> <button class="relative flex h-7 w-7 items-center justify-center rounded-md text-foreground outline-none focus-visible:ring-1 dark:text-neutral-500 dark:focus-visible:ring-neutral-800"><!></button></div>`), DocsCodeBlock[$.FILENAME], [[34, 2, [[37, 3, [[49, 4]]], [54, 3]]]]);
+var root_3 = $.add_locations($.from_html(`<div><!> <div><!></div></div>`), DocsCodeBlock[$.FILENAME], [[27, 0, [[70, 1]]]]);
+
+export default function DocsCodeBlock($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DocsCodeBlock);
+
+	// import TerminalIcon from "@lucide/svelte/icons/terminal";
+	let code = $.prop($$props, 'code', 3, ""),
+		fileName = $.prop($$props, 'fileName', 3, ""),
+		lang = $.prop($$props, 'lang', 3, "bash"),
+		_class = $.prop($$props, 'class', 3, "");
+
+	let copyCode = new UseClipboard({ delay: 1000 });
+
+	let handleCopy = async () => {
+		(await $.track_reactivity_loss(copyCode.copy(code())))();
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_3();
+	var node = $.child(div);
+
+	{
+		var consequent_5 = ($$anchor) => {
+			var div_1 = root_2();
+			var div_2 = $.child(div_1);
+			var node_1 = $.child(div_2);
+
+			{
+				var consequent = ($$anchor) => {
+					$.add_svelte_meta(() => Terminal($$anchor, {}), 'component', DocsCodeBlock, 39, 5, { componentTag: 'Terminal' });
+				};
+
+				var consequent_1 = ($$anchor) => {
+					$.add_svelte_meta(() => Svelte($$anchor, {}), 'component', DocsCodeBlock, 41, 5, { componentTag: 'Svelte' });
+				};
+
+				var consequent_2 = ($$anchor) => {
+					$.add_svelte_meta(() => CSS($$anchor, {}), 'component', DocsCodeBlock, 43, 5, { componentTag: 'CSS' });
+				};
+
+				var consequent_3 = ($$anchor) => {
+					$.add_svelte_meta(() => TypeScript($$anchor, {}), 'component', DocsCodeBlock, 45, 5, { componentTag: 'TypeScript' });
+				};
+
+				var alternate = ($$anchor) => {
+					$.add_svelte_meta(() => CodeIcon($$anchor, { size: 14, class: 'text-neutral-500 dark:text-neutral-600' }), 'component', DocsCodeBlock, 47, 5, { componentTag: 'CodeIcon' });
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.strict_equals(lang(), "bash")) $$render(consequent); else if ($.strict_equals(lang(), "svelte")) $$render(consequent_1, 1); else if ($.strict_equals(lang(), "css")) $$render(consequent_2, 2); else if ($.strict_equals(lang(), "typescript")) $$render(consequent_3, 3); else $$render(alternate, -1);
+					}),
+					'if',
+					DocsCodeBlock,
+					38,
+					4
+				);
+			}
+
+			var span = $.sibling(node_1, 2);
+			var text = $.only_child(span, true);
+
+			$.reset(div_2);
+
+			var button = $.sibling(div_2, 2);
+			var node_2 = $.child(button);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var span_1 = root();
+					var node_3 = $.child(span_1);
+
+					$.add_svelte_meta(() => CheckIcon(node_3, { size: 14 }), 'component', DocsCodeBlock, 60, 6, { componentTag: 'CheckIcon' });
+					$.reset(span_1);
+					$.transition(1, span_1, () => scale, () => ({ start: 0.6 }));
+					root.hydrate_assign_locations(span_1);
+					$.append($$anchor, span_1);
+				};
+
+				var alternate_1 = ($$anchor) => {
+					var span_2 = root_1();
+					var node_4 = $.child(span_2);
+
+					$.add_svelte_meta(() => CopyIcon(node_4, { size: 14 }), 'component', DocsCodeBlock, 64, 6, { componentTag: 'CopyIcon' });
+					$.reset(span_2);
+					$.transition(1, span_2, () => scale, () => ({ start: 0.6 }));
+					root_1.hydrate_assign_locations(span_2);
+					$.append($$anchor, span_2);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if ($.strict_equals(copyCode.status, "success")) $$render(consequent_4); else $$render(alternate_1, -1);
+					}),
+					'if',
+					DocsCodeBlock,
+					58,
+					4
+				);
+			}
+
+			$.reset(button);
+			$.reset(div_1);
+			$.template_effect(() => $.set_text(text, fileName()));
+			$.delegated('click', button, handleCopy);
+			root_2.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (fileName()) $$render(consequent_5);
+			}),
+			'if',
+			DocsCodeBlock,
+			33,
+			1
+		);
+	}
+
+	var div_3 = $.sibling(node, 2);
+	var node_5 = $.child(div_3);
+
+	$.add_svelte_meta(
+		() => Code(node_5, {
+			class: 'no-scrollbar border-none [&_pre]:no-scrollbar',
+			get code() {
+				return code();
+			},
+
+			get lang() {
+				return lang();
+			},
+			hideLines: true
+		}),
+		'component',
+		DocsCodeBlock,
+		71,
+		2,
+		{ componentTag: 'Code' }
+	);
+
+	$.reset(div_3);
+	$.reset(div);
+
+	$.template_effect(($0) => $.set_class(div, 1, $0), [
+		() => $.clsx(cn("relative overflow-hidden rounded-xl border border-neutral-300/50 bg-neutral-200/30 dark:border-neutral-800/60 dark:bg-neutral-900/40", _class()))
+	]);
+
+	root_3.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);

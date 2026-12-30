@@ -4113,6 +4113,74 @@
 [{"startLine":0,"endLine":3}]
 === 30 pattern/ambient-names/Chart.svelte	folding.json
 [{"startLine":0,"endLine":12}]
+=== 29 pattern/async/actions-and-directives-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":9}]
+=== 29 pattern/async/await-in-a-binding-is-refused.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 29 pattern/async/await-in-a-directive-is-refused.svelte	folding.json
+[{"startLine":0,"endLine":2}]
+=== 30 pattern/async/awaits-that-keep-their-context.svelte	folding.json
+[{"startLine":0,"endLine":11}]
+=== 89 pattern/async/boundary-with-waiting-content.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":11,"endLine":19},{"startLine":21,"endLine":22}]
+=== 29 pattern/async/chained-conditions.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 59 pattern/async/component-props-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":18,"endLine":22}]
+=== 29 pattern/async/component-reads-a-waiting-const.svelte	folding.json
+[{"startLine":0,"endLine":5}]
+=== 29 pattern/async/component-reads-a-waiting-declaration.svelte	folding.json
+[{"startLine":0,"endLine":5}]
+=== 58 pattern/async/constant-read-by-a-boundary-snippet.svelte	folding.json
+[{"startLine":0,"endLine":3},{"startLine":6,"endLine":12}]
+=== 58 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	folding.json
+[{"startLine":0,"endLine":3},{"startLine":6,"endLine":17}]
+=== 29 pattern/async/constants-that-wait-for-the-script.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 29 pattern/async/debug-reads-waiting-names.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 88 pattern/async/declarations-in-an-element-that-waits.svelte	folding.json
+[{"startLine":0,"endLine":5},{"startLine":8,"endLine":12},{"startLine":14,"endLine":16}]
+=== 29 pattern/async/dynamic-element-that-awaits-its-tag.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 59 pattern/async/dynamic-elements-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":11,"endLine":12}]
+=== 58 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":7,"endLine":10}]
+=== 59 pattern/async/head-and-title-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":11,"endLine":13}]
+=== 29 pattern/async/inspect-tag-that-awaits.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 29 pattern/async/inspect-tags-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":3}]
+=== 29 pattern/async/keys-and-promises-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 59 pattern/async/lists-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":11,"endLine":16}]
+=== 30 pattern/async/loops-that-assign-each-value.svelte	folding.json
+[{"startLine":0,"endLine":20}]
+=== 30 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	folding.json
+[{"startLine":0,"endLine":34}]
+=== 29 pattern/async/render-tag-that-awaits-its-snippet.svelte	folding.json
+[{"startLine":0,"endLine":1}]
+=== 57 pattern/async/slots-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":5},{"startLine":8,"endLine":9}]
+=== 29 pattern/async/snippets-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 58 pattern/async/statements-of-a-waiting-script.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":4,"endLine":33}]
+=== 29 pattern/async/stores-that-wait.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 29 pattern/async/text-and-markup.svelte	folding.json
+[{"startLine":0,"endLine":8}]
+=== 59 pattern/async/title-reads-a-waiting-name.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":11,"endLine":12}]
+=== 89 pattern/async/values-of-form-elements.svelte	folding.json
+[{"startLine":0,"endLine":8},{"startLine":18,"endLine":21},{"startLine":23,"endLine":26}]
+=== 58 pattern/async/values-of-one-element.svelte	folding.json
+[{"startLine":0,"endLine":5},{"startLine":8,"endLine":17}]
+=== 30 pattern/async/waterfall-comments.svelte	folding.json
+[{"startLine":0,"endLine":14}]
 === 29 pattern/bind-dashed-name.svelte	folding.json
 [{"startLine":0,"endLine":1}]
 === 29 pattern/bind-dollar-store-member-name.svelte	folding.json

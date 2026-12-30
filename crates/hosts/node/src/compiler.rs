@@ -37,12 +37,14 @@ pub fn compile_module(
     root_dir: Option<String>,
     generate: Option<&str>,
     dev: bool,
+    experimental_async: bool,
 ) -> Result<Vec<String>, String> {
     let options = ModuleCompileOptions {
         generate: target(generate)?,
         dev,
         filename: named(filename),
         root_dir,
+        experimental_async,
     };
     Ok(module_outcome(source, &options))
 }

@@ -1,0 +1,1209 @@
+# rsvelte pack 1
+=== 12003 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Settings_module[$.FILENAME] = 'src/routes/(admin)/account/(menu)/settings/settings_module.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { enhance, applyAction } from "$app/forms";
+import { page } from "$app/stores";
+
+var root = $.add_locations($.from_html(`<div class="text-xl font-bold mb-3 w-48 md:pr-8 flex-none"> </div>`), Settings_module[$.FILENAME], [[68, 4]]);
+var root_1 = $.add_locations($.from_svg(`<svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`), Settings_module[$.FILENAME], [[76, 12, [[81, 15]]]]);
+var root_2 = $.add_locations($.from_html(`<div><!> <span> </span></div>`), Settings_module[$.FILENAME], [[74, 8, [[90, 10]]]]);
+var root_3 = $.add_locations($.from_html(`<label><span class="text-sm text-gray-500"> </span></label>`), Settings_module[$.FILENAME], [[101, 12, [[102, 14]]]]);
+var root_4 = $.add_locations($.from_html(`<input/>`), Settings_module[$.FILENAME], [[106, 12]]);
+var root_5 = $.add_locations($.from_html(`<div class="text-lg mb-3"> </div>`), Settings_module[$.FILENAME], [[119, 12]]);
+var root_6 = $.from_html(`<!> <!>`, 1);
+var root_7 = $.add_locations($.from_html(`<p class="text-red-700 text-sm font-bold mt-1"> </p>`), Settings_module[$.FILENAME], [[124, 10]]);
+var root_8 = $.add_locations($.from_html(`<span class="loading loading-spinner loading-md align-middle mx-3"></span>`), Settings_module[$.FILENAME], [[139, 16]]);
+var root_9 = $.add_locations($.from_html(`<div><button type="submit"><!></button></div>`), Settings_module[$.FILENAME], [[130, 10, [[131, 12]]]]);
+var root_10 = $.add_locations($.from_html(`<a class="mt-1"><button> </button></a>`), Settings_module[$.FILENAME], [[149, 10, [[150, 12]]]]);
+var root_11 = $.add_locations($.from_html(`<!> <form class="form-widget flex flex-col" method="POST"><!> <!> <!></form>`, 1), Settings_module[$.FILENAME], [[93, 6]]);
+var root_12 = $.add_locations($.from_html(`<div><div class="text-l font-bold"> </div> <div class="text-base"> </div></div> <a href="/account/settings"><button class="btn btn-outline btn-sm mt-3 min-w-[145px]">Return to Settings</button></a>`, 1), Settings_module[$.FILENAME], [[162, 6, [[163, 8], [164, 8]]], [166, 6, [[167, 8]]]]);
+var root_13 = $.add_locations($.from_html(`<div class="card p-6 pb-7 mt-8 max-w-xl flex flex-col md:flex-row shadow-sm"><!> <div class="w-full min-w-48"><!></div></div>`), Settings_module[$.FILENAME], [[66, 0, [[71, 2]]]]);
+
+export default function Settings_module($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Settings_module);
+
+	const $page = () => (
+		$.validate_store(page, 'page'),
+		$.store_get(page, '$page', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	const fieldError = (liveForm, name) => {
+		let errors = liveForm?.errorFields ?? [];
+
+		return errors.includes(name);
+	};
+
+	// Page state
+	let loading = $.tag($.state(false), 'loading');
+
+	let showSuccess = $.tag($.state(false), 'showSuccess');
+
+	// default is "text"
+	// Module context
+	let editable = $.prop($$props, 'editable', 3, false),
+		dangerous = $.prop($$props, 'dangerous', 3, false),
+		title = $.prop($$props, 'title', 3, ""),
+		message = $.prop($$props, 'message', 3, ""),
+		formTarget = $.prop($$props, 'formTarget', 3, ""),
+		successTitle = $.prop($$props, 'successTitle', 3, "Success"),
+		successBody = $.prop($$props, 'successBody', 3, ""),
+		editButtonTitle = $.prop($$props, 'editButtonTitle', 3, null),
+		editLink = $.prop($$props, 'editLink', 3, null),
+		saveButtonTitle = $.prop($$props, 'saveButtonTitle', 3, "Save");
+
+	const handleSubmit = () => {
+		$.set(loading, true);
+
+		return async ({ update, result }) => {
+			(await $.track_reactivity_loss(update({ reset: false })))();
+			(await $.track_reactivity_loss(applyAction(result)))();
+			$.set(loading, false);
+
+			if ($.strict_equals(result.type, "success")) {
+				$.set(showSuccess, true);
+			}
+		};
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_13();
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root();
+			var text = $.only_child(div_1, true);
+
+			$.template_effect(() => $.set_text(text, title()));
+			root.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (title()) $$render(consequent);
+			}),
+			'if',
+			Settings_module,
+			67,
+			2
+		);
+	}
+
+	var div_2 = $.sibling(node, 2);
+	var node_1 = $.child(div_2);
+
+	{
+		var consequent_9 = ($$anchor) => {
+			var fragment = root_11();
+			var node_2 = $.first_child(fragment);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var div_3 = root_2();
+					var node_3 = $.child(div_3);
+
+					{
+						var consequent_1 = ($$anchor) => {
+							var svg = root_1();
+
+							root_1.hydrate_assign_locations(svg);
+							$.append($$anchor, svg);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if (dangerous()) $$render(consequent_1);
+							}),
+							'if',
+							Settings_module,
+							75,
+							10
+						);
+					}
+
+					var span = $.sibling(node_3, 2);
+					var text_1 = $.only_child(span, true);
+
+					$.reset(div_3);
+
+					$.template_effect(() => {
+						$.set_class(div_3, 1, `mb-6 ${dangerous() ? 'alert alert-warning' : ''}`);
+						$.set_text(text_1, message());
+					});
+
+					root_2.hydrate_assign_locations(div_3);
+					$.append($$anchor, div_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_2, ($$render) => {
+						if (message()) $$render(consequent_2);
+					}),
+					'if',
+					Settings_module,
+					73,
+					6
+				);
+			}
+
+			var form = $.sibling(node_2, 2);
+			var node_4 = $.child(form);
+
+			$.add_svelte_meta(
+				() => $.each(node_4, 17, () => $$props.fields, $.index, ($$anchor, field) => {
+					var fragment_1 = root_6();
+					var node_5 = $.first_child(fragment_1);
+
+					{
+						var consequent_3 = ($$anchor) => {
+							var label = root_3();
+							var span_1 = $.child(label);
+							var text_2 = $.only_child(span_1, true);
+
+							$.reset(label);
+
+							$.template_effect(() => {
+								$.set_attribute(label, 'for', $.get(field).id);
+								$.set_text(text_2, $.get(field).label);
+							});
+
+							root_3.hydrate_assign_locations(label);
+							$.append($$anchor, label);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_5, ($$render) => {
+								if ($.get(field).label) $$render(consequent_3);
+							}),
+							'if',
+							Settings_module,
+							100,
+							10
+						);
+					}
+
+					var node_6 = $.sibling(node_5, 2);
+
+					{
+						var consequent_4 = ($$anchor) => {
+							var input = root_4();
+
+							$.remove_input_defaults(input);
+
+							$.template_effect(
+								($0) => {
+									$.set_attribute(input, 'id', $.get(field).id);
+									$.set_attribute(input, 'name', $.get(field).id);
+									$.set_attribute(input, 'type', $.get(field).inputType ?? "text");
+									input.disabled = !editable();
+									$.set_attribute(input, 'placeholder', $.get(field).placeholder ?? $.get(field).label ?? "");
+									$.set_class(input, 1, `${$0 ?? ''} input-sm mt-1 input input-bordered w-full max-w-xs mb-3 text-base py-4`);
+
+									$.set_value(input, $page().form
+										? $page().form[$.get(field).id]
+										: $.get(field).initialValue);
+
+									$.set_attribute(input, 'maxlength', $.get(field).maxlength ? $.get(field).maxlength : null);
+								},
+								[
+									() => fieldError($page()?.form, $.get(field).id) ? 'input-error' : ''
+								]
+							);
+
+							root_4.hydrate_assign_locations(input);
+							$.append($$anchor, input);
+						};
+
+						var alternate = ($$anchor) => {
+							var div_4 = root_5();
+							var text_3 = $.only_child(div_4, true);
+
+							$.template_effect(() => $.set_text(text_3, $.get(field).initialValue));
+							root_5.hydrate_assign_locations(div_4);
+							$.append($$anchor, div_4);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_6, ($$render) => {
+								if (editable()) $$render(consequent_4); else $$render(alternate, -1);
+							}),
+							'if',
+							Settings_module,
+							105,
+							10
+						);
+					}
+
+					$.append($$anchor, fragment_1);
+				}),
+				'each',
+				Settings_module,
+				99,
+				8
+			);
+
+			var node_7 = $.sibling(node_4, 2);
+
+			{
+				var consequent_5 = ($$anchor) => {
+					var p = root_7();
+					var text_4 = $.only_child(p, true);
+
+					$.template_effect(() => $.set_text(text_4, $page()?.form?.errorMessage));
+					root_7.hydrate_assign_locations(p);
+					$.append($$anchor, p);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_7, ($$render) => {
+						if ($page()?.form?.errorMessage) $$render(consequent_5);
+					}),
+					'if',
+					Settings_module,
+					123,
+					8
+				);
+			}
+
+			var node_8 = $.sibling(node_7, 2);
+
+			{
+				var consequent_7 = ($$anchor) => {
+					var div_5 = root_9();
+					var button = $.child(div_5);
+					var node_9 = $.child(button);
+
+					{
+						var consequent_6 = ($$anchor) => {
+							var span_2 = root_8();
+
+							root_8.hydrate_assign_locations(span_2);
+							$.append($$anchor, span_2);
+						};
+
+						var alternate_1 = ($$anchor) => {
+							var text_5 = $.text();
+
+							$.template_effect(() => $.set_text(text_5, saveButtonTitle()));
+							$.append($$anchor, text_5);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_9, ($$render) => {
+								if ($.get(loading)) $$render(consequent_6); else $$render(alternate_1, -1);
+							}),
+							'if',
+							Settings_module,
+							138,
+							14
+						);
+					}
+
+					$.reset(button);
+					$.reset(div_5);
+
+					$.template_effect(() => {
+						$.set_class(button, 1, `ml-auto btn btn-sm mt-3 min-w-[145px] ${dangerous() ? 'btn-error' : 'btn-primary btn-outline'}`);
+						button.disabled = $.get(loading);
+					});
+
+					root_9.hydrate_assign_locations(div_5);
+					$.append($$anchor, div_5);
+				};
+
+				var consequent_8 = ($$anchor) => {
+					var a = root_10();
+					var button_1 = $.child(a);
+					var text_6 = $.only_child(button_1, true);
+
+					$.reset(a);
+
+					$.template_effect(() => {
+						$.set_attribute(a, 'href', editLink());
+						$.set_class(button_1, 1, `btn btn-outline btn-sm ${dangerous() ? 'btn-error' : ''} min-w-[145px]`);
+						$.set_text(text_6, editButtonTitle());
+					});
+
+					root_10.hydrate_assign_locations(a);
+					$.append($$anchor, a);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_8, ($$render) => {
+						if (editable()) $$render(consequent_7); else if (editButtonTitle() && editLink()) $$render(consequent_8, 1);
+					}),
+					'if',
+					Settings_module,
+					129,
+					8
+				);
+			}
+
+			$.reset(form);
+			$.action(form, ($$node, $$action_arg) => enhance?.($$node, $$action_arg), () => handleSubmit);
+			$.template_effect(() => $.set_attribute(form, 'action', formTarget()));
+			root_11.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		var alternate_2 = ($$anchor) => {
+			var fragment_3 = root_12();
+			var div_6 = $.first_child(fragment_3);
+			var div_7 = $.child(div_6);
+			var text_7 = $.only_child(div_7, true);
+			var div_8 = $.sibling(div_7, 2);
+			var text_8 = $.only_child(div_8, true);
+
+			$.reset(div_6);
+			$.next(2);
+
+			$.template_effect(() => {
+				$.set_text(text_7, successTitle());
+				$.set_text(text_8, successBody());
+			});
+
+			root_12.hydrate_assign_locations(fragment_3);
+			$.append($$anchor, fragment_3);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if (!$.get(showSuccess)) $$render(consequent_9); else $$render(alternate_2, -1);
+			}),
+			'if',
+			Settings_module,
+			72,
+			4
+		);
+	}
+
+	$.reset(div_2);
+	$.reset(div);
+	root_13.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 310 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 97,
+			"column": 8,
+			"character": 2516
+		},
+		"end": {
+			"line": 97,
+			"column": 34,
+			"character": 2542
+		}
+	}
+]
+
+=== 5497 src/routes/(admin)/account/create_profile/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/(admin)/account/create_profile/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { applyAction, enhance } from "$app/forms";
+import "../../../../app.css";
+
+var root = $.add_locations($.from_html(`<p class="text-red-700 text-sm font-bold text-center mt-3"> </p>`), _page[$.FILENAME], [[114, 10]]);
+
+var root_1 = $.add_locations($.from_html(`<div class="text-center content-center max-w-lg mx-auto min-h-[100vh] pb-12 flex items-center place-content-center"><div class="flex flex-col w-64 lg:w-80"><div><h1 class="text-2xl font-bold mb-6">Create Profile</h1> <form class="form-widget" method="POST" action="/account/api?/updateProfile"><div class="mt-4"><label for="fullName"><span class="text-l text-center">Your Name</span></label> <input id="fullName" name="fullName" type="text" placeholder="Your full name" maxlength="50"/></div> <div class="mt-4"><label for="companyName"><span class="text-l text-center">Company Name</span></label> <input id="companyName" name="companyName" type="text" placeholder="Company name" maxlength="50"/></div> <div class="mt-4"><label for="website"><span class="text-l text-center">Company Website</span></label> <input id="website" name="website" type="text" placeholder="Company website" maxlength="50"/></div> <!> <div class="mt-4"><input type="submit" class="btn btn-primary mt-3 btn-wide"/></div></form> <div class="text-sm text-slate-800 mt-14"> <br/> <a class="underline" href="/account/sign_out">Sign out</a></div></div></div></div>`), _page[$.FILENAME], [
+	[
+		50,
+		0,
+		[
+			[
+				53,
+				2,
+				[
+					[
+						54,
+						4,
+						[
+							[55, 6],
+							[
+								56,
+								6,
+								[
+									[62, 8, [[63, 10, [[64, 12]]], [66, 10]]],
+									[79, 8, [[80, 10, [[81, 12]]], [83, 10]]],
+									[96, 8, [[97, 10, [[98, 12]]], [100, 10]]],
+									[118, 8, [[119, 10]]]
+								]
+							],
+							[128, 6, [[130, 8], [131, 8]]]
+						]
+					]
+				]
+			]
+		]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let user = $.tag($.derived(() => $$props.data.user), 'user');
+	let profile = $.tag($.derived(() => $$props.data.profile), 'profile');
+	let loading = $.tag($.state(false), 'loading');
+	let fullName = $.tag($.derived(() => $.get(profile)?.full_name ?? ""), 'fullName');
+	let companyName = $.tag($.derived(() => $.get(profile)?.company_name ?? ""), 'companyName');
+	let website = $.tag($.derived(() => $.get(profile)?.website ?? ""), 'website');
+
+	const fieldError = (liveForm, name) => {
+		let errors = liveForm?.errorFields ?? [];
+
+		return errors.includes(name);
+	};
+
+	const handleSubmit = () => {
+		$.set(loading, true);
+
+		return async ({ update, result }) => {
+			(await $.track_reactivity_loss(update({ reset: false })))();
+			(await $.track_reactivity_loss(applyAction(result)))();
+			$.set(loading, false);
+		};
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+
+	$.head('jtffe2', ($$anchor) => {
+		$.effect(() => {
+			$.document.title = 'Create Profile';
+		});
+	});
+
+	var div_1 = $.child(div);
+	var div_2 = $.child(div_1);
+	var form_1 = $.sibling($.child(div_2), 2);
+	var div_3 = $.child(form_1);
+	var input = $.sibling($.child(div_3), 2);
+
+	$.remove_input_defaults(input);
+	$.reset(div_3);
+
+	var div_4 = $.sibling(div_3, 2);
+	var input_1 = $.sibling($.child(div_4), 2);
+
+	$.remove_input_defaults(input_1);
+	$.reset(div_4);
+
+	var div_5 = $.sibling(div_4, 2);
+	var input_2 = $.sibling($.child(div_5), 2);
+
+	$.remove_input_defaults(input_2);
+	$.reset(div_5);
+
+	var node = $.sibling(div_5, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $$props.form?.errorMessage));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.form?.errorMessage) $$render(consequent);
+			}),
+			'if',
+			_page,
+			113,
+			8
+		);
+	}
+
+	var div_6 = $.sibling(node, 2);
+	var input_3 = $.child(div_6);
+
+	$.remove_input_defaults(input_3);
+	$.reset(div_6);
+	$.reset(form_1);
+	$.action(form_1, ($$node, $$action_arg) => enhance?.($$node, $$action_arg), () => handleSubmit);
+
+	var div_7 = $.sibling(form_1, 2);
+	var text_1 = $.child(div_7);
+
+	$.next(3);
+	$.reset(div_7);
+	$.reset(div_2);
+	$.reset(div_1);
+	$.reset(div);
+
+	$.template_effect(
+		($0, $1, $2) => {
+			$.set_class(input, 1, `${$0 ?? ''} mt-1 input input-bordered w-full max-w-xs`);
+			$.set_value(input, $$props.form?.fullName ?? $.get(fullName));
+			$.set_class(input_1, 1, `${$1 ?? ''} mt-1 input input-bordered w-full max-w-xs`);
+			$.set_value(input_1, $$props.form?.companyName ?? $.get(companyName));
+			$.set_class(input_2, 1, `${$2 ?? ''} mt-1 input input-bordered w-full max-w-xs`);
+			$.set_value(input_2, $$props.form?.website ?? $.get(website));
+			$.set_value(input_3, $.get(loading) ? "..." : "Create Profile");
+			input_3.disabled = $.get(loading);
+			$.set_text(text_1, `You are logged in as ${$.get(user)?.email ?? ''}. `);
+		},
+		[
+			() => fieldError($$props.form, 'fullName') ? 'input-error' : '',
+			() => fieldError($$props.form, 'companyName') ? 'input-error' : '',
+			() => fieldError($$props.form, 'website') ? 'input-error' : ''
+		]
+	);
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 310 src/routes/(admin)/account/create_profile/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1493
+		},
+		"end": {
+			"line": 60,
+			"column": 34,
+			"character": 1519
+		}
+	}
+]
+
+=== 8687 src/routes/(marketing)/contact_us/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/(marketing)/contact_us/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { enhance, applyAction } from "$app/forms";
+
+var root = $.add_locations($.from_html(`<div class="flex flex-col place-content-center lg:min-h-[70vh]"><div class="card card-bordered shadow-lg py-6 px-6 mx-2 lg:mx-0 lg:p-6 mb-10"><div class="text-2xl font-bold mb-4">Thank you!</div> <p>We've received your message and will be in touch soon.</p></div></div>`), _page[$.FILENAME], [[101, 6, [[102, 8, [[105, 10], [106, 10]]]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="text-red-600 grow text-sm ml-2 text-right"> </div>`), _page[$.FILENAME], [[122, 18]]);
+var root_2 = $.add_locations($.from_html(`<textarea></textarea>`), _page[$.FILENAME], [[128, 16]]);
+var root_3 = $.add_locations($.from_html(`<input/>`), _page[$.FILENAME], [[138, 16]]);
+var root_4 = $.add_locations($.from_html(`<label><div class="flex flex-row"><div class="text-base font-bold"> </div> <!></div> <!></label>`), _page[$.FILENAME], [[118, 12, [[119, 14, [[120, 16]]]]]]);
+var root_5 = $.add_locations($.from_html(`<p class="text-red-600 text-sm mb-2">Please resolve above issues.</p>`), _page[$.FILENAME], [[152, 12]]);
+var root_6 = $.add_locations($.from_html(`<div class="card card-bordered shadow-lg p-4 pt-6 mx-2 lg:mx-0 lg:p-6"><form class="form-widget flex flex-col" method="POST" action="?/submitContactUs"><!> <!> <button> </button></form></div>`), _page[$.FILENAME], [[110, 6, [[111, 8, [[157, 10]]]]]]);
+
+var root_7 = $.add_locations(
+	$.from_html(`<div class="flex flex-col lg:flex-row mx-auto my-4 min-h-[70vh] place-items-center lg:place-items-start place-content-center"><div class="max-w-[400px] lg:max-w-[500px] flex flex-col place-content-center p-4 lg:mr-8 lg:mb-8 lg:min-h-[70vh]"><div class="px-6"><h1 class="text-2xl lg:text-4xl font-bold mb-4">Contact Us</h1> <p class="text-lg">Talk to one of our service professionals to:</p> <ul class="list-disc list-outside pl-6 py-4 space-y-1"><li>Get a live demo</li> <li>Discuss your specific needs</li> <li>Get a quote</li> <li>Answer any technical questions you have</li></ul> <p>Once you complete the form, we'll reach out to you! *</p> <p class="text-sm pt-8">*Not really for this demo page, but you should say something like that
+        😉</p></div></div> <div class="flex flex-col grow m-4 lg:ml-10 min-w-[300px] stdphone:min-w-[360px] max-w-[400px] place-content-center lg:min-h-[70vh]"><!></div></div>`),
+	_page[$.FILENAME],
+	[
+		[
+			74,
+			0,
+			[
+				[
+					77,
+					2,
+					[
+						[
+							80,
+							4,
+							[
+								[81, 6],
+								[82, 6],
+								[83, 6, [[84, 8], [85, 8], [86, 8], [87, 8]]],
+								[89, 6],
+								[90, 6]
+							]
+						]
+					]
+				],
+				[97, 2]
+			]
+		]
+	]
+);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let errors = $.tag($.state($.proxy({})), 'errors');
+	let loading = $.tag($.state(false), 'loading');
+	let showSuccess = $.tag($.state(false), 'showSuccess');
+
+	const formFields = [
+		{
+			id: "first_name",
+			label: "First Name *",
+			inputType: "text",
+			autocomplete: "given-name"
+		},
+
+		{
+			id: "last_name",
+			label: "Last Name *",
+			inputType: "text",
+			autocomplete: "family-name"
+		},
+
+		{
+			id: "email",
+			label: "Email *",
+			inputType: "email",
+			autocomplete: "email"
+		},
+
+		{
+			id: "phone",
+			label: "Phone Number",
+			inputType: "tel",
+			autocomplete: "tel"
+		},
+
+		{
+			id: "company",
+			label: "Company Name",
+			inputType: "text",
+			autocomplete: "organization"
+		},
+
+		{
+			id: "message",
+			label: "Message",
+			inputType: "textarea",
+			autocomplete: "off"
+		}
+	];
+
+	const handleSubmit = () => {
+		$.set(loading, true);
+		$.set(errors, {}, true);
+
+		return async ({ update, result }) => {
+			(await $.track_reactivity_loss(update({ reset: false })))();
+			(await $.track_reactivity_loss(applyAction(result)))();
+			$.set(loading, false);
+
+			if ($.strict_equals(result.type, "success")) {
+				$.set(showSuccess, true);
+			} else if ($.strict_equals(result.type, "failure")) {
+				$.set(errors, result.data?.errors ?? {}, true);
+			} else if ($.strict_equals(result.type, "error")) {
+				$.set(errors, { _: "An error occurred. Please check inputs and try again." }, true);
+			}
+		};
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_7();
+	var div_1 = $.sibling($.child(div), 2);
+	var node = $.child(div_1);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_2 = root();
+
+			root.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var div_3 = root_6();
+			var form = $.child(div_3);
+			var node_1 = $.child(form);
+
+			$.add_svelte_meta(
+				() => $.each(node_1, 17, () => formFields, $.index, ($$anchor, field) => {
+					var label = root_4();
+					var div_4 = $.child(label);
+					var div_5 = $.child(div_4);
+					var text = $.only_child(div_5, true);
+					var node_2 = $.sibling(div_5, 2);
+
+					{
+						var consequent_1 = ($$anchor) => {
+							var div_6 = root_1();
+							var text_1 = $.only_child(div_6, true);
+
+							$.template_effect(() => $.set_text(text_1, $.get(errors)[$.get(field).id]));
+							root_1.hydrate_assign_locations(div_6);
+							$.append($$anchor, div_6);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_2, ($$render) => {
+								if ($.get(errors)[$.get(field).id]) $$render(consequent_1);
+							}),
+							'if',
+							_page,
+							121,
+							16
+						);
+					}
+
+					$.reset(div_4);
+
+					var node_3 = $.sibling(div_4, 2);
+
+					{
+						var consequent_2 = ($$anchor) => {
+							var textarea = root_2();
+
+							$.set_attribute(textarea, 'rows', 4);
+
+							$.template_effect(() => {
+								$.set_attribute(textarea, 'id', $.get(field).id);
+								$.set_attribute(textarea, 'name', $.get(field).id);
+								$.set_attribute(textarea, 'autocomplete', $.get(field).autocomplete);
+								$.set_class(textarea, 1, `${$.get(errors)[$.get(field).id] ? 'input-error' : ''} h-24 input-sm mt-1 input input-bordered w-full mb-3 text-base py-4`);
+							});
+
+							root_2.hydrate_assign_locations(textarea);
+							$.append($$anchor, textarea);
+						};
+
+						var alternate = ($$anchor) => {
+							var input = root_3();
+
+							$.template_effect(() => {
+								$.set_attribute(input, 'id', $.get(field).id);
+								$.set_attribute(input, 'name', $.get(field).id);
+								$.set_attribute(input, 'type', $.get(field).inputType);
+								$.set_attribute(input, 'autocomplete', $.get(field).autocomplete);
+								$.set_class(input, 1, `${$.get(errors)[$.get(field).id] ? 'input-error' : ''} input-sm mt-1 input input-bordered w-full mb-3 text-base py-4`);
+							});
+
+							root_3.hydrate_assign_locations(input);
+							$.append($$anchor, input);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_3, ($$render) => {
+								if ($.strict_equals($.get(field).inputType, "textarea")) $$render(consequent_2); else $$render(alternate, -1);
+							}),
+							'if',
+							_page,
+							127,
+							14
+						);
+					}
+
+					$.reset(label);
+
+					$.template_effect(() => {
+						$.set_attribute(label, 'for', $.get(field).id);
+						$.set_text(text, $.get(field).label);
+					});
+
+					root_4.hydrate_assign_locations(label);
+					$.append($$anchor, label);
+				}),
+				'each',
+				_page,
+				117,
+				10
+			);
+
+			var node_4 = $.sibling(node_1, 2);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					var p = root_5();
+
+					root_5.hydrate_assign_locations(p);
+					$.append($$anchor, p);
+				};
+
+				var d = $.derived(() => Object.keys($.get(errors)).length > 0);
+
+				$.add_svelte_meta(
+					() => $.if(node_4, ($$render) => {
+						if ($.get(d)) $$render(consequent_3);
+					}),
+					'if',
+					_page,
+					151,
+					10
+				);
+			}
+
+			var button = $.sibling(node_4, 2);
+			var text_2 = $.only_child(button, true);
+
+			$.reset(form);
+			$.action(form, ($$node, $$action_arg) => enhance?.($$node, $$action_arg), () => handleSubmit);
+			$.reset(div_3);
+
+			$.template_effect(() => {
+				$.set_class(button, 1, `btn btn-primary ${$.get(loading) ? 'btn-disabled' : ''}`);
+				$.set_text(text_2, $.get(loading) ? "Submitting" : "Submit");
+			});
+
+			root_6.hydrate_assign_locations(div_3);
+			$.append($$anchor, div_3);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(showSuccess)) $$render(consequent); else $$render(alternate_1, -1);
+			}),
+			'if',
+			_page,
+			100,
+			4
+		);
+	}
+
+	$.reset(div_1);
+	$.reset(div);
+	root_7.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 313 src/routes/(marketing)/contact_us/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 115,
+			"column": 10,
+			"character": 3326
+		},
+		"end": {
+			"line": 115,
+			"column": 36,
+			"character": 3352
+		}
+	}
+]
+
+=== 8371 src/routes/(marketing)/search/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/(marketing)/search/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from "$app/stores";
+import { browser } from "$app/environment";
+import { onMount } from "svelte";
+import Fuse from "fuse.js";
+import { goto } from "$app/navigation";
+import { dev } from "$app/environment";
+
+var root = $.add_locations($.from_html(`<meta name="description" content="Search our website."/>`), _page[$.FILENAME], [[91, 2]]);
+var root_1 = $.add_locations($.from_html(`<div class="text-center mt-10 text-accent text-xl">Loading...</div>`), _page[$.FILENAME], [[117, 4]]);
+var root_2 = $.add_locations($.from_html(`<div class="text-center mt-10 text-accent text-xl">Error connecting to search. Please try again later.</div>`), _page[$.FILENAME], [[121, 4]]);
+
+var root_3 = $.add_locations(
+	$.from_html(`<div class="text-center mt-4 font-mono">Development mode only message: if you're missing content, rebuild your
+        local search index with \`npm run build\`</div>`),
+	_page[$.FILENAME],
+	[[129, 6]]
+);
+
+var root_4 = $.add_locations($.from_html(`<div class="text-center mt-10 text-accent text-xl">No results found</div> <!>`, 1), _page[$.FILENAME], [[127, 4]]);
+
+var root_5 = $.add_locations($.from_html(`<a class="card my-6 bg-white shadow-xl flex-row overflow-hidden focus:mx-[-10px] focus:my-[-5px] focus:border-4 focus:border-secondary"><div class="flex-none w-6 md:w-32 bg-secondary"></div> <div class="py-6 px-6"><div class="text-xl"> </div> <div class="text-sm text-accent"> </div> <div class="text-slate-500"> </div></div></a>`), _page[$.FILENAME], [
+	[
+		138,
+		6,
+		[[143, 8], [144, 8, [[145, 10], [146, 10], [149, 10]]]]
+	]
+]);
+
+var root_6 = $.add_locations($.from_html(`<div class="py-8 lg:py-12 px-6 max-w-lg mx-auto"><div class="text-3xl lg:text-5xl font-medium text-primary flex gap-3 items-baseline text-center place-content-center"><div class="text-center leading-relaxed font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-accent">Search</div></div> <label class="input input-bordered flex items-center gap-2 mt-10 mb-5 w-full"><input id="search-input" type="text" class="grow w-full" placeholder="Search" aria-label="Search input"/></label> <!> <!> <!> <div></div> <div></div></div>`), _page[$.FILENAME], [
+	[
+		94,
+		0,
+		[[95, 2, [[98, 4]]], [104, 2, [[105, 4]]], [136, 2], [155, 2]]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const $page = () => (
+		$.validate_store(page, 'page'),
+		$.store_get(page, '$page', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	const fuseOptions = {
+		keys: [
+			{ name: "title", weight: 3 },
+			{ name: "description", weight: 2 },
+			{ name: "body", weight: 1 }
+		],
+		ignoreLocation: true,
+		threshold: 0.3
+	};
+
+	let fuse = $.tag($.state(void 0), 'fuse');
+	let loading = $.tag($.state(true), 'loading');
+	let error = $.tag($.state(false), 'error');
+
+	onMount(async () => {
+		try {
+			const response = (await $.track_reactivity_loss(fetch("/search/api.json")))();
+
+			if (!response.ok) {
+				throw new Error(`HTTP error! status: ${response.status}`);
+			}
+
+			const searchData = (await $.track_reactivity_loss(response.json()))();
+
+			if (searchData && searchData.index && searchData.indexData) {
+				const index = Fuse.parseIndex(searchData.index);
+
+				$.set(fuse, new Fuse(searchData.indexData, fuseOptions, index), true);
+			}
+		} catch(e) {
+			console.error(...$.log_if_contains_state('error', "Failed to load search data", e));
+			$.set(error, true);
+		} finally {
+			$.set(loading, false);
+			document.getElementById("search-input")?.focus();
+		}
+	});
+
+	let results = $.tag($.state($.proxy([])), 'results');
+
+	// searchQuery is $page.url.hash minus the "#" at the beginning if present
+	let searchQuery = $.tag($.state($.proxy(decodeURIComponent($page().url.hash.slice(1) ?? ""))), 'searchQuery');
+
+	$.user_effect(() => {
+		if ($.get(fuse)) {
+			$.set(results, $.get(fuse).search($.get(searchQuery)), true);
+		}
+	});
+
+	// Update the URL hash when searchQuery changes so the browser can bookmark/share the search results
+	$.user_effect(() => {
+		if (browser && $.strict_equals(window.location.hash.slice(1), $.get(searchQuery), false)) {
+			goto("#" + $.get(searchQuery), { keepFocus: true });
+		}
+	});
+
+	let focusItem = $.tag($.state(0), 'focusItem');
+
+	function onKeyDown(event) {
+		if ($.strict_equals(event.key, "Escape")) {
+			$.set(searchQuery, "");
+		} else if ($.strict_equals(event.key, "ArrowDown") || $.strict_equals(event.key, "ArrowUp")) {
+			$.set(focusItem, $.get(focusItem) + ($.strict_equals(event.key, "ArrowDown") ? 1 : -1));
+
+			if ($.get(focusItem) < 0) {
+				$.set(focusItem, 0);
+			} else if ($.get(focusItem) > $.get(results).length) {
+				$.set(focusItem, $.get(results).length, true);
+			}
+
+			if ($.strict_equals($.get(focusItem), 0)) {
+				document.getElementById("search-input")?.focus();
+			} else {
+				document.getElementById(`search-result-${$.get(focusItem)}`)?.focus();
+			}
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_6();
+
+	$.event('keydown', $.window, onKeyDown);
+
+	$.head('1ou5319', ($$anchor) => {
+		var meta = root();
+
+		$.effect(() => {
+			$.document.title = 'Search';
+		});
+
+		root.hydrate_assign_locations(meta);
+		$.append($$anchor, meta);
+	});
+
+	var label = $.sibling($.child(div), 2);
+	var input = $.child(label);
+
+	$.remove_input_defaults(input);
+	$.reset(label);
+
+	var node = $.sibling(label, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root_1();
+
+			root_1.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(loading) && $.get(searchQuery).length > 0) $$render(consequent);
+			}),
+			'if',
+			_page,
+			116,
+			2
+		);
+	}
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var div_2 = root_2();
+
+			root_2.hydrate_assign_locations(div_2);
+			$.append($$anchor, div_2);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if ($.get(error)) $$render(consequent_1);
+			}),
+			'if',
+			_page,
+			120,
+			2
+		);
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var fragment = root_4();
+			var node_3 = $.sibling($.first_child(fragment), 2);
+
+			{
+				var consequent_2 = ($$anchor) => {
+					var div_3 = root_3();
+
+					root_3.hydrate_assign_locations(div_3);
+					$.append($$anchor, div_3);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_3, ($$render) => {
+						if (dev) $$render(consequent_2);
+					}),
+					'if',
+					_page,
+					128,
+					4
+				);
+			}
+
+			root_4.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_2, ($$render) => {
+				if (!$.get(loading) && $.get(searchQuery).length > 0 && $.strict_equals($.get(results).length, 0) && !$.get(error)) $$render(consequent_3);
+			}),
+			'if',
+			_page,
+			126,
+			2
+		);
+	}
+
+	var div_4 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_4, 21, () => $.get(results), $.index, ($$anchor, result, i) => {
+			var a = root_5();
+
+			$.set_attribute(a, 'id', `search-result-${i + 1}`);
+
+			var div_5 = $.sibling($.child(a), 2);
+			var div_6 = $.child(div_5);
+			var text = $.only_child(div_6, true);
+			var div_7 = $.sibling(div_6, 2);
+			var text_1 = $.only_child(div_7, true);
+			var div_8 = $.sibling(div_7, 2);
+			var text_2 = $.only_child(div_8, true);
+
+			$.reset(div_5);
+			$.reset(a);
+
+			$.template_effect(() => {
+				$.set_attribute(a, 'href', $.get(result).item.path || "/");
+				$.set_text(text, $.get(result).item.title);
+				$.set_text(text_1, $.get(result).item.path);
+				$.set_text(text_2, $.get(result).item.description);
+			});
+
+			root_5.hydrate_assign_locations(a);
+			$.append($$anchor, a);
+		}),
+		'each',
+		_page,
+		137,
+		4
+	);
+
+	$.reset(div_4);
+	$.next(2);
+	$.reset(div);
+
+	$.event('focus', input, function focus() {
+		return $.set(focusItem, 0);
+	});
+
+	$.bind_value(
+		input,
+		function get() {
+			return $.get(searchQuery);
+		},
+		function set($$value) {
+			$.set(searchQuery, $$value);
+		}
+	);
+
+	root_6.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}

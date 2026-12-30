@@ -1,0 +1,4311 @@
+# rsvelte pack 1
+=== 25181 src/lib/clipboard-manager/ClipboardManager.svelte	js
+import 'svelte/internal/flags/async';
+
+ClipboardManager[$.FILENAME] = 'src/lib/clipboard-manager/ClipboardManager.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Badge, Modal } from "$lib";
+import { formatDistanceToNow } from "date-fns";
+import { clipboardManager } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+
+function ClipboardManager($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				items: initialItems = [],
+				placeholder = "Type and save to clipboard",
+				saveLabel = "Save",
+				clearLabel = "Clear All",
+				limit = 20,
+				saveToStorage = true,
+				toastDuration = 2000,
+				filterSensitive = true,
+				maxLength = 10000,
+				enableSelectionMenu = false,
+				selectionTarget = "body",
+				showInput = true,
+				class: className = "",
+				classes,
+				storageKey,
+				children,
+				emptyState,
+				open = void 0, // If undefined, renders inline; if defined, renders as modal
+				badgeProps = { color: "blue", class: "text-xs" },
+				modalProps,
+				detectSensitiveData
+			} = $$props;
+
+			const theme = $.derived(() => getTheme("clipboardManager"));
+			const isModal = $.derived(() => open !== undefined);
+			const styles = $.derived(() => clipboardManager());
+			let items = [];
+			let newText = "";
+			let searchQuery = "";
+			let toast = null;
+
+			// Selection menu state
+			let selectionMenu = { show: false, x: 0, y: 0, text: "" };
+
+			const STORAGE_KEY = $.derived(() => storageKey ?? "flowbite-clipboard-manager");
+
+			// Save to localStorage whenever items change (but skip the initial load)
+			let isFirstLoad = true;
+
+			// --- Selection Menu Logic ---
+			// --- Sensitive data detection ---
+			const defaultContainsSensitiveData = (text) => {
+				if (!filterSensitive) return false;
+
+				const ccPattern = /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/;
+				const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d@$!%*?&]{12,}$/;
+				const apiKeyPattern = /\b[A-Za-z0-9_-]{32,}\b/;
+				const credentialPattern = /(password|passwd|pwd|token|secret|api[_-]?key)[\s:=]/i;
+
+				return ccPattern.test(text) || passwordPattern.test(text) || apiKeyPattern.test(text) || credentialPattern.test(text);
+			};
+
+			// Use user-provided function if available, otherwise fallback
+			const containsSensitiveData = (text) => {
+				if (typeof detectSensitiveData === "function") {
+					return detectSensitiveData(text);
+				}
+
+				return defaultContainsSensitiveData(text);
+			};
+
+			// --- Helpers ---
+			const showToast = (message, type = "success") => {
+				toast = { message, type };
+				setTimeout(() => toast = null, toastDuration);
+			};
+
+			const sortItems = (itemsList) => {
+				const pinned = itemsList.filter((i) => i.pinned).sort((a, b) => b.timestamp - a.timestamp);
+				const unpinned = itemsList.filter((i) => !i.pinned).sort((a, b) => b.timestamp - a.timestamp);
+
+				return [...pinned, ...unpinned];
+			};
+
+			const filteredItems = $.derived(() => searchQuery.trim()
+				? items.filter((i) => i.text.toLowerCase().includes(searchQuery.toLowerCase()))
+				: items);
+
+			// --- Save from selection menu ---
+			const saveSelection = async () => {
+				const text = selectionMenu.text;
+
+				if (!text) return;
+
+				if (text.length > maxLength) {
+					showToast(`Text too long (max ${maxLength} characters)`, "error");
+					selectionMenu = { show: false, x: 0, y: 0, text: "" };
+
+					return;
+				}
+
+				if (containsSensitiveData(text)) {
+					showToast("Sensitive data detected. Not saved for security.", "error");
+					selectionMenu = { show: false, x: 0, y: 0, text: "" };
+
+					return;
+				}
+
+				const duplicate = items.find((i) => i.text === text);
+
+				if (duplicate) {
+					showToast("Already saved", "info");
+					selectionMenu = { show: false, x: 0, y: 0, text: "" };
+
+					return;
+				}
+
+				const item = { id: Date.now(), text, timestamp: Date.now() };
+
+				items = sortItems([item, ...items]).slice(0, limit);
+				showToast("Saved to clipboard manager");
+				selectionMenu = { show: false, x: 0, y: 0, text: "" };
+			};
+
+			// --- Clipboard actions ---
+			const addToClipboard = async () => {
+				const trimmed = newText.trim();
+
+				if (!trimmed) return;
+
+				if (trimmed.length > maxLength) {
+					showToast(`Text too long (max ${maxLength} characters)`, "error");
+
+					return;
+				}
+
+				if (containsSensitiveData(trimmed)) {
+					showToast("Sensitive data detected. Not saved for security.", "error");
+					newText = "";
+
+					return;
+				}
+
+				const duplicate = items.find((i) => i.text === trimmed);
+
+				if (duplicate) {
+					showToast("This text is already in your clipboard", "info");
+					newText = "";
+
+					return;
+				}
+
+				const item = { id: Date.now(), text: trimmed, timestamp: Date.now() };
+
+				items = sortItems([item, ...items]).slice(0, limit);
+				newText = "";
+
+				try {
+					await navigator.clipboard.writeText(item.text);
+					showToast("Saved and copied to clipboard");
+				} catch(e) {
+					console.error("Clipboard write failed:", e);
+					showToast("Saved but clipboard access denied", "error");
+				}
+			};
+
+			const copyItem = async (item) => {
+				try {
+					await navigator.clipboard.writeText(item.text);
+					showToast("Copied to clipboard");
+				} catch(e) {
+					showToast("Clipboard access denied", "error");
+				}
+			};
+
+			const deleteItem = (id) => {
+				items = items.filter((i) => i.id !== id);
+				showToast("Deleted");
+			};
+
+			const togglePin = (id) => {
+				items = items.map((i) => i.id === id ? { ...i, pinned: !i.pinned } : i);
+				items = sortItems(items);
+			};
+
+			const clearAll = () => {
+				if (confirm("Clear all clipboard items?")) {
+					items = [];
+					showToast("All items cleared");
+				}
+			};
+
+			const handleKeydown = (e) => {
+				if (e.key === "Enter" && !e.shiftKey) {
+					e.preventDefault();
+					addToClipboard();
+				}
+			};
+
+			function inputArea($$renderer) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().inputSection({ class: clsx(theme()?.inputSection, classes?.inputSection) })))}>`);
+				$.push_element($$renderer, 'div', 283, 2);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().inputWrapper({ class: clsx(theme()?.inputWrapper, classes?.inputWrapper) })))}>`);
+				$.push_element($$renderer, 'div', 284, 4);
+				$$renderer.push(`<input type="text"${$.attr('value', newText)}${$.attr('placeholder', placeholder)}${$.attr_class($.clsx(styles().input({ class: clsx(theme()?.input, classes?.input) })))}/>`);
+				$.push_element($$renderer, 'input', 285, 6);
+				$.pop_element();
+
+				$$renderer.push(` <button${$.attr('disabled', !newText.trim(), true)}${$.attr_class($.clsx(styles().addToClipboard({
+					class: clsx(theme()?.addToClipboard, classes?.addToClipboard)
+				})))}>`);
+
+				$.push_element($$renderer, 'button', 286, 6);
+				$$renderer.push(`${$.escape(saveLabel)}</button>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				if (items.length > 0) {
+					$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(styles().searchWrapper({ class: clsx(theme()?.searchWrapper, classes?.searchWrapper) })))}>`);
+					$.push_element($$renderer, 'div', 293, 6);
+
+					$$renderer.push(`<div${$.attr_class($.clsx(styles().searchContainer({
+						class: clsx(theme()?.searchContainer, classes?.searchContainer)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 294, 8);
+					$$renderer.push(`<input type="text"${$.attr('value', searchQuery)} placeholder="Search clipboard..."${$.attr_class($.clsx(styles().searchInput({ class: clsx(theme()?.searchInput, classes?.searchInput) })))}/>`);
+					$.push_element($$renderer, 'input', 295, 10);
+					$.pop_element();
+					$$renderer.push(` <svg${$.attr_class($.clsx(styles().searchIcon({ class: clsx(theme()?.searchIcon, classes?.searchIcon) })))} fill="none" stroke="currentColor" viewBox="0 0 24 24">`);
+					$.push_element($$renderer, 'svg', 296, 10);
+					$$renderer.push(`<circle cx="11" cy="11" r="8">`);
+					$.push_element($$renderer, 'circle', 297, 12);
+					$$renderer.push(`</circle>`);
+					$.pop_element();
+					$$renderer.push(`<path d="m21 21-4.35-4.35">`);
+					$.push_element($$renderer, 'path', 298, 12);
+					$$renderer.push(`</path>`);
+					$.pop_element();
+					$$renderer.push(`</svg>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` <button${$.attr_class($.clsx(styles().clearAll({ class: clsx(theme()?.clearAll, classes?.clearAll) })))}>`);
+					$.push_element($$renderer, 'button', 301, 8);
+					$$renderer.push(`${$.escape(clearLabel)}</button>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			function searchClear($$renderer) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().inputSection({ class: clsx(theme()?.inputSection, classes?.inputSection) })))}>`);
+				$.push_element($$renderer, 'div', 311, 2);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().searchWrapper({ class: clsx(theme()?.searchWrapper, classes?.searchWrapper) })))}>`);
+				$.push_element($$renderer, 'div', 312, 4);
+
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().searchContainer({
+					class: clsx(theme()?.searchContainer, classes?.searchContainer)
+				})))}>`);
+
+				$.push_element($$renderer, 'div', 313, 6);
+				$$renderer.push(`<input type="text"${$.attr('value', searchQuery)} placeholder="Search clipboard..."${$.attr_class($.clsx(styles().searchInput({ class: clsx(theme()?.searchInput, classes?.searchInput) })))}/>`);
+				$.push_element($$renderer, 'input', 314, 8);
+				$.pop_element();
+				$$renderer.push(` <svg${$.attr_class($.clsx(styles().searchIcon({ class: clsx(theme()?.searchIcon, classes?.searchIcon) })))} fill="none" stroke="currentColor" viewBox="0 0 24 24">`);
+				$.push_element($$renderer, 'svg', 315, 8);
+				$$renderer.push(`<circle cx="11" cy="11" r="8">`);
+				$.push_element($$renderer, 'circle', 316, 10);
+				$$renderer.push(`</circle>`);
+				$.pop_element();
+				$$renderer.push(`<path d="m21 21-4.35-4.35">`);
+				$.push_element($$renderer, 'path', 317, 10);
+				$$renderer.push(`</path>`);
+				$.pop_element();
+				$$renderer.push(`</svg>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` <button${$.attr_class($.clsx(styles().clearAll({ class: clsx(theme()?.clearAll, classes?.clearAll) })))}>`);
+				$.push_element($$renderer, 'button', 320, 6);
+				$$renderer.push(`${$.escape(clearLabel)}</button>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			function itemList($$renderer) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().itemsList({ class: clsx(theme()?.itemsList, classes?.itemsList) })))}>`);
+				$.push_element($$renderer, 'div', 329, 2);
+
+				if (filteredItems().length === 0) {
+					$$renderer.push('<!--[0-->');
+
+					if (emptyState) {
+						$$renderer.push('<!--[0-->');
+						$.validate_snippet(emptyState)($$renderer);
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx(styles().emptyState({ class: clsx(theme()?.emptyState, classes?.emptyState) })))}>`);
+						$.push_element($$renderer, 'div', 334, 8);
+
+						if (items.length === 0) {
+							$$renderer.push(`<!--[0--><svg${$.attr_class($.clsx(styles().emptyIcon({ class: clsx(theme()?.emptyIcon, classes?.emptyIcon) })))} fill="none" stroke="currentColor" viewBox="0 0 24 24">`);
+							$.push_element($$renderer, 'svg', 336, 12);
+							$$renderer.push(`<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">`);
+							$.push_element($$renderer, 'path', 337, 14);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`</svg>`);
+							$.pop_element();
+							$$renderer.push(` <p${$.attr_class($.clsx(styles().emptyText({ class: clsx(theme()?.emptyText, classes?.emptyText) })))}>`);
+							$.push_element($$renderer, 'p', 344, 12);
+							$$renderer.push(`No clipboard items yet.</p>`);
+							$.pop_element();
+							$$renderer.push(` <p${$.attr_class($.clsx(styles().emptySubtext({ class: clsx(theme()?.emptySubtext, classes?.emptySubtext) })))}>`);
+							$.push_element($$renderer, 'p', 345, 12);
+
+							if (enableSelectionMenu) {
+								$$renderer.push(`<!--[0-->Select any text and click "Save" to add it here`);
+							} else {
+								$$renderer.push(`<!--[-1-->Start typing above to save text`);
+							}
+
+							$$renderer.push(`<!--]--></p>`);
+							$.pop_element();
+						} else {
+							$$renderer.push(`<!--[-1--><p${$.attr_class($.clsx(styles().emptyText({ class: clsx(theme()?.emptyText, classes?.emptyText) })))}>`);
+							$.push_element($$renderer, 'p', 353, 12);
+							$$renderer.push(`No items match "${$.escape(searchQuery)}"</p>`);
+							$.pop_element();
+						}
+
+						$$renderer.push(`<!--]--></div>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]-->`);
+				} else {
+					$$renderer.push(`<!--[-1--><!--[-->`);
+
+					const each_array = $.ensure_array_like(filteredItems());
+
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+						let item = each_array[$$index];
+
+						if (children) {
+							$$renderer.push('<!--[0-->');
+							$.validate_snippet(children)($$renderer, { item, copyItem, deleteItem, togglePin });
+							$$renderer.push(`<!---->`);
+						} else {
+							$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx(styles().item({ class: clsx(theme()?.item, classes?.item) })))}>`);
+							$.push_element($$renderer, 'div', 362, 10);
+							$$renderer.push(`<div${$.attr_class($.clsx(styles().itemContent({ class: clsx(theme()?.itemContent, classes?.itemContent) })))}>`);
+							$.push_element($$renderer, 'div', 364, 12);
+							$$renderer.push(`<div${$.attr_class($.clsx(styles().itemHeader({ class: clsx(theme()?.itemHeader, classes?.itemHeader) })))}>`);
+							$.push_element($$renderer, 'div', 365, 14);
+
+							if (item.pinned) {
+								$$renderer.push('<!--[0-->');
+
+								Badge($$renderer, $.spread_props([
+									badgeProps,
+									{
+										children: $.prevent_snippet_stringification(($$renderer) => {
+											$$renderer.push(`<!---->Pinned`);
+										}),
+										$$slots: { default: true }
+									}
+								]));
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--> <span${$.attr_class($.clsx(styles().itemTimestamp({ class: clsx(theme()?.itemTimestamp, classes?.itemTimestamp) })))}>`);
+							$.push_element($$renderer, 'span', 369, 16);
+							$$renderer.push(`${$.escape(formatDistanceToNow(item.timestamp, { addSuffix: true }))}</span>`);
+							$.pop_element();
+							$$renderer.push(`</div>`);
+							$.pop_element();
+							$$renderer.push(` <p${$.attr_class($.clsx(styles().itemText({ class: clsx(theme()?.itemText, classes?.itemText) })))}>`);
+							$.push_element($$renderer, 'p', 373, 14);
+							$$renderer.push(`${$.escape(item.text)}</p>`);
+							$.pop_element();
+							$$renderer.push(`</div>`);
+							$.pop_element();
+							$$renderer.push(` <div${$.attr_class($.clsx(styles().itemActions({ class: clsx(theme()?.itemActions, classes?.itemActions) })))}>`);
+							$.push_element($$renderer, 'div', 379, 12);
+							$$renderer.push(`<button${$.attr_class($.clsx(styles().actionButton({ class: clsx(theme()?.actionButton, classes?.actionButton) })))} aria-label="Copy">`);
+							$.push_element($$renderer, 'button', 381, 14);
+							$$renderer.push(`<svg${$.attr_class($.clsx(styles().actionIcon({ class: clsx(theme()?.actionIcon, classes?.actionIcon) })))} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">`);
+							$.push_element($$renderer, 'svg', 382, 16);
+							$$renderer.push(`<rect width="8" height="8" x="8" y="8" rx="2" ry="2">`);
+							$.push_element($$renderer, 'rect', 391, 18);
+							$$renderer.push(`</rect>`);
+							$.pop_element();
+							$$renderer.push(`<path d="M4 12V4a2 2 0 0 1 2-2h8">`);
+							$.push_element($$renderer, 'path', 392, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`</svg>`);
+							$.pop_element();
+							$$renderer.push(`</button>`);
+							$.pop_element();
+
+							$$renderer.push(` <button${$.attr_class($.clsx(styles().pinButton({
+								pinned: item.pinned,
+								class: clsx(theme()?.pinButton, classes?.pinButton)
+							})))}${$.attr('aria-label', item.pinned ? "Unpin" : "Pin")}>`);
+
+							$.push_element($$renderer, 'button', 397, 14);
+							$$renderer.push(`<svg${$.attr_class($.clsx(styles().actionIcon({ class: clsx(theme()?.actionIcon, classes?.actionIcon) })))} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">`);
+							$.push_element($$renderer, 'svg', 402, 16);
+							$$renderer.push(`<path d="M12 17v5">`);
+							$.push_element($$renderer, 'path', 411, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`<path d="M8 13h8l1-5h-10z">`);
+							$.push_element($$renderer, 'path', 412, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`<path d="M10 3h4v5h-4z">`);
+							$.push_element($$renderer, 'path', 413, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`</svg>`);
+							$.pop_element();
+							$$renderer.push(`</button>`);
+							$.pop_element();
+							$$renderer.push(` <button${$.attr_class($.clsx(styles().deleteButton({ class: clsx(theme()?.deleteButton, classes?.deleteButton) })))} aria-label="Delete">`);
+							$.push_element($$renderer, 'button', 418, 14);
+							$$renderer.push(`<svg${$.attr_class($.clsx(styles().actionIcon({ class: clsx(theme()?.actionIcon, classes?.actionIcon) })))} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">`);
+							$.push_element($$renderer, 'svg', 419, 16);
+							$$renderer.push(`<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Z">`);
+							$.push_element($$renderer, 'path', 428, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`<path d="M10 11v6M14 11v6">`);
+							$.push_element($$renderer, 'path', 429, 18);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+							$$renderer.push(`</svg>`);
+							$.pop_element();
+							$$renderer.push(`</button>`);
+							$.pop_element();
+							$$renderer.push(`</div>`);
+							$.pop_element();
+							$$renderer.push(`</div>`);
+							$.pop_element();
+						}
+
+						$$renderer.push(`<!--]-->`);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$.prevent_snippet_stringification(inputArea);
+				$.prevent_snippet_stringification(searchClear);
+				$.prevent_snippet_stringification(itemList);
+
+				if (isModal()) {
+					$$renderer.push('<!--[0-->');
+
+					Modal($$renderer, $.spread_props([
+						{ title: 'Clipboard Manager' },
+						modalProps,
+						{
+							get open() {
+								return open;
+							},
+
+							set open($$value) {
+								open = $$value;
+								$$settled = false;
+							},
+
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<div${$.attr_class($.clsx(styles().base({ class: clsx(theme()?.base, className) })))}>`);
+								$.push_element($$renderer, 'div', 442, 4);
+
+								if (showInput) {
+									$$renderer.push('<!--[0-->');
+									inputArea($$renderer);
+								} else if (items.length > 0) {
+									$$renderer.push('<!--[1-->');
+									searchClear($$renderer);
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]--> `);
+								itemList($$renderer);
+								$$renderer.push(`<!----></div>`);
+								$.pop_element();
+							}),
+							$$slots: { default: true }
+						}
+					]));
+				} else {
+					$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx(styles().base({ class: clsx(theme()?.base, className) })))}>`);
+					$.push_element($$renderer, 'div', 453, 2);
+
+					if (showInput) {
+						$$renderer.push('<!--[0-->');
+						inputArea($$renderer);
+					} else if (items.length > 0) {
+						$$renderer.push('<!--[1-->');
+						searchClear($$renderer);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+					itemList($$renderer);
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (selectionMenu.show) {
+					$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(styles().selectionMenu({ class: clsx(theme()?.selectionMenu, classes?.selectionMenu) })))}${$.attr_style(`left: ${$.stringify(selectionMenu.x)}px; top: ${$.stringify(selectionMenu.y)}px;`)}>`);
+					$.push_element($$renderer, 'div', 466, 2);
+
+					$$renderer.push(`<div${$.attr_class($.clsx(styles().selectionBubble({
+						class: clsx(theme()?.selectionBubble, classes?.selectionBubble)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 467, 4);
+					$$renderer.push(`<span${$.attr_class($.clsx(styles().selectionText({ class: clsx(theme()?.selectionText, classes?.selectionText) })))}>`);
+					$.push_element($$renderer, 'span', 468, 6);
+					$$renderer.push(`${$.escape(selectionMenu.text.slice(0, 50))}${$.escape(selectionMenu.text.length > 50 ? "..." : "")}</span>`);
+					$.pop_element();
+					$$renderer.push(` <button${$.attr_class($.clsx(styles().selectionButton()))}>`);
+					$.push_element($$renderer, 'button', 471, 6);
+					$$renderer.push(`Save to Clipboard</button>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+
+					$$renderer.push(` <div${$.attr_class($.clsx(styles().selectionArrow({
+						class: clsx(theme()?.selectionArrow, classes?.selectionArrow)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 474, 4);
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (toast) {
+					$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(styles().toastContainer({
+						class: clsx(theme()?.toastContainer, classes?.toastContainer)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 480, 2);
+
+					$$renderer.push(`<div${$.attr_class($.clsx(styles().toast({
+						type: toast.type,
+						class: clsx(theme()?.toast, classes?.toast)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 481, 4);
+					$$renderer.push(`<svg${$.attr_class($.clsx(styles().toastIcon({ class: clsx(theme()?.toastIcon, classes?.toastIcon) })))} fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">`);
+					$.push_element($$renderer, 'svg', 482, 6);
+
+					if (toast.type === "success") {
+						$$renderer.push(`<!--[0--><path d="M5 13l4 4L19 7">`);
+						$.push_element($$renderer, 'path', 484, 10);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+					} else if (toast.type === "error") {
+						$$renderer.push(`<!--[1--><circle cx="12" cy="12" r="10">`);
+						$.push_element($$renderer, 'circle', 486, 10);
+						$$renderer.push(`</circle>`);
+						$.pop_element();
+						$$renderer.push(`<path d="M15 9l-6 6M9 9l6 6">`);
+						$.push_element($$renderer, 'path', 487, 10);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+					} else {
+						$$renderer.push(`<!--[-1--><circle cx="12" cy="12" r="10">`);
+						$.push_element($$renderer, 'circle', 489, 10);
+						$$renderer.push(`</circle>`);
+						$.pop_element();
+						$$renderer.push(`<path d="M12 16v-4M12 8h.01">`);
+						$.push_element($$renderer, 'path', 490, 10);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></svg>`);
+					$.pop_element();
+					$$renderer.push(` <span${$.attr_class($.clsx(styles().toastText({ class: clsx(theme()?.toastText, classes?.toastText) })))}>`);
+					$.push_element($$renderer, 'span', 493, 6);
+					$$renderer.push(`${$.escape(toast.message)}</span>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+			$.bind_props($$props, { open });
+		},
+		ClipboardManager
+	);
+}
+
+ClipboardManager.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ClipboardManager;
+=== 1968 src/lib/clipboard/Clipboard.svelte	js
+import 'svelte/internal/flags/async';
+
+Clipboard[$.FILENAME] = 'src/lib/clipboard/Clipboard.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from "$lib/buttons/Button.svelte";
+import clsx from "clsx";
+import { clipboard } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+
+function Clipboard($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				children,
+				embedded = false,
+				value = "",
+				success = false,
+				onclick,
+				class: className = "",
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			const theme = $.derived(() => getTheme("clipboard"));
+
+			const copyToClipboard = async (ev) => {
+				onclick?.(ev);
+
+				if (ev.defaultPrevented) return;
+				if (success) return;
+
+				success = true;
+
+				const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+				const decodedText = value.replace(REG_HEX, function (_match, group1) {
+					const num = parseInt(group1, 16);
+
+					return String.fromCharCode(num);
+				});
+
+				try {
+					await window.navigator.clipboard.writeText(decodedText);
+				} catch(error) {
+					console.error("Failed to copy to clipboard:", error);
+					success = false;
+
+					return;
+				}
+
+				setTimeout(
+					() => {
+						success = false;
+					},
+					2000
+				);
+			};
+
+			Button($$renderer, $.spread_props([
+				{ onclick: copyToClipboard },
+				restProps,
+				{
+					class: clipboard({ embedded, class: clsx(theme(), className) }),
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$.validate_snippet(children, true)?.($$renderer, success);
+						$$renderer.push(`<!---->`);
+					}),
+					$$slots: { default: true }
+				}
+			]));
+
+			$.bind_props($$props, { value, success });
+		},
+		Clipboard
+	);
+}
+
+Clipboard.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Clipboard;
+=== 5022 src/lib/drawer/Drawer.svelte	js
+import 'svelte/internal/flags/async';
+
+Drawer[$.FILENAME] = 'src/lib/drawer/Drawer.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Dialog from "$lib/dialog/Dialog.svelte";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+import { sineIn } from "svelte/easing";
+import { fly } from "svelte/transition";
+import { drawer } from "./theme";
+import { setDrawerContext } from "$lib/context";
+import { tick } from "svelte";
+
+function Drawer($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				children,
+				open = false,
+				hidden = void 0,
+				modal,
+				offset,
+				width,
+				dismissable,
+				placement = "left",
+				class: className,
+				transitionParams,
+				transition = fly,
+				outsideclose,
+				activateClickOutside,
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			// Set dismissable based on offset if not explicitly provided
+			const finalDismissable = $.derived(() => dismissable ?? (offset ? false : undefined));
+
+			// Create reactive context using getter
+			const context = {
+				get placement() {
+					return placement;
+				}
+			};
+
+			setDrawerContext(context);
+
+			// back compatibility
+			if (hidden !== undefined) console.warn("'hidden' property is deprecated. Please use the 'open' property to manage 'Drawer'.");
+
+			// end
+			const theme = $.derived(() => getTheme("drawer"));
+
+			let shifted = true;
+
+			const $$d = $.derived(() => drawer({
+					placement,
+					width,
+					modal: offset && !open ? false : modal,
+					shifted
+				})),
+				base = $.derived(() => $$d().base);
+
+			let x = void 0;
+			let y = void 0;
+
+			let transition_params = $.derived(() => ({
+				x,
+				y,
+				duration: 300,
+				easing: sineIn,
+				opacity: 1,
+				...transitionParams
+			}));
+
+			function init(node) {
+				// set initial offset, later it will be switched on/off by onintrostart
+				if (offset) {
+					node.style[placement] = offset;
+
+					tick().then(() => {
+						// few browsers give focus when dialog is open even in non-modal version
+						// to prevent that we set dialog to inert during creation and remove it
+						// as soon as ready
+						node.inert = false;
+					});
+				}
+			}
+
+			async function onintrostart(ev) {
+				restProps.onintrostart?.(ev);
+
+				if (ev.defaultPrevented) return;
+
+				// set the values for transition start position
+				const dlg = ev.currentTarget;
+
+				const { innerWidth = 0, innerHeight = 0 } = dlg.ownerDocument.defaultView ?? {};
+				const rect = dlg.getBoundingClientRect();
+
+				x = placement === "left"
+					? rect.left
+					: placement === "right" ? rect.right - innerWidth : undefined;
+
+				y = placement === "top"
+					? rect.top
+					: placement === "bottom" ? rect.bottom - innerHeight : undefined;
+
+				await tick(); // let transition start
+
+				// remove shift for transition end position
+				shifted = !open;
+
+				// add offset if closed, remove it when open
+				if (offset) dlg.style[placement] = open ? "" : offset;
+			}
+
+			function onoutrostart(ev) {
+				restProps.onoutrostart?.(ev);
+
+				if (ev.defaultPrevented) return;
+
+				shifted = true;
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				Dialog($$renderer, $.spread_props([
+					{
+						modal,
+						dismissable: finalDismissable(),
+						transition,
+						outsideclose,
+						transitionParams: transition_params()
+					},
+					restProps,
+					{
+						onintrostart,
+						onoutrostart,
+						class: base()({ class: clsx(theme()?.base, className) }),
+						get open() {
+							return open;
+						},
+
+						set open($$value) {
+							open = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$.validate_snippet(children, true)?.($$renderer);
+							$$renderer.push(`<!---->`);
+						}),
+						$$slots: { default: true }
+					}
+				]));
+
+				$$renderer.push(`<!----> `);
+
+				if (offset && !open) {
+					$$renderer.push('<!--[0-->');
+
+					Dialog($$renderer, $.spread_props([
+						{
+							open: true,
+							modal: false,
+							dismissable: finalDismissable(),
+							outsideclose,
+							inert: true
+						},
+						restProps,
+						{
+							class: base()({ class: clsx(theme()?.base, className) }),
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$.validate_snippet(children, true)?.($$renderer);
+								$$renderer.push(`<!---->`);
+							}),
+							$$slots: { default: true }
+						}
+					]));
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+			$.bind_props($$props, { open, hidden });
+		},
+		Drawer
+	);
+}
+
+Drawer.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Drawer;
+=== 9317 src/lib/forms/tags/Tags.svelte	js
+import 'svelte/internal/flags/async';
+
+Tags[$.FILENAME] = 'src/lib/forms/tags/Tags.svelte';
+
+import * as $ from 'svelte/internal/server';
+import clsx from "clsx";
+import P from "$lib/typography/paragraph/P.svelte";
+import CloseButton from "$lib/utils/CloseButton.svelte";
+import { tags } from "./theme";
+import { getTheme, warnThemeDeprecation } from "$lib/theme/themeUtils";
+import { computePosition, offset, flip, shift, autoUpdate } from "@floating-ui/dom";
+import { onDestroy, untrack } from "svelte";
+
+function Tags($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				value = [],
+				placeholder = "Enter tags",
+				class: className,
+				classes,
+				itemClass,
+				spanClass,
+				closeClass,
+				inputClass,
+				closeBtnSize = "xs",
+				unique = false,
+				availableTags = [],
+				showHelper = false,
+				showAvailableTags = false,
+				allowNewTags = true,
+				inputProps = {},
+				disabled,
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			warnThemeDeprecation("Tags", untrack(() => ({ itemClass, spanClass, closeClass, inputClass })), {
+				itemClass: "tag",
+				spanClass: "span",
+				closeClass: "close",
+				inputClass: "input"
+			});
+
+			const styling = $.derived(() => classes ?? {
+				tag: itemClass,
+				span: spanClass,
+				close: closeClass,
+				input: inputClass
+			});
+
+			const theme = $.derived(() => getTheme("tags"));
+
+			const $$d = $.derived(() => tags()),
+				base = $.derived(() => $$d().base),
+				tagCls = $.derived(() => $$d().tag),
+				spanCls = $.derived(() => $$d().span),
+				close = $.derived(() => $$d().close),
+				inputCls = $.derived(() => $$d().input),
+				info = $.derived(() => $$d().info),
+				warning = $.derived(() => $$d().warning),
+				error = $.derived(() => $$d().error);
+
+			let contents = "";
+			let errorMessage = "";
+			let inputElement;
+			let inputContainer;
+
+			// svelte-ignore non_reactive_update
+			let dropdownElement = null;
+
+			let cleanupFloating;
+
+			function updateDropdownPosition() {
+				if (!inputContainer || !dropdownElement) return;
+
+				cleanupFloating?.();
+
+				cleanupFloating = autoUpdate(inputContainer, dropdownElement, async () => {
+					const { x, y } = await computePosition(inputContainer, dropdownElement, {
+						placement: "bottom-start",
+						middleware: [offset(4), flip(), shift()]
+					});
+
+					Object.assign(dropdownElement.style, { position: "absolute", left: `${x}px`, top: `${y}px` });
+				});
+			}
+
+			const handleKeys = (event) => {
+				if (event.key === "Enter") {
+					event.preventDefault();
+
+					const newTag = contents.trim();
+
+					if (newTag.length === 0) return;
+
+					// Add validation: if allowNewTags is false and availableTags is empty, show error
+					if (!allowNewTags && availableTags.length === 0) {
+						errorMessage = "No available tags provided. Please add available tags or enable allowNewTags.";
+
+						return;
+					}
+
+					const isInAvailable = availableTags.length === 0 || availableTags.some((tag) => tag.toLowerCase() === newTag.toLowerCase());
+					const alreadyExists = value.some((tag) => tag.toLowerCase() === newTag.toLowerCase());
+
+					if (!allowNewTags && !isInAvailable) {
+						errorMessage = `"${newTag}" is not in the available tags.`;
+
+						return;
+					}
+
+					if (unique && alreadyExists) {
+						errorMessage = `"${newTag}" is already added.`;
+
+						return;
+					}
+
+					value = [...value, newTag];
+					contents = "";
+
+					if (inputElement) {
+						inputElement.value = "";
+					}
+
+					errorMessage = "";
+				}
+
+				if (event.key === "Backspace" && contents.length === 0) {
+					event.preventDefault();
+
+					const lastTag = value[value.length - 1] ?? "";
+
+					value = value.slice(0, -1);
+					contents = lastTag;
+
+					if (inputElement) {
+						inputElement.value = lastTag;
+					}
+
+					errorMessage = "";
+				}
+			};
+
+			const deleteField = (index) => {
+				value = value.filter((_, i) => i !== index);
+				errorMessage = "";
+			};
+
+			onDestroy(() => {
+				cleanupFloating?.();
+			});
+
+			if (showAvailableTags && availableTags.length > 0) {
+				$$renderer.push('<!--[0-->');
+
+				P($$renderer, {
+					class: clsx(info()(), classes?.info),
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<!---->Available tags: ${$.escape(availableTags.join(", "))}`);
+					}),
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (showHelper && contents.trim().length > 0) {
+				$$renderer.push('<!--[0-->');
+
+				if (unique && value.some((tag) => tag.toLowerCase() === contents.trim().toLowerCase())) {
+					$$renderer.push('<!--[0-->');
+
+					P($$renderer, {
+						class: clsx(warning()(), classes?.warning),
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->"${$.escape(contents.trim())}" is already added.`);
+						}),
+						$$slots: { default: true }
+					});
+				} else if (availableTags.length > 0 && !allowNewTags && !availableTags.some((tag) => tag.toLowerCase() === contents.trim().toLowerCase())) {
+					$$renderer.push('<!--[1-->');
+
+					P($$renderer, {
+						class: clsx(error()(), classes?.error),
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->"${$.escape(contents.trim())}" is not in the available tags.`);
+						}),
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (errorMessage) {
+				$$renderer.push('<!--[0-->');
+
+				P($$renderer, {
+					class: clsx(error()(), classes?.error),
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<!---->${$.escape(errorMessage)}`);
+					}),
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <div${$.attributes({
+				...restProps,
+				class: $.clsx(base()({ class: clsx(theme()?.base, className) }))
+			})}>`);
+
+			$.push_element($$renderer, 'div', 171, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(value);
+
+			for (let index = 0, $$length = each_array.length; index < $$length; index++) {
+				let tag = each_array[index];
+
+				$$renderer.push(`<div${$.attr_class($.clsx(tagCls()({ class: clsx(theme()?.tag, styling().tag) })))}>`);
+				$.push_element($$renderer, 'div', 178, 4);
+				$$renderer.push(`<span${$.attr_class($.clsx(spanCls()({ class: clsx(theme()?.span, styling().span) })))}>`);
+				$.push_element($$renderer, 'span', 179, 6);
+				$$renderer.push(`${$.escape(tag)}</span>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				CloseButton($$renderer, {
+					disabled,
+					size: closeBtnSize,
+					class: close()({ class: clsx(theme()?.close, styling().close) }),
+					onclick: () => deleteField(index)
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <div class="relative min-w-[8rem] flex-1 self-center">`);
+			$.push_element($$renderer, 'div', 185, 2);
+
+			$$renderer.push(`<input${$.attributes(
+				{
+					...inputProps,
+					disabled,
+					value: contents,
+					placeholder: value.length === 0 ? placeholder : "",
+					type: 'text',
+					autocomplete: 'off',
+					class: $.clsx(inputCls()({ class: clsx(styling().input) }))
+				},
+				void 0,
+				void 0,
+				void 0,
+				4
+			)}/>`);
+
+			$.push_element($$renderer, 'input', 186, 4);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (availableTags.length > 0 && contents.trim() !== "") {
+				$$renderer.push('<!--[0-->');
+
+				const filteredSuggestions = availableTags.filter((tag) => tag.toLowerCase().includes(contents.trim().toLowerCase()) && (!unique || !value.some((t) => t.toLowerCase() === tag.toLowerCase())));
+
+				if (filteredSuggestions.length > 0) {
+					$$renderer.push(`<!--[0--><ul class="z-10 max-h-48 w-full overflow-auto rounded border border-gray-300 bg-white shadow" style="position: absolute;">`);
+					$.push_element($$renderer, 'ul', 200, 8);
+					$$renderer.push(`<!--[-->`);
+
+					const each_array_1 = $.ensure_array_like(filteredSuggestions);
+
+					for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+						let suggestion = each_array_1[$$index_1];
+
+						$$renderer.push(`<li>`);
+						$.push_element($$renderer, 'li', 202, 12);
+						$$renderer.push(`<button type="button" class="block w-full cursor-pointer px-3 py-2 text-left hover:bg-gray-100">`);
+						$.push_element($$renderer, 'button', 203, 14);
+						$$renderer.push(`${$.escape(suggestion)}</button>`);
+						$.pop_element();
+						$$renderer.push(`</li>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></ul>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$.bind_props($$props, { value });
+		},
+		Tags
+	);
+}
+
+Tags.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Tags;
+=== 383 src/lib/forms/tags/Tags.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 198,
+			"column": 6,
+			"character": 5938
+		},
+		"end": {
+			"line": 198,
+			"column": 199,
+			"character": 6131
+		}
+	}
+]
+
+=== 9526 src/lib/tour/Tour.svelte	js
+import 'svelte/internal/flags/async';
+
+Tour[$.FILENAME] = 'src/lib/tour/Tour.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { tick } from "svelte";
+import { computePosition, flip, shift, offset, arrow } from "@floating-ui/dom";
+import { tour } from "./theme";
+import { getTheme } from "$lib/theme/themeUtils";
+import clsx from "clsx";
+
+function Tour($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				steps = [],
+				active = false,
+				currentStep = 0,
+				oncomplete = () => {},
+				onskip = () => {},
+				showOverlay = true,
+				scrollBehavior = "smooth",
+				tooltipOffset = 12,
+				size = "md",
+				color = "primary",
+				highlightClass,
+				class: className,
+				classes,
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			const theme = $.derived(() => getTheme("tour"));
+			let highlightStyle = "";
+			let tooltipStyle = "";
+			let tooltipElement = null;
+			let arrowElement = null;
+			let arrowStyle = "";
+			let actualPlacement = "bottom";
+			let clipPathStyle = "";
+			const isLastStep = $.derived(() => currentStep === steps.length - 1);
+			const isFirstStep = $.derived(() => currentStep === 0);
+			const currentStepData = $.derived(() => steps[currentStep]);
+			const styles = $.derived(() => tour({ size, color }));
+
+			async function updatePositions() {
+				if (!active || !currentStepData()?.target || !tooltipElement) return;
+
+				await tick();
+
+				const target = document.querySelector(currentStepData().target);
+
+				if (!target) {
+					console.warn(`Tour: Target element "${currentStepData().target}" not found`);
+
+					return;
+				}
+
+				// Scroll target into view
+				target.scrollIntoView({ behavior: scrollBehavior, block: "center" });
+
+				await tick();
+
+				const rect = target.getBoundingClientRect();
+
+				// Calculate highlight position (no padding, exact match to element)
+				const highlightTop = rect.top;
+
+				const highlightLeft = rect.left;
+				const highlightWidth = rect.width;
+				const highlightHeight = rect.height;
+
+				highlightStyle = `
+      top: ${highlightTop}px;
+      left: ${highlightLeft}px;
+      width: ${highlightWidth}px;
+      height: ${highlightHeight}px;
+    `;
+
+				// Create clip-path for overlay to cut out the highlighted area
+				clipPathStyle = `clip-path: polygon(
+      0% 0%,
+      0% 100%,
+      ${highlightLeft}px 100%,
+      ${highlightLeft}px ${highlightTop}px,
+      ${highlightLeft + highlightWidth}px ${highlightTop}px,
+      ${highlightLeft + highlightWidth}px ${highlightTop + highlightHeight}px,
+      ${highlightLeft}px ${highlightTop + highlightHeight}px,
+      ${highlightLeft}px 100%,
+      100% 100%,
+      100% 0%
+    );`;
+
+				// Calculate tooltip position using Floating UI
+				const placement = currentStepData().placement || "bottom";
+
+				const { x, y, placement: finalPlacement, middlewareData } = await computePosition(target, tooltipElement, {
+					placement,
+					middleware: [
+						offset(tooltipOffset),
+						flip({ fallbackPlacements: ["top", "bottom", "left", "right"] }),
+						shift({ padding: 16 }),
+						...arrowElement ? [arrow({ element: arrowElement })] : []
+					]
+				});
+
+				tooltipStyle = `
+      left: ${x}px;
+      top: ${y}px;
+    `;
+
+				actualPlacement = finalPlacement;
+
+				// Update arrow position
+				if (middlewareData.arrow && arrowElement) {
+					const { x: arrowX, y: arrowY } = middlewareData.arrow;
+					const staticSide = ({ top: "bottom", right: "left", bottom: "top", left: "right" })[finalPlacement.split("-")[0]];
+
+					arrowStyle = `
+        left: ${arrowX != null ? `${arrowX}px` : ""};
+        top: ${arrowY != null ? `${arrowY}px` : ""};
+        ${staticSide}: -4px;
+      `;
+				}
+			}
+
+			function next() {
+				if (isLastStep()) {
+					complete();
+				} else {
+					currentStep++;
+					updatePositions();
+				}
+			}
+
+			function previous() {
+				if (!isFirstStep()) {
+					currentStep--;
+					updatePositions();
+				}
+			}
+
+			function skip() {
+				active = false;
+				onskip();
+			}
+
+			function complete() {
+				active = false;
+				oncomplete();
+			}
+
+			function goToStep(index) {
+				currentStep = index;
+				updatePositions();
+			}
+
+			if (// Position updates - depends on active
+			// Focus management - depends on active AND tooltipElement
+			// Keyboard events - depends on active
+			active && currentStepData()) {
+				$$renderer.push('<!--[0-->');
+
+				if (showOverlay) {
+					$$renderer.push(`<!--[0--><div${$.attr_class(`${$.stringify(styles().overlay({ class: clsx(theme()?.overlay, classes?.overlay) }))} z-[9998]`)}${$.attr_style(clipPathStyle)} role="button" tabindex="0" aria-label="Close tour">`);
+					$.push_element($$renderer, 'div', 214, 4);
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <div${$.attr_class(`${$.stringify(highlightClass
+					? highlightClass
+					: styles().highlight({ class: clsx(theme()?.highlight, classes?.highlight) }))} z-[9999]`)}${$.attr_style(highlightStyle)}>`);
+
+				$.push_element($$renderer, 'div', 226, 2);
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` <div tabindex="-1"${$.attr_class($.clsx(clsx(styles().tooltip({ class: clsx(theme()?.tooltip, classes?.tooltip) }), "z-[10001]", className)))}${$.attr_style(tooltipStyle)}>`);
+				$.push_element($$renderer, 'div', 229, 2);
+				$$renderer.push(`<div${$.attr_class($.clsx(styles().arrow({ class: clsx(theme()?.arrow, classes?.arrow) })))}${$.attr_style(arrowStyle)}${$.attr('data-placement', actualPlacement)}>`);
+				$.push_element($$renderer, 'div', 231, 4);
+				$$renderer.push(`</div>`);
+				$.pop_element();
+
+				$$renderer.push(` <div${$.attributes({
+					...restProps,
+					class: $.clsx(styles().content({ class: clsx(theme()?.content, classes?.content) }))
+				})}>`);
+
+				$.push_element($$renderer, 'div', 233, 4);
+
+				if (currentStepData().title) {
+					$$renderer.push(`<!--[0--><h3${$.attr_class($.clsx(styles().title({ class: clsx(theme()?.title, classes?.title) })))}>`);
+					$.push_element($$renderer, 'h3', 235, 8);
+					$$renderer.push(`${$.escape(currentStepData().title)}</h3>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <p${$.attr_class($.clsx(styles().description({ class: clsx(theme()?.description, classes?.description) })))}>`);
+				$.push_element($$renderer, 'p', 238, 6);
+				$$renderer.push(`${$.escape(currentStepData().description)}</p>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				if (steps.length > 1) {
+					$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(styles().progressContainer({
+						class: clsx(theme()?.progressContainer, classes?.progressContainer)
+					})))}>`);
+
+					$.push_element($$renderer, 'div', 241, 8);
+					$$renderer.push(`<!--[-->`);
+
+					const each_array = $.ensure_array_like(steps);
+
+					for (let index = 0, $$length = each_array.length; index < $$length; index++) {
+						let _ = each_array[index];
+
+						$$renderer.push(`<button${$.attr_class(`${$.stringify(styles().progressDot({ class: clsx(theme()?.progressDot, classes?.progressDot) }))} ${$.stringify(index === currentStep ? styles().progressDotActive() : '')}`)}${$.attr('aria-label', `Go to step ${$.stringify(index + 1)}`)}${$.attr('aria-current', index === currentStep ? "step" : undefined)}>`);
+						$.push_element($$renderer, 'button', 243, 12);
+						$$renderer.push(`</button>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+				$$renderer.push(` <div${$.attr_class($.clsx(styles().actions({ class: clsx(theme()?.actions, classes?.actions) })))}>`);
+				$.push_element($$renderer, 'div', 254, 4);
+				$$renderer.push(`<button${$.attr_class(`${$.stringify(styles().button({ class: clsx(theme()?.button, classes?.button) }))} ${$.stringify(styles().buttonSecondary())}`)}>`);
+				$.push_element($$renderer, 'button', 255, 6);
+				$$renderer.push(`Skip</button>`);
+				$.pop_element();
+				$$renderer.push(` <div${$.attr_class($.clsx(styles().navigation({ class: clsx(theme()?.navigation, classes?.navigation) })))}>`);
+				$.push_element($$renderer, 'div', 257, 6);
+
+				if (!isFirstStep()) {
+					$$renderer.push(`<!--[0--><button${$.attr_class(`${$.stringify(styles().button({ class: clsx(theme()?.button, classes?.button) }))} ${$.stringify(styles().buttonSecondary())}`)}>`);
+					$.push_element($$renderer, 'button', 259, 10);
+					$$renderer.push(`Previous</button>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <button${$.attr_class(`${$.stringify(styles().button({ class: clsx(theme()?.button, classes?.button) }))} ${$.stringify(styles().buttonPrimary())}`)}>`);
+				$.push_element($$renderer, 'button', 262, 8);
+				$$renderer.push(`${$.escape(isLastStep() ? "Finish" : "Next")}</button>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+			$.bind_props($$props, { active, currentStep });
+		},
+		Tour
+	);
+}
+
+Tour.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Tour;
+=== 7232 src/lib/utils/Popper.svelte	js
+import 'svelte/internal/flags/async';
+
+Popper[$.FILENAME] = 'src/lib/utils/Popper.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as dom from "@floating-ui/dom";
+import clsx from "clsx";
+import { sineIn } from "svelte/easing";
+import { fade } from "svelte/transition";
+import Arrow from "./Arrow.svelte";
+import { createMutualDebounce } from "./debounce";
+
+function Popper($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const DEFAULT_TRIGGER_DELAY = 200;
+			const DEFAULT_OFFSET = 8;
+
+			let {
+				triggeredBy,
+				triggerDelay = DEFAULT_TRIGGER_DELAY,
+				trigger = "click",
+				placement = "top",
+				offset = DEFAULT_OFFSET,
+				arrow = false,
+				yOnly = false,
+				strategy = "absolute",
+				role = "tooltip",
+				reference,
+				middlewares = [dom.flip(), dom.shift()],
+				class: className = "",
+				arrowClass = "",
+				isOpen = false,
+				transitionParams,
+				transition = fade,
+				onbeforetoggle,
+				ontoggle,
+				onclose,
+				children,
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			let focusable = true;
+			let clickable = $.derived(() => trigger === "click");
+			let hoverable = $.derived(() => trigger === "hover");
+			let popover = null;
+			let invoker = null;
+			let referenceElement = null;
+			let triggerEls = [];
+			let arrowParams = { placement: "top", cords: { x: 0, y: 0 } };
+			let arrowEl = null;
+
+			let middleware = $.derived(() => {
+				const base = [...middlewares, dom.offset(offset)];
+
+				if (arrowEl) base.push(dom.arrow({ element: arrowEl }));
+
+				return base;
+			});
+
+			const paramsDefault = { duration: 100, easing: sineIn };
+			const paramsOptions = $.derived(() => transitionParams ?? paramsDefault);
+			const px = (n) => n ? `${n}px` : "";
+
+			function updatePopoverPosition() {
+				if (!invoker || !popover) {
+					return;
+				}
+
+				return dom.computePosition(referenceElement ?? invoker, popover, { placement, middleware: middleware(), strategy }).then(({ x, y, middlewareData: { arrow }, placement: pl, strategy }) => {
+					if (popover) {
+						Object.assign(popover.style, {
+							position: strategy,
+							left: yOnly ? "0" : px(x),
+							right: "auto",
+							top: px(y)
+						});
+
+						if (arrow && arrowEl) {
+							arrowParams = { placement: pl, cords: { x: arrow.x, y: arrow.y } };
+						}
+					}
+				});
+			}
+
+			async function _open_popover(ev) {
+				ev.preventDefault();
+
+				if (ev.target !== invoker && triggerEls.includes(ev.target)) {
+					invoker = ev.target;
+
+					if (isOpen) {
+						// invoker changed but the popover is open and stays open; pretend as if it toggles
+						popover?.dispatchEvent(new ToggleEvent("beforetoggle", { newState: "open", oldState: "open" }));
+
+						await updatePopoverPosition();
+						popover?.dispatchEvent(new ToggleEvent("toggle", { newState: "open", oldState: "open" }));
+					}
+				}
+
+				if (ev.type === "mousedown") {
+					isOpen = !isOpen;
+				} else {
+					isOpen = true;
+				}
+			}
+
+			async function _close_popover(ev) {
+				// For click triggers, don't close on focusout events from inside the popover
+				if (trigger === "click" && ev.type === "focusout") {
+					const relatedTarget = ev.relatedTarget;
+
+					// If focus is moving to somewhere inside the popover, don't close
+					if (popover && relatedTarget && popover.contains(relatedTarget)) {
+						return;
+					}
+
+					// If focus is moving to nowhere (like when clicking), don't close for click triggers
+					if (!relatedTarget) {
+						return;
+					}
+				}
+
+				// if popover has focus don't close when leaving the invoker
+				if (ev?.type === "mouseleave" && popover?.contains(popover.ownerDocument.activeElement)) {
+					return;
+				}
+
+				if (ev?.type === "focusout" && popover?.contains(popover.ownerDocument.activeElement)) {
+					return;
+				}
+
+				isOpen = false;
+			}
+
+			const [open_popover, close_popover] = createMutualDebounce(_open_popover, _close_popover, () => triggerDelay);
+
+			function on_before_toggle(ev) {
+				if (!invoker || !popover) return;
+
+				const evWithTrigger = Object.assign(ev, { trigger: invoker });
+
+				onbeforetoggle?.(evWithTrigger);
+			}
+
+			function on_toggle(ev) {
+				if (!invoker) return;
+
+				// Update isOpen value when popover state changes through other means
+				isOpen = ev.newState === "open";
+
+				const evWithTrigger = Object.assign(ev, { trigger: invoker });
+
+				ontoggle?.(evWithTrigger);
+
+				if (ev.newState === "closed") {
+					onclose?.(evWithTrigger);
+				}
+			}
+
+			function set_triggers(node) {
+				const events = [
+					["focusin", open_popover, focusable],
+					["focusout", close_popover, focusable],
+					["mousedown", open_popover, clickable()],
+					["mouseenter", open_popover, hoverable()],
+					["mouseleave", close_popover, hoverable()]
+				];
+
+				if (triggeredBy) triggerEls = [...node.ownerDocument.querySelectorAll(triggeredBy)]; else if (node.previousElementSibling) triggerEls = [node.previousElementSibling]; else if (node.parentElement) triggerEls = [node.parentElement];
+
+				if (!triggerEls.length) {
+					console.error("No triggers found.", triggeredBy);
+
+					return;
+				}
+
+				invoker = triggerEls[0];
+
+				triggerEls.forEach((element) => {
+					if (element.tabIndex < 0) element.tabIndex = 0; // trigger must be focusable
+
+					for (const [name, handler, cond] of events) if (cond) element.addEventListener(name, handler);
+				});
+
+				return () => {
+					triggerEls.forEach((element) => {
+						for (const [name, handler, cond] of events) if (cond) element.removeEventListener(name, handler);
+					});
+				};
+			}
+
+			function closeOnEscape(event) {
+				if (event.key === "Escape") {
+					isOpen = false;
+				}
+			}
+
+			function closeOnClickOutside(event) {
+				if (!popover) {
+					return;
+				}
+
+				const clickPath = event.composedPath();
+				const isClickInsidePopover = clickPath.includes(popover);
+				const isClickOnTrigger = triggerEls.some((el) => clickPath.includes(el));
+
+				// Only close if click is outside both popover and trigger elements
+				if (!isClickInsidePopover && !isClickOnTrigger) {
+					close_popover(event);
+					isOpen = false;
+				}
+			}
+
+			$$renderer.push(`<div hidden="">`);
+			$.push_element($$renderer, 'div', 236, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (isOpen) {
+				$$renderer.push(`<!--[0--><div${$.attributes(
+					{
+						popover: 'manual',
+						role,
+						class: $.clsx(clsx(className)),
+						...restProps
+					},
+					void 0,
+					{ 'overflow-visible': true }
+				)}>`);
+
+				$.push_element($$renderer, 'div', 239, 2);
+				$.validate_snippet(children)($$renderer);
+				$$renderer.push(`<!----> `);
+
+				if (arrow) {
+					$$renderer.push('<!--[0-->');
+					Arrow($$renderer, $.spread_props([arrowParams, { class: arrowClass }]));
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+			$.bind_props($$props, { isOpen });
+		},
+		Popper
+	);
+}
+
+Popper.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Popper;
+=== 347 src/lib/utils/Popper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 243,
+			"column": 4,
+			"character": 7718
+		},
+		"end": {
+			"line": 243,
+			"column": 33,
+			"character": 7747
+		}
+	}
+]
+
+=== 1619 src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/flags/async';
+
+CompoAttributesViewer[$.FILENAME] = 'src/routes/admin-dashboard/utils/CompoAttributesViewer.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from "svelte";
+import JSONView from "./JSONView.svelte";
+
+function CompoAttributesViewer($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// Replace dirName and components with a single fileName prop
+			let { fileName = "" } = $$props;
+
+			let compoData = null;
+
+			async function loadComponentData() {
+				try {
+					// Import a single file directly without the array mapping
+					const module = await import(`../component-data/${fileName}.json`);
+
+					compoData = module;
+				} catch(error) {
+					console.error(`Error loading component data for ${fileName}:`, error);
+
+					throw error;
+				}
+			}
+
+			onMount(() => {
+				if (fileName) {
+					loadComponentData().catch((error) => {
+						console.error("Error loading component data:", error);
+					});
+				}
+			});
+
+			if (compoData) {
+				$$renderer.push(`<!--[0--><div id="compoData">`);
+				$.push_element($$renderer, 'div', 42, 2);
+				JSONView($$renderer, { data: compoData.default });
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		CompoAttributesViewer
+	);
+}
+
+CompoAttributesViewer.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CompoAttributesViewer;
+=== 3093 src/routes/blocks/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/flags/async';
+
+CompoAttributesViewer[$.FILENAME] = 'src/routes/blocks/utils/CompoAttributesViewer.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from "svelte";
+import { getFilteredFileNames } from "./helpers";
+import TableDefaultRow from "./TableDefaultRow.svelte";
+import TableProp from "./TableProp.svelte";
+
+function CompoAttributesViewer($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { dirName = "", components } = $$props;
+			let compoData = [];
+
+			// default is find fileName using dirName
+			const fileNames = $.derived(() => getFilteredFileNames(dirName));
+
+			// if components are given (e.g. checkbox, etc in forms, typography, utils)
+			// use the components string
+			let componentArray = $.derived(() => components ? components.split(", ") : []);
+
+			/* eslint-disable  @typescript-eslint/no-explicit-any */
+			let importPromises = [];
+
+			async function processComponents() {
+				if (componentArray().length > 0) {
+					importPromises = componentArray().map(async (component) => {
+						const module = await import(`../component-data/${component}.json`);
+
+						return { data: module };
+					});
+				} else {
+					importPromises = fileNames().map(async (component) => {
+						const module = await import(`../component-data/${component}.json`);
+
+						return { data: module };
+					});
+				}
+
+				try {
+					compoData = await Promise.all(importPromises);
+				} catch(error) {
+					console.error("Error:", error);
+
+					throw error;
+				}
+			}
+
+			onMount(() => {
+				processComponents().catch((error) => {
+					console.error("Error outside of processComponents:", error);
+				});
+			});
+
+			if (compoData) {
+				$$renderer.push(`<!--[0--><div id="compoData">`);
+				$.push_element($$renderer, 'div', 60, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(compoData);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let compo = each_array[$$index];
+
+					$$renderer.push(`<h4 class="mt-8 text-xl font-bold text-black dark:text-white">`);
+					$.push_element($$renderer, 'h4', 62, 6);
+					$$renderer.push(`${$.escape(compo.data.default.name)}</h4>`);
+					$.pop_element();
+					$$renderer.push(` <ul class="w-full">`);
+					$.push_element($$renderer, 'ul', 63, 6);
+
+					TableProp($$renderer, {
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							TableDefaultRow($$renderer, { items: compo.data.default.props, rowState: 'hover' });
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!----></ul>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		CompoAttributesViewer
+	);
+}
+
+CompoAttributesViewer.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CompoAttributesViewer;
+=== 15314 src/routes/blocks/utils/ExampleWrapper.svelte	js
+import 'svelte/internal/flags/async';
+
+ExampleWrapper[$.FILENAME] = 'src/routes/blocks/utils/ExampleWrapper.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Button, Tooltip } from "flowbite-svelte";
+import { DesktopPcOutline, MobilePhoneOutline, TabletOutline } from "flowbite-svelte-icons";
+import { mount, onMount } from "svelte";
+import { twJoin, twMerge } from "tailwind-merge";
+import ExampleDarkMode from "./ExampleDarkMode.svelte";
+import ExampleHelper from "./ExampleHelper.svelte";
+import ExampleRtl from "./ExampleRTL.svelte";
+
+function ExampleWrapper($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/**
+			 * I removed the iFrames. They where used for resizing. I'm not sure they still needed.
+			 */
+			// import { GitHub } from '$lib';
+			let {
+				src = undefined,
+				meta = undefined,
+				example,
+				code,
+				divClass = "relative w-full mx-auto bg-linear-to-r bg-white dark:bg-gray-900 p-5"
+			} = $$props;
+
+			// suppress vite-plugin-svelte warning about unused props by using them in $effect
+			/* eslint-disable  @typescript-eslint/no-explicit-any */
+			let browserSupport = false;
+
+			let codeEl = void 0;
+			let codeResponsiveContent = void 0;
+
+			// https://github.com/themesberg/flowbite-svelte/blob/main/src/routes/docs/components/accordion.md#always-open
+			const gitHub = new URL("https://github.com/shinokada/flowbite-svelte-blocks/blob/main/src/routes/");
+
+			let path = void 0;
+			let showExpandButton = false;
+			let expand = false;
+			let dark = false;
+			let rtl = "auto";
+			let responsiveDevice = "desktop";
+			const responsiveSize = { mobile: "max-w-sm", tablet: "max-w-lg", desktop: "" };
+
+			function updateDarkMode(ev) {
+				const target = ev.target,
+					isDark = target.ownerDocument.documentElement.classList.contains("dark");
+
+				dark = isDark;
+			}
+
+			function init(node) {
+				browserSupport = !!window?.navigator?.clipboard;
+
+				const button = node.ownerDocument.querySelector('button[aria-label="Dark mode"]');
+
+				button?.addEventListener("click", updateDarkMode);
+				dark = node.ownerDocument.documentElement.classList.contains("dark");
+				setTimeout(() => find_sections(node), 0);
+
+				return {
+					destroy() {
+						button?.removeEventListener("click", updateDarkMode);
+					}
+				};
+			}
+
+			function find_sections(node) {
+				// find closes previous section anchor
+				const section = [
+					...node.ownerDocument.querySelectorAll("#mainContent > :where(h2, h3) > [id]")
+				].map((x) => ({
+					id: x.id,
+					top: x.parentElement?.offsetTop ?? Infinity,
+					obj: x
+				})).filter((x) => x.top < (node?.offsetTop ?? Infinity)).filter((x) => x.id).slice(-1).shift();
+
+				// console.log('section:', section);
+				if (section) {
+					const pathname = new URL(node.baseURI).pathname;
+
+					path = new URL(pathname.slice(1) + ".md", gitHub);
+					path.hash = section.id.replaceAll("_", "-").replaceAll("/", "").toLowerCase();
+				}
+			}
+
+			const copyToClipboard = async (e) => {
+				const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+				const decodedText = codeEl?.innerText.replace(REG_HEX, function (_match, group1) {
+					const num = parseInt(group1, 16);
+
+					return String.fromCharCode(num);
+				}) ?? "";
+
+				await window.navigator.clipboard.writeText(decodedText);
+
+				const button = e?.target;
+
+				button?.blur();
+
+				const lastChild = button?.lastChild;
+
+				if (lastChild) {
+					lastChild.textContent = "Copied";
+					setTimeout(() => lastChild.textContent = "Copy", 3000);
+				}
+			};
+
+			function checkOverflow(el) {
+				const isOverflowingY = el.clientHeight < el.scrollHeight;
+
+				showExpandButton = isOverflowingY;
+				el.firstElementChild?.classList.add("-mb-8");
+			}
+
+			let copy_text = "Copy";
+
+			// iFrame support
+			let iframe = void 0;
+
+			let iframeLoad = false;
+
+			const injectContent = () => {
+				if (!iframe?.contentDocument) return;
+				if (!iframe?.contentWindow) return;
+
+				iframeLoad = true;
+
+				// get only css and style frome head
+				const externalCss = document.querySelectorAll('head link[href*="https://"][rel="stylesheet"], head style');
+
+				const internalCss = Array.from(document.styleSheets).filter((el) => el.href?.includes(document.location.hostname));
+
+				// extract style to avoid multiple network request to css
+				const extractInlineCss = internalCss.reduce(
+					(acc, el) => {
+						acc += Array.from(el.cssRules).map((rule) => rule.cssText).join(" ");
+
+						return acc;
+					},
+					""
+				);
+
+				const styleTag = document.createElement("style");
+
+				styleTag.innerHTML = extractInlineCss;
+
+				// extract outerHtlm in order to clone html
+				const headContent = Array.from(externalCss).reduce((acc, el) => acc += el.outerHTML, "");
+
+				// put the content of head in the head of the iframe
+				iframe.contentDocument.head.insertAdjacentHTML("beforeend", `${headContent}${styleTag.outerHTML}` || "");
+
+				// mount component
+				mount(ExampleHelper, {
+					target: iframe.contentDocument.body,
+					props: { snippet: example, class: twMerge(divClass, meta.class) }
+				});
+
+				updateHeightContent();
+
+				// listen change on height of the iframe content and update the preview height
+				if (iframe.contentDocument?.body.firstChild) {
+					const resizeObserver = new ResizeObserver(updateHeightContent);
+
+					resizeObserver.observe(iframe.contentDocument.body.firstElementChild);
+				}
+
+				iframe = iframe;
+			};
+
+			const updateHeightContent = () => {
+				if (codeResponsiveContent) {
+					codeResponsiveContent.style.height = `${(iframe?.contentDocument?.body?.firstElementChild)?.offsetHeight || 0}px`;
+				}
+			};
+
+			onMount(() => {
+				// workaround for svelte issue https://github.com/sveltejs/svelte/issues/6967
+				setTimeout(
+					() => {
+						if (iframe && !iframeLoad) {
+							iframe.dispatchEvent(new Event("load"));
+						}
+					},
+					500
+				);
+			});
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div class="code-example mt-8">`);
+				$.push_element($$renderer, 'div', 186, 0);
+
+				if (!meta.hideOutput) {
+					$$renderer.push(`<!--[0--><div class="w-full rounded-t-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700">`);
+					$.push_element($$renderer, 'div', 188, 4);
+					$$renderer.push(`<div${$.attr_class(`grid ${meta.hideResponsiveButtons ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`)}>`);
+					$.push_element($$renderer, 'div', 189, 6);
+
+					if (path) {
+						$$renderer.push('<!--[0-->');
+
+						Button($$renderer, {
+							size: 'xs',
+							color: 'alternative',
+							class: 'hover:text-primary-600 w-fit gap-2 dark:bg-gray-900',
+							href: "" + path,
+							target: '_blank',
+							rel: 'noreferrer',
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->Edit on GitHub`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						if (!meta.hideResponsiveButtons) {
+							$$renderer.push(`<!--[0--><div class="hidden justify-center gap-x-2 sm:flex">`);
+							$.push_element($$renderer, 'div', 193, 12);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "desktop",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									DesktopPcOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "tablet",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									TabletOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "mobile",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									MobilePhoneOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----></div>`);
+							$.pop_element();
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> <div class="ms-auto flex">`);
+						$.push_element($$renderer, 'div', 205, 10);
+						ExampleDarkMode($$renderer, { onclick: () => dark = !dark, dark });
+						$$renderer.push(`<!----> `);
+
+						ExampleRtl($$renderer, {
+							get rtl() {
+								return rtl;
+							},
+
+							set rtl($$value) {
+								rtl = $$value;
+								$$settled = false;
+							}
+						});
+
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` <div class="code-preview-wrapper">`);
+					$.push_element($$renderer, 'div', 213, 4);
+					$$renderer.push(`<div${$.attr_class('code-preview flex border-x border-gray-200 bg-white bg-linear-to-r p-0 dark:border-gray-600 dark:bg-gray-900', void 0, { 'dark': dark })}${$.attr('dir', rtl)}>`);
+					$.push_element($$renderer, 'div', 214, 6);
+					$$renderer.push(`<div class="code-responsive-wrapper w-full">`);
+					$.push_element($$renderer, 'div', 215, 8);
+					$$renderer.push(`<div${$.attr_class(`code-responive-content ${$.stringify(twJoin(!meta.hideResponsiveButtons && 'mx-auto', responsiveSize[responsiveDevice]))}`)}>`);
+					$.push_element($$renderer, 'div', 216, 10);
+
+					if (!meta.hideResponsiveButtons) {
+						$$renderer.push(`<!--[0--><iframe class="h-full w-full" title="iframe-code-content" onload="this.__e=event">`);
+						$.push_element($$renderer, 'iframe', 218, 14);
+						$$renderer.push(`</iframe>`);
+						$.pop_element();
+					} else {
+						$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx(twMerge(divClass, meta.class)))}>`);
+						$.push_element($$renderer, 'div', 220, 14);
+						$.validate_snippet(example)($$renderer);
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (!meta.hideSource) {
+					$$renderer.push(`<!--[0--><div class="code-syntax-wrapper">`);
+					$.push_element($$renderer, 'div', 230, 4);
+					$$renderer.push(`<div class="code-syntax relative border-x border-y border-gray-200 dark:border-gray-600">`);
+					$.push_element($$renderer, 'div', 231, 6);
+					$$renderer.push(`<div class="grid w-full grid-cols-2 rounded-t-md border-b border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700">`);
+					$.push_element($$renderer, 'div', 232, 8);
+					$$renderer.push(`<ul class="flex text-center text-sm font-medium text-gray-500 dark:text-gray-400">`);
+					$.push_element($$renderer, 'ul', 233, 10);
+					$$renderer.push(`<li>`);
+					$.push_element($$renderer, 'li', 234, 12);
+					$$renderer.push(`<span class="inline-block w-full border-e border-gray-200 bg-gray-100 p-2 px-3 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-white">`);
+					$.push_element($$renderer, 'span', 235, 14);
+					$$renderer.push(`Svelte</span>`);
+					$.pop_element();
+					$$renderer.push(`</li>`);
+					$.pop_element();
+					$$renderer.push(`</ul>`);
+					$.pop_element();
+					$$renderer.push(` <div class="flex justify-end">`);
+					$.push_element($$renderer, 'div', 238, 10);
+
+					if (browserSupport) {
+						$$renderer.push(`<!--[0--><button type="button" class="hover:text-primary-700 copy-to-clipboard-button flex items-center border-s border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-white">`);
+						$.push_element($$renderer, 'button', 240, 14);
+						$$renderer.push(`<svg class="me-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`);
+						$.push_element($$renderer, 'svg', 245, 16);
+						$$renderer.push(`<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">`);
+						$.push_element($$renderer, 'path', 246, 18);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+						$$renderer.push(`</svg>`);
+						$.pop_element();
+						$$renderer.push(` Copy</button>`);
+						$.pop_element();
+						$$renderer.push(` `);
+
+						Tooltip($$renderer, {
+							placement: 'bottom-end',
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->Copy to clipboard.`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` <div class="relative">`);
+					$.push_element($$renderer, 'div', 259, 8);
+					$$renderer.push(`<div${$.attr_class('overflow-hidden', void 0, { 'max-h-72': !expand })} tabindex="-1">`);
+					$.push_element($$renderer, 'div', 260, 10);
+					$$renderer.push(`<div class="highlight">`);
+					$.push_element($$renderer, 'div', 261, 12);
+					$$renderer.push(`<pre class="language-svelte -mt-2! rounded-none!">`);
+					$.push_element($$renderer, 'pre', 262, 14);
+					$.validate_snippet(code, true)?.($$renderer);
+					$$renderer.push(`<!----></pre>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` `);
+
+					if (showExpandButton && !expand) {
+						$$renderer.push(`<!--[0--><button data-expand-code="" type="button" class="hover:text-primary-700 absolute start-0 bottom-0 w-full border-t border-gray-200 bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">`);
+						$.push_element($$renderer, 'button', 266, 12);
+						$$renderer.push(`Expand code</button>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		ExampleWrapper
+	);
+}
+
+ExampleWrapper.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ExampleWrapper;
+=== 1319 src/routes/blocks/utils/ExampleWrapper.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 186,
+			"column": 31,
+			"character": 6690
+		},
+		"end": {
+			"line": 186,
+			"column": 39,
+			"character": 6698
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 214,
+			"column": 128,
+			"character": 8235
+		},
+		"end": {
+			"line": 214,
+			"column": 138,
+			"character": 8245
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 260,
+			"column": 39,
+			"character": 10632
+		},
+		"end": {
+			"line": 260,
+			"column": 63,
+			"character": 10656
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 260,
+			"column": 78,
+			"character": 10671
+		},
+		"end": {
+			"line": 260,
+			"column": 95,
+			"character": 10688
+		}
+	}
+]
+
+=== 1844 src/routes/builder/utils/DynamicCodeBlockStyle.svelte	js
+import 'svelte/internal/flags/async';
+
+DynamicCodeBlockStyle[$.FILENAME] = 'src/routes/builder/utils/DynamicCodeBlockStyle.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { browser } from "$app/environment";
+import { toUpperSnakeCase } from "./helpers";
+
+function DynamicCodeBlockStyle($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { class: className } = $$props;
+			const stylesImport = import.meta.glob("./highlight/styles/*.css");
+			const localStorageName = toUpperSnakeCase(__NAME__) + "_CODE_BLOCK_STYLE";
+
+			let selected = browser
+				? localStorage.getItem(localStorageName) ?? "gigavolt"
+				: "gigavolt";
+
+			const styles = Object.entries(stylesImport).map(([path]) => ({
+				value: path.slice(path.lastIndexOf("/") + 1, -4),
+				name: path.slice(path.lastIndexOf("/") + 1, -4)
+			}));
+
+			$$renderer.select(
+				{
+					'aria-label': 'Code block style',
+					class: `w-48 border border-gray-200 p-1 text-gray-800 dark:text-gray-800 ${$.stringify(className)}`,
+					value: selected
+				},
+				($$renderer) => {
+					$$renderer.push(`<!--[-->`);
+
+					const each_array = $.ensure_array_like(styles);
+
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+						let theme = each_array[$$index];
+
+						$$renderer.option({ value: theme.value }, ($$renderer) => {
+							$.push_element($$renderer, 'option', 43, 4);
+							$$renderer.push(`${$.escape(theme.value)}`);
+							$.pop_element();
+						});
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+			);
+		},
+		DynamicCodeBlockStyle
+	);
+}
+
+DynamicCodeBlockStyle.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default DynamicCodeBlockStyle;
+=== 962 src/routes/docs-examples/components/buttons/Loading.svelte	js
+import 'svelte/internal/flags/async';
+
+Loading[$.FILENAME] = 'src/routes/docs-examples/components/buttons/Loading.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Button } from "flowbite-svelte";
+
+function Loading($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let loading = false;
+
+			async function handleSubmit() {
+				loading = true;
+				await new Promise((resolve) => setTimeout(resolve, 2000));
+				loading = false;
+			}
+
+			Button($$renderer, {
+				class: 'w-32',
+				onclick: handleSubmit,
+				loading,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Submit`);
+				}),
+				$$slots: { default: true }
+			});
+		},
+		Loading
+	);
+}
+
+Loading.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Loading;
+=== 3684 src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte	js
+import 'svelte/internal/flags/async';
+
+ApiIntegration[$.FILENAME] = 'src/routes/docs-examples/extend/kanban-board/ApiIntegration.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { KanbanBoard } from "flowbite-svelte";
+import { onMount } from "svelte";
+
+function ApiIntegration($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let columns = [];
+			let loading = true;
+			let error = null;
+
+			onMount(async () => {
+				try {
+					const response = await fetch("/api/kanban/columns");
+
+					if (!response.ok) throw new Error("Failed to load board");
+
+					columns = await response.json();
+				} catch(e) {
+					error = e instanceof Error ? e.message : "Unknown error";
+				} finally {
+					loading = false;
+				}
+			});
+
+			async function handleMove(card, from, to) {
+				try {
+					const response = await fetch("/api/kanban/move", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ cardId: card.id, fromColumnId: from.id, toColumnId: to.id })
+					});
+
+					if (!response.ok) throw new Error("Failed to move card");
+				} catch(e) {
+					// Rollback on error
+					alert("Failed to move card. Please try again.");
+
+					// Reload from server
+					const response = await fetch("/api/kanban/columns");
+
+					columns = await response.json();
+				}
+			}
+
+			async function handleAddCard(col) {
+				const title = prompt(`Add card to ${col.title}:`);
+
+				if (!title?.trim()) return;
+
+				try {
+					const response = await fetch("/api/kanban/cards", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ title: title.trim(), columnId: col.id })
+					});
+
+					if (!response.ok) throw new Error("Failed to create card");
+
+					const newCard = await response.json();
+
+					columns = columns.map((column) => column.id === col.id
+						? { ...column, cards: [...column.cards, newCard] }
+						: column);
+				} catch(e) {
+					alert("Failed to create card. Please try again.");
+				}
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div class="bg-white p-4 dark:bg-gray-800">`);
+				$.push_element($$renderer, 'div', 68, 0);
+
+				if (loading) {
+					$$renderer.push(`<!--[0--><div class="flex h-64 items-center justify-center">`);
+					$.push_element($$renderer, 'div', 70, 4);
+					$$renderer.push(`<div class="text-gray-600">`);
+					$.push_element($$renderer, 'div', 71, 6);
+					$$renderer.push(`Loading board...</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else if (error) {
+					$$renderer.push(`<!--[1--><div class="rounded border border-red-200 bg-red-50 p-4 text-red-800">`);
+					$.push_element($$renderer, 'div', 74, 4);
+					$$renderer.push(`Error: ${$.escape(error)}</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+
+					KanbanBoard($$renderer, {
+						onMove: handleMove,
+						onAddCard: handleAddCard,
+						get columns() {
+							return columns;
+						},
+
+						set columns($$value) {
+							columns = $$value;
+							$$settled = false;
+						}
+					});
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		ApiIntegration
+	);
+}
+
+ApiIntegration.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ApiIntegration;
+=== 5417 src/routes/docs-examples/extend/kanban-board/Default.svelte	js
+import 'svelte/internal/flags/async';
+
+Default[$.FILENAME] = 'src/routes/docs-examples/extend/kanban-board/Default.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { KanbanBoard, Heading, P } from "flowbite-svelte";
+
+function Default($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let columns = [
+				{
+					id: "todo",
+					title: "To Do",
+					color: "#ef4444",
+					cards: [
+						{
+							id: 1,
+							title: "Design new landing page",
+							description: "Create mockups for the homepage redesign",
+							tags: ["design", "urgent"]
+						},
+
+						{
+							id: 2,
+							title: "Update documentation",
+							description: "Add API examples to the docs",
+							tags: ["docs"]
+						}
+					]
+				},
+
+				{
+					id: "in-progress",
+					title: "In Progress",
+					color: "#f59e0b",
+					cards: [
+						{
+							id: 3,
+							title: "Implement authentication",
+							description: "Add JWT-based auth system",
+							tags: ["backend", "security"]
+						}
+					]
+				},
+
+				{
+					id: "review",
+					title: "Review",
+					color: "#8b5cf6",
+					cards: [
+						{ id: 4, title: "Code review: Payment flow", tags: ["review"] }
+					]
+				},
+
+				{
+					id: "done",
+					title: "Done",
+					color: "#10b981",
+					cards: [
+						{
+							id: 5,
+							title: "Setup CI/CD pipeline",
+							description: "Configure GitHub Actions",
+							tags: ["devops"]
+						},
+
+						{
+							id: 6,
+							title: "Database migration",
+							tags: ["backend", "completed"]
+						}
+					]
+				}
+			];
+
+			function handleMove(card, from, to) {
+				console.log(`Moved "${card.title}" from "${from.title}" to "${to.title}"`);
+
+				// Here you could make an API call to persist the change
+				// await fetch('/api/cards/move', { method: 'POST', body: JSON.stringify({ cardId: card.id, fromId: from.id, toId: to.id }) })
+			}
+
+			function handleAddCard(col) {
+				// Note: Using prompt() for demo - use proper form UI in production
+				const cardTitle = prompt(`Add a new card to "${col.title}":`);
+
+				if (!cardTitle?.trim()) return;
+
+				const newCard = {
+					// Note: Using timestamp for demo - use proper ID generation in production
+					id: Date.now(),
+					title: cardTitle.trim(),
+					tags: ["new"]
+				};
+
+				columns = columns.map((column) => column.id === col.id
+					? { ...column, cards: [...column.cards, newCard] }
+					: column);
+
+				// Here you could make an API call to persist the new card
+				// await fetch('/api/cards', { method: 'POST', body: JSON.stringify(newCard) })
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div class="bg-gray-100 py-4 md:py-8 dark:bg-gray-800">`);
+				$.push_element($$renderer, 'div', 95, 0);
+				$$renderer.push(`<div class="mx-auto max-w-7xl px-2 sm:px-4">`);
+				$.push_element($$renderer, 'div', 96, 2);
+				$$renderer.push(`<div class="mb-4 md:mb-6">`);
+				$.push_element($$renderer, 'div', 97, 4);
+
+				Heading($$renderer, {
+					tag: 'h1',
+					class: 'text-2xl md:text-3xl',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<!---->Project Kanban Board`);
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----> `);
+
+				P($$renderer, {
+					class: 'mt-1 text-sm text-gray-600 md:mt-2 md:text-base',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						$$renderer.push(`<!---->Drag cards between columns to update their status`);
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				KanbanBoard($$renderer, {
+					onMove: handleMove,
+					onAddCard: handleAddCard,
+					get columns() {
+						return columns;
+					},
+
+					set columns($$value) {
+						columns = $$value;
+						$$settled = false;
+					}
+				});
+
+				$$renderer.push(`<!----> <div class="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-4 md:gap-4">`);
+				$.push_element($$renderer, 'div', 105, 4);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(columns);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let col = each_array[$$index];
+
+					$$renderer.push(`<div class="rounded-lg bg-white p-3 shadow-sm md:p-4">`);
+					$.push_element($$renderer, 'div', 107, 8);
+					$$renderer.push(`<div class="text-xs text-gray-600 md:text-sm">`);
+					$.push_element($$renderer, 'div', 108, 10);
+					$$renderer.push(`${$.escape(col.title)}</div>`);
+					$.pop_element();
+					$$renderer.push(` <div class="mt-1 text-xl font-bold text-gray-900 md:text-2xl">`);
+					$.push_element($$renderer, 'div', 109, 10);
+					$$renderer.push(`${$.escape(col.cards.length)}</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		Default
+	);
+}
+
+Default.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Default;
+=== 3595 src/routes/docs-examples/extend/virtual-list/LoadingState.svelte	js
+import 'svelte/internal/flags/async';
+
+LoadingState[$.FILENAME] = 'src/routes/docs-examples/extend/virtual-list/LoadingState.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { VirtualList, Button, Spinner } from "flowbite-svelte";
+
+function LoadingState($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let items = [];
+			let isLoading = false;
+
+			async function loadItems() {
+				isLoading = true;
+
+				// Simulate API call
+				await new Promise((resolve) => setTimeout(resolve, 1500));
+
+				items = Array.from({ length: 3000 }, (_, i) => `Item ${i + 1}`);
+				isLoading = false;
+			}
+
+			$$renderer.push(`<div class="space-y-4">`);
+			$.push_element($$renderer, 'div', 16, 0);
+
+			Button($$renderer, {
+				onclick: loadItems,
+				disabled: isLoading,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					if (isLoading) {
+						$$renderer.push('<!--[0-->');
+						Spinner($$renderer, { class: 'mr-2', size: '4' });
+						$$renderer.push(`<!----> Loading...`);
+					} else {
+						$$renderer.push(`<!--[-1-->Load Items`);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			if (items.length === 0 && !isLoading) {
+				$$renderer.push(`<!--[0--><div class="rounded-lg border p-8 text-center text-gray-500 dark:text-gray-400" style="height:400px">`);
+				$.push_element($$renderer, 'div', 27, 4);
+				$$renderer.push(`<div class="mb-4 text-6xl">`);
+				$.push_element($$renderer, 'div', 28, 6);
+				$$renderer.push(`📋</div>`);
+				$.pop_element();
+				$$renderer.push(` <p class="text-lg font-medium">`);
+				$.push_element($$renderer, 'p', 29, 6);
+				$$renderer.push(`No items yet</p>`);
+				$.pop_element();
+				$$renderer.push(` <p class="text-sm">`);
+				$.push_element($$renderer, 'p', 30, 6);
+				$$renderer.push(`Click the button above to load items</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			} else if (isLoading) {
+				$$renderer.push(`<!--[1--><div class="flex items-center justify-center rounded-lg border p-8" style="height:400px">`);
+				$.push_element($$renderer, 'div', 33, 4);
+				$$renderer.push(`<div class="text-center">`);
+				$.push_element($$renderer, 'div', 34, 6);
+				Spinner($$renderer, { size: '12' });
+				$$renderer.push(`<!----> <p class="mt-4 text-gray-600 dark:text-gray-400">`);
+				$.push_element($$renderer, 'p', 36, 8);
+				$$renderer.push(`Loading items...</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+
+				{
+					$.prevent_snippet_stringification(children);
+
+					function children($$renderer, item, index) {
+						$.validate_snippet_args($$renderer);
+						$$renderer.push(`<div class="border-b p-2 text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-gray-800">`);
+						$.push_element($$renderer, 'div', 42, 8);
+						$$renderer.push(`${$.escape(index + 1)}: ${$.escape(item)}</div>`);
+						$.pop_element();
+					}
+
+					VirtualList($$renderer, {
+						items,
+						minItemHeight: 40,
+						height: 400,
+						class: 'rounded-lg border',
+						children,
+						$$slots: { default: true }
+					});
+				}
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		LoadingState
+	);
+}
+
+LoadingState.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default LoadingState;
+=== 4040 src/routes/utils/CompoAttributesViewer.svelte	js
+import 'svelte/internal/flags/async';
+
+CompoAttributesViewer[$.FILENAME] = 'src/routes/utils/CompoAttributesViewer.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from "svelte";
+import { getFilteredFileNames } from "./helpers";
+import JSONView from "./JSONView.svelte";
+
+function CompoAttributesViewer($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { dirName = "", components, plugin } = $$props;
+			let compoData = [];
+
+			// default is find fileName using dirName
+			const fileNames = $.derived(() => getFilteredFileNames(dirName));
+
+			// if components are given (e.g. checkbox, etc in forms, typography, utils)
+			// use the components string
+			let componentArray = $.derived(() => components ? components.split(", ") : []);
+
+			/* eslint-disable  @typescript-eslint/no-explicit-any */
+			let importPromises = [];
+
+			let chartData = null;
+			let dataTableData = null;
+			let loading = true;
+			let error = null;
+
+			onMount(async () => {
+				try {
+					loading = true;
+
+					const [chartResponse, tableResponse] = await Promise.all([
+						fetch("https://raw.githubusercontent.com/shinokada/flowbite-svelte-plugins/main/apps/flowbite-svelte-chart/src/routes/component-data/Chart.json"),
+						fetch("https://raw.githubusercontent.com/shinokada/flowbite-svelte-plugins/main/apps/flowbite-svelte-datatable/src/routes/component-data/Table.json")
+					]);
+
+					if (!chartResponse.ok || !tableResponse.ok) {
+						throw new Error("Failed to fetch one or more data sources");
+					}
+
+					[chartData, dataTableData] = await Promise.all([chartResponse.json(), tableResponse.json()]);
+					error = null;
+				} catch(err) {
+					error = err instanceof Error ? err.message : "An unknown error occurred";
+				} finally {
+					loading = false;
+				}
+			});
+
+			async function processComponents() {
+				if (componentArray().length > 0) {
+					importPromises = componentArray().map(async (component) => {
+						const module = await import(`../component-data/${component}.json`);
+
+						return { data: module };
+					});
+				} else if (plugin === "chart" && chartData) {
+					importPromises = [Promise.resolve({ data: chartData })];
+				} else if (plugin === "dataTable" && dataTableData) {
+					importPromises = [Promise.resolve({ data: dataTableData })];
+				} else {
+					importPromises = fileNames().map(async (component) => {
+						const module = await import(`../component-data/${component}.json`);
+
+						return { data: module };
+					});
+				}
+
+				try {
+					compoData = await Promise.all(importPromises);
+				} catch(error) {
+					console.error("Error:", error);
+
+					throw error;
+				}
+			}
+
+			onMount(() => {
+				processComponents().catch((error) => {
+					console.error("Error outside of processComponents:", error);
+				});
+			});
+
+			if (loading) {
+				$$renderer.push(`<!--[0--><div>`);
+				$.push_element($$renderer, 'div', 93, 2);
+				$$renderer.push(`Loading...</div>`);
+				$.pop_element();
+			} else if (error) {
+				$$renderer.push(`<!--[1--><div class="text-red-600 dark:text-red-400">`);
+				$.push_element($$renderer, 'div', 95, 2);
+				$$renderer.push(`Error: ${$.escape(error)}</div>`);
+				$.pop_element();
+			} else if (compoData) {
+				$$renderer.push(`<!--[2--><div id="compoData">`);
+				$.push_element($$renderer, 'div', 99, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(compoData);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let compo = each_array[$$index];
+
+					JSONView($$renderer, { data: compo.data.default });
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		CompoAttributesViewer
+	);
+}
+
+CompoAttributesViewer.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CompoAttributesViewer;
+=== 2684 src/routes/utils/CopyCliboardInput.svelte	js
+import 'svelte/internal/flags/async';
+
+CopyCliboardInput[$.FILENAME] = 'src/routes/utils/CopyCliboardInput.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Input, Tooltip } from "$lib";
+import Check from "./icons/Check.svelte";
+import Clipboard from "./icons/Clipboard.svelte";
+
+function CopyCliboardInput($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { class: className = "" } = $$props;
+			const show = (ev) => ev.newState == "open" || set_tooltip(false);
+			const text_copied = "Copied!";
+			const text_not_copied = "Copy to clipboard";
+			let placeholder = "pnpm i -D flowbite-svelte flowbite";
+			let tooltip_text = text_not_copied;
+
+			function set_tooltip(copied) {
+				tooltip_text = copied ? text_copied : text_not_copied;
+			}
+
+			const copyToClipboard = async () => {
+				if (tooltip_text === text_copied) return;
+
+				const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+				const decodedText = placeholder.replace(REG_HEX, function (_match, group1) {
+					const num = parseInt(group1, 16);
+
+					return String.fromCharCode(num);
+				});
+
+				await window.navigator.clipboard.writeText(decodedText);
+				set_tooltip(true);
+			};
+
+			{
+				$.prevent_snippet_stringification(right);
+
+				function right($$renderer) {
+					$.validate_snippet_args($$renderer);
+					$$renderer.push(`<div class="flex items-center ps-32">`);
+					$.push_element($$renderer, 'div', 35, 4);
+					$$renderer.push(`<button class="hover:text-primary-700 px-1 py-2">`);
+					$.push_element($$renderer, 'button', 36, 6);
+
+					if (tooltip_text == text_not_copied) {
+						$$renderer.push('<!--[0-->');
+						Clipboard($$renderer, {});
+					} else {
+						$$renderer.push('<!--[-1-->');
+						Check($$renderer, {});
+					}
+
+					$$renderer.push(`<!--]--></button>`);
+					$.pop_element();
+					$$renderer.push(` `);
+
+					Tooltip($$renderer, {
+						ontoggle: show,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->${$.escape(tooltip_text)}`);
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+				}
+
+				Input($$renderer, {
+					size: 'lg',
+					placeholder,
+					readonly: true,
+					class: `focus:ring-primary-600 focus:border-primary-600 py-3 text-sm sm:text-sm md:min-w-[315px] ${$.stringify(className)}`,
+					right,
+					$$slots: { right: true }
+				});
+			}
+		},
+		CopyCliboardInput
+	);
+}
+
+CopyCliboardInput.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CopyCliboardInput;
+=== 17743 src/routes/utils/ExampleWrapper.svelte	js
+import 'svelte/internal/flags/async';
+
+ExampleWrapper[$.FILENAME] = 'src/routes/utils/ExampleWrapper.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from "$lib/buttons/Button.svelte";
+import Tooltip from "$lib/tooltip/Tooltip.svelte";
+import { DesktopPcOutline, MobilePhoneOutline, TabletOutline } from "flowbite-svelte-icons";
+import { mount, onMount } from "svelte";
+import { twJoin, twMerge } from "tailwind-merge";
+import ExampleDarkMode from "./ExampleDarkMode.svelte";
+import ExampleHelper from "./ExampleHelper.svelte";
+import ExampleRtl from "./ExampleRTL.svelte";
+import GitHub from "./icons/GitHub.svelte";
+
+function ExampleWrapper($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// Define the props properly with TypeScript
+			// New prop for string code
+			function normalizeIndentation(code) {
+				if (!code) return code;
+
+				const lines = code.split("\n");
+
+				while (lines.length && lines[0].trim() === "") {
+					lines.shift();
+				}
+
+				while (lines.length && lines[lines.length - 1].trim() === "") {
+					lines.pop();
+				}
+
+				if (!lines.length) return "";
+
+				const nonEmptyLines = lines.filter((line) => line.trim().length > 0);
+
+				const indentations = nonEmptyLines.map((line) => {
+					const match = line.match(/^(\s*)/);
+
+					return match ? match[1].length : 0;
+				});
+
+				const minIndent = Math.min(...indentations);
+
+				const trimmedLines = lines.map((line) => line.trim() === ""
+					? ""
+					: line.length >= minIndent ? line.slice(minIndent) : line);
+
+				return trimmedLines.join("\n").trim(); // ← Fix: Add .trim() here
+			}
+
+			// Action to normalize rendered code content
+			function normalizeRenderedCode(node) {
+				// Wait for the content to be rendered
+				setTimeout(
+					() => {
+						if (!codeString && node.textContent) {
+							const normalized = normalizeIndentation(node.textContent);
+
+							if (normalized !== node.textContent) {
+								node.textContent = normalized;
+							}
+						}
+					},
+					0
+				);
+			}
+
+			// Use typed props
+			let {
+				meta = {
+					hideOutput: false,
+					hideSource: false,
+					hideResponsiveButtons: false
+				},
+				example,
+				code,
+				codeString = undefined, // New prop
+				divClass = "relative w-full mx-auto bg-linear-to-r p-5 bg-white dark:bg-gray-900"
+			} = $$props;
+
+			// State variables
+			let browserSupport = false;
+
+			let codeEl = undefined;
+			let codeResponsiveContent = undefined;
+			let path = undefined;
+			let showExpandButton = false;
+			let expand = false;
+			let dark = false;
+			let independentDarkMode = false;
+			let independentDark = false;
+			let rtl = "auto";
+			let responsiveDevice = "desktop";
+			let iframe = undefined;
+			let iframeLoad = false;
+			let copy_text = "Copy";
+			let documentObserver = undefined;
+			const responsiveSize = { mobile: "max-w-sm", tablet: "max-w-lg", desktop: "" };
+			const gitHub = new URL("https://github.com/themesberg/flowbite-svelte/blob/main/src/routes/");
+
+			function checkDarkMode() {
+				if (document && document.documentElement) {
+					const isDark = document.documentElement.classList.contains("dark");
+
+					if (independentDarkMode) {
+						independentDarkMode = false;
+						independentDark = false;
+					}
+
+					dark = isDark;
+					syncIframeDarkMode();
+				}
+			}
+
+			function syncIframeDarkMode() {
+				if (iframe && iframe.contentDocument) {
+					if (dark) {
+						iframe.contentDocument.documentElement.classList.add("dark");
+					} else {
+						iframe.contentDocument.documentElement.classList.remove("dark");
+					}
+				}
+			}
+
+			function toggleDarkMode() {
+				independentDarkMode = true;
+				independentDark = !independentDark;
+				dark = independentDark;
+				syncIframeDarkMode();
+			}
+
+			function init(node) {
+				browserSupport = !!window?.navigator?.clipboard;
+				dark = document.documentElement.classList.contains("dark");
+
+				documentObserver = new MutationObserver((mutations) => {
+					mutations.forEach((mutation) => {
+						if (mutation.attributeName === "class") {
+							checkDarkMode();
+						}
+					});
+				});
+
+				documentObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+				setTimeout(() => find_sections(node), 0);
+
+				return {
+					destroy() {
+						if (documentObserver) {
+							documentObserver.disconnect();
+						}
+					}
+				};
+			}
+
+			function find_sections(node) {
+				const sections = [
+					...node.ownerDocument.querySelectorAll("#mainContent > :where(h2, h3) > [id]")
+				];
+
+				const sectionData = sections.map((x) => ({
+					id: x.id,
+					top: x.parentElement?.offsetTop ?? Infinity,
+					obj: x
+				}));
+
+				const filteredSections = sectionData.filter((x) => x.top < (node?.offsetTop ?? Infinity)).filter((x) => x.id);
+				const section = filteredSections.slice(-1).shift();
+
+				if (section) {
+					const pathname = new URL(node.baseURI).pathname;
+
+					path = new URL(pathname.slice(1) + ".md", gitHub);
+					path.hash = section.id.replaceAll("_", "-").replaceAll("/", "").toLowerCase();
+				}
+			}
+
+			const copyToClipboard = async (e) => {
+				if (!codeEl) return;
+
+				let textToCopy;
+
+				// Use codeString if available, otherwise fall back to innerText
+				if (codeString) {
+					textToCopy = normalizeIndentation(codeString);
+				} else {
+					const REG_HEX = /&#x([a-fA-F0-9]+);/g;
+
+					textToCopy = codeEl.innerText.replace(REG_HEX, function (_match, group1) {
+						const num = parseInt(group1, 16);
+
+						return String.fromCharCode(num);
+					});
+				}
+
+				if (window?.navigator?.clipboard) {
+					await window.navigator.clipboard.writeText(textToCopy);
+				}
+
+				const button = e.target;
+
+				button?.blur();
+
+				const lastChild = button?.lastChild;
+
+				if (lastChild) {
+					lastChild.textContent = "Copied";
+					setTimeout(() => lastChild.textContent = "Copy", 3000);
+				}
+			};
+
+			function checkOverflow(el) {
+				const isOverflowingY = el.clientHeight < el.scrollHeight;
+
+				showExpandButton = isOverflowingY;
+				el.firstElementChild?.classList.add("-mb-8");
+			}
+
+			const injectContent = () => {
+				if (!iframe) return;
+				if (!iframe.contentDocument) return;
+				if (!iframe.contentWindow) return;
+
+				iframeLoad = true;
+
+				const externalCss = document.querySelectorAll('head link[href*="https://"][rel="stylesheet"], head style');
+				const internalCss = Array.from(document.styleSheets).filter((el) => el.href?.includes(document.location.hostname));
+
+				const extractInlineCss = internalCss.reduce(
+					(acc, el) => {
+						acc += Array.from(el.cssRules).map((rule) => rule.cssText).join(" ");
+
+						return acc;
+					},
+					""
+				);
+
+				const styleTag = document.createElement("style");
+
+				styleTag.innerHTML = extractInlineCss;
+
+				const headContent = Array.from(externalCss).reduce((acc, el) => acc += el.outerHTML, "");
+
+				iframe.contentDocument.head.insertAdjacentHTML("beforeend", `${headContent}${styleTag.outerHTML}` || "");
+
+				mount(ExampleHelper, {
+					target: iframe.contentDocument.body,
+					props: {
+						snippet: example,
+						class: twMerge(divClass, meta?.class ?? "")
+					}
+				});
+
+				syncIframeDarkMode();
+				updateHeightContent();
+
+				if (iframe.contentDocument?.body.firstChild) {
+					const resizeObserver = new ResizeObserver(updateHeightContent);
+
+					resizeObserver.observe(iframe.contentDocument.body.firstElementChild);
+				}
+			};
+
+			const updateHeightContent = () => {
+				if (!codeResponsiveContent) return;
+				if (!iframe?.contentDocument?.body?.firstElementChild) return;
+
+				const element = iframe.contentDocument.body.firstElementChild;
+				const height = element.offsetHeight || 0;
+
+				codeResponsiveContent.style.height = `${height}px`;
+			};
+
+			onMount(() => {
+				dark = document.documentElement.classList.contains("dark");
+
+				setTimeout(
+					() => {
+						if (iframe && !iframeLoad) {
+							iframe.dispatchEvent(new Event("load"));
+						}
+					},
+					500
+				);
+			});
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div class="code-example my-8">`);
+				$.push_element($$renderer, 'div', 279, 0);
+
+				if (!meta?.hideOutput) {
+					$$renderer.push(`<!--[0--><div class="w-full rounded-t-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-600 dark:bg-gray-700">`);
+					$.push_element($$renderer, 'div', 281, 4);
+					$$renderer.push(`<div${$.attr_class(`grid ${meta.hideResponsiveButtons ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'}`)}>`);
+					$.push_element($$renderer, 'div', 282, 6);
+
+					if (path) {
+						$$renderer.push('<!--[0-->');
+
+						Button($$renderer, {
+							size: 'xs',
+							color: 'alternative',
+							class: 'hover:text-primary-600 w-fit gap-2 dark:bg-gray-900',
+							href: "" + path,
+							target: '_blank',
+							rel: 'noreferrer',
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								GitHub($$renderer, { size: 'sm' });
+								$$renderer.push(`<!---->Edit on GitHub`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						if (!meta?.hideResponsiveButtons) {
+							$$renderer.push(`<!--[0--><div class="hidden justify-center gap-x-2 sm:flex">`);
+							$.push_element($$renderer, 'div', 288, 12);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "desktop",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									DesktopPcOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "tablet",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									TabletOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Button($$renderer, {
+								size: 'xs',
+								color: 'alternative',
+								class: 'dark:bg-gray-900',
+								onclick: () => responsiveDevice = "mobile",
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									MobilePhoneOutline($$renderer, { size: 'sm' });
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----></div>`);
+							$.pop_element();
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> <div class="ms-auto flex">`);
+						$.push_element($$renderer, 'div', 300, 10);
+						ExampleDarkMode($$renderer, { onclick: () => toggleDarkMode(), dark });
+						$$renderer.push(`<!----> `);
+
+						ExampleRtl($$renderer, {
+							get rtl() {
+								return rtl;
+							},
+
+							set rtl($$value) {
+								rtl = $$value;
+								$$settled = false;
+							}
+						});
+
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` <div class="code-preview-wrapper">`);
+					$.push_element($$renderer, 'div', 308, 4);
+					$$renderer.push(`<div${$.attr_class('code-preview flex border-x border-gray-200 bg-white bg-linear-to-r p-0 dark:border-gray-600 dark:bg-gray-900', void 0, { 'dark': dark })}${$.attr('dir', rtl)}>`);
+					$.push_element($$renderer, 'div', 309, 6);
+					$$renderer.push(`<div class="code-responsive-wrapper w-full">`);
+					$.push_element($$renderer, 'div', 310, 8);
+					$$renderer.push(`<div${$.attr_class(`code-responive-content ${$.stringify(twJoin(!meta.hideResponsiveButtons && 'mx-auto', responsiveSize[responsiveDevice]))}`)}>`);
+					$.push_element($$renderer, 'div', 311, 10);
+
+					if (!meta.hideResponsiveButtons) {
+						$$renderer.push(`<!--[0--><iframe class="h-full w-full" title="iframe-code-content" onload="this.__e=event">`);
+						$.push_element($$renderer, 'iframe', 313, 14);
+						$$renderer.push(`</iframe>`);
+						$.pop_element();
+					} else {
+						$$renderer.push(`<!--[-1--><div${$.attr_class($.clsx(twMerge(divClass, meta.class)))}>`);
+						$.push_element($$renderer, 'div', 315, 14);
+						$.validate_snippet(example)($$renderer);
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (!meta?.hideSource) {
+					$$renderer.push(`<!--[0--><div class="code-syntax-wrapper">`);
+					$.push_element($$renderer, 'div', 325, 4);
+					$$renderer.push(`<div class="code-syntax relative border-x border-y border-gray-200 dark:border-gray-600">`);
+					$.push_element($$renderer, 'div', 326, 6);
+					$$renderer.push(`<div class="grid w-full grid-cols-2 rounded-t-md border-b border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700">`);
+					$.push_element($$renderer, 'div', 327, 8);
+					$$renderer.push(`<ul class="flex text-center text-sm font-medium text-gray-500 dark:text-gray-400">`);
+					$.push_element($$renderer, 'ul', 328, 10);
+					$$renderer.push(`<li>`);
+					$.push_element($$renderer, 'li', 329, 12);
+					$$renderer.push(`<span class="inline-block w-full border-e border-gray-200 bg-gray-100 p-2 px-3 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-white">`);
+					$.push_element($$renderer, 'span', 330, 14);
+					$$renderer.push(`Svelte</span>`);
+					$.pop_element();
+					$$renderer.push(`</li>`);
+					$.pop_element();
+					$$renderer.push(`</ul>`);
+					$.pop_element();
+					$$renderer.push(` <div class="flex justify-end">`);
+					$.push_element($$renderer, 'div', 333, 10);
+
+					if (browserSupport) {
+						$$renderer.push(`<!--[0--><button type="button" class="hover:text-primary-700 copy-to-clipboard-button flex items-center border-s border-gray-200 bg-gray-100 px-3 py-2 text-xs font-medium text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-white">`);
+						$.push_element($$renderer, 'button', 335, 14);
+						$$renderer.push(`<svg class="me-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">`);
+						$.push_element($$renderer, 'svg', 340, 16);
+						$$renderer.push(`<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">`);
+						$.push_element($$renderer, 'path', 341, 18);
+						$$renderer.push(`</path>`);
+						$.pop_element();
+						$$renderer.push(`</svg>`);
+						$.pop_element();
+						$$renderer.push(` Copy</button>`);
+						$.pop_element();
+						$$renderer.push(` `);
+
+						Tooltip($$renderer, {
+							placement: 'bottom-end',
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->Copy to clipboard.`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` <div class="relative">`);
+					$.push_element($$renderer, 'div', 354, 8);
+					$$renderer.push(`<div${$.attr_class('overflow-hidden', void 0, { 'max-h-72': !expand })} tabindex="-1">`);
+					$.push_element($$renderer, 'div', 355, 10);
+					$$renderer.push(`<div class="highlight">`);
+					$.push_element($$renderer, 'div', 356, 12);
+					$$renderer.push(`<pre class="language-svelte -mt-2! rounded-none!">`);
+					$.push_element($$renderer, 'pre', 357, 14);
+
+					if (codeString) {
+						$$renderer.push(`<!--[0--><code>`);
+						$.push_element($$renderer, 'code', 357, 125);
+						$$renderer.push(`${$.escape(normalizeIndentation(codeString))}</code>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+						$.validate_snippet(code, true)?.($$renderer);
+						$$renderer.push(`<!---->`);
+					}
+
+					$$renderer.push(`<!--]--></pre>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` `);
+
+					if (showExpandButton && !expand) {
+						$$renderer.push(`<!--[0--><button data-expand-code="" type="button" class="hover:text-primary-700 absolute start-0 bottom-0 w-full border-t border-gray-200 bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">`);
+						$.push_element($$renderer, 'button', 363, 12);
+						$$renderer.push(`Expand code</button>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		ExampleWrapper
+	);
+}
+
+ExampleWrapper.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default ExampleWrapper;
+=== 1634 src/routes/utils/ExampleWrapper.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 279,
+			"column": 31,
+			"character": 8583
+		},
+		"end": {
+			"line": 279,
+			"column": 39,
+			"character": 8591
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 309,
+			"column": 128,
+			"character": 10176
+		},
+		"end": {
+			"line": 309,
+			"column": 138,
+			"character": 10186
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 355,
+			"column": 39,
+			"character": 12574
+		},
+		"end": {
+			"line": 355,
+			"column": 63,
+			"character": 12598
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 355,
+			"column": 78,
+			"character": 12613
+		},
+		"end": {
+			"line": 355,
+			"column": 95,
+			"character": 12630
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 357,
+			"column": 83,
+			"character": 12751
+		},
+		"end": {
+			"line": 357,
+			"column": 108,
+			"character": 12776
+		}
+	}
+]
+
+=== 7720 src/routes/utils/Newsletter.svelte	js
+import 'svelte/internal/flags/async';
+
+Newsletter[$.FILENAME] = 'src/routes/utils/Newsletter.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { ButtonGroup, Button, Input } from "$lib";
+import Mail from "../utils/icons/Mail.svelte";
+
+function Newsletter($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// import { browser } from "$app/environment";
+			// import data from "./data.json";
+			// import { onMount } from "svelte";
+			let email = "";
+
+			let isSubmitting = false;
+			let errorMessage = "";
+			let successMessage = "";
+
+			function preventDefault(fn) {
+				return function (event) {
+					event.preventDefault();
+					fn.call(this, event);
+				};
+			}
+
+			// Handle form submission
+			async function handleSubmit() {
+				if (!email) return;
+
+				isSubmitting = true;
+				errorMessage = "";
+				successMessage = "";
+
+				try {
+					// Option 1: Use your own server endpoint to proxy the request
+					// const response = await fetch('/api/newsletter-signup', {
+					//  method: 'POST',
+					//  headers: { 'Content-Type': 'application/json' },
+					//  body: JSON.stringify({ email })
+					// });
+					// Option 2: Direct client-side submission with no-cors mode
+					const formData = new FormData();
+
+					formData.append("email_address", email);
+					formData.append("fields[source]", window.location.href);
+
+					await fetch("https://app.convertkit.com/forms/4692392/subscriptions", {
+						method: "POST",
+						mode: "no-cors", // This is key to avoiding CORS errors
+						body: formData
+					});
+
+					// Since we're using no-cors, we can't read the response
+					// So we'll just assume success if no error is thrown
+					successMessage = "Thanks for subscribing!";
+
+					email = "";
+				} catch(error) {
+					console.error("Subscription error:", error);
+					errorMessage = "Something went wrong. Please try again.";
+				} finally {
+					isSubmitting = false;
+				}
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<aside class="mb-8 flex flex-col items-start justify-center gap-4 rounded-lg border bg-white p-4 shadow-lg sm:p-8 dark:border-gray-700 dark:bg-gray-800">`);
+				$.push_element($$renderer, 'aside', 59, 0);
+				$$renderer.push(`<div class="flex flex-col items-center gap-5">`);
+				$.push_element($$renderer, 'div', 60, 2);
+				$$renderer.push(`<div class="flex flex-col items-start gap-4">`);
+				$.push_element($$renderer, 'div', 61, 4);
+				$$renderer.push(`<h4 class="text-xl leading-none font-bold tracking-tight text-gray-900 sm:text-2xl dark:text-white">`);
+				$.push_element($$renderer, 'h4', 62, 6);
+				$$renderer.push(`Get more updates</h4>`);
+				$.pop_element();
+				$$renderer.push(` <p class="max-w-2xl">`);
+				$.push_element($$renderer, 'p', 63, 6);
+				$$renderer.push(`Stay up to date with the roadmap progress, announcements and exclusive discounts feel free to sign up with your email.</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` <div class="flex flex-col items-start justify-center self-stretch">`);
+				$.push_element($$renderer, 'div', 65, 4);
+				$$renderer.push(`<form class="self-stretch">`);
+				$.push_element($$renderer, 'form', 67, 6);
+				$$renderer.push(`<div class="mb-3 flex items-end">`);
+				$.push_element($$renderer, 'div', 68, 8);
+
+				if (errorMessage) {
+					$$renderer.push(`<!--[0--><p class="mb-2 text-red-600">`);
+					$.push_element($$renderer, 'p', 70, 12);
+					$$renderer.push(`${$.escape(errorMessage)}</p>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (successMessage) {
+					$$renderer.push(`<!--[0--><p class="mb-2 text-green-600">`);
+					$.push_element($$renderer, 'p', 73, 12);
+					$$renderer.push(`${$.escape(successMessage)}</p>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <div class="flex w-full max-w-md items-center">`);
+				$.push_element($$renderer, 'div', 75, 10);
+				$$renderer.push(`<label for="member_email" class="sr-only">`);
+				$.push_element($$renderer, 'label', 76, 12);
+				$$renderer.push(`Email address</label>`);
+				$.pop_element();
+				$$renderer.push(` <div class="relative">`);
+				$.push_element($$renderer, 'div', 77, 12);
+				Mail($$renderer, { class: 'absolute start-4 top-1/2 -translate-y-1/2' });
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				ButtonGroup($$renderer, {
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						Input($$renderer, {
+							size: 'lg',
+							id: 'member_email',
+							class: 'focus:ring-primary-600 focus:border-primary-600 ps-12 text-gray-900 sm:w-96!',
+							'aria-label': 'Email Address',
+							placeholder: 'Your email address...',
+							required: true,
+							type: 'email',
+							get value() {
+								return email;
+							},
+
+							set value($$value) {
+								email = $$value;
+								$$settled = false;
+							}
+						});
+
+						$$renderer.push(`<!----> `);
+
+						Button($$renderer, {
+							type: 'submit',
+							color: 'primary',
+							size: 'xl',
+							class: 'self-stretch',
+							disabled: isSubmitting,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								if (isSubmitting) {
+									$$renderer.push(`<!--[0--><div class="flex items-center">`);
+									$.push_element($$renderer, 'div', 93, 18);
+									$$renderer.push(`<span class="mr-2">`);
+									$.push_element($$renderer, 'span', 94, 20);
+									$$renderer.push(`Subscribing...</span>`);
+									$.pop_element();
+									$$renderer.push(` <div class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent">`);
+									$.push_element($$renderer, 'div', 95, 20);
+									$$renderer.push(`</div>`);
+									$.pop_element();
+									$$renderer.push(`</div>`);
+									$.pop_element();
+								} else {
+									$$renderer.push(`<!--[-1-->Subscribe`);
+								}
+
+								$$renderer.push(`<!--]-->`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!---->`);
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</form>`);
+				$.pop_element();
+				$$renderer.push(` <div class="text-sm font-medium text-gray-500 dark:text-gray-300">`);
+				$.push_element($$renderer, 'div', 105, 6);
+				$$renderer.push(`By subscribing, you agree with ConvertKit's <a rel="nofollow" href="https://convertkit.com/terms" class="text-primary-700 dark:text-primary-600 hover:underline">`);
+				$.push_element($$renderer, 'a', 106, 52);
+				$$renderer.push(`Terms of Service</a>`);
+				$.pop_element();
+				$$renderer.push(` and <a rel="nofollow" class="text-primary-700 dark:text-primary-600 hover:underline" href="https://convertkit.com/privacy">`);
+				$.push_element($$renderer, 'a', 108, 8);
+				$$renderer.push(`Privacy Policy</a>`);
+				$.pop_element();
+				$$renderer.push(` .</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</aside>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		Newsletter
+	);
+}
+
+Newsletter.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Newsletter;
+=== 5504 src/routes/utils/Seealso.svelte	js
+import 'svelte/internal/flags/async';
+
+Seealso[$.FILENAME] = 'src/routes/utils/Seealso.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from "svelte";
+import { twMerge } from "tailwind-merge";
+import { tv } from "tailwind-variants";
+
+function Seealso($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { links = [], showDescriptions = true, class: className = "" } = $$props;
+			let expanded = false;
+			let processedLinks = [];
+			let loading = true;
+
+			function toggleExpanded() {
+				expanded = !expanded;
+			}
+
+			const seeAlso = tv({
+				slots: {
+					base: "my-8 p-4 rounded border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800",
+					span: "text-xl font-semibold mb-3 flex justify-between items-center dark:text-white",
+					toggleButton: "text-sm text-blue-500 bg-transparent border-none cursor-pointer underline p-0",
+					list: "list-none p-0 m-0",
+					item: "mb-3 last:mb-0",
+					linkcls: "text-blue-500 no-underline font-medium hover:underline hover:text-primary-700",
+					description: "text-sm text-gray-500 dark:text-gray-400 mt-1 m-0"
+				}
+			});
+
+			const { base, span, toggleButton, list, item, linkcls, description } = seeAlso();
+			const modules = import.meta.glob("../docs/**/*.md", { query: "?raw", import: "default" });
+
+			function extractFrontmatter(content) {
+				const match = content.match(/^---\s*\n([\s\S]*?)\n---/);
+
+				if (!match || !match[1]) return null;
+
+				const frontmatter = {};
+				const lines = match[1].split("\n");
+
+				for (const line of lines) {
+					const colonIndex = line.indexOf(":");
+
+					if (colonIndex > 0) {
+						const key = line.slice(0, colonIndex).trim();
+						let value = line.slice(colonIndex + 1).trim();
+
+						value = value.replace(/^['"](.*)['"]$/, "$1");
+
+						if (value) frontmatter[key] = value;
+					}
+				}
+
+				return frontmatter;
+			}
+
+			async function processUrlArray(urlList) {
+				return await Promise.all(urlList.map(async (url) => {
+					let filePath = url.startsWith("/") ? url.substring(1) : url;
+
+					if (!filePath.endsWith(".md")) filePath += ".md";
+
+					const fullPath = `../${filePath}`;
+					const loader = modules[fullPath];
+
+					if (loader) {
+						try {
+							const raw = await loader();
+							const frontmatter = extractFrontmatter(raw);
+							const desc = frontmatter?.description || "";
+
+							return {
+								title: frontmatter?.component_title || frontmatter?.title || url,
+								url,
+								description: desc.length > 100 ? `${desc.slice(0, 100)}...` : desc
+							};
+						} catch(e) {
+							console.error(`Error loading ${fullPath}`, e);
+						}
+					}
+
+					const fallbackTitle = url.split("/").pop()?.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) || url;
+
+					return { title: fallbackTitle, url };
+				}));
+			}
+
+			onMount(async () => {
+				processedLinks = await processUrlArray(links);
+				loading = false;
+			});
+
+			let visibleLinks = $.derived(() => expanded ? processedLinks : processedLinks.slice(0, 3));
+
+			if (loading) {
+				$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(base()))}>`);
+				$.push_element($$renderer, 'div', 108, 2);
+				$$renderer.push(`Loading related links...</div>`);
+				$.pop_element();
+			} else if (processedLinks.length > 0) {
+				$$renderer.push(`<!--[1--><section${$.attr_class($.clsx(twMerge(base(), className)))}>`);
+				$.push_element($$renderer, 'section', 110, 2);
+
+				if (processedLinks.length > 3) {
+					$$renderer.push(`<!--[0--><span${$.attr_class($.clsx(span()))}>`);
+					$.push_element($$renderer, 'span', 112, 6);
+					$$renderer.push(`<button${$.attr_class($.clsx(toggleButton()))}${$.attr('aria-expanded', expanded)}>`);
+					$.push_element($$renderer, 'button', 113, 8);
+					$$renderer.push(`${$.escape(expanded ? "Show less" : `Show all (${processedLinks.length})`)}</button>`);
+					$.pop_element();
+					$$renderer.push(`</span>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <ul${$.attr_class($.clsx(list()))}>`);
+				$.push_element($$renderer, 'ul', 119, 4);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(visibleLinks());
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let link = each_array[$$index];
+
+					$$renderer.push(`<li${$.attr_class($.clsx(item()))}>`);
+					$.push_element($$renderer, 'li', 121, 8);
+					$$renderer.push(`<a${$.attr('href', link.url)}${$.attr_class($.clsx(linkcls()))}>`);
+					$.push_element($$renderer, 'a', 122, 10);
+					$$renderer.push(`${$.escape(link.title)}</a>`);
+					$.pop_element();
+					$$renderer.push(` `);
+
+					if (showDescriptions && link.description) {
+						$$renderer.push(`<!--[0--><p${$.attr_class($.clsx(description()))}>`);
+						$.push_element($$renderer, 'p', 124, 12);
+						$$renderer.push(`${$.escape(link.description)}</p>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></li>`);
+					$.pop_element();
+				}
+
+				$$renderer.push(`<!--]--></ul>`);
+				$.pop_element();
+				$$renderer.push(`</section>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Seealso
+	);
+}
+
+Seealso.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Seealso;

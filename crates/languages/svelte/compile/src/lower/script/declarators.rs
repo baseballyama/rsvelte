@@ -9,6 +9,7 @@ use rsvelte_svelte_semantic::resolve::{
 use super::{ScriptRewrite, should_proxy_read};
 use crate::input::Target;
 use crate::lower::Builder;
+use crate::lower::async_arrow::{Body, async_arrow, awaits};
 use crate::lower::builder::Runtime;
 use crate::lower::javascript::into_without_typescript;
 use crate::lower::names::Names;
@@ -195,6 +196,27 @@ fn derived_of<'o>(b: &Builder<'o>, value: Expression<'o>) -> Expression<'o> {
     b.runtime("derived", [b.arrow(b.parameters([]), value)])
 }
 
+/// `await $.async_derived(async () => value)`: a derived whose value the code after it waits for;
+/// `callee` is where the rune is named, and `label` what a development build calls it.
+fn async_derived<'o>(
+    rw: &ScriptRewrite<'_, 'o>,
+    callee: Span,
+    value: Expression<'o>,
+    label: Option<&str>,
+) -> Expression<'o> {
+    let b = rw.b;
+    let value = async_arrow(b, b.parameters([]), Body::Expression(value));
+    let mut arguments = vec![Some(value)];
+    if let (Some(label), Some(tracker)) = (label.filter(|_| rw.client_dev()), rw.tracker) {
+        arguments.push(Some(b.string(label)));
+        if !rw.ignored(callee, "await_waterfall") {
+            arguments.push(Some(b.string(&tracker.locate_node(callee.start))));
+        }
+    }
+    let derived = b.runtime_some("async_derived", arguments);
+    Expression::new_await_expression(oxc_span::SPAN, derived, b)
+}
+
 /// Where the rune call that initialises `d` names its rune.
 fn rune_callee(d: &VariableDeclarator<'_>) -> Span {
     match d.init.as_ref().map(Expression::get_inner_expression) {
@@ -268,6 +290,9 @@ pub(super) fn rune_value<'o>(
             if storage.proxy && rw.target == Target::Client {
                 value = b.runtime("proxy", [value]);
             }
+            if rw.experimental_async && awaits(&value) {
+                return async_derived(rw, callee, value, label);
+            }
             tag("tag", derived_of(b, value))
         }
         _ => tag("tag", b.runtime("derived", value)),
@@ -290,6 +315,12 @@ pub(super) fn lower_destructured_derived<'o>(
     let argument = argument
         .expect("validation keeps a destructured derived's argument")
         .get_inner_expression();
+    // What a development build calls the deriveds the pattern needs.
+    let label = if d.id.is_array_pattern() {
+        "[$derived iterable]"
+    } else {
+        "[$derived object]"
+    };
     let value = if derives_expression(rune) && matches!(argument, Expression::Identifier(_)) {
         rw.expression(argument)
     } else {
@@ -299,7 +330,9 @@ pub(super) fn lower_destructured_derived<'o>(
         } else {
             rw.expression(argument)
         };
-        let derived = if derives_expression(rune) {
+        let derived = if rw.experimental_async && derives_expression(rune) && awaits(&value) {
+            async_derived(rw, rune_callee(d), value, Some(label))
+        } else if derives_expression(rune) {
             derived_of(b, value)
         } else {
             b.runtime("derived", [value])
@@ -318,11 +351,7 @@ pub(super) fn lower_destructured_derived<'o>(
         array,
         out: &mut *out,
         paths: &mut paths,
-        label: if d.id.is_array_pattern() {
-            "[$derived iterable]"
-        } else {
-            "[$derived object]"
-        },
+        label,
     };
     Paths::new(b, hooks).extract(&d.id, value);
     let client = rw.target == Target::Client;

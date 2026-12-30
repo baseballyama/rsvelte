@@ -34,14 +34,18 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 return Ok(());
             }
             NodeKind::Declaration { declaration } => {
-                let lowered = self.declaration_tag(declaration);
-                lists.consts.extend(lowered);
+                self.declaration_tag(identifier, declaration, lists);
                 return Ok(());
             }
             // The tags the markup writes are items of their region, so this is an inspection.
             NodeKind::Expression { expression } => {
+                let b = self.b;
                 let call = self.expression(expression);
-                lists.initializer.push(self.b.statement(call));
+                let blockers = self.blockers(&self.suspension(expression).blockers);
+                lists.initializer.push(match blockers {
+                    Some(blockers) => self.effect_after(blockers, b.thunk(call)),
+                    None => b.statement(call),
+                });
                 return Ok(());
             }
             NodeKind::Debug { identifiers } => {
@@ -55,9 +59,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     |e| b.runtime("snapshot", [self.expression(e)]),
                 );
                 let effect = b.arrow_block(b.parameters([]), body, false);
-                lists
-                    .initializer
-                    .push(b.statement(b.runtime("template_effect", [effect])));
+                let waited = self.waits.of_each(tree.debug_identifiers(identifiers));
+                lists.initializer.push(match self.blockers(&waited) {
+                    Some(blockers) => self.effect_after(blockers, effect),
+                    None => b.statement(b.runtime("template_effect", [effect])),
+                });
                 return Ok(());
             }
             _ => {}
@@ -118,10 +124,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                             lists,
                         );
                     } else if let AttributeValue::Use { action, argument } = attribute.value {
-                        let call = self.action(action, argument, target);
-                        lists.initializer.push(b.statement(call));
+                        lists
+                            .initializer
+                            .push(self.action(action, argument, target));
                     } else if let AttributeValue::Attach(e) = attribute.value {
-                        lists.initializer.push(b.statement(self.attach(e, target)));
+                        lists.initializer.push(self.attach(e, target));
                     } else if matches!(attribute.value, AttributeValue::Bind(_)) {
                         self.global_binding(
                             attribute,

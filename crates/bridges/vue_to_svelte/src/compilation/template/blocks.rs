@@ -182,6 +182,7 @@ impl Template<'_, '_, '_, '_> {
                     test,
                     body,
                     origin: vue_tree.origin[k],
+                    start: vue_tree.node(k).span.start_offset,
                 }),
                 None => otherwise = Some(body),
             }

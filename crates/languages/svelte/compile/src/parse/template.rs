@@ -19,16 +19,8 @@ impl Printer<'_> {
                 elseif,
                 span,
             } => {
-                // svelte starts an `{:else if}` block at its brace.
-                let span = if elseif {
-                    let brace = self.source[..span.start_offset as usize].rfind('{');
-                    Span::new(
-                        brace.map_or(span.start_offset, |at| at as u32),
-                        span.end_offset,
-                    )
-                } else {
-                    span
-                };
+                let start = self.component.block_start(id, self.source);
+                let span = Span::new(start, span.end_offset);
                 self.template_tag("IfBlock", id, span, |p| {
                     p.out.key("elseif").boolean(elseif);
                     p.out.key("test");

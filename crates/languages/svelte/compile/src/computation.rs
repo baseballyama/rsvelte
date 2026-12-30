@@ -46,12 +46,12 @@ fn render_plan(context: &DocumentContext<'_>, dev: bool) -> Option<crate::render
 pub(crate) fn compile_input<'a>(
     context: &'a DocumentContext<'_>,
 ) -> Option<crate::CompileInput<'a>> {
+    let configuration = context.facet::<CompileConfiguration>();
     Some(crate::CompileInput {
         component: component_input(context)?,
-        preserve_whitespace: context
-            .facet::<CompileConfiguration>()
-            .is_some_and(|configuration| configuration.preserve_whitespace),
+        preserve_whitespace: configuration.is_some_and(|c| c.preserve_whitespace),
         renderer: crate::Renderer::Dom,
+        experimental_async: configuration.is_some_and(|c| c.experimental_async),
     })
 }
 
@@ -204,7 +204,7 @@ impl Artifact for Validated {
     const NAME: &'static str = "svelte.validate";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        let input = component_input(context).expect("a parsed component is lowered to HIR");
+        let input = compile_input(context).expect("a parsed component is lowered to HIR");
         let res = context
             .get::<Resolved>()
             .as_ref()
@@ -214,7 +214,7 @@ impl Artifact for Validated {
             None | Some(crate::StylesheetPlacement::External) => false,
             Some(crate::StylesheetPlacement::Injected) => true,
             Some(crate::StylesheetPlacement::Decided(function)) => function
-                .call(input.filename)
+                .call(input.component.filename)
                 .map_err(|error| error.0)
                 .and_then(|decided| crate::injects_stylesheet(Some(&decided)))
                 .map_err(|error| {
@@ -225,7 +225,7 @@ impl Artifact for Validated {
                     )
                 })?,
         };
-        crate::lower::validate(&input.into(), res, custom_element_option(context))
+        crate::lower::validate(&input, res, custom_element_option(context))
             .map(|validation| validation.configured(inject_stylesheet))
     }
 }

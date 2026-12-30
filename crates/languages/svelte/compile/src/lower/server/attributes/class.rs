@@ -7,6 +7,7 @@ use crate::input::Target;
 use crate::lower::attributes::scoped_literal_class;
 use crate::lower::builder::Runtime;
 use crate::lower::server::ServerCompilationContext;
+use crate::lower::server::promises::Promises;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
     /// Upstream `build_attr_class`.
@@ -15,6 +16,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         directives: &[&Attribute],
         value: Expression<'o>,
         hash: Option<&str>,
+        promises: &mut Promises<'o>,
     ) -> Expression<'o> {
         let b = self.b;
         let directives = (!directives.is_empty()).then(|| {
@@ -23,7 +25,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     unreachable!("class directives")
                 };
                 let key = b.key_by(d.name.text(self.source_text), |_| false);
-                b.property(key, self.expression(e))
+                b.property(key, self.promised(e, promises))
             }))
         });
         let mut value = value;

@@ -1,0 +1,173 @@
+# rsvelte pack 1
+=== 191 src/lib/docs/SvgThing.svelte	css
+
+	div.svelte-yc8gmx {
+		display: grid;
+		pointer-events: none;
+	}
+	svg.svelte-yc8gmx {
+		height: 100%;
+		width: 100%;
+	}
+	svg.svelte-yc8gmx circle:where(.svelte-yc8gmx) {
+		fill: #0f0b0c;
+	}
+
+=== 2417 src/lib/docs/SvgThing.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+SvgThing[$.FILENAME] = 'src/lib/docs/SvgThing.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount, tick } from 'svelte';
+
+var root = $.add_locations($.from_svg(`<circle class="svelte-yc8gmx"></circle>`), SvgThing[$.FILENAME], [[46, 3]]);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-yc8gmx"><svg class="svelte-yc8gmx"></svg></div>`), SvgThing[$.FILENAME], [[43, 0, [[44, 1]]]]);
+
+export default function SvgThing($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, SvgThing);
+
+	const rand = (start, end) => Math.random() * (end - start) + start;
+
+	const wrap = (val, limit) => {
+		if (val < 0) return limit;
+		if (val > limit) return 0;
+
+		return val;
+	};
+
+	let w;
+	let h;
+	let circles = [];
+
+	onMount(() => {
+		let rafId;
+
+		circles = Array(50).fill(0).map((_, i) => {
+			const r = rand(0.01, 8);
+
+			return {
+				cx: rand(0, w),
+				cy: rand(h, h * 1.1),
+				vx: rand(-0.25, 0.25),
+				vy: rand(-0.5, -5.8) / (r * 3),
+				r
+			};
+		});
+
+		const animate = async (t = Date.now()) => {
+			circles = circles.map((circle) => ({
+				...circle,
+				cx: wrap(circle.cx + circle.vx, w + circle.r * 2),
+				cy: wrap(circle.cy + circle.vy, h + circle.r * 2)
+			}));
+
+			(await $.track_reactivity_loss(tick()))();
+			rafId = requestAnimationFrame(animate);
+		};
+
+		animate();
+
+		return cancelAnimationFrame(rafId);
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var svg = $.child(div);
+
+	$.add_svelte_meta(
+		() => $.each(svg, 21, () => circles, $.index, ($$anchor, $$item) => {
+			let cx = () => $.get($$item).cx;
+
+			cx();
+
+			let cy = () => $.get($$item).cy;
+
+			cy();
+
+			let r = () => $.get($$item).r;
+
+			r();
+
+			var circle_1 = root();
+
+			$.template_effect(() => {
+				$.set_attribute(circle_1, 'cx', cx());
+				$.set_attribute(circle_1, 'cy', cy());
+				$.set_attribute(circle_1, 'r', r());
+			});
+
+			root.hydrate_assign_locations(circle_1);
+			$.append($$anchor, circle_1);
+		}),
+		'each',
+		SvgThing,
+		45,
+		2
+	);
+
+	$.reset(svg);
+	$.reset(div);
+
+	$.bind_element_size(div, 'offsetWidth', function set($$value) {
+		w = $$value;
+	});
+
+	$.bind_element_size(div, 'offsetHeight', function set($$value) {
+		h = $$value;
+	});
+
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1039 src/lib/docs/SvgThing.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`w` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 234
+		},
+		"end": {
+			"line": 11,
+			"column": 6,
+			"character": 235
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`h` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 8,
+			"character": 237
+		},
+		"end": {
+			"line": 11,
+			"column": 9,
+			"character": 238
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`circles` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 245
+		},
+		"end": {
+			"line": 12,
+			"column": 12,
+			"character": 252
+		}
+	}
+]
+

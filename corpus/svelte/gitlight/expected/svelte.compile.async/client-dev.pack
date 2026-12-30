@@ -1,0 +1,176 @@
+# rsvelte pack 1
+=== 262 src/lib/components/common/ScrollbarContainer.svelte	error.json
+{
+	"code": "css_expected_identifier",
+	"message": "Expected a valid CSS identifier\nhttps://svelte.dev/e/css_expected_identifier",
+	"start": {
+		"line": 49,
+		"column": 18,
+		"character": 1003
+	},
+	"end": {
+		"line": 49,
+		"column": 18,
+		"character": 1003
+	}
+}
+
+=== 76 src/routes/(tray)/tray/+page.svelte	css
+
+	html {
+		font-size: 15px;
+	}
+
+	.main.svelte-15f85af {
+		height: 100vh;
+	}
+
+=== 3163 src/routes/(tray)/tray/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/(tray)/tray/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { listen } from '@tauri-apps/api/event';
+import { onDestroy, onMount, SvelteComponent } from 'svelte';
+import { browser } from '$app/environment';
+import { NotificationList, ScrollbarContainer } from '$lib/components';
+import { settings, theme } from '$lib/stores';
+import 'overlayscrollbars/overlayscrollbars.css';
+
+var root = $.add_locations($.from_html(`<main class="main svelte-15f85af"><!></main>`), _page[$.FILENAME], [[61, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const $settings = () => (
+		$.validate_store(settings, 'settings'),
+		$.store_get(settings, '$settings', $$stores)
+	);
+
+	const $theme = () => (
+		$.validate_store(theme, 'theme'),
+		$.store_get(theme, '$theme', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let notifications = [];
+	let scrollContainer;
+	let unlistenNotification = () => null;
+	let unlistenSettings = () => null;
+	let unlistenTheme = () => null;
+
+	function scrollToTop() {
+		setTimeout(
+			() => {
+				scrollContainer?.scrollTo({ top: 0 });
+			},
+			10
+		);
+	}
+
+	onMount(async () => {
+		if (window.__TAURI__) {
+			window.addEventListener('blur', scrollToTop);
+
+			const [a, b, c] = (await $.track_reactivity_loss(Promise.all([
+				listen('notifications', (event) => {
+					notifications = event.payload.notifications;
+				}),
+
+				listen('settings', (event) => {
+					$.store_set(settings, event.payload.settings);
+				}),
+
+				listen('theme', (event) => {
+					$.store_set(theme, event.payload.theme);
+					document.documentElement.setAttribute('data-theme', $theme());
+				})
+			])))();
+
+			unlistenNotification = a;
+			unlistenSettings = b;
+			unlistenTheme = c;
+
+			const baseTheme = document.documentElement.getAttribute('data-theme');
+
+			if ($.equals(baseTheme, 'light') || $.equals(baseTheme, 'dark')) {
+				$.store_set(theme, baseTheme);
+			}
+		}
+	});
+
+	onDestroy(() => {
+		if (browser && window.__TAURI__) {
+			window.removeEventListener('blur', scrollToTop);
+			unlistenNotification();
+			unlistenSettings();
+			unlistenTheme();
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var main = root();
+	var node = $.child(main);
+
+	$.add_svelte_meta(
+		() => $.bind_this(
+			ScrollbarContainer(node, {
+				margin: '1rem 0.25rem',
+				children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+					$.add_svelte_meta(
+						() => NotificationList($$anchor, {
+							get notifications() {
+								return notifications;
+							}
+						}),
+						'component',
+						_page,
+						63,
+						2,
+						{ componentTag: 'NotificationList' }
+					);
+				}),
+				$$slots: { default: true }
+			}),
+			($$value) => scrollContainer = $$value,
+			() => scrollContainer
+		),
+		'component',
+		_page,
+		62,
+		1,
+		{ componentTag: 'ScrollbarContainer' }
+	);
+
+	$.reset(main);
+	root.hydrate_assign_locations(main);
+	$.append($$anchor, main);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 359 src/routes/(tray)/tray/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`notifications` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 11,
+			"column": 5,
+			"character": 435
+		},
+		"end": {
+			"line": 11,
+			"column": 38,
+			"character": 468
+		}
+	}
+]
+

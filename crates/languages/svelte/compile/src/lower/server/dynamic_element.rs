@@ -2,10 +2,12 @@ use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::Expression;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind};
 
+use super::promises::{Child, Promises};
 use super::template::Template;
 use super::{R, ServerCompilationContext};
 use crate::lower::attributes::{DynamicTag, dynamic_tag};
 use crate::lower::builder::Runtime;
+use crate::lower::suspension::Suspension;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
     pub(super) fn dynamic_element(
@@ -20,29 +22,47 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         };
         let attributes = tree.attributes(element.attributes);
         let tag = &tree.attributes[element.this.expect("dynamic tag is validated")];
+        let suspension = match dynamic_tag(&tag.value) {
+            DynamicTag::Text(_) => Suspension::default(),
+            DynamicTag::Expression(e) => self.suspension(e),
+        };
         let mut tag = match dynamic_tag(&tag.value) {
             DynamicTag::Text(tag) => b.string(&tag),
             DynamicTag::Expression(e) => self.expression(e),
         };
+        let mut element_statements = Vec::new();
         // A development build reads the tag once, as it validates it and then renders it.
         if self.development.dev {
+            let mut checks = Vec::new();
             if !matches!(tag, Expression::Identifier(_)) {
                 let name = self.names.generate("$$tag");
-                self.snippets.push(b.const_(&name, tag));
+                checks.push(b.const_(&name, tag));
                 tag = b.id(&name);
             }
             let validate = |method| {
                 let thunk = b.thunk(tag.clone_in(b.allocator()));
                 b.statement(b.runtime(method, [thunk]))
             };
-            self.snippets.push(validate("validate_dynamic_element_tag"));
+            checks.push(validate("validate_dynamic_element_tag"));
             if !tree.children(element.children).is_empty() {
-                self.snippets
-                    .push(validate("validate_void_dynamic_element"));
+                checks.push(validate("validate_void_dynamic_element"));
+            }
+            // A tag that waits has no value before the element's own child runs.
+            if suspension.is_async() {
+                element_statements = checks;
+            } else {
+                self.snippets.append(&mut checks);
             }
         }
+        let mut promises = Promises::default();
         let mut pieces = Template::new(b);
-        self.element_attributes(identifier, "svelte:element", attributes, &mut pieces);
+        self.element_attributes(
+            identifier,
+            "svelte:element",
+            attributes,
+            &mut promises,
+            &mut pieces,
+        );
         let statements = pieces.finish();
         let attributes =
             (!statements.is_empty()).then(|| b.arrow_block(b.parameters([]), statements, false));
@@ -55,9 +75,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             "element",
             vec![Some(b.id("$$renderer")), Some(tag), attributes, children],
         );
-        template.optional(push);
-        template.statement(b.statement(call));
-        template.optional(self.pop_element());
+        element_statements.extend(push);
+        let call = [b.statement(call)];
+        element_statements.extend(self.after_promises(promises, Child::Inline, call));
+        element_statements.extend(self.pop_element());
+        template.statements(self.suspended(&suspension, Child::Block, element_statements));
         Ok(())
     }
 }

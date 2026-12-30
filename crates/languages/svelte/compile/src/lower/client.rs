@@ -18,6 +18,7 @@ mod fragments;
 mod global_bindings;
 mod lets;
 mod markup_tag;
+mod memo;
 mod slot_element;
 mod snippets;
 mod special;
@@ -28,10 +29,7 @@ mod title;
 
 use std::borrow::Cow;
 
-use oxc_allocator::ArenaBox;
-use oxc_ast::ast::{
-    BindingIdentifier, Expression, FormalParameters, Statement, VariableDeclarationKind,
-};
+use oxc_ast::ast::{BindingIdentifier, Expression, Statement, VariableDeclarationKind};
 use oxc_semantic::{ScopeId, SymbolId};
 use oxc_span::{SPAN, Span};
 use rsvelte_kernel::diagnostics::Diagnostic;
@@ -39,15 +37,16 @@ use rsvelte_svelte_semantic::analyze::Analysis;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, CompilerSyntaxTree};
 use rsvelte_svelte_semantic::resolve::Resolution;
 pub use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
-use rsvelte_typescript_tree::{ExpressionIdentifier, Tree};
+use rsvelte_typescript_tree::Tree;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::attributes::lowercase;
 use super::builder::{Runtime, export_default, import};
 use super::names::Names;
 use super::script::Read;
+use super::suspension::{FragmentSteps, Waits};
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
-use crate::input::{Renderer, Target};
+use crate::input::{CompileInput, Renderer, Target};
 use crate::render_plan::RenderPlan;
 
 type R<T> = Result<T, Diagnostic>;
@@ -60,6 +59,7 @@ pub(super) fn normalize_attribute(name: &str) -> Cow<'_, str> {
 }
 
 use binding_accessors::each_scopes;
+use memo::Memo;
 use template::Template;
 
 /// Per fragment: the template and the memoized expressions (`$0`, `$1`, …) of its render effect.
@@ -69,53 +69,14 @@ struct Frag<'o> {
     memo: Memo<'o>,
 }
 
-/// Upstream's `Memoizer`: the memoized expressions of one render effect or one component's props.
-#[derive(Default)]
-struct Memo<'o> {
-    entries: Vec<Memoized<'o>>,
-    /// A component reads each value from a derived (`$.get($0)`), a render effect as a parameter.
-    derived: bool,
-}
-
-struct Memoized<'o> {
-    value: Expression<'o>,
-    /// The template expression `value` was built from, which a derived's callback reads.
-    source: Option<ExpressionIdentifier>,
-    name: String,
-}
-
-impl<'o> Memo<'o> {
-    const fn derived() -> Self {
-        Self {
-            entries: Vec::new(),
-            derived: true,
-        }
-    }
-
-    /// Upstream `Memoizer.apply` for an effect: the parameters of the callback that takes the
-    /// values, and the array of thunks that compute them, which is absent when none is.
-    fn into_effect(
-        self,
-        b: &Builder<'o>,
-    ) -> (ArenaBox<'o, FormalParameters<'o>>, Option<Expression<'o>>) {
-        let parameters = b.parameters(self.entries.iter().map(|m| m.name.as_str()));
-        let thunks = (!self.entries.is_empty()).then(|| {
-            b.array(
-                self.entries
-                    .into_iter()
-                    .map(|m| b.arrow(b.parameters([]), m.value)),
-            )
-        });
-        (parameters, thunks)
-    }
-}
-
 #[derive(Default)]
 struct Lists<'o> {
     /// Upstream `state.let_directives`, which open the fragment.
     lets: Vec<Statement<'o>>,
     /// Upstream `state.consts`, which follow them.
     consts: Vec<Statement<'o>>,
+    /// The declarations that run once what they wait for is ready, after the others.
+    steps: FragmentSteps<'o>,
     initializer: Vec<Statement<'o>>,
     update: Vec<Statement<'o>>,
     after: Vec<Statement<'o>>,
@@ -184,6 +145,7 @@ struct ClientCompilationContext<'c, 'o> {
     /// How the template's names in scope are read.
     reads: FxHashMap<SymbolId, Read>,
     each_index: FxHashMap<CompilerNodeIdentifier, String>,
+    waits: Waits<'c>,
     binding_groups: super::binding_groups::BindingGroups,
     /// The scopes whose names a `bind:this` passes to its accessors; see [`each_scopes`].
     each_scopes: FxHashSet<ScopeId>,
@@ -214,6 +176,7 @@ struct ClientCompilationContext<'c, 'o> {
     /// Whether the nearest each block iterates a store, which a binding inside it marks.
     in_store_each: bool,
     development: crate::Development,
+    experimental_async: bool,
     tracker: &'c super::dev::Tracker<'c>,
 }
 
@@ -235,6 +198,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         names,
         each_index,
         binding_groups,
+        waits,
         module,
         hoisted,
         instance,
@@ -257,6 +221,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         reads: FxHashMap::default(),
         each_index,
         binding_groups,
+        waits,
         each_scopes: each_scopes(input.component.compiler_syntax_tree, res),
         scope: res.instance_scope(),
         plan,
@@ -273,6 +238,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         invalidates: FxHashMap::default(),
         in_store_each: false,
         development: facts.development,
+        experimental_async: input.experimental_async,
         tracker,
     };
     let template = context.fragment(input.component.compiler_syntax_tree.root)?;
@@ -292,7 +258,7 @@ pub(super) fn lower_prepared<'c, 'o>(
     let development = facts.development;
     let hot = development.hmr.then(|| context.hot_replacement());
 
-    let mut program = side_effect_imports(b, input.renderer, tracker.tracing.get());
+    let mut program = side_effect_imports(b, input, tracker.tracing.get());
     if development.dev {
         program.push(super::dev::filename(
             b,
@@ -318,28 +284,39 @@ pub(super) fn lower_prepared<'c, 'o>(
     } else {
         program.push(export_default(b, func));
     }
-    if !context.events.is_empty() {
-        let names = b.array(context.events.iter().map(|e| b.string(e)));
-        program.push(b.statement(b.runtime("delegate", [names])));
-    }
+    program.extend(context.delegation());
     program.extend(registration);
     Ok(program)
 }
 
+impl<'o> ClientCompilationContext<'_, 'o> {
+    /// `$.delegate(["click", …]);`
+    fn delegation(&self) -> Option<Statement<'o>> {
+        let b = self.b;
+        (!self.events.is_empty()).then(|| {
+            let names = b.array(self.events.iter().map(|e| b.string(e)));
+            b.statement(b.runtime("delegate", [names]))
+        })
+    }
+}
+
 /// The modules a client component imports for what they set up: the DOM's operations, the
-/// version it discloses, and tracing where `$inspect.trace` asks for it.
+/// version it discloses, tracing where `$inspect.trace` asks for it, and the async mode.
 fn side_effect_imports<'o>(
     b: &Builder<'o>,
-    renderer: Renderer,
+    input: &CompileInput<'_>,
     tracing: bool,
 ) -> Vec<Statement<'o>> {
     let mut imports = Vec::new();
-    match renderer {
+    match input.renderer {
         Renderer::Dom => imports.push(import(b, None, "svelte/internal/init-operations")),
     }
     imports.push(import(b, None, "svelte/internal/disclose-version"));
     if tracing {
         imports.push(import(b, None, "svelte/internal/flags/tracing"));
+    }
+    if input.experimental_async {
+        imports.push(import(b, None, "svelte/internal/flags/async"));
     }
     imports
 }

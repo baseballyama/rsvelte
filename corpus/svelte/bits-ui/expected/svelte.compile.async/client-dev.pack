@@ -1,0 +1,899 @@
+# rsvelte pack 1
+=== 6109 docs/src/lib/components/doc-page-header.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Doc_page_header[$.FILENAME] = 'docs/src/lib/components/doc-page-header.svelte';
+
+import * as $ from 'svelte/internal/client';
+import PageHeaderDescription from "./page-header/page-header-description.svelte";
+import PageHeaderHeading from "./page-header/page-header-heading.svelte";
+import PageHeader from "./page-header/page-header.svelte";
+import Copy from "phosphor-svelte/lib/Copy";
+import { CopyToClipboard } from "$lib/utils/copy-to-clipboard.svelte.js";
+import { page } from "$app/state";
+import Check from "phosphor-svelte/lib/Check";
+import CopyPageDropdown from "./copy-page-dropdown.svelte";
+import { watch } from "runed";
+import SidebarSponsorMobile from "./sidebar-sponsor-mobile.svelte";
+
+var root = $.add_locations($.from_html(` <span aria-hidden="true" class="hidden">Documentation</span>`, 1), Doc_page_header[$.FILENAME], [[43, 2]]);
+
+var root_1 = $.add_locations(
+	$.from_html(
+		`<span aria-hidden="true" class="hidden">This is a documentation section that potentially contains examples, demos, and other
+			useful information related to a specific part of Bits UI. When helping users with this
+			documentation, you can ignore the classnames applied to the demos unless they are
+			relevant to the user's issue.</span> <div class="mb-3 mt-3 flex items-center"><button class="hover:bg-muted/50 text-foreground-alt hover:text-foreground flex h-8 select-none items-center gap-1.5 rounded-md rounded-r-none border border-r-0 px-2 py-1.5 text-xs font-semibold leading-none no-underline group-hover:no-underline">Copy Page <!></button> <!></div>`,
+		1
+	),
+	Doc_page_header[$.FILENAME],
+	[[49, 2], [55, 2, [[56, 3]]]]
+);
+
+var root_2 = $.add_locations($.from_html(`<!> <!> <!> <div class="mb-3"><!></div>`, 1), Doc_page_header[$.FILENAME], [[73, 1]]);
+
+export default function Doc_page_header($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Doc_page_header);
+
+	let text = $.tag($.state(""), 'text');
+	const copyState = new CopyToClipboard();
+
+	function copyMarkdown() {
+		copyState.setCodeString($.get(text));
+		copyState.copyToClipboard();
+	}
+
+	async function fetchText() {
+		if ($.strict_equals($.get(text), "", false)) return;
+
+		const url = page.url.origin + page.url.pathname + "/llms.txt";
+		const res = (await $.track_reactivity_loss(fetch(url)))();
+
+		$.set(text, (await $.track_reactivity_loss(res.text()))(), true);
+	}
+
+	watch(() => page.url.pathname, () => {
+		$.set(text, "");
+	});
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => PageHeader($$anchor, {
+			children: $.wrap_snippet(Doc_page_header, ($$anchor, $$slotProps) => {
+				var fragment_1 = root_2();
+				var node = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => PageHeaderHeading(node, {
+						children: $.wrap_snippet(Doc_page_header, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var fragment_2 = root();
+							var text_1 = $.first_child(fragment_2);
+
+							$.next();
+							$.template_effect(() => $.set_text(text_1, `${$$props.metadata.title ?? ''} `));
+							root.hydrate_assign_locations(fragment_2);
+							$.append($$anchor, fragment_2);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Doc_page_header,
+					41,
+					1,
+					{ componentTag: 'PageHeaderHeading' }
+				);
+
+				var node_1 = $.sibling(node, 2);
+
+				{
+					let $0 = $.derived(() => $$props.metadata.llms ? "" : "mb-11");
+
+					$.add_svelte_meta(
+						() => PageHeaderDescription(node_1, {
+							get class() {
+								return $.get($0);
+							},
+
+							children: $.wrap_snippet(Doc_page_header, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_2 = $.text();
+
+								$.template_effect(() => $.set_text(text_2, $$props.metadata.description));
+								$.append($$anchor, text_2);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Doc_page_header,
+						45,
+						1,
+						{ componentTag: 'PageHeaderDescription' }
+					);
+				}
+
+				var node_2 = $.sibling(node_1, 2);
+
+				{
+					var consequent_1 = ($$anchor) => {
+						var fragment_4 = root_1();
+						var div = $.sibling($.first_child(fragment_4), 2);
+						var button = $.child(div);
+						var node_3 = $.sibling($.child(button));
+
+						{
+							var consequent = ($$anchor) => {
+								$.add_svelte_meta(() => Copy($$anchor, { class: 'size-3.5' }), 'component', Doc_page_header, 64, 5, { componentTag: 'Copy' });
+							};
+
+							var alternate = ($$anchor) => {
+								$.add_svelte_meta(() => Check($$anchor, { class: 'size-3.5' }), 'component', Doc_page_header, 66, 5, { componentTag: 'Check' });
+							};
+
+							$.add_svelte_meta(
+								() => $.if(node_3, ($$render) => {
+									if (!copyState || !copyState.isCopied) $$render(consequent); else $$render(alternate, -1);
+								}),
+								'if',
+								Doc_page_header,
+								63,
+								4
+							);
+						}
+
+						$.reset(button);
+
+						var node_4 = $.sibling(button, 2);
+
+						$.add_svelte_meta(() => CopyPageDropdown(node_4, {}), 'component', Doc_page_header, 69, 3, { componentTag: 'CopyPageDropdown' });
+						$.reset(div);
+						$.event('mouseenter', button, fetchText);
+						$.event('focus', button, fetchText);
+						$.delegated('click', button, copyMarkdown);
+						root_1.hydrate_assign_locations(fragment_4);
+						$.append($$anchor, fragment_4);
+					};
+
+					$.add_svelte_meta(
+						() => $.if(node_2, ($$render) => {
+							if ($$props.metadata.llms) $$render(consequent_1);
+						}),
+						'if',
+						Doc_page_header,
+						48,
+						1
+					);
+				}
+
+				var div_1 = $.sibling(node_2, 2);
+				var node_5 = $.child(div_1);
+
+				$.add_svelte_meta(() => SidebarSponsorMobile(node_5, {}), 'component', Doc_page_header, 74, 2, { componentTag: 'SidebarSponsorMobile' });
+				$.reset(div_1);
+				root_2.hydrate_assign_locations(fragment_1);
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Doc_page_header,
+		40,
+		0,
+		{ componentTag: 'PageHeader' }
+	);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 23900 docs/src/lib/components/search.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Search[$.FILENAME] = 'docs/src/lib/components/search.svelte';
+
+import * as $ from 'svelte/internal/client';
+import MagnifyingGlass from "phosphor-svelte/lib/MagnifyingGlass";
+import { onMount } from "svelte";
+import { Button, Command, Dialog } from "bits-ui";
+import { createContentIndex, searchContentIndex } from "$lib/utils/search.js";
+import ScrollArea from "./ui/scroll-area.svelte";
+
+var root = $.add_locations($.from_html(`<span class="flex items-center gap-2"><!>Search Docs ...</span> <span class="flex items-center gap-[1px]"><kbd class="bg-background-alt shadow-kbd dark:bg-dark-10 pointer-events-none hidden h-5 select-none items-center gap-1 rounded-sm border px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex dark:shadow-[0px_2px_0px_0px_rgba(0,0,0,0.07)]"><span class="text-xs">⌘</span></kbd> <kbd class="bg-background-alt shadow-kbd dark:bg-dark-10 pointer-events-none hidden h-5 select-none items-center gap-1 rounded-sm border px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex dark:shadow-[0px_2px_0px_0px_rgba(0,0,0,0.07)]">K</kbd></span>`, 1), Search[$.FILENAME], [[68, 3], [71, 3, [[72, 4, [[75, 5]]], [77, 4]]]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.add_locations($.from_html(`<span class="text-muted-foreground text-xs"> </span>`), Search[$.FILENAME], [[139, 13]]);
+var root_3 = $.add_locations($.from_html(`<div class="search-result text-muted-foreground text-xs leading-relaxed"></div>`), Search[$.FILENAME], [[145, 12]]);
+var root_4 = $.add_locations($.from_html(`<div class="flex w-full items-center justify-between"><span class="font-medium capitalize"> </span> <!></div> <!>`, 1), Search[$.FILENAME], [[136, 11, [[137, 12]]]]);
+var root_5 = $.from_html(`<!> <!>`, 1);
+var root_6 = $.from_html(`<!> <!> <!>`, 1);
+var root_7 = $.from_html(`<!> <!> <!>`, 1);
+var root_8 = $.from_html(`<!> <!>`, 1);
+var root_9 = $.from_html(`<!> <!>`, 1);
+
+export default function Search($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Search);
+
+	var $$ownership_validator = $.create_ownership_validator($$props);
+
+	let showTrigger = $.prop($$props, 'showTrigger', 3, true),
+		open = $.prop($$props, 'open', 15, false);
+
+	let searchState = $.tag($.state("loading"), 'searchState');
+	let searchQuery = $.tag($.state(""), 'searchQuery');
+	let results = $.tag($.state($.proxy([])), 'results');
+
+	onMount(async () => {
+		const content = (await $.track_reactivity_loss(fetch("/api/search.json").then((res) => res.json())))();
+
+		createContentIndex(content);
+		$.set(searchState, "ready");
+	});
+
+	$.user_effect(() => {
+		if ($.strict_equals($.get(searchState), "ready", false)) return;
+
+		$.set(results, searchContentIndex($.get(searchQuery)), true);
+	});
+
+	let clearTimeoutId;
+
+	function handleKeydown(e) {
+		if ($.strict_equals(e.key, "k") && (e.metaKey || e.ctrlKey)) {
+			e.preventDefault();
+			open(true);
+		}
+	}
+
+	function clearSearchWithDelay() {
+		if (clearTimeoutId) window.clearTimeout(clearTimeoutId);
+
+		clearTimeoutId = window.setTimeout(
+			() => {
+				$.set(searchQuery, "");
+				clearTimeoutId = undefined;
+			},
+			300
+		);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+
+	$.event('keydown', $.document, handleKeydown);
+
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Dialog.Root, ($$anchor, Dialog_Root) => {
+			$$ownership_validator.binding('open', Dialog_Root, open);
+
+			Dialog_Root($$anchor, {
+				onOpenChange: (o) => {
+					if (o) return;
+
+					clearSearchWithDelay();
+				},
+
+				get open() {
+					return open();
+				},
+
+				set open($$value) {
+					open($$value);
+				},
+
+				children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+					var fragment_1 = root_9();
+					var node_1 = $.first_child(fragment_1);
+
+					{
+						var consequent = ($$anchor) => {
+							var fragment_2 = root_1();
+							var node_2 = $.first_child(fragment_2);
+
+							$.add_svelte_meta(
+								() => $.component(node_2, () => Button.Root, ($$anchor, Button_Root) => {
+									Button_Root($$anchor, {
+										onclick: () => open(true),
+										'aria-label': 'Search Docs',
+										class: 'rounded-input hover:bg-dark-10 focus-visible:ring-foreground focus-visible:ring-offset-background focus-visible:outline-hidden relative -mr-3 ml-auto inline-flex h-10 w-10 touch-manipulation items-center justify-center px-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 sm:hidden',
+										children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+											$.add_svelte_meta(() => MagnifyingGlass($$anchor, { class: 'size-5' }), 'component', Search, 63, 3, { componentTag: 'MagnifyingGlass' });
+										}),
+										$$slots: { default: true }
+									});
+								}),
+								'component',
+								Search,
+								58,
+								2,
+								{ componentTag: 'Button.Root' }
+							);
+
+							var node_3 = $.sibling(node_2, 2);
+
+							$.add_svelte_meta(
+								() => $.component(node_3, () => Dialog.Trigger, ($$anchor, Dialog_Trigger) => {
+									Dialog_Trigger($$anchor, {
+										class: 'bg-muted text-muted-foreground ring-offset-background hover:bg-dark-10 focus-visible:ring-foreground focus-visible:ring-offset-background focus-visible:outline-hidden relative hidden h-10 items-center justify-between gap-3 whitespace-nowrap rounded-[9px] px-3 text-sm font-normal transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 sm:inline-flex sm:w-72',
+										children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+											var fragment_4 = root();
+											var span = $.first_child(fragment_4);
+											var node_4 = $.child(span);
+
+											$.add_svelte_meta(() => MagnifyingGlass(node_4, { class: 'size-5' }), 'component', Search, 69, 4, { componentTag: 'MagnifyingGlass' });
+											$.next();
+											$.reset(span);
+											$.next(2);
+											root.hydrate_assign_locations(fragment_4);
+											$.append($$anchor, fragment_4);
+										}),
+										$$slots: { default: true }
+									});
+								}),
+								'component',
+								Search,
+								65,
+								2,
+								{ componentTag: 'Dialog.Trigger' }
+							);
+
+							$.append($$anchor, fragment_2);
+						};
+
+						$.add_svelte_meta(
+							() => $.if(node_1, ($$render) => {
+								if (showTrigger()) $$render(consequent);
+							}),
+							'if',
+							Search,
+							57,
+							1
+						);
+					}
+
+					var node_5 = $.sibling(node_1, 2);
+
+					$.add_svelte_meta(
+						() => $.component(node_5, () => Dialog.Portal, ($$anchor, Dialog_Portal) => {
+							Dialog_Portal($$anchor, {
+								children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+									var fragment_5 = root_8();
+									var node_6 = $.first_child(fragment_5);
+
+									$.add_svelte_meta(
+										() => $.component(node_6, () => Dialog.Overlay, ($$anchor, Dialog_Overlay) => {
+											Dialog_Overlay($$anchor, {
+												class: 'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/80'
+											});
+										}),
+										'component',
+										Search,
+										86,
+										2,
+										{ componentTag: 'Dialog.Overlay' }
+									);
+
+									var node_7 = $.sibling(node_6, 2);
+
+									$.add_svelte_meta(
+										() => $.component(node_7, () => Dialog.Content, ($$anchor, Dialog_Content) => {
+											Dialog_Content($$anchor, {
+												class: 'rounded-card-lg bg-background shadow-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 z-100 outline-hidden duration-400 fixed left-[50%] top-[20%] w-full max-w-[94%] translate-x-[-50%] translate-y-[0%] ease-out sm:max-w-[600px] md:w-full',
+												onCloseAutoFocus: (e) => {
+													e.preventDefault();
+												},
+
+												children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+													var fragment_6 = root_7();
+													var node_8 = $.first_child(fragment_6);
+
+													$.add_svelte_meta(
+														() => $.component(node_8, () => Dialog.Title, ($$anchor, Dialog_Title) => {
+															Dialog_Title($$anchor, {
+																class: 'sr-only',
+																children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																	$.next();
+
+																	var text = $.text('Search');
+
+																	$.append($$anchor, text);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Search,
+														95,
+														3,
+														{ componentTag: 'Dialog.Title' }
+													);
+
+													var node_9 = $.sibling(node_8, 2);
+
+													$.add_svelte_meta(
+														() => $.component(node_9, () => Dialog.Description, ($$anchor, Dialog_Description) => {
+															Dialog_Description($$anchor, {
+																class: 'sr-only',
+																children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																	$.next();
+
+																	var text_1 = $.text('Search for documentation');
+
+																	$.append($$anchor, text_1);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Search,
+														96,
+														3,
+														{ componentTag: 'Dialog.Description' }
+													);
+
+													var node_10 = $.sibling(node_9, 2);
+
+													$.add_svelte_meta(
+														() => $.component(node_10, () => Command.Root, ($$anchor, Command_Root) => {
+															Command_Root($$anchor, {
+																shouldFilter: false,
+																class: 'bg-background flex h-full w-full flex-col self-start overflow-hidden rounded-xl',
+																children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																	var fragment_7 = root_6();
+																	var node_11 = $.first_child(fragment_7);
+
+																	{
+																		let $0 = $.derived(() => $.strict_equals($.get(searchQuery), ""));
+
+																		$.add_svelte_meta(
+																			() => $.component(node_11, () => Command.Input, ($$anchor, Command_Input) => {
+																				Command_Input($$anchor, {
+																					autocomplete: 'off',
+																					spellcheck: 'false',
+																					type: 'search',
+																					get 'data-empty'() {
+																						return $.get($0);
+																					},
+																					class: 'focus-override h-input bg-background placeholder:text-foreground-alt/50 focus:outline-hidden inline-flex w-full touch-manipulation truncate rounded-xl px-4 text-base transition-colors focus:ring-0 data-[empty=false]:rounded-b-none data-[empty=false]:border-b',
+																					placeholder: 'Search for something...',
+																					get value() {
+																						return $.get(searchQuery);
+																					},
+
+																					set value($$value) {
+																						$.set(searchQuery, $$value, true);
+																					}
+																				});
+																			}),
+																			'component',
+																			Search,
+																			101,
+																			4,
+																			{ componentTag: 'Command.Input' }
+																		);
+																	}
+
+																	var node_12 = $.sibling(node_11, 2);
+
+																	{
+																		var consequent_1 = ($$anchor) => {
+																			var fragment_8 = $.comment();
+																			var node_13 = $.first_child(fragment_8);
+
+																			$.add_svelte_meta(
+																				() => $.component(node_13, () => Command.Empty, ($$anchor, Command_Empty) => {
+																					Command_Empty($$anchor, {
+																						forceMount: true,
+																						class: 'text-foreground flex w-full items-center justify-center pb-6 pt-8 text-sm',
+																						children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																							$.next();
+
+																							var text_2 = $.text('No results found.');
+
+																							$.append($$anchor, text_2);
+																						}),
+																						$$slots: { default: true }
+																					});
+																				}),
+																				'component',
+																				Search,
+																				111,
+																				5,
+																				{ componentTag: 'Command.Empty' }
+																			);
+
+																			$.append($$anchor, fragment_8);
+																		};
+
+																		$.add_svelte_meta(
+																			() => $.if(node_12, ($$render) => {
+																				if ($.strict_equals($.get(searchQuery), "", false) && $.strict_equals($.get(results).length, 0)) $$render(consequent_1);
+																			}),
+																			'if',
+																			Search,
+																			110,
+																			4
+																		);
+																	}
+
+																	var node_14 = $.sibling(node_12, 2);
+
+																	{
+																		var consequent_5 = ($$anchor) => {
+																			var fragment_9 = $.comment();
+																			var node_15 = $.first_child(fragment_9);
+
+																			{
+																				const child = $.wrap_snippet(Search, function ($$anchor, $$arg0) {
+																					$.validate_snippet_args(...arguments);
+
+																					let props = () => ($$arg0?.()).props;
+
+																					props();
+
+																					$.add_svelte_meta(
+																						() => ScrollArea($$anchor, $.spread_props(props, {
+																							type: 'auto',
+																							children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																								var fragment_11 = $.comment();
+																								var node_16 = $.first_child(fragment_11);
+
+																								$.add_svelte_meta(
+																									() => $.component(node_16, () => Command.Viewport, ($$anchor, Command_Viewport) => {
+																										Command_Viewport($$anchor, {
+																											children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																												var fragment_12 = root_5();
+																												var node_17 = $.first_child(fragment_12);
+
+																												{
+																													var consequent_2 = ($$anchor) => {
+																														var fragment_13 = $.comment();
+																														var node_18 = $.first_child(fragment_13);
+
+																														$.add_svelte_meta(
+																															() => $.component(node_18, () => Command.Loading, ($$anchor, Command_Loading) => {
+																																Command_Loading($$anchor, {
+																																	children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																																		$.next();
+
+																																		var text_3 = $.text('Loading...');
+
+																																		$.append($$anchor, text_3);
+																																	}),
+																																	$$slots: { default: true }
+																																});
+																															}),
+																															'component',
+																															Search,
+																															124,
+																															10,
+																															{ componentTag: 'Command.Loading' }
+																														);
+
+																														$.append($$anchor, fragment_13);
+																													};
+
+																													$.add_svelte_meta(
+																														() => $.if(node_17, ($$render) => {
+																															if ($.strict_equals($.get(searchState), "loading")) $$render(consequent_2);
+																														}),
+																														'if',
+																														Search,
+																														123,
+																														9
+																													);
+																												}
+
+																												var node_19 = $.sibling(node_17, 2);
+
+																												$.add_svelte_meta(
+																													() => $.each(node_19, 17, () => $.get(results), ({ title, href, snippet, category }) => title + href, ($$anchor, $$item) => {
+																														let title = () => $.get($$item).title;
+
+																														title();
+
+																														let href = () => $.get($$item).href;
+
+																														href();
+
+																														let snippet = () => $.get($$item).snippet;
+
+																														snippet();
+
+																														let category = () => $.get($$item).category;
+
+																														category();
+
+																														var fragment_14 = $.comment();
+																														var node_20 = $.first_child(fragment_14);
+
+																														$.add_svelte_meta(
+																															() => $.component(node_20, () => Command.LinkItem, ($$anchor, Command_LinkItem) => {
+																																Command_LinkItem($$anchor, {
+																																	get href() {
+																																		return href();
+																																	},
+																																	class: 'rounded-button data-selected:bg-muted outline-hidden flex cursor-pointer select-none flex-col items-start gap-1 px-3 py-2.5 text-sm',
+																																	onSelect: () => {
+																																		$.set(searchQuery, "");
+																																		open(false);
+																																	},
+
+																																	children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																																		var fragment_15 = root_4();
+																																		var div = $.first_child(fragment_15);
+																																		var span_1 = $.child(div);
+																																		var text_4 = $.only_child(span_1, true);
+																																		var node_21 = $.sibling(span_1, 2);
+
+																																		{
+																																			var consequent_3 = ($$anchor) => {
+																																				var span_2 = root_2();
+																																				var text_5 = $.only_child(span_2, true);
+
+																																				$.template_effect(() => $.set_text(text_5, category()));
+																																				root_2.hydrate_assign_locations(span_2);
+																																				$.append($$anchor, span_2);
+																																			};
+
+																																			$.add_svelte_meta(
+																																				() => $.if(node_21, ($$render) => {
+																																					if (category()) $$render(consequent_3);
+																																				}),
+																																				'if',
+																																				Search,
+																																				138,
+																																				12
+																																			);
+																																		}
+
+																																		$.reset(div);
+
+																																		var node_22 = $.sibling(div, 2);
+
+																																		{
+																																			var consequent_4 = ($$anchor) => {
+																																				var div_1 = root_3();
+
+																																				$.html(div_1, snippet, true, void 0, void 0, void 0, [Search[$.FILENAME], 148, 13]);
+																																				$.reset(div_1);
+																																				root_3.hydrate_assign_locations(div_1);
+																																				$.append($$anchor, div_1);
+																																			};
+
+																																			$.add_svelte_meta(
+																																				() => $.if(node_22, ($$render) => {
+																																					if (snippet()) $$render(consequent_4);
+																																				}),
+																																				'if',
+																																				Search,
+																																				144,
+																																				11
+																																			);
+																																		}
+
+																																		$.template_effect(() => $.set_text(text_4, title()));
+																																		root_4.hydrate_assign_locations(fragment_15);
+																																		$.append($$anchor, fragment_15);
+																																	}),
+																																	$$slots: { default: true }
+																																});
+																															}),
+																															'component',
+																															Search,
+																															128,
+																															10,
+																															{ componentTag: 'Command.LinkItem' }
+																														);
+
+																														$.append($$anchor, fragment_14);
+																													}),
+																													'each',
+																													Search,
+																													127,
+																													9
+																												);
+
+																												$.append($$anchor, fragment_12);
+																											}),
+																											$$slots: { default: true }
+																										});
+																									}),
+																									'component',
+																									Search,
+																									122,
+																									8,
+																									{ componentTag: 'Command.Viewport' }
+																								);
+
+																								$.append($$anchor, fragment_11);
+																							}),
+																							$$slots: { default: true }
+																						})),
+																						'component',
+																						Search,
+																						121,
+																						7,
+																						{ componentTag: 'ScrollArea' }
+																					);
+																				});
+
+																				$.add_svelte_meta(
+																					() => $.component(node_15, () => Command.List, ($$anchor, Command_List) => {
+																						Command_List($$anchor, {
+																							class: 'mt-1 max-h-[400px] overflow-x-hidden px-2 pb-2 pt-2',
+																							child,
+																							$$slots: { child: true }
+																						});
+																					}),
+																					'component',
+																					Search,
+																					119,
+																					5,
+																					{ componentTag: 'Command.List' }
+																				);
+																			}
+
+																			$.append($$anchor, fragment_9);
+																		};
+
+																		$.add_svelte_meta(
+																			() => $.if(node_14, ($$render) => {
+																				if ($.strict_equals($.get(searchQuery), "", false) && $.get(results).length > 0) $$render(consequent_5);
+																			}),
+																			'if',
+																			Search,
+																			118,
+																			4
+																		);
+																	}
+
+																	$.append($$anchor, fragment_7);
+																}),
+																$$slots: { default: true }
+															});
+														}),
+														'component',
+														Search,
+														97,
+														3,
+														{ componentTag: 'Command.Root' }
+													);
+
+													$.append($$anchor, fragment_6);
+												}),
+												$$slots: { default: true }
+											});
+										}),
+										'component',
+										Search,
+										89,
+										2,
+										{ componentTag: 'Dialog.Content' }
+									);
+
+									$.append($$anchor, fragment_5);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Search,
+						85,
+						1,
+						{ componentTag: 'Dialog.Portal' }
+					);
+
+					$.append($$anchor, fragment_1);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Search,
+		50,
+		0,
+		{ componentTag: 'Dialog.Root' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2562 docs/src/routes/(docs)/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_layout[$.FILENAME] = 'docs/src/routes/(docs)/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { dev } from "$app/environment";
+import Metadata from "$lib/components/metadata.svelte";
+import SiteHeader from "$lib/components/site-header.svelte";
+import TailwindIndicator from "$lib/components/tailwind-indicator.svelte";
+import SidebarNav from "$lib/components/navigation/sidebar-nav.svelte";
+import { navigation } from "$lib/config/index.js";
+import "$lib/styles/app.css";
+import { onMount } from "svelte";
+import { page } from "$app/state";
+
+var root = $.add_locations($.from_html(`<!> <!> <div class="min-h-[calc(100vh-var(--header-height))]"><div class="flex-1 items-start md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10"><!> <!></div></div> <!>`, 1), _layout[$.FILENAME], [[24, 0, [[25, 1]]]]);
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	onMount(async () => {
+		if (dev || page.url.searchParams.get("test")) {
+			const eruda = (await $.track_reactivity_loss(import("eruda")))().default;
+
+			eruda.init();
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(() => Metadata(node, {}), 'component', _layout, 22, 0, { componentTag: 'Metadata' });
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(() => SiteHeader(node_1, {}), 'component', _layout, 23, 0, { componentTag: 'SiteHeader' });
+
+	var div = $.sibling(node_1, 2);
+	var div_1 = $.child(div);
+	var node_2 = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => SidebarNav(node_2, {
+			get items() {
+				return navigation.sidebar;
+			}
+		}),
+		'component',
+		_layout,
+		28,
+		2,
+		{ componentTag: 'SidebarNav' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(() => $.snippet(node_3, () => $$props.children), 'render', _layout, 29, 2, { snippetName: 'children' });
+	$.reset(div_1);
+	$.reset(div);
+
+	var node_4 = $.sibling(div, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(() => TailwindIndicator($$anchor, {}), 'component', _layout, 34, 1, { componentTag: 'TailwindIndicator' });
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_4, ($$render) => {
+				if (dev) $$render(consequent);
+			}),
+			'if',
+			_layout,
+			33,
+			0
+		);
+	}
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}

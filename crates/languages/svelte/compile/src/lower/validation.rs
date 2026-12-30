@@ -27,6 +27,7 @@ use rsvelte_svelte_semantic::resolve::Resolution;
 use runes::script_and_template_errors;
 pub(super) use runes::{Awaits, check_runes, check_runes_with, rejects_binding, script_error};
 
+use super::blockers::{InstanceBody, instance_body};
 use super::snippets::hoistable;
 use super::{custom_element, stores, unsupported_syntax};
 use crate::input::{CompileInput, Target};
@@ -72,6 +73,8 @@ pub(crate) struct Validation {
     pub(in crate::lower) hoistable: FxHashSet<SymbolId>,
     /// The store subscriptions (`$name`), in the order upstream declares them.
     pub(in crate::lower) stores: Vec<String>,
+    /// How the instance script runs, when it may await.
+    pub(in crate::lower) instance_body: Option<Box<InstanceBody>>,
 }
 
 impl Validation {
@@ -225,7 +228,15 @@ pub(crate) fn validate_unit(
         errors.extend(default_exports::errors(input));
     }
     check_analysis(input, res, &names, unit, errors, custom_element.is_some())?;
-    let hoistable = hoistable(input, res, &names);
+    let stores = names.subscriptions(res);
+    let instance_body = match input.component.instance {
+        Some(program) if input.experimental_async && res.awaits() => {
+            let program = input.component.javascript.get_program(program);
+            Some(Box::new(instance_body(program, res, &stores)))
+        }
+        _ => None,
+    };
+    let hoistable = hoistable(input, res, &names, instance_body.as_deref());
     snippet_errors::check_exports(input, res, &hoistable, unit)?;
     const_cycles::check(input, res)?;
     // A refusal waits for the scripts' errors, which the rune checks raise only later.
@@ -243,7 +254,8 @@ pub(crate) fn validate_unit(
         custom_element,
         stylesheet_injected,
         hoistable,
-        stores: names.subscriptions(res),
+        stores,
+        instance_body,
     })
 }
 

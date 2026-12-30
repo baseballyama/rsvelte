@@ -11522,6 +11522,184 @@
 === 17 pattern/ambient-names/Chart.svelte	tag-close.txt
 0:18 $0</script>
 
+=== 16 pattern/async/actions-and-directives-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/async/await-in-a-binding-is-refused.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 16 pattern/async/await-in-a-directive-is-refused.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 40 pattern/async/awaits-that-keep-their-context.svelte	tag-close.txt
+0:8 $0</script>
+14:3 $0</p>
+15:3 $0</p>
+
+=== 175 pattern/async/boundary-with-waiting-content.svelte	tag-close.txt
+0:8 $0</script>
+11:17 $0</svelte:boundary>
+13:4 $0</p>
+13:13 svelte:boundary>
+15:5 $0</p>
+15:14 svelte:boundary>
+18:5 $0</p>
+18:22 svelte:boundary>
+21:64 $0</svelte:boundary>
+
+=== 28 pattern/async/chained-conditions.svelte	tag-close.txt
+0:8 $0</script>
+25:4 $0</p>
+
+=== 32 pattern/async/component-props-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+18:7 $0</Child>
+
+=== 28 pattern/async/component-reads-a-waiting-const.svelte	tag-close.txt
+0:8 $0</script>
+13:4 $0</p>
+
+=== 16 pattern/async/component-reads-a-waiting-declaration.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 110 pattern/async/constant-read-by-a-boundary-snippet.svelte	tag-close.txt
+0:8 $0</script>
+6:17 $0</svelte:boundary>
+8:4 $0</p>
+8:14 svelte:boundary>
+11:5 $0</p>
+11:15 svelte:boundary>
+
+=== 112 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	tag-close.txt
+0:8 $0</script>
+6:17 $0</svelte:boundary>
+10:5 $0</p>
+10:15 svelte:boundary>
+16:5 $0</p>
+16:14 svelte:boundary>
+
+=== 28 pattern/async/constants-that-wait-for-the-script.svelte	tag-close.txt
+0:8 $0</script>
+16:4 $0</p>
+
+=== 28 pattern/async/debug-reads-waiting-names.svelte	tag-close.txt
+0:8 $0</script>
+13:3 $0</p>
+
+=== 71 pattern/async/declarations-in-an-element-that-waits.svelte	tag-close.txt
+0:8 $0</script>
+8:27 $0</div>
+12:4 $0</p>
+12:29 div>
+14:9 $0</section>
+
+=== 41 pattern/async/dynamic-element-that-awaits-its-tag.svelte	tag-close.txt
+0:8 $0</script>
+4:37 $0</svelte:element>
+
+=== 42 pattern/async/dynamic-elements-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+11:69 $0</svelte:element>
+
+=== 63 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	tag-close.txt
+0:8 $0</script>
+7:6 $0</div>
+9:21 $0</b>
+9:30 div>
+12:4 $0</p>
+
+=== 86 pattern/async/head-and-title-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+11:13 $0</svelte:head>
+12:8 $0</title>
+12:33 svelte:head>
+15:3 $0</p>
+
+=== 16 pattern/async/inspect-tag-that-awaits.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 27 pattern/async/inspect-tags-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+7:3 $0</p>
+
+=== 28 pattern/async/keys-and-promises-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</p>
+
+=== 75 pattern/async/lists-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</ul>
+13:6 $0</li>
+13:28 ul>
+15:6 $0</li>
+15:12 ul>
+
+=== 16 pattern/async/loops-that-assign-each-value.svelte	tag-close.txt
+0:8 $0</script>
+
+=== 28 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	tag-close.txt
+0:8 $0</script>
+37:3 $0</p>
+
+=== 29 pattern/async/render-tag-that-awaits-its-snippet.svelte	tag-close.txt
+0:8 $0</script>
+4:5 $0</div>
+
+=== 55 pattern/async/slots-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+8:7 $0</Child>
+9:39 $0</p>
+9:56 Child>
+
+=== 42 pattern/async/snippets-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+12:4 $0</b>
+23:5 $0</div>
+
+=== 33 pattern/async/statements-of-a-waiting-script.svelte	tag-close.txt
+0:15 $0</script>
+4:8 $0</script>
+
+=== 34 pattern/async/stores-that-wait.svelte	tag-close.txt
+0:8 $0</script>
+11:22 $0</button>
+
+=== 57 pattern/async/text-and-markup.svelte	tag-close.txt
+0:8 $0</script>
+11:4 $0</h1>
+15:5 $0</div>
+16:5 $0</div>
+
+=== 74 pattern/async/title-reads-a-waiting-name.svelte	tag-close.txt
+0:8 $0</script>
+11:13 $0</svelte:head>
+12:8 $0</title>
+12:17 svelte:head>
+
+=== 178 pattern/async/values-of-form-elements.svelte	tag-close.txt
+0:8 $0</script>
+18:30 $0</select>
+19:31 $0</option>
+19:48 select>
+20:9 $0</option>
+20:26 select>
+21:9 $0</option>
+21:18 select>
+23:33 $0</select>
+25:23 $0</option>
+25:31 select>
+
+=== 69 pattern/async/values-of-one-element.svelte	tag-close.txt
+0:8 $0</script>
+16:1 $0</div>
+19:69 $0</p>
+20:62 $0</p>
+21:58 $0</p>
+
+=== 34 pattern/async/waterfall-comments.svelte	tag-close.txt
+0:8 $0</script>
+17:25 $0</button>
+
 === 16 pattern/bind-dashed-name.svelte	tag-close.txt
 0:8 $0</script>
 

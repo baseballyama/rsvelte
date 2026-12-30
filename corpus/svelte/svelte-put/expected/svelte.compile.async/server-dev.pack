@@ -1,0 +1,753 @@
+# rsvelte pack 1
+=== 2462 packages/qr/src/img/QR.svelte	js
+import 'svelte/internal/flags/async';
+
+QR[$.FILENAME] = 'packages/qr/src/img/QR.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { createQrPngDataUrl, createQrSvgDataUrl } from '../qr/index.js';
+import { toDataURL } from './index.js';
+
+function QR($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {import('./QR.svelte').QRProps} */
+			let {
+				data,
+				margin,
+				shape,
+				logo,
+				logoRatio,
+				moduleFill,
+				anchorInnerFill,
+				anchorOuterFill,
+				backgroundFill,
+				version,
+				typeNumber,
+				correction,
+				errorCorrectionLevel,
+				onqrinit,
+				onqrlogofetch,
+				img,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			let config = $.derived(() => ({
+				data,
+				anchorInnerFill,
+				anchorOuterFill,
+				logoRatio,
+				margin,
+				moduleFill,
+				shape,
+				version,
+				correction,
+				typeNumber,
+				errorCorrectionLevel
+			}));
+
+			let srcSvgPlaceholder = $.derived(() => createQrSvgDataUrl(config()));
+
+			let base64pngPromise = $.derived(async () => {
+				/** @type {string | undefined}*/
+				let logoData = undefined;
+
+				if (logo?.startsWith('http')) {
+					logoData = await toDataURL(logo);
+					onqrlogofetch?.(logo);
+				}
+
+				return await createQrPngDataUrl({
+					...config(),
+					backgroundFill,
+					width: parseInt(rest.width),
+					height: parseInt(rest.height),
+					logo: logoData
+				});
+			});
+
+			/** @type {HTMLImageElement | undefined}*/
+			let element = undefined;
+
+			$.await(
+				$$renderer,
+				base64pngPromise(),
+				() => {
+					$$renderer.push(`<img${$.attributes({ src: srcSvgPlaceholder(), ...rest })} onload="this.__e=event" onerror="this.__e=event"/>`);
+					$.push_element($$renderer, 'img', 67, 1);
+					$.pop_element();
+				},
+				(base64) => {
+					if (img) {
+						$$renderer.push('<!--[0-->');
+						$.validate_snippet(img)($$renderer, { src: base64 });
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push(`<!--[-1--><img${$.attributes({ src: base64, ...rest })} onload="this.__e=event" onerror="this.__e=event"/>`);
+						$.push_element($$renderer, 'img', 72, 2);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		QR
+	);
+}
+
+QR.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default QR;
+=== 351 packages/qr/src/img/QR.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 66,
+			"column": 0,
+			"character": 1199
+		},
+		"end": {
+			"line": 74,
+			"column": 8,
+			"character": 1404
+		}
+	}
+]
+
+=== 2164 sites/docs/src/packages/async-stack/_page/examples/await.svelte	js
+import 'svelte/internal/flags/async';
+
+Await[$.FILENAME] = 'sites/docs/src/packages/async-stack/_page/examples/await.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { notiStack } from './comprehensive/notification-stack';
+
+function Await($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// :::focus
+			// :::highlight
+			let promise = null;
+
+			// :::
+			// :::
+			async function pushNoti() {
+				// :::focus
+				// :::highlight
+				const pushed = notiStack.push('info', {
+					// :::
+					// :::
+					timeout: 0,
+					props: { content: 'persistent' }
+				});
+
+				// :::focus
+				// :::highlight
+				promise = pushed.resolution;
+
+				await promise;
+
+				// :::
+				// :::
+				setTimeout(() => promise = null, 2000);
+			}
+
+			function popNoti() {
+				// :::focus
+				// :::highlight
+				notiStack.pop();
+
+				// :::
+				// :::
+			}
+
+			$$renderer.push(`<button${$.attr('disabled', !!promise, true)}${$.attr_class('c-btn', void 0, { 'bg-gray-500': !!promise })}>`);
+			$.push_element($$renderer, 'button', 37, 0);
+			$$renderer.push(`Push a persistent notification</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (promise) {
+				$$renderer.push(`<!--[0--><p class="mt-2 text-blue-500">`);
+				$.push_element($$renderer, 'p', 41, 1);
+
+				$.await(
+					$$renderer,
+					promise,
+					() => {
+						$$renderer.push(`Notification is pushed and waiting for resolution. Either click the x button on the
+			notification, or <button class="c-link">`);
+
+						$.push_element($$renderer, 'button', 46, 20);
+						$$renderer.push(`click here</button>`);
+						$.pop_element();
+						$$renderer.push(` to pop the notification.`);
+					},
+					() => {
+						$$renderer.push(`Resolved (resetting in 2 seconds)`);
+					}
+				);
+
+				$$renderer.push(`<!--]--></p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Await
+	);
+}
+
+Await.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Await;
+=== 1040 sites/docs/src/packages/async-stack/_page/examples/await.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 37,
+			"column": 62,
+			"character": 672
+		},
+		"end": {
+			"line": 37,
+			"column": 91,
+			"character": 701
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 44,
+			"column": 2,
+			"character": 837
+		},
+		"end": {
+			"line": 49,
+			"column": 10,
+			"character": 1104
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`promise` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 120
+		},
+		"end": {
+			"line": 6,
+			"column": 37,
+			"character": 152
+		}
+	}
+]
+
+=== 1995 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	js
+import 'svelte/internal/flags/async';
+
+Usage[$.FILENAME] = 'sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { notiStack } from '../comprehensive/notification-stack';
+import InteractiveNotification from './InteractiveNotification.svelte';
+
+function Usage($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			// :::highlight
+			// :::
+			let state = 'idle';
+
+			async function pushNoti() {
+				const pushed = notiStack.push('custom', {
+					timeout: 0,
+					// :::highlight
+					component: InteractiveNotification,
+
+					// :::
+					props: { message: 'You are invited to join the Svelte community!' }
+				});
+
+				state = 'pending';
+
+				// :::highlight
+				const agreed = await pushed.resolution;
+
+				// :::
+				state = agreed ? 'accepted' : 'denied';
+			}
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 28, 0);
+
+			if (state === 'idle') {
+				$$renderer.push(`<!--[0-->Waiting for notification to be pushed`);
+			} else if (state === 'pending') {
+				$$renderer.push(`<!--[1-->Waiting for user action to resolve notification`);
+			} else {
+				$$renderer.push(`<!--[-1-->Invitation was <span${$.attr_class('px-2', void 0, {
+					'hl-error': state == 'denied',
+					'hl-success': state === 'accepted'
+				})}>`);
+
+				$.push_element($$renderer, 'span', 34, 17);
+				$$renderer.push(`${$.escape(state)}</span>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></p>`);
+			$.pop_element();
+			$$renderer.push(` <button class="c-btn"${$.attr('disabled', state === 'pending', true)}>`);
+			$.push_element($$renderer, 'button', 43, 0);
+			$$renderer.push(`Trigger Interactive Notification</button>`);
+			$.pop_element();
+		},
+		Usage
+	);
+}
+
+Usage.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Usage;
+=== 343 sites/docs/src/packages/async-stack/_page/examples/interactive/usage.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 36,
+			"column": 3,
+			"character": 794
+		},
+		"end": {
+			"line": 36,
+			"column": 37,
+			"character": 828
+		}
+	}
+]
+
+=== 1592 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	js
+import 'svelte/internal/flags/async';
+
+Usage[$.FILENAME] = 'sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { modalStack } from './modal-stack';
+
+function Usage($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let confirmed = undefined;
+
+			async function confirm() {
+				const pushed = modalStack.push('confirm');
+
+				({ confirmed } = await pushed.resolution ?? {});
+			}
+
+			$$renderer.push(`<div class="not-prose flex items-center gap-2">`);
+			$.push_element($$renderer, 'div', 11, 0);
+			$$renderer.push(`<button class="c-btn">`);
+			$.push_element($$renderer, 'button', 12, 1);
+			$$renderer.push(`Trigger Modal</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (confirmed === true) {
+				$$renderer.push(`<!--[0--><p class="text-sm font-bold text-green-500">`);
+				$.push_element($$renderer, 'p', 14, 2);
+				$$renderer.push(`We have an accord.</p>`);
+				$.pop_element();
+			} else if (confirmed === false) {
+				$$renderer.push(`<!--[1--><p class="text-sm font-bold text-red-500">`);
+				$.push_element($$renderer, 'p', 16, 2);
+				$$renderer.push(`We don't have an accord.</p>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		Usage
+	);
+}
+
+Usage.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Usage;
+=== 352 sites/docs/src/packages/async-stack/_page/examples/modal/usage.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`confirmed` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 70
+		},
+		"end": {
+			"line": 4,
+			"column": 35,
+			"character": 100
+		}
+	}
+]
+
+=== 231 sites/docs/src/packages/async-stack/docs.md.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 120,
+		"column": 92,
+		"character": 4837
+	},
+	"end": {
+		"line": 120,
+		"column": 92,
+		"character": 4837
+	}
+}
+
+=== 325 sites/docs/src/packages/noti/docs.md.svelte	error.json
+{
+	"code": "script_duplicate",
+	"message": "A component can have a single top-level `<script>` element and/or a single top-level `<script module>` element\nhttps://svelte.dev/e/script_duplicate",
+	"start": {
+		"line": 85,
+		"column": 0,
+		"character": 2498
+	},
+	"end": {
+		"line": 85,
+		"column": 0,
+		"character": 2498
+	}
+}
+
+=== 1358 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	js
+import 'svelte/internal/flags/async';
+
+Img_headless[$.FILENAME] = 'sites/docs/src/packages/qr/_page/examples/img-headless.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { createQrPngDataUrl } from '@svelte-put/qr';
+import { onMount } from 'svelte';
+
+function Img_headless($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const config = {
+				data: 'https://svelte.dev',
+				width: 500,
+				height: 500,
+				backgroundFill: '#fff'
+			};
+
+			let src = '';
+
+			onMount(async () => {
+				src = await createQrPngDataUrl(config);
+			});
+
+			$$renderer.push(`<div class="flex flex-col items-center gap-2">`);
+			$.push_element($$renderer, 'div', 18, 0);
+			$$renderer.push(`<img${$.attr('src', src)} width="180" height="180" alt="a qr code"/>`);
+			$.push_element($$renderer, 'img', 19, 1);
+			$.pop_element();
+			$$renderer.push(` <a class="c-btn"${$.attr('href', src)} download="qr.png">`);
+			$.push_element($$renderer, 'a', 20, 1);
+			$$renderer.push(`Download QR as PNG</a>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Img_headless
+	);
+}
+
+Img_headless.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Img_headless;
+=== 348 sites/docs/src/packages/qr/_page/examples/img-headless.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`src` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 256
+		},
+		"end": {
+			"line": 12,
+			"column": 8,
+			"character": 259
+		}
+	}
+]
+
+=== 6162 sites/docs/src/routes/(site)/search/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'sites/docs/src/routes/(site)/search/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { page } from '$app/stores';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+			let { data } = $$props;
+			let pagefind = null;
+			let sanitize = null;
+			let query = data.query;
+
+			let promise = $.derived(() => {
+				if (!pagefind || !data.query) return new Promise(() => {});
+
+				return pagefind.debouncedSearch(data.query, undefined, 500);
+			});
+
+			onMount(async () => {
+				pagefind = await import('@pagefind');
+				sanitize = (await import('sanitize-html')).default;
+				pagefind.init();
+			});
+
+			function submit(e) {
+				e.preventDefault();
+
+				const url = new URL($.store_get($$store_subs ??= {}, '$page', page).url);
+
+				url.searchParams.set('q', query);
+				goto(url, { replaceState: true });
+			}
+
+			function transformLink(url) {
+				return url.replace('.html', '');
+			}
+
+			$$renderer.push(`<div class="not-prose contents">`);
+			$.push_element($$renderer, 'div', 35, 0);
+			$$renderer.push(`<h1 class="text-4xl">`);
+			$.push_element($$renderer, 'h1', 36, 1);
+			$$renderer.push(`Search</h1>`);
+			$.pop_element();
+			$$renderer.push(` <form class="mt-8" method="GET">`);
+			$.push_element($$renderer, 'form', 37, 1);
+			$$renderer.push(`<div class="flex gap-2">`);
+			$.push_element($$renderer, 'div', 38, 2);
+			$$renderer.push(`<label class="c-text-input flex-1">`);
+			$.push_element($$renderer, 'label', 39, 3);
+			$$renderer.push(`<i class="i i-[magnifying-glass] h-6 w-6 shrink-0">`);
+			$.push_element($$renderer, 'i', 40, 4);
+			$$renderer.push(`</i>`);
+			$.pop_element();
+			$$renderer.push(` <input type="text" name="q" id="q"${$.attr('value', query)} placeholder="search something..."/>`);
+			$.push_element($$renderer, 'input', 41, 4);
+			$.pop_element();
+			$$renderer.push(`</label>`);
+			$.pop_element();
+			$$renderer.push(` <button class="c-btn c-btn--outlined" type="submit">`);
+			$.push_element($$renderer, 'button', 43, 3);
+			$$renderer.push(`Search</button>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <label class="text-fg-200 mt-1 block text-sm" for="q">`);
+			$.push_element($$renderer, 'label', 45, 2);
+			$$renderer.push(`Type and press enter or hit "search" button</label>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			$.await($$renderer, promise(), () => {}, (searched) => {
+				if (searched) {
+					$$renderer.push(`<!--[0--><ul class="divide-outline divide-y">`);
+					$.push_element($$renderer, 'ul', 51, 3);
+					$$renderer.push(`<!--[-->`);
+
+					const each_array = $.ensure_array_like(searched.results);
+
+					for (let $$index_1 = 0, $$length = each_array.length; $$index_1 < $$length; $$index_1++) {
+						let { data } = each_array[$$index_1];
+
+						$$renderer.push(`<li>`);
+						$.push_element($$renderer, 'li', 53, 5);
+
+						$.await(
+							$$renderer,
+							data(),
+							() => {
+								$$renderer.push(`<div class="c-loader mx-auto">`);
+								$.push_element($$renderer, 'div', 55, 7);
+								$$renderer.push(`</div>`);
+								$.pop_element();
+							},
+							({ meta, url, sub_results }) => {
+								$$renderer.push(`<article class="space-y-4 py-4">`);
+								$.push_element($$renderer, 'article', 57, 7);
+								$$renderer.push(`<p class="font-fingerpaint text-lg">`);
+								$.push_element($$renderer, 'p', 58, 8);
+								$$renderer.push(`<a class="c-link"${$.attr('href', transformLink(url))}>`);
+								$.push_element($$renderer, 'a', 59, 9);
+								$$renderer.push(`${$.escape(meta.title)}</a>`);
+								$.pop_element();
+								$$renderer.push(`</p>`);
+								$.pop_element();
+								$$renderer.push(` `);
+
+								if (sub_results?.length) {
+									$$renderer.push(`<!--[0--><ul class="space-y-2 px-4">`);
+									$.push_element($$renderer, 'ul', 62, 9);
+									$$renderer.push(`<!--[-->`);
+
+									const each_array_1 = $.ensure_array_like(sub_results.slice(0, 5));
+
+									for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
+										let { title, url, excerpt } = each_array_1[$$index];
+
+										$$renderer.push(`<li>`);
+										$.push_element($$renderer, 'li', 64, 11);
+										$$renderer.push(`<p>`);
+										$.push_element($$renderer, 'p', 65, 12);
+										$$renderer.push(`<a class="c-link"${$.attr('href', transformLink(url))}>`);
+										$.push_element($$renderer, 'a', 65, 24);
+										$$renderer.push(`${$.escape(title)}</a>`);
+										$.pop_element();
+										$$renderer.push(`</p>`);
+										$.pop_element();
+										$$renderer.push(` `);
+
+										if (sanitize) {
+											$$renderer.push(`<!--[0--><p>`);
+											$.push_element($$renderer, 'p', 68, 13);
+											$$renderer.push(`...${$.html(sanitize(excerpt))}...</p>`);
+											$.pop_element();
+										} else {
+											$$renderer.push(`<!--[-1--><p>`);
+											$.push_element($$renderer, 'p', 70, 13);
+											$$renderer.push(`...${$.escape(excerpt)}...</p>`);
+											$.pop_element();
+										}
+
+										$$renderer.push(`<!--]--></li>`);
+										$.pop_element();
+									}
+
+									$$renderer.push(`<!--]--></ul>`);
+									$.pop_element();
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]--></article>`);
+								$.pop_element();
+							}
+						);
+
+						$$renderer.push(`<!--]--></li>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]--></ul>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			});
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1066 sites/docs/src/routes/(site)/search/+page.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 11,
+			"column": 20,
+			"character": 315
+		},
+		"end": {
+			"line": 11,
+			"column": 24,
+			"character": 319
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 49,
+			"column": 1,
+			"character": 1504
+		},
+		"end": {
+			"line": 82,
+			"column": 9,
+			"character": 2536
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 54,
+			"column": 6,
+			"character": 1658
+		},
+		"end": {
+			"line": 77,
+			"column": 14,
+			"character": 2486
+		}
+	}
+]
+

@@ -294,6 +294,7 @@ pub enum Part {
     },
 }
 
+mod branches;
 mod each_assertion;
 mod element_end;
 mod tag_attribute;
@@ -501,27 +502,6 @@ impl Component {
     #[must_use]
     pub fn children(&self, r: Range) -> &[TemplateNodeIdentifier] {
         r.get(&self.children)
-    }
-
-    /// `{#if a}…{:else if b}…{:else}…{/if}` as the `If` nodes `[a, b]`: an `{:else if}` is an `If`
-    /// that is the only child of the previous one's `alternate`.
-    #[must_use]
-    pub fn if_branches(&self, identifier: TemplateNodeIdentifier) -> Vec<TemplateNodeIdentifier> {
-        let mut branches = vec![identifier];
-        let mut last = identifier;
-        while let TemplateNode::If {
-            alternate: Some(a), ..
-        } = self.node(last)
-        {
-            match self.children(*a) {
-                [only] if matches!(self.node(*only), TemplateNode::If { elseif: true, .. }) => {
-                    branches.push(*only);
-                    last = *only;
-                }
-                _ => break,
-            }
-        }
-        branches
     }
 
     #[must_use]

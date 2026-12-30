@@ -1,0 +1,3087 @@
+# rsvelte pack 1
+=== 590 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let anyType;
+
+		async function load() {
+			anyType = await (await fetch('')).json();
+		}
+
+		load();
+		$$renderer.push(`<!--[-->`);
+
+		const each_array = $.ensure_array_like(anyType);
+
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let anyEntry = each_array[$$index];
+
+			$$renderer.push(`<!---->${$.escape(anyEntry.asd())}`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+	});
+}
+=== 349 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/checkjs-nostrict/each-anytype/input.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`anyType` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 2,
+			"column": 6,
+			"character": 15
+		},
+		"end": {
+			"line": 2,
+			"column": 13,
+			"character": 22
+		}
+	}
+]
+
+=== 1282 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	const promise = Promise.resolve({ foo: true });
+	const shadowed = true;
+
+	shadowed;
+
+	$.await($$renderer, promise, () => {}, (result) => {
+		const bar = result;
+		const str = "hello";
+		const shadowed = "shadowed";
+
+		$$renderer.push(`${$.escape(bar === result)}
+    true
+    true`);
+	});
+
+	$$renderer.push(`<!--]--> <!--[-->`);
+
+	const each_array = $.ensure_array_like([1, 2]);
+
+	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+		let item = each_array[$$index];
+		const x = item * 2;
+		const shadowed = item * 3;
+
+		$$renderer.push(`<!---->${$.escape(x === shadowed)}`);
+	}
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, promise, () => {}, (result) => {
+		const unused = doesntExist;
+		const str = "hello";
+
+		$$renderer.push(`false`);
+	});
+
+	$$renderer.push(`<!--]--> <!--[-->`);
+
+	const each_array_1 = $.ensure_array_like([1, 2]);
+
+	for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+		let item = each_array_1[$$index_1];
+		const unused = doesntExist;
+		const x = item * 2;
+
+		$$renderer.push(`<!---->${$.escape(x === "asd")}`);
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 5567 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/const-tag/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 136
+		},
+		"end": {
+			"line": 20,
+			"column": 8,
+			"character": 425
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 4,
+			"character": 169
+		},
+		"end": {
+			"line": 9,
+			"column": 25,
+			"character": 190
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 10,
+			"column": 4,
+			"character": 195
+		},
+		"end": {
+			"line": 10,
+			"column": 26,
+			"character": 217
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 11,
+			"column": 4,
+			"character": 222
+		},
+		"end": {
+			"line": 11,
+			"column": 34,
+			"character": 252
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 16,
+			"column": 4,
+			"character": 341
+		},
+		"end": {
+			"line": 16,
+			"column": 20,
+			"character": 357
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 17,
+			"column": 4,
+			"character": 362
+		},
+		"end": {
+			"line": 17,
+			"column": 26,
+			"character": 384
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 4,
+			"character": 454
+		},
+		"end": {
+			"line": 23,
+			"column": 25,
+			"character": 475
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 4,
+			"character": 480
+		},
+		"end": {
+			"line": 24,
+			"column": 32,
+			"character": 508
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 29,
+			"column": 0,
+			"character": 556
+		},
+		"end": {
+			"line": 37,
+			"column": 8,
+			"character": 764
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 30,
+			"column": 4,
+			"character": 589
+		},
+		"end": {
+			"line": 30,
+			"column": 33,
+			"character": 618
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 31,
+			"column": 4,
+			"character": 623
+		},
+		"end": {
+			"line": 31,
+			"column": 26,
+			"character": 645
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 34,
+			"column": 4,
+			"character": 680
+		},
+		"end": {
+			"line": 34,
+			"column": 33,
+			"character": 709
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 4,
+			"character": 714
+		},
+		"end": {
+			"line": 35,
+			"column": 26,
+			"character": 736
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 40,
+			"column": 4,
+			"character": 793
+		},
+		"end": {
+			"line": 40,
+			"column": 33,
+			"character": 822
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 41,
+			"column": 4,
+			"character": 827
+		},
+		"end": {
+			"line": 41,
+			"column": 25,
+			"character": 848
+		}
+	}
+]
+
+=== 2423 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import Comp from './diagnostics-if-control-flow-imported.svelte';
+import { writable } from 'svelte/store';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let a = true;
+		let b = undefined;
+		let assignA = '';
+
+		assignA;
+
+		const aPromise = Promise.resolve(true);
+		const store = writable(true);
+
+		if (typeof a === 'string') {
+			$$renderer.push(`<!--[0-->true
+    ${$.escape(assignA = a)} <!--[-->`);
+
+			const each_array = $.ensure_array_like([true]);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let a = each_array[$$index];
+
+				$$renderer.push(`<!---->${$.escape(a === true)}
+        ${$.escape(assignA = a)}`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (b) {
+				$$renderer.push('<!--[0-->');
+
+				$.await(
+					$$renderer,
+					aPromise,
+					() => {
+						$$renderer.push(`${$.escape(b.a)}`);
+					},
+					(b) => {
+						$$renderer.push(`${$.escape(b.a)}`);
+					}
+				);
+
+				$$renderer.push(`<!--]--> ${$.escape(b.a)}`);
+			} else {
+				$$renderer.push(`<!--[-1-->false `);
+
+				Comp($$renderer, {
+					children: $.invalid_default_snippet,
+					$$slots: {
+						default: ($$renderer, { b }) => {
+							$$renderer.push(`<!---->${$.escape(b.a)} `);
+
+							if (typeof b === 'boolean') {
+								$$renderer.push(`<!--[0-->${$.escape(a === b)}`);
+							} else {
+								$$renderer.push(`<!--[-1-->${$.escape(a === b)}`);
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+					}
+				});
+
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+
+			if (typeof $.store_get($$store_subs ??= {}, '$store', store) === 'string') {
+				$$renderer.push(`<!--[0--><!--[-->`);
+
+				const each_array_1 = $.ensure_array_like([]);
+
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+					let a = each_array_1[$$index_1];
+
+					$$renderer.push(`<!---->${$.escape($.store_get($$store_subs ??= {}, '$store', store) === a)}`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push(`<!--[-1-->${$.escape($.store_get($$store_subs ??= {}, '$store', store) === a)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 1008 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow-shadowed-variables/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 21,
+			"column": 8,
+			"character": 575
+		},
+		"end": {
+			"line": 25,
+			"column": 16,
+			"character": 663
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 29,
+			"column": 14,
+			"character": 725
+		},
+		"end": {
+			"line": 29,
+			"column": 19,
+			"character": 730
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`assignA` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 8,
+			"character": 253
+		},
+		"end": {
+			"line": 7,
+			"column": 23,
+			"character": 268
+		}
+	}
+]
+
+=== 3117 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import Comp from './diagnostics-if-control-flow-imported.svelte';
+import { writable } from 'svelte/store';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let a = true;
+		let b = undefined;
+		let assignA = '';
+
+		assignA;
+
+		const aPromise = Promise.resolve(true);
+		const aNestedPromise = null;
+		const store = writable(true);
+
+		if (typeof a === 'string') {
+			$$renderer.push(`<!--[0-->true
+    ${$.escape(assignA = a)} `);
+
+			const each_array = $.ensure_array_like([]);
+
+			if (each_array.length !== 0) {
+				$$renderer.push('<!--[-->');
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let foo = each_array[$$index];
+
+					$$renderer.push(`<!---->true
+        ${$.escape(assignA = a)}
+        ${$.escape(foo)}`);
+				}
+			} else {
+				$$renderer.push(`<!--[!--><!---->true
+        ${$.escape(assignA = a)}`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (b) {
+				$$renderer.push('<!--[0-->');
+
+				$.await(
+					$$renderer,
+					aPromise,
+					() => {
+						$$renderer.push(`${$.escape(b.a)}`);
+					},
+					(x) => {
+						$$renderer.push(`${$.escape(b.a === x)}`);
+					}
+				);
+
+				$$renderer.push(`<!--]--> ${$.escape(b.a)}`);
+			} else {
+				$$renderer.push(`<!--[-1-->false `);
+
+				Comp($$renderer, {
+					children: $.invalid_default_snippet,
+					$$slots: {
+						default: ($$renderer, { foo }) => {
+							$$renderer.push(`<!---->${$.escape(b.a === foo)} `);
+
+							if (typeof foo === 'boolean') {
+								$$renderer.push(`<!--[0-->${$.escape(foo === a)}`);
+							} else {
+								$$renderer.push(`<!--[-1-->${$.escape(foo === a)}`);
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+					}
+				});
+
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+
+			if (typeof $.store_get($$store_subs ??= {}, '$store', store) === 'string') {
+				$$renderer.push(`<!--[0--><!--[-->`);
+
+				const each_array_1 = $.ensure_array_like([]);
+
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+					let foo = each_array_1[$$index_1];
+
+					$$renderer.push(`<!---->${$.escape($.store_get($$store_subs ??= {}, '$store', store) === a)}
+            ${$.escape(foo)}`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push(`<!--[-1-->${$.escape($.store_get($$store_subs ??= {}, '$store', store) === a)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]--> true
+${$.escape(assignA = a)} `);
+
+		$.await($$renderer, aNestedPromise.p, () => {}, (x) => {
+			$$renderer.push(`${$.escape(x)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		if (aNestedPromise) {
+			$$renderer.push('<!--[0-->');
+
+			$.await($$renderer, aNestedPromise.p, () => {}, (x) => {
+				$$renderer.push(`${$.escape(x)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 1705 packages/language-server/test/plugins/typescript/features/diagnostics/fixtures/if-control-flow/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 26,
+			"column": 8,
+			"character": 712
+		},
+		"end": {
+			"line": 30,
+			"column": 16,
+			"character": 806
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 34,
+			"column": 14,
+			"character": 868
+		},
+		"end": {
+			"line": 34,
+			"column": 21,
+			"character": 875
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 57,
+			"column": 0,
+			"character": 1278
+		},
+		"end": {
+			"line": 59,
+			"column": 8,
+			"character": 1327
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 61,
+			"column": 4,
+			"character": 1353
+		},
+		"end": {
+			"line": 63,
+			"column": 12,
+			"character": 1410
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`assignA` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 7,
+			"column": 8,
+			"character": 253
+		},
+		"end": {
+			"line": 7,
+			"column": 23,
+			"character": 268
+		}
+	}
+]
+
+=== 300 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, () => {});
+	$$renderer.push(`<!--]--> `);
+	$.await($$renderer, somePromise, () => {}, () => {});
+	$$renderer.push(`<!--]-->`);
+}
+=== 687 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 70
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 72
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 144
+		}
+	}
+]
+
+=== 427 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 690 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-peding-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 110
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 7,
+			"column": 0,
+			"character": 112
+		},
+		"end": {
+			"line": 12,
+			"column": 8,
+			"character": 227
+		}
+	}
+]
+
+=== 269 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Loading</h1>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-only/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 50
+		}
+	}
+]
+
+=== 579 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		(value) => {
+			$$renderer.push(`<h1>Promise Resolved ${$.escape(value)}</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		(value) => {
+			$$renderer.push(`<h1>Promise Resolved ${$.escape(value)}</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 690 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 162
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 164
+		},
+		"end": {
+			"line": 17,
+			"column": 8,
+			"character": 336
+		}
+	}
+]
+
+=== 277 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 345 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-pending-then/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 110
+		}
+	}
+]
+
+=== 269 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, Promise.resolve(), () => {}, (value) => {
+		$$renderer.push(`${$.escape(value)}`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch-shorthand/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 77
+		}
+	}
+]
+
+=== 269 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, Promise.resolve(), () => {}, (value) => {
+		$$renderer.push(`${$.escape(value)}`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 85
+		}
+	}
+]
+
+=== 411 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, (value) => {
+		$$renderer.push(`<h1>Promise Pending</h1>`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, somePromise, () => {}, (value) => {
+		$$renderer.push(`<h1>Promise Pending</h1>`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 687 packages/language-server/test/plugins/typescript/features/folding-range/fixtures/await-then/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 69
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 71
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 150
+		}
+	}
+]
+
+=== 257 packages/language-server/test/plugins/typescript/testfiles/code-actions/fix-add-async.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Cannot use keyword 'await' outside an async function\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 7,
+		"column": 8,
+		"character": 84
+	},
+	"end": {
+		"line": 7,
+		"column": 8,
+		"character": 84
+	}
+}
+
+=== 221 packages/language-server/test/plugins/typescript/testfiles/completions/editingCompletion.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 5,
+		"column": 3,
+		"character": 45
+	},
+	"end": {
+		"line": 5,
+		"column": 3,
+		"character": 45
+	}
+}
+
+=== 842 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import Component1 from "./find-component-references-child.svelte";
+
+export default function Find_component_references_parent($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		test();
+
+		const theModule2 = import("./find-component-references-child.svelte");
+
+		import("./find-component-references-child.svelte").then((module) => {
+			new module.default({ target: document.body });
+		});
+
+		async function test() {
+			const theModule = await import("./find-component-references-child.svelte");
+		}
+
+		Component1($$renderer, {});
+		$$renderer.push(`<!----> `);
+
+		Component1($$renderer, {
+			children: ($$renderer) => {
+				$$renderer.push(`<p>test</p> <p>test</p>`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!---->`);
+	});
+}
+=== 393 packages/language-server/test/plugins/typescript/testfiles/find-component-references-parent.svelte	warnings.json
+[
+	{
+		"code": "script_unknown_attribute",
+		"message": "Unrecognised attribute — should be one of `generics`, `lang` or `module`. If this exists for a preprocessor, ensure that the preprocessor removes it\nhttps://svelte.dev/e/script_unknown_attribute",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 14,
+			"character": 14
+		}
+	}
+]
+
+=== 611 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Find_references_ignore_generated($$renderer) {
+	let a = null;
+	let promise = Promise.resolve(true);
+
+	if (a) {
+		$$renderer.push('<!--[0-->');
+
+		$.await(
+			$$renderer,
+			promise,
+			() => {
+				if (typeof a === 'string') {
+					$$renderer.push(`<!--[0-->${$.escape(promise)}`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			},
+			() => {}
+		);
+
+		$$renderer.push(`<!--]-->`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 349 packages/language-server/test/plugins/typescript/testfiles/find-references-ignore-generated.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 126
+		},
+		"end": {
+			"line": 11,
+			"column": 12,
+			"character": 227
+		}
+	}
+]
+
+=== 584 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, Promise.resolve(''), () => {}, (v) => {
+		$$renderer.push(`${$.escape(v)}`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, Promise.resolve(''), () => {}, () => {
+		$$renderer.push(`${$.escape(v)}`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+	$.await($$renderer, Promise.reject(''), () => {}, () => {});
+	$$renderer.push(`<!--]--> `);
+	$.await($$renderer, Promise.reject(''), () => {}, () => {});
+	$$renderer.push(`<!--]-->`);
+}
+=== 1836 packages/svelte-vscode/test/grammar/samples/await-block/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 52
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 54
+		},
+		"end": {
+			"line": 8,
+			"column": 8,
+			"character": 107
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 5,
+			"column": 28,
+			"character": 82
+		},
+		"end": {
+			"line": 6,
+			"column": 0,
+			"character": 83
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 10,
+			"column": 0,
+			"character": 109
+		},
+		"end": {
+			"line": 13,
+			"column": 8,
+			"character": 168
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 10,
+			"column": 27,
+			"character": 136
+		},
+		"end": {
+			"line": 11,
+			"column": 0,
+			"character": 137
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 15,
+			"column": 0,
+			"character": 170
+		},
+		"end": {
+			"line": 15,
+			"column": 49,
+			"character": 219
+		}
+	}
+]
+
+=== 270 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, (value) => {
+		$$renderer.push(`<h1>Promise Resolved</h1>`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 345 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 112
+		}
+	}
+]
+
+=== 467 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, (value) => {
+		$$renderer.push(`<h1>Promise Resolved</h1>`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Loading...</h1>`);
+		},
+		() => {
+			$$renderer.push(`<h1>Promise Resolved</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 687 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-basic/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 70
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 72
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 163
+		}
+	}
+]
+
+=== 296 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		thePromise,
+		() => {
+			$$renderer.push(`loading`);
+		},
+		([a, b]) => {
+			$$renderer.push(`then`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-array/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 97
+		}
+	}
+]
+
+=== 627 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, object, () => {}, ({ a = 3, b = 4, c }) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, array, () => {}, ([a, b, c = 3]) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, objectReject, () => {}, (value) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, arrayReject, () => {}, (value) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 1378 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-default/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 58
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 60
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 111
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 113
+		},
+		"end": {
+			"line": 13,
+			"column": 8,
+			"character": 202
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 15,
+			"column": 0,
+			"character": 204
+		},
+		"end": {
+			"line": 19,
+			"column": 8,
+			"character": 286
+		}
+	}
+]
+
+=== 307 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		thePromise,
+		() => {
+			$$renderer.push(`loading`);
+		},
+		({ result, error }) => {
+			$$renderer.push(`then`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 345 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-object/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 123
+		}
+	}
+]
+
+=== 624 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, object, () => {}, ({ a, ...rest }) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, array, () => {}, ([a, b, ...rest]) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, objectReject, () => {}, (value) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, arrayReject, () => {}, (value) => {
+		$$renderer.push(`then`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 1378 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-destruct-rest/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 53
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 55
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 108
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 110
+		},
+		"end": {
+			"line": 13,
+			"column": 8,
+			"character": 194
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 15,
+			"column": 0,
+			"character": 196
+		},
+		"end": {
+			"line": 19,
+			"column": 8,
+			"character": 280
+		}
+	}
+]
+
+=== 415 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		aPromise,
+		() => {
+			$$renderer.push(`<div>Spinner...</div>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		aPromise,
+		() => {
+			$$renderer.push(`<div>Spinner...</div>`);
+		},
+		() => {}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 687 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-no-then/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 52
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 54
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 145
+		}
+	}
+]
+
+=== 467 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, (value) => {
+		$$renderer.push(`<h1>Promise Resolved</h1>`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Loading...</h1>`);
+		},
+		() => {
+			$$renderer.push(`<h1>Promise Resolved</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 687 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-parentheses/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 72
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 74
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 167
+		}
+	}
+]
+
+=== 353 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		(value) => {
+			$$renderer.push(`<h1>Promise Resolved ${$.escape(value)}</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 345 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 168
+		}
+	}
+]
+
+=== 353 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await(
+		$$renderer,
+		somePromise,
+		() => {
+			$$renderer.push(`<h1>Promise Pending</h1>`);
+		},
+		(value) => {
+			$$renderer.push(`<h1>Promise Resolved ${$.escape(value)}</h1>`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 345 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-pending/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 114
+		}
+	}
+]
+
+=== 214 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, () => {});
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch-no-var/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 45
+		}
+	}
+]
+
+=== 214 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, () => {});
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-catch/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 51
+		}
+	}
+]
+
+=== 265 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	$.await($$renderer, somePromise, () => {}, () => {
+		$$renderer.push(`<h1>Promise Resolved</h1>`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 344 packages/svelte2tsx/test/htmlx2jsx/samples/await-block-shorthand-then-no-var/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 64
+		}
+	}
+]
+
+=== 727 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	if (name == "world") {
+		$$renderer.push(`<!--[0-->!`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]--><!--[-->`);
+
+	const each_array = $.ensure_array_like(x);
+
+	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+		let y = each_array[$$index];
+
+		$$renderer.push(`<!---->!`);
+	}
+
+	$$renderer.push(`<!--]-->`);
+
+	$.await($$renderer, x, () => {}, (y) => {
+		$$renderer.push(`!`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+
+	if (bla) {
+		$$renderer.push(`<!--[0-->*`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 347 packages/svelte2tsx/test/htmlx2jsx/samples/blocks-without-whitespace-inbetween/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 49,
+			"character": 49
+		},
+		"end": {
+			"line": 1,
+			"column": 75,
+			"character": 75
+		}
+	}
+]
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-await/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	}
+}
+
+=== 223 packages/svelte2tsx/test/htmlx2jsx/samples/editing-parentheses/input.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	},
+	"end": {
+		"line": 1,
+		"column": 16,
+		"character": 16
+	}
+}
+
+=== 3463 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	if (hello) {
+		$$renderer.push('<!--[0-->');
+
+		$.await($$renderer, aPromise, () => {}, (hello) => {
+			$$renderer.push(`${$.escape(hello)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		$.await($$renderer, aPromise, () => {}, (foo) => {
+			const hello = foo;
+
+			$$renderer.push(`${$.escape(hello)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		$.await($$renderer, aPromise, () => {}, (hi) => {
+			$$renderer.push(`${$.escape(hello)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		$.await($$renderer, hello, () => {}, (hello) => {
+			$$renderer.push(`${$.escape(hello)} `);
+
+			if (hello) {
+				$$renderer.push('<!--[0-->');
+
+				$.await(
+					$$renderer,
+					aPromise,
+					() => {
+						$$renderer.push(`${$.escape(hello)}`);
+					},
+					() => {}
+				);
+
+				$$renderer.push(`<!--]--> `);
+
+				$.await(
+					$$renderer,
+					aPromise,
+					() => {
+						$$renderer.push(`${$.escape(hello)}`);
+					},
+					() => {}
+				);
+
+				$$renderer.push(`<!--]--> `);
+
+				$.await($$renderer, x, () => {}, (hello) => {
+					if (hello) {
+						$$renderer.push(`<!--[0-->${$.escape(hello)}`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				});
+
+				$$renderer.push(`<!--]--> `);
+
+				$.await($$renderer, x, () => {}, (foo) => {
+					const hello = foo;
+
+					if (hello) {
+						$$renderer.push(`<!--[0-->${$.escape(hello)}`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				});
+
+				$$renderer.push(`<!--]-->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		if (hi && bye) {
+			$$renderer.push('<!--[0-->');
+
+			$.await($$renderer, x, () => {}, (bye) => {
+				$$renderer.push(`${$.escape(bye)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		} else if (cool) {
+			$$renderer.push('<!--[1-->');
+
+			$.await(
+				$$renderer,
+				cool,
+				() => {
+					$$renderer.push(`loading`);
+				},
+				(cool) => {
+					if (cool) {
+						$$renderer.push(`<!--[0-->${$.escape(cool)}`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+			);
+
+			$$renderer.push(`<!--]--> `);
+
+			$.await(
+				$$renderer,
+				aPromise,
+				() => {
+					$$renderer.push(`loading`);
+				},
+				(cool) => {
+					$$renderer.push(`${$.escape(cool)}`);
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+
+			$.await($$renderer, x, () => {}, (hello) => {
+				if (hello) {
+					$$renderer.push(`<!--[0-->${$.escape(hello)}`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await(
+		$$renderer,
+		cool,
+		() => {
+			if (cool) {
+				$$renderer.push(`<!--[0-->${$.escape(cool)}`);
+			} else if (hello) {
+				$$renderer.push(`<!--[1-->${$.escape(hello)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		(cool) => {
+			if (cool) {
+				$$renderer.push(`<!--[0-->${$.escape(cool)}`);
+			} else if (hello) {
+				$$renderer.push(`<!--[1-->${$.escape(hello)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		}
+	);
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 5271 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block-shadowed/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 16
+		},
+		"end": {
+			"line": 6,
+			"column": 12,
+			"character": 102
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 107
+		},
+		"end": {
+			"line": 12,
+			"column": 12,
+			"character": 220
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 8,
+			"character": 142
+		},
+		"end": {
+			"line": 8,
+			"column": 28,
+			"character": 162
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 13,
+			"column": 4,
+			"character": 225
+		},
+		"end": {
+			"line": 17,
+			"column": 12,
+			"character": 314
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 18,
+			"column": 4,
+			"character": 319
+		},
+		"end": {
+			"line": 41,
+			"column": 12,
+			"character": 909
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 21,
+			"column": 12,
+			"character": 393
+		},
+		"end": {
+			"line": 23,
+			"column": 20,
+			"character": 455
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 24,
+			"column": 12,
+			"character": 468
+		},
+		"end": {
+			"line": 28,
+			"column": 20,
+			"character": 581
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 29,
+			"column": 12,
+			"character": 594
+		},
+		"end": {
+			"line": 33,
+			"column": 20,
+			"character": 714
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 34,
+			"column": 12,
+			"character": 727
+		},
+		"end": {
+			"line": 39,
+			"column": 20,
+			"character": 882
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 35,
+			"column": 16,
+			"character": 763
+		},
+		"end": {
+			"line": 35,
+			"column": 36,
+			"character": 783
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 43,
+			"column": 8,
+			"character": 938
+		},
+		"end": {
+			"line": 49,
+			"column": 16,
+			"character": 1081
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 51,
+			"column": 8,
+			"character": 1110
+		},
+		"end": {
+			"line": 59,
+			"column": 16,
+			"character": 1281
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1290
+		},
+		"end": {
+			"line": 64,
+			"column": 16,
+			"character": 1384
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 66,
+			"column": 8,
+			"character": 1405
+		},
+		"end": {
+			"line": 70,
+			"column": 16,
+			"character": 1509
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 74,
+			"column": 0,
+			"character": 1527
+		},
+		"end": {
+			"line": 92,
+			"column": 8,
+			"character": 1807
+		}
+	}
+]
+
+=== 1278 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer) {
+	if (hello) {
+		$$renderer.push('<!--[0-->');
+
+		$.await($$renderer, hello.foo, () => {}, (y) => {
+			$$renderer.push(`${$.escape(y)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		$.await($$renderer, x, () => {}, (y) => {
+			$$renderer.push(`${$.escape(y)}`);
+		});
+
+		$$renderer.push(`<!--]--> `);
+
+		$.await(
+			$$renderer,
+			aPromise,
+			() => {
+				$$renderer.push(`${$.escape(hello)}`);
+			},
+			() => {}
+		);
+
+		$$renderer.push(`<!--]--> `);
+
+		if (hi && bye) {
+			$$renderer.push('<!--[0-->');
+
+			$.await($$renderer, x, () => {}, (y) => {
+				$$renderer.push(`${$.escape(y)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		} else if (cool) {
+			$$renderer.push('<!--[1-->');
+
+			$.await(
+				$$renderer,
+				x,
+				() => {
+					$$renderer.push(`loading`);
+				},
+				(y) => {
+					$$renderer.push(`${$.escape(y)}`);
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+
+			$.await($$renderer, x, () => {}, (y) => {
+				$$renderer.push(`${$.escape(y)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 2077 packages/svelte2tsx/test/htmlx2jsx/samples/if-nested-await-block/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 16
+		},
+		"end": {
+			"line": 4,
+			"column": 12,
+			"character": 66
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 4,
+			"character": 71
+		},
+		"end": {
+			"line": 7,
+			"column": 12,
+			"character": 113
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 8,
+			"column": 4,
+			"character": 118
+		},
+		"end": {
+			"line": 10,
+			"column": 12,
+			"character": 162
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 12,
+			"column": 8,
+			"character": 191
+		},
+		"end": {
+			"line": 16,
+			"column": 16,
+			"character": 272
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 18,
+			"column": 8,
+			"character": 301
+		},
+		"end": {
+			"line": 24,
+			"column": 16,
+			"character": 413
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 26,
+			"column": 8,
+			"character": 434
+		},
+		"end": {
+			"line": 28,
+			"column": 16,
+			"character": 484
+		}
+	}
+]
+
+=== 1222 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+function snippetBlock($$renderer) {
+	function foo($$renderer) {}
+	function foo2($$renderer) {}
+
+	foo($$renderer);
+}
+
+export default function Input($$renderer) {
+	function foo($$renderer) {}
+
+	if (true) {
+		$$renderer.push('<!--[0-->');
+
+		function foo($$renderer) {}
+
+		foo($$renderer);
+	} else {
+		$$renderer.push('<!--[-1-->');
+	}
+
+	$$renderer.push(`<!--]--> <!--[-->`);
+
+	const each_array = $.ensure_array_like(arr);
+
+	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+		let item = each_array[$$index];
+
+		function foo($$renderer) {}
+
+		foo($$renderer);
+	}
+
+	$$renderer.push(`<!--]--> <!---->`);
+
+	{
+		function foo($$renderer) {}
+
+		foo($$renderer);
+	}
+
+	$$renderer.push(`<!----> `);
+
+	$.await($$renderer, Promise.resolve(), () => {}, (bar) => {
+		function foo($$renderer) {}
+
+		foo($$renderer);
+	});
+
+	$$renderer.push(`<!--]--> <div>`);
+	foo($$renderer);
+	$$renderer.push(`<!----></div> `);
+
+	{
+		function foo($$renderer) {}
+
+		Component($$renderer, {
+			foo,
+			children: ($$renderer) => {
+				foo($$renderer);
+			},
+			$$slots: { foo: true, default: true }
+		});
+	}
+
+	$$renderer.push(`<!---->`);
+}
+=== 349 packages/svelte2tsx/test/htmlx2jsx/samples/nested-snippet.v5/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 22,
+			"column": 0,
+			"character": 340
+		},
+		"end": {
+			"line": 25,
+			"column": 8,
+			"character": 435
+		}
+	}
+]
+
+=== 2130 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+function foo($$renderer, x) {
+	$$renderer.push(`<div>asd${$.escape(x)}</div>`);
+}
+
+function bar($$renderer) {
+	$$renderer.push(`<div>asd</div>`);
+}
+
+function await_inside($$renderer) {
+	$.await($$renderer, foo, () => {}, (bar) => {
+		$$renderer.push(`${$.escape(bar)}`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+
+function defaultValue($$renderer, x = '') {
+	$$renderer.push(`<div>asd${$.escape(x)}</div>`);
+}
+
+function jsDoc($$renderer, a) {
+	$$renderer.push(`<!---->${$.escape(a)}`);
+}
+
+export default function Input($$renderer) {
+	foo($$renderer, 1);
+	$$renderer.push(`<!----> `);
+	bar($$renderer);
+	$$renderer.push(`<!----> `);
+	await_inside($$renderer);
+	$$renderer.push(`<!----> `);
+
+	{
+		function bar($$renderer, x) {
+			$$renderer.push(`<div>asd${$.escape(x)}</div>`);
+		}
+
+		Component($$renderer, {
+			bar,
+			children: ($$renderer) => {
+				$$renderer.push(`<div>${$.escape(asd)}</div>`);
+			},
+			$$slots: { bar: true, default: true }
+		});
+	}
+
+	$$renderer.push(`<!----> `);
+
+	{
+		function row($$renderer, item) {
+			$$renderer.push(`<!---->${$.escape(item)}`);
+		}
+
+		function await_inside($$renderer) {
+			$.await($$renderer, foo, () => {}, (bar) => {
+				$$renderer.push(`${$.escape(bar)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		List($$renderer, {
+			data: [1, 2, 3],
+			row,
+			await_inside,
+			$$slots: { row: true, await_inside: true }
+		});
+	}
+
+	$$renderer.push(`<!----> `);
+
+	List($$renderer, {
+		children: ($$renderer) => {
+			$$renderer.push(`<!---->implicit children`);
+		},
+		$$slots: { default: true }
+	});
+
+	$$renderer.push(`<!----> `);
+
+	{
+		function row1($$renderer, item) {
+			$$renderer.push(`<!---->${$.escape(item)}`);
+		}
+
+		function row2($$renderer, item) {
+			$$renderer.push(`<!---->${$.escape(item)}`);
+		}
+
+		List($$renderer, {
+			data: [1, 2, 3],
+			row1,
+			row2,
+			children: ($$renderer) => {
+				$$renderer.push(`<p>html between snippets</p>`);
+			},
+			$$slots: { row1: true, row2: true, default: true }
+		});
+	}
+
+	$$renderer.push(`<!----> `);
+	children($$renderer);
+	$$renderer.push(`<!---->`);
+}
+=== 697 packages/svelte2tsx/test/htmlx2jsx/samples/snippet.v5/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 121
+		},
+		"end": {
+			"line": 10,
+			"column": 35,
+			"character": 155
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 33,
+			"column": 2,
+			"character": 481
+		},
+		"end": {
+			"line": 33,
+			"column": 36,
+			"character": 515
+		}
+	}
+]
+
+=== 250 packages/svelte2tsx/test/htmlx2jsx/samples/ts-in-template.v5/input.svelte	error.json
+{
+	"code": "bind_invalid_value",
+	"message": "Can only bind to state or props\nhttps://svelte.dev/e/bind_invalid_value",
+	"start": {
+		"line": 59,
+		"column": 23,
+		"character": 972
+	},
+	"end": {
+		"line": 59,
+		"column": 24,
+		"character": 973
+	}
+}
+
+=== 345 packages/svelte2tsx/test/sourcemaps/samples/await-block/input.svelte	error.json
+{
+	"code": "global_reference_invalid",
+	"message": "`$promise` is an illegal variable name. To reference a global variable called `$promise`, use `globalThis.$promise`\nhttps://svelte.dev/e/global_reference_invalid",
+	"start": {
+		"line": 11,
+		"column": 8,
+		"character": 138
+	},
+	"end": {
+		"line": 11,
+		"column": 16,
+		"character": 146
+	}
+}
+
+=== 598 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { readable } from 'svelte/store';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		const store = readable(Promise.resolve('test'), () => {});
+
+		$.await(
+			$$renderer,
+			$.store_get($$store_subs ??= {}, '$store', store),
+			() => {
+				$$renderer.push(`<p>loading</p>`);
+			},
+			(data) => {
+				$$renderer.push(`${$.escape(data)}`);
+			}
+		);
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 348 packages/svelte2tsx/test/svelte2tsx/samples/await-with-$store/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 122
+		},
+		"end": {
+			"line": 10,
+			"column": 8,
+			"character": 183
+		}
+	}
+]
+
+=== 638 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer, $$props) {
+	$.await($$renderer, promise, () => {}, (value) => {
+		$$renderer.push(`<!--[-->`);
+
+		$.slot($$renderer, $$props, 'default', { a: value }, () => {
+			$$renderer.push(`Hello`);
+		});
+
+		$$renderer.push(`<!--]-->`);
+	});
+
+	$$renderer.push(`<!--]--> `);
+
+	$.await($$renderer, promise2, () => {}, ({ b }) => {
+		$$renderer.push(`<!--[-->`);
+
+		$.slot($$renderer, $$props, 'second', { a: b }, () => {
+			$$renderer.push(`Hello`);
+		});
+
+		$$renderer.push(`<!--]-->`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 1670 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-inside-await/input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 126
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 2,
+			"column": 4,
+			"character": 32
+		},
+		"end": {
+			"line": 2,
+			"column": 32,
+			"character": 60
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 4,
+			"column": 4,
+			"character": 78
+		},
+		"end": {
+			"line": 4,
+			"column": 43,
+			"character": 117
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 127
+		},
+		"end": {
+			"line": 8,
+			"column": 8,
+			"character": 207
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 7,
+			"column": 4,
+			"character": 160
+		},
+		"end": {
+			"line": 7,
+			"column": 42,
+			"character": 198
+		}
+	}
+]
+
+=== 1306 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.push(`<!--[-->`);
+
+	const each_array = $.ensure_array_like(items);
+
+	for (let $$index_1 = 0, $$length = each_array.length; $$index_1 < $$length; $$index_1++) {
+		let item = each_array[$$index_1];
+
+		$$renderer.push(`<!--[-->`);
+
+		const each_array_1 = $.ensure_array_like(item);
+
+		for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
+			let { a } = each_array_1[$$index];
+
+			$$renderer.push(`<!--[-->`);
+
+			$.slot($$renderer, $$props, 'default', { a }, () => {
+				$$renderer.push(`Hello`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]--> <!--[-->`);
+		$.slot($$renderer, $$props, 'second', { a }, null);
+		$$renderer.push(`<!--]-->`);
+	}
+
+	$$renderer.push(`<!--]--> `);
+
+	Component($$renderer, {
+		children: $.invalid_default_snippet,
+		$$slots: {
+			default: ($$renderer, { c }) => {
+				$$renderer.push(`<!---->${$.escape(c)}`);
+			}
+		}
+	});
+
+	$$renderer.push(`<!----> `);
+
+	$.await($$renderer, promise, () => {}, (d) => {
+		$$renderer.push(`${$.escape(d)}`);
+	});
+
+	$$renderer.push(`<!--]--> <!--[-->`);
+	$.slot($$renderer, $$props, 'third', { d, c }, null);
+	$$renderer.push(`<!--]-->`);
+}
+=== 1639 packages/svelte2tsx/test/svelte2tsx/samples/component-slot-nest-scope/input.svelte	warnings.json
+[
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 3,
+			"column": 8,
+			"character": 56
+		},
+		"end": {
+			"line": 3,
+			"column": 30,
+			"character": 78
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 5,
+			"column": 4,
+			"character": 95
+		},
+		"end": {
+			"line": 5,
+			"column": 37,
+			"character": 128
+		}
+	},
+	{
+		"code": "let_directive_deprecated",
+		"message": "`let:` directives are deprecated. Use snippet parameters instead\nhttps://svelte.dev/e/let_directive_deprecated",
+		"start": {
+			"line": 7,
+			"column": 11,
+			"character": 148
+		},
+		"end": {
+			"line": 7,
+			"column": 16,
+			"character": 153
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 8,
+			"column": 0,
+			"character": 172
+		},
+		"end": {
+			"line": 10,
+			"column": 8,
+			"character": 212
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 11,
+			"column": 0,
+			"character": 213
+		},
+		"end": {
+			"line": 11,
+			"column": 34,
+			"character": 247
+		}
+	}
+]
+
+=== 401 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function Input($$renderer, $$props) {
+	$$renderer.push(`<button><!--[-->`);
+	$.slot($$renderer, $$props, 'default', {}, null);
+	$$renderer.push(`<!--]--></button> `);
+
+	$.await($$renderer, Promise.resolve(0), () => {}, (n) => {
+		$$renderer.push(`${$.escape(n)}`);
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 1026 packages/svelte2tsx/test/svelte2tsx/samples/creates-no-script-dts/input.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to forward events is deprecated. Accept and forward a callback prop such as `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 1,
+			"column": 8,
+			"character": 8
+		},
+		"end": {
+			"line": 1,
+			"column": 16,
+			"character": 16
+		}
+	},
+	{
+		"code": "slot_element_deprecated",
+		"message": "Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags instead\nhttps://svelte.dev/e/slot_element_deprecated",
+		"start": {
+			"line": 1,
+			"column": 17,
+			"character": 17
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 35
+		},
+		"end": {
+			"line": 4,
+			"column": 8,
+			"character": 84
+		}
+	}
+]
+

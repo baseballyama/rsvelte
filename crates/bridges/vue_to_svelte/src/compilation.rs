@@ -58,6 +58,7 @@ impl Translation {
             },
             // Vue's text is already condensed; Svelte's cleaning would condense it again.
             preserve_whitespace: true,
+            experimental_async: false,
             renderer: Renderer::Dom,
         }
     }

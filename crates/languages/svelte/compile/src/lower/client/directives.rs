@@ -10,6 +10,7 @@ use super::{ClientCompilationContext, Lists, NodeVar};
 use crate::lower::bindings::{BindStrategy, attribute_value, property_of};
 use crate::lower::builder::Runtime;
 use crate::lower::script::{Bound, Exempt, Held};
+use crate::lower::suspension::Suspension;
 
 const TRANSITION_IN: u32 = 1;
 const TRANSITION_OUT: u32 = 1 << 1;
@@ -79,26 +80,30 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                         Exempt::BINDING,
                         Bound::Built,
                     );
-                    directives.initializer.push(b.statement(call));
+                    let bind = self.after_blockers(&self.suspension(expression), b.statement(call));
+                    directives.initializer.push(bind);
                 }
-                AttributeValue::Bind(_) => {
+                AttributeValue::Bind(target) => {
+                    let suspension = self.suspension(target);
                     directives.initializer.extend(self.validate_binding(a));
                     let call = self.binding(a, attributes, tag, node);
                     // Upstream defers a binding beside an action, as it does an event.
                     if has_use {
                         let effect = b.runtime("effect", [b.thunk(call)]);
-                        directives.initializer.push(b.statement(effect));
+                        let bind = self.after_blockers(&suspension, b.statement(effect));
+                        directives.initializer.push(bind);
                     } else {
-                        directives.after.push(b.statement(call));
+                        let bind = self.after_blockers(&suspension, b.statement(call));
+                        directives.after.push(bind);
                     }
                 }
                 AttributeValue::Attach(e) => {
-                    let call = self.attach(e, node);
-                    directives.initializer.push(b.statement(call));
+                    directives.initializer.push(self.attach(e, node));
                 }
                 AttributeValue::Use { action, argument } => {
-                    let call = self.action(action, argument, node);
-                    directives.initializer.push(b.statement(call));
+                    directives
+                        .initializer
+                        .push(self.action(action, argument, node));
                 }
                 AttributeValue::Transition { .. } | AttributeValue::Animate { .. } => {
                     directives.after.extend(self.motion(a, node));
@@ -112,6 +117,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `TransitionDirective` and `AnimateDirective`, which run after the update.
     pub(super) fn motion(&self, attribute: &Attribute, node: &NodeVar) -> Option<Statement<'o>> {
         let b = self.b;
+        let (AttributeValue::Transition {
+            function, argument, ..
+        }
+        | AttributeValue::Animate { function, argument }) = attribute.value
+        else {
+            return None;
+        };
+        let suspension = self.directive_suspension(function, argument);
         let call = match attribute.value {
             AttributeValue::Transition {
                 function,
@@ -145,9 +158,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     [node.id(b), b.thunk(self.expression(function)), argument],
                 )
             }
-            _ => return None,
+            _ => unreachable!("matched above"),
         };
-        Some(b.statement(call))
+        Some(self.after_blockers(&suspension, b.statement(call)))
+    }
+
+    /// What a directive's function and its argument wait for.
+    fn directive_suspension(
+        &self,
+        function: ExpressionIdentifier,
+        argument: Option<ExpressionIdentifier>,
+    ) -> Suspension {
+        let mut suspension = self.suspension(function);
+        if let Some(argument) = argument {
+            suspension.merge(&self.suspension(argument));
+        }
+        suspension
     }
 
     /// Upstream `UseDirective`: `$.action(node, ($$node, $$action_arg) => action?.(…), () => arg)`.
@@ -156,8 +182,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         action: ExpressionIdentifier,
         argument: Option<ExpressionIdentifier>,
         node: &NodeVar,
-    ) -> Expression<'o> {
+    ) -> Statement<'o> {
         let b = self.b;
+        let suspension = self.directive_suspension(action, argument);
         let mut parameters = vec!["$$node"];
         if argument.is_some() {
             parameters.push("$$action_arg");
@@ -165,7 +192,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let call = b.optional_call(self.expression(action), parameters.iter().map(|&p| b.id(p)));
         let mut arguments = vec![node.id(b), b.arrow(b.parameters(parameters), call)];
         arguments.extend(argument.map(|e| b.thunk(self.expression(e))));
-        b.runtime("action", arguments)
+        self.after_blockers(&suspension, b.statement(b.runtime("action", arguments)))
     }
 
     /// Upstream `BindDirective` (client, non-dev) for the bindings the unsupported syntax check
@@ -303,8 +330,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     }
 
     /// Upstream `AttachTag` (client).
-    pub(super) fn attach(&self, e: ExpressionIdentifier, node: &NodeVar) -> Expression<'o> {
+    pub(super) fn attach(&self, e: ExpressionIdentifier, node: &NodeVar) -> Statement<'o> {
         let b = self.b;
-        b.runtime("attach", [node.id(b), b.thunk(self.expression(e))])
+        let call = b.runtime("attach", [node.id(b), b.thunk(self.expression(e))]);
+        self.after_blockers(&self.suspension(e), b.statement(call))
     }
 }

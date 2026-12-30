@@ -1,0 +1,1321 @@
+# rsvelte pack 1
+=== 199 src/_components/Arrows.svelte	css
+
+	.swoops.svelte-1pw0flr {
+		position: absolute;
+		max-width: 200px;
+		line-height: 14px;
+	}
+	.swoops.svelte-1pw0flr path:where(.svelte-1pw0flr) {
+		fill: none;
+		stroke: #000;
+		stroke-width: 1;
+	}
+
+=== 5588 src/_components/Arrows.svelte	js
+import 'svelte/internal/flags/async';
+
+Arrows[$.FILENAME] = 'src/_components/Arrows.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getContext, onMount, tick } from 'svelte';
+import { swoopyArrow, getElPosition, parseCssValue } from '../_modules/arrowUtils.js';
+
+function Arrows($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			var $$store_subs;
+
+			// @ts-nocheck
+			/**
+			 * @typedef {Object} Annotation TODO: Add the schema for the annotation object.
+			 */
+			/**
+			 * @typedef {Object} Props
+			 * @property {Array<Annotation>} annotations - A list of annotation objects. See the [Column](https://layercake.graphics/example/Column) chart example for the schema and options.
+			 * @property {string} [containerClass=".chart-container"] - The class name / CSS selector of the parent element of the `<LayerCake>` component. This is used to crawl the DOM for the text annotations.
+			 * @property {string} [annotationClass=".layercake-annotation"] -The class name / CSS selector of the text annotation divs.
+			 */
+			/** @type {Props} */
+			let {
+				annotations,
+				containerClass = '.chart-container',
+				annotationClass = '.layercake-annotation'
+			} = $$props;
+
+			let container = void 0;
+			const { width, height, xScale, yScale, x, y } = getContext('LayerCake');
+
+			/* --------------------------------------------
+			 * Some lookups to convert between x, y / width, height terminology
+			 * and CSS names
+			 */
+			const lookups = [
+				{ dimension: 'width', css: 'left', position: 'x' },
+				{ dimension: 'height', css: 'top', position: 'y' }
+			];
+
+			let annotationEls = void 0;
+
+			// This searches the DOM for the HTML annotations
+			// in the Annotations.svelte componenent and then
+			// attaches arrows to those divs
+			// Make sure the `.chart-container` and `.layercake-annotation`
+			// selectors match what you have in your project
+			// otherwise it won't find anything
+			onMount(async () => {
+				await tick();
+				annotationEls = Array.from(container.closest(containerClass).querySelectorAll(annotationClass));
+			});
+
+			function getArrowPath(anno, i, arrow) {
+				if (!annotationEls || !annotationEls[i]) return '';
+
+				const el = annotationEls[i];
+
+				/* --------------------------------------------
+				 * Parse our attachment directives to know where to start the arrowhead
+				 * measuring a bounding box based on our annotation el
+				 */
+				const arrowSource = getElPosition(el);
+
+				const sourceCoords = arrow.source.anchor.split('-').map((q, j) => {
+					const point = q === 'middle'
+						? arrowSource[lookups[j].css] + arrowSource[lookups[j].dimension] / 2
+						: arrowSource[q];
+
+					return point + parseCssValue(arrow.source[`d${lookups[j].position}`], i, arrowSource.width, arrowSource.height);
+				});
+
+				/* --------------------------------------------
+				 * Default to clockwise
+				 */
+				const clockwise = typeof arrow.clockwise === 'undefined' ? true : arrow.clockwise;
+
+				/* --------------------------------------------
+				 * Parse where we're drawing to
+				 * If we're passing in a percentage as a string then we need to convert it to pixel values
+				 * Otherwise pass it to our xGet and yGet functions
+				 */
+				const targetCoords = [
+					arrow.target.x || $.store_get($$store_subs ??= {}, '$x', x)(arrow.target),
+					arrow.target.y || $.store_get($$store_subs ??= {}, '$y', y)(arrow.target)
+				].map((q, j) => {
+					const val = typeof q === 'string' && q.includes('%')
+						? parseCssValue(q, j, $.store_get($$store_subs ??= {}, '$width', width), $.store_get($$store_subs ??= {}, '$height', height))
+						: j
+							? $.store_get($$store_subs ??= {}, '$yScale', yScale)(q)
+							: $.store_get($$store_subs ??= {}, '$xScale', xScale)(q);
+
+					return val + (arrow.target[`d${lookups[j].position}`] || 0);
+				});
+
+				/* --------------------------------------------
+				 * Create arrow path
+				 */
+				return swoopyArrow().angle(Math.PI / 2).clockwise(clockwise).x((q) => q[0]).y((q) => q[1])([sourceCoords, targetCoords]);
+			}
+
+			$$renderer.push(`<g>`);
+			$.push_element($$renderer, 'g', 114, 0);
+
+			if (annotations.length) {
+				$$renderer.push(`<!--[0--><g class="swoops svelte-1pw0flr">`);
+				$.push_element($$renderer, 'g', 116, 2);
+				$$renderer.push(`<!--[-->`);
+
+				const each_array = $.ensure_array_like(annotations);
+
+				for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+					let anno = each_array[i];
+
+					if (anno.arrows) {
+						$$renderer.push(`<!--[0--><!--[-->`);
+
+						const each_array_1 = $.ensure_array_like(anno.arrows);
+
+						for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
+							let arrow = each_array_1[$$index];
+
+							$$renderer.push(`<path marker-end="url(#arrowhead)"${$.attr('d', getArrowPath(anno, i, arrow))} class="svelte-1pw0flr">`);
+							$.push_element($$renderer, 'path', 120, 6);
+							$$renderer.push(`</path>`);
+							$.pop_element();
+						}
+
+						$$renderer.push(`<!--]-->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				$$renderer.push(`<!--]--></g>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></g>`);
+			$.pop_element();
+
+			if ($$store_subs) $.unsubscribe_stores($$store_subs);
+		},
+		Arrows
+	);
+}
+
+Arrows.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Arrows;
+=== 821 src/routes/_site-components/CopyBtn.svelte	css
+
+	button.svelte-rutdsx {
+		all: unset; /* Remove default button styling */
+	}
+	button.svelte-rutdsx:focus {
+		outline: revert;
+		opacity: 1;
+	}
+	.copy.svelte-rutdsx {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 20px;
+		height: 36px;
+		opacity: 0.25;
+		cursor: pointer;
+	}
+
+	.copy.svelte-rutdsx:hover {
+		opacity: 1;
+	}
+
+	.copy.svelte-rutdsx:active {
+		opacity: 0.7;
+	}
+
+	.copy.svelte-rutdsx:hover:before {
+		display: block;
+	}
+
+	.copy.svelte-rutdsx:before {
+		content: 'Copy to clipboard';
+		position: absolute;
+		top: -7px;
+		right: 0;
+		background-color: #000;
+		border-radius: 2px;
+		color: #fff;
+		display: none;
+		font-size: 13px;
+		padding: 3px 5px;
+		white-space: nowrap;
+		transform: translate(0%, -100%);
+	}
+
+	@media (max-width: 750px) {
+		.copy.svelte-rutdsx {
+			transform: translate(0, -80%);
+		}
+	}
+
+=== 1594 src/routes/_site-components/CopyBtn.svelte	js
+import 'svelte/internal/flags/async';
+
+CopyBtn[$.FILENAME] = 'src/routes/_site-components/CopyBtn.svelte';
+
+import * as $ from 'svelte/internal/server';
+import CopyIcon from './CopyIcon.svelte';
+
+function CopyBtn($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {{ getText: Function }} */
+			let { getText } = $$props;
+
+			async function copyToClipboard() {
+				let text = getText();
+
+				try {
+					if (navigator.clipboard && window.isSecureContext) {
+						await navigator.clipboard.writeText(text);
+
+						return true;
+					} else {
+						const textarea = document.createElement('textarea');
+
+						textarea.value = text;
+						textarea.style.position = 'fixed';
+						textarea.style.left = '-999999px';
+						textarea.style.top = '-999999px';
+						document.body.appendChild(textarea);
+						textarea.focus();
+						textarea.select();
+
+						const success = document.execCommand('copy');
+
+						document.body.removeChild(textarea);
+
+						return success;
+					}
+				} catch(error) {
+					console.warn('Copy to clipboard failed:', error);
+
+					return false;
+				}
+			}
+
+			$$renderer.push(`<button aria-label="Copy to clipboard" class="copy svelte-rutdsx">`);
+			$.push_element($$renderer, 'button', 35, 0);
+			CopyIcon($$renderer, {});
+			$$renderer.push(`<!----></button>`);
+			$.pop_element();
+		},
+		CopyBtn
+	);
+}
+
+CopyBtn.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default CopyBtn;
+=== 1023 src/routes/_site-components/DownloadBtn.svelte	css
+
+	button.svelte-sjun9w {
+		font-weight: 200;
+		font-family: Helvetica, sans-serif;
+		outline: 0;
+		padding: 0;
+		border: none;
+		float: right;
+		cursor: pointer;
+		transform: translateY(-6px);
+		width: 215px;
+		text-align: right;
+	}
+	.icon.svelte-sjun9w {
+		color: transparent;
+		font-size: 16px;
+		height: 2em;
+		background: transparent no-repeat 100% 0px;
+		background-size: 1.6em 1.6em;
+		opacity: 0.6;
+	}
+
+	.icon.svelte-sjun9w:before {
+		content: 'Download';
+		color: #000;
+		display: inline-block;
+		transform: translate(100%, 0);
+	}
+
+	.icon.svelte-sjun9w:hover {
+		opacity: 1;
+	}
+
+	.icon.svelte-sjun9w:disabled {
+		filter: grayscale(1);
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	.icon.svelte-sjun9w:disabled:before {
+		content: 'Please wait...';
+		transform: translate(75%, 0);
+	}
+
+	@keyframes svelte-sjun9w-zoom-in {
+		0% {
+			transform: scale(0);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-sjun9w-fade-in {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0.6;
+		}
+	}
+
+=== 4686 src/routes/_site-components/DownloadBtn.svelte	js
+import 'svelte/internal/flags/async';
+
+DownloadBtn[$.FILENAME] = 'src/routes/_site-components/DownloadBtn.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { toAuto } from 'do-not-zip';
+import { uniques } from 'layercake';
+import downloadBlob from '../../_modules/downloadBlob.js';
+
+function DownloadBtn($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/**
+			 * @typedef {import('../../_modules/constructReplLink.js').CodeFile} CodeFile
+			 * @typedef {import('../../_modules/constructReplLink.js').ExampleContent} ExampleContent
+			 */
+			/**
+			 * @typedef {Object} Props
+			 * @property {ExampleContent} [data]
+			 * @property {string} slug
+			 * @property {boolean} [ssr]
+			 */
+			/** @type {Props} */
+			let { data = /** @type {ExampleContent} */ ({}), slug, ssr = false } = $$props;
+
+			let downloading = false;
+
+			/** @param {string} [file] */
+			function getImports(file = '') {
+				const match = file.match(/from\s'(.+)'?/gm) || [];
+				const imports = match.map(/** @param {string} d */ (d) => d.replace(/(from |'|"|;)/g, '')).filter(/** @param {string} d */ (d) => !d.startsWith('.'));
+
+				return imports;
+			}
+
+			// svelte-ignore state_referenced_locally
+			const imports = [data.main, ...data.components, ...data.componentComponents].reduce((/** @type {string[]} */ store, /** @type {CodeFile} */ val) => store.concat(getImports(val.contents)), /** @type {string[]} */ ([])).reduce(
+				(/** @type {string[]} */ store, /** @type {string} */ val) => {
+					if (!store.includes(val)) {
+						store.push(val);
+
+						return store;
+					} else {
+						return store;
+					}
+				}, /** @type {string[]} */
+				[]
+			);
+
+			async function download() {
+				downloading = true;
+
+				// console.log('downloading');
+				const cacheBust = new Date().getTime();
+
+				const files = await (await window.fetch(`/svelte-app.json?${cacheBust}`)).json();
+
+				/** @type {Record<string, string>} */
+				const depsLookup = await (await window.fetch(`/deps.json?${cacheBust}`)).json();
+
+				if (imports.length > 0) {
+					const idx = files.findIndex(/** @param {{ path: string }} file */ ({ path }) => path === 'package.json');
+					const pkg = JSON.parse(files[idx].data);
+
+					/** @type {Record<string, string>} */
+					const deps = {};
+
+					/** @type {Record<string, string>} */
+					const devDeps = {};
+
+					imports.forEach(/** @param {string} mod */ (mod) => {
+						if (mod === 'svelte') {
+							return;
+						} else {
+							deps[mod] = depsLookup[mod];
+						}
+
+						if (!depsLookup[mod]) {
+							window.alert(`Missing dependency, add "${mod}" to this repo's package.json`);
+						}
+					});
+
+					Object.assign(pkg.dependencies, deps);
+					Object.assign(pkg.devDependencies, devDeps);
+					files[idx].data = JSON.stringify(pkg, null, '  ');
+				}
+
+				files.push(...data.components.map(/** @param {CodeFile} component */ (component) => ({
+					path: `src/routes/${component.title.replace('./', '')}`,
+					data: component.contents
+				})));
+
+				files.push(...data.modules.map(/** @param {CodeFile} mod */ (mod) => ({
+					path: `src/routes/${mod.title.replace('./', '')}`,
+					data: mod.contents
+				})));
+
+				files.push(...data.componentModules.map(/** @param {CodeFile} mod */ (mod) => ({
+					path: `src/routes/${mod.title.replace('../', '')}`,
+					data: mod.contents
+				})));
+
+				files.push(...data.componentComponents.map(/** @param {CodeFile} mod */ (mod) => ({ path: `src/routes/${mod.title}`, data: mod.contents })));
+
+				files.push(...data.csvs.map(/** @param {CodeFile} mod */ (mod) => ({
+					path: `src/routes/${mod.title.replace('../', '')}`,
+					data: mod.contents
+				})));
+
+				files.push(...data.jsons.map(/** @param {CodeFile} mod */ (mod) => ({
+					path: `src/routes/${mod.title.replace('../', '')}`,
+					data: mod.contents
+				})));
+
+				files.push({ path: `src/routes/+page.svelte`, data: data.main.contents });
+
+				// console.log('here', files);
+				const filteredFiles = uniques(files.filter(Boolean), 'path', false);
+
+				downloadBlob(toAuto(filteredFiles), `layercake-${ssr ? 'ssr-' : ''}${slug}.zip`);
+				downloading = false;
+			}
+
+			$$renderer.push(`<button${$.attr('disabled', downloading, true)} title="download zip file" class="icon svelte-sjun9w" style="background-image: url(/icons/download.svg)">`);
+			$.push_element($$renderer, 'button', 143, 0);
+			$$renderer.push(`Download      </button>`);
+			$.pop_element();
+		},
+		DownloadBtn
+	);
+}
+
+DownloadBtn.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default DownloadBtn;
+=== 1023 src/routes/_site-components/DownloadComponentBtn.svelte	css
+
+	button.svelte-uj2arx {
+		font-weight: 200;
+		font-family: Helvetica, sans-serif;
+		outline: 0;
+		padding: 0;
+		border: none;
+		float: right;
+		cursor: pointer;
+		transform: translateY(-6px);
+		width: 215px;
+		text-align: right;
+	}
+	.icon.svelte-uj2arx {
+		color: transparent;
+		font-size: 16px;
+		height: 2em;
+		background: transparent no-repeat 100% 0px;
+		background-size: 1.6em 1.6em;
+		opacity: 0.6;
+	}
+
+	.icon.svelte-uj2arx:before {
+		content: 'Download';
+		color: #000;
+		display: inline-block;
+		transform: translate(100%, 0);
+	}
+
+	.icon.svelte-uj2arx:hover {
+		opacity: 1;
+	}
+
+	.icon.svelte-uj2arx:disabled {
+		filter: grayscale(1);
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	.icon.svelte-uj2arx:disabled:before {
+		content: 'Please wait...';
+		transform: translate(75%, 0);
+	}
+
+	@keyframes svelte-uj2arx-zoom-in {
+		0% {
+			transform: scale(0);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@keyframes svelte-uj2arx-fade-in {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0.6;
+		}
+	}
+
+=== 4262 src/routes/_site-components/DownloadComponentBtn.svelte	js
+import 'svelte/internal/flags/async';
+
+DownloadComponentBtn[$.FILENAME] = 'src/routes/_site-components/DownloadComponentBtn.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { toAuto } from 'do-not-zip';
+import { uniques } from 'layercake';
+import downloadBlob from '../../_modules/downloadBlob.js';
+
+function DownloadComponentBtn($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/**
+			 * @typedef {{ slug: string, contents: string }} ComponentFile
+			 * @typedef {{
+			 *   main: ComponentFile,
+			 *   modules: ComponentFile[]
+			 * }} ComponentContent
+			 */
+			/**
+			 * @typedef {Object} Props
+			 * @property {ComponentContent} [data]
+			 * @property {string} slug
+			 */
+			/** @type {Props} */
+			let { data = /** @type {ComponentContent} */ ({}), slug } = $$props;
+
+			let downloading = false;
+
+			// function getImports (file = '') {
+			// 	const match = file.match(/from\s'(.+)'?/gm) || [];
+			// 	const imports = match.map(d => d.replace(/(from |'|"|;)/g, '')).filter(d => !d.startsWith('.'));
+			// 	return imports;
+			// }
+			// const imports = [data.main]
+			// 	.reduce((store, val) => store.concat(getImports(val.contents)), [])
+			// 	.reduce((store, val) => {
+			// 		if (!store.includes(val)) {
+			// 			store.push(val);
+			// 			return store;
+			// 		} else {
+			// 			return store;
+			// 		}
+			// 	}, []);
+			// console.log('data', data);
+			// console.log('imports', imports);
+			async function download() {
+				downloading = true;
+
+				// const cacheBust = new Date().getTime();
+				const files = [];
+
+				// const files = await (await window.fetch(`/svelte-app.json?${cacheBust}`)).json();
+				// const depsLookup = await (await window.fetch(`/deps.json?${cacheBust}`)).json();
+				// if (imports.length > 0) {
+				// 	const idx = files.findIndex(({ path }) => path === 'package.json');
+				// 	const pkg = JSON.parse(files[idx].data);
+				// 	const deps = {};
+				// 	const devDeps = {};
+				// 	imports.forEach(mod => {
+				// 		if (mod === 'layercake') {
+				// 			devDeps[mod] = depsLookup[mod];
+				// 		} else if (mod === 'svelte') {
+				// 			return;
+				// 		} else {
+				// 			deps[mod] = depsLookup[mod];
+				// 		}
+				// 		if (!depsLookup[mod]) {
+				// 			window.alert(`Missing dependency, add "${mod}" to layercake.graphic's package.json`);
+				// 		}
+				// 	});
+				// 	Object.assign(pkg.dependencies, deps);
+				// 	Object.assign(pkg.devDependencies, devDeps);
+				// 	files[idx].data = JSON.stringify(pkg, null, '  ');
+				// }
+				// files.push(...data.components.map(component => ({ path: `src/${component.title.replace('./', '')}`, data: component.contents })));
+				files.push(...data.modules.map(/** @param {ComponentFile} mod */ (mod) => ({ path: mod.slug.replace('./', ''), data: mod.contents })));
+
+				// files.push(...data.componentModules.map(mod => ({ path: `src/${mod.title.replace('../', '')}`, data: mod.contents })));
+				// files.push(...data.componentComponents.map(mod => ({ path: `src/${mod.title}`, data: mod.contents })));
+				// files.push(...data.csvs.map(mod => ({ path: `src/${mod.title.replace('../', '')}`, data: mod.contents })));
+				// files.push(...data.jsons.map(mod => ({ path: `src/${mod.title.replace('../', '')}`, data: mod.contents })));
+				files.push({ path: slug, data: data.main.contents });
+
+				const filteredFiles = uniques(files.filter(Boolean), 'path', false);
+
+				if (filteredFiles?.length === 1) {
+					downloadBlob(filteredFiles[0].data, `layercake-${slug}`, true);
+				} else {
+					const betterSlug = slug.split('.');
+
+					downloadBlob(toAuto(filteredFiles), `layercake-${betterSlug[0]}.zip`);
+				}
+
+				downloading = false;
+			}
+
+			$$renderer.push(`<button${$.attr('disabled', downloading, true)} title="download zip file" class="icon svelte-uj2arx" style="background-image: url(/icons/download.svg)">`);
+			$.push_element($$renderer, 'button', 104, 0);
+			$$renderer.push(`Download      </button>`);
+			$.pop_element();
+		},
+		DownloadComponentBtn
+	);
+}
+
+DownloadComponentBtn.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default DownloadComponentBtn;
+=== 2431 src/routes/example-ssr/[slug]/+page.svelte	css
+
+	.main.svelte-1828h4i {
+		position: relative;
+		max-width: 54em;
+		background-color: white;
+		padding: 1.5em 2em 2em 2em;
+		margin: 0 auto;
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	.main.svelte-1828h4i:before {
+		content: attr(data-label);
+		position: absolute;
+		top: 5px;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+
+	.chart-hero.svelte-1828h4i {
+		width: 100%;
+		height: 200px;
+		margin: 1.5em auto 2em auto;
+		position: relative;
+	}
+
+	.chart-hero[data-slug^='map'].svelte-1828h4i {
+		max-width: 526px;
+	}
+
+	.chart-hero.svelte-1828h4i .chart-container {
+		height: 100% !important;
+	}
+
+	.dek.svelte-1828h4i {
+		width: calc(100% - 80px);
+	}
+
+	.dek.svelte-1828h4i p a {
+		color: #ff3e00;
+		text-decoration: none;
+	}
+
+	.dek.svelte-1828h4i p a:hover {
+		text-decoration: underline;
+	}
+
+	#pages.svelte-1828h4i {
+		margin-top: 50px;
+	}
+
+	#pages.has-dek.svelte-1828h4i {
+		margin-top: 35px;
+	}
+
+	.dek.svelte-1828h4i {
+		width: calc(100% - 80px);
+	}
+
+	.dek.svelte-1828h4i p a {
+		color: #ff3e00;
+		text-decoration: none;
+	}
+
+	.dek.svelte-1828h4i p a:hover {
+		text-decoration: underline;
+	}
+
+	.dek.svelte-1828h4i pre code {
+		display: block;
+	}
+
+	#contents-container.svelte-1828h4i {
+		position: relative;
+		border-left: 3px solid #ccc;
+		margin-top: 7px;
+	}
+
+	pre.svelte-1828h4i {
+		margin-top: 7px 0 0 0;
+		padding-left: 14px;
+		overflow-x: auto;
+	}
+
+	#page-nav.svelte-1828h4i {
+		margin: 0;
+		padding: 0;
+	}
+
+	.tab.svelte-1828h4i {
+		display: inline-block;
+		vertical-align: top;
+		margin-right: 14px;
+		margin-bottom: 8px;
+		border-bottom: 2px solid transparent;
+		color: #ccc;
+	}
+
+	.tab.svelte-1828h4i:hover {
+		border-bottom: 2px solid #aaa;
+		cursor: pointer;
+	}
+
+	.tab.active {
+		color: #000;
+		pointer-events: none;
+		border-bottom: 2px solid #000;
+	}
+
+	.edit-repl.svelte-1828h4i {
+		text-decoration: none !important;
+		/* font-size: 12px; */
+		text-transform: lowercase;
+		font-family: monospace;
+		color: rgba(0, 0, 0, 0.5);
+		background-color: #f0f0f0;
+		padding: 2px 5px;
+		margin-left: 7px;
+		font-size: 19px;
+		vertical-align: top;
+		position: relative;
+		top: 4px;
+	}
+
+	.edit-repl.svelte-1828h4i:hover {
+		text-decoration: underline;
+		color: #ff3e00;
+	}
+
+	@media (max-width: 475px) {
+		#pages.svelte-1828h4i {
+			margin-top: 21px;
+		}
+		.tab.svelte-1828h4i {
+			margin-top: 8px;
+			margin-bottom: 0;
+		}
+		.download.svelte-1828h4i {
+			display: none;
+		}
+		.dek.svelte-1828h4i {
+			width: 100%;
+		}
+	}
+
+=== 5767 src/routes/example-ssr/[slug]/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/example-ssr/[slug]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import MarkdownIt from 'markdown-it';
+import hljs from 'highlight.js';
+import CopyBtn from '../../_site-components/CopyBtn.svelte';
+import DownloadBtn from '../../_site-components/DownloadBtn.svelte';
+import hljsDefineSvelte from '../../../_modules/hljsDefineSvelte.js';
+import cleanTitle from '../../../_modules/cleanTitle.js';
+import constructReplLink from '../../../_modules/constructReplLink.js';
+import examples from '../../_examples_ssr.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			hljs.registerLanguage('svelte', hljsDefineSvelte);
+			hljsDefineSvelte(hljs);
+
+			const md = new MarkdownIt({ html: true, linkify: true });
+
+			/** @type {import('./$types').PageProps} */
+			let { data } = $$props;
+
+			let active = $.derived(() => data.active);
+
+			/**
+			 * @param {string} text
+			 * @returns {string}
+			 */
+			function markdownToHtml(text) {
+				return md.render(text);
+			}
+
+			/**
+			 * @param {string} str
+			 * @param {string} title
+			 * @returns {string}
+			 */
+			function highlight(str, title) {
+				const parts = title.split('.');
+				let ext = parts[parts.length - 1];
+
+				if (ext === 'csv') ext = 'diff';
+
+				return hljs.highlight(str, { language: ext }).value;
+			}
+
+			let pages = $.derived(() => [data.content.main].concat(data.content.components).concat(data.content.componentModules).concat(data.content.modules).concat(data.content.componentComponents).concat(data.content.jsons).concat(data.content.csvs));
+			const exampleLookup = new Map();
+
+			examples.forEach((exmpl) => {
+				exampleLookup.set(exmpl.slug.toLowerCase(), exmpl);
+			});
+
+			let example = $.derived(() => exampleLookup.get(data.slug.toLowerCase()));
+
+			$.head('1828h4i', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>${$.escape(example().title)}</title>`);
+				});
+			});
+
+			$$renderer.push(`<div class="main svelte-1828h4i" data-label="Server-side">`);
+			$.push_element($$renderer, 'div', 68, 0);
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 69, 1);
+			$$renderer.push(`${$.escape(example().title)}`);
+
+			$.await($$renderer, constructReplLink(example()?.title, data.content), () => {}, (replLink) => {
+				$$renderer.push(`<a class="edit-repl svelte-1828h4i"${$.attr('href', replLink)} target="_blank" rel="noreferrer">`);
+				$.push_element($$renderer, 'a', 71, 3);
+				$$renderer.push(`Edit</a>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]--></h1>`);
+			$.pop_element();
+			$$renderer.push(` <div class="chart-hero svelte-1828h4i"${$.attr('data-slug', data.slug.toLowerCase())}>`);
+			$.push_element($$renderer, 'div', 75, 1);
+
+			if (example().component) {
+				$$renderer.push('<!--[-->');
+				example().component($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="download svelte-1828h4i">`);
+			$.push_element($$renderer, 'div', 79, 1);
+			DownloadBtn($$renderer, { data: data.content, slug: data.slug, ssr: true });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (data.content.dek) {
+				$$renderer.push(`<!--[0--><div class="dek svelte-1828h4i">`);
+				$.push_element($$renderer, 'div', 84, 2);
+				$$renderer.push(`${$.html(markdownToHtml(data.content.dek))}</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <div id="pages"${$.attr_class($.clsx(data.content.dek ? 'has-dek' : ''), 'svelte-1828h4i')}>`);
+			$.push_element($$renderer, 'div', 90, 1);
+			$$renderer.push(`<ul id="page-nav" class="svelte-1828h4i">`);
+			$.push_element($$renderer, 'ul', 91, 2);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(pages());
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let page = each_array[$$index];
+
+				$$renderer.push(`<li${$.attr_class(`tab ${active() === cleanTitle(page.title) ? 'active' : ''}`, 'svelte-1828h4i')}>`);
+				$.push_element($$renderer, 'li', 95, 4);
+				$$renderer.push(`${$.escape(page.title)}</li>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></ul>`);
+			$.pop_element();
+			$$renderer.push(` <div id="contents-container" class="svelte-1828h4i">`);
+			$.push_element($$renderer, 'div', 103, 2);
+
+			CopyBtn($$renderer, {
+				getText: () => pages().filter((d) => cleanTitle(d.title) === active())[0].contents
+			});
+
+			$$renderer.push(`<!----> <!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(pages());
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let page = each_array_1[$$index_1];
+
+				$$renderer.push(`<div class="contents"${$.attr_style(`display: ${active() === cleanTitle(page.title) ? 'block' : 'none'};`)}>`);
+				$.push_element($$renderer, 'div', 106, 4);
+				$$renderer.push(`<pre class="svelte-1828h4i">`);
+				$.push_element($$renderer, 'pre', 111, 5);
+				$$renderer.push(`${$.html(highlight(page.contents, page.title))}</pre>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 353 src/routes/example-ssr/[slug]/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 70,
+			"column": 17,
+			"character": 1721
+		},
+		"end": {
+			"line": 72,
+			"column": 10,
+			"character": 1884
+		}
+	}
+]
+
+=== 2184 src/routes/example/[slug]/+page.svelte	css
+
+	.main.svelte-8v3ccf {
+		position: relative;
+		max-width: 54em;
+		background-color: white;
+		padding: 1.5em 2em 2em 2em;
+		margin: 0 auto;
+		box-sizing: border-box;
+		overflow: hidden;
+	}
+
+	.chart-hero.svelte-8v3ccf {
+		width: 100%;
+		height: 200px;
+		margin: 1.5em 0 2em 0;
+		position: relative;
+	}
+
+	.chart-hero.svelte-8v3ccf .chart-container {
+		height: 100% !important;
+	}
+
+	.dek.svelte-8v3ccf {
+		width: calc(100% - 80px);
+	}
+
+	.dek.svelte-8v3ccf p a {
+		color: #ff3e00;
+		text-decoration: none;
+	}
+
+	.dek.svelte-8v3ccf p a:hover {
+		text-decoration: underline;
+	}
+
+	.dek.svelte-8v3ccf pre code {
+		display: block;
+	}
+
+	#pages.svelte-8v3ccf {
+		margin-top: 50px;
+	}
+
+	#pages.has-dek.svelte-8v3ccf {
+		margin-top: 35px;
+	}
+
+	.dek.svelte-8v3ccf {
+		width: calc(100% - 80px);
+	}
+
+	.dek.svelte-8v3ccf p a {
+		color: #ff3e00;
+		text-decoration: none;
+	}
+
+	.dek.svelte-8v3ccf p a:hover {
+		text-decoration: underline;
+	}
+
+	#contents-container.svelte-8v3ccf {
+		position: relative;
+		border-left: 3px solid #ccc;
+		margin-top: 7px;
+	}
+
+	pre.svelte-8v3ccf {
+		margin-top: 7px 0 0 0;
+		padding-left: 14px;
+		overflow-x: auto;
+	}
+
+	#page-nav.svelte-8v3ccf {
+		margin: 0;
+		padding: 0;
+	}
+
+	.tab.svelte-8v3ccf {
+		display: inline-block;
+		vertical-align: top;
+		margin-right: 14px;
+		margin-bottom: 8px;
+		border-bottom: 2px solid transparent;
+		color: #ccc;
+	}
+
+	.tab.svelte-8v3ccf:hover {
+		border-bottom: 2px solid #aaa;
+		cursor: pointer;
+	}
+
+	.tab.active {
+		color: #000;
+		pointer-events: none;
+		border-bottom: 2px solid #000;
+	}
+
+	.edit-repl.svelte-8v3ccf {
+		text-decoration: none !important;
+		/* font-size: 12px; */
+		text-transform: lowercase;
+		font-family: monospace;
+		color: rgba(0, 0, 0, 0.5);
+		background-color: #f0f0f0;
+		padding: 2px 5px;
+		margin-left: 7px;
+		font-size: 19px;
+		vertical-align: top;
+		position: relative;
+		top: 4px;
+	}
+
+	.edit-repl.svelte-8v3ccf:hover {
+		text-decoration: underline;
+		color: #ff3e00;
+	}
+
+	@media (max-width: 475px) {
+		#pages.svelte-8v3ccf {
+			margin-top: 21px;
+		}
+		.tab.svelte-8v3ccf {
+			margin-top: 8px;
+			margin-bottom: 0;
+		}
+		.download.svelte-8v3ccf {
+			display: none;
+		}
+		.dek.svelte-8v3ccf {
+			width: 100%;
+		}
+	}
+
+=== 5769 src/routes/example/[slug]/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/example/[slug]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import MarkdownIt from 'markdown-it';
+import hljs from 'highlight.js';
+import CopyBtn from '../../_site-components/CopyBtn.svelte';
+import DownloadBtn from '../../_site-components/DownloadBtn.svelte';
+import hljsDefineSvelte from '../../../_modules/hljsDefineSvelte.js';
+import cleanTitle from '../../../_modules/cleanTitle.js';
+import constructReplLink from '../../../_modules/constructReplLink.js';
+import examples from '../../_examples.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const md = new MarkdownIt({ html: true, linkify: true });
+
+			hljs.registerLanguage('svelte', hljsDefineSvelte);
+			hljsDefineSvelte(hljs);
+
+			/** @type {import('./$types').PageProps} */
+			let { data } = $$props;
+
+			let active = $.derived(() => data.active);
+
+			/**
+			 * Converts markdown text to HTML.
+			 * @param {string} text - The markdown text to convert.
+			 * @returns {string} The converted HTML.
+			 */
+			function markdownToHtml(text) {
+				return md.render(text);
+			}
+
+			/**
+			 * @param {string} str
+			 * @param {string} title
+			 * @returns {string} highlighted code
+			 */
+			function highlight(str, title) {
+				const parts = title.split('.');
+				let ext = parts[parts.length - 1];
+
+				if (ext === 'csv') ext = 'diff';
+
+				return hljs.highlight(str, { language: ext }).value;
+			}
+
+			let pages = $.derived(() => [data.content.main].concat(data.content.components).concat(data.content.componentModules).concat(data.content.modules).concat(data.content.componentComponents).concat(data.content.jsons).concat(data.content.csvs));
+			const exampleLookup = new Map();
+
+			examples.forEach((exmpl) => {
+				exampleLookup.set(exmpl.slug, exmpl);
+			});
+
+			let example = $.derived(() => exampleLookup.get(data.slug));
+
+			$.head('8v3ccf', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>${$.escape(example()?.title || 'LayerCake Example')}</title>`);
+				});
+			});
+
+			$$renderer.push(`<div class="main svelte-8v3ccf">`);
+			$.push_element($$renderer, 'div', 65, 0);
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 66, 1);
+			$$renderer.push(`${$.escape(example().title)} `);
+
+			$.await($$renderer, constructReplLink(example()?.title, data.content), () => {}, (replLink) => {
+				$$renderer.push(`<a class="edit-repl svelte-8v3ccf"${$.attr('href', replLink)} target="_blank" rel="noreferrer">`);
+				$.push_element($$renderer, 'a', 69, 3);
+				$$renderer.push(`Edit</a>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]--></h1>`);
+			$.pop_element();
+			$$renderer.push(` <div class="chart-hero svelte-8v3ccf">`);
+			$.push_element($$renderer, 'div', 73, 1);
+
+			if (example().component) {
+				$$renderer.push('<!--[-->');
+				example().component($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="download svelte-8v3ccf">`);
+			$.push_element($$renderer, 'div', 77, 1);
+			DownloadBtn($$renderer, { data: data.content, slug: data.slug });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (data.content.dek) {
+				$$renderer.push(`<!--[0--><div class="dek svelte-8v3ccf">`);
+				$.push_element($$renderer, 'div', 82, 2);
+				$$renderer.push(`${$.html(markdownToHtml(data.content.dek))}</div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <div id="pages"${$.attr_class($.clsx(data.content.dek ? 'has-dek' : ''), 'svelte-8v3ccf')}>`);
+			$.push_element($$renderer, 'div', 88, 1);
+			$$renderer.push(`<ul id="page-nav" class="svelte-8v3ccf">`);
+			$.push_element($$renderer, 'ul', 89, 2);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(pages());
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let page = each_array[$$index];
+
+				$$renderer.push(`<li${$.attr_class(`tab ${active() === cleanTitle(page.title) ? 'active' : ''}`, 'svelte-8v3ccf')}>`);
+				$.push_element($$renderer, 'li', 92, 4);
+				$$renderer.push(`${$.escape(page.title)}</li>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></ul>`);
+			$.pop_element();
+			$$renderer.push(` <div id="contents-container" class="svelte-8v3ccf">`);
+			$.push_element($$renderer, 'div', 101, 2);
+
+			CopyBtn($$renderer, {
+				getText: () => pages().filter((d) => cleanTitle(d.title) === active())[0].contents
+			});
+
+			$$renderer.push(`<!----> <!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(pages());
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let page = each_array_1[$$index_1];
+
+				$$renderer.push(`<div class="contents"${$.attr_style(`display: ${active() === cleanTitle(page.title) ? 'block' : 'none'};`)}>`);
+				$.push_element($$renderer, 'div', 104, 4);
+				$$renderer.push(`<pre class="svelte-8v3ccf">`);
+				$.push_element($$renderer, 'pre', 109, 5);
+				$$renderer.push(`${$.html(highlight(page.contents, page.title))}</pre>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 352 src/routes/example/[slug]/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 68,
+			"column": 2,
+			"character": 1790
+		},
+		"end": {
+			"line": 70,
+			"column": 10,
+			"character": 1953
+		}
+	}
+]
+

@@ -3,6 +3,8 @@ use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Severity;
 use rsvelte_kernel::source::document::Document;
 
+use crate::ExperimentalAsync;
+
 /// How many times `svelte/no-inspect`, which runs only in runes mode, reports.
 fn inspect_reports(source_text: &str) -> usize {
     let mut registry = Registry::new();
@@ -36,17 +38,20 @@ fn a_boolean_svelte_options_runes_decides_before_the_symbols() {
 
 /// The reports of `rule` with a `svelte.config.js` whose `compilerOptions.runes` is `runes`.
 fn reports_with_config_runes(rule: &str, source_text: &str, runes: Option<bool>) -> Vec<String> {
+    let config = crate::SvelteConfig {
+        runes,
+        ..crate::SvelteConfig::default()
+    };
+    reports_with_config(rule, source_text, config)
+}
+
+fn reports_with_config(rule: &str, source_text: &str, config: crate::SvelteConfig) -> Vec<String> {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     registry.provide::<crate::project::SvelteConfiguration>(
         "svelte",
         |_| true,
-        move |_| {
-            Ok(crate::SvelteConfig {
-                runes,
-                ..crate::SvelteConfig::default()
-            })
-        },
+        move |_| Ok(config.clone()),
     );
     let document =
         Document::new("test.svelte".to_owned(), source_text.to_owned()).expect("valid source");
@@ -101,4 +106,25 @@ fn valid_compile_compiles_with_compiler_options_runes() {
         reports_with_config_runes("svelte/valid-compile", source, None),
         Vec::<String>::new()
     );
+}
+
+// ESLint with eslint-plugin-svelte 3.24.1 and `compilerOptions: { experimental: { async: true } }`
+// reports the same.
+#[test]
+fn compiler_options_experimental_async_deprecates_await_blocks() {
+    let block = "{#await p}a{:then v}{v}{/await}\n";
+    let ignored = format!("<!-- svelte-ignore await_block_deprecated -->\n{block}");
+    let reports = |rule, source: &str, experimental_async| {
+        let config = crate::SvelteConfig {
+            experimental_async,
+            ..crate::SvelteConfig::default()
+        };
+        reports_with_config(rule, source, config).len()
+    };
+    let (compiles, unused) = ("svelte/valid-compile", "svelte/no-unused-svelte-ignore");
+    assert_eq!(reports(compiles, block, ExperimentalAsync::Off), 0);
+    assert_eq!(reports(compiles, block, ExperimentalAsync::On), 1);
+    assert_eq!(reports(compiles, &ignored, ExperimentalAsync::On), 0);
+    assert_eq!(reports(unused, &ignored, ExperimentalAsync::On), 0);
+    assert_eq!(reports(unused, &ignored, ExperimentalAsync::Off), 1);
 }

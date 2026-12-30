@@ -8,6 +8,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use rsvelte_svelte_syntax::parse::is_void;
 
 use crate::lower::attributes::lowercase;
+use crate::lower::server::promises::{Child, Promises};
 use crate::lower::server::special::Hoisted;
 use crate::lower::server::template::Template;
 use crate::lower::server::{EMPTY_COMMENT, R, ServerCompilationContext};
@@ -52,25 +53,42 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             let mut own = Template::new(self.b);
             own.text_fmt(format_args!("<{tag}"));
             let attributes = compiler_syntax_tree.attributes(el.attributes);
-            self.element_attributes(identifier, &tag, attributes, &mut own);
+            let mut promises = Promises::default();
+            self.element_attributes(identifier, &tag, attributes, &mut promises, &mut own);
             own.text_fmt(format_args!(">{text}</{tag}>"));
-            template.statements(own.finish());
+            let element = self.after_promises(promises, Child::Inline, own.finish());
+            template.statements(element);
             return Ok(());
         }
-        let tree = compiler_syntax_tree;
-        if !(tree.children(el.children).iter())
-            .any(|&c| matches!(tree.node(c).kind, NodeKind::Declaration { .. }))
-        {
-            return self.markup(identifier, el, &tag, template);
+        let declares = self.holds_declaration(el);
+        if !declares && !self.waits.suspends() {
+            let body = self.open_tag(identifier, el, &tag, &mut Promises::default(), template);
+            return self.content(identifier, el, &tag, body, template);
         }
-        // Upstream renders an element that holds a declaration tag in a block of its own.
-        let outer = std::mem::take(&mut self.snippets);
+        let mut promises = Promises::default();
         let mut own = Template::new(self.b);
-        self.markup(identifier, el, &tag, &mut own)?;
-        let mut block = std::mem::replace(&mut self.snippets, outer);
-        block.extend(own.finish());
-        template.statement(self.b.block(block));
+        let body = self.open_tag(identifier, el, &tag, &mut promises, &mut own);
+        if !declares && !promises.is_async() {
+            template.continue_with(own);
+            return self.content(identifier, el, &tag, body, template);
+        }
+        let mut block = self.declaring(|sx| {
+            sx.content(identifier, el, &tag, body, &mut own)?;
+            Ok(own.finish())
+        })?;
+        // Upstream renders an element that holds a declaration tag in a block of its own.
+        if declares {
+            block = vec![self.b.block(block)];
+        }
+        template.statements(self.after_promises(promises, Child::Inline, block));
         Ok(())
+    }
+
+    /// Whether the children of `el` declare names, which only they see.
+    pub(super) fn holds_declaration(&self, el: &Element) -> bool {
+        let tree = self.compiler_syntax_tree;
+        (tree.children(el.children).iter())
+            .any(|&child| matches!(tree.node(child).kind, NodeKind::Declaration { .. }))
     }
 }
 
@@ -92,29 +110,37 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 }
 
 impl<'o> ServerCompilationContext<'_, 'o> {
-    /// The element's tag, attributes and children.
-    fn markup(
+    /// The element's opening tag; returns the body a binding or a value gives it.
+    fn open_tag(
+        &self,
+        identifier: CompilerNodeIdentifier,
+        el: &Element,
+        tag: &str,
+        promises: &mut Promises<'o>,
+        template: &mut Template<'_, 'o>,
+    ) -> Option<Expression<'o>> {
+        let attributes = self.compiler_syntax_tree.attributes(el.attributes);
+        let body = self.element_body(tag, attributes, promises);
+        template.text_fmt(format_args!("<{tag}"));
+        self.element_attributes(identifier, tag, attributes, promises, template);
+        template.text(if is_void(tag) { "/>" } else { ">" });
+        body
+    }
+
+    /// The element's children and closing tag.
+    fn content(
         &mut self,
         identifier: CompilerNodeIdentifier,
         el: &Element,
         tag: &str,
+        body: Option<Expression<'o>>,
         template: &mut Template<'_, 'o>,
     ) -> R<()> {
         let compiler_syntax_tree = self.compiler_syntax_tree;
-        template.text_fmt(format_args!("<{tag}"));
-        self.element_attributes(
-            identifier,
-            tag,
-            compiler_syntax_tree.attributes(el.attributes),
-            template,
-        );
-        let void = is_void(tag);
-        template.text(if void { "/>" } else { ">" });
         let start = compiler_syntax_tree.node(identifier).span.start_offset;
         let push = self.push_element(self.b.string(tag), start);
 
         let cleaned = self.plan.fragment(el.children);
-        let body = self.element_body(tag, compiler_syntax_tree.attributes(el.attributes));
         self.hoisted_elements(&cleaned.hoisted, (Hoisted::All, |_| false), template)?;
         template.optional(push);
         if let Some(body) = body {
@@ -142,7 +168,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 template.text(EMPTY_COMMENT);
             }
         }
-        if !void {
+        if !is_void(tag) {
             template.text_fmt(format_args!("</{tag}>"));
         }
         template.optional(self.pop_element());

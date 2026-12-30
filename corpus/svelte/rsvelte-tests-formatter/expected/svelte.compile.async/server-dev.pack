@@ -1,0 +1,1192 @@
+# rsvelte pack 1
+=== 648 await_clauses/a_comment_counts_as_content/1ae5fcd47c58060d.svelte	js
+import 'svelte/internal/flags/async';
+
+_ae5fcd47c58060d[$.FILENAME] = 'await_clauses/a_comment_counts_as_content/1ae5fcd47c58060d.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _ae5fcd47c58060d($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, (v) => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		_ae5fcd47c58060d
+	);
+}
+
+_ae5fcd47c58060d.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _ae5fcd47c58060d;
+=== 570 await_clauses/a_comment_counts_as_content/1ae5fcd47c58060d.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 4,
+			"column": 8,
+			"character": 42
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 2,
+			"column": 0,
+			"character": 11
+		}
+	}
+]
+
+=== 648 await_clauses/a_comment_counts_as_content/e6192c966565a9dd.svelte	js
+import 'svelte/internal/flags/async';
+
+E6192c966565a9dd[$.FILENAME] = 'await_clauses/a_comment_counts_as_content/e6192c966565a9dd.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function E6192c966565a9dd($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, (v) => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		E6192c966565a9dd
+	);
+}
+
+E6192c966565a9dd.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default E6192c966565a9dd;
+=== 569 await_clauses/a_comment_counts_as_content/e6192c966565a9dd.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 4,
+			"column": 8,
+			"character": 42
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 3,
+			"column": 9,
+			"character": 33
+		},
+		"end": {
+			"line": 4,
+			"column": 0,
+			"character": 34
+		}
+	}
+]
+
+=== 653 await_clauses/empty_bare_then_clause_is_dropped/d073803f7e8b7e20.svelte	js
+import 'svelte/internal/flags/async';
+
+D073803f7e8b7e20[$.FILENAME] = 'await_clauses/empty_bare_then_clause_is_dropped/d073803f7e8b7e20.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function D073803f7e8b7e20($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, () => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		D073803f7e8b7e20
+	);
+}
+
+D073803f7e8b7e20.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default D073803f7e8b7e20;
+=== 345 await_clauses/empty_bare_then_clause_is_dropped/d073803f7e8b7e20.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	}
+]
+
+=== 951 await_clauses/empty_catch_body_drops_the_catch_clause/e441674099e2b981.svelte	js
+import 'svelte/internal/flags/async';
+
+E441674099e2b981[$.FILENAME] = 'await_clauses/empty_catch_body_drops_the_catch_clause/e441674099e2b981.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function E441674099e2b981($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 2, 1);
+					$$renderer.push(`pending</p>`);
+					$.pop_element();
+				},
+				(v) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 4, 1);
+					$$renderer.push(`ok</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		E441674099e2b981
+	);
+}
+
+E441674099e2b981.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default E441674099e2b981;
+=== 570 await_clauses/empty_catch_body_drops_the_catch_clause/e441674099e2b981.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 6,
+			"column": 8,
+			"character": 67
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 5,
+			"column": 10,
+			"character": 58
+		},
+		"end": {
+			"line": 6,
+			"column": 0,
+			"character": 59
+		}
+	}
+]
+
+=== 674 await_clauses/empty_pending_and_then_collapse_into_the_catch_header/9f0a89ec51670022.svelte	js
+import 'svelte/internal/flags/async';
+
+_f0a89ec51670022[$.FILENAME] = 'await_clauses/empty_pending_and_then_collapse_into_the_catch_header/9f0a89ec51670022.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _f0a89ec51670022($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, (v) => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		_f0a89ec51670022
+	);
+}
+
+_f0a89ec51670022.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _f0a89ec51670022;
+=== 795 await_clauses/empty_pending_and_then_collapse_into_the_catch_header/9f0a89ec51670022.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 52
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 2,
+			"column": 0,
+			"character": 11
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 2,
+			"column": 9,
+			"character": 20
+		},
+		"end": {
+			"line": 3,
+			"column": 0,
+			"character": 21
+		}
+	}
+]
+
+=== 799 await_clauses/empty_pending_collapses_a_bare_then_into_the_header/abd7ce3f7d85092d.svelte	js
+import 'svelte/internal/flags/async';
+
+Abd7ce3f7d85092d[$.FILENAME] = 'await_clauses/empty_pending_collapses_a_bare_then_into_the_header/abd7ce3f7d85092d.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Abd7ce3f7d85092d($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, () => {
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 3, 1);
+				$$renderer.push(`ok</p>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Abd7ce3f7d85092d
+	);
+}
+
+Abd7ce3f7d85092d.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Abd7ce3f7d85092d;
+=== 570 await_clauses/empty_pending_collapses_a_bare_then_into_the_header/abd7ce3f7d85092d.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 4,
+			"column": 8,
+			"character": 38
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 1,
+			"column": 10,
+			"character": 10
+		},
+		"end": {
+			"line": 2,
+			"column": 0,
+			"character": 11
+		}
+	}
+]
+
+=== 828 await_clauses/empty_then_clause_after_a_pending_body_is_dropped/c98f0905bf8a5bfd.svelte	js
+import 'svelte/internal/flags/async';
+
+C98f0905bf8a5bfd[$.FILENAME] = 'await_clauses/empty_then_clause_after_a_pending_body_is_dropped/c98f0905bf8a5bfd.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function C98f0905bf8a5bfd($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 2, 1);
+					$$renderer.push(`pending</p>`);
+					$.pop_element();
+				},
+				() => {}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		C98f0905bf8a5bfd
+	);
+}
+
+C98f0905bf8a5bfd.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default C98f0905bf8a5bfd;
+=== 569 await_clauses/empty_then_clause_after_a_pending_body_is_dropped/c98f0905bf8a5bfd.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 4,
+			"column": 8,
+			"character": 43
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 3,
+			"column": 7,
+			"character": 34
+		},
+		"end": {
+			"line": 4,
+			"column": 0,
+			"character": 35
+		}
+	}
+]
+
+=== 835 await_clauses/empty_then_clause_is_dropped_even_when_a_catch_survives/1287bd7a42fa6c95.svelte	js
+import 'svelte/internal/flags/async';
+
+_287bd7a42fa6c95[$.FILENAME] = 'await_clauses/empty_then_clause_is_dropped_even_when_a_catch_survives/1287bd7a42fa6c95.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _287bd7a42fa6c95($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 2, 1);
+					$$renderer.push(`pending</p>`);
+					$.pop_element();
+				},
+				(v) => {}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_287bd7a42fa6c95
+	);
+}
+
+_287bd7a42fa6c95.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _287bd7a42fa6c95;
+=== 569 await_clauses/empty_then_clause_is_dropped_even_when_a_catch_survives/1287bd7a42fa6c95.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 6,
+			"column": 8,
+			"character": 68
+		}
+	},
+	{
+		"code": "block_empty",
+		"message": "Empty block\nhttps://svelte.dev/e/block_empty",
+		"start": {
+			"line": 3,
+			"column": 9,
+			"character": 36
+		},
+		"end": {
+			"line": 4,
+			"column": 0,
+			"character": 37
+		}
+	}
+]
+
+=== 662 await_clauses/empty_then_clause_with_binding_is_dropped/b02fd925092b8138.svelte	js
+import 'svelte/internal/flags/async';
+
+B02fd925092b8138[$.FILENAME] = 'await_clauses/empty_then_clause_with_binding_is_dropped/b02fd925092b8138.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function B02fd925092b8138($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, (v) => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		B02fd925092b8138
+	);
+}
+
+B02fd925092b8138.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B02fd925092b8138;
+=== 345 await_clauses/empty_then_clause_with_binding_is_dropped/b02fd925092b8138.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 27,
+			"character": 27
+		}
+	}
+]
+
+=== 961 await_clauses/every_clause_survives_when_every_body_has_content/6579a73a43047880.svelte	js
+import 'svelte/internal/flags/async';
+
+_579a73a43047880[$.FILENAME] = 'await_clauses/every_clause_survives_when_every_body_has_content/6579a73a43047880.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _579a73a43047880($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 2, 2);
+					$$renderer.push(`pending</p>`);
+					$.pop_element();
+				},
+				(v) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 4, 2);
+					$$renderer.push(`ok</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_579a73a43047880
+	);
+}
+
+_579a73a43047880.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _579a73a43047880;
+=== 344 await_clauses/every_clause_survives_when_every_body_has_content/6579a73a43047880.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 82
+		}
+	}
+]
+
+=== 674 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/326b22512122face.svelte	js
+import 'svelte/internal/flags/async';
+
+_26b22512122face[$.FILENAME] = 'await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/326b22512122face.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _26b22512122face($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, (v) => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		_26b22512122face
+	);
+}
+
+_26b22512122face.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _26b22512122face;
+=== 345 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/326b22512122face.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 25,
+			"character": 25
+		}
+	}
+]
+
+=== 673 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/4c222d4ad7b660c5.svelte	js
+import 'svelte/internal/flags/async';
+
+_c222d4ad7b660c5[$.FILENAME] = 'await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/4c222d4ad7b660c5.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _c222d4ad7b660c5($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, () => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		_c222d4ad7b660c5
+	);
+}
+
+_c222d4ad7b660c5.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _c222d4ad7b660c5;
+=== 345 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/4c222d4ad7b660c5.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 28,
+			"character": 28
+		}
+	}
+]
+
+=== 673 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/9afb2f2644e54d8b.svelte	js
+import 'svelte/internal/flags/async';
+
+_afb2f2644e54d8b[$.FILENAME] = 'await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/9afb2f2644e54d8b.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _afb2f2644e54d8b($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, p, () => {}, () => {});
+			$$renderer.push(`<!--]-->`);
+		},
+		_afb2f2644e54d8b
+	);
+}
+
+_afb2f2644e54d8b.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _afb2f2644e54d8b;
+=== 345 await_clauses/shorthand_headers_with_empty_bodies_lose_their_clause/9afb2f2644e54d8b.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 26,
+			"character": 26
+		}
+	}
+]
+
+=== 853 block_header_call_args/key_and_await_headers_expand_too/ece768fae241ef4f.svelte	js
+import 'svelte/internal/flags/async';
+
+Ece768fae241ef4f[$.FILENAME] = 'block_header_call_args/key_and_await_headers_expand_too/ece768fae241ef4f.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Ece768fae241ef4f($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, getTheGrid({ columns: 4, format: 'shorter' }), () => {}, (valueHereOkayFineOkay) => {
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 2, 1);
+				$$renderer.push(`x</p>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Ece768fae241ef4f
+	);
+}
+
+Ece768fae241ef4f.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ece768fae241ef4f;
+=== 345 block_header_call_args/key_and_await_headers_expand_too/ece768fae241ef4f.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 8,
+			"character": 100
+		}
+	}
+]
+
+=== 915 block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/7de8a458ff58ecea.svelte	js
+import 'svelte/internal/flags/async';
+
+_de8a458ff58ecea[$.FILENAME] = 'block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/7de8a458ff58ecea.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _de8a458ff58ecea($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				promise,
+				() => {
+					$$renderer.push(`<span>`);
+					$.push_element($$renderer, 'span', 1, 16);
+					$$renderer.push(`aaaaaaaa bbbbbbbb cccccccc dddddddd eeeeeeee ffffffff gggggggg</span>`);
+					$.pop_element();
+				},
+				() => {}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_de8a458ff58ecea
+	);
+}
+
+_de8a458ff58ecea.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _de8a458ff58ecea;
+=== 345 block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/7de8a458ff58ecea.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 99,
+			"character": 99
+		}
+	}
+]
+
+=== 915 block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/954f239e1041c280.svelte	js
+import 'svelte/internal/flags/async';
+
+_54f239e1041c280[$.FILENAME] = 'block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/954f239e1041c280.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _54f239e1041c280($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				promise,
+				() => {
+					$$renderer.push(`<span>`);
+					$.push_element($$renderer, 'span', 1, 16);
+					$$renderer.push(`aaaaaaaa bbbbbbbb cccccccc dddddddd eeeeeeee ffffffff gggggggg</span>`);
+					$.pop_element();
+				},
+				() => {}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_54f239e1041c280
+	);
+}
+
+_54f239e1041c280.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _54f239e1041c280;
+=== 346 block_inline_hug/issue_3675_hugs_a_long_inline_element_glued_inside_flow_blocks/954f239e1041c280.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 3,
+			"column": 11,
+			"character": 107
+		}
+	}
+]
+
+=== 1073 indent/tab_indent_reindents_multiline_arrow_beside_long_string_attribute/85653a8b19524de9.svelte	js
+import 'svelte/internal/flags/async';
+
+_5653a8b19524de9[$.FILENAME] = 'indent/tab_indent_reindents_multiline_arrow_beside_long_string_attribute/85653a8b19524de9.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _5653a8b19524de9($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 1, 0);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 2, 1);
+			$$renderer.push(`<button class="a very long list of utility classes that will definitely not fit on one line at all">`);
+			$.push_element($$renderer, 'button', 3, 2);
+			$$renderer.push(`Save</button>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_5653a8b19524de9
+	);
+}
+
+_5653a8b19524de9.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _5653a8b19524de9;
+=== 971 markup_expressions/await_block_promise/2119df18b4c0f909.svelte	js
+import 'svelte/internal/flags/async';
+
+_119df18b4c0f909[$.FILENAME] = 'markup_expressions/await_block_promise/2119df18b4c0f909.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _119df18b4c0f909($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				fetch(url),
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 21);
+					$$renderer.push(`loading</p>`);
+					$.pop_element();
+				},
+				(data) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 47);
+					$$renderer.push(`${$.escape(data.value)}</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_119df18b4c0f909
+	);
+}
+
+_119df18b4c0f909.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _119df18b4c0f909;
+=== 345 markup_expressions/await_block_promise/2119df18b4c0f909.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 76,
+			"character": 76
+		}
+	}
+]
+
+=== 951 markup_patterns/await_catch_destructuring/0510a31ee0e533d7.svelte	js
+import 'svelte/internal/flags/async';
+
+_510a31ee0e533d7[$.FILENAME] = 'markup_patterns/await_catch_destructuring/0510a31ee0e533d7.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _510a31ee0e533d7($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				req,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 12);
+					$$renderer.push(`...</p>`);
+					$.pop_element();
+				},
+				(x) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 31);
+					$$renderer.push(`${$.escape(x)}</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_510a31ee0e533d7
+	);
+}
+
+_510a31ee0e533d7.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _510a31ee0e533d7;
+=== 345 markup_patterns/await_catch_destructuring/0510a31ee0e533d7.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 89,
+			"character": 89
+		}
+	}
+]
+
+=== 968 markup_patterns/await_then_destructuring/88e6e6da5a72dff0.svelte	js
+import 'svelte/internal/flags/async';
+
+_8e6e6da5a72dff0[$.FILENAME] = 'markup_patterns/await_then_destructuring/88e6e6da5a72dff0.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _8e6e6da5a72dff0($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				req,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 12);
+					$$renderer.push(`...</p>`);
+					$.pop_element();
+				},
+				({ data, status }) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 1, 43);
+					$$renderer.push(`${$.escape(data)}</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_8e6e6da5a72dff0
+	);
+}
+
+_8e6e6da5a72dff0.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _8e6e6da5a72dff0;
+=== 345 markup_patterns/await_then_destructuring/88e6e6da5a72dff0.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 64,
+			"character": 64
+		}
+	}
+]
+
+=== 1627 real_world_parity/arrow_attribute_body_uses_rendered_column_width/797d06a4afe4ef1c.svelte	js
+import 'svelte/internal/flags/async';
+
+_97d06a4afe4ef1c[$.FILENAME] = 'real_world_parity/arrow_attribute_body_uses_rendered_column_width/797d06a4afe4ef1c.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _97d06a4afe4ef1c($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<section>`);
+			$.push_element($$renderer, 'section', 3, 0);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 4, 2);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 5, 4);
+
+			Modal($$renderer, {
+				onsubmit: async (enableEmbedding) => {
+					try {
+						await persistAiGrouping(enableEmbedding);
+					} catch(err) {
+						const fallbackMessage = enableEmbedding ? '類似検索の有効化または作成に失敗しました' : '作成に失敗しました';
+						const queryWithExclusions = buildQueryWithExcludedRecords(baseQuery, excludedRecordIds);
+						const res = await backendClient.api.v1['table-records'][':tableId']['bulk-delete'].$post({ param: { tableId } });
+
+						if (field.maxSelectionCount === 1 && currentValue.length === 1 && diff.added.length > 0) {
+							return;
+						}
+					}
+				}
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</section>`);
+			$.pop_element();
+		},
+		_97d06a4afe4ef1c
+	);
+}
+
+_97d06a4afe4ef1c.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _97d06a4afe4ef1c;
+=== 1627 real_world_parity/arrow_attribute_body_uses_rendered_column_width/b72f18de86b0269f.svelte	js
+import 'svelte/internal/flags/async';
+
+B72f18de86b0269f[$.FILENAME] = 'real_world_parity/arrow_attribute_body_uses_rendered_column_width/b72f18de86b0269f.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function B72f18de86b0269f($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<section>`);
+			$.push_element($$renderer, 'section', 3, 0);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 4, 2);
+			$$renderer.push(`<div>`);
+			$.push_element($$renderer, 'div', 5, 4);
+
+			Modal($$renderer, {
+				onsubmit: async (enableEmbedding) => {
+					try {
+						await persistAiGrouping(enableEmbedding);
+					} catch(err) {
+						const fallbackMessage = enableEmbedding ? '類似検索の有効化または作成に失敗しました' : '作成に失敗しました';
+						const queryWithExclusions = buildQueryWithExcludedRecords(baseQuery, excludedRecordIds);
+						const res = await backendClient.api.v1['table-records'][':tableId']['bulk-delete'].$post({ param: { tableId } });
+
+						if (field.maxSelectionCount === 1 && currentValue.length === 1 && diff.added.length > 0) {
+							return;
+						}
+					}
+				}
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</section>`);
+			$.pop_element();
+		},
+		B72f18de86b0269f
+	);
+}
+
+B72f18de86b0269f.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default B72f18de86b0269f;
+=== 943 render_neutral_divergences/an_array_elision_carries_no_space/740b00344fab42b7.svelte	js
+import 'svelte/internal/flags/async';
+
+_40b00344fab42b7[$.FILENAME] = 'render_neutral_divergences/an_array_elision_carries_no_space/740b00344fab42b7.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _40b00344fab42b7($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`x`);
+				},
+				([a, b, ...[,, c, ...{ length }]]) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 4, 1);
+					$$renderer.push(`${$.escape(a)}${$.escape(b)}${$.escape(c)}${$.escape(length)}</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_40b00344fab42b7
+	);
+}
+
+_40b00344fab42b7.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _40b00344fab42b7;
+=== 344 render_neutral_divergences/an_array_elision_carries_no_space/740b00344fab42b7.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 5,
+			"column": 8,
+			"character": 91
+		}
+	}
+]
+

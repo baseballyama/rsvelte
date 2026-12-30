@@ -5,6 +5,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 
 use crate::lower::attributes::{event_attribute, implicit_attributes, is_behaviour};
 use crate::lower::builder::Runtime;
+use crate::lower::client::memo::Effect;
 use crate::lower::client::{ClientCompilationContext, Lists, Memo, NodeVar, normalize_attribute};
 use crate::lower::script::Exempt;
 
@@ -93,8 +94,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let key = PropertyKey::from(b.member(b.id("$"), "STYLE"));
             values.push(b.property(key, object));
         }
-        let object = b.object(values);
-        let (parameters, sync) = memo.into_effect(b);
+        let mut object = b.object(values);
+        let Effect {
+            parameters,
+            values: [sync, awaited, blockers],
+        } = memo.into_effect_of(self, &mut object);
         let arrow = b.arrow(parameters, object);
         let hash = self.an.scoped[identifier]
             .then_some(self.identity.stylesheet_hash.as_deref())
@@ -107,8 +111,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 Some(node.id(b)),
                 Some(arrow),
                 sync,
-                None,
-                None,
+                awaited,
+                blockers,
                 hash,
                 remove,
                 self.hydration_unchecked(identifier)

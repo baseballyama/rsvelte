@@ -6,6 +6,7 @@ use rsvelte_svelte_syntax::syntax_tree::decode_attribute;
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
 use super::ServerCompilationContext;
+use super::promises::Promises;
 use crate::lower::attributes::{is_boolean_attribute, is_directive};
 use crate::lower::bindings::{BindStrategy, attribute_value, property_of};
 use crate::lower::builder::Runtime;
@@ -13,12 +14,13 @@ use crate::lower::builder::Runtime;
 impl<'o> ServerCompilationContext<'_, 'o> {
     /// Upstream `build_element_attributes` (server): the attribute a binding renders, by name
     /// and value, or `None` when it renders nothing.
-    pub(super) fn bound_value(
+    fn bound_value(
         &self,
         element: CompilerNodeIdentifier,
         tag: &str,
         attributes: &[Attribute],
         a: &Attribute,
+        promises: &mut Promises<'o>,
     ) -> Option<(String, Expression<'o>)> {
         let AttributeValue::Bind(e) = a.value else {
             unreachable!("called on bindings")
@@ -41,12 +43,12 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         }
         if name == "group" {
             return self
-                .group_checked(attributes, e)
+                .group_checked(attributes, e, promises)
                 .map(|c| ("checked".to_owned(), c));
         }
         Some((
             self.attribute_name(element, name).into_owned(),
-            self.bound(e),
+            self.promised_bound(e, promises),
         ))
     }
 
@@ -56,17 +58,18 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         &self,
         attributes: &[Attribute],
         e: ExpressionIdentifier,
+        promises: &mut Promises<'o>,
     ) -> Option<Expression<'o>> {
         let b = self.b;
+        let target = self.promised(e, promises);
         let value = attributes
             .iter()
             .find(|a| !is_directive(&a.value) && a.name.text(self.source_text) == "value")?;
-        let value = self.attribute_value(value, false, false);
+        let value = self.attribute_value(value, false, false, promises);
         let checkbox = matches!(
             attribute_value(self.source_text, attributes, "type"),
             Some(AttributeValue::Static(t)) if &**t == "checkbox"
         );
-        let target = self.expression(e);
         Some(if checkbox {
             let chosen = b.logical(target, LogicalOperator::Coalesce, b.array([]));
             b.call(b.member(chosen, "includes"), [value])
@@ -81,6 +84,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         &self,
         tag: &str,
         attributes: &[Attribute],
+        promises: &mut Promises<'o>,
     ) -> Option<Expression<'o>> {
         let b = self.b;
         let mut body = None;
@@ -99,19 +103,19 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                                     t.text(self.source_text),
                                 )) =>
                         {
-                            self.interpolated_after("\n", parts, false)
+                            self.interpolated_after("\n", parts, false, promises)
                         }
-                        _ => self.attribute_value(a, false, false),
+                        _ => self.attribute_value(a, false, false, promises),
                     };
                     body = Some(b.runtime("escape", [value]));
                 }
                 continue;
             };
             if tag == "textarea" && name == "value" {
-                body = Some(b.runtime("escape", [self.bound(e)]));
+                body = Some(b.runtime("escape", [self.promised_bound(e, promises)]));
             } else if property_of(name).is_some_and(|p| p.strategy == BindStrategy::ContentEditable)
             {
-                let value = self.bound(e);
+                let value = self.promised_bound(e, promises);
                 // `innerHTML` is the one binding upstream does not escape.
                 body = Some(if name == "innerHTML" {
                     value
@@ -133,21 +137,36 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         }
     }
 
-    /// Upstream `BindDirective` (server): the bound value as an attribute.
-    pub(super) fn binding(
+    fn promised_bound(
+        &self,
+        e: ExpressionIdentifier,
+        promises: &mut Promises<'o>,
+    ) -> Expression<'o> {
+        self.promise(self.bound(e), &self.suspension(e), promises)
+    }
+
+    /// The attribute each binding of `attributes` renders, as [`Self::bound_value`].
+    pub(super) fn bound_values(
         &self,
         element: CompilerNodeIdentifier,
         tag: &str,
         attributes: &[Attribute],
-        a: &Attribute,
-    ) -> Option<Expression<'o>> {
+        promises: &mut Promises<'o>,
+    ) -> Vec<Option<(String, Expression<'o>)>> {
+        (attributes.iter())
+            .filter(|a| matches!(a.value, AttributeValue::Bind(_)))
+            .map(|a| self.bound_value(element, tag, attributes, a, promises))
+            .collect()
+    }
+
+    /// Upstream `BindDirective` (server): the bound value as an attribute.
+    pub(super) fn bound_attribute(&self, name: &str, value: Expression<'o>) -> Expression<'o> {
         let b = self.b;
-        let (name, value) = self.bound_value(element, tag, attributes, a)?;
-        let mut arguments = vec![b.string(&name), value];
-        if is_boolean_attribute(&name) {
+        let mut arguments = vec![b.string(name), value];
+        if is_boolean_attribute(name) {
             arguments.push(b.boolean(true));
         }
-        Some(b.runtime("attr", arguments))
+        b.runtime("attr", arguments)
     }
 }
 

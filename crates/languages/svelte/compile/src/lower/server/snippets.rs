@@ -1,16 +1,19 @@
 use oxc_ast::ast::Statement;
+use oxc_ast_visit::Visit;
 use oxc_syntax::symbol::SymbolFlags;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     CompilerNodeIdentifier, ElementKind, NodeKind, Snippet,
 };
 use rsvelte_typescript_tree::node_span;
 
+use super::promises::{Child, Promises};
 use super::template::Template;
 use super::{EMPTY_COMMENT, R, ServerCompilationContext};
 use crate::lower::builder::Runtime;
 use crate::lower::snippets::{
     Place, is_dynamic_render, place, render_arguments, render_call, snippet_name, snippet_name_span,
 };
+use crate::lower::suspension::Suspension;
 use crate::lower::unsupported;
 
 impl<'o> ServerCompilationContext<'_, 'o> {
@@ -80,6 +83,26 @@ impl<'o> ServerCompilationContext<'_, 'o> {
     pub(super) fn snippet_declaration(&mut self, snippet: &Snippet) -> R<Vec<Statement<'o>>> {
         let b = self.b;
         let mut body = self.fragment(snippet.body)?;
+        let mut parameters = b.formal_parameters(self.parameters(snippet.parameters));
+        let blockers = (self.waits).collect(|reads| {
+            reads.visit_formal_parameters(self.javascript.get_parameters(snippet.parameters));
+        });
+        // A parameter's default that waits holds back the destructuring too.
+        if !blockers.is_empty() {
+            let arguments = [crate::lower::dev::spread(b, b.id("$$args"))];
+            let render = b.arrow_block(parameters, body, false);
+            let render = b.statement(crate::lower::dev::call(b, render, arguments));
+            let suspension = Suspension {
+                awaits: false,
+                blockers,
+            };
+            body = (self.suspended(&suspension, Child::Block, [render])).collect();
+            parameters = b.formal_parameters([]);
+            parameters.rest = Some(b.rest_parameter("$$args"));
+        }
+        parameters
+            .items
+            .insert(0, b.parameter(b.binding("$$renderer")));
         let mut declarations = Vec::new();
         if self.development.dev {
             let validate = b.runtime("validate_snippet_args", [b.id("$$renderer")]);
@@ -88,14 +111,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             let prevent = b.runtime("prevent_snippet_stringification", [name]);
             declarations.push(b.statement(prevent));
         }
-        let mut parameters = vec![b.parameter(b.binding("$$renderer"))];
-        parameters.extend(self.parameters(snippet.parameters));
-        let mut declaration = b.function_declaration(
-            self.snippet_name(snippet),
-            b.formal_parameters(parameters),
-            body,
-            false,
-        );
+        let mut declaration =
+            b.function_declaration(self.snippet_name(snippet), parameters, body, false);
         if let Statement::FunctionDeclaration(function) = &mut declaration
             && let Some(id) = &mut function.id
         {
@@ -119,24 +136,29 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             unreachable!("a render tag")
         };
         let (call, optional) = render_call(self.javascript.get_expression(expression));
-        let mut callee = self
-            .rewrite()
-            .expression(call.callee.get_inner_expression());
+        let mut promises = Promises::default();
+        let mut lower = |e| {
+            let value = self.rewrite().expression(e);
+            self.promise(value, &self.waits.of_expression(e), &mut promises)
+        };
+        let mut callee = lower(call.callee.get_inner_expression());
         if self.development.dev && is_dynamic_render(self.res, call) {
             let mut validated = vec![callee];
             validated.extend(optional.then(|| b.boolean(true)));
             callee = b.runtime("validate_snippet", validated);
         }
         let mut arguments = vec![b.id("$$renderer")];
-        arguments
-            .extend(render_arguments(call).map(|argument| self.rewrite().expression(argument)));
+        arguments.extend(render_arguments(call).map(lower));
         let call = if optional {
             b.optional_call(callee, arguments)
         } else {
             b.call(callee, arguments)
         };
-        template.statement(b.statement(call));
-        if !standalone {
+        // The comments around a child that waits end the tag too.
+        let ends = !standalone && !promises.is_async();
+        let call = [b.statement(call)];
+        template.statements(self.after_promises(promises, Child::Block, call));
+        if ends {
             template.text(EMPTY_COMMENT);
         }
     }

@@ -3,9 +3,9 @@
 
 use oxc_allocator::TakeIn;
 use oxc_ast::ast::{
-    Argument, ArrayExpressionElement, BinaryOperator, Expression, MemberExpression,
+    Argument, ArrayExpressionElement, BinaryOperator, Expression, ForOfStatement, MemberExpression,
 };
-use oxc_ast_visit::VisitMut;
+use oxc_ast_visit::{VisitMut, walk_mut};
 use oxc_span::Span;
 
 use super::ScriptRewrite;
@@ -160,6 +160,24 @@ impl<'o> ScriptRewrite<'_, 'o> {
         self.visit_expression(&mut argument);
         awaited.argument = b.runtime("track_reactivity_loss", [argument]);
         Some(b.call(it.take_in(b), []))
+    }
+
+    /// Upstream's development `ForOfStatement`: as [`Self::awaited`], for each value a
+    /// `for await` of an async function waits for.
+    pub(super) fn for_awaited(&mut self, it: &mut ForOfStatement<'o>) {
+        if self.assigns_in_body(it) {
+            return;
+        }
+        walk_mut::walk_for_of_statement(self, it);
+        if it.r#await
+            && self.experimental_async
+            && self.client_dev()
+            && self.within.awaits
+            && !self.ignored(it.span, "await_reactivity_loss")
+        {
+            let b = self.b;
+            it.right = b.runtime("for_await_track_reactivity_loss", [it.right.take_in(b)]);
+        }
     }
 
     /// `f` outside any async function, as upstream visits a `$derived`'s argument.

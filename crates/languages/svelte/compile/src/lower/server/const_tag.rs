@@ -2,16 +2,38 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, Node
 use rsvelte_typescript_tree::DeclarationIdentifier;
 
 use super::ServerCompilationContext;
+use crate::input::Target;
 use crate::lower::script;
 
-impl<'o> ServerCompilationContext<'_, 'o> {
+impl ServerCompilationContext<'_, '_> {
     /// Upstream `DeclarationTag` (server): declared with the fragment's `{@const}`s.
     pub(super) fn declaration_tag(
-        &self,
+        &mut self,
+        identifier: CompilerNodeIdentifier,
         declaration: DeclarationIdentifier,
-    ) -> Vec<oxc_ast::ast::Statement<'o>> {
+    ) {
+        if self.schedule(identifier, declaration) {
+            return;
+        }
         let declaration = self.javascript.get_declaration(declaration);
-        script::lower_declaration_tag(&mut self.rewrite(), declaration, &self.names)
+        let lowered = script::lower_declaration_tag(&mut self.rewrite(), declaration, &self.names);
+        self.snippets.extend(lowered);
+    }
+
+    /// Declares the names of a declaration that waits, and assigns them in a step.
+    fn schedule(
+        &mut self,
+        identifier: CompilerNodeIdentifier,
+        declaration: DeclarationIdentifier,
+    ) -> bool {
+        let Some(scheduled) = self.waits.scheduled(identifier) else {
+            return false;
+        };
+        let declaration = self.javascript.get_declaration(declaration);
+        let step = script::declaration_step(&mut self.rewrite(), declaration, &self.names);
+        self.snippets.extend(step.declared);
+        (self.steps).push(self.b, &self.waits, Target::Server, scheduled, step.run);
+        true
     }
 
     /// Upstream `ConstTag` (server): `const x = init`, declared before the fragment's markup.
@@ -21,6 +43,9 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         else {
             unreachable!("a const tag")
         };
+        if self.schedule(identifier, declaration) {
+            return;
+        }
         let d = &self.javascript.get_declaration(declaration).declarations[0];
         let mut rewrite = self.rewrite();
         let mut declarator = rewrite.declarator(d);
