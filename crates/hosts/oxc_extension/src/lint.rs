@@ -7,8 +7,7 @@ use std::sync::Arc;
 use oxc_diagnostics::OxcDiagnostic;
 use oxc_linter::loader::JavaScriptSource;
 use oxc_linter::{
-    AllowWarnDeny, Fix, FixKind, HostFile, HostLinter, HostPlugin, HostRule, Message,
-    PossibleFixes, RuleCategory,
+    Fix, FixKind, HostFile, HostLinter, HostPlugin, HostRule, Message, PossibleFixes, RuleCategory,
 };
 use oxc_span::SourceType;
 use rsvelte_kernel::computation::database::DocumentContext;
@@ -17,14 +16,15 @@ use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::performance::stack;
 use rsvelte_kernel::source::document::Document;
 use rsvelte_lint_runner::catalog::Category;
-use rsvelte_svelte_lint::{Configuration, Directives, LintSettings};
-use rsvelte_typescript_semantic::globals::{Declared, Setting};
+use rsvelte_svelte_lint::{Configuration, LintSettings};
 use serde::Deserialize;
 use serde_json::value::{RawValue, to_raw_value};
 
 use crate::panic_message;
 
+mod configurations;
 mod document;
+use configurations::Configurations;
 pub use document::lint_document;
 
 /// The prefix of the Svelte rules in oxlint's configuration.
@@ -61,7 +61,10 @@ pub fn svelte(register_files: impl FnOnce(&mut Registry)) -> Arc<HostPlugin> {
         module_extensions: MODULES.iter().map(|&ext| ext.to_owned()).collect(),
         rules,
         builtin_rules,
-        linter: Arc::new(Svelte { registry }),
+        linter: Arc::new(Svelte {
+            registry,
+            configurations: Configurations::default(),
+        }),
     })
 }
 
@@ -80,6 +83,7 @@ const fn category(category: Category) -> RuleCategory {
 /// The linter of every file, with the facts about the files around them it has read.
 struct Svelte {
     registry: Registry,
+    configurations: Configurations,
 }
 
 impl HostLinter for Svelte {
@@ -174,7 +178,7 @@ impl HostLinter for Svelte {
 impl Svelte {
     fn lint_file(&self, file: &HostFile<'_>) -> Vec<Message> {
         let (path, source_text) = (file.path, file.source_text);
-        let configuration = configuration(file);
+        let configuration = self.configurations.of(file);
         let Ok(document) =
             Document::new(path.to_string_lossy().into_owned(), source_text.to_owned())
         else {
@@ -227,58 +231,6 @@ fn check(name: &str, options: &[serde_json::Value]) -> Result<(), String> {
 
 fn is_component(path: &Path) -> bool {
     path.extension().is_some_and(|ext| ext == "svelte")
-}
-
-/// The Svelte linter's configuration of `file`: its rules, `settings.svelte`, the globals `env`
-/// and `globals` declare, and oxlint's directive comments. oxlint has checked the options and the
-/// settings when it read the configuration.
-fn configuration(file: &HostFile<'_>) -> Configuration {
-    let settings = (file.settings)
-        .and_then(|settings| settings.get(PLUGIN))
-        .and_then(|settings| LintSettings::deserialize(settings).ok())
-        .unwrap_or_default();
-    let mut configuration = Configuration::new(settings);
-    configuration.declare_globals(globals(file));
-    configuration.directives(Directives::Oxlint {
-        report_unused: file.report_unused_directives.map(severity),
-    });
-    for rule in file.rules {
-        let name = if rule.plugin == PLUGIN {
-            format!("{PLUGIN}/{}", rule.name)
-        } else {
-            rule.name.to_owned()
-        };
-        let options: Vec<Box<RawValue>> = (rule.options.iter())
-            .filter_map(|option| to_raw_value(option).ok())
-            .collect();
-        // A rule that needs options and has none does nothing, as in oxlint, which has checked
-        // the options it was given.
-        let _needs_options = configuration.rule(&name, severity(rule.severity), &options, &[]);
-    }
-    configuration
-}
-
-const fn severity(severity: AllowWarnDeny) -> Severity {
-    match severity {
-        AllowWarnDeny::Deny => Severity::Error,
-        AllowWarnDeny::Warn | AllowWarnDeny::Allow => Severity::Warning,
-    }
-}
-
-/// The globals of `file`: those of each environment `env` turns on, from oxlint's own table, and
-/// then `globals` over them.
-fn globals(file: &HostFile<'_>) -> Declared {
-    let environments = (file.env.iter())
-        .filter_map(|env| javascript_globals::GLOBALS.get(env))
-        .flat_map(|set| {
-            set.keys()
-                .map(move |&name| (name, Setting::flag(set.get(name) == Some(&true))))
-        });
-    let configured = file
-        .globals
-        .iter()
-        .map(|&(name, writable)| (name, writable.map_or(Setting::Off, Setting::flag)));
-    Declared::with_settings(environments.chain(configured))
 }
 
 /// oxlint's form of a finding: `svelte(rule)` or `eslint(rule)` as the code.
