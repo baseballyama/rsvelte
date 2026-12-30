@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
-use base::{Asked, BaseProject, base_project, described};
+use base::{Asked, BaseProject, base_project, listed_project};
 use overlay::{overlay_roots, tsconfig_json};
 use oxc_allocator::Allocator;
 use oxc_parser::Parser;
@@ -268,20 +268,9 @@ impl Tsc {
             javascript,
             paths,
         };
-        if let Some((opened, mapped)) = listed {
-            let mapped = mapped || req.mapped_files.iter().any(Option::is_some);
-            let own = if as_listed(req, &opened.project, mapped) {
-                described(&mut session, asked, &opened, layer)?
-            } else {
-                None
-            };
-            // The listing projects a component as its file alone says, so only a project without
-            // one reads as the check's.
-            if own.is_some() && !mapped {
-                left.check = Some(opened.project);
-            } else {
-                session.release(opened.project.snapshot)?;
-            }
+        if let Some(listed) = listed {
+            let (own, check) = listed_project(&mut session, asked, listed, layer)?;
+            left.check = check;
             if let Some(own) = own {
                 return Ok((session, left, own));
             }
@@ -366,20 +355,6 @@ impl Tsc {
             idle: Vec::new(),
         }
     }
-}
-
-/// Whether the `listed` project imports what the check's documents do: it read each file from the
-/// disk, with the script of one that is not checked, and a component that is read by its
-/// declaration at a path the check may not hold.
-fn as_listed(req: &CheckRequest<'_>, listed: &Project, mapped: bool) -> bool {
-    let from_disk = || req.from_disk.iter().all(|from_disk| *from_disk);
-    let sources = || {
-        listed
-            .root_files
-            .iter()
-            .any(|root| declared::is_source(root))
-    };
-    req.stand_ins.is_empty() && (!mapped || from_disk() && !sources())
 }
 
 /// What listing the project's files left for the check: how long it took to open the project,

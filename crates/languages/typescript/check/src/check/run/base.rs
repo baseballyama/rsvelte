@@ -64,6 +64,44 @@ pub(super) struct Asked<'a> {
     pub(super) paths: &'a [PathBuf],
 }
 
+/// The project of the tsconfig, as the listing `opened` it, where that can say it, with the
+/// project the check may check where it adds nothing: one whose program holds no `mapped` file.
+/// The checker frees the listing's snapshot unless that project is returned.
+pub(super) fn listed_project(
+    session: &mut Session,
+    asked: Asked<'_>,
+    (opened, mapped): (Opened, bool),
+    layer: &mut Layer,
+) -> Result<(Option<BaseProject>, Option<Project>), String> {
+    let mapped = mapped || asked.req.mapped_files.iter().any(Option::is_some);
+    let own = if as_listed(asked.req, &opened.project, mapped) {
+        described(session, asked, &opened, layer)?
+    } else {
+        None
+    };
+    // The listing projects a component as its file alone says, so only a project without one
+    // reads as the check's.
+    if own.is_some() && !mapped {
+        return Ok((own, Some(opened.project)));
+    }
+    session.release(opened.project.snapshot)?;
+    Ok((own, None))
+}
+
+/// Whether the `listed` project imports what the check's documents do: it read each file from the
+/// disk, with the script of one that is not checked, and a component that is read by its
+/// declaration at a path the check may not hold.
+fn as_listed(req: &CheckRequest<'_>, listed: &Project, mapped: bool) -> bool {
+    let from_disk = || req.from_disk.iter().all(|from_disk| *from_disk);
+    let sources = || {
+        listed
+            .root_files
+            .iter()
+            .any(|root| declared::is_source(root))
+    };
+    req.stand_ins.is_empty() && (!mapped || from_disk() && !sources())
+}
+
 /// The project of the tsconfig, opened with the projections in `store`.
 pub(super) fn base_project(
     session: &mut Session,
@@ -117,7 +155,7 @@ fn open(
 
 /// What the overlay keeps of the `opened` project; `None` where only a project that holds the
 /// projections can say it.
-pub(super) fn described(
+fn described(
     session: &mut Session,
     asked: Asked<'_>,
     opened: &Opened,
