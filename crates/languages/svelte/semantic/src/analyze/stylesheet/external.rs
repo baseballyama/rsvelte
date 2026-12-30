@@ -41,7 +41,7 @@ impl External<'_> {
                 continue;
             };
             for selector in selectors {
-                self.nested(&selector.parts, in_global);
+                self.nested(&selector.parts, in_global, false);
                 if self.needs_no_element(selector, in_global) {
                     self.used[selector.id as usize] = true;
                 }
@@ -93,22 +93,69 @@ impl External<'_> {
     }
 
     /// Marks the selectors in the arguments of pseudo-classes; those of a global compound all count
-    /// as used.
-    fn nested(&mut self, parts: &[RelativeSelector], in_global: bool) {
+    /// as used, at any depth.
+    fn nested(&mut self, parts: &[RelativeSelector], in_global: bool, inside_global: bool) {
         for part in parts {
-            let inside_global = is_global(self.source, part);
+            let inside_global = inside_global || is_global(self.source, part);
             for simple in &part.simple {
                 if let Simple::PseudoClass { selectors, .. } = simple {
                     for inner in selectors {
                         if inside_global || self.needs_no_element(inner, in_global) {
                             self.used[inner.id as usize] = true;
                         }
-                        self.nested(&inner.parts, in_global);
+                        self.nested(&inner.parts, in_global, inside_global);
                     }
                 }
             }
         }
     }
+}
+
+/// Per selector of a rule: whether a compound of its rule, or of one around it, can select an
+/// element outside the component, or the outermost holds a `:root` or a `:global(...)`.
+pub(super) fn names_outside(
+    source: &str,
+    sheet: &StyleSheet,
+    outside: &IndexVector<RuleIdentifier, bool>,
+) -> Vec<bool> {
+    fn walk(
+        source: &str,
+        rules: &[Rule],
+        around: Option<bool>,
+        reaches: &impl Fn(RuleIdentifier) -> bool,
+        out: &mut [bool],
+    ) {
+        for rule in rules {
+            let inside = if let RuleKind::Style { selectors, .. } = &rule.kind {
+                let mut parts = selectors.iter().flat_map(|selector| &selector.parts);
+                let found = around == Some(true)
+                    || parts.any(|part| {
+                        reaches_outside(source, part, reaches)
+                            || around.is_none() && holds_root_or_global(source, part)
+                    });
+                for selector in selectors {
+                    out[selector.id as usize] = found;
+                }
+                Some(found)
+            } else {
+                around
+            };
+            walk(source, &rule.children, inside, reaches, out);
+        }
+    }
+    let mut out = vec![false; sheet.selector_count as usize];
+    walk(source, &sheet.rules, None, &|rule| outside[rule], &mut out);
+    out
+}
+
+fn holds_root_or_global(source: &str, compound: &RelativeSelector) -> bool {
+    compound.simple.iter().any(|simple| match simple {
+        Simple::PseudoClass { arguments, .. } => {
+            simple.is_pseudo(source, &["root"])
+                || arguments.is_some() && simple.is_pseudo(source, &["global"])
+        }
+        _ => false,
+    })
 }
 
 /// Whether a compound adds to its `&` only what an element outside the component can meet: an

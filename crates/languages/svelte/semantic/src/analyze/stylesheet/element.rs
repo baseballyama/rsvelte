@@ -2,7 +2,7 @@ use rsvelte_stylesheet_semantic::matcher::{self, Element, Match};
 use rsvelte_stylesheet_syntax::syntax_tree::{RuleIdentifier, RuleKind};
 
 use super::{El, is_dom};
-use crate::compiler_syntax_tree::{self, AttributeValue, NodeKind};
+use crate::compiler_syntax_tree::{self, AttributeValue, CompilerNodeIdentifier, NodeKind};
 
 impl El<'_> {
     fn element(&self) -> &compiler_syntax_tree::Element {
@@ -88,6 +88,12 @@ impl FromBoolean for Match {
 }
 
 impl Element for El<'_> {
+    type Key = CompilerNodeIdentifier;
+
+    fn key(&self) -> CompilerNodeIdentifier {
+        self.identifier
+    }
+
     fn text<'a>(
         &'a self,
         source: &'a str,
@@ -98,6 +104,10 @@ impl Element for El<'_> {
 
     fn rule_reaches_outside(&self, rule: RuleIdentifier) -> bool {
         self.facts.outside[rule]
+    }
+
+    fn rule_names_outside(&self, selector: u32) -> bool {
+        self.facts.names_outside()[selector as usize]
     }
 
     fn nesting(&self, rule: RuleIdentifier) -> bool {
@@ -123,10 +133,6 @@ impl Element for El<'_> {
         self.facts
             .topology()
             .unknown_sibling(self.identifier, adjacent)
-    }
-
-    fn same(&self, other: Self) -> bool {
-        self.identifier == other.identifier
     }
 
     fn tag_name(&self) -> Option<&str> {
@@ -259,15 +265,6 @@ impl Element for El<'_> {
         self.facts
             .topology()
             .previous(self.identifier, adjacent)
-            .map(|identifier| Self {
-                identifier,
-                ..*self
-            })
-    }
-
-    fn first_child(&self) -> Option<Self> {
-        self.facts.topology().links[self.identifier]
-            .first
             .map(|identifier| Self {
                 identifier,
                 ..*self

@@ -3,7 +3,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_semantic::matcher::{is_explicitly_global, is_global};
 use rsvelte_stylesheet_syntax::properties::names_keyframes;
 use rsvelte_stylesheet_syntax::syntax_tree::{
-    Combinator, ComplexSelector, Rule, RuleKind, Simple, StyleSheet,
+    Combinator, ComplexSelector, RelativeSelector, Rule, RuleKind, Simple, StyleSheet,
 };
 
 mod keyframes;
@@ -339,7 +339,7 @@ impl Renderer<'_> {
                 if !bare_global {
                     for selector in selectors {
                         if self.mode != RenderMode::Minify || global || self.used(selector) {
-                            self.strip_globals(selector);
+                            self.strip_globals(selector, !global);
                         }
                     }
                 }
@@ -357,12 +357,7 @@ impl Renderer<'_> {
                     );
                     self.comment(Span::new(block.end_offset - 1, block.end_offset), "/*");
                 } else if !global {
-                    self.prune(selectors);
-                    for selector in selectors {
-                        if self.used(selector) {
-                            self.selector(selector, inherited_bump, true);
-                        }
-                    }
+                    self.arguments(selectors, inherited_bump, true);
                     // A selector that scopes something bumps the rules inside, even an unused one.
                     child_bump |= selectors
                         .iter()
@@ -396,7 +391,8 @@ impl Renderer<'_> {
         }
     }
 
-    fn strip_globals(&mut self, selector: &ComplexSelector) {
+    /// `prune`: whether unused arguments are taken out, and with them their `:global`s.
+    fn strip_globals(&mut self, selector: &ComplexSelector, prune: bool) {
         for (index, relative) in selector.parts.iter().enumerate() {
             for simple in &relative.simple {
                 if let Simple::PseudoClass {
@@ -432,8 +428,13 @@ impl Renderer<'_> {
             }
             for simple in &relative.simple {
                 if let Simple::PseudoClass { selectors, .. } = simple {
+                    let removes = prune
+                        && self.mode == RenderMode::Minify
+                        && self.has_scoped_arguments(relative, simple);
                     for selector in selectors {
-                        self.strip_globals(selector);
+                        if !removes || self.used(selector) {
+                            self.strip_globals(selector, prune);
+                        }
                     }
                 }
             }
@@ -480,22 +481,29 @@ impl Renderer<'_> {
         }
         for relative in &selector.parts {
             for simple in &relative.simple {
-                if let Simple::PseudoClass {
-                    name, selectors, ..
-                } = simple
-                    && !relative.global
-                    && matches!(name.text(self.source), "is" | "where" | "has" | "not")
+                if let Simple::PseudoClass { selectors, .. } = simple
+                    && self.has_scoped_arguments(relative, simple)
                 {
-                    let negated = name.text(self.source) == "not";
-                    if prune && !negated {
-                        self.prune(selectors);
-                    }
-                    for nested in selectors {
-                        if !prune || negated || self.used(nested) {
-                            self.selector(nested, bumped, prune && !negated);
-                        }
-                    }
+                    self.arguments(selectors, bumped, prune);
                 }
+            }
+        }
+    }
+
+    fn has_scoped_arguments(&self, relative: &RelativeSelector, simple: &Simple) -> bool {
+        !relative.global && simple.is_pseudo(self.source, &["is", "where", "has", "not"])
+    }
+
+    /// The selectors of a list. Svelte also writes the scopes an unused one holds, inside the
+    /// comment around it, but marks nothing more in it as unused.
+    fn arguments(&mut self, selectors: &[ComplexSelector], bumped: bool, prune: bool) {
+        if prune {
+            self.prune(selectors);
+        }
+        for selector in selectors {
+            let used = !prune || self.used(selector);
+            if used || self.mode != RenderMode::Minify {
+                self.selector(selector, bumped, prune && used);
             }
         }
     }

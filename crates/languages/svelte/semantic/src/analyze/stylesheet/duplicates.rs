@@ -48,20 +48,19 @@ impl<'a> Duplicates<'a> {
             used: Vec::new(),
             scoped: Vec::new(),
         };
+        // A mark set before `run` is one that an identical selector has too.
         run(
             &mut |id| {
-                used[id as usize] = true;
-                marks.used.push(id - marks.selector);
+                if !std::mem::replace(&mut used[id as usize], true) {
+                    marks.used.push(id - marks.selector);
+                }
             },
             &mut |id| {
-                scoped[id as usize] = true;
-                marks.scoped.push(id - marks.relative);
+                if !std::mem::replace(&mut scoped[id as usize], true) {
+                    marks.scoped.push(id - marks.relative);
+                }
             },
         );
-        marks.used.sort_unstable();
-        marks.used.dedup();
-        marks.scoped.sort_unstable();
-        marks.scoped.dedup();
         self.seen.insert(key, marks);
     }
 }

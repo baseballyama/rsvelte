@@ -245,6 +245,8 @@ fn in_head(tree: &CompilerSyntaxTree) -> IndexVector<CompilerNodeIdentifier, boo
     marks
 }
 
+/// The classes an element needs before the match reads any argument. A pseudo-class before a class
+/// marks what its arguments select, even on an element without the class.
 fn selector_classes<'a>(
     selector: &'a ComplexSelector,
     sheet: &'a StyleSheet,
@@ -257,6 +259,7 @@ fn selector_classes<'a>(
         .find(|relative| !matcher::is_global(source, relative))
         .into_iter()
         .flat_map(|relative| matcher::tested(source, relative))
+        .take_while(|simple| !simple.holds_selectors())
         .filter_map(|simple| match simple {
             Simple::Class { name, .. } => Some(sheet.text(*name, source)),
             _ => None,
