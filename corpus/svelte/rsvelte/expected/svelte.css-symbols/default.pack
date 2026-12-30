@@ -4221,6 +4221,8 @@
 [{"name":".a","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":3,"character":19}}},{"name":".b","containerName":"style","range":{"start":{"line":3,"character":24},"end":{"line":3,"character":43}}}]
 === 114 pattern/css/a-rule-between-markup-comment-tokens.svelte	symbols.json
 [{"name":".a","containerName":"style","range":{"start":{"line":3,"character":6},"end":{"line":3,"character":24}}}]
+=== 269 pattern/css/assumed-arguments-that-hold-selectors.svelte	symbols.json
+[{"name":".b:is(.f .b:not(.x .y))","containerName":"style","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":2}}},{"name":".c:where(.f :has(+ .d))","containerName":"style","range":{"start":{"line":10,"character":1},"end":{"line":12,"character":2}}}]
 === 512 pattern/css/attribute-selector-value-escapes.svelte	symbols.json
 [{"name":"[data-x='a\\20 b']","containerName":"style","range":{"start":{"line":3,"character":1},"end":{"line":5,"character":2}}},{"name":"[data-y=a\\62]","containerName":"style","range":{"start":{"line":6,"character":1},"end":{"line":8,"character":2}}},{"name":"[data-w='a\\20 b']","containerName":"style","range":{"start":{"line":9,"character":1},"end":{"line":11,"character":2}}},{"name":"[data\\2d x='a b']","containerName":"style","range":{"start":{"line":12,"character":1},"end":{"line":14,"character":2}}}]
 === 113 pattern/css/empty-declaration.svelte	symbols.json

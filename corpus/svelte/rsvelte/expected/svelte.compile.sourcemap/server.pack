@@ -5189,6 +5189,9 @@
 === 32 pattern/css/a-rule-between-markup-comment-tokens.svelte	js.map
 {"version":3,"mappings":";;;;"}
 
+=== 32 pattern/css/assumed-arguments-that-hold-selectors.svelte	js.map
+{"version":3,"mappings":";;;;"}
+
 === 32 pattern/css/attribute-selector-value-escapes.svelte	js.map
 {"version":3,"mappings":";;;;"}
 

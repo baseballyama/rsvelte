@@ -6705,6 +6705,9 @@ bca7bfc0acffc5f27c8fb60b91a0b13cf5f8ea70caedd4c31b740107965efd57
 === 65 pattern/css/a-rule-between-markup-comment-tokens.svelte	ast.sha256
 75640e2b2f24e9123bc1ff95d4bb6655ff405610ffd80a022888b323ffaca654
 
+=== 65 pattern/css/assumed-arguments-that-hold-selectors.svelte	ast.sha256
+0d99c1f835429dbcaeae0dc8fae6232056881bd668bb47935ee5fe4f2c18b827
+
 === 65 pattern/css/attribute-selector-value-escapes.svelte	ast.sha256
 746aebe9cd65807a0bb08407108ca3b09a8df05ad907cd753ef457a9c90d74cd
 
