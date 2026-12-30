@@ -376,3 +376,37 @@ fn an_element_that_misses_the_selector_is_not_scoped() {
         });
     }
 }
+
+#[test]
+fn what_an_assumed_argument_holds_is_scoped() {
+    // From the official compiler: a rule that stays for an argument nobody can check needs the
+    // elements that the argument's own `:has(...)`, `:is(...)` and `:not(...)` select.
+    let nested = "<section class=\"s\"><div class=\"a\"><p class=\"b\"></p></div></section>";
+    let flat =
+        "<div class=\"a\"><p class=\"b\"></p><span class=\"c\"></span><em class=\"d\"></em></div>";
+    for (markup, selector, scoped) in [
+        (nested, "p:is(.f p:not(.x .c))", &["s", "a", "b"][..]),
+        (nested, ".b:is(.f ~ .b:not(.x + .c))", &["s", "a", "b"]),
+        (nested, "p:is(.f div:is(.a) p)", &["a", "b"]),
+        (nested, "p:is(.f p:not(.c))", &["b"]),
+        (nested, "p:is(.f p:has(.c))", &["b"]),
+        (nested, "p:is(.f q:not(.x .c) p)", &["b"]),
+        (flat, ".c:where(.f :has(+ .d))", &["c", "d"]),
+        (flat, "span:is(.f span:has(+ em))", &["c", "d"]),
+        (flat, "span:is(.f p:has(~ em) + span)", &["b", "c", "d"]),
+        (flat, "span:is(.f span:is(.g span:has(+ em)))", &["c", "d"]),
+    ] {
+        let source = format!("{markup}<style>{selector} {{ color: red }}</style>");
+        analyzed(&source, |_, lowered, analysis| {
+            let actual: Vec<&str> = (lowered.nodes.iter_enumerated())
+                .filter(|&(identifier, _)| analysis.scoped[identifier])
+                .map(|(_, node)| {
+                    let element = &source[node.span.start_offset as usize..];
+                    element.split('"').nth(1).expect("each element has a class")
+                })
+                .collect();
+            assert_eq!(actual, scoped, "{selector}");
+            assert!(analysis.stylesheet_used[0], "{selector}");
+        });
+    }
+}

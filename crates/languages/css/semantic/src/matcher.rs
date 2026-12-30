@@ -93,6 +93,9 @@ pub type Reached<E> = FxHashMap<(u32, <E as Element>::Key), Fit>;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fit {
     No,
+    /// It does not fit, and what its arguments hold is marked for a selector that is taken to
+    /// match.
+    Assumed,
     /// It fits, and the elements that make it fit are not marked yet.
     Tentative,
     Marked,
@@ -105,6 +108,7 @@ pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E)
         selector,
         Unmarked,
         &mut Reached::<E>::default(),
+        true,
     )
     .selects(selector, el)
 }
@@ -119,7 +123,7 @@ pub fn record<E: Element>(
     reached: &mut Reached<E>,
 ) {
     reached.clear();
-    let mut matcher = Matcher::new(source_text, selector, marks, reached);
+    let mut matcher = Matcher::new(source_text, selector, marks, reached, false);
     for element in elements {
         matcher.selects(selector, element);
     }
@@ -144,6 +148,7 @@ struct Matcher<'a, E: Element, M> {
     reached: &'a mut Reached<E>,
     /// The match is inside an argument of a compound that the element may still miss, so it marks
     /// no element. Svelte marks them, and gives its class to elements that no selector matches.
+    /// A match that only asks is so from the start.
     tentative: bool,
 }
 
@@ -153,13 +158,14 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         selector: &ComplexSelector,
         marks: M,
         reached: &'a mut Reached<E>,
+        tentative: bool,
     ) -> Self {
         Self {
             source,
             selector: selector.id,
             marks,
             reached,
-            tentative: false,
+            tentative,
         }
     }
 
@@ -186,7 +192,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         }
         let key = (next.id, el.key());
         match self.reached.get(&key) {
-            Some(Fit::No) => return false,
+            Some(Fit::No | Fit::Assumed) => return false,
             Some(Fit::Marked) => return true,
             Some(Fit::Tentative) if self.tentative => return true,
             _ => {}
@@ -211,17 +217,13 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     fn fits(&mut self, parts: &[RelativeSelector], el: E, direction: Direction) -> bool {
         let (next, rest) = direction.next(parts);
         let nests = next.simple.iter().any(Simple::holds_selectors);
-        let tentative = self.tentative;
-        self.tentative |= nests;
-        let fits_compound = self.compound(next, el);
-        self.tentative = tentative;
-        let matched = fits_compound
+        let matched = self.tries(next, el)
             && match direction {
                 Direction::Backward => self.before(next, rest, el),
                 Direction::Forward => rest.is_empty() || self.after(rest, el),
             };
         if matched {
-            if nests && !tentative {
+            if nests && !self.tentative {
                 self.compound(next, el);
             }
             self.mark(el);
@@ -230,6 +232,15 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
             }
         }
         matched
+    }
+
+    /// [`Self::compound`] without the marks of its arguments, which `el` may still miss.
+    fn tries(&mut self, relative: &RelativeSelector, el: E) -> bool {
+        let tentative = self.tentative;
+        self.tentative |= relative.simple.iter().any(Simple::holds_selectors);
+        let fits = self.compound(relative, el);
+        self.tentative = tentative;
+        fits
     }
 
     /// Whether `rest`, the compounds before `last`, fit the elements that its combinator leads to
@@ -243,27 +254,14 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         let combinator = last
             .combinator
             .expect("every compound after the first has a combinator");
-        let mut found = false;
-        match combinator {
-            Combinator::Child => {
-                for at in el.parents() {
-                    found |= self.reach(rest, at, Direction::Backward);
-                }
-            }
-            Combinator::Descendant => {
-                for at in el.ancestors() {
-                    found |= self.reach(rest, at, Direction::Backward);
-                }
-            }
-            Combinator::NextSibling | Combinator::SubsequentSibling => {
-                for at in el.previous_siblings(combinator == Combinator::NextSibling) {
-                    found |= self.reach(rest, at, Direction::Backward);
-                }
-            }
-            // Table layout decides a cell's column, so Svelte matches it without the column's
-            // selector.
-            Combinator::Column => return true,
+        // Table layout decides a cell's column, so Svelte matches it without the column's selector.
+        if combinator == Combinator::Column {
+            return true;
         }
+        let mut found = false;
+        each_before(combinator, el, |at| {
+            found |= self.reach(rest, at, Direction::Backward);
+        });
         found || leads_outside(combinator, el) && all_outside(self.source, rest, el)
     }
 
@@ -295,21 +293,16 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     /// matches there.
     fn parent_rule(&mut self, el: E, rule: RuleIdentifier, combinator: Option<Combinator>) -> bool {
         let combinator = combinator.unwrap_or(Combinator::Descendant);
+        if combinator == Combinator::Column {
+            return true;
+        }
         let mut matched = false;
-        let mut visit = |candidate: E| {
+        each_before(combinator, el, |candidate| {
             if candidate.nesting(rule) {
                 self.mark(candidate);
                 matched = true;
             }
-        };
-        match combinator {
-            Combinator::Descendant => el.ancestors().for_each(&mut visit),
-            Combinator::Child => el.parents().for_each(&mut visit),
-            Combinator::NextSibling | Combinator::SubsequentSibling => el
-                .previous_siblings(combinator == Combinator::NextSibling)
-                .for_each(&mut visit),
-            Combinator::Column => return true,
-        }
+        });
         matched || leads_outside(combinator, el) && el.rule_reaches_outside(rule)
     }
 
@@ -361,7 +354,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
                 "is" | "where" => {
                     let mut found = false;
                     for selector in selectors {
-                        found |= self.selects(selector, el) || self.assume(selector);
+                        found |= self.selects(selector, el) || self.assume(selector, el);
                     }
                     found
                 }
@@ -385,16 +378,41 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     }
 
     /// In `a :is(b c)`, `b` may be around `a`, which Svelte cannot tell. It takes an argument of
-    /// more than one compound as used, and scopes the compounds but not what their arguments hold.
-    fn assume(&mut self, selector: &ComplexSelector) -> bool {
+    /// more than one compound as used, and scopes the compounds.
+    fn assume(&mut self, selector: &ComplexSelector, el: E) -> bool {
         if selector.parts.len() == 1 {
             return false;
         }
         self.marks.used(selector.id);
-        for relative in scoping(self.source, &selector.parts) {
+        let parts = scoping(self.source, &selector.parts);
+        for relative in parts {
             self.marks.compound(relative);
         }
+        if !self.tentative {
+            self.assume_arguments(parts, el);
+        }
         true
+    }
+
+    /// Marks what the arguments in `parts` select, as far back from `el` as the compounds fit. The
+    /// rule stays for a match that Svelte cannot see, which needs those elements to be scoped.
+    fn assume_arguments(&mut self, parts: &[RelativeSelector], el: E) {
+        let Some((last, rest)) = parts.split_last() else {
+            return;
+        };
+        let mut simple = parts.iter().flat_map(|part| &part.simple);
+        if !simple.any(Simple::holds_selectors)
+            || self.reached.insert((last.id, el.key()), Fit::Assumed) == Some(Fit::Assumed)
+            || !self.tries(last, el)
+        {
+            return;
+        }
+        if last.simple.iter().any(Simple::holds_selectors) {
+            self.compound(last, el);
+        }
+        if let Some(combinator) = last.combinator {
+            each_before(combinator, el, |at| self.assume_arguments(rest, at));
+        }
     }
 
     /// A `:not` uses all that it holds. Svelte cannot tell whether an argument of more than one
@@ -489,6 +507,18 @@ impl Direction {
             Self::Forward => parts.split_first(),
         }
         .expect("a selector goes on to a compound")
+    }
+}
+
+/// Visits the elements that `combinator` leads back to from `el`; a column has none.
+fn each_before<E: Element>(combinator: Combinator, el: E, visit: impl FnMut(E)) {
+    match combinator {
+        Combinator::Child => el.parents().for_each(visit),
+        Combinator::Descendant => el.ancestors().for_each(visit),
+        Combinator::NextSibling | Combinator::SubsequentSibling => el
+            .previous_siblings(combinator == Combinator::NextSibling)
+            .for_each(visit),
+        Combinator::Column => {}
     }
 }
 

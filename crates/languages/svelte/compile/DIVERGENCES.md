@@ -189,6 +189,20 @@ keeps a rule when an element outside can match (`all_outside` in the CSS crate's
 - Test: `a_rule_that_an_element_outside_the_component_completes_is_used` in the semantic crate's
   `analyze/tests.rs`.
 
+## Elements that a selector matches only in part
+
+Svelte puts its class on an element as soon as a part of a selector matches it, and leaves it there
+when the rest does not match. rsvelte gives the class only to elements that the whole selector
+matches, so an element can have no class where svelte gives one. No rule selects such an element.
+
+- In `.z { > :global(div) > .c {} }` with no `.z`, svelte removes the rule and still scopes the
+  `div`.
+- Both keep a rule for an argument that neither can check, as in `.c:is(.f .c:has(+ .d))`. rsvelte
+  then scopes what the argument holds, as svelte does.
+- The upstream bug is item 78 of [#4939](https://github.com/baseballyama/rsvelte/issues/4939).
+- Test: `an_element_that_misses_the_selector_is_not_scoped` in the semantic crate's
+  `analyze/tests.rs`.
+
 ## Custom elements
 
 Svelte's own output fails when it runs in these components, and rsvelte's does not:
