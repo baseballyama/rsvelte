@@ -1,9 +1,8 @@
 //! The facts about a document's project that a host with a file system finds next to it, as
 //! `svelte-eslint-parser` and `eslint-plugin-svelte` find them.
 //!
-//! Each `package.json`, `svelte.config.*` and `vite.config.*` is a [`FileFact`] of its own path,
-//! so a run reads it once for all the documents below it, and a host that invalidates the path
-//! drops it alone.
+//! Each `package.json` is a [`FileFact`] of its own path, and the Svelte configuration one of the
+//! directory that holds it, so a run evaluates each once for all the documents below it.
 
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
@@ -11,6 +10,7 @@ use std::sync::Arc;
 use rsvelte_kernel::computation::database::Facet;
 use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 use rsvelte_kernel::computation::registry::Registry;
+use rsvelte_svelte_compile::svelte_config::DirectoryConfig;
 
 use crate::SvelteConfig;
 
@@ -202,19 +202,6 @@ impl FileFact for InstalledKit {
     }
 }
 
-/// The text of a file that may hold the Svelte configuration; `None` when it is no file.
-struct ConfigSource;
-
-impl FileFact for ConfigSource {
-    type Output = Option<String>;
-
-    const NAME: &'static str = "svelte.lint.svelte_config_file";
-
-    fn read(path: &Path) -> Self::Output {
-        std::fs::read_to_string(path).ok()
-    }
-}
-
 /// The project of the nearest `package.json` above the document (`getProjectRootDir`), with the
 /// version of `SvelteKit` it uses (`getSvelteKitVersion`).
 ///
@@ -277,11 +264,7 @@ pub fn svelte_config_near(files: &FileFacts, document: &Path) -> Result<SvelteCo
         .ancestors()
         .skip(1)
         .filter(|directory| directory.parent().is_some())
-        .find_map(|directory| {
-            crate::svelte_config::in_directory(directory, |file| {
-                (*files.get::<ConfigSource>(file)).clone()
-            })
-        })
+        .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
         .unwrap_or_else(|| Ok(SvelteConfig::default()))
 }
 

@@ -38,7 +38,7 @@ mod tests;
 mod vite;
 mod warning_filter;
 
-pub use directory::in_directory;
+pub use directory::{DirectoryConfig, in_directory};
 pub use vite::parse_vite;
 
 #[derive(Clone, Debug, Default, Deserialize)]

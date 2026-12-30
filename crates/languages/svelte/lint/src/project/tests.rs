@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use rsvelte_kernel::computation::file_facts::FileFacts;
@@ -134,16 +135,35 @@ fn a_svelte_config_is_read_once_until_it_changes() {
         routes(&files, &directory, "b.svelte").as_deref(),
         Some("pages")
     );
-    files.invalidate(&directory.path("a.svelte"));
-    assert_eq!(
-        routes(&files, &directory, "b.svelte").as_deref(),
-        Some("pages")
-    );
     files.invalidate(&directory.path("svelte.config.js"));
     assert_eq!(
         routes(&files, &directory, "b.svelte").as_deref(),
         Some("views")
     );
+}
+
+#[test]
+fn a_svelte_config_is_evaluated_once_for_all_documents() {
+    let directory = Directory::new(&[
+        (
+            "svelte.config.js",
+            "export default { compilerOptions: { warningFilter: (w) => w.code !== 'x' } };",
+        ),
+        ("a.svelte", ""),
+        ("src/b.svelte", ""),
+    ]);
+    let files = FileFacts::default();
+    let handler = |document: &str| {
+        svelte_config_near(&files, &directory.path(document))
+            .expect("the configuration reads")
+            .on_warning
+            .expect("the filter is read")
+    };
+    // Each evaluation builds its own function.
+    assert!(Arc::ptr_eq(
+        &handler("a.svelte").0,
+        &handler("src/b.svelte").0
+    ));
 }
 
 #[test]
