@@ -488,6 +488,9 @@ fn an_open_component_shows_the_code_it_compiles_to() {
     let stylesheet = compiled["css"]["code"].as_str().unwrap_or_default();
     assert!(stylesheet.contains("button.svelte-"), "{stylesheet}");
     assert_eq!(compiled["css"]["map"]["sources"], json!(["Counter.svelte"]));
+    // VS Code's client sends the URI in an array.
+    let listed = client.request("$/getCompiledCode", &json!([uri(&counter)]));
+    assert_eq!(listed, compiled);
     // A component the editor has not opened has no code to show.
     let other = root.join("src/Other.svelte");
     assert_eq!(
@@ -524,6 +527,9 @@ fn a_file_lists_the_module_names_that_import_it() {
     let (mut client, _) = Client::start_with(&root, false, &["--no-typescript"]);
     let button = root.join("src/lib/Button.svelte");
     let references = client.request("$/getFileReferences", &json!(uri(&button)));
+    // VS Code's client sends the URI in an array.
+    let listed = client.request("$/getFileReferences", &json!([uri(&button)]));
+    assert_eq!(listed, references);
     let found: Vec<(String, u64, u64)> = (references.as_array().into_iter().flatten())
         .map(|reference| {
             let file = reference["uri"].as_str().unwrap_or_default();

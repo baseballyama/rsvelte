@@ -142,18 +142,32 @@ impl Client {
 
     /// The result of `method`, answering the server's own requests on the way.
     pub(crate) fn request(&mut self, method: &str, parameters: &Value) -> Value {
+        let message = self.response(method, parameters);
+        assert!(message.get("error").is_none(), "{method}: {message}");
+        // A client rejects a response without one, `null` as for `shutdown` too.
+        let result = message.get("result");
+        result
+            .unwrap_or_else(|| panic!("{method}: {message}"))
+            .clone()
+    }
+
+    /// The error the server answers `method` with.
+    pub(crate) fn refused(&mut self, method: &str, parameters: &Value) -> Value {
+        let message = self.response(method, parameters);
+        let error = message.get("error");
+        error
+            .unwrap_or_else(|| panic!("{method}: {message}"))
+            .clone()
+    }
+
+    fn response(&mut self, method: &str, parameters: &Value) -> Value {
         self.next += 1;
         let id = self.next;
         self.send(&json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": parameters }));
         loop {
             let message = self.receive();
             if message.get("id") == Some(&json!(id)) && message.get("method").is_none() {
-                assert!(message.get("error").is_none(), "{method}: {message}");
-                // A client rejects a response without one, `null` as for `shutdown` too.
-                let result = message.get("result");
-                return result
-                    .unwrap_or_else(|| panic!("{method}: {message}"))
-                    .clone();
+                return message;
             }
             self.answer_or_keep(message);
         }

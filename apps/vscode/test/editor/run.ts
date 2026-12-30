@@ -1,6 +1,6 @@
 // Runs the files the extension's package ships in a real VS Code, against the rsvelte of this
 // repository's debug build:
-// `cargo build -p rsvelte_command_line --bin rsvelte`, then `node --run test:editor`.
+// `cargo build -p rsvelte_command_line -p rsvelte_content_mapper --bins`, then `node --run test:editor`.
 // VSCODE_VERSION picks the version, by default the oldest one package.json accepts.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import path from 'node:path';
 import { runTests } from '@vscode/test-electron';
 import { listFiles, PackageManager } from '@vscode/vsce';
 import { bundle } from '../../build.ts';
+import { PROJECT } from './project.ts';
 
 const here = import.meta.dirname;
 const extension = path.resolve(here, '../..');
@@ -63,10 +64,7 @@ missing;
 	),
 	'node_modules/rsvelte-debug/package.json': '{ "name": "rsvelte-debug" }',
 };
-for (const [file, text] of Object.entries(files)) {
-	fs.mkdirSync(path.dirname(path.join(workspace, file)), { recursive: true });
-	fs.writeFileSync(path.join(workspace, file), text);
-}
+write(workspace, files);
 fs.symlinkSync(built, path.join(workspace, 'node_modules/rsvelte-debug', executable));
 // The type check runs the content mapper beside the program, and the project's svelte and
 // TypeScript, which are this repository's.
@@ -88,12 +86,21 @@ for (const file of ['package.json', '.oxlintrc.json', 'src/Lint.svelte'])
 	fs.copyFileSync(path.join(workspace, file), path.join(other, file));
 fs.symlinkSync(path.join(workspace, 'node_modules'), path.join(other, 'node_modules'), 'junction');
 
+// A third, a SvelteKit project.
+const kit = path.join(scratch, 'kit');
+write(kit, PROJECT);
+fs.symlinkSync(path.join(workspace, 'node_modules'), path.join(kit, 'node_modules'), 'junction');
+
 // Only what `node --run package` puts in the package, so a file it leaves out fails the test.
 const packaged = path.join(scratch, 'package');
 for (const file of await listFiles({ cwd: extension, packageManager: PackageManager.None })) {
 	fs.mkdirSync(path.dirname(path.join(packaged, file)), { recursive: true });
 	fs.copyFileSync(path.join(extension, file), path.join(packaged, file));
 }
+
+const user = path.join(scratch, 'user');
+// A newer VS Code opens its chat, which takes the focus from the editor.
+write(user, { 'User/settings.json': '{ "chat.disableAIFeatures": true }' });
 
 await bundle('test/editor/suite.ts', 'generated/suite.cjs');
 try {
@@ -105,14 +112,23 @@ try {
 		launchArgs: [
 			workspace,
 			other,
+			kit,
 			'--disable-extensions',
 			'--disable-workspace-trust',
 			'--skip-welcome',
 			// Short, since a socket's path has at most 103 bytes on macOS.
-			`--user-data-dir=${path.join(scratch, 'user')}`,
+			`--user-data-dir=${user}`,
 			`--extensions-dir=${path.join(scratch, 'extensions')}`,
 		],
 	});
 } finally {
 	fs.rmSync(scratch, { recursive: true, force: true });
+}
+
+/** Writes each of `texts` at its path below `folder`. */
+function write(folder: string, texts: Record<string, string>): void {
+	for (const [file, text] of Object.entries(texts)) {
+		fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+		fs.writeFileSync(path.join(folder, file), text);
+	}
 }

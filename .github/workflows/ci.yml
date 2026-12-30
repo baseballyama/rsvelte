@@ -112,6 +112,36 @@ jobs:
           PACKAGES: ${{ matrix.packages }}
         run: cargo test --offline $PACKAGES
 
+  vscode:
+    # The extension in a real editor: the oldest version it accepts, and a recent one.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: *no-corpus
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: ./.github/actions/rust
+        with:
+          key: vscode
+      # The test's project uses the workspace's own svelte and TypeScript.
+      - run: pnpm install --frozen-lockfile
+      - run: cargo build --locked -p rsvelte_command_line -p rsvelte_content_mapper --bins
+      - run: xvfb-run --auto-servernum node --run test:editor
+        working-directory: apps/vscode
+      - run: xvfb-run --auto-servernum node --run test:editor
+        working-directory: apps/vscode
+        env:
+          VSCODE_VERSION: 1.151.1
+
   oracle:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
