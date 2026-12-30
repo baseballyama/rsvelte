@@ -1,5 +1,7 @@
 use rsvelte_plugin_interface::{Contract, Function};
 
+use crate::Renderer;
+
 #[derive(Clone, Copy, Debug)]
 pub struct CssHashInput<'a> {
     pub name: &'a str,
@@ -52,4 +54,6 @@ pub struct Configuration {
     pub stylesheet: StylesheetPlacement,
     /// The `experimental.async` option.
     pub experimental_async: bool,
+    /// The `experimental.customRenderer` option.
+    pub renderer: Renderer,
 }

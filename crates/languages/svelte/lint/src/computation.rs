@@ -188,7 +188,7 @@ impl Facet for ConditionTypes {
 }
 
 /// The compiler's warnings and analysis errors as eslint-plugin-svelte compiles the component:
-/// with the `runes` and `experimental.async` of its `svelte.config.js`. `None` when the document
+/// with the `runes` and `experimental` of its `svelte.config.js`. `None` when the document
 /// did not parse.
 #[derive(Debug)]
 pub(crate) struct CompiledForLint;
@@ -203,8 +203,7 @@ impl Artifact for CompiledForLint {
             .facet::<crate::project::SvelteConfiguration>()
             .and_then(|config| config.as_ref().ok());
         // An invalid option stops the compile before any warning.
-        let experimental_async =
-            config.is_some_and(|config| config.experimental_async.enabled().unwrap_or(false));
+        let experimental_async = config.is_some_and(|config| config.is_async().unwrap_or(false));
         rsvelte_svelte_semantic::linting_warnings(
             context,
             config.and_then(|config| config.runes),

@@ -6,7 +6,7 @@ mod lower;
 
 pub use attributes::{Attribute, AttributeValue, Modifiers, Name, StyleValue};
 pub use builder::{spelled_text, text};
-pub use lower::lower;
+pub use lower::{lower, lower_for};
 use rsvelte_kernel::index::{IndexRange, IndexVector};
 use rsvelte_kernel::newtype_index;
 use rsvelte_kernel::source::characters::is_ecmascript_whitespace;
@@ -42,6 +42,8 @@ pub struct CompilerSyntaxTree {
     /// Every `slot="…"` with a static value, in order (upstream `determine_slot`).
     static_slots: Vec<AttributeIdentifier>,
     pub root: Children,
+    /// The component renders with a custom renderer, whose elements are not the DOM's.
+    pub custom_renderer: bool,
 }
 
 /// A slice of [`CompilerSyntaxTree`]'s list of `{@debug}` identifiers.
@@ -382,11 +384,12 @@ impl CompilerSyntaxTree {
     }
 
     /// Upstream `is_customizable_select_element`: a `<select>`, `<optgroup>` or `<option>` that
-    /// holds more than plain options and text.
+    /// holds more than plain options and text, which only the DOM's elements render apart.
     #[must_use]
     pub fn is_customizable_select(&self, el: &Element, source_text: &str) -> bool {
         let tag = el.name.text(source_text);
-        el.kind == ElementKind::Regular
+        !self.custom_renderer
+            && el.kind == ElementKind::Regular
             && matches!(tag, "select" | "optgroup" | "option")
             && self.holds_rich_content(el.children, tag, source_text)
     }

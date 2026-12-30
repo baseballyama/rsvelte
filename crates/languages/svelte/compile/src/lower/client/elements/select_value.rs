@@ -25,7 +25,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     ) {
         let b = self.b;
         let source_text = self.source_text;
-        if !needs_special_value(source_text, tag, attributes) {
+        if self.has_custom_renderer() || !needs_special_value(source_text, tag, attributes) {
             return;
         }
         let value_attribute = attributes

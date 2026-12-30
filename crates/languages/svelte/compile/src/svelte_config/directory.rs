@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use rsvelte_kernel::computation::file_facts::FileFact;
+use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 
 use super::{SvelteConfig, parse_file, parse_vite, vite};
 
@@ -22,6 +22,14 @@ impl FileFact for DirectoryConfig {
     fn read(path: &Path) -> Self::Output {
         in_directory(path, |file| std::fs::read_to_string(file).ok())
     }
+}
+
+/// The configuration nearest above the document `file`, read without running it.
+#[must_use]
+pub fn near(files: &FileFacts, file: &Path) -> Option<Result<SvelteConfig, String>> {
+    let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
+    (file.ancestors().skip(1))
+        .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
 }
 
 /// The configuration of `directory`: the Svelte options its `vite.config.*` passes a plugin, else

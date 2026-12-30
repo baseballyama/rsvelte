@@ -1,3 +1,5 @@
+use rsvelte_svelte_semantic::renderer::Renderer;
+
 use super::{ExperimentalAsync, parse, parse_vite};
 
 /// `kit.files.routes`, `kit: {}` for a `kit` without it, or `none` without a static `kit`.
@@ -330,5 +332,38 @@ fn a_svelte_config_may_be_typescript() {
         });
         let config = config.expect("a config file").expect("it parses");
         assert!(config.transpiles_typescript, "{name}");
+    }
+}
+
+/// The renderer `compilerOptions.experimental: <value>` sets.
+fn renderer(experimental: &str) -> Option<Result<Renderer, String>> {
+    let config = parse(&format!(
+        "export default {{ compilerOptions: {{ experimental: {experimental} }} }};"
+    ));
+    config.expect("the configuration parses").renderer
+}
+
+#[test]
+fn compiler_options_experimental_custom_renderer_is_read_without_running_it() {
+    let module = |module: &str| Some(Ok(Renderer::Enabled(Some(module.to_owned()))));
+    let enabled = Some(Ok(Renderer::Enabled(None)));
+    assert_eq!(renderer("{ customRenderer: 'three' }"), module("three"));
+    assert_eq!(renderer("{ customRenderer: '.three' }"), module(".three"));
+    assert_eq!(renderer("{ customRenderer: true }"), enabled);
+    // What code gives is unknown, but it turns the option on.
+    assert_eq!(renderer("{ customRenderer: () => 'three' }"), enabled);
+    assert_eq!(renderer("{ customRenderer() { return null } }"), enabled);
+    assert_eq!(renderer("{ customRenderer: process.env.THREE }"), enabled);
+    for unset in [
+        "{}",
+        "{ customRenderer: undefined }",
+        "{ ...others }",
+        "options()",
+    ] {
+        assert_eq!(renderer(unset), None, "{unset}");
+    }
+    for invalid in ["false", "null", "1", "{}", "'./three.js'", "'..'"] {
+        let renderer = renderer(&format!("{{ customRenderer: {invalid} }}"));
+        assert!(matches!(renderer, Some(Err(_))), "{invalid}");
     }
 }

@@ -124,6 +124,7 @@ pub enum Location {
 /// Answers [`SvelteConfiguration`] and [`SvelteKit`] from the files around each document. Each
 /// answer is read when a rule first asks for it.
 pub fn register_file_system(registry: &mut Registry) {
+    rsvelte_svelte_compile::svelte_config::register_renderer(registry);
     // A document with a name only is in no project: upstream looks it up from the current
     // directory, which would make its findings depend on where the host runs.
     registry.provide::<SvelteConfiguration>(

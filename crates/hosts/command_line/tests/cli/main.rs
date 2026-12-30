@@ -9,6 +9,7 @@ mod arguments;
 mod check_document;
 mod combined;
 mod configuration;
+mod custom_renderer;
 mod documents;
 mod eslint_plugin;
 mod format;

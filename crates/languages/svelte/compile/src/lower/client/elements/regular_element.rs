@@ -91,7 +91,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let dir = || b.member(node.id(b), "dir");
             l.update.push(b.statement(b.assign_member(dir(), dir())));
         }
-        if tag == "selectedcontent" {
+        if tag == "selectedcontent" && !self.has_custom_renderer() {
             let b = self.b;
             let assign = b.arrow(
                 b.parameters(["$$element"]),

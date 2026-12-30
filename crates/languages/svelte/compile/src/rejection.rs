@@ -11,6 +11,8 @@ pub(crate) enum Reached {
     Scopes,
     /// Checking the `$` names, once it has asked `runes` and before it asks `css`.
     Names,
+    /// Checking the options against the renderer, once it has asked every function but `cssHash`.
+    Options,
     /// The analysis, once it has dropped `rootDir` from the filename.
     Analysis,
 }

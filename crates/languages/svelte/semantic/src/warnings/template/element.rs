@@ -78,6 +78,7 @@ impl<'a> Template<'a> {
         self.checks(tag, name, span, attributes, children, parent, slot_owner);
         let local = name.rsplit(':').next().unwrap_or(name);
         if tag == Tag::Regular
+            && !self.context.custom_renderer
             && self_closing
             && !is_void(local)
             && !is_svg(local)
@@ -162,6 +163,8 @@ impl<'a> Template<'a> {
         }
         if matches!(tag, Tag::Regular | Tag::Dynamic) {
             self.validate_element(at, tag, name, attributes, slot_owner);
+        }
+        if matches!(tag, Tag::Regular | Tag::Dynamic) && !self.context.custom_renderer {
             let mut found = Vec::new();
             self.found.by_target |= a11y::check_element(
                 component,
@@ -182,7 +185,9 @@ impl<'a> Template<'a> {
         }
         if tag == Tag::Regular {
             self.lowercase_component(at, name, span);
-            self.placement(name, span);
+            if !self.context.custom_renderer {
+                self.placement(name, span);
+            }
         }
         if tag == Tag::Component {
             if name == "svelte:component" {

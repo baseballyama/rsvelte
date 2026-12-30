@@ -10,6 +10,7 @@ pub mod javascript_error;
 pub mod legacy;
 pub mod markup_tree;
 pub mod namespaces;
+pub mod renderer;
 pub mod resolve;
 pub mod typescript;
 pub mod warnings;

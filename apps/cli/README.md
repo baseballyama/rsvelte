@@ -130,7 +130,7 @@ component with props, emits, slots, child components or `v-model` yet: it report
 - TypeScript 7.1 or newer (`typescript`, or `@typescript/native-preview`)
 
 For the Svelte compiler's own errors and warnings, `typecheck` reads `compilerOptions.runes`,
-`compilerOptions.experimental.async` and `compilerOptions.warningFilter` from the nearest
+`compilerOptions.experimental` and `compilerOptions.warningFilter` from the nearest
 configuration above each component, as svelte-check does. In a directory with a `vite.config.*`
 that passes options to `sveltekit(...)` or `svelte(...)`, those options win over the
 `svelte.config.*` beside it. Otherwise it reads the directory's `svelte.config.js`, `.cjs` or

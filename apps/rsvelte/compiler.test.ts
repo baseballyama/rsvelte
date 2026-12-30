@@ -388,8 +388,8 @@ test('an option this compiler does not take throws, and its default is taken', (
 		/does not take the option `preserveWhitespace`/,
 	);
 	assert.throws(
-		() => rsvelte.compile('', invalid({ experimental: { customRenderer: true } })),
-		/does not take the option `experimental.customRenderer`/,
+		() => rsvelte.compile('', invalid({ experimental: { other: true } })),
+		/does not take the option `experimental.other`/,
 	);
 	assert.throws(
 		() => rsvelte.compileModule('', invalid({ experimental: { async: 1 } })),

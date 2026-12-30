@@ -242,6 +242,18 @@ impl Registry {
         self
     }
 
+    /// See `ArtifactRegistry::provide_fallback`.
+    pub fn provide_fallback<F: Facet>(
+        &mut self,
+        identifier: &'static str,
+        applies: impl Fn(&Document) -> bool + Send + Sync + 'static,
+        provider: impl Fn(&DocumentContext<'_>) -> F::Output + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.artifacts
+            .provide_fallback::<F>(identifier, applies, provider);
+        self
+    }
+
     /// # Panics
     ///
     /// Never: the list of `C` only ever holds `C::Item`.

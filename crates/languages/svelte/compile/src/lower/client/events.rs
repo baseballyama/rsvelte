@@ -69,7 +69,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let b = self.b;
         let mut event_name = &raw_name[2..];
         // Upstream decides delegation on the name with its `capture` suffix.
-        let delegated = allow_delegation && DELEGATED_EVENTS.contains(&event_name);
+        let delegated = allow_delegation
+            && !self.has_custom_renderer()
+            && DELEGATED_EVENTS.contains(&event_name);
         let capture = if event_name.ends_with("capture")
             && event_name != "gotpointercapture"
             && event_name != "lostpointercapture"

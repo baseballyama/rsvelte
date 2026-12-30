@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use oxc_allocator::Allocator;
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
@@ -8,6 +10,7 @@ use rsvelte_kernel::output::emitter::Emitter;
 use rsvelte_kernel::performance::measurement;
 use rsvelte_kernel::source::document::Document;
 use rsvelte_kernel::source::positions::LineBreaks;
+use rsvelte_svelte_semantic::renderer::RendererOption;
 use rsvelte_svelte_semantic::warnings::Ignores;
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
@@ -75,12 +78,22 @@ pub fn register(registry: &mut Registry) {
 
 pub fn register_with_configuration(registry: &mut Registry, configuration: crate::Configuration) {
     register(registry);
-    let configuration = std::sync::Arc::new(configuration);
-    registry.provide::<crate::computation::CompileConfiguration>(
-        "svelte",
-        |document| rsvelte_svelte_syntax::matches(document) || crate::module::matches(document),
-        move |_| std::sync::Arc::clone(&configuration),
-    );
+    configure(registry, Arc::new(configuration), |document| {
+        rsvelte_svelte_syntax::matches(document) || crate::module::matches(document)
+    });
+}
+
+/// Compiles the documents for which `applies` holds with `configuration`.
+pub(crate) fn configure(
+    registry: &mut Registry,
+    configuration: Arc<crate::Configuration>,
+    applies: fn(&Document) -> bool,
+) {
+    let renderer = configuration.renderer.clone();
+    registry.provide::<RendererOption>("svelte", applies, move |_| renderer.clone());
+    registry.provide::<crate::computation::CompileConfiguration>("svelte", applies, move |_| {
+        Arc::clone(&configuration)
+    });
 }
 
 /// The modern AST, as `parse` writes it, strict or loose.

@@ -70,7 +70,7 @@ fn strings(
             match reached {
                 Reached::Scopes => json.key("before").write_string("runes"),
                 Reached::Names => json.key("before").write_string("css"),
-                Reached::Analysis => &mut json,
+                Reached::Options | Reached::Analysis => &mut json,
             };
             json.end_object();
             vec![json.finish()]

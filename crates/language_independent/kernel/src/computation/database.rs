@@ -61,6 +61,7 @@ struct FacetProvider {
     identifier: &'static str,
     applies: Box<dyn Fn(&Document) -> bool + Send + Sync>,
     compute: Box<dyn Any + Send + Sync>,
+    is_fallback: bool,
 }
 
 #[derive(Default)]
@@ -156,7 +157,27 @@ impl ArtifactRegistry {
             identifier,
             applies: Box::new(applies),
             compute: Box::new(provider),
+            is_fallback: false,
         });
+    }
+
+    /// Registers a provider that answers for a document no [`Self::provide`] handles. Plugins that
+    /// find `F` the same way share one, by its `identifier`.
+    pub(crate) fn provide_fallback<F: Facet>(
+        &mut self,
+        identifier: &'static str,
+        applies: impl Fn(&Document) -> bool + Send + Sync + 'static,
+        provider: impl Fn(&DocumentContext<'_>) -> F::Output + Send + Sync + 'static,
+    ) {
+        let is_answered = (self.facets.get(&TypeIdentifier::of::<F>()))
+            .is_some_and(|entry| entry.providers.iter().any(|p| p.identifier == identifier));
+        if is_answered {
+            return;
+        }
+        self.provide::<F>(identifier, applies, provider);
+        let entry = self.facets.get_mut(&TypeIdentifier::of::<F>());
+        let provider = entry.and_then(|entry| entry.providers.last_mut());
+        provider.expect("just provided").is_fallback = true;
     }
 
     /// Whether a provider handles `document` for facet `F`.
@@ -251,11 +272,16 @@ impl<'a> DocumentContext<'a> {
     /// If more than one provider handles this document for `F`.
     pub fn facet<F: Facet>(&self) -> Option<&F::Output> {
         let entry = self.registry.facets.get(&TypeIdentifier::of::<F>())?;
-        let mut matching = entry
-            .providers
-            .iter()
-            .filter(|p| (p.applies)(self.document));
-        let provider = matching.next()?;
+        let matching = |is_fallback| {
+            (entry.providers.iter())
+                .filter(move |p| p.is_fallback == is_fallback && (p.applies)(self.document))
+        };
+        let mut fallbacks = matching(true);
+        let mut matching = matching(false);
+        let provider = match matching.next() {
+            Some(provider) => provider,
+            None => fallbacks.next()?,
+        };
         assert!(
             matching.next().is_none(),
             "multiple providers handle facet `{}` for `{}`",

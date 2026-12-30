@@ -284,6 +284,7 @@ pub fn warnings(
             runes,
             custom_element: is_custom_element,
             options,
+            custom_renderer: compiler_syntax_tree.custom_renderer,
             name: &name,
             basename,
         },

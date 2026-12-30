@@ -28,13 +28,14 @@ pub use configuration::{
 };
 pub use extension::EXTENSION;
 pub use identity::OutputIdentity;
-pub use input::{CompileInput, Development, Renderer, Target};
+pub use input::{CompileInput, Development, Target};
 pub use lower::Erasure;
 pub use module::CompileModule;
 pub use outcome::{module_outcome, outcome, report};
 pub use parse::transfer::{Tables, Transfer};
 pub use parse::{SyntaxTree, parse};
 pub use render_plan::RenderPlan;
+pub use rsvelte_svelte_semantic::renderer::Renderer;
 pub use task::{
     Compile, PLUGIN, compile_to_javascript, lower_document, register, register_with_configuration,
 };

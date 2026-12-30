@@ -11,7 +11,7 @@
 use rsvelte_plugin_interface::CallError;
 use rsvelte_svelte_compile::{
     AskHash, CompileOptions, ComponentSets, CssHashInput, Development, ModuleCompileOptions,
-    Target, module_outcome, outcome, report,
+    Renderer, Target, module_outcome, outcome, report,
 };
 use wasm_bindgen::prelude::*;
 
@@ -22,7 +22,8 @@ pub fn version() -> String {
     rsvelte_svelte_compile::VERSION.to_owned()
 }
 
-/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`.
+/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`. `custom_renderer` is
+/// the module its elements are created with, or `true` where only other components have one.
 ///
 /// # Errors
 /// A `generate` this compiler does not take.
@@ -43,6 +44,7 @@ pub fn compile(
     custom_element: Option<bool>,
     stylesheet_hash: Option<js_sys::Function>,
     experimental_async: Option<bool>,
+    custom_renderer: Option<JsValue>,
 ) -> Result<Vec<String>, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -58,6 +60,10 @@ pub fn compile(
         css_hash: None,
         custom_element: custom_element.unwrap_or(false),
         experimental_async: experimental_async.unwrap_or(false),
+        renderer: match custom_renderer.map(|it| (it.is_truthy(), it.as_string())) {
+            None | Some((false, None)) => Renderer::Dom,
+            Some((_, module)) => Renderer::Enabled(module),
+        },
     };
     let ask = stylesheet_hash.map(|function| {
         move |input: CssHashInput<'_>, sets: ComponentSets| {

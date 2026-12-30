@@ -14,7 +14,7 @@ use super::markup::lang_attribute;
 use crate::project::{PostcssConfiguration, PostcssConfigurationOnDisk};
 use crate::rule::File;
 use crate::words::words;
-use crate::{ExperimentalAsync, LintSettings, SvelteConfig, settings};
+use crate::{LintSettings, SvelteConfig, settings};
 
 mod nested;
 
@@ -221,10 +221,9 @@ pub(crate) fn compile<'a>(
         Some(Ok(config)) => Some(config),
         None => None,
     };
-    let experimental_async = config.map_or(ExperimentalAsync::Off, |c| c.experimental_async);
     Some(Ok(Compiled {
         config,
-        applied: apply(file, compile, ignores, experimental_async, postcss),
+        applied: apply(file, compile, ignores, config, postcss),
     }))
 }
 
@@ -233,7 +232,7 @@ fn apply<'a>(
     file: &File<'a>,
     compile: Result<&'a CompileWarnings, &'a Diagnostic>,
     ignores: &Ignores,
-    experimental_async: ExperimentalAsync,
+    config: Option<&SvelteConfig>,
     postcss: Postcss,
 ) -> Applied<'a> {
     let mut used = vec![false; ignores.items.len()];
@@ -244,7 +243,7 @@ fn apply<'a>(
         used: vec![false; ignores.items.len()],
     };
     // Svelte validates its options before it parses the component.
-    let experimental_async = match experimental_async.enabled() {
+    let experimental_async = match config.map_or(Ok(false), SvelteConfig::is_async) {
         Ok(enabled) => enabled,
         Err(error) => return failed(error),
     };

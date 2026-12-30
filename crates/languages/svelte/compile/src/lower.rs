@@ -130,6 +130,9 @@ pub(crate) fn lower_with_facts<'o>(
     let (prepared, removed) = prepare::prepare(facts, target, &b, &tracker)?;
     let body = match target {
         Target::Client => client::lower_prepared(facts, prepared, &b, &tracker),
+        Target::Server if facts.input.renderer.module().is_some() => {
+            Ok(server::empty(&b, &prepared.component_name))
+        }
         Target::Server => server::lower_prepared(facts, prepared, &b, &tracker),
     }?;
     let component = &facts.input.component;

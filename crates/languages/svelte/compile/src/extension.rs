@@ -4,7 +4,7 @@ use rsvelte_plugin_interface::{
 };
 use serde::Deserialize;
 
-use crate::{Configuration, CssHash, StylesheetDecision, StylesheetPlacement};
+use crate::{Configuration, CssHash, Renderer, StylesheetDecision, StylesheetPlacement};
 
 pub static EXTENSION: Extension = Extension {
     identifier: "svelte.compile",
@@ -31,12 +31,34 @@ enum StylesheetOption {
     Function(FunctionReference),
 }
 
-/// `experimental`, of which only `async` is read.
+/// `experimental.customRenderer`: on with `true`, or the module every component renders with.
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum RendererValue {
+    Enabled(bool),
+    Module(String),
+}
+
+impl RendererValue {
+    fn renderer(&self) -> Result<Renderer, CallError> {
+        match self {
+            Self::Enabled(true) => Ok(Renderer::Enabled(None)),
+            Self::Enabled(false) => Err(CallError(
+                "`experimental.customRenderer` is true or a module".to_owned(),
+            )),
+            Self::Module(module) => Renderer::named(module.clone()).map_err(CallError),
+        }
+    }
+}
+
+/// `experimental`, all of whose options are read.
 #[derive(Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Experimental {
     #[serde(default, rename = "async")]
     asynchronous: bool,
+    #[serde(default, rename = "customRenderer")]
+    renderer: Option<RendererValue>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -86,6 +108,8 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
             }))
         }
     };
+    let renderer = (options.value.experimental.renderer.as_ref())
+        .map_or(Ok(Renderer::Dom), RendererValue::renderer)?;
     crate::register_with_configuration(
         registry,
         Configuration {
@@ -94,6 +118,7 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
             preserve_whitespace: options.value.preserve_whitespace,
             stylesheet,
             experimental_async: options.value.experimental.asynchronous,
+            renderer,
         },
     );
     Ok(())
