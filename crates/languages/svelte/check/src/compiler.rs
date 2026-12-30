@@ -8,7 +8,7 @@ use rsvelte_kernel::computation::file_facts::FileFacts;
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_compile::Erasure;
-use rsvelte_svelte_compile::svelte_config::{DirectoryConfig, SvelteConfig, Warning};
+use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig, Warning};
 use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
@@ -34,7 +34,7 @@ impl Artifact for Compiled {
                 config_near(context.files(), file)
             });
         // Svelte validates its options before it parses the component.
-        let experimental_async = match config.experimental_async.enabled() {
+        let experimental_async = match config.is_async() {
             Ok(enabled) => enabled,
             Err(error) => return vec![error],
         };
@@ -118,11 +118,7 @@ impl Artifact for Compiled {
 /// running it, or [`SvelteConfig::missing`], also when it does not parse, as svelte-check falls
 /// back.
 fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
-    let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
-    (file.ancestors().skip(1))
-        .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
-        .and_then(Result::ok)
-        .unwrap_or_else(SvelteConfig::missing)
+    (svelte_config::near(files, file).and_then(Result::ok)).unwrap_or_else(SvelteConfig::missing)
 }
 
 /// The error a compile throws, as svelte-check reports it without a Svelte config: hidden when it

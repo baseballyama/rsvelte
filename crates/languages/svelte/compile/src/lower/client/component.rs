@@ -85,8 +85,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let stylesheet_wrapper = (!custom_properties.is_empty())
             .then(|| self.stylesheet_wrapper(identifier, memo.suspends()));
         // Upstream mounts a component with CSS custom properties in an element that holds them.
-        let anchor = (stylesheet_wrapper.as_ref())
-            .map_or_else(|| node.id(b), |wrapper| wrapper.last_child(b, node));
+        let anchor = (stylesheet_wrapper.as_ref()).map_or_else(
+            || node.id(b),
+            |wrapper| self.last_child(wrapper.node(b, node)),
+        );
         // Upstream checks a dynamic component's bindings each time it changes.
         let ownership = if intermediate.is_some() {
             ownership
@@ -158,9 +160,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         );
         // A development build names the component the default slot's snippet belongs to.
         let owner = self.development.dev.then(|| self.component_name.clone());
-        let children = move |callback| match &owner {
-            Some(owner) => b.runtime("wrap_snippet", [b.id(owner), callback]),
-            None => callback,
+        let renderer = self.renderer;
+        let children = move |callback| {
+            let callback = match &owner {
+                Some(owner) => b.runtime("wrap_snippet", [b.id(owner), callback]),
+                None => callback,
+            };
+            super::renderer::snippet(b, renderer, callback)
         };
         let plan = self.plan;
         let callbacks = plan
@@ -570,10 +576,9 @@ struct StylesheetWrapper {
 }
 
 impl StylesheetWrapper {
-    /// The node in the wrapper, which stands at `node`, that the component mounts at.
-    fn last_child<'o>(&self, b: &Builder<'o>, node: &NodeVar) -> Expression<'o> {
-        let wrapper = (self.name.as_deref()).map_or_else(|| node.id(b), |name| b.id(name));
-        b.member(wrapper, "lastChild")
+    /// The wrapper, which stands at `node`.
+    fn node<'o>(&self, b: &Builder<'o>, node: &NodeVar) -> Expression<'o> {
+        (self.name.as_deref()).map_or_else(|| node.id(b), |name| b.id(name))
     }
 }
 

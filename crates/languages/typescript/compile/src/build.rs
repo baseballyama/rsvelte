@@ -211,6 +211,12 @@ impl<'o> Builder<'o> {
         Expression::new_array_expression(SPAN, elements, self)
     }
 
+    /// The element an array leaves out, as in `[, 1]`.
+    #[must_use]
+    pub fn hole(&self) -> ArrayExpressionElement<'o> {
+        ArrayExpressionElement::new_elision(SPAN, self)
+    }
+
     pub fn object(
         &self,
         properties: impl IntoIterator<Item = ObjectPropertyKind<'o>>,
@@ -444,6 +450,15 @@ impl<'o> Builder<'o> {
         let arguments = self.vec(arguments.into_iter().map(Argument::from));
         let call = ast::CallExpression::boxed(SPAN, callee, None, arguments, true, self);
         Expression::new_chain_expression(SPAN, ast::ChainElement::CallExpression(call), self)
+    }
+
+    /// `object?.property`.
+    #[must_use]
+    pub fn optional_member(&self, object: Expression<'o>, property: &str) -> Expression<'o> {
+        let property = IdentifierName::new(SPAN, self.str(property), self);
+        let member = ast::StaticMemberExpression::boxed(SPAN, object, property, true, self);
+        let link = ast::ChainElement::StaticMemberExpression(member);
+        Expression::new_chain_expression(SPAN, link, self)
     }
 
     /// `object?.method(arguments)`.

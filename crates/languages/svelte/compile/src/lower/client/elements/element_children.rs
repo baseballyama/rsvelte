@@ -24,11 +24,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let cleaned = self.plan.fragment(el.children);
         let items = &cleaned.items;
         self.hoisted_elements(&cleaned.hoisted, frag, &mut child)?;
-        let use_text_content = items.iter().all(|i| match i {
-            Item::Text { .. } => true,
-            Item::Expression(e) => !self.may_change(*e),
-            Item::Node(_) | Item::Comment => false,
-        }) && items.iter().any(|i| matches!(i, Item::Expression(_)));
+        // A custom renderer has no `textContent`.
+        let use_text_content = !self.has_custom_renderer()
+            && items.iter().all(|i| match i {
+                Item::Text { .. } => true,
+                Item::Expression(e) => !self.may_change(*e),
+                Item::Node(_) | Item::Comment => false,
+            })
+            && items.iter().any(|i| matches!(i, Item::Expression(_)));
         if use_text_content {
             let (value, _) = self.template_chunk(items, &mut frag.memo, false);
             let empty = matches!(&value, Expression::StringLiteral(s) if s.value.is_empty());
@@ -45,7 +48,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             child.initializer.push(content);
         } else {
             // Upstream points the hydration cursor into a `<template>`'s content.
-            let content = el.name.text(self.source_text) == "template";
+            let content =
+                !self.has_custom_renderer() && el.name.text(self.source_text) == "template";
             if content {
                 child
                     .initializer

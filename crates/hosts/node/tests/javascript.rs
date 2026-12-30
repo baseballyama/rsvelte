@@ -59,6 +59,7 @@ fn the_package_does_what_svelte_compiler_and_the_executable_do() {
             "check.test.ts",
             "compiler-api.test.ts",
             "compiler.test.ts",
+            "custom-renderer.test.ts",
             "command.test.ts",
             "format.test.ts",
             "lint.test.ts",

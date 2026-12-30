@@ -91,6 +91,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             b.arrow_block(parameters, declarations, false)
         };
+        let callback = super::renderer::snippet(b, self.renderer, callback);
         let name = b.binding_at(
             self.snippet_name(snippet),
             snippet_name_span(self.javascript, snippet),
@@ -133,6 +134,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         if suspension.awaits {
             callee = self.memoize_built(&mut memo, &suspension, callee);
         }
+        let callee = self.validated_snippet(callee);
         let anchor = node.id(b);
         let call = if is_dynamic_render(self.res, call) {
             let callee = if optional {

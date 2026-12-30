@@ -1,6 +1,7 @@
 use oxc_ast::AstKind;
 use oxc_ast::ast::ClassElement;
 use oxc_semantic::SymbolId;
+use rsvelte_svelte_semantic::compiler_syntax_tree::{ElementKind, MetadataTag};
 use rsvelte_svelte_semantic::warnings::{
     Phase, Raised, Section, dollar_name_errors, rest_prop_member_errors,
 };
@@ -382,6 +383,7 @@ pub(super) fn check_analysis(
         return Err(Rejection::parsing(error));
     }
     (names.check(input, res, unit)).map_err(|error| Rejection::at(Reached::Names, error))?;
+    injected_stylesheet(input).map_err(|error| Rejection::at(Reached::Options, error))?;
     check_legacy_props(input, res)?;
     errors.next().map_or(Ok(()), |(_, error)| Err(error.into()))
 }
@@ -399,6 +401,30 @@ pub(super) fn template_error(
     .into_iter()
     .filter_map(Result::err)
     .min_by_key(|&(at, _)| at)
+}
+
+/// Upstream refuses `<svelte:options css="injected">` beside a custom renderer, whose nodes no
+/// document holds.
+fn injected_stylesheet(input: &CompileInput<'_>) -> Result<(), Diagnostic> {
+    if !input.renderer.is_named() {
+        return Ok(());
+    }
+    let tree = input.component.compiler_syntax_tree;
+    let stylesheet = (tree.elements())
+        .filter(|(_, el)| el.kind == ElementKind::Metadata(Some(MetadataTag::Options)))
+        .flat_map(|(_, el)| tree.attributes(el.attributes))
+        .find(|a| a.name.text(input.component.source_text) == "css");
+    stylesheet.map_or(Ok(()), |a| {
+        incompatible_with_custom_renderer("`css: 'injected'`", a.span)
+    })
+}
+
+fn incompatible_with_custom_renderer<T>(what: &str, span: Span) -> Result<T, Diagnostic> {
+    crate::lower::invalid(
+        "incompatible_with_custom_renderer",
+        format!("{what} is not compatible with `customRenderer`"),
+        span,
+    )
 }
 
 /// Upstream `legacy_props_invalid` and `legacy_rest_props_invalid` at a name no script declares.

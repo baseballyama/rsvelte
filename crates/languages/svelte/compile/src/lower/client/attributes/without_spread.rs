@@ -30,18 +30,17 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         frag: &mut Frag<'o>,
         l: &mut Lists<'o>,
     ) -> R<()> {
-        let class_directives: Vec<&Attribute> = attributes
-            .iter()
+        let class_directives: Vec<&Attribute> = (attributes.iter())
             .filter(|a| matches!(a.value, AttributeValue::Class(_)))
             .collect();
-        let style_directives: Vec<&Attribute> = attributes
-            .iter()
+        let style_directives: Vec<&Attribute> = (attributes.iter())
             .filter(|a| matches!(a.value, AttributeValue::Style { .. }))
             .collect();
-        let in_markup = self.plan.named(identifier) == crate::render_plan::Namespace::Html;
+        let in_markup = !self.has_custom_renderer()
+            && self.plan.named(identifier) == crate::render_plan::Namespace::Html;
         let defaults = self.defaults(identifier, tag, attributes);
         let unchecked = self.hydration_unchecked(identifier);
-        let custom_element = self.is_custom_element(identifier);
+        let custom_element = !self.has_custom_renderer() && self.is_custom_element(identifier);
         let is = self.template_is(identifier, attributes).map(|(a, _)| a);
         for a in attributes
             .iter()
@@ -69,8 +68,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 Cow::Borrowed(raw_name)
             };
             // `select_value` sets these once the options exist.
-            if (raw_name == "value" && needs_special_value(self.source_text, tag, attributes))
-                || (tag == "select" && attribute_name == "defaultValue")
+            if !self.has_custom_renderer()
+                && ((raw_name == "value" && needs_special_value(self.source_text, tag, attributes))
+                    || (tag == "select" && attribute_name == "defaultValue"))
             {
                 continue;
             }
@@ -95,7 +95,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     &mut frag.memo,
                     l,
                 );
-            } else if attribute_name == "autofocus" {
+            } else if attribute_name == "autofocus" && !self.has_custom_renderer() {
                 l.initializer.push(self.autofocus(node, a)?);
             } else if attribute_name == "style" {
                 self.set_style(node, Some(a), &style_directives, &mut frag.memo, l);
@@ -329,13 +329,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         match name {
             "defaultValue" if defaults.value => b.runtime("set_default_value", [x, value]),
             "defaultChecked" if defaults.checked => b.runtime("set_default_checked", [x, value]),
-            "muted" => b.assign_member(b.member(x, "muted"), value),
+            "muted" if !self.has_custom_renderer() => b.assign_member(b.member(x, "muted"), value),
             "value" => b.runtime("set_value", [x, value]),
             "checked" => b.runtime("set_checked", [x, value]),
             "selected" => b.runtime("set_selected", [x, value]),
-            _ if is_dom_property(name) => b.assign_member(b.member(x, name), value),
+            _ if is_dom_property(name) && !self.has_custom_renderer() => {
+                b.assign_member(b.member(x, name), value)
+            }
             _ => {
-                let method = if name.starts_with("xlink") {
+                let method = if name.starts_with("xlink") && !self.has_custom_renderer() {
                     "set_xlink_attribute"
                 } else {
                     "set_attribute"

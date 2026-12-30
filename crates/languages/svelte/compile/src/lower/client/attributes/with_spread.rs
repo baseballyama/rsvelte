@@ -69,7 +69,10 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 l.initializer.push(b.var(&handler, value));
                 values.push(b.init(raw_name, b.id(&handler)));
             } else {
-                let name = if tag == "select" && normalize_attribute(raw_name) == "defaultValue" {
+                let name = if tag == "select"
+                    && !self.has_custom_renderer()
+                    && normalize_attribute(raw_name) == "defaultValue"
+                {
                     "defaultValue"
                 } else {
                     raw_name

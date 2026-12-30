@@ -13,13 +13,14 @@ use super::ClientCompilationContext;
 use crate::lower::attributes::event_attribute;
 
 impl ClientCompilationContext<'_, '_> {
-    /// Upstream `is_markup` of an element: it stands in html and is no `<svg>`, so its tag and
-    /// attribute names are lowercased.
+    /// Upstream `is_html` of an element: it stands in the DOM's html and is no `<svg>`, so its tag
+    /// and attribute names are lowercased.
     pub(super) fn is_markup(&self, identifier: CompilerNodeIdentifier) -> bool {
         let NodeKind::Element(el) = &self.compiler_syntax_tree.node(identifier).kind else {
             return false;
         };
-        self.plan.namespace(identifier) == crate::render_plan::Namespace::Html
+        !self.has_custom_renderer()
+            && self.plan.namespace(identifier) == crate::render_plan::Namespace::Html
             && el.name.text(self.source_text) != "svg"
     }
 

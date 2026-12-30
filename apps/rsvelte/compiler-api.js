@@ -7,19 +7,21 @@ import { held, syntaxTree } from './syntax-tree.js';
 /**
  * What a binding returns and takes.
  * @typedef {{ line: number, column: number, character: number }} Position
- * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css' }} Report The function svelte has not asked yet when it raises an error.
- * @typedef {{ runes(): void, customElement(): unknown, css(): unknown }} Ask
+ * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css', sets?: string }} Report `before` is the function svelte has not asked yet when it raises an error, `sets` as in Compiled.
+ * @typedef {{ runes(): void, customElement(): unknown, css(): unknown, customRenderer(): Renderer }} Ask
+ * @typedef {true | string | undefined} Renderer The module a component renders with, `true` for the DOM beside components that have one, `undefined` with the option off.
  * @typedef {(name: string, filename: string, css: string, sets: string) => string} Hash `sets` as in Compiled.
  * @typedef {[code: string, map: string, warnings: string, sets: string, stylesheet?: string, stylesheetMap?: string]} Compiled The options `<svelte:options>` sets, `sets`, are separated by spaces.
  * @typedef {Compiled | [error: string]} Outcome The error and the warnings are JSON, a Report and a Report[].
  * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: string | null }} Parsed
  * @typedef {{
  *   VERSION: string,
- *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: Hash, experimentalAsync?: unknown): Outcome,
+ *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: Hash, experimentalAsync?: unknown, customRenderer?: Renderer): Outcome,
  *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, experimentalAsync?: unknown): Outcome,
  *   parse(source: string, loose: boolean, epoch: number, known: number): Parsed,
  * }} Compiler
- * @typedef {(css: unknown, customElement: unknown, cssHash?: Hash) => Outcome} Run
+ * @typedef {{ css: unknown, customElement: unknown, customRenderer: Renderer }} Answers What the options that may be functions give.
+ * @typedef {(answers: Answers, cssHash?: Hash) => Outcome} Run
  */
 
 /**
@@ -78,7 +80,7 @@ export function compiler(binding, installed) {
 			const preserveWhitespace = typed('preserveWhitespace', 'boolean', options.preserveWhitespace);
 			const async = experimentalAsync(options);
 			/** @type {Run} */
-			const run = (css, customElement, cssHash) =>
+			const run = ({ css, customElement, customRenderer }, cssHash) =>
 				binding.compile(
 					source,
 					filename,
@@ -91,6 +93,7 @@ export function compiler(binding, installed) {
 					customElement,
 					cssHash,
 					async,
+					customRenderer,
 				);
 			return result(source, options, asking(options, ask, run));
 		},
@@ -103,6 +106,8 @@ export function compiler(binding, installed) {
 			const module = { ...options };
 			for (const name of ['runes', 'customElement', 'cssHash']) delete module[name];
 			taken(module, MODULE);
+			// It changes no module, but svelte checks it.
+			if (typeof rendererOption(module) !== 'function') renderer(module, functionInput(module));
 			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
@@ -145,8 +150,7 @@ function taken(options, names) {
 	if (options.generate === false)
 		throw new Error('rsvelte/compiler does not take `generate: false` yet');
 	const { cssHash } = options;
-	// svelte asks a function for the component's filename as given, before rootDir shortens it.
-	const asked = { filename: options.filename ?? '(unknown)' };
+	const asked = functionInput(options);
 	if (cssHash !== undefined && typeof cssHash !== 'function')
 		throw invalidOption('cssHash should be a function, if specified', asked.filename);
 	return {
@@ -162,6 +166,7 @@ function taken(options, names) {
 		},
 		css: () =>
 			typed('css', 'string', typeof options.css === 'function' ? options.css(asked) : options.css),
+		customRenderer: () => renderer(options, asked),
 	};
 }
 
@@ -236,7 +241,7 @@ function once(read) {
 }
 
 /**
- * The outcome of `run`, with the `css` and `customElement` options that `ask` gives. svelte asks the
+ * The outcome of `run`, with what `ask` gives for the options that may be functions. svelte asks the
  * functions partway through, in the order of `answers` and then `cssHash`, and not at all for an
  * error it raises before them. So a compile runs before they are asked, or up to where it needs the
  * hash, and again only if what they give differs.
@@ -245,27 +250,40 @@ function once(read) {
  * @param {Run} run
  */
 function asking(options, ask, run) {
-	const given = typeof options.css === 'function' ? undefined : ask.css();
-	const element = typeof options.customElement === 'function' ? undefined : ask.customElement();
+	const customRenderer = rendererOption(options);
+	/** @type {Answers} */
+	const given = {
+		css: typeof options.css === 'function' ? undefined : ask.css(),
+		customElement: typeof options.customElement === 'function' ? undefined : ask.customElement(),
+		// A function turns the option on, whatever it gives for this component.
+		customRenderer: typeof customRenderer === 'function' ? true : ask.customRenderer(),
+	};
 	const answers = once((/** @type {string} */ sets) => {
 		// svelte takes an option that `<svelte:options>` sets over the caller's function.
 		if (!sets.includes('runes')) ask.runes();
 		const customElement = ask.customElement();
-		return { customElement, css: sets.includes('css') ? given : ask.css() };
+		return {
+			customElement,
+			css: sets.includes('css') ? given.css : ask.css(),
+			customRenderer: sets.includes('customRenderer') ? given.customRenderer : ask.customRenderer(),
+		};
 	});
 	const { cssHash } = options;
 	/** @type {{ error: unknown } | undefined} */
 	let thrown;
-	const hashed = once((/** @type {Parameters<Hash>} */ ...[name, filename, css, sets]) => {
-		answers(sets);
-		return className(/** @type {(input: object) => unknown} */ (cssHash), name, filename, css);
-	});
+	/** What the run compiles with. */
+	let current = given;
+	const hashed = once((/** @type {Parameters<Hash>} */ ...[name, filename, css]) =>
+		className(/** @type {(input: object) => unknown} */ (cssHash), name, filename, css),
+	);
 	/** @type {Hash | undefined} */
 	const asked =
 		cssHash === undefined
 			? undefined
 			: (...question) => {
 					try {
+						// A run with other answers takes this one's place, and may not reach the hash.
+						if (!same(answers(question[3]), current)) return 'svelte';
 						return hashed(...question);
 					} catch (error) {
 						// An error does not cross the binding.
@@ -273,20 +291,36 @@ function asking(options, ask, run) {
 						return 'svelte';
 					}
 				};
-	const first = run(given, element, asked);
-	if (thrown) throw thrown.error;
+	const compiled = (/** @type {Answers} */ answered) => {
+		current = answered;
+		const outcome = run(answered, asked);
+		if (thrown) throw thrown.error;
+		return outcome;
+	};
+	const first = compiled(given);
 	/** @type {Report | undefined} */
 	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
 	if (report?.before === 'runes') return first;
+	const sets = report ? (report.sets ?? '') : /** @type {Compiled} */ (first)[3];
 	if (report?.before === 'css') {
-		ask.runes();
+		if (!sets.includes('runes')) ask.runes();
 		return first;
 	}
-	const { css, customElement } = answers(first.length === 1 ? '' : first[3]);
-	const same =
-		(css ?? 'external') === (given ?? 'external') &&
-		(customElement ?? false) === (element ?? false);
-	return same ? first : run(css, customElement, asked);
+	const answered = answers(sets);
+	return same(answered, given) ? first : compiled(answered);
+}
+
+/**
+ * Whether a compile with `a` gives what one with `b` does.
+ * @param {Answers} a
+ * @param {Answers} b
+ */
+function same(a, b) {
+	return (
+		(a.css ?? 'external') === (b.css ?? 'external') &&
+		(a.customElement ?? false) === (b.customElement ?? false) &&
+		a.customRenderer === b.customRenderer
+	);
 }
 
 /**
@@ -310,12 +344,61 @@ function experimentalAsync({ experimental }) {
 	if (experimental === undefined || experimental === null) return undefined;
 	if (typeof experimental !== 'object')
 		throw new Error('rsvelte/compiler takes `experimental` only as an object');
-	const { async, ...others } = /** @type {Record<string, unknown>} */ (experimental);
+	const {
+		async,
+		customRenderer: _,
+		...others
+	} = /** @type {Record<string, unknown>} */ (experimental);
 	for (const name of Object.keys(others)) {
 		if (others[name] !== undefined)
 			throw new Error(`rsvelte/compiler does not take the option \`experimental.${name}\` yet`);
 	}
 	return typed('experimental.async', 'boolean', async);
+}
+
+/**
+ * What svelte asks an option's function: the component's filename as given, before rootDir
+ * shortens it.
+ * @param {Record<string, unknown>} options
+ */
+function functionInput({ filename }) {
+	return { filename: filename ?? '(unknown)' };
+}
+
+/** @param {Record<string, unknown>} options */
+function rendererOption({ experimental }) {
+	return /** @type {Record<string, unknown>} */ (experimental ?? {}).customRenderer;
+}
+
+/**
+ * `experimental.customRenderer` for one component, asking it if it is a function.
+ * @param {Record<string, unknown>} options
+ * @param {{ filename: unknown }} asked
+ * @returns {Renderer}
+ */
+function renderer(options, asked) {
+	const customRenderer = rendererOption(options);
+	if (customRenderer === undefined || customRenderer === true) return customRenderer;
+	const name = 'experimental.customRenderer';
+	if (typeof customRenderer === 'string') {
+		if (/^\.\.?([/\\]|$)/.test(customRenderer)) {
+			throw invalidOption(
+				`${name} cannot be a relative path, because it would be resolved relative to each component. Use a package name, an alias or an absolute path instead (received "${customRenderer}")`,
+				asked.filename,
+			);
+		}
+		return customRenderer;
+	}
+	if (typeof customRenderer !== 'function') {
+		throw invalidOption(
+			`${name} should be true, a string or a function, if specified`,
+			asked.filename,
+		);
+	}
+	const module = customRenderer(asked);
+	if (module === null) return true;
+	if (typeof module === 'string') return module;
+	throw invalidOption(`${name} function must return a string or null`, asked.filename);
 }
 
 /**

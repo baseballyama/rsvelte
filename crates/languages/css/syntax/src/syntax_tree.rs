@@ -234,6 +234,12 @@ impl AttributeOperator {
 }
 
 impl Simple {
+    /// Whether it is a pseudo-class with selectors in its argument.
+    #[must_use]
+    pub fn holds_selectors(&self) -> bool {
+        matches!(self, Self::PseudoClass { selectors, .. } if !selectors.is_empty())
+    }
+
     #[must_use]
     pub fn is_global_block(&self, source: &str) -> bool {
         matches!(

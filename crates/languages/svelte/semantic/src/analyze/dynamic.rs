@@ -77,7 +77,8 @@ pub(super) fn mark_dynamic(
             NodeKind::Element(el) => {
                 // Upstream hydrates a select's rich content, and `<selectedcontent>`, by hand.
                 let hydrated = compiler_syntax_tree.is_customizable_select(el, source_text)
-                    || (el.kind == compiler_syntax_tree::ElementKind::Regular
+                    || (!compiler_syntax_tree.custom_renderer
+                        && el.kind == compiler_syntax_tree::ElementKind::Regular
                         && el.name.text(source_text) == "selectedcontent");
                 let own = body(el.children, out) || hydrated;
                 any |= el.kind != compiler_syntax_tree::ElementKind::Regular;

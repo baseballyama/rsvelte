@@ -75,7 +75,7 @@ impl Template<'_> {
             if attribute_name == "slot" && slot_owner {
                 self.slot_deprecated(at, attribute);
             }
-            if attribute_name == "is" {
+            if attribute_name == "is" && !self.context.custom_renderer {
                 self.warn(
                     at,
                     warning(
@@ -90,7 +90,7 @@ impl Template<'_> {
                 "htmlFor" => Some("for"),
                 _ => None,
             };
-            if let Some(right) = right {
+            if let Some(right) = right.filter(|_| !self.context.custom_renderer) {
                 let message = format!(
                     "'{attribute_name}' is not a valid HTML attribute. Did you mean '{right}'?"
                 );

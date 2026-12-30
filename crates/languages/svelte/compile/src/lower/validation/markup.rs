@@ -97,6 +97,9 @@ fn walk<'a>(
         {
             return node_invalid_placement(&message, node.span).map_err(here);
         }
+        if tree.custom_renderer && matches!(node.kind, NodeKind::Html { .. }) {
+            return super::incompatible_with_custom_renderer("`@html`", node.span).map_err(here);
+        }
         let (inner, inner_placement) = match &node.kind {
             NodeKind::Element(el) => {
                 let entered = element(input, identifier, el, owner, placement, &mut slots);
@@ -233,6 +236,9 @@ fn element_placement<'a>(
         }
         _ => return Ok(*placement),
     }
+    if input.component.compiler_syntax_tree.custom_renderer {
+        return Ok(Placement::default());
+    }
     let name = el.name.text(input.component.source_text);
     if let Some(parent) = placement.parent {
         // Past a block upstream only warns, and every later message is a warning too.
@@ -305,7 +311,8 @@ fn element<'a>(
     let values = (attributes.iter())
         .filter(|a| !is_directive(&a.value) && a.name.text(source) == "value")
         .count();
-    if el.kind == ElementKind::Regular
+    if !tree.custom_renderer
+        && el.kind == ElementKind::Regular
         && el.name.text(source) == "textarea"
         && values > usize::from(tree.children(el.children).is_empty())
     {
@@ -354,6 +361,21 @@ fn slot_attributes(attributes: &[Attribute], source: &str) -> Result<(), Diagnos
     Ok(())
 }
 
+/// The directive that a custom renderer does not have, which `a` is.
+fn dom_directive(a: &Attribute, source: &str, of_element: bool) -> Option<&'static str> {
+    match a.value {
+        AttributeValue::On { .. } => Some("`on:`"),
+        AttributeValue::Animate { .. } => Some("`animate:`"),
+        AttributeValue::Transition { intro, outro, .. } => Some(match (intro, outro) {
+            (true, true) => "`transition:`",
+            (true, false) => "`in:`",
+            _ => "`out:`",
+        }),
+        AttributeValue::Bind(_) if of_element && a.name.text(source) != "this" => Some("`bind:`"),
+        _ => None,
+    }
+}
+
 /// The directives' own checks, which upstream makes after the element's.
 fn directives(
     input: &CompileInput<'_>,
@@ -368,6 +390,11 @@ fn directives(
         _ => None,
     };
     for a in attributes {
+        if input.component.compiler_syntax_tree.custom_renderer
+            && let Some(directive) = dom_directive(a, source, host.is_some())
+        {
+            return super::incompatible_with_custom_renderer(directive, a.span);
+        }
         if let (AttributeValue::Bind(_), Some(host)) = (&a.value, host) {
             crate::lower::bindings::check_binding(source, host, attributes, a)?;
         }

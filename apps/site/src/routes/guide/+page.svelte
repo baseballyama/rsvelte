@@ -302,8 +302,8 @@ export default defineConfig({
 	></pre>
 
 <p>
-	The compiler takes <code>experimental.async</code>. It throws on an option it does not support,
-	such as <code>customElement: true</code> or <code>cssHash</code>.
+	The compiler takes <code>experimental.async</code> and <code>experimental.customRenderer</code>.
+	It throws on an option it does not support, such as <code>namespace: 'svg'</code>.
 </p>
 
 <p>

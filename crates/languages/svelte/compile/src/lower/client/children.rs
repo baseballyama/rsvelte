@@ -142,14 +142,22 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let b = self.b;
         if seq.iter().all(|i| matches!(i, Item::Text { .. })) {
             st.skipped += 1;
-            let raw: String = seq
+            // An HTML template holds the text as written, a tree the text it means.
+            let text: String = seq
                 .iter()
-                .map(|i| match i {
-                    Item::Text { raw, .. } => raw.get(self.source_text, self.compiler_syntax_tree),
-                    _ => unreachable!("all text"),
+                .map(|i| {
+                    let Item::Text { raw, data } = i else {
+                        unreachable!("all text")
+                    };
+                    let text = if self.has_custom_renderer() {
+                        data
+                    } else {
+                        raw
+                    };
+                    text.get(self.source_text, self.compiler_syntax_tree)
                 })
                 .collect();
-            frag.tpl.push_text(raw);
+            frag.tpl.push_text(text);
             return;
         }
         frag.tpl.push_text(" ".into());
@@ -164,6 +172,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let x = node.id(b);
         if has_state && !editable {
             l.update
+                .push(b.statement(b.runtime("set_text", [x, value])));
+        } else if self.has_custom_renderer() {
+            l.initializer
                 .push(b.statement(b.runtime("set_text", [x, value])));
         } else {
             let target = b.member(x, "nodeValue");

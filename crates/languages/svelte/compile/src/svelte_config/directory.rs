@@ -1,8 +1,8 @@
 //! Which file of a directory holds its Svelte configuration, as `@sveltejs/load-config` looks.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
-use rsvelte_kernel::computation::file_facts::FileFact;
+use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 
 use super::{SvelteConfig, parse_file, parse_vite, vite};
 
@@ -22,6 +22,31 @@ impl FileFact for DirectoryConfig {
     fn read(path: &Path) -> Self::Output {
         in_directory(path, |file| std::fs::read_to_string(file).ok())
     }
+}
+
+/// The configuration nearest above the document `file`, read without running it.
+#[must_use]
+pub fn near(files: &FileFacts, file: &Path) -> Option<Result<SvelteConfig, String>> {
+    (absolute(file).ancestors().skip(1))
+        .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
+}
+
+/// The document's file as `ESLint` names it (`path.resolve`): absolute, from the current
+/// directory, without `.` or `..`.
+#[must_use]
+pub fn absolute(path: &Path) -> PathBuf {
+    let absolute = std::path::absolute(path).unwrap_or_else(|_| path.to_owned());
+    let mut out = PathBuf::new();
+    for component in absolute.components() {
+        match component {
+            Component::ParentDir => {
+                out.pop();
+            }
+            Component::CurDir => {}
+            _ => out.push(component),
+        }
+    }
+    out
 }
 
 /// The configuration of `directory`: the Svelte options its `vite.config.*` passes a plugin, else

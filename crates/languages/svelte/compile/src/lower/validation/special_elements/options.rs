@@ -13,8 +13,10 @@ pub(super) fn read(
     attributes: &[Attribute],
 ) -> Result<SvelteOptions, Diagnostic> {
     let source = input.component.source_text;
-    // The official compiler supports a custom renderer only behind an experimental option.
-    if let Some(attribute) = (attributes.iter()).find(|a| a.name.text(source) == "customRenderer") {
+    if !input.renderer.is_enabled()
+        && let Some(attribute) =
+            (attributes.iter()).find(|a| a.name.text(source) == "customRenderer")
+    {
         return invalid(
             "svelte_options_customrenderer_disabled",
             "`customRenderer` cannot be set in `<svelte:options>` unless the \

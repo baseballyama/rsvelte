@@ -11,9 +11,11 @@ use super::{ClientCompilationContext, Frag, Lists, NodeVar, Prev, R};
 use crate::lower::builder::Runtime;
 use crate::lower::component::Standalone;
 use crate::lower::unsupported;
-use crate::render_plan::{Item, Region};
+use crate::render_plan::{Item, Namespace, Region};
 
 pub(super) const TEMPLATE_FRAGMENT: u32 = 1;
+const TEMPLATE_USE_SVG: u32 = 1 << 2;
+const TEMPLATE_USE_MATHML: u32 = 1 << 3;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `Fragment` visitor: the statements of one block.
@@ -264,13 +266,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn transform_template(
         &mut self,
         tpl: &Template,
-        namespace: crate::render_plan::Namespace,
+        namespace: Namespace,
         name: &str,
         flags: u32,
     ) -> Expression<'o> {
         let b = self.b;
         if tpl.is_lone_comment() {
             return b.member(b.id("$"), "comment");
+        }
+        if self.has_custom_renderer() {
+            return self.tree_template(tpl, namespace, name, flags);
         }
         let markup = tpl.markup();
         let key = (namespace, flags, markup);
@@ -283,9 +288,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let flags_arg = (flags != 0).then(|| b.number(f64::from(flags)));
         let call = b.runtime_some(
             match namespace {
-                crate::render_plan::Namespace::Html => "from_html",
-                crate::render_plan::Namespace::Svg => "from_svg",
-                crate::render_plan::Namespace::Mathml => "from_mathml",
+                Namespace::Html => "from_html",
+                Namespace::Svg => "from_svg",
+                Namespace::Mathml => "from_mathml",
             },
             vec![Some(t), flags_arg],
         );
@@ -294,17 +299,46 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         } else {
             call
         };
-        let call = if dev && tpl.has_root_element() {
-            let locations = tpl.locations(b, &|offset| self.locate(offset));
-            let file = crate::lower::dev::file_of(b, &self.component_name);
-            b.runtime("add_locations", [call, file, locations])
-        } else {
-            call
-        };
+        let call = self.located(tpl, call);
         let identifier = self.names.unique(name);
         self.hoisted.push(b.var(&identifier, call));
         let read = b.id(&identifier);
         self.templates.insert(key, identifier);
         read
+    }
+
+    /// Upstream's template for a custom renderer, which has no `<template>` to parse one: a tree
+    /// it creates the nodes from, each template its own.
+    fn tree_template(
+        &mut self,
+        tpl: &Template,
+        namespace: Namespace,
+        name: &str,
+        flags: u32,
+    ) -> Expression<'o> {
+        let b = self.b;
+        let flags = flags
+            | match namespace {
+                Namespace::Html => 0,
+                Namespace::Svg => TEMPLATE_USE_SVG,
+                Namespace::Mathml => TEMPLATE_USE_MATHML,
+            };
+        let flags = (flags != 0).then(|| b.number(f64::from(flags)));
+        let call = b.runtime_some("from_tree", vec![Some(tpl.tree(b)), flags]);
+        let call = self.located(tpl, call);
+        let identifier = self.names.unique(name);
+        self.hoisted.push(b.var(&identifier, call));
+        b.id(&identifier)
+    }
+
+    /// A development build locates the elements of the template that `call` makes.
+    fn located(&self, tpl: &Template, call: Expression<'o>) -> Expression<'o> {
+        if !self.development.dev || !tpl.has_root_element() {
+            return call;
+        }
+        let b = self.b;
+        let locations = tpl.locations(b, &|offset| self.locate(offset));
+        let file = crate::lower::dev::file_of(b, &self.component_name);
+        b.runtime("add_locations", [call, file, locations])
     }
 }
