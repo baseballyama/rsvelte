@@ -22,22 +22,20 @@ export function markdownFiles(): string[] {
 	const tracked = execFileSync('git', ['-C', root, 'ls-files', '-z', '--', '*.md'], {
 		encoding: 'utf8',
 	});
-	return (
-		tracked
-			.split('\0')
-			.filter((file) => file && !thirdParty.some((pattern) => pattern.test(file)))
-			// Below the root, a directory with its own license holds text copied from another project.
-			.filter((file) => {
-				for (
-					let directory = path.dirname(file);
-					directory !== '.';
-					directory = path.dirname(directory)
-				) {
-					if (existsSync(path.join(root, directory, 'LICENSE'))) return false;
-				}
-				return true;
-			})
-	);
+	return tracked
+		.split('\0')
+		.filter((file) => file && !thirdParty.some((pattern) => pattern.test(file)))
+		// Below the root, a directory with its own license holds text copied from another project.
+		.filter((file) => {
+			for (
+				let directory = path.dirname(file);
+				directory !== '.';
+				directory = path.dirname(directory)
+			) {
+				if (existsSync(path.join(root, directory, 'LICENSE'))) return false;
+			}
+			return true;
+		});
 }
 
 /** A linter with every English rule. With no config file, the loader gives only the built-in Markdown and text plugins. */
