@@ -2,27 +2,45 @@
 
 use serde_json::json;
 
+use crate::Scratch;
 use crate::language_server::{Client, uri};
 use crate::language_server_typescript::project;
+
+/// The component of `script` and `markup`, whose `^` is the cursor.
+fn component(script: &str, markup: &str) -> String {
+    format!("{script}{}\n", markup.replace('^', ""))
+}
+
+/// Writes each component of `markups` in `root`, named by `name` and its index, before the server
+/// starts: the checker may answer nothing on a file it learns of as it is asked.
+fn write_components<'m>(
+    root: &Scratch,
+    name: &str,
+    script: &str,
+    markups: impl Iterator<Item = &'m str>,
+) {
+    for (index, markup) in markups.enumerate() {
+        let file = root.join(format!("src/{name}{index}.svelte"));
+        std::fs::write(file, component(script, markup)).expect("write the component");
+    }
+}
 
 #[test]
 fn a_word_typed_in_the_markup_completes_with_its_import() {
     let root = project();
     std::fs::write(root.join("src/Button.svelte"), "<button>b</button>\n").expect("write");
-    let (mut client, _) = Client::start(&root, false);
     let script = "<script lang=\"ts\">\n  const x = 1;\n</script>\n";
-    for (index, (markup, label, module)) in [
+    let cases = [
         ("<p>{doub^}</p>", "double", "./math"),
         ("<p title={doub^}>a</p>", "double", "./math"),
         ("{#if doub^}a{/if}", "double", "./math"),
         ("<Butt^ />", "Button", "./Button.svelte"),
-    ]
-    .into_iter()
-    .enumerate()
-    {
+    ];
+    write_components(&root, "Typed", script, cases.iter().map(|case| case.0));
+    let (mut client, _) = Client::start(&root, false);
+    for (index, (markup, label, module)) in cases.into_iter().enumerate() {
         let file = root.join(format!("src/Typed{index}.svelte"));
-        let text = format!("{script}{}\n", markup.replace('^', ""));
-        std::fs::write(&file, &text).expect("write the component");
+        let text = component(script, markup);
         client.open(&file, &text);
         let end = markup.find('^').expect("a cursor") as u64;
         let list = client.request(
@@ -43,9 +61,8 @@ fn a_word_typed_in_the_markup_completes_with_its_import() {
 fn markup_that_does_not_parse_yet_completes() {
     let root = project();
     std::fs::write(root.join("src/Button.svelte"), "<button>b</button>\n").expect("write");
-    let (mut client, _) = Client::start(&root, false);
     let script = "<script lang=\"ts\">\n  const item = { alpha: 1 };\n</script>\n";
-    for (index, (markup, label)) in [
+    let cases = [
         ("<p>{item.^}</p>", "alpha"),
         ("<p>{^}</p>", "item"),
         ("<p title={item.^}>a</p>", "alpha"),
@@ -60,13 +77,12 @@ fn markup_that_does_not_parse_yet_completes() {
         ("<Butt^", "Button"),
         ("<item.^", "alpha"),
         ("<div><p>{item.^}</div>", "alpha"),
-    ]
-    .into_iter()
-    .enumerate()
-    {
+    ];
+    write_components(&root, "Half", script, cases.iter().map(|case| case.0));
+    let (mut client, _) = Client::start(&root, false);
+    for (index, (markup, label)) in cases.into_iter().enumerate() {
         let file = root.join(format!("src/Half{index}.svelte"));
-        let text = format!("{script}{}\n", markup.replace('^', ""));
-        std::fs::write(&file, &text).expect("write the component");
+        let text = component(script, markup);
         client.open(&file, &text);
         let cursor = markup.find('^').expect("a cursor") as u64;
         let list = client.request(
@@ -90,9 +106,8 @@ fn a_components_props_complete_by_name_and_by_value() {
         "</script>\n",
     );
     std::fs::write(root.join("src/Props.svelte"), props).expect("write");
-    let (mut client, _) = Client::start(&root, false);
     let script = "<script lang=\"ts\">\n  import Props from './Props.svelte';\n</script>\n";
-    for (index, (markup, labels)) in [
+    let cases = [
         ("<Props ^ />", &["kind", "aria-label?"][..]),
         ("<Props ^", &["kind", "aria-label?"]),
         ("<Props ki^ />", &["kind", "aria-label"]),
@@ -100,13 +115,12 @@ fn a_components_props_complete_by_name_and_by_value() {
         ("<Props kind=\"one\" ^ />", &["aria-label?"]),
         ("<Props kind=\"^\" />", &["one", "two"]),
         ("<Props kind=\"o^\" />", &["one", "two"]),
-    ]
-    .into_iter()
-    .enumerate()
-    {
+    ];
+    write_components(&root, "Uses", script, cases.iter().map(|case| case.0));
+    let (mut client, _) = Client::start(&root, false);
+    for (index, (markup, labels)) in cases.into_iter().enumerate() {
         let file = root.join(format!("src/Uses{index}.svelte"));
-        let text = format!("{script}{}\n", markup.replace('^', ""));
-        std::fs::write(&file, &text).expect("write the component");
+        let text = component(script, markup);
         client.open(&file, &text);
         let cursor = markup.find('^').expect("a cursor") as u64;
         let list = client.request(
@@ -130,12 +144,14 @@ fn a_components_props_complete_by_name_and_by_value() {
 fn a_tag_completes_components_once_and_an_attribute_its_values_once() {
     let root = project();
     std::fs::write(root.join("src/Button.svelte"), "<button>b</button>\n").expect("write");
-    let (mut client, _) = Client::start(&root, false);
     let script = "<script lang=\"ts\">\n  import Button from './Button.svelte';\n</script>\n";
-    let mut complete = |name: &str, markup: &str, trigger: Option<&str>| {
-        let file = root.join(name);
-        let text = format!("{script}{}\n", markup.replace('^', ""));
-        std::fs::write(&file, &text).expect("write the component");
+    let markups = ["<^", "<B^", "<button type=\"^\"></button>"];
+    write_components(&root, "Once", script, markups.into_iter());
+    let (mut client, _) = Client::start(&root, false);
+    let mut complete = |index: usize, trigger: Option<&str>| {
+        let markup = markups[index];
+        let file = root.join(format!("src/Once{index}.svelte"));
+        let text = component(script, markup);
         client.open(&file, &text);
         let cursor = markup.find('^').expect("a cursor") as u64;
         let context = trigger.map_or_else(
@@ -154,16 +170,12 @@ fn a_tag_completes_components_once_and_an_attribute_its_values_once() {
             .collect()
     };
     // The editor asks again once a name is typed, which then lists the component.
-    let tag = complete("src/Tag.svelte", "<^", Some("<"));
+    let tag = complete(0, Some("<"));
     assert_eq!(tag["isIncomplete"], true);
-    let named = complete("src/Named.svelte", "<B^", None);
+    let named = complete(1, None);
     let buttons = labels(&named).iter().filter(|l| *l == "Button").count();
     assert_eq!(buttons, 1, "{named}");
-    let values = complete(
-        "src/Values.svelte",
-        "<button type=\"^\"></button>",
-        Some("\""),
-    );
+    let values = complete(2, Some("\""));
     assert_eq!(labels(&values), ["button", "submit", "reset", "menu"]);
     assert_eq!(client.exit(), Some(0));
 }
