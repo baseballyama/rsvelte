@@ -36,8 +36,8 @@ cannot set it.
   component. VS Code's own TypeScript answers in these files too and reads no component, so it
   still shows its own hover beside rsvelte's, and reports error 2614 where a file imports a name
   that a component exports.
-- Folding in Svelte components: elements, comments and `<!-- #region -->` blocks, as the
-  Svelte extension folds them.
+- Folding in Svelte components: elements, blocks such as `{#if}`, comments, `<!-- #region -->`
+  blocks, and the imports, functions and objects of the code, as the Svelte extension folds them.
 - Symbols in Svelte components: each element in the outline, named by its tag, `id` and classes,
   with the names its scripts declare. The search for symbols in the workspace finds those names
   too.

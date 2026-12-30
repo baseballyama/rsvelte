@@ -290,7 +290,7 @@ impl LanguageServer for Svelte {
         FoldingRangeParams { text_document, .. }: FoldingRangeParams,
     ) -> impl Future<Output = Result<Option<Vec<FoldingRange>>>> + Send {
         let folds = self.answer(&text_document.uri, |component, text| {
-            // The official server lists the markup's ranges, then the style sheet's.
+            // The official server lists the markup's ranges, the style sheet's, then the code's.
             let style = stylesheet::of(component, text)
                 .ok()
                 .flatten()
@@ -298,6 +298,7 @@ impl LanguageServer for Svelte {
             let ranges = folding::folding_ranges(component, text).into_iter();
             ranges
                 .chain(style.into_iter().flatten())
+                .chain(folding::code_folding_ranges(component, text))
                 .map(range)
                 .collect()
         });
@@ -533,6 +534,7 @@ fn range(folded: folding::FoldingRange) -> FoldingRange {
         kind: folded.kind.map(|kind| match kind {
             FoldingKind::Comment => FoldingRangeKind::Comment,
             FoldingKind::Region => FoldingRangeKind::Region,
+            FoldingKind::Imports => FoldingRangeKind::Imports,
         }),
         collapsed_text: None,
     }

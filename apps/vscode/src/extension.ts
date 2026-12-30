@@ -11,6 +11,7 @@ import { outermost } from './folders.ts';
 import { SHOW_LOCATIONS, showLocations } from './locations.ts';
 import { findProgram } from './program.ts';
 import { findComponentReferences, findFileReferences } from './references.ts';
+import { settingsOf } from './settings.ts';
 import { createSvelteKitFiles } from './sveltekit.ts';
 import { closeTags } from './tags.ts';
 
@@ -128,7 +129,10 @@ async function serve({
 				// than an argument, which an older rsvelte would refuse.
 				typescriptFiles: 'components',
 			},
-			middleware: { handleDiagnostics: doubles.handleDiagnostics },
+			middleware: {
+				handleDiagnostics: doubles.handleDiagnostics,
+				workspace: settingsOf(folder),
+			},
 		},
 	);
 	client.onDidChangeState(({ newState }) => {

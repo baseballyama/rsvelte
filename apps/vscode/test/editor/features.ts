@@ -38,6 +38,15 @@ export async function features(): Promise<void> {
 	assert.equal(failures.length, 0, failures.join('\n\n'));
 }
 
+/** The lines that fold in the document at `uri`. */
+async function foldsAt(uri: vscode.Uri): Promise<number[]> {
+	const folds = await vscode.commands.executeCommand<vscode.FoldingRange[]>(
+		'vscode.executeFoldingRangeProvider',
+		uri,
+	);
+	return folds.map(({ start }) => start + 1).toSorted((a, b) => a - b);
+}
+
 const CHECKS: Record<string, () => Promise<void>> = {
 	async 'every command of the package'() {
 		const extension = vscode.extensions.getExtension('baseballyama.rsvelte');
@@ -159,10 +168,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 
 	async 'inlay hints and code lenses'() {
 		const button = await show('src/lib/Button.svelte');
-		// A newer VS Code reads the settings of both languages from one section.
-		const unified = vscode.workspace.getConfiguration('js/ts').has('referencesCodeLens.enabled');
-		const section = unified ? 'js/ts' : 'typescript';
-		await withSetting([section, 'inlayHints.parameterNames.enabled'], 'all', async () => {
+		const showsHints = async () => {
 			const hints = await until('inlay hints', async () => {
 				const found = await vscode.commands.executeCommand<vscode.InlayHint[]>(
 					'vscode.executeInlayHintProvider',
@@ -175,15 +181,19 @@ const CHECKS: Record<string, () => Promise<void>> = {
 				typeof label === 'string' ? label : label.map(({ value }) => value).join(''),
 			);
 			assert.deepEqual(texts, ['initial:', 'value:', 'by:', 'twice:']);
-		});
-		await withSetting([section, 'referencesCodeLens.enabled'], true, async () => {
+		};
+		// Of the workspace, then of the folder alone.
+		const { Workspace, WorkspaceFolder } = vscode.ConfigurationTarget;
+		for (const target of [Workspace, WorkspaceFolder])
+			await withSetting('typescript.inlayHints.parameterNames.enabled', 'all', showsHints, target);
+		const showsLenses = async () => {
 			const command = await until('a code lens', async () => {
-				const lenses = await vscode.commands.executeCommand<vscode.CodeLens[]>(
+				const found = await vscode.commands.executeCommand<vscode.CodeLens[]>(
 					'vscode.executeCodeLensProvider',
 					button.document.uri,
 					20,
 				);
-				return lenses.find((lens) => lens.command?.command === 'rsvelte.showLocations')?.command;
+				return found.find((lens) => lens.command?.command === 'rsvelte.showLocations')?.command;
 			});
 			assert.equal(command.title, '3 references');
 			await vscode.commands.executeCommand(command.command, ...(command.arguments ?? []));
@@ -191,7 +201,8 @@ const CHECKS: Record<string, () => Promise<void>> = {
 				await vscode.commands.executeCommand('goToNextReference');
 				return activePlace()?.startsWith('src/App.svelte') ? true : undefined;
 			});
-		});
+		};
+		await withSetting('typescript.referencesCodeLens.enabled', true, showsLenses);
 	},
 
 	async 'the outline, symbols, folds and colors of names'() {
@@ -216,13 +227,13 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			symbols.map(({ location }) => relative(location.uri)),
 			['src/lib/Button.svelte'],
 		);
-		const folds = await vscode.commands.executeCommand<vscode.FoldingRange[]>(
-			'vscode.executeFoldingRangeProvider',
-			document.uri,
+		// The script, its function, the element, the style sheet and its rule.
+		assert.deepEqual(await foldsAt(document.uri), [1, 7, 12, 17, 18]);
+		// The script, its imports, the block, the style sheet and its rule.
+		assert.deepEqual(
+			await foldsAt((await show('src/App.svelte')).document.uri),
+			[1, 2, 10, 15, 16],
 		);
-		const starts = folds.map(({ start }) => start + 1);
-		// The script, the element, the style sheet and its rule.
-		for (const line of [1, 12, 17, 18]) assert.ok(starts.includes(line), starts.join());
 		const tokens = await vscode.commands.executeCommand<vscode.SemanticTokens>(
 			'vscode.provideDocumentSemanticTokens',
 			document.uri,
@@ -375,7 +386,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 	},
 
 	async 'the format on save'() {
-		await withSetting(['editor', 'formatOnSave'], true, async () => {
+		await withSetting('editor.formatOnSave', true, async () => {
 			const { document, editor } = await show('src/Save.svelte');
 			await editor.edit((edit) => edit.insert(new vscode.Position(0, 0), '\n'));
 			assert.ok(await document.save());
@@ -424,11 +435,11 @@ const CHECKS: Record<string, () => Promise<void>> = {
 		const shows = (what: string, at: vscode.Position, wanted: boolean) =>
 			until(what, async () => ((await hover(button, at)) !== '') === wanted || undefined);
 		await shows('a hover of the new server', button.at('count ='), true);
-		await withSetting(['rsvelte', 'typescript'], 'off', async () => {
+		await withSetting('rsvelte.typescript', 'off', async () => {
 			await shows('no hover of a name', button.at('count ='), false);
 			await shows('a hover of an element', button.at('<button', 1), true);
 		});
-		await withSetting(['rsvelte', 'enable'], false, () =>
+		await withSetting('rsvelte.enable', false, () =>
 			shows('no hover', button.at('<button', 1), false),
 		);
 		await shows('the hover again', button.at('count ='), true);
