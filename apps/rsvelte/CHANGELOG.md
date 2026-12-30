@@ -1,5 +1,15 @@
 # @rsvelte/rsvelte
 
+## 0.15.0
+
+### Minor Changes
+
+- 7088740: `compile` and `compileModule` support Svelte's `experimental.async` option: `await` in a component's script, in its markup and in a rune module, for the client and the server.
+
+### Patch Changes
+
+- b68fbfa: A TypeScript function without a body, such as `declare function f(): void`, no longer clashes with another declaration of its name, as in svelte's parser.
+
 ## 0.14.2
 
 No changes in this release.

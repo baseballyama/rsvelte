@@ -1,5 +1,72 @@
 # @rsvelte/cli
 
+## 0.15.0
+
+### Minor Changes
+
+- 1e134d6: `lint` and `format` read the `lint` and `fmt` fields of `vite.config.*` where Vite+ runs them with `VP_VERSION`, as oxlint and oxfmt do.
+
+### Patch Changes
+
+- a8d2f18: In the AST that `parse` returns, the `loc` of JavaScript now counts lines as svelte's parser does around a `\r`, U+2028 or U+2029 line break. A template expression counts only the breaks after its parse starts, and a script counts only each `\n` before it.
+- bb41089: `parse` and `compile` now end a template expression before an arrow that comes after a line break, as svelte does. So `{(a)` followed by a new line and `=> a}` now fails with `expected_token` where svelte expects the `}`, also in the loose parser, which accepted it before. The same goes for a declaration tag such as `{const f = (a)` and for a typed head: the expression ends before the `: U` in `(a: T): U` and before the `(` in `<T,>(a)`. In a script, the same arrow fails as svelte's "Unexpected token". When the loose parser reads an expression or a declaration it cannot parse as one without a name, it now keeps the comments svelte read before it failed.
+- 7088740: `lint` and `typecheck` report `await_block_deprecated` for an `{#await}` block when the Svelte config turns on `experimental.async`, as Svelte does.
+- 2cb468c: `rsvelte compile` and `parse` read the pattern of an `{#each}`, `{:then}`, `{:catch}` or `{@const}` to where its syntax ends, as Svelte does.
+  A regular expression such as `/[}]/`, a comment or a type that holds a bracket or a quote no longer ends the pattern.
+  A comment after a pattern or a snippet's parameters is an error, as in Svelte.
+  A `super` in a snippet parameter's default is an error instead of a crash.
+- b68fbfa: A TypeScript function without a body, such as `declare function f(): void`, no longer clashes with another declaration of its name, as in svelte's parser.
+- 85eac9a: `parse` now keeps a comment after a type parameter's name, as in `<T /* c */ extends U>`, and gives a comment beside a type in parentheses to the parentheses, as svelte does.
+- 3de257d: `rsvelte compile` checks the attributes of a start tag in their order, as Svelte does, so it reports the same error first.
+  Code that ends with the file is `unexpected_eof`, and a `for await` needs `experimental.async`.
+- 1599eb8: `compile` now matches svelte in four more cases. An `each` index that repeats a name of its context is a `declaration_duplicate`. A component whose name starts with `$` takes a `_` before it. The `<svelte:self>` hint names a source without a filename `Self`. The parser reads `<svelte:options customRenderer>`. The compiler refuses it, as svelte does without its experimental option, which rsvelte does not support.
+- 25a56f4: In the AST that `parse` returns, a CSS comment in a declaration's value or an at-rule's prelude now has its `position` in that value, as svelte's parser writes it. Text like a comment inside a string or a `url()` now stays in the value, and is not listed as a comment.
+- 84d10aa: In the AST that `parse` returns, a CSS name keeps an escape that is not hexadecimal, such as `.b\+`, as svelte's parser does. A hexadecimal escape is still decoded.
+- 4f714ec: A `cssHash` function now gets the component's name as svelte passes it, such as `Button-group` for `Button-group.svelte`, before it becomes an identifier.
+- 6916420: `format` no longer panics on a `<style>` with a class name such as `.-1a`. It keeps that style sheet as written.
+- 4a6aa3f: `compile` in `@rsvelte/rsvelte/compiler` takes `customElement` and `cssHash`, with what `svelte/compiler` takes for each. A custom element may now use `<slot>` beside `{@render}`. `custom_element_props_identifier` covers the type annotation, and `customElement={null}` no longer makes a component a custom element in warnings.
+- 7fe021b: `rsvelte compile` renders a name destructured from `$state()` or `$state.raw()` without an argument, as Svelte does, instead of folding it to empty text.
+  It also no longer warns `state_referenced_locally` for such a name where Svelte does not.
+  `rsvelte lint`'s `no-unnecessary-condition` no longer types a destructured name as the whole value it comes from.
+- 4bac4b1: `rsvelte compile`'s parse ends an `{#each}` expression's `loc` where Svelte does in TypeScript. With a loose operator before `as`, as in `a ?? []`, Svelte's `loc` runs to the end of the context.
+- 3de257d: `rsvelte compile` gives the `{:else}` of an `{#each}` that holds only a component, a `{@render}` or a `{@const}` the anchor Svelte gives it.
+  It no longer makes a snippet parameter's default in parentheses, such as `{#snippet a(b = (1))}`, a lazy fallback.
+  It compiles `{$inspect(...)}` in a template expression, as Svelte does.
+  `parse` keeps the parentheses around a type in the template.
+- b68fbfa: `format` keeps a script inside an element, such as one in `<svelte:head>` or `{#if}`, as written where prettier-plugin-svelte keeps it. Before, it refused the file, or formatted code that Prettier's parser rejects. It also formats a script with a trailing comma after a rest element, and `lint` runs its rules on one.
+- 2a62677: `parse` now reads long lists of type parameters and type arguments in time linear in their length. A declaration tag with an arrow after a line break, such as `{const f = <A, B>(a: A)` before `=> a`, took quadratic time. So did an `{#each}` block whose expression does not parse.
+
+  A comment after the source of `import(a /* c */, {})` no longer breaks the syntax tree in TypeScript. The loose parser now reads `{const f = f(c), g = (a)` before a line break and `=>}` as svelte does.
+
+- 1922a48: Fix `:is(...)` and `:where(...)` selectors nested in each other, which took twice as long to compile with every level.
+- 2cb468c: `rsvelte compile` reports `declaration_duplicate` for a `{#snippet}` that has the name of a `{let}` or `{@const}` beside it, as Svelte does.
+  It does so for a function declared twice in a function's body too.
+  A `{let}` at the top may now have the name of an import, of a type or of the module script.
+  The content of an element with `let:` may declare the name again.
+- 7e8b1d9: `lint` and `format` are now those of oxlint 1.100 and oxfmt 0.85. `format` keeps a comment next to its code in more places, such as `a || /* note */ b`. Like oxfmt, `format` no longer reads `"svelte": false` as "leave Svelte files alone": list them in `ignorePatterns` instead. `compile` keeps more of the comments of a TypeScript file.
+- 3de257d: `parse` gives the values of `<svelte:options>` that Svelte reads, and raises errors such as a name declared twice in a script, in loose mode too.
+- 494dcc3: The loose `parse` gives up on a TypeScript expression that oxc cannot finish, such as `(a /* c */` followed by a new line and `as T)`. It now keeps the comments read before it stopped, as svelte does.
+- e581a49: In the AST that `parse` returns, the argument of a pseudo-class such as `:nth-child(2n)` or `:lang(en)` is now the selector list svelte's parser reads, not an empty list. An `An+B` followed by `of` now takes the whitespace after the `of`, as svelte's does.
+- 6dc7ada: In the AST that `parse` returns, more comments attach to the same nodes as in svelte's AST:
+
+  - Around a parenthesized expression in a tag, block or attribute, such as `{/* c */ (a)}`, which lost its comment
+  - Around the expression of a TypeScript `{#each a || b as item}`, and before the one of `{#each a, i}`
+  - Inside a template literal's `${…}`, a `switch` case, a label, and the type arguments and parameters of a call or function
+
+  A comment after the declaration in a tag, such as `{const a = b /* c */}`, is now an error, as in svelte.
+
+- 4b4417d: `rsvelte` resolves imports with oxc_resolver 11.25.1, which reads a tsconfig's `include`, `exclude`, `extends` and project references as TypeScript does.
+- eb5131a: In the AST that `parse` returns, a script now takes only its own comments, as svelte's parser does. A comment in `<script module>` or in the markup no longer attaches to the instance script. An HTML comment before one script no longer leads the program of a later script.
+- 8c9d282: Compile a `style:` directive on `<svelte:window>`, `<svelte:body>` or `<svelte:document>` as Svelte does: the client still runs each expression in its value.
+- a3a2cd6: In the AST that `parse` returns, comments in a `{@debug}` tag and between a snippet's parameters now attach to the same nodes as in svelte's AST. `{@debug /* c */ a, b}` gives `a` no leading comment, and in `{#snippet s(a, // c` the comment trails `a` instead of leading the next parameter.
+- 5413cbe: The text of a `<textarea>` in the AST that `parse` returns now decodes its character references by the rules of an attribute value, as svelte's parser does. So `&notit` stays as written.
+- 1d71861: `parse` gives a destructuring pattern of a block or a `{@const}` its type and its positions as Svelte does.
+- e926ec7: `parse` and `compile` now end a template expression before every arrow svelte does not take, and report the same error. A head with type parameters is one, such as `<T>(a: T)` before a line break and `=> a`. So are `(this: T)` and `(a?)` there. The head may end a longer expression, such as `x, (a: T)` or `x + (a: T)`. It may come after `async` and a line break, and the arrow may have no body. The loose parser now fails there too, as svelte's does.
+
+  A comma after the last type argument, as in `f<T,>(a)`, now parses. `{#each x as T, b +}` now fails where svelte does.
+
+- d40c2d6: `format` formats a component with a typed `{let}` that has no value, such as `{let picked: string | undefined}`. Before, it refused the file.
+
 ## 0.14.2
 
 ### Patch Changes
