@@ -34,6 +34,7 @@ const COMPONENTS = [
 	'<svelte:options customRenderer="own"/><p>x</p>',
 	'<svelte:options customRenderer={null}/><p>x</p>',
 	'<svelte:options customRenderer={""}/><p>x</p>',
+	'<div><script></script><style></style><script/></div>',
 	'text only',
 	'',
 	// What a custom renderer does not have.
@@ -96,11 +97,30 @@ test('each construct compiles for a custom renderer as svelte compiles it', () =
 	}
 });
 
-/** What a compile asks its option functions, in order, and gives. */
-function calls(compiler: Compiler, source: string) {
+/** Components that set options themselves, and what stops their compile at each stage. */
+const SETTING = [
+	'customRenderer="own"',
+	'customRenderer={null}',
+	'css="injected"',
+	'runes',
+	'css="injected" customRenderer="own" runes',
+].flatMap((options) =>
+	[
+		'<p/><style>p{a:b}</style>',
+		'<p on:click/><style>p{a:b}</style>',
+		'<p bind:nope={x}/>',
+		'<script>let $a = 1</script>',
+		'<p>{',
+	].map((rest) => `<svelte:options ${options}/>${rest}`),
+);
+
+/** What a compile asks its option functions, in order, and gives, when `failing` throws. */
+function calls(compiler: Compiler, source: string, failing?: string) {
 	const asked: unknown[] = [];
-	const answer = (name: string, value: any) => (given: object) => {
-		asked.push([name, { ...given }]);
+	const answer = (name: string, value: any) => (given: any) => {
+		const { hash: _, ...values } = given;
+		asked.push([name, values]);
+		if (name === failing) throw new Error(`${name} failed`);
 		return value;
 	};
 	const result = outcome(() =>
@@ -109,6 +129,7 @@ function calls(compiler: Compiler, source: string) {
 			rootDir: '/app',
 			runes: answer('runes', true),
 			css: answer('css', 'external'),
+			cssHash: answer('cssHash', 'hashed'),
 			experimental: { customRenderer: answer('customRenderer', 'renderer') },
 		}),
 	);
@@ -119,8 +140,15 @@ const byName = ({ filename }: { filename: string }) =>
 	filename.endsWith('Scene.svelte') ? 'renderer' : null;
 
 test('a function gives the renderer of each component, as svelte asks it', () => {
-	for (const component of [...COMPONENTS, '<p>{', '<script>let a = $foo()</script>']) {
-		assert.deepEqual(calls(rsvelte as Compiler, component), calls(official, component), component);
+	const failing = ['<p>{', '<script>let a = $foo()</script>'];
+	for (const component of [...COMPONENTS, ...failing, ...SETTING]) {
+		for (const thrower of [undefined, 'runes', 'css', 'customRenderer', 'cssHash']) {
+			assert.deepEqual(
+				calls(rsvelte as Compiler, component, thrower),
+				calls(official, component, thrower),
+				`${thrower} ${component}`,
+			);
+		}
 	}
 	for (const filename of ['Scene.svelte', 'App.svelte']) {
 		assertSame('<Mesh Size="1">{x}</Mesh>', {

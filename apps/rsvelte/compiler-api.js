@@ -7,7 +7,7 @@ import { held, syntaxTree } from './syntax-tree.js';
 /**
  * What a binding returns and takes.
  * @typedef {{ line: number, column: number, character: number }} Position
- * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css' }} Report The function svelte has not asked yet when it raises an error.
+ * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css', sets?: string }} Report `before` is the function svelte has not asked yet when it raises an error, `sets` as in Compiled.
  * @typedef {{ runes(): void, customElement(): unknown, css(): unknown, customRenderer(): Renderer }} Ask
  * @typedef {true | string | undefined} Renderer The module a component renders with, `true` for the DOM beside components that have one, `undefined` with the option off.
  * @typedef {(name: string, filename: string, css: string, sets: string) => string} Hash `sets` as in Compiled.
@@ -271,16 +271,19 @@ function asking(options, ask, run) {
 	const { cssHash } = options;
 	/** @type {{ error: unknown } | undefined} */
 	let thrown;
-	const hashed = once((/** @type {Parameters<Hash>} */ ...[name, filename, css, sets]) => {
-		answers(sets);
-		return className(/** @type {(input: object) => unknown} */ (cssHash), name, filename, css);
-	});
+	/** What the run compiles with. */
+	let current = given;
+	const hashed = once((/** @type {Parameters<Hash>} */ ...[name, filename, css]) =>
+		className(/** @type {(input: object) => unknown} */ (cssHash), name, filename, css),
+	);
 	/** @type {Hash | undefined} */
 	const asked =
 		cssHash === undefined
 			? undefined
 			: (...question) => {
 					try {
+						// A run with other answers takes this one's place, and may not reach the hash.
+						if (!same(answers(question[3]), current)) return 'svelte';
 						return hashed(...question);
 					} catch (error) {
 						// An error does not cross the binding.
@@ -293,16 +296,30 @@ function asking(options, ask, run) {
 	/** @type {Report | undefined} */
 	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
 	if (report?.before === 'runes') return first;
+	const sets = report ? (report.sets ?? '') : /** @type {Compiled} */ (first)[3];
 	if (report?.before === 'css') {
-		ask.runes();
+		if (!sets.includes('runes')) ask.runes();
 		return first;
 	}
-	const answered = answers(first.length === 1 ? '' : first[3]);
-	const same =
-		(answered.css ?? 'external') === (given.css ?? 'external') &&
-		(answered.customElement ?? false) === (given.customElement ?? false) &&
-		answered.customRenderer === given.customRenderer;
-	return same ? first : run(answered, asked);
+	const answered = answers(sets);
+	if (same(answered, given)) return first;
+	current = answered;
+	const second = run(answered, asked);
+	if (thrown) throw thrown.error;
+	return second;
+}
+
+/**
+ * Whether a compile with `a` gives what one with `b` does.
+ * @param {Answers} a
+ * @param {Answers} b
+ */
+function same(a, b) {
+	return (
+		(a.css ?? 'external') === (b.css ?? 'external') &&
+		(a.customElement ?? false) === (b.customElement ?? false) &&
+		a.customRenderer === b.customRenderer
+	);
 }
 
 /**

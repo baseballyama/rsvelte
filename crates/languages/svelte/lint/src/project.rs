@@ -4,13 +4,13 @@
 //! Each `package.json` is a [`FileFact`] of its own path, and the Svelte configuration one of the
 //! directory that holds it, so a run evaluates each once for all the documents below it.
 
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use rsvelte_kernel::computation::database::Facet;
 use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
 use rsvelte_kernel::computation::registry::Registry;
-use rsvelte_svelte_compile::svelte_config::DirectoryConfig;
+use rsvelte_svelte_compile::svelte_config::{DirectoryConfig, absolute};
 
 use crate::SvelteConfig;
 
@@ -267,21 +267,4 @@ pub fn svelte_config_near(files: &FileFacts, document: &Path) -> Result<SvelteCo
         .filter(|directory| directory.parent().is_some())
         .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
         .unwrap_or_else(|| Ok(SvelteConfig::default()))
-}
-
-/// The document's file as `ESLint` names it (`path.resolve`): absolute, from the current
-/// directory, without `.` or `..`.
-fn absolute(path: &Path) -> PathBuf {
-    let absolute = std::path::absolute(path).unwrap_or_else(|_| path.to_owned());
-    let mut out = PathBuf::new();
-    for component in absolute.components() {
-        match component {
-            Component::ParentDir => {
-                out.pop();
-            }
-            Component::CurDir => {}
-            _ => out.push(component),
-        }
-    }
-    out
 }

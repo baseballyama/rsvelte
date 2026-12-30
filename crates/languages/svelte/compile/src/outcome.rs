@@ -56,6 +56,7 @@ fn strings(
         Err(Rejection {
             reached,
             diagnostic,
+            component_sets,
         }) => {
             let mut json = StructuredDataWriter::new(false);
             let named = filename.reported(reached == Reached::Analysis);
@@ -72,6 +73,7 @@ fn strings(
                 Reached::Names => json.key("before").write_string("css"),
                 Reached::Options | Reached::Analysis => &mut json,
             };
+            json.key("sets").write_string(component_sets.names());
             json.end_object();
             vec![json.finish()]
         }

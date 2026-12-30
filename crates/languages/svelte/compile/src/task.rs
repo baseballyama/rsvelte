@@ -83,7 +83,8 @@ pub fn register_with_configuration(registry: &mut Registry, configuration: crate
     });
 }
 
-/// Compiles the documents for which `applies` holds with `configuration`.
+/// Compiles the documents for which `applies` holds with `configuration`, whose renderer every
+/// tool of the registry checks them for: they share one lowering of a component.
 pub(crate) fn configure(
     registry: &mut Registry,
     configuration: Arc<crate::Configuration>,

@@ -98,12 +98,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         if !matches!(tag, "script" | "style") {
             return None;
         }
-        match self.compiler_syntax_tree.children(el.children) {
-            [] => Some(""),
-            &[only] => match &self.compiler_syntax_tree.node(only).kind {
-                NodeKind::Text { raw, .. } => Some(raw.text(self.source_text)),
-                _ => None,
-            },
+        let &[only] = self.compiler_syntax_tree.children(el.children) else {
+            return None;
+        };
+        match &self.compiler_syntax_tree.node(only).kind {
+            NodeKind::Text { raw, .. } => Some(raw.text(self.source_text)),
             _ => None,
         }
     }

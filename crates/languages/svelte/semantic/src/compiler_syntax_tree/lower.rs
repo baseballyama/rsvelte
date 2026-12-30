@@ -1,6 +1,6 @@
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{
-    self, Component, TemplateNode, TemplateNodeIdentifier, decode_attribute,
+    self, Component, ElementEnd, TemplateNode, TemplateNodeIdentifier, decode_attribute,
 };
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
@@ -67,6 +67,23 @@ impl SurfaceBuilder<'_> {
         })
     }
 
+    /// Upstream's parser gives a `<script>` or a `<style>` its text even when that is empty.
+    fn empty_text(
+        &mut self,
+        parent: CompilerNodeIdentifier,
+        at: u32,
+        origin: TemplateNodeIdentifier,
+    ) -> Children {
+        let raw = Span::new(at, at);
+        let kind = NodeKind::Text {
+            raw,
+            decoded: None,
+            spelled: false,
+        };
+        let text = self.b.node(kind, raw, Some(parent), origin);
+        self.b.children(&[text])
+    }
+
     #[expect(clippy::too_many_lines, reason = "one arm per template node kind")]
     fn node(
         &mut self,
@@ -102,6 +119,7 @@ impl SurfaceBuilder<'_> {
                 attributes,
                 children,
                 start_tag,
+                end,
                 ..
             } => {
                 let kind = self.b.element_kind(name.text(source_text), parent);
@@ -174,6 +192,8 @@ impl SurfaceBuilder<'_> {
                 self.attribute_text = textarea;
                 let children = if moved {
                     Children::default()
+                } else if self.raw_text && content.is_empty() && end == ElementEnd::EndTag {
+                    self.empty_text(identifier, start_tag.end_offset, t)
                 } else {
                     self.list(content, Some(identifier))
                 };

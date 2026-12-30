@@ -208,7 +208,10 @@ pub(crate) fn compile_reported(
         }
     }
     for_text(source.len(), || {
-        let reported = compile_component(&context, options);
+        let reported = compile_component(&context, options).map_err(|rejection| Rejection {
+            component_sets: component_sets(&context),
+            ..rejection
+        });
         drop(context);
         reported
     })
@@ -230,7 +233,10 @@ fn analyzed(context: DocumentContext<'_>) -> Result<DocumentContext<'_>, Rejecti
         Err(error) => Some(error),
     };
     match error {
-        Some(error) if error.reached != Reached::Analysis => Err(error.clone()),
+        Some(error) if error.reached != Reached::Analysis => Err(Rejection {
+            component_sets: component_sets(&context),
+            ..error.clone()
+        }),
         _ => Ok(context),
     }
 }

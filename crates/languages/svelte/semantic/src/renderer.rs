@@ -85,9 +85,7 @@ impl Renderer {
                     .get_expression(*expression)
                     .without_parentheses()
                 {
-                    Expression::StringLiteral(module) => {
-                        Some(module.value.as_str().unwrap_or_default().to_owned())
-                    }
+                    Expression::StringLiteral(module) => Some(module.value.display().to_string()),
                     _ => None,
                 }
             }

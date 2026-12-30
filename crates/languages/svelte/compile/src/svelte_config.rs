@@ -41,7 +41,7 @@ mod tests;
 mod vite;
 mod warning_filter;
 
-pub use directory::{DirectoryConfig, in_directory, near};
+pub use directory::{DirectoryConfig, absolute, in_directory, near};
 pub use renderer::register_renderer;
 pub use vite::parse_vite;
 

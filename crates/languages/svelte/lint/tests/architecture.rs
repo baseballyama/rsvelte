@@ -55,7 +55,8 @@ fn disabled_and_syntax_rules_do_not_build_semantic_facts() {
         [
             "svelte.parse",
             "svelte.resolve",
-            "svelte.compiler_syntax_tree"
+            "svelte.compiler_syntax_tree",
+            "svelte.renderer"
         ]
     );
 }
@@ -84,6 +85,7 @@ fn a_scope_rule_shares_resolution_and_does_not_request_javascript_parents() {
         [
             "svelte.parse",
             "svelte.compiler_syntax_tree",
+            "svelte.renderer",
             "svelte.resolve"
         ]
     );
@@ -171,7 +173,8 @@ fn a_type_provider_is_lazy_cached_and_replaces_the_built_in_types() {
             "svelte.parse",
             "svelte.lint.condition_types",
             "svelte.resolve",
-            "svelte.compiler_syntax_tree"
+            "svelte.compiler_syntax_tree",
+            "svelte.renderer"
         ]
     );
     assert_eq!(
@@ -260,7 +263,8 @@ fn without_a_type_provider_the_built_in_types_are_computed_once_on_request() {
             "svelte.parse",
             "svelte.lint.native_condition_types",
             "svelte.resolve",
-            "svelte.compiler_syntax_tree"
+            "svelte.compiler_syntax_tree",
+            "svelte.renderer"
         ]
     );
 }
