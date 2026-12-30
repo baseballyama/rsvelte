@@ -6,8 +6,7 @@ use napi::bindgen_prelude::{FnArgs, Function as JavaScriptFunction, Uint32Array}
 use napi_derive::napi;
 use rsvelte_plugin_interface::{CallError, Function};
 use rsvelte_svelte_compile::{
-    CssHash, CssHashInput, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME, module_outcome,
-    report,
+    CssHash, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME, module_outcome, report,
 };
 use send_wrapper::SendWrapper;
 
@@ -22,15 +21,15 @@ pub fn hashing(env: Env, function: &Hash<'_>) -> napi::Result<Function<CssHash>>
     let held = SendWrapper::new((env, function.create_ref()?));
     Ok(Function::<CssHash>::new(move |input| {
         let (env, function) = &*held;
-        let CssHashInput {
-            name,
-            filename,
-            css,
-        } = input;
         function
             .borrow_back(env)
             .and_then(|function| {
-                function.call((name.to_owned(), filename.to_owned(), css.to_owned()).into())
+                let given = (
+                    input.name.to_owned(),
+                    input.filename.to_owned(),
+                    input.css.to_owned(),
+                );
+                function.call(given.into())
             })
             .map_err(|error| CallError(error.to_string()))
     }))

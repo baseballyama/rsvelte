@@ -10,8 +10,8 @@
 
 use rsvelte_plugin_interface::{CallError, Function};
 use rsvelte_svelte_compile::{
-    CompileOptions, CssHash, CssHashInput, Development, ModuleCompileOptions, Target,
-    module_outcome, outcome, report,
+    CompileOptions, CssHash, Development, ModuleCompileOptions, Target, module_outcome, outcome,
+    report,
 };
 use send_wrapper::SendWrapper;
 use wasm_bindgen::prelude::*;
@@ -64,24 +64,18 @@ pub fn compile(
 /// The caller's hash function, which only the thread that owns its JavaScript engine can call.
 fn hashing(function: js_sys::Function) -> Function<CssHash> {
     let function = SendWrapper::new(function);
-    Function::<CssHash>::new(
-        move |CssHashInput {
-                  name,
-                  filename,
-                  css,
-              }| {
-            function
-                .call3(
-                    &JsValue::UNDEFINED,
-                    &name.into(),
-                    &filename.into(),
-                    &css.into(),
-                )
-                .ok()
-                .and_then(|hash| hash.as_string())
-                .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
-        },
-    )
+    Function::<CssHash>::new(move |input| {
+        function
+            .call3(
+                &JsValue::UNDEFINED,
+                &input.name.into(),
+                &input.filename.into(),
+                &input.css.into(),
+            )
+            .ok()
+            .and_then(|hash| hash.as_string())
+            .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
+    })
 }
 
 /// Compiles a `.svelte.js` module.
