@@ -261,7 +261,7 @@ async fn to_checker(
         &mpsc::UnboundedSender<Message>,
     ),
     configs: &[Opened],
-    proxy: &Proxy,
+    proxy: &Arc<Proxy>,
 ) {
     let settings = &proxy.settings;
     initialize.parameters = (initialize.parameters.as_deref())
@@ -305,9 +305,24 @@ async fn to_checker(
             drop(message.id.map(|id| router.send(Message::empty(id))));
             continue;
         }
-        let Some(message) = proxy.scripts.ask(message, checker, router) else {
+        let Some(mut message) = proxy.scripts.ask(message, checker, router) else {
             continue;
         };
+        if message.method.as_deref() == Some("textDocument/references")
+            && let Some(id) = message.id.take()
+        {
+            let asking =
+                Arc::clone(&proxy.references).at(message.parameters.as_deref(), checker.clone());
+            let (proxy, router) = (Arc::clone(proxy), router.clone());
+            tokio::spawn(async move {
+                // The checker stopped where it has no answer, and so does this server.
+                if let Some(mut answer) = asking.await {
+                    answer.id = Some(id);
+                    drop(router.send(proxy.scripts.answered(answer)));
+                }
+            });
+            continue;
+        }
         proxy.documents.read(&message);
         proxy.added_lines.ask(&message);
         proxy.projected.ask(&message);
