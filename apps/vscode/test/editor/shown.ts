@@ -160,16 +160,15 @@ export async function listsPlaces(
 	assert.ok(expected.includes(reached), `${reached} is none of ${expected.join()}`);
 }
 
-/** Runs `use` while `section.key` is `value` for the workspace. */
+/** Runs `use` while the setting `name` is `value` for the workspace, or for the project alone. */
 export async function withSetting<T>(
-	[section, key]: [string, string],
+	name: string,
 	value: unknown,
 	use: () => Promise<T>,
+	target = vscode.ConfigurationTarget.Workspace,
 ): Promise<T> {
 	const update = (to: unknown) =>
-		vscode.workspace
-			.getConfiguration(section)
-			.update(key, to, vscode.ConfigurationTarget.Workspace);
+		vscode.workspace.getConfiguration(undefined, root()).update(name, to, target);
 	await update(value);
 	try {
 		return await use();
