@@ -311,7 +311,8 @@ fn side_effect_imports<'o>(
     input: &CompileInput<'_>,
     tracing: bool,
 ) -> Vec<Statement<'o>> {
-    let mut imports = renderer::imports(b, input.renderer);
+    let mut imports = Vec::new();
+    renderer::push_imports(b, input.renderer, &mut imports);
     imports.push(import(b, None, "svelte/internal/disclose-version"));
     if tracing {
         imports.push(import(b, None, "svelte/internal/flags/tracing"));

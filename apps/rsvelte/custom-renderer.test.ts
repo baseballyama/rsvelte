@@ -96,29 +96,32 @@ test('each construct compiles for a custom renderer as svelte compiles it', () =
 	}
 });
 
-test('a function gives the renderer of each component, as svelte asks it', () => {
-	const calls = (compiler: Compiler, source: string) => {
-		const asked: unknown[] = [];
-		const answer = (name: string, value: any) => (given: object) => {
-			asked.push([name, { ...given }]);
-			return value;
-		};
-		const result = outcome(() =>
-			compiler.compile(source, {
-				filename: '/app/src/App.svelte',
-				rootDir: '/app',
-				runes: answer('runes', true),
-				css: answer('css', 'external'),
-				experimental: { customRenderer: answer('customRenderer', 'renderer') },
-			}),
-		);
-		return { asked, result };
+/** What a compile asks its option functions, in order, and gives. */
+function calls(compiler: Compiler, source: string) {
+	const asked: unknown[] = [];
+	const answer = (name: string, value: any) => (given: object) => {
+		asked.push([name, { ...given }]);
+		return value;
 	};
+	const result = outcome(() =>
+		compiler.compile(source, {
+			filename: '/app/src/App.svelte',
+			rootDir: '/app',
+			runes: answer('runes', true),
+			css: answer('css', 'external'),
+			experimental: { customRenderer: answer('customRenderer', 'renderer') },
+		}),
+	);
+	return { asked, result };
+}
+
+const byName = ({ filename }: { filename: string }) =>
+	filename.endsWith('Scene.svelte') ? 'renderer' : null;
+
+test('a function gives the renderer of each component, as svelte asks it', () => {
 	for (const component of [...COMPONENTS, '<p>{', '<script>let a = $foo()</script>']) {
 		assert.deepEqual(calls(rsvelte as Compiler, component), calls(official, component), component);
 	}
-	const byName = ({ filename }: { filename: string }) =>
-		filename.endsWith('Scene.svelte') ? 'renderer' : null;
 	for (const filename of ['Scene.svelte', 'App.svelte']) {
 		assertSame('<Mesh Size="1">{x}</Mesh>', {
 			filename,

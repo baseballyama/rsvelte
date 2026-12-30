@@ -107,7 +107,7 @@ export function compiler(binding, installed) {
 			for (const name of ['runes', 'customElement', 'cssHash']) delete module[name];
 			taken(module, MODULE);
 			// It changes no module, but svelte checks it.
-			if (typeof rendererOption(module) !== 'function') renderer(module, question(module));
+			if (typeof rendererOption(module) !== 'function') renderer(module, functionInput(module));
 			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
@@ -150,7 +150,7 @@ function taken(options, names) {
 	if (options.generate === false)
 		throw new Error('rsvelte/compiler does not take `generate: false` yet');
 	const { cssHash } = options;
-	const asked = question(options);
+	const asked = functionInput(options);
 	if (cssHash !== undefined && typeof cssHash !== 'function')
 		throw invalidOption('cssHash should be a function, if specified', asked.filename);
 	return {
@@ -343,7 +343,7 @@ function experimentalAsync({ experimental }) {
  * shortens it.
  * @param {Record<string, unknown>} options
  */
-function question({ filename }) {
+function functionInput({ filename }) {
 	return { filename: filename ?? '(unknown)' };
 }
 

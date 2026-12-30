@@ -10,16 +10,19 @@ use crate::lower::builder::{Runtime, import};
 /// The name each component imports its renderer by.
 const RENDERER: &str = "$renderer";
 
-/// The imports for `renderer`: its module, or the module that sets the DOM's operations up.
-pub(super) fn imports<'o>(b: &Builder<'o>, renderer: &Renderer) -> Vec<Statement<'o>> {
-    let mut imports = vec![renderer.module().map_or_else(
+/// Imports what `renderer` needs: its module, or the module that sets the DOM's operations up.
+pub(super) fn push_imports<'o>(
+    b: &Builder<'o>,
+    renderer: &Renderer,
+    imports: &mut Vec<Statement<'o>>,
+) {
+    imports.push(renderer.module().map_or_else(
         || import(b, None, "svelte/internal/init-operations"),
         |module| b.import_default(RENDERER, module),
-    )];
+    ));
     if renderer.is_enabled() {
         imports.push(import(b, None, "svelte/internal/flags/custom-renderer"));
     }
-    imports
 }
 
 /// `$renderer`, or `null` for the DOM.

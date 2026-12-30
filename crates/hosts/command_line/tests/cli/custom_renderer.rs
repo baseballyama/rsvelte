@@ -21,9 +21,8 @@ fn run(task: &str, files: &[(&str, &str)]) -> String {
 #[test]
 fn compile_gives_a_component_the_renderer_of_the_option() {
     let compile = |renderer: &str| {
-        let configuration = format!(
-            r#"{{"plugins": {{"svelte.compile": {{"experimental": {{"customRenderer": {renderer}}}}}}}}}"#
-        );
+        let options = format!(r#"{{"experimental": {{"customRenderer": {renderer}}}}}"#);
+        let configuration = format!(r#"{{"plugins": {{"svelte.compile": {options}}}}}"#);
         run(
             "svelte.compile/client",
             &[

@@ -118,8 +118,8 @@
 
 <p>
 	It formats each file that oxfmt formats itself, such as TypeScript, JSON, CSS and Markdown. It
-	also formats the <code>svelte</code> code blocks in Markdown. It skips the files that oxfmt hands to
-	Prettier.
+	also formats the <code>svelte</code> code blocks in Markdown. It skips the files that oxfmt hands
+	to Prettier.
 </p>
 
 <p>
@@ -165,8 +165,8 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 
 <ul>
 	<li>
-		No configuration file, or no <code>typescript.check</code>: the <code>tsconfig.json</code> in the
-		current directory.
+		No configuration file, or no <code>typescript.check</code>: the <code>tsconfig.json</code> in
+		the current directory.
 	</li>
 	<li>
 		<code>typescript.check</code> with <code>"tsconfig"</code>: the file at that path.
@@ -242,8 +242,8 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 			<td><code>format</code></td>
 			<td><code>--check</code> found a file to format, or the oxfmt configuration is invalid</td>
 			<td>
-				<code>format</code> failed on a file (for example, because it does not parse), or no path matched
-				a file
+				<code>format</code> failed on a file (for example, because it does not parse), or no path
+				matched a file
 			</td>
 		</tr>
 	</tbody>
@@ -255,8 +255,8 @@ npm install --save-dev @typescript/native-preview   # 7.1 or newer`}</code
 	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">@rsvelte/rsvelte</a> has rsvelte's
 	compiler, with the API of <code>svelte/compiler</code>. It needs Node 26 or later. Each release
 	reproduces the output of one svelte version, and throws when the project has another. This command
-	installs the package with that version, and <code>--save-exact</code> keeps a later install from moving
-	svelte to another one:
+	installs the package with that version, and <code>--save-exact</code> keeps a later install from
+	moving svelte to another one:
 </p>
 
 <pre><code class="language-sh"
@@ -324,8 +324,8 @@ export default defineConfig({
 <p>
 	To type check in a browser, install <code>@tsrs/wasm</code>, which is TypeScript as a WebAssembly
 	module, and import <code>@rsvelte/rsvelte/check-files</code>. The package's
-	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">README</a> has an example, and lists what does
-	not work in a browser.
+	<a href="https://www.npmjs.com/package/@rsvelte/rsvelte">README</a> has an example, and lists what
+	does not work in a browser.
 </p>
 
 <h2 id="functions">Call rsvelte from JavaScript</h2>
@@ -371,8 +371,8 @@ const typeErrors = await check('src/App.svelte', source);`}</code
 
 <ul>
 	<li>
-		The problems that <code>lint</code> and <code>typecheck</code> find, as you type, with the linter's
-		fixes.
+		The problems that <code>lint</code> and <code>typecheck</code> find, as you type, with the
+		linter's fixes.
 	</li>
 	<li>Formatting, as <code>format</code> does it.</li>
 	<li>
@@ -430,7 +430,8 @@ export default [
 	Each turns off the rules your <code>.oxlintrc.json</code> turns on.
 	<code>rsvelte.configs['flat/recommended']</code> instead turns off the rules of the
 	<a href={resolve('/rules#correctness')}><code>correctness</code></a> category, and
-	<code>flat/all</code> every rule outside the <code>nursery</code> category of rules in development.
+	<code>flat/all</code> every rule outside the <code>nursery</code> category of rules in
+	development.
 </p>
 
 <p>A script that runs both: <code>"lint": "rsvelte lint && eslint"</code></p>
@@ -456,8 +457,8 @@ export default [
 		<code>&lt;script lang="ts"&gt;</code>, it can report no error at all.
 	</li>
 	<li>
-		<code>lint</code> and <code>format</code> read legacy syntax, but their results can differ from the
-		official tools.
+		<code>lint</code> and <code>format</code> read legacy syntax, but their results can differ from
+		the official tools.
 	</li>
 	<li>
 		The compiler rejects legacy syntax, as the official compiler does with <code>runes: true</code>.
