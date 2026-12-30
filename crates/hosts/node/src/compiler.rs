@@ -1,34 +1,32 @@
 //! `compile`, `compileModule` and `parse` over JavaScript's values. A compile error is data in what
 //! they return, so that JavaScript throws it as the official `CompileError`.
 
-use napi::bindgen_prelude::Uint32Array;
+use napi::bindgen_prelude::{FnArgs, Function, Uint32Array};
 use napi_derive::napi;
+use rsvelte_plugin_interface::CallError;
 use rsvelte_svelte_compile::{
-    CompileOptions, Development, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME,
-    module_outcome, outcome, report,
+    ComponentSets, CssHashInput, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME,
+    module_outcome, report,
 };
 
+/// JavaScript's `cssHash`, called with the name, the filename, the stylesheet and the names of the
+/// options that the component sets.
+pub type Hash<'a> = Function<'a, FnArgs<(String, String, String, String)>, String>;
+
 /// # Errors
-/// An option value this compiler does not take.
-pub fn compile(
-    source: &str,
-    filename: Option<String>,
-    root_dir: Option<String>,
-    generate: Option<&str>,
-    development: Development,
-    preserve_whitespace: bool,
-    stylesheet: Option<&str>,
-) -> Result<Vec<String>, String> {
-    let options = CompileOptions {
-        generate: target(generate)?,
-        development,
-        filename: named(filename),
-        root_dir,
-        preserve_whitespace,
-        inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet)?,
-        css_hash: None,
-    };
-    Ok(outcome(source, &options))
+/// The function threw, or returned no string.
+pub fn hash(
+    function: &Hash<'_>,
+    input: CssHashInput<'_>,
+    sets: ComponentSets,
+) -> Result<String, CallError> {
+    let given = (
+        input.name.to_owned(),
+        input.filename.to_owned(),
+        input.css.to_owned(),
+        sets.names().to_owned(),
+    );
+    (function.call(given.into())).map_err(|error| CallError(error.to_string()))
 }
 
 /// # Errors
@@ -49,11 +47,14 @@ pub fn compile_module(
     Ok(module_outcome(source, &options))
 }
 
-fn named(filename: Option<String>) -> String {
+#[must_use]
+pub fn named(filename: Option<String>) -> String {
     filename.unwrap_or_else(|| UNKNOWN_FILENAME.to_owned())
 }
 
-fn target(generate: Option<&str>) -> Result<Target, String> {
+/// # Errors
+/// Another target than svelte's two.
+pub fn target(generate: Option<&str>) -> Result<Target, String> {
     match generate {
         None | Some("client") => Ok(Target::Client),
         Some("server") => Ok(Target::Server),

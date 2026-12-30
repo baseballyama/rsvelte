@@ -29,6 +29,13 @@ pub(super) enum Shadow {
 }
 
 impl CustomElement {
+    /// What the `customElement` option asks for: no tag to define, and an open shadow root.
+    pub(super) const UNNAMED: Self = Self {
+        tag: None,
+        options: None,
+        shadow: Shadow::Open,
+    };
+
     /// The value of the option `name`, its first occurrence as `parse` read it.
     pub(super) fn option<'t>(&self, tree: &'t Tree, name: &str) -> Option<&'t Expression<'t>> {
         let Expression::ObjectExpression(object) =
@@ -47,11 +54,7 @@ impl CustomElement {
 /// The custom element `customElement` asks for; `None` for `customElement={null}`.
 pub(super) fn read(input: &CompileInput<'_>, attribute: &Attribute) -> Option<CustomElement> {
     let tree = input.component.javascript;
-    let mut result = CustomElement {
-        tag: None,
-        options: None,
-        shadow: Shadow::Open,
-    };
+    let mut result = CustomElement::UNNAMED;
     if let AttributeValue::Static(value) = &attribute.value {
         result.tag = Some(Tag::Static(value.clone()));
         return Some(result);

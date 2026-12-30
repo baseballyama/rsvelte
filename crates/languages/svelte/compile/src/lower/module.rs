@@ -30,7 +30,7 @@ pub(crate) fn lower_module<'o>(
     dev: bool,
     allocator: &'o Allocator,
 ) -> Result<super::Output<'o>, Rejection> {
-    let validated = validate_unit(input, res, Unit::Module, Erasure::Svelte)?;
+    let validated = validate_unit(input, res, Unit::Module, Erasure::Svelte, false)?;
     check_runes(input, res, Unit::Module, (target, dev), false)?;
     let component = &input.component;
     let program = component

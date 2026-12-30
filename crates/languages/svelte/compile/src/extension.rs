@@ -36,6 +36,8 @@ enum StylesheetOption {
 struct Options {
     #[serde(default, rename = "cssHash")]
     stylesheet_hash: Option<FunctionReference>,
+    #[serde(default, rename = "customElement")]
+    custom_element: bool,
     #[serde(default, rename = "preserveWhitespace")]
     preserve_whitespace: bool,
     #[serde(default, rename = "css")]
@@ -78,6 +80,7 @@ fn install(registry: &mut Registry, settings: &mut Settings) -> Result<(), CallE
         registry,
         Configuration {
             css_hash: stylesheet_hash,
+            custom_element: options.value.custom_element,
             preserve_whitespace: options.value.preserve_whitespace,
             stylesheet,
         },

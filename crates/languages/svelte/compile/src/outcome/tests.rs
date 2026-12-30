@@ -1,7 +1,7 @@
 use crate::{CompileOptions, outcome};
 
 fn strings(source: &str) -> Vec<String> {
-    outcome(source, &CompileOptions::default())
+    outcome(source, &CompileOptions::default(), None)
 }
 
 #[test]

@@ -8,8 +8,10 @@
     reason = "a JavaScript string arrives owned"
 )]
 
+use rsvelte_plugin_interface::CallError;
 use rsvelte_svelte_compile::{
-    CompileOptions, Development, ModuleCompileOptions, Target, module_outcome, outcome, report,
+    AskHash, CompileOptions, ComponentSets, CssHashInput, Development, ModuleCompileOptions,
+    Target, module_outcome, outcome, report,
 };
 use wasm_bindgen::prelude::*;
 
@@ -38,6 +40,8 @@ pub fn compile(
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
     stylesheet: Option<String>,
+    custom_element: Option<bool>,
+    stylesheet_hash: Option<js_sys::Function>,
 ) -> Result<Vec<String>, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -51,8 +55,25 @@ pub fn compile(
         inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet.as_deref())
             .map_err(|error| JsError::new(&error))?,
         css_hash: None,
+        custom_element: custom_element.unwrap_or(false),
     };
-    Ok(outcome(source, &options))
+    let ask = stylesheet_hash.map(|function| {
+        move |input: CssHashInput<'_>, sets: ComponentSets| {
+            function
+                .call4(
+                    &JsValue::UNDEFINED,
+                    &input.name.into(),
+                    &input.filename.into(),
+                    &input.css.into(),
+                    &sets.names().into(),
+                )
+                .ok()
+                .and_then(|hash| hash.as_string())
+                .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
+        }
+    });
+    let ask = ask.as_ref().map::<&AskHash<'_>, _>(|ask| ask);
+    Ok(outcome(source, &options, ask))
 }
 
 /// Compiles a `.svelte.js` module.

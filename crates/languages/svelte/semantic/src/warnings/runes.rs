@@ -15,6 +15,7 @@ use rsvelte_typescript_tree::{ProgramIdentifier, Tree, document_span};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::found::{Found, Stage};
+use super::updates::annotated_identifier;
 use super::{Phase, Raised, Section, error, warning};
 use crate::resolve::{BindingKind, Resolution, is_rune};
 
@@ -500,19 +501,39 @@ fn props_calls(resolution: &Resolution, program: &Program<'_>) -> Vec<oxc_span::
     calls.out
 }
 
+/// Whether `<svelte:options customElement>` makes the component a custom element: `{null}`, which
+/// silenced a warning before Svelte 4, does not.
+pub(super) fn names_custom_element(component: &Component, source: &str) -> bool {
+    let Some(option) = component.svelte_option(source, "customElement") else {
+        return false;
+    };
+    let AttributeValue::Parts(parts) = option.value else {
+        return true;
+    };
+    !matches!(
+        component.parts(parts),
+        [Part::Expression { expression, .. }] if matches!(
+            component.javascript.get_expression(*expression).without_parentheses(),
+            Expression::NullLiteral(_)
+        )
+    )
+}
+
 /// `custom_element_props_identifier`: a custom element whose `$props()` the compiler cannot
 /// read the names of, without `customElement.props`.
 pub(super) fn custom_element(
     component: &Component,
     resolution: &Resolution,
     source: &str,
+    is_custom_element: bool,
     out: &mut Found,
 ) {
-    let Some(custom) = component.svelte_option(source, "customElement") else {
+    if !is_custom_element {
         return;
-    };
+    }
     let javascript = &component.javascript;
-    let names_props = match custom.value {
+    let option = component.svelte_option(source, "customElement");
+    let names_props = option.is_some_and(|option| match option.value {
         AttributeValue::Parts(parts) => match component.parts(parts) {
             [Part::Expression { expression, .. }] => match javascript.get_expression(*expression) {
                 Expression::ObjectExpression(object) => object.properties.iter().any(|p| {
@@ -530,7 +551,7 @@ pub(super) fn custom_element(
             _ => false,
         },
         AttributeValue::True => false,
-    };
+    });
     let Some(instance) = &component.instance else {
         return;
     };
@@ -552,8 +573,10 @@ pub(super) fn custom_element(
                 continue;
             }
             let at = match &declarator.id {
-                BindingPattern::BindingIdentifier(identifier) => Some(identifier.span),
-                BindingPattern::ObjectPattern(object) => object.rest.as_ref().map(|rest| rest.span),
+                BindingPattern::BindingIdentifier(_) => annotated_identifier(declarator),
+                BindingPattern::ObjectPattern(object) => {
+                    object.rest.as_ref().map(|rest| document_span(rest.span))
+                }
                 _ => None,
             };
             if let Some(at) = at {
@@ -563,7 +586,7 @@ pub(super) fn custom_element(
                         that Svelte can't infer what properties to expose when creating a custom \
                         element. Consider destructuring all the props or explicitly specifying the \
                         `customElement.props` option.",
-                    document_span(at),
+                    at,
                 ));
             }
         }

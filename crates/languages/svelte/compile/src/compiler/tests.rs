@@ -326,7 +326,7 @@ fn a_report_names_the_file_below_the_root_once_the_source_parses() {
             root_dir: Some("C:\\root".to_owned()),
             ..CompileOptions::default()
         };
-        crate::outcome(source, &options)
+        crate::outcome(source, &options, None)
     };
     let warned = options(
         "<script>import { writable } from 'svelte/store'; const state = writable(0); \
@@ -390,8 +390,12 @@ const DEEP: usize = 1_000;
 
 /// `f` on a thread with Rust's default stack, whatever `RUST_MIN_STACK` says.
 fn on_a_small_stack(f: impl FnOnce() + Send + 'static) {
+    on_a_stack_of(2 << 20, f);
+}
+
+fn on_a_stack_of(bytes: usize, f: impl FnOnce() + Send + 'static) {
     std::thread::Builder::new()
-        .stack_size(2 << 20)
+        .stack_size(bytes)
         .spawn(f)
         .expect("a thread")
         .join()
@@ -403,6 +407,23 @@ fn compile_has_stack_for_deep_markup() {
     on_a_small_stack(|| {
         let source = format!("{}{}", "<div>".repeat(DEEP), "</div>".repeat(DEEP));
         compile(&source, &CompileOptions::default()).expect("compiles");
+    });
+}
+
+#[test]
+fn compile_has_stack_to_drop_a_deep_selector() {
+    on_a_stack_of(256 << 10, || {
+        let depth = 2 * DEEP;
+        let selector = format!("{}a{}", ":is(".repeat(depth), ")".repeat(depth));
+        let style = format!("<p>x</p><style>{selector} {{ color: red }}</style>");
+        // The second fails before it asks for the hash.
+        for (script, strings) in [("", 6), ("<script>let $a;</script>", 1)] {
+            let source = format!("{script}{style}");
+            let options = CompileOptions::default();
+            let ask: &AskHash<'_> = &|_, _| Ok("a".to_owned());
+            assert_eq!(crate::outcome(&source, &options, None).len(), strings);
+            assert_eq!(crate::outcome(&source, &options, Some(ask)).len(), strings);
+        }
     });
 }
 
@@ -500,4 +521,44 @@ fn a_stylesheet_hash_function_gets_the_name_before_it_becomes_an_identifier() {
             "{filename}\n{code}"
         );
     }
+}
+
+#[test]
+fn the_custom_element_option_registers_a_component_without_a_tag() {
+    let code = |source: &str, custom_element| {
+        let options = CompileOptions {
+            filename: "App.svelte".to_owned(),
+            custom_element,
+            ..CompileOptions::default()
+        };
+        let result = compile(source, &options).expect("compiles");
+        assert_eq!(result.css.is_none(), custom_element, "{source}");
+        result.js.code
+    };
+    // The option holds for the compile that asks for it, whatever ran before.
+    for custom_element in [true, false, true] {
+        let code = code(BUTTON, custom_element);
+        assert_eq!(
+            code.contains("$.create_custom_element(App, {}, [], [], { mode: \"open\" })"),
+            custom_element,
+            "{code}"
+        );
+        assert!(!code.contains("customElements.define"), "{code}");
+    }
+}
+
+#[test]
+fn a_custom_element_mixes_slots_and_render_tags() {
+    let source = "<script>let { a } = $props();</script><slot />{@render a()}";
+    let options = |custom_element| CompileOptions {
+        custom_element,
+        ..CompileOptions::default()
+    };
+    let code = compile(source, &options(true)).expect("compiles").js.code;
+    assert!(
+        code.contains("$.slot(") && code.contains("$.snippet("),
+        "{code}"
+    );
+    let error = compile(source, &options(false)).expect_err("svelte rejects it");
+    assert_eq!(error.code, "slot_snippet_conflict");
 }

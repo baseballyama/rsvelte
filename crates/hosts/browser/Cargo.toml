@@ -14,7 +14,7 @@ crate-type = ["cdylib", "rlib"]
 default = ["playground"]
 # The npm package builds a module from each of these three, so that a page that only compiles does not
 # download the linter: `@rsvelte/rsvelte/compiler`, and `@rsvelte/rsvelte/format` with `/lint`.
-compiler = ["dep:rsvelte_svelte_compile"]
+compiler = ["dep:js-sys", "dep:rsvelte_plugin_interface", "dep:rsvelte_svelte_compile"]
 tools = [
   "dep:oxc_diagnostics",
   "dep:oxfmt",
@@ -37,7 +37,6 @@ playground = [
   "check",
   "compiler",
   "rsvelte_kernel/trace-artifacts",
-  "dep:rsvelte_plugin_interface",
   "dep:rsvelte_typescript_compile",
   "dep:rsvelte_typescript_format",
   "dep:rsvelte_typescript_lint",
@@ -56,6 +55,7 @@ playground = [
 rsvelte_kernel.workspace = true
 rsvelte_svelte_compile = { workspace = true, optional = true }
 wasm-bindgen = "=0.2.131"
+js-sys = { version = "=0.3.108", optional = true }
 oxc_diagnostics = { workspace = true, optional = true }
 oxfmt = { workspace = true, optional = true }
 rsvelte_oxc_extension = { workspace = true, optional = true }

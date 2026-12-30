@@ -41,6 +41,7 @@ fn every_target_and_the_stylesheet_share_one_stylesheet_hash_call() {
         })),
         preserve_whitespace: false,
         stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
+        ..Configuration::default()
     };
     let result = run_with(
         "<button>Hi</button><style>button { color: red; }</style>",
@@ -79,6 +80,7 @@ fn components_without_styles_do_not_call_the_hash_function() {
         })),
         preserve_whitespace: false,
         stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
+        ..Configuration::default()
     };
     let result = run_with("<button>Hi</button>", configuration);
     assert!(result.panic.is_none());
@@ -102,6 +104,7 @@ fn failed_or_invalid_hashes_are_diagnostics_and_never_fall_back() {
             css_hash: Some(Function::<CssHash>::new(move |_| result.clone())),
             preserve_whitespace: false,
             stylesheet: rsvelte_svelte_compile::StylesheetPlacement::External,
+            ..Configuration::default()
         };
         let result = run_with(
             "<button>Hi</button><style>button { color: red; }</style>",

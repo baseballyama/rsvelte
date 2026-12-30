@@ -19,6 +19,7 @@ rsvelte_kernel.workspace = true
 rsvelte_svelte_compile.workspace = true
 napi = { version = "3.8", default-features = false, features = ["napi4"] }
 napi-derive = "3.7"
+rsvelte_plugin_interface.workspace = true
 
 [build-dependencies]
 napi-build = "2.6"

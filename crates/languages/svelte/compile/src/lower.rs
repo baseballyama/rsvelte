@@ -86,7 +86,7 @@ pub fn lower_with_plan<'o>(
     plan: &RenderPlan,
     allocator: &'o Allocator,
 ) -> Result<Output<'o>, Diagnostic> {
-    let validated = validate(input, res).map_err(|rejection| rejection.diagnostic)?;
+    let validated = validate(input, res, false).map_err(|rejection| rejection.diagnostic)?;
     let identity = crate::OutputIdentity::build(&input.component);
     let stylesheet = if validated.embeds_stylesheet(target) {
         crate::stylesheet::scoped_stylesheet_with_mode(

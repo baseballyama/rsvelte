@@ -40,7 +40,7 @@ pub use ignore::code_for_v5;
 pub use raised::{Phase, Raised, Section};
 pub use rest_props::rest_prop_member_errors;
 pub use runes::dollar_name_errors;
-use runes::{custom_element, declaration_errors, runes};
+use runes::{custom_element, declaration_errors, names_custom_element, runes};
 use selectors::unused_selectors;
 use template::Template;
 pub use transitions::TransitionDirections;
@@ -247,8 +247,7 @@ pub fn warnings(
     ));
     declaration_errors(component, resolution, runes, &mut out.errors);
     let mut found = Found::default();
-    let is_custom_element =
-        component.svelte_option(source, "customElement").is_some() || options.custom_element;
+    let is_custom_element = names_custom_element(component, source) || options.custom_element;
     let none = rustc_hash::FxHashMap::default();
     let exported = if runes {
         resolution.exported_by_specifier()
@@ -265,7 +264,7 @@ pub fn warnings(
         exported,
         &mut found,
     );
-    custom_element(component, resolution, source, &mut found);
+    custom_element(component, resolution, source, is_custom_element, &mut found);
     // Upstream names an unknown file `Self.svelte`.
     let (name, basename) = filename.map_or_else(
         || ("Self".to_owned(), "Self.svelte"),

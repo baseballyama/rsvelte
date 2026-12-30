@@ -8,16 +8,18 @@ import { held, syntaxTree } from './syntax-tree.js';
  * What a binding returns and takes.
  * @typedef {{ line: number, column: number, character: number }} Position
  * @typedef {{ code: string, message: string, filename?: string, start: Position, end: Position, before?: 'runes' | 'css' }} Report The function svelte has not asked yet when it raises an error.
- * @typedef {{ runes(): void, css(): unknown }} Ask
+ * @typedef {{ runes(): void, customElement(): unknown, css(): unknown }} Ask
+ * @typedef {(name: string, filename: string, css: string, sets: string) => string} Hash `sets` as in Compiled.
  * @typedef {[code: string, map: string, warnings: string, sets: string, stylesheet?: string, stylesheetMap?: string]} Compiled The options `<svelte:options>` sets, `sets`, are separated by spaces.
  * @typedef {Compiled | [error: string]} Outcome The error and the warnings are JSON, a Report and a Report[].
  * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: string | null }} Parsed
  * @typedef {{
  *   VERSION: string,
- *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown): Outcome,
+ *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: Hash): Outcome,
  *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown): Outcome,
  *   parse(source: string, loose: boolean, epoch: number, known: number): Parsed,
  * }} Compiler
+ * @typedef {(css: unknown, customElement: unknown, cssHash?: Hash) => Outcome} Run
  */
 
 /**
@@ -26,7 +28,6 @@ import { held, syntaxTree } from './syntax-tree.js';
  * @type {Record<string, unknown>}
  */
 const DEFAULTS = {
-	customElement: false,
 	discloseVersion: true,
 	modernAst: false,
 	namespace: 'html',
@@ -36,6 +37,8 @@ const DEFAULTS = {
 
 const COMPONENT = new Set([
 	'css',
+	'cssHash',
+	'customElement',
 	'dev',
 	'filename',
 	'generate',
@@ -72,9 +75,20 @@ export function compiler(binding, installed) {
 			const dev = typed('dev', 'boolean', options.dev);
 			const hmr = typed('hmr', 'boolean', options.hmr);
 			const preserveWhitespace = typed('preserveWhitespace', 'boolean', options.preserveWhitespace);
-			/** @param {unknown} css */
-			const run = (css) =>
-				binding.compile(source, filename, rootDir, generate, dev, hmr, preserveWhitespace, css);
+			/** @type {Run} */
+			const run = (css, customElement, cssHash) =>
+				binding.compile(
+					source,
+					filename,
+					rootDir,
+					generate,
+					dev,
+					hmr,
+					preserveWhitespace,
+					css,
+					customElement,
+					cssHash,
+				);
 			return result(source, options, asking(options, ask, run));
 		},
 		/**
@@ -82,9 +96,9 @@ export function compiler(binding, installed) {
 		 * @param {Record<string, unknown>} [options]
 		 */
 		compileModule(source, options = {}) {
-			// svelte ignores runes in a module, which is always in runes mode, and never calls it.
+			// svelte ignores a component's options in a module, and never calls them.
 			const module = { ...options };
-			delete module.runes;
+			for (const name of ['runes', 'customElement', 'cssHash']) delete module[name];
 			taken(module, MODULE);
 			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
@@ -126,11 +140,21 @@ function taken(options, names) {
 	}
 	if (options.generate === false)
 		throw new Error('rsvelte/compiler does not take `generate: false` yet');
+	const { cssHash } = options;
 	// svelte asks a function for the component's filename as given, before rootDir shortens it.
 	const asked = { filename: options.filename ?? '(unknown)' };
+	if (cssHash !== undefined && typeof cssHash !== 'function')
+		throw invalidOption('cssHash should be a function, if specified', asked.filename);
 	return {
 		runes: () => {
 			if (typeof options.runes === 'function') check('runes', options.runes(asked));
+		},
+		customElement: () => {
+			const { customElement } = options;
+			if (customElement === undefined) return undefined;
+			const answer = typeof customElement === 'function' ? customElement(asked) : customElement;
+			if (typeof answer === 'boolean') return answer;
+			throw invalidOption('customElement should be true or false', asked.filename);
 		},
 		css: () =>
 			typed('css', 'string', typeof options.css === 'function' ? options.css(asked) : options.css),
@@ -152,30 +176,113 @@ function check(name, value) {
 	}
 }
 
+/** What svelte's `cssHash` may return: a class name that needs no escape in a selector. */
+const CLASS_NAME = /^(?:--|-?[a-zA-Z_\u0080-\uffff])[\w\u0080-\uffff-]*$/;
+
 /**
- * The outcome of `run`, with the `css` option that `ask` gives. svelte asks the `runes` and `css`
- * functions partway through, and not at all for an error it raises before them, so a compile with
- * either function runs before they are asked, and again only if the `css` asked for differs.
+ * The class name that the caller's `cssHash` gives.
+ * @param {(input: object) => unknown} cssHash
+ * @param {string} name
+ * @param {string} filename
+ * @param {string} css
+ */
+function className(cssHash, name, filename, css) {
+	const value = cssHash({ name, filename, css, hash });
+	if (typeof value === 'string' && CLASS_NAME.test(value)) return value;
+	throw invalidOption(
+		`cssHash must return a valid CSS class name that does not need escaping (received ${JSON.stringify(value)})`,
+		filename,
+	);
+}
+
+/**
+ * The hash svelte gives a `cssHash` function to use.
+ * @param {string} text
+ */
+function hash(text) {
+	const characters = text.replace(/\r/g, '');
+	let hashed = 5381;
+	for (let i = characters.length; i--;) {
+		hashed = ((hashed << 5) - hashed) ^ characters.charCodeAt(i);
+	}
+	return (hashed >>> 0).toString(36);
+}
+
+/**
+ * `read`, called once at the first call: a value or an error that a later call gives again.
+ * @template {unknown[]} A
+ * @template T
+ * @param {(...given: A) => T} read
+ * @returns {(...given: A) => T}
+ */
+function once(read) {
+	/** @type {{ value: T } | { error: unknown } | undefined} */
+	let outcome;
+	return (...given) => {
+		if (!outcome) {
+			try {
+				outcome = { value: read(...given) };
+			} catch (error) {
+				outcome = { error };
+			}
+		}
+		if ('error' in outcome) throw outcome.error;
+		return outcome.value;
+	};
+}
+
+/**
+ * The outcome of `run`, with the `css` and `customElement` options that `ask` gives. svelte asks the
+ * functions partway through, in the order of `answers` and then `cssHash`, and not at all for an
+ * error it raises before them. So a compile runs before they are asked, or up to where it needs the
+ * hash, and again only if what they give differs.
  * @param {Record<string, unknown>} options
  * @param {Ask} ask
- * @param {(css: unknown) => Outcome} run
+ * @param {Run} run
  */
 function asking(options, ask, run) {
-	if (typeof options.runes !== 'function' && typeof options.css !== 'function') {
-		ask.runes();
-		return run(ask.css());
-	}
-	const given = typeof options.css === 'function' ? undefined : typed('css', 'string', options.css);
-	const first = run(given);
+	const given = typeof options.css === 'function' ? undefined : ask.css();
+	const element = typeof options.customElement === 'function' ? undefined : ask.customElement();
+	const answers = once((/** @type {string} */ sets) => {
+		// svelte takes an option that `<svelte:options>` sets over the caller's function.
+		if (!sets.includes('runes')) ask.runes();
+		const customElement = ask.customElement();
+		return { customElement, css: sets.includes('css') ? given : ask.css() };
+	});
+	const { cssHash } = options;
+	/** @type {{ error: unknown } | undefined} */
+	let thrown;
+	const hashed = once((/** @type {Parameters<Hash>} */ ...[name, filename, css, sets]) => {
+		answers(sets);
+		return className(/** @type {(input: object) => unknown} */ (cssHash), name, filename, css);
+	});
+	/** @type {Hash | undefined} */
+	const asked =
+		cssHash === undefined
+			? undefined
+			: (...question) => {
+					try {
+						return hashed(...question);
+					} catch (error) {
+						// An error does not cross the binding.
+						thrown = { error };
+						return 'svelte';
+					}
+				};
+	const first = run(given, element, asked);
+	if (thrown) throw thrown.error;
 	/** @type {Report | undefined} */
 	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
 	if (report?.before === 'runes') return first;
-	// svelte takes an option that `<svelte:options>` sets over the caller's function.
-	const sets = first.length === 1 ? '' : first[3];
-	if (!sets.includes('runes')) ask.runes();
-	if (report?.before === 'css' || sets.includes('css')) return first;
-	const css = ask.css();
-	return (css ?? 'external') === (given ?? 'external') ? first : run(css);
+	if (report?.before === 'css') {
+		ask.runes();
+		return first;
+	}
+	const { css, customElement } = answers(first.length === 1 ? '' : first[3]);
+	const same =
+		(css ?? 'external') === (given ?? 'external') &&
+		(customElement ?? false) === (element ?? false);
+	return same ? first : run(css, customElement, asked);
 }
 
 /**
@@ -222,7 +329,7 @@ function result(source, options, outcome) {
 			stylesheet === undefined || stylesheetMap === undefined
 				? null
 				: { code: stylesheet, map: sourceMap(stylesheetMap, source, options.sourcemap) },
-		warnings: warnings === '[]' ? [] : reported(source, options, warnings),
+		warnings: warnings === '[]' ? [] : filtered(source, options, warnings),
 		metadata: { runes: true },
 	};
 }
@@ -233,7 +340,7 @@ function result(source, options, outcome) {
  * @param {Record<string, unknown>} options
  * @param {string} warnings
  */
-function reported(source, options, warnings) {
+function filtered(source, options, warnings) {
 	const filter = /** @type {(warning: unknown) => boolean} */ (
 		typeof options.warningFilter === 'function' ? options.warningFilter : () => true
 	);
@@ -274,11 +381,24 @@ function compileError(fields) {
 	return error;
 }
 
+/**
+ * svelte's error for an option's value, which has no position.
+ * @param {string} details
+ * @param {unknown} filename
+ */
+function invalidOption(details, filename) {
+	const code = 'options_invalid_value';
+	const message = `Invalid compiler option: ${details}\nhttps://svelte.dev/e/${code}`;
+	const file = String(filename).replaceAll('\\', '/');
+	return compileError({ code, message, ...(file === '(unknown)' ? {} : { filename: file }) });
+}
+
 /** @param {any} fields */
 function describe({ code, message, filename, start, frame }) {
 	let out = `${code}: ${message}`;
-	if (filename) out += `\n${filename}:${start.line}:${start.column}`;
-	return `${out}\n${frame}`;
+	if (filename) out += `\n${filename}`;
+	if (filename && start) out += `:${start.line}:${start.column}`;
+	return frame === undefined ? out : `${out}\n${frame}`;
 }
 
 /** @param {string} line */

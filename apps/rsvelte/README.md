@@ -97,8 +97,7 @@ it in a worker.
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of
-`svelte/compiler`. It throws on an option it does not support, such as `customElement: true`,
-`cssHash` or `experimental`:
+`svelte/compiler`. It throws on an option it does not support, such as `experimental`:
 
 ```js
 import { compile } from '@rsvelte/rsvelte/compiler';

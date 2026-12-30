@@ -98,8 +98,9 @@ impl Validation {
 pub(crate) fn validate(
     input: &CompileInput<'_>,
     res: &Resolution,
+    custom_element: bool,
 ) -> Result<Validation, Rejection> {
-    validate_unit(input, res, Unit::Component, Erasure::Svelte)
+    validate_unit(input, res, Unit::Component, Erasure::Svelte, custom_element)
 }
 
 /// [`validate`] for a component whose TypeScript `erasure` erases.
@@ -108,7 +109,7 @@ pub(crate) fn validate_erased(
     res: &Resolution,
     erasure: Erasure,
 ) -> Result<Validation, Rejection> {
-    validate_unit(input, res, Unit::Component, erasure)
+    validate_unit(input, res, Unit::Component, erasure, false)
 }
 
 /// What erases a component's TypeScript.
@@ -195,6 +196,7 @@ pub(crate) fn validate_unit(
     res: &Resolution,
     unit: Unit,
     erasure: Erasure,
+    custom_element_option: bool,
 ) -> Result<Validation, Rejection> {
     // Acorn rejects at parse time what oxc's semantic checker finds after the parser.
     if let Some(error) = rsvelte_svelte_semantic::javascript_error::parse_error(res) {
@@ -210,6 +212,8 @@ pub(crate) fn validate_unit(
         custom_element,
         stylesheet_injected,
     } = special_elements::parse_time_checks(input).map_err(Rejection::parsing)?;
+    let custom_element = custom_element
+        .or_else(|| custom_element_option.then_some(custom_element::CustomElement::UNNAMED));
     let typescript = unit == Unit::Component && has_typescript_feature(input, res);
     // Upstream erases the types right after it parses, before it analyzes.
     if typescript {

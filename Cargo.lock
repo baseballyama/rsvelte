@@ -2287,6 +2287,7 @@ dependencies = [
 name = "rsvelte_browser"
 version = "0.14.2"
 dependencies = [
+ "js-sys",
  "oxc_diagnostics",
  "oxfmt",
  "rsvelte_kernel",
@@ -2491,6 +2492,7 @@ dependencies = [
  "oxc_napi",
  "rsvelte_command_line",
  "rsvelte_kernel",
+ "rsvelte_plugin_interface",
  "rsvelte_svelte_compile",
  "serde_json",
 ]

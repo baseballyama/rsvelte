@@ -188,6 +188,13 @@ impl Facet for CompileConfiguration {
     const NAME: &'static str = "svelte.compile.configuration";
 }
 
+/// The `customElement` option.
+pub(crate) fn custom_element_option(context: &DocumentContext<'_>) -> bool {
+    context
+        .facet::<CompileConfiguration>()
+        .is_some_and(|configuration| configuration.custom_element)
+}
+
 #[derive(Debug)]
 pub(crate) struct Validated;
 
@@ -202,10 +209,8 @@ impl Artifact for Validated {
             .get::<Resolved>()
             .as_ref()
             .expect("a parsed component is resolved");
-        let inject_stylesheet = match context
-            .facet::<CompileConfiguration>()
-            .map(|configuration| &configuration.stylesheet)
-        {
+        let configuration = context.facet::<CompileConfiguration>();
+        let inject_stylesheet = match configuration.map(|configuration| &configuration.stylesheet) {
             None | Some(crate::StylesheetPlacement::External) => false,
             Some(crate::StylesheetPlacement::Injected) => true,
             Some(crate::StylesheetPlacement::Decided(function)) => function
@@ -220,7 +225,7 @@ impl Artifact for Validated {
                     )
                 })?,
         };
-        crate::lower::validate(&input.into(), res)
+        crate::lower::validate(&input.into(), res, custom_element_option(context))
             .map(|validation| validation.configured(inject_stylesheet))
     }
 }

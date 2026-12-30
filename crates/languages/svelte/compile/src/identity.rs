@@ -21,15 +21,11 @@ impl OutputIdentity {
     ) -> Result<Self, rsvelte_plugin_interface::CallError> {
         let mut identity = Self::build(input);
         if let (Some(style), Some(function)) = (input.style, &configuration.css_hash) {
-            let hash = function.call(crate::CssHashInput {
-                // The official compiler passes the name before it makes an identifier of it.
-                name: &component_label(input.given),
-                filename: &hashed_name(input.filename),
-                css: style.content.text(input.source_text),
-            })?;
+            let hash = hash_input(input, style, |input| function.call(input))?;
             if !is_valid_class_name(&hash) {
                 return Err(rsvelte_plugin_interface::CallError(
-                    "CSS hash must be a nonempty ASCII CSS identifier".into(),
+                    "`cssHash` must return a valid CSS class name that does not need escaping"
+                        .into(),
                 ));
             }
             identity.stylesheet_hash = Some(hash);
@@ -60,6 +56,20 @@ impl OutputIdentity {
     }
 }
 
+/// Gives `call` what the official compiler gives a `cssHash` function for the stylesheet `style`.
+pub(crate) fn hash_input<R>(
+    input: &ComponentInput<'_>,
+    style: &rsvelte_stylesheet_syntax::StyleSheet,
+    call: impl FnOnce(crate::CssHashInput<'_>) -> R,
+) -> R {
+    call(crate::CssHashInput {
+        // The official compiler passes the name before it makes an identifier of it.
+        name: &component_label(input.given),
+        filename: &hashed_name(input.filename),
+        css: style.content.text(input.source_text),
+    })
+}
+
 /// The name the official compiler hashes: the filename with forward slashes, whichever separator
 /// the caller wrote, so that a Windows path gives the class a forward-slash one does.
 fn hashed_name(filename: &str) -> Cow<'_, str> {
@@ -70,21 +80,17 @@ fn hashed_name(filename: &str) -> Cow<'_, str> {
     }
 }
 
+/// Whether a selector can hold `value` as a class name without an escape, as svelte asks.
 fn is_valid_class_name(value: &str) -> bool {
-    let mut bytes = value.bytes();
-    match bytes.next() {
-        Some(b'-') => {
-            if !bytes
-                .next()
-                .is_some_and(|byte| byte.is_ascii_alphabetic() || byte == b'_' || byte == b'-')
-            {
-                return false;
-            }
+    let starts = |byte: u8| byte.is_ascii_alphabetic() || byte == b'_' || !byte.is_ascii();
+    let continues = |byte: u8| starts(byte) || byte.is_ascii_digit() || byte == b'-';
+    match value.as_bytes() {
+        [b'-', first, rest @ ..] => {
+            (starts(*first) || *first == b'-') && rest.iter().all(|&byte| continues(byte))
         }
-        Some(byte) if byte.is_ascii_alphabetic() || byte == b'_' => {}
-        _ => return false,
+        [first, rest @ ..] => starts(*first) && rest.iter().all(|&byte| continues(byte)),
+        [] => false,
     }
-    bytes.all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-')
 }
 
 /// Upstream `hash` (utils.js): djb2 over UTF-16 code units, right to left, base 36.
