@@ -3,7 +3,7 @@ use rsvelte_kernel::source::positions::Span;
 use rsvelte_stylesheet_semantic::matcher::{is_explicitly_global, is_global};
 use rsvelte_stylesheet_syntax::properties::names_keyframes;
 use rsvelte_stylesheet_syntax::syntax_tree::{
-    Combinator, ComplexSelector, Rule, RuleKind, Simple, StyleSheet,
+    Combinator, ComplexSelector, RelativeSelector, Rule, RuleKind, Simple, StyleSheet,
 };
 
 mod keyframes;
@@ -339,7 +339,7 @@ impl Renderer<'_> {
                 if !bare_global {
                     for selector in selectors {
                         if self.mode != RenderMode::Minify || global || self.used(selector) {
-                            self.strip_globals(selector);
+                            self.strip_globals(selector, !global);
                         }
                     }
                 }
@@ -391,7 +391,8 @@ impl Renderer<'_> {
         }
     }
 
-    fn strip_globals(&mut self, selector: &ComplexSelector) {
+    /// `prune`: whether unused arguments are taken out, and with them their `:global`s.
+    fn strip_globals(&mut self, selector: &ComplexSelector, prune: bool) {
         for (index, relative) in selector.parts.iter().enumerate() {
             for simple in &relative.simple {
                 if let Simple::PseudoClass {
@@ -427,8 +428,13 @@ impl Renderer<'_> {
             }
             for simple in &relative.simple {
                 if let Simple::PseudoClass { selectors, .. } = simple {
+                    let removes = prune
+                        && self.mode == RenderMode::Minify
+                        && self.has_scoped_arguments(relative, simple);
                     for selector in selectors {
-                        self.strip_globals(selector);
+                        if !removes || self.used(selector) {
+                            self.strip_globals(selector, prune);
+                        }
                     }
                 }
             }
@@ -475,16 +481,17 @@ impl Renderer<'_> {
         }
         for relative in &selector.parts {
             for simple in &relative.simple {
-                if let Simple::PseudoClass {
-                    name, selectors, ..
-                } = simple
-                    && !relative.global
-                    && matches!(name.text(self.source), "is" | "where" | "has" | "not")
+                if let Simple::PseudoClass { selectors, .. } = simple
+                    && self.has_scoped_arguments(relative, simple)
                 {
                     self.arguments(selectors, bumped, prune);
                 }
             }
         }
+    }
+
+    fn has_scoped_arguments(&self, relative: &RelativeSelector, simple: &Simple) -> bool {
+        !relative.global && simple.is_pseudo(self.source, &["is", "where", "has", "not"])
     }
 
     /// The selectors of a list. Svelte also writes the scopes an unused one holds, inside the

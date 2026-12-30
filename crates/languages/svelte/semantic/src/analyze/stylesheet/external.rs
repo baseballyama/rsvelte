@@ -41,7 +41,7 @@ impl External<'_> {
                 continue;
             };
             for selector in selectors {
-                self.nested(&selector.parts, in_global);
+                self.nested(&selector.parts, in_global, false);
                 if self.needs_no_element(selector, in_global) {
                     self.used[selector.id as usize] = true;
                 }
@@ -93,17 +93,17 @@ impl External<'_> {
     }
 
     /// Marks the selectors in the arguments of pseudo-classes; those of a global compound all count
-    /// as used.
-    fn nested(&mut self, parts: &[RelativeSelector], in_global: bool) {
+    /// as used, at any depth.
+    fn nested(&mut self, parts: &[RelativeSelector], in_global: bool, inside_global: bool) {
         for part in parts {
-            let inside_global = is_global(self.source, part);
+            let inside_global = inside_global || is_global(self.source, part);
             for simple in &part.simple {
                 if let Simple::PseudoClass { selectors, .. } = simple {
                     for inner in selectors {
                         if inside_global || self.needs_no_element(inner, in_global) {
                             self.used[inner.id as usize] = true;
                         }
-                        self.nested(&inner.parts, in_global);
+                        self.nested(&inner.parts, in_global, inside_global);
                     }
                 }
             }
