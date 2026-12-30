@@ -39755,32 +39755,6 @@ export default function _47a3c962534c57c($$renderer) {
 	}
 ]
 
-=== 44 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	css
-/* (unused) div :is(.a, .b) { color: red }*/
-=== 160 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	js
-import * as $ from 'svelte/internal/server';
-
-export default function C9eaf32a044209cb($$renderer) {
-	$$renderer.push(`<div class="a svelte-1tpin1j"></div>`);
-}
-=== 273 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	warnings.json
-[
-	{
-		"code": "css_unused_selector",
-		"message": "Unused CSS selector \"div :is(.a, .b)\"\nhttps://svelte.dev/e/css_unused_selector",
-		"start": {
-			"line": 2,
-			"column": 7,
-			"character": 29
-		},
-		"end": {
-			"line": 2,
-			"column": 22,
-			"character": 44
-		}
-	}
-]
-
 === 80 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	css
 :is(.a:where(.svelte-k62cu0) /* (unused) .b*/) ~ .c.svelte-k62cu0 { color: red }
 === 207 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	js
@@ -41381,62 +41355,6 @@ export default function F18fd587018ddd2d($$renderer) {
 			"line": 3,
 			"column": 12,
 			"character": 60
-		}
-	}
-]
-
-=== 43 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	css
-
-	/* (unused) .a :has(.b) { color: red }*/
-
-=== 193 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	js
-import * as $ from 'svelte/internal/server';
-
-export default function _e19c2606f952300($$renderer) {
-	$$renderer.push(`<div class="a svelte-1p47zwl"><b class="b svelte-1p47zwl">x</b></div>`);
-}
-=== 269 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	warnings.json
-[
-	{
-		"code": "css_unused_selector",
-		"message": "Unused CSS selector \".a :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
-		"start": {
-			"line": 3,
-			"column": 1,
-			"character": 49
-		},
-		"end": {
-			"line": 3,
-			"column": 12,
-			"character": 60
-		}
-	}
-]
-
-=== 45 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	css
-
-	/* (unused) .a > :has(.b) { color: red }*/
-
-=== 193 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	js
-import * as $ from 'svelte/internal/server';
-
-export default function D194f58883e60cf4($$renderer) {
-	$$renderer.push(`<div class="a svelte-1dmffn4"><b class="b svelte-1dmffn4">x</b></div>`);
-}
-=== 271 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	warnings.json
-[
-	{
-		"code": "css_unused_selector",
-		"message": "Unused CSS selector \".a > :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
-		"start": {
-			"line": 3,
-			"column": 1,
-			"character": 49
-		},
-		"end": {
-			"line": 3,
-			"column": 14,
-			"character": 62
 		}
 	}
 ]

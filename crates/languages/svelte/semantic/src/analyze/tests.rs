@@ -361,3 +361,18 @@ fn nested_selectors_match_each_element_a_bounded_number_of_times() {
         });
     }
 }
+
+#[test]
+fn an_element_that_misses_the_selector_is_not_scoped() {
+    for selector in [
+        ":is(p).missing",
+        "p:has(b).missing",
+        "p:not(q b).missing",
+        "q, :is(:is(p).missing, q)",
+    ] {
+        let source = format!("<p><b>x</b></p><style>{selector} {{ color: red }}</style>");
+        analyzed(&source, |_, _, analysis| {
+            assert!(!analysis.scoped.iter().any(|&scoped| scoped), "{selector}");
+        });
+    }
+}

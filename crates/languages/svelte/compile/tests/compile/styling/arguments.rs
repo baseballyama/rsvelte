@@ -53,6 +53,11 @@ fn arguments_are_marked_up_to_the_first_selector_an_element_misses() {
             ":is(p):root p{color:red}",
             ":is(p):root p.svelte-h{color:red}",
         ),
+        (
+            "<div class=\"a\"><p class=\"b\"></p><b></b></div>",
+            ":global(.a) ~ *:has(~ :has(+ :global(.b) div) .b){color:red}",
+            "/* (unused) :global(.a) ~ *:has(~ :has(+ :global(.b) div) .b){color:red}*/",
+        ),
     ] {
         assert_eq!(scope_rules(markup, input), expected, "{input}");
     }

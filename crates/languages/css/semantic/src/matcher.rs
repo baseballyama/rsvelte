@@ -84,9 +84,19 @@ impl<E> Marks<E> for Unmarked {
     fn used(&mut self, _: u32) {}
 }
 
-/// Whether an element fits the compound of an id and all that the selector still asks for from
-/// there. The answer and its marks depend on nothing else, so each pair is matched once.
-pub type Reached<E> = FxHashMap<(u32, <E as Element>::Key), bool>;
+/// Whether an element fits the compound of an id and all that the selector asks for from there.
+///
+/// The answer and its marks depend on nothing else, so each pair is matched once, and once more to
+/// mark the elements.
+pub type Reached<E> = FxHashMap<(u32, <E as Element>::Key), Fit>;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fit {
+    No,
+    /// It fits, and the elements that make it fit are not marked yet.
+    Tentative,
+    Marked,
+}
 
 /// Whether `selector` can select `el` (a [`Match::Maybe`] anywhere counts as yes).
 pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E) -> bool {
@@ -99,8 +109,8 @@ pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E)
     .selects(selector, el)
 }
 
-/// Matches `selector` against each of `elements` and records what it selects. `reached` serves all
-/// the selectors of a sheet.
+/// Matches `selector` against each of `elements` and records what it selects. `reached` only lends
+/// its room: no two selectors share a compound.
 pub fn record<E: Element>(
     source_text: &str,
     selector: &ComplexSelector,
@@ -108,6 +118,7 @@ pub fn record<E: Element>(
     marks: impl Marks<E>,
     reached: &mut Reached<E>,
 ) {
+    reached.clear();
     let mut matcher = Matcher::new(source_text, selector, marks, reached);
     for element in elements {
         matcher.selects(selector, element);
@@ -131,6 +142,9 @@ struct Matcher<'a, E: Element, M> {
     selector: u32,
     marks: M,
     reached: &'a mut Reached<E>,
+    /// The match is inside an argument of a compound that the element may still miss, so it marks
+    /// no element. Svelte marks them, and gives its class to elements that no selector matches.
+    tentative: bool,
 }
 
 impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
@@ -145,43 +159,72 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
             selector: selector.id,
             marks,
             reached,
+            tentative: false,
         }
     }
 
+    /// Whether `selector`, one of a rule or an argument, selects `el`.
     fn selects(&mut self, selector: &ComplexSelector, el: E) -> bool {
         let parts = scoping(self.source, &selector.parts);
-        let matched = parts.is_empty() || self.fits(parts, el, Direction::Backward);
+        let matched = parts.is_empty()
+            || if selector.id == self.selector {
+                self.fits(parts, el, Direction::Backward)
+            } else {
+                self.reach(parts, el, Direction::Backward)
+            };
         if matched {
             self.marks.used(selector.id);
         }
         matched
     }
 
-    /// [`Self::fits`] for an element that other elements may lead to as well.
+    /// [`Self::fits`] for an element that the match may come to more than once.
     fn reach(&mut self, parts: &[RelativeSelector], el: E, direction: Direction) -> bool {
         let next = direction.next(parts).0;
         if parts.len() == 1 && !next.simple.iter().any(Simple::holds_selectors) {
             return self.fits(parts, el, direction);
         }
         let key = (next.id, el.key());
-        if let Some(&matched) = self.reached.get(&key) {
-            return matched;
+        match self.reached.get(&key) {
+            Some(Fit::No) => return false,
+            Some(Fit::Marked) => return true,
+            Some(Fit::Tentative) if self.tentative => return true,
+            _ => {}
         }
         let matched = self.fits(parts, el, direction);
-        self.reached.insert(key, matched);
+        let fit = match (matched, self.tentative) {
+            (false, _) => Fit::No,
+            (true, true) => Fit::Tentative,
+            (true, false) => Fit::Marked,
+        };
+        self.reached.insert(key, fit);
         matched
+    }
+
+    fn mark(&mut self, el: E) {
+        if !self.tentative {
+            self.marks.element(el);
+        }
     }
 
     /// Whether `el` fits the next of `parts` and the elements around it fit the others.
     fn fits(&mut self, parts: &[RelativeSelector], el: E, direction: Direction) -> bool {
         let (next, rest) = direction.next(parts);
-        let matched = self.compound(next, el)
+        let nests = next.simple.iter().any(Simple::holds_selectors);
+        let tentative = self.tentative;
+        self.tentative |= nests;
+        let fits_compound = self.compound(next, el);
+        self.tentative = tentative;
+        let matched = fits_compound
             && match direction {
                 Direction::Backward => self.before(next, rest, el),
                 Direction::Forward => rest.is_empty() || self.after(rest, el),
             };
         if matched {
-            self.marks.element(el);
+            if nests && !tentative {
+                self.compound(next, el);
+            }
+            self.mark(el);
             if !is_outer_global(self.source, next) {
                 self.marks.compound(next);
             }
@@ -255,7 +298,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         let mut matched = false;
         let mut visit = |candidate: E| {
             if candidate.nesting(rule) {
-                self.marks.element(candidate);
+                self.mark(candidate);
                 matched = true;
             }
         };
@@ -323,11 +366,10 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
                     found
                 }
                 "has" => {
-                    let itself = el.rule_names_outside(self.selector)
-                        || has_from_outside(source, relative, el);
+                    let from_outside = has_from_outside(source, relative, el);
                     let mut found = false;
                     for selector in selectors {
-                        found |= self.has(selector, el, itself);
+                        found |= self.has(selector, el, from_outside);
                     }
                     found
                 }
@@ -367,7 +409,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
                 self.marks.compound(relative);
             }
             for at in std::iter::successors(Some(el), E::parent) {
-                self.marks.element(at);
+                self.mark(at);
             }
         }
     }
@@ -383,21 +425,22 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         }
     }
 
-    /// Whether the argument `selector` of a `:has(...)` on `el` selects an element, or `itself`,
-    /// `el`.
-    fn has(&mut self, selector: &ComplexSelector, el: E, itself: bool) -> bool {
+    /// Whether the argument `selector` of a `:has(...)` on `el` selects an element. `from_outside`
+    /// tells whether the `:has(...)` may be on an element outside the component instead.
+    fn has(&mut self, selector: &ComplexSelector, el: E, from_outside: bool) -> bool {
         let parts = scoping(self.source, &selector.parts);
         let found = if parts.is_empty() {
             true
         } else {
-            let from_itself = itself && self.fits(parts, el, Direction::Forward);
-            let from_inside = self.after(parts, el);
-            let from_outside = self.has_after_outside(parts, el, itself);
+            let itself = (from_outside || el.rule_names_outside(self.selector))
+                && self.reach(parts, el, Direction::Forward);
+            let inside = self.after(parts, el);
+            let after_outside = self.has_after_outside(parts, el, from_outside);
             // Svelte matches the argument from a `*` that it puts on `el`.
-            if from_inside || from_outside {
-                self.marks.element(el);
+            if inside || after_outside {
+                self.mark(el);
             }
-            from_itself || from_inside || from_outside
+            itself || inside || after_outside
         };
         if found {
             self.marks.used(selector.id);
@@ -406,8 +449,8 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     }
 
     /// Whether elements outside the component can fit the first of `parts`, and elements that `el`
-    /// leads to the others.
-    fn has_after_outside(&mut self, parts: &[RelativeSelector], el: E, itself: bool) -> bool {
+    /// leads to, or `el` for a `:has(...)` outside, the others.
+    fn has_after_outside(&mut self, parts: &[RelativeSelector], el: E, from_outside: bool) -> bool {
         let mut found = false;
         for start in 1..parts.len() {
             if !all_outside(self.source, &parts[..start], el) {
@@ -422,7 +465,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
                     found |= self.reach(rest, at, Direction::Forward);
                 }
             };
-            if itself {
+            if from_outside {
                 visit(el);
             }
             match parts[0].combinator {
