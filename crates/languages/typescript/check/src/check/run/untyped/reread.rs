@@ -170,7 +170,8 @@ fn drop_loaded(
             }
         }
     }
-    drop_imported(req, None, paths, loaded, external)
+    drop_imported(req, None, paths, loaded, external)?;
+    Ok(())
 }
 
 /// Whether TypeScript reads an import of `specifier` that reaches `module` as a search of

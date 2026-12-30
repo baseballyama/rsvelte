@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
-use base::{BaseProject, base_project};
+use base::{Asked, BaseProject, base_project, described};
 use overlay::{overlay_roots, tsconfig_json};
 use oxc_allocator::Allocator;
 use oxc_parser::Parser;
@@ -41,6 +41,8 @@ pub(crate) struct CheckRequest<'a> {
     pub imports: Vec<Vec<CheckedImport>>,
     /// Whether the text the checker reads of each document is what the disk holds in its file.
     pub on_disk: Vec<bool>,
+    /// Whether each document has the text the disk holds in its file, whatever the checker reads.
+    pub from_disk: Vec<bool>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -238,36 +240,54 @@ impl Tsc {
         &self,
         req: &CheckRequest<'_>,
         (base, root): (Option<&Path>, &Path),
-        overlay: (&Path, &Path),
+        (overlay, store): (&Path, &Path),
         (javascript, paths): (&HashSet<PathBuf>, &[PathBuf]),
         layer: &mut Layer,
     ) -> Result<(Session, Left, BaseProject), String> {
         let listed = (self.listed.lock())
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .take();
-        let Some(listed) = listed else {
-            let mut session = self.checker.session(root)?;
-            let own = base_project(&mut session, base, req, overlay, javascript, paths, layer)?;
-            return Ok((session, Left::default(), own));
+        let (mut session, mut left, listed) = match listed {
+            Some(Listed {
+                session,
+                open,
+                opened,
+            }) => {
+                let open = Some(open);
+                (session, Left { open, check: None }, opened)
+            }
+            None => (self.checker.session(root)?, Left::default(), None),
         };
-        let Listed {
-            mut session,
-            open,
-            base: known,
-            check,
-        } = listed;
-        // Where no document is mapped, the listing's project is the tsconfig's own.
-        let unmapped = req.mapped_files.iter().all(Option::is_none) && req.stand_ins.is_empty();
-        let open = Some(open);
-        if let Some(own) = known.filter(|_| unmapped && base.is_some()) {
-            return Ok((session, Left { open, check }, own));
+        let Some(base) = base else {
+            return Ok((session, left, BaseProject::default()));
+        };
+        let asked = Asked {
+            req,
+            base,
+            overlay,
+            javascript,
+            paths,
+        };
+        if let Some((opened, mapped)) = listed {
+            let mapped = mapped || req.mapped_files.iter().any(Option::is_some);
+            let own = if as_listed(req, &opened.project, mapped) {
+                described(&mut session, asked, &opened, layer)?
+            } else {
+                None
+            };
+            // The listing projects a component as its file alone says, so only a project without
+            // one reads as the check's.
+            if own.is_some() && !mapped {
+                left.check = Some(opened.project);
+            } else {
+                session.release(opened.project.snapshot)?;
+            }
+            if let Some(own) = own {
+                return Ok((session, left, own));
+            }
         }
-        // `base_project` opens its projects in a snapshot of their own.
-        if let Some(check) = check {
-            session.release(check.snapshot)?;
-        }
-        let own = base_project(&mut session, base, req, overlay, javascript, paths, layer)?;
-        Ok((session, Left { open, check: None }, own))
+        let own = base_project(&mut session, asked, store, layer)?;
+        Ok((session, left, own))
     }
 
     /// The errors of `checked`, at the lines of the documents `index` names, with what
@@ -346,6 +366,20 @@ impl Tsc {
             idle: Vec::new(),
         }
     }
+}
+
+/// Whether the `listed` project imports what the check's documents do: it read each file from the
+/// disk, with the script of one that is not checked, and a component that is read by its
+/// declaration at a path the check may not hold.
+fn as_listed(req: &CheckRequest<'_>, listed: &Project, mapped: bool) -> bool {
+    let from_disk = || req.from_disk.iter().all(|from_disk| *from_disk);
+    let sources = || {
+        listed
+            .root_files
+            .iter()
+            .any(|root| declared::is_source(root))
+    };
+    req.stand_ins.is_empty() && (!mapped || from_disk() && !sources())
 }
 
 /// What listing the project's files left for the check: how long it took to open the project,

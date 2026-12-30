@@ -37,24 +37,57 @@ pub(crate) struct BaseProject {
     pub(super) modules: Option<Modules>,
 }
 
-/// The project of the tsconfig `base`, whose `javascript` documents a search of `node_modules`
-/// may find.
+/// The project the tsconfig selects, components included, in a snapshot the checker holds.
+#[derive(Debug)]
+pub(crate) struct Opened {
+    pub(super) project: Project,
+    /// The project of the untyped probes, in the same snapshot.
+    pub(super) probe: Option<Project>,
+    /// The files of the project's program.
+    pub(super) program: Vec<PathBuf>,
+    /// The components that `imports` take from another package.
+    pub(super) crossing: Vec<PathBuf>,
+    /// Whether it reads the documents as the check does, so that it answers what the import at a
+    /// position of a projection reads.
+    pub(super) projected: bool,
+}
+
+/// The run's documents, as the project of a tsconfig is asked about them.
+#[derive(Clone, Copy)]
+pub(super) struct Asked<'a> {
+    pub(super) req: &'a CheckRequest<'a>,
+    /// The tsconfig, and the directory of what rsvelte adds beside it.
+    pub(super) base: &'a Path,
+    pub(super) overlay: &'a Path,
+    /// The JavaScript documents, which a search of `node_modules` may find.
+    pub(super) javascript: &'a HashSet<PathBuf>,
+    pub(super) paths: &'a [PathBuf],
+}
+
+/// The project of the tsconfig, opened with the projections in `store`.
 pub(super) fn base_project(
     session: &mut Session,
-    base: Option<&Path>,
-    req: &CheckRequest<'_>,
-    (overlay, store): (&Path, &Path),
-    javascript: &HashSet<PathBuf>,
-    paths: &[PathBuf],
+    asked: Asked<'_>,
+    store: &Path,
     layer: &mut Layer,
 ) -> Result<BaseProject, String> {
-    let Some(base) = base else {
-        return Ok(BaseProject::default());
-    };
+    let opened = open(session, asked, store, layer)?;
+    let own = described(session, asked, &opened, layer)?;
+    session.release(opened.project.snapshot)?;
+    own.ok_or_else(|| "the selection holds no projection".to_owned())
+}
+
+fn open(
+    session: &mut Session,
+    asked: Asked<'_>,
+    store: &Path,
+    layer: &mut Layer,
+) -> Result<Opened, String> {
+    let Asked { req, base, .. } = asked;
     let root = base.parent().ok_or("a tsconfig has a directory")?;
     let selection = selection::config(req, root, base, store, None);
     layer.files.extend([selection.clone()]);
-    let probe = (!javascript.is_empty()).then(|| untyped::probe(root, overlay, base));
+    let probe = (!asked.javascript.is_empty()).then(|| untyped::probe(root, asked.overlay, base));
     layer.files.extend(probe.iter().flatten().cloned());
     let mut configs = vec![selection.0.as_path()];
     configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
@@ -73,104 +106,116 @@ pub(super) fn base_project(
     let (opened, crossing) = package_imports::open(session, &configs, layer, opened, &reading)?;
     let mut projects = opened.into_iter();
     let project = projects.next().ok_or("the checker opened no project")?;
-    let (untyped, reports_untyped) = match projects.next() {
-        Some(probe) => untyped::reported(session, &probe, overlay)?,
-        None => (UntypedJavaScript::None, false),
-    };
-    let ask = (untyped == UntypedJavaScript::Packages).then_some(javascript);
-    let mut selected = selection::selected(session, &project, ask)?;
-    let packaged = untyped::packaged(req, &selected.reached, javascript);
-    // The probe is opened only where a JavaScript file may be imported.
-    let (untyped, reports_untyped) = if probe.is_none() && !packaged.is_empty() {
-        let probe = untyped::probe(root, overlay, base);
-        let config = probe[5].0.clone();
-        layer.files.extend(probe);
-        let opened = session.open(&[config.as_path()], layer)?;
-        let probe = opened.first().ok_or("the checker opened no probe")?;
-        let untyped = untyped::reported(session, probe, overlay)?;
-        session.release(probe.snapshot)?;
-        untyped
+    Ok(Opened {
+        program: session.source_file_names(&project)?,
+        project,
+        probe: projects.next(),
+        crossing,
+        projected: true,
+    })
+}
+
+/// What the overlay keeps of the `opened` project; `None` where only a project that holds the
+/// projections can say it.
+pub(super) fn described(
+    session: &mut Session,
+    asked: Asked<'_>,
+    opened: &Opened,
+    layer: &mut Layer,
+) -> Result<Option<BaseProject>, String> {
+    let Asked {
+        req,
+        javascript,
+        paths,
+        ..
+    } = asked;
+    let project = &opened.project;
+    let reached = selection::reached(project, &opened.program);
+    let packaged = untyped::packaged(req, &reached, javascript);
+    let (untyped, reports_untyped) = if javascript.is_empty() && packaged.is_empty() {
+        (UntypedJavaScript::None, false)
     } else {
-        (untyped, reports_untyped)
+        probed(session, asked, opened, layer)?
     };
+    let documents = javascript.iter().filter(|path| reached.contains(*path));
     // TypeScript loads a package's JavaScript only where `allowJs` and `maxNodeModuleJsDepth` let
     // it, as the probe says.
-    if matches!(
-        untyped,
-        UntypedJavaScript::Unselected | UntypedJavaScript::All
-    ) {
-        let reached = |path: &&PathBuf| selected.reached.contains(*path);
-        let unselected = javascript.iter().chain(&packaged).filter(reached).cloned();
-        selected.external = unselected.collect();
-    } else if untyped != UntypedJavaScript::None {
-        for path in packaged {
-            if session.from_external_library(&project, &path)? == Some(true) {
-                selected.external.insert(path);
-            }
+    let mut external = match untyped {
+        UntypedJavaScript::Unselected | UntypedJavaScript::All => {
+            documents.chain(&packaged).cloned().collect()
         }
-    }
-    if untyped == UntypedJavaScript::None {
-        let documents = (&selected, paths, javascript);
-        let beyond = beyond_depth(req, session, &project, documents)?;
-        selected.external.extend(beyond);
+        UntypedJavaScript::Packages => {
+            selection::searched(session, project, documents.chain(&packaged))?
+        }
+        UntypedJavaScript::None => selection::searched(session, project, documents)?,
+    };
+    if untyped == UntypedJavaScript::None && !external.is_empty() {
+        if !opened.projected {
+            return Ok(None);
+        }
+        let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
+        let depth = (&external, project.node_module_javascript_depth);
+        external = untyped::beyond_depth(req, (session, project), paths, &roots, depth)?;
     }
     if matches!(
         untyped,
         UntypedJavaScript::None | UntypedJavaScript::Packages
     ) {
         // An import by `imports` is no search of `node_modules`.
-        for path in &crossing {
-            selected.external.remove(path);
+        for path in &opened.crossing {
+            external.remove(path);
         }
-        let loaded = selected.reached.difference(&selected.external);
+        let loaded = reached.difference(&external);
         let loaded = loaded.chain(&project.root_files).cloned().collect();
-        let resolver = Some((&mut *session, &project));
-        untyped::drop_imported(req, resolver, paths, loaded, &mut selected.external)?;
+        let resolver = Some(untyped::Resolver {
+            session: &mut *session,
+            project,
+            projected: opened.projected,
+        });
+        if !untyped::drop_imported(req, resolver, paths, loaded, &mut external)? {
+            return Ok(None);
+        }
     }
-    let resolve = (req, paths, javascript);
+    let selected = Selected { reached, external };
     // Where all JavaScript is untyped, a document with imports is rarely one of its importers, so
-    // the check resolves them as it goes.
-    let modules = if selected.external.is_empty() || untyped == UntypedJavaScript::All {
-        None
+    // the check resolves them as it goes, as it does where this project cannot.
+    let known = opened.projected && untyped != UntypedJavaScript::All;
+    let modules = if known && !selected.external.is_empty() {
+        resolved(session, project, &selected, (req, paths, javascript))?
     } else {
-        resolved(session, &project, &selected, resolve)?
+        None
     };
-    session.release(project.snapshot)?;
-    Ok(BaseProject {
-        roots: project.root_files,
-        paths: project.paths,
+    Ok(Some(BaseProject {
+        roots: project.root_files.clone(),
+        paths: project.paths.clone(),
         untyped,
         reports_untyped,
         node_resolution: project.node_resolution,
         script_modules: false,
         selected,
         modules,
-    })
+    }))
 }
 
-/// The JavaScript documents of packages, among those `selected` reached, that TypeScript finds
-/// beyond the `maxNodeModuleJsDepth` of `project`, where `allowJs` loads JavaScript.
-fn beyond_depth(
-    req: &CheckRequest<'_>,
+/// What the probes say, in the snapshot of `opened` or, where it holds none, in one of their own.
+fn probed(
     session: &mut Session,
-    project: &Project,
-    (selected, paths, javascript): (&Selected, &[PathBuf], &HashSet<PathBuf>),
-) -> Result<HashSet<PathBuf>, String> {
-    let mut external = HashSet::new();
-    for path in javascript
-        .iter()
-        .filter(|path| selected.reached.contains(*path))
-    {
-        if session.from_external_library(project, path)? == Some(true) {
-            external.insert(path.clone());
-        }
+    Asked { base, overlay, .. }: Asked<'_>,
+    opened: &Opened,
+    layer: &mut Layer,
+) -> Result<(UntypedJavaScript, bool), String> {
+    if let Some(probe) = &opened.probe {
+        return untyped::reported(session, probe, overlay);
     }
-    if external.is_empty() {
-        return Ok(external);
-    }
-    let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
-    let depth = (&external, project.node_module_javascript_depth);
-    untyped::beyond_depth(req, (session, project), paths, &roots, depth)
+    let root = base.parent().ok_or("a tsconfig has a directory")?;
+    let probe = untyped::probe(root, overlay, base);
+    let config = probe[5].0.clone();
+    layer.files.extend(probe);
+    let opened = session.open(&[config.as_path()], layer)?;
+    let probe = opened.first().ok_or("the checker opened no probe")?;
+    let said = untyped::reported(session, probe, overlay)?;
+    session.release(probe.snapshot)?;
+    Ok(said)
 }
 
 /// The modules each typed document's imports read in `project`, the selection's, so that the

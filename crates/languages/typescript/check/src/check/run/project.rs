@@ -14,10 +14,10 @@ use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::positions::{LineBreaks, LineIndex, Span};
 use rsvelte_typescript_api::{Layer, Session};
 
-use super::mapped::{normalized, package_json, write_declared, write_files, write_no_mappers};
+use super::base::Opened;
+use super::mapped::{normalized, package_json, write_declared, write_files};
 use super::package_imports::{self, Reading, WriteOptions};
-use super::selection::Selected;
-use super::{BaseProject, OVERLAY_CONFIG, declared, in_temporary_directory, untyped};
+use super::{OVERLAY, OVERLAY_CONFIG, declared, in_temporary_directory, untyped};
 use crate::check::{MappedLanguage, Tsc, TypeScriptEnv};
 
 impl Tsc {
@@ -71,21 +71,20 @@ fn root_files(
             .links
             .push((root.join("node_modules").join(&name), package));
     }
-    // Beside the project's tsconfig, since TypeScript reads `${configDir}` as the directory of the
-    // tsconfig it opens.
-    let overlay_path = root.join(OVERLAY);
+    // The check checks this project where it adds nothing to it, so it is at the path of the
+    // check's tsconfig, and a finding names the same project.
+    let overlay_path = root.join(OVERLAY_CONFIG);
     let overlay = overlay_config(config, languages, None);
     layer.files.insert(overlay_path.clone(), overlay);
-    // What the check reads where it adds nothing to the project, at the path of its tsconfig, so
-    // a finding names the same project. A second project in the snapshot costs little; a snapshot
-    // of its own costs as much as the first.
-    let check_path = root.join(OVERLAY_CONFIG);
-    layer.files.insert(check_path.clone(), check_config(config));
+    // The check asks the probe about the JavaScript components of a language. A second project in
+    // the snapshot costs little; a snapshot of its own parses the default libraries again.
+    let probe = (!languages.is_empty()).then(|| untyped::probe(root, &root.join(OVERLAY), config));
+    layer.files.extend(probe.iter().flatten().cloned());
     // In the directory the check's processes run in, since the check goes on in this one.
     let mut session = tsc.checker.session(root)?;
     let opening = Instant::now();
-    // One snapshot holds both projects.
-    let configs = [overlay_path.as_path(), &check_path];
+    let mut configs = vec![overlay_path.as_path()];
+    configs.extend(probe.iter().map(|[.., (config, _)]| config.as_path()));
     let opened = declared::open(
         &mut session,
         &configs,
@@ -102,12 +101,11 @@ fn root_files(
         reader: &|file| envs().find_map(|env| env.reader(file).copied()),
         config: &|files, options| overlay_config(config, languages, Some((files, options))),
     };
-    let (opened, _) = package_imports::open(&mut session, &configs, &mut layer, opened, &reading)?;
+    let (opened, crossing) =
+        package_imports::open(&mut session, &configs, &mut layer, opened, &reading)?;
     let mut projects = opened.into_iter();
     let open = opening.elapsed();
-    let (Some(project), Some(check)) = (projects.next(), projects.next()) else {
-        return Err("the checker opened no project".to_owned());
-    };
+    let project = projects.next().ok_or("the checker opened no project")?;
     // The tsconfig's own errors name it, and its paths, as svelte-check prints them; the overlay
     // rebases them, and `extends` hides some, such as an empty `files`. Without the mapped
     // languages it may have no inputs where the overlay has.
@@ -120,7 +118,7 @@ fn root_files(
         .map(|error| problem(error, config))
         .collect::<Result<_, _>>()?;
     // As svelte-check, a tsconfig with errors is reported instead of its program.
-    let (files, base) = if problems.is_empty() {
+    let (files, opened) = if problems.is_empty() {
         let program = session.source_file_names(&project)?;
         let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
         let files = (program.iter())
@@ -129,20 +127,23 @@ fn root_files(
             .filter(|file| roots.contains(file.as_path()) || !reads_declaration(file, languages))
             .filter(|file| !declared::is_source(file))
             .collect();
-        (files, own_project(program, &check, languages))
+        let mapped = (program.iter()).any(|file| Kind::of(file, languages) == Kind::Mapped);
+        let opened = Opened {
+            project,
+            probe: projects.next(),
+            program,
+            crossing,
+            projected: false,
+        };
+        (files, Some((opened, mapped)))
     } else {
+        session.release(project.snapshot)?;
         (Vec::new(), None)
     };
-    // The check reads the project only where the listing knows the tsconfig's own.
-    let check = base.is_some().then_some(check);
-    if check.is_none() {
-        session.release(project.snapshot)?;
-    }
     let listed = Listed {
         session,
         open,
-        base,
-        check,
+        opened,
     };
     *tsc.listed
         .lock()
@@ -166,11 +167,14 @@ fn overlay_config(
     w.begin_object()
         .key("extends")
         .write_string(&rsvelte_kernel::source::paths::typescript(config));
+    w.key("compilerOptions")
+        .begin_object()
+        .key("noEmit")
+        .write_boolean(true);
     if let Some((_, options)) = given {
-        w.key("compilerOptions").begin_object();
         options(&mut w);
-        w.end_object();
     }
+    w.end_object();
     w.key("contentMappers").begin_array();
     for (i, language) in languages.iter().enumerate() {
         w.begin_object()
@@ -196,13 +200,12 @@ fn overlay_config(
 }
 
 /// What listing a project's files leaves for its check: the checker's process, how long it took
-/// to open the project, and, where the listing already knows them, what the check reads of the
-/// project its tsconfig describes and the project the check checks where it adds nothing.
+/// to open the project, and the project, unless its tsconfig has errors, with whether its program
+/// holds a file of a mapped language.
 pub(crate) struct Listed {
     pub(super) session: Session,
     pub(super) open: Duration,
-    pub(super) base: Option<BaseProject>,
-    pub(super) check: Option<rsvelte_typescript_api::Project>,
+    pub(super) opened: Option<(Opened, bool)>,
 }
 
 impl std::fmt::Debug for Listed {
@@ -210,40 +213,8 @@ impl std::fmt::Debug for Listed {
         f.debug_struct("Listed")
             .field("session", &self.session)
             .field("open", &self.open)
-            .field("check", &self.check)
             .finish_non_exhaustive()
     }
-}
-
-/// The project of the tsconfig, as `own` opened it without content mappers, whose program the
-/// overlay's `program` is where no file of the program is of a mapped language: the overlay adds
-/// only the content mappers. Without such a file no import of JavaScript can be untyped, since only
-/// a mapped document reads as one.
-fn own_project(
-    program: Vec<PathBuf>,
-    own: &rsvelte_typescript_api::Project,
-    languages: &[MappedLanguage],
-) -> Option<BaseProject> {
-    if (program.iter()).any(|file| Kind::of(file, languages) == Kind::Mapped) {
-        return None;
-    }
-    let roots: HashSet<&Path> = own.root_files.iter().map(PathBuf::as_path).collect();
-    let reached = (program.into_iter())
-        .filter(|file| !roots.contains(file.as_path()))
-        .collect();
-    Some(BaseProject {
-        roots: own.root_files.clone(),
-        paths: own.paths.clone(),
-        untyped: untyped::UntypedJavaScript::None,
-        reports_untyped: false,
-        node_resolution: own.node_resolution,
-        script_modules: false,
-        selected: Selected {
-            reached,
-            external: HashSet::new(),
-        },
-        modules: None,
-    })
 }
 
 /// How svelte-check (`language-server/src/svelte-check.ts`) tells which files of the program to
@@ -308,26 +279,6 @@ fn reads_declaration(file: &Path, languages: &[MappedLanguage]) -> bool {
         .filter_map(|language| language.env.as_ref())
         .any(|env| env.reads_declaration(file))
 }
-
-/// The tsconfig the check reads where it adds no file and no option to the tsconfig `config`'s
-/// project: the overlay it writes then selects the same files with the same `paths`.
-fn check_config(config: &Path) -> String {
-    let mut w = StructuredDataWriter::new(false);
-    w.begin_object()
-        .key("extends")
-        .write_string(&rsvelte_kernel::source::paths::typescript(config))
-        .key("compilerOptions")
-        .begin_object()
-        .key("noEmit")
-        .write_boolean(true)
-        .end_object();
-    write_no_mappers(&mut w);
-    w.end_object();
-    w.finish()
-}
-
-/// The overlay tsconfig, only in the checker's file layer.
-const OVERLAY: &str = ".rsvelte.project.json";
 
 /// "No inputs were found in config file".
 const NO_INPUTS: u32 = 18003;

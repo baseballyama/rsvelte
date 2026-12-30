@@ -15,6 +15,7 @@ fn empty(env: &TypeScriptEnv) -> CheckRequest<'_> {
         stand_ins: Vec::new(),
         imports: Vec::new(),
         on_disk: Vec::new(),
+        from_disk: Vec::new(),
     }
 }
 
