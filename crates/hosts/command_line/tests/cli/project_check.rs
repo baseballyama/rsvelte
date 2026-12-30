@@ -459,9 +459,73 @@ fn a_check_that_adds_nothing_to_the_project_checks_in_the_snapshot_that_lists_it
         .map(|(file, code, _)| format!("{file} TS{code}"))
         .collect();
     assert_eq!(found, ["src/a.ts TS2322", "src/b.ts TS2322"]);
-    let requests = std::fs::read(&log).expect("the checker's requests");
-    let snapshots = (requests.windows(b"createSnapshot".len()))
+    assert_eq!(snapshots(&log), 1);
+}
+
+/// How many snapshots the requests in `log` create.
+#[cfg(unix)]
+fn snapshots(log: &Path) -> usize {
+    let requests = std::fs::read(log).expect("the checker's requests");
+    (requests.windows(b"createSnapshot".len()))
         .filter(|window| *window == b"createSnapshot")
-        .count();
-    assert_eq!(snapshots, 1);
+        .count()
+}
+
+/// The listing's snapshot says what the check keeps of the project, so only the check opens one
+/// more, whether or not the options load the JavaScript component.
+#[cfg(unix)]
+#[test]
+fn a_check_of_components_opens_the_project_once_after_the_listing() {
+    let untyped = ["src/Typed.svelte TS7016", "src/a.ts TS2322"];
+    // An untyped import opens one more, which asks whether an ambient module declares it.
+    for (options, import, found, opened) in [
+        ("", "Plain from './Plain.svelte'", untyped.as_slice(), 3),
+        (
+            r#""allowJs":true,"#,
+            "Plain from './Plain.svelte'",
+            &untyped[1..],
+            2,
+        ),
+        (
+            r#""allowJs":true,"#,
+            "{ Plain } from 'ui'",
+            &untyped[1..],
+            2,
+        ),
+    ] {
+        let typed = format!(
+            "<script lang=\"ts\">\n  import {import};\n  import {{ wrong }} from './a.js';\n\
+             </script>\n<Plain />{{wrong}}\n"
+        );
+        let config = NODENEXT.replacen(r#""strict""#, &format!(r#"{options}"strict""#), 1);
+        let project = Project::new(&[
+            ("tsconfig.json", &config),
+            ("package.json", r#"{"type":"module"}"#),
+            ("src/a.ts", "export const wrong: number = 'a';\n"),
+            (
+                "src/Plain.svelte",
+                "<script>\n  let n = 1;\n</script>\n{n}\n",
+            ),
+            ("src/Typed.svelte", &typed),
+            (
+                "node_modules/ui/package.json",
+                r#"{"name":"ui","type":"module","types":"index.d.ts"}"#,
+            ),
+            (
+                "node_modules/ui/index.d.ts",
+                "export { default as Plain } from './Plain.svelte';\n",
+            ),
+            (
+                "node_modules/ui/Plain.svelte",
+                "<script>\n  let n = 1;\n</script>\n{n}\n",
+            ),
+        ]);
+        let log = project.0.join("requests");
+        let mut checked: Vec<_> = (project.findings_with(Some(1), Some(&log), true).into_iter())
+            .map(|(file, code, _)| format!("{file} TS{code}"))
+            .collect();
+        checked.sort();
+        assert_eq!(checked, found, "{options} {import}");
+        assert_eq!(snapshots(&log), opened, "{options} {import}");
+    }
 }

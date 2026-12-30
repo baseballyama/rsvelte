@@ -16,20 +16,20 @@ use crate::check::CheckRequest;
 
 /// Drops from `external` each component that one of the `loaded` files imports other than by a
 /// search of `node_modules`, and what such a component imports so in turn. In `node_modules` a
-/// relative import is a search too. `paths` are those of the documents. Without a `resolver`, a
-/// project and its session, only relative imports are read.
+/// relative import is a search too. `paths` are those of the documents. Without a `resolver` only
+/// relative imports are read. Returns whether the resolver could answer.
 ///
 /// # Errors
 /// The checker fails.
 pub(in crate::check::run) fn drop_imported(
     req: &CheckRequest<'_>,
-    mut resolver: Option<(&mut Session, &Project)>,
+    mut resolver: Option<Resolver<'_>>,
     paths: &[PathBuf],
     mut loaded: Vec<PathBuf>,
     external: &mut HashSet<PathBuf>,
-) -> Result<(), String> {
+) -> Result<bool, String> {
     if external.iter().all(|path| installed(path)) {
-        return Ok(());
+        return Ok(true);
     }
     let documents: HashMap<&Path, usize> = (paths.iter().enumerate())
         .map(|(file, path)| (path.as_path(), file))
@@ -52,7 +52,12 @@ pub(in crate::check::run) fn drop_imported(
         let mut modules: Vec<PathBuf> = (imports.iter())
             .filter_map(|(import, _)| relative(&file, import))
             .collect();
-        if let Some((session, project)) = &mut resolver {
+        if let Some(Resolver {
+            session,
+            project,
+            projected,
+        }) = &mut resolver
+        {
             let bare = || (imports.iter()).filter(|(import, _)| !is_relative(&import.specifier));
             modules.extend(bare().filter_map(|(import, _)| mapped(project, &import.specifier)));
             let positions: Vec<u32> = bare()
@@ -60,6 +65,9 @@ pub(in crate::check::run) fn drop_imported(
                 .filter_map(|(_, position)| *position)
                 .collect();
             if !positions.is_empty() {
+                if !*projected && documents.contains_key(file.as_path()) {
+                    return Ok(false);
+                }
                 let found = session.modules_at(project, &file, &positions)?;
                 modules.extend(found.iter().flatten().map(|module| normalized(module)));
             }
@@ -70,7 +78,15 @@ pub(in crate::check::run) fn drop_imported(
             }
         }
     }
-    Ok(())
+    Ok(true)
+}
+
+/// The project that says what an import reads.
+pub(in crate::check::run) struct Resolver<'a> {
+    pub(in crate::check::run) session: &'a mut Session,
+    pub(in crate::check::run) project: &'a Project,
+    /// Whether it holds the documents' projections, in which their imports have positions.
+    pub(in crate::check::run) projected: bool,
 }
 
 /// The file outside `node_modules` that `compilerOptions.paths` of `project` gives `specifier`: the

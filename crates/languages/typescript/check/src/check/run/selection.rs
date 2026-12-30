@@ -54,22 +54,26 @@ pub(super) fn config(
     (root.join(CONFIG), config.finish())
 }
 
-/// What `project`, the selection's, holds beyond its roots; `ask` names the documents, by path, to
-/// ask whether a search of `node_modules` found them.
-pub(super) fn selected(
+/// The files of `program`, the program of `project`, that are none of its roots.
+pub(super) fn reached(project: &Project, program: &[PathBuf]) -> HashSet<PathBuf> {
+    let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
+    (program.iter())
+        .filter(|file| !roots.contains(file.as_path()))
+        .cloned()
+        .collect()
+}
+
+/// Those of `asked` that `project` holds because a search of `node_modules` found them.
+pub(super) fn searched<'p>(
     session: &mut Session,
     project: &Project,
-    ask: Option<&HashSet<PathBuf>>,
-) -> Result<Selected, String> {
-    let roots: HashSet<&Path> = project.root_files.iter().map(PathBuf::as_path).collect();
-    let reached: HashSet<PathBuf> = (session.source_file_names(project)?.into_iter())
-        .filter(|file| !roots.contains(file.as_path()))
-        .collect();
-    let mut external = HashSet::new();
-    for path in ask.into_iter().flatten() {
-        if reached.contains(path) && session.from_external_library(project, path)? == Some(true) {
-            external.insert(path.clone());
+    asked: impl Iterator<Item = &'p PathBuf>,
+) -> Result<HashSet<PathBuf>, String> {
+    let mut found = HashSet::new();
+    for path in asked {
+        if session.from_external_library(project, path)? == Some(true) {
+            found.insert(path.clone());
         }
     }
-    Ok(Selected { reached, external })
+    Ok(found)
 }
