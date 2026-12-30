@@ -259,11 +259,11 @@ fn shared_registry(options: &CompileOptions) -> &'static Registry {
     REGISTRIES[index].get_or_init(|| registry(options, None))
 }
 
-fn registry(options: &CompileOptions, css_hash: Option<Function<CssHash>>) -> Registry {
+fn registry(options: &CompileOptions, stylesheet_hash: Option<Function<CssHash>>) -> Registry {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let configuration = Arc::new(Configuration {
-        css_hash,
+        css_hash: stylesheet_hash,
         custom_element: options.custom_element,
         preserve_whitespace: options.preserve_whitespace,
         stylesheet: if options.inject_stylesheet {
