@@ -7725,6 +7725,22 @@ https://svelte.dev/e/css_expected_identifier
 3:18 180 0 eed23bfffe924473
 3:21 180 0 eed23bfffe924473
 
+=== 389 pattern/css/assumed-arguments-that-hold-selectors.svelte	completion.txt
+6:1 379 0 9f1bfa18e947399e
+6:3 379 0 9f1bfa18e947399e
+6:24 379 0 8a84a66f36835c83
+7:2 888 0 19be99c6a4ed6c9c
+7:7 888 0 19be99c6a4ed6c9c
+7:9 180 0 7c7a32c43e24c65f
+7:12 180 0 7c7a32c43e24c65f
+10:1 379 0 5cd0cdafe6d7106c
+10:3 379 0 5cd0cdafe6d7106c
+10:24 379 0 cbdb2b867955db5e
+11:2 888 0 7fb73ca5c0843a9e
+11:7 888 0 7fb73ca5c0843a9e
+11:9 180 0 d7cd8c0fa7362d93
+11:14 180 0 d7cd8c0fa7362d93
+
 === 666 pattern/css/attribute-selector-value-escapes.svelte	completion.txt
 3:1 377 0 44dec9309ced6a37
 3:18 377 0 470e6972253f6547

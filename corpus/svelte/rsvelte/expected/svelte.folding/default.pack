@@ -4217,6 +4217,8 @@
 [{"startLine":2,"endLine":3}]
 === 29 pattern/css/a-rule-between-markup-comment-tokens.svelte	folding.json
 [{"startLine":2,"endLine":3}]
+=== 58 pattern/css/assumed-arguments-that-hold-selectors.svelte	folding.json
+[{"startLine":0,"endLine":1},{"startLine":5,"endLine":12}]
 === 30 pattern/css/attribute-selector-value-escapes.svelte	folding.json
 [{"startLine":2,"endLine":14}]
 === 58 pattern/css/consecutive-and-column-combinators.svelte	folding.json

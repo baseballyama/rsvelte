@@ -11768,6 +11768,21 @@
 0:13 $0</p>
 2:7 $0</style>
 
+=== 161 pattern/css/assumed-arguments-that-hold-selectors.svelte	tag-close.txt
+0:19 $0</section>
+1:16 $0</div>
+1:29 $0</p>
+1:32 div>
+1:36 section>
+3:14 $0</ul>
+3:28 $0</li>
+3:31 ul>
+3:47 $0</b>
+3:50 ul>
+3:66 $0</em>
+3:69 ul>
+5:7 $0</style>
+
 === 15 pattern/css/attribute-selector-value-escapes.svelte	tag-close.txt
 2:7 $0</style>
 

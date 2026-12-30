@@ -59117,6 +59117,22 @@ import * as $ from 'svelte/internal/server';
 export default function A_rule_between_markup_comment_tokens($$renderer) {
 	$$renderer.push(`<p class="a svelte-1c05436">x</p>`);
 }
+=== 274 pattern/css/assumed-arguments-that-hold-selectors.svelte	css
+
+	.b.svelte-6po673:is(.f:where(.svelte-6po673) .b:where(.svelte-6po673):not(.x:where(.svelte-6po673) .y:where(.svelte-6po673))) {
+		color: red;
+	}
+
+	.c.svelte-6po673:where(.f:where(.svelte-6po673) :where(.svelte-6po673):has(+ .d:where(.svelte-6po673))) {
+		color: green;
+	}
+
+=== 361 pattern/css/assumed-arguments-that-hold-selectors.svelte	js
+import * as $ from 'svelte/internal/server';
+
+export default function Assumed_arguments_that_hold_selectors($$renderer) {
+	$$renderer.push(`<section class="s svelte-6po673"><div class="a svelte-6po673"><p class="b svelte-6po673">x</p></div></section> <ul class="g"><li class="h">x</li><b class="c svelte-6po673">y</b><em class="d svelte-6po673">z</em></ul>`);
+}
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {

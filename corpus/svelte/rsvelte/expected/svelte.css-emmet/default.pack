@@ -4296,6 +4296,8 @@ https://svelte.dev/e/css_expected_identifier
 
 === 0 pattern/css/a-rule-between-markup-comment-tokens.svelte	emmet.txt
 
+=== 0 pattern/css/assumed-arguments-that-hold-selectors.svelte	emmet.txt
+
 === 0 pattern/css/attribute-selector-value-escapes.svelte	emmet.txt
 
 === 0 pattern/css/consecutive-and-column-combinators.svelte	emmet.txt

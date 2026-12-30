@@ -34914,6 +34914,25 @@ plain text with no script, no markup elements and no expressions
 	<!-- .a { color: red; } -->
 </style>
 
+=== 275 pattern/css/assumed-arguments-that-hold-selectors.svelte	svelte
+<section class="s">
+  <div class="a"><p class="b">x</p></div>
+</section>
+<ul class="g">
+  <li class="h">x</li>
+  <b class="c">y</b><em class="d">z</em>
+</ul>
+
+<style>
+  .b:is(.f .b:not(.x .y)) {
+    color: red;
+  }
+
+  .c:where(.f :has(+ .d)) {
+    color: green;
+  }
+</style>
+
 === 243 pattern/css/attribute-selector-value-escapes.svelte	svelte
 <div data-x="a b" data-y="ab" data-w="a\20 b"></div>
 
