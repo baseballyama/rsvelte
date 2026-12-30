@@ -59,7 +59,7 @@ jobs:
           printf '\n%s\n' "$RUN" >> "$RUNNER_TEMP/report.md"
           if [ "$OUTCOME" = current ]; then
             [ -n "$open" ] && gh issue close "$open" --repo "$GITHUB_REPOSITORY" \
-              --comment-file "$RUNNER_TEMP/report.md"
+              --comment "$(cat "$RUNNER_TEMP/report.md")"
           elif [ -n "$open" ]; then
             gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/report.md"
           else
