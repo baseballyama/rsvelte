@@ -2,7 +2,8 @@
 // served by its own version of rsvelte, in that folder, as its commands run there.
 import path from 'node:path';
 import * as vscode from 'vscode';
-import { LanguageClient, State } from 'vscode-languageclient/node';
+import { type LanguageClient, State } from 'vscode-languageclient/node';
+import { FolderClient } from './client.ts';
 import { showCompiled } from './compiled.ts';
 import { withoutDoubles } from './doubles.ts';
 import { extractComponent } from './extract.ts';
@@ -105,7 +106,7 @@ async function serve({
 		.getConfiguration('rsvelte', folder)
 		.get<'on' | 'off'>('typescript', 'on');
 	const doubles = withoutDoubles();
-	const client = new LanguageClient(
+	const client = new FolderClient(
 		'rsvelte',
 		`rsvelte (${folder.name})`,
 		{
