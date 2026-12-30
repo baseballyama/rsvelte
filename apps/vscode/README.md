@@ -64,7 +64,7 @@ cannot set it.
   configuration.
 
 It lints as oxc's extension does, with Svelte files too, so turn that one off in the
-folder: with both, each problem shows twice.
+folder: with both, rsvelte still works, but each problem shows twice.
 
 It replaces the
 [Svelte extension](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode):

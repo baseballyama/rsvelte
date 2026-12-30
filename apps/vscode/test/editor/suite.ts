@@ -19,12 +19,19 @@ async function until<T>(
 	throw new Error(`no ${what} within ${PATIENCE_MS} ms`);
 }
 
-async function open(name: string): Promise<vscode.TextDocument> {
-	const folder = vscode.workspace.workspaceFolders?.[0];
+async function open(name: string, inFolder = 0): Promise<vscode.TextDocument> {
+	const folder = vscode.workspace.workspaceFolders?.[inFolder];
 	assert.ok(folder, 'the workspace is open');
 	const document = await vscode.workspace.openTextDocument(vscode.Uri.joinPath(folder.uri, name));
 	await vscode.window.showTextDocument(document);
 	return document;
+}
+
+function linted(document: vscode.TextDocument): Promise<vscode.Diagnostic[]> {
+	return until(`lint diagnostics of ${document.uri.fsPath}`, () => {
+		const found = vscode.languages.getDiagnostics(document.uri).filter((d) => d.source === 'oxc');
+		return found.length > 0 ? found : undefined;
+	});
 }
 
 async function apply(
@@ -87,13 +94,23 @@ async function inScripts(): Promise<void> {
 	);
 }
 
+/** Another extension may hold the command that oxlint's language server names, as oxc's does. */
+async function besideOxc(): Promise<void> {
+	const extension = vscode.extensions.getExtension('baseballyama.rsvelte');
+	assert.ok(extension);
+	await extension.activate();
+	// Throws when rsvelte holds the command.
+	vscode.commands.registerCommand('oxc.fixAll', () => undefined);
+	// The rest of the test runs on a server that starts while another extension holds it.
+	await vscode.commands.executeCommand('rsvelte.restartServer');
+}
+
 export async function run(): Promise<void> {
+	await besideOxc();
+	await linted(await open('src/Lint.svelte', 1));
 	const lint = await open('src/Lint.svelte');
 	assert.equal(lint.languageId, 'svelte');
-	const diagnostics = await until('lint diagnostics', () => {
-		const found = vscode.languages.getDiagnostics(lint.uri).filter((d) => d.source === 'oxc');
-		return found.length > 0 ? found : undefined;
-	});
+	const diagnostics = await linted(lint);
 	const shown = diagnostics
 		.map((d) => `${d.range.start.line + 1}:${d.range.start.character + 1} ${String(d.code)}`)
 		.toSorted();

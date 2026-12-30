@@ -81,6 +81,12 @@ for (const [name, from] of Object.entries({ svelte: 'svelte', typescript: 'types
 		path.join(workspace, 'node_modules', name),
 	);
 }
+// A second folder with a server of its own.
+const other = path.join(scratch, 'other');
+fs.mkdirSync(path.join(other, 'src'), { recursive: true });
+for (const file of ['package.json', '.oxlintrc.json', 'src/Lint.svelte'])
+	fs.copyFileSync(path.join(workspace, file), path.join(other, file));
+fs.symlinkSync(path.join(workspace, 'node_modules'), path.join(other, 'node_modules'), 'junction');
 
 // Only what `node --run package` puts in the package, so a file it leaves out fails the test.
 const packaged = path.join(scratch, 'package');
@@ -98,6 +104,7 @@ try {
 		extensionTestsPath: path.join(generated, 'suite.cjs'),
 		launchArgs: [
 			workspace,
+			other,
 			'--disable-extensions',
 			'--disable-workspace-trust',
 			'--skip-welcome',
