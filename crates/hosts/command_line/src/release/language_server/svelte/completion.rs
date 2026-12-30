@@ -52,13 +52,15 @@ impl Svelte {
                 items.extend((offered.into_iter()).map(|item| completion_item(&lines, item)));
             }
             let settings = (plugins.emmet.markup.as_ref()).filter(|_| switches.emmet);
-            let mut is_incomplete = false;
+            // TypeScript names the components only once a name is typed, so an editor asks again.
+            let mut is_incomplete =
+                (markup.as_ref()).is_some_and(|markup| markup.starts_tag(offset));
             if let (Some(markup), Some(settings)) = (&markup, settings) {
                 // The same place always gets the same filler text.
                 let mut random = Random::new(offset);
                 let expanded = emmet::expansions(markup, text, offset, settings, &mut random);
                 // Each character typed gives another abbreviation.
-                is_incomplete = !expanded.is_empty();
+                is_incomplete |= !expanded.is_empty();
                 items.extend((expanded.into_iter()).map(|(span, item)| {
                     expansion_item(&lines, span, item, plugins.emmet.as_snippets)
                 }));
