@@ -174,9 +174,10 @@ pub(crate) fn compile_reported(
     let registry = own.as_ref().unwrap_or_else(|| shared_registry(options));
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
     let document = document(filename, source).map_err(Rejection::parsing)?;
-    let context = DocumentContext::new(&document, registry.artifacts());
+    // Each `for_text` also drops what it leaves: a tree is dropped as deep as it nests.
+    let mut context = DocumentContext::new(&document, registry.artifacts());
     if let Some(ask) = ask {
-        for_text(source.len(), || analyzed(&context))?;
+        context = for_text(source.len(), || analyzed(context))?;
         // Out of `for_text`: a JavaScript engine crashes on a stack that is not its thread's.
         if let Some(input) = component_input(&context)
             && let Some(style) = input.style
@@ -185,7 +186,11 @@ pub(crate) fn compile_reported(
             answer.get_or_init(|| hash_input(&input, style, |input| ask(input, sets)));
         }
     }
-    for_text(source.len(), || compile_component(&context, options))
+    for_text(source.len(), || {
+        let reported = compile_component(&context, options);
+        drop(context);
+        reported
+    })
 }
 
 /// What a JavaScript host asks for the hash of a stylesheet, on the thread's own stack, once the
@@ -195,9 +200,9 @@ pub type AskHash<'a> = dyn Fn(CssHashInput<'_>, ComponentSets) -> Result<String,
 /// # Errors
 ///
 /// An error that the official compiler raises before it asks for the stylesheet's hash.
-fn analyzed(context: &DocumentContext<'_>) -> Result<(), Rejection> {
-    if component_input(context).is_none() {
-        return Ok(());
+fn analyzed(context: DocumentContext<'_>) -> Result<DocumentContext<'_>, Rejection> {
+    if component_input(&context).is_none() {
+        return Ok(context);
     }
     let error = match context.get::<Validated>() {
         Ok(_) => context.get::<Warned>().as_ref().err(),
@@ -205,7 +210,7 @@ fn analyzed(context: &DocumentContext<'_>) -> Result<(), Rejection> {
     };
     match error {
         Some(error) if error.reached != Reached::Analysis => Err(error.clone()),
-        _ => Ok(()),
+        _ => Ok(context),
     }
 }
 

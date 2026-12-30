@@ -390,8 +390,12 @@ const DEEP: usize = 1_000;
 
 /// `f` on a thread with Rust's default stack, whatever `RUST_MIN_STACK` says.
 fn on_a_small_stack(f: impl FnOnce() + Send + 'static) {
+    on_a_stack_of(2 << 20, f);
+}
+
+fn on_a_stack_of(bytes: usize, f: impl FnOnce() + Send + 'static) {
     std::thread::Builder::new()
-        .stack_size(2 << 20)
+        .stack_size(bytes)
         .spawn(f)
         .expect("a thread")
         .join()
@@ -403,6 +407,23 @@ fn compile_has_stack_for_deep_markup() {
     on_a_small_stack(|| {
         let source = format!("{}{}", "<div>".repeat(DEEP), "</div>".repeat(DEEP));
         compile(&source, &CompileOptions::default()).expect("compiles");
+    });
+}
+
+#[test]
+fn compile_has_stack_to_drop_a_deep_selector() {
+    on_a_stack_of(256 << 10, || {
+        let depth = 2 * DEEP;
+        let selector = format!("{}a{}", ":is(".repeat(depth), ")".repeat(depth));
+        let style = format!("<p>x</p><style>{selector} {{ color: red }}</style>");
+        // The second fails before it asks for the hash.
+        for (script, strings) in [("", 6), ("<script>let $a;</script>", 1)] {
+            let source = format!("{script}{style}");
+            let options = CompileOptions::default();
+            let ask: &AskHash<'_> = &|_, _| Ok("a".to_owned());
+            assert_eq!(crate::outcome(&source, &options, None).len(), strings);
+            assert_eq!(crate::outcome(&source, &options, Some(ask)).len(), strings);
+        }
     });
 }
 

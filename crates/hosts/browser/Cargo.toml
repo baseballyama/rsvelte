@@ -14,11 +14,7 @@ crate-type = ["cdylib", "rlib"]
 default = ["playground"]
 # The npm package builds a module from each of these three, so that a page that only compiles does not
 # download the linter: `@rsvelte/rsvelte/compiler`, and `@rsvelte/rsvelte/format` with `/lint`.
-compiler = [
-  "dep:js-sys",
-  "dep:rsvelte_plugin_interface",
-  "dep:rsvelte_svelte_compile",
-]
+compiler = ["dep:js-sys", "dep:rsvelte_plugin_interface", "dep:rsvelte_svelte_compile"]
 tools = [
   "dep:oxc_diagnostics",
   "dep:oxfmt",
