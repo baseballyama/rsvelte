@@ -33,6 +33,23 @@ fn a_component_folds_where_the_official_language_server_folds_it() {
             { "startLine": 12, "endLine": 13 },
         ]),
     );
+    // Then those of the code and the blocks.
+    let code =
+        "<script>\n\timport a from 'a';\n\timport b from 'b';\n</script>\n\n{#if a}\n\tb\n{/if}\n";
+    let other = root.join("src/Other.svelte");
+    client.open(&other, code);
+    let folded = client.request(
+        "textDocument/foldingRange",
+        &json!({ "textDocument": { "uri": uri(&other) } }),
+    );
+    assert_eq!(
+        folded,
+        json!([
+            { "startLine": 0, "endLine": 2 },
+            { "startLine": 1, "endLine": 2, "kind": "imports" },
+            { "startLine": 5, "endLine": 6 },
+        ]),
+    );
     let main = root.join("src/main.ts");
     client.open(&main, "export {};\n");
     let other = client.request(

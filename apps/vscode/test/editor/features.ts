@@ -38,6 +38,15 @@ export async function features(): Promise<void> {
 	assert.equal(failures.length, 0, failures.join('\n\n'));
 }
 
+/** The lines that fold in the document at `uri`. */
+async function foldsAt(uri: vscode.Uri): Promise<number[]> {
+	const folds = await vscode.commands.executeCommand<vscode.FoldingRange[]>(
+		'vscode.executeFoldingRangeProvider',
+		uri,
+	);
+	return folds.map(({ start }) => start + 1).toSorted((a, b) => a - b);
+}
+
 const CHECKS: Record<string, () => Promise<void>> = {
 	async 'every command of the package'() {
 		const extension = vscode.extensions.getExtension('baseballyama.rsvelte');
@@ -229,13 +238,13 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			symbols.map(({ location }) => relative(location.uri)),
 			['src/lib/Button.svelte'],
 		);
-		const folds = await vscode.commands.executeCommand<vscode.FoldingRange[]>(
-			'vscode.executeFoldingRangeProvider',
-			document.uri,
+		// The script, its function, the element, the style sheet and its rule.
+		assert.deepEqual(await foldsAt(document.uri), [1, 7, 12, 17, 18]);
+		// The script, its imports, the block, the style sheet and its rule.
+		assert.deepEqual(
+			await foldsAt((await show('src/App.svelte')).document.uri),
+			[1, 2, 10, 15, 16],
 		);
-		const starts = folds.map(({ start }) => start + 1);
-		// The script, the element, the style sheet and its rule.
-		for (const line of [1, 12, 17, 18]) assert.ok(starts.includes(line), starts.join());
 		const tokens = await vscode.commands.executeCommand<vscode.SemanticTokens>(
 			'vscode.provideDocumentSemanticTokens',
 			document.uri,

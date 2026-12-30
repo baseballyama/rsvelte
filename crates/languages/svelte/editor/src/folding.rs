@@ -2,6 +2,7 @@
 //!
 //! Each element and markup comment over more than one line folds, and so does each
 //! `<!-- #region -->` up to its `<!-- #endregion -->`, for an editor that folds whole lines.
+//! Its TypeScript part folds the code and Svelte's blocks.
 
 use rsvelte_kernel::computation::database::DocumentContext;
 use rsvelte_kernel::computation::task::{Task, TaskOutput};
@@ -27,6 +28,7 @@ pub struct FoldingRange {
 pub enum FoldingKind {
     Comment,
     Region,
+    Imports,
 }
 
 impl FoldingKind {
@@ -34,6 +36,7 @@ impl FoldingKind {
         match self {
             Self::Comment => "comment",
             Self::Region => "region",
+            Self::Imports => "imports",
         }
     }
 }
@@ -84,6 +87,18 @@ pub fn folding_ranges(component: &Component, text: &str) -> Vec<FoldingRange> {
     }
     kept.extend(template_indentation(component, text, &lines));
     kept
+}
+
+/// The ranges of the component's code and Svelte's blocks, the longest of those that start on one
+/// line, in order.
+#[must_use]
+pub fn code_folding_ranges(component: &Component, text: &str) -> Vec<FoldingRange> {
+    let lines = LineIndex::with_breaks(text, LineBreaks::LanguageServer);
+    let mut ranges = code::folds(component, text, &lines);
+    ranges.extend(blocks::folds(component, text, &lines));
+    ranges.sort_by_key(|range| (range.start_line, std::cmp::Reverse(range.end_line)));
+    ranges.dedup_by_key(|range| range.start_line);
+    ranges
 }
 
 /// What the scan has opened and not closed yet.
@@ -262,6 +277,8 @@ pub(crate) fn json(ranges: &[FoldingRange]) -> String {
     out.finish()
 }
 
+mod blocks;
+mod code;
 mod indentation;
 
 #[cfg(test)]
