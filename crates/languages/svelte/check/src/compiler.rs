@@ -4,11 +4,11 @@
 use std::path::Path;
 
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext};
-use rsvelte_kernel::computation::file_facts::{FileFact, FileFacts};
+use rsvelte_kernel::computation::file_facts::FileFacts;
 use rsvelte_kernel::diagnostics::{Diagnostic, Severity};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_compile::Erasure;
-use rsvelte_svelte_compile::svelte_config::{self, SvelteConfig, Warning};
+use rsvelte_svelte_compile::svelte_config::{DirectoryConfig, SvelteConfig, Warning};
 use rsvelte_svelte_semantic::warnings::{self, Options};
 use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
@@ -120,23 +120,9 @@ impl Artifact for Compiled {
 fn config_near(files: &FileFacts, file: &Path) -> SvelteConfig {
     let file = std::path::absolute(file).unwrap_or_else(|_| file.to_owned());
     (file.ancestors().skip(1))
-        .find_map(|directory| (*files.get::<ConfigFile>(directory)).clone())
+        .find_map(|directory| (*files.get::<DirectoryConfig>(directory)).clone())
+        .and_then(Result::ok)
         .unwrap_or_else(SvelteConfig::missing)
-}
-
-/// The configuration of a directory: the Svelte options its `vite.config.*` passes a plugin, else
-/// its `svelte.config.*`, in those orders; `None` without either file.
-struct ConfigFile;
-
-impl FileFact for ConfigFile {
-    type Output = Option<SvelteConfig>;
-
-    const NAME: &'static str = "svelte.check.svelte_config";
-
-    fn read(path: &Path) -> Self::Output {
-        svelte_config::in_directory(path, |file| std::fs::read_to_string(file).ok())
-            .map(|config| config.unwrap_or_else(|_| SvelteConfig::missing()))
-    }
 }
 
 /// The error a compile throws, as svelte-check reports it without a Svelte config: hidden when it
