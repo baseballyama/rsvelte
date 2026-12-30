@@ -327,3 +327,19 @@ fn a_rule_that_an_element_outside_the_component_completes_is_used() {
         }
     }
 }
+
+#[test]
+fn a_deeply_nested_selector_is_matched_a_bounded_number_of_times() {
+    let depth = 64;
+    for name in ["is", "where"] {
+        let source = format!(
+            "<a>x</a><style>{}a{} {{ color: red }}</style>",
+            format!(":{name}(").repeat(depth),
+            ")".repeat(depth)
+        );
+        // Two matches at every level would not end.
+        analyzed(&source, |_, _, analysis| {
+            assert_eq!(analysis.stylesheet_used, vec![true; depth + 1], "{name}");
+        });
+    }
+}

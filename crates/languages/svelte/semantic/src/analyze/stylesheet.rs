@@ -1,8 +1,8 @@
 use std::cell::{OnceCell, RefCell};
 
 use rsvelte_kernel::index::IndexVector;
-use rsvelte_stylesheet_semantic::matcher;
-use rsvelte_stylesheet_syntax::syntax_tree::{Rule, RuleIdentifier};
+use rsvelte_stylesheet_semantic::matcher::{self, Marks};
+use rsvelte_stylesheet_syntax::syntax_tree::{RelativeSelector, Rule, RuleIdentifier};
 use rustc_hash::FxHashMap;
 
 use crate::compiler_syntax_tree::{self, CompilerNodeIdentifier, CompilerSyntaxTree};
@@ -73,22 +73,36 @@ pub(super) fn analyze(
                         nesting: &nesting,
                         sheet,
                     };
-                    matcher::matches_with(
-                        input.source_text,
-                        selector,
-                        element,
-                        &mut |matched, relative| {
-                            elements_scoped[matched.identifier] = true;
-                            if let Some(relative) = relative {
-                                scoped(relative.id);
-                            }
-                        },
-                        used,
-                    );
+                    let mut marks = Recorded {
+                        elements: &mut *elements_scoped,
+                        scoped: &mut *scoped,
+                        used: &mut *used,
+                    };
+                    matcher::matches_with(input.source_text, selector, element, &mut marks);
                 }
             },
         );
     });
+}
+
+/// Records what a selector matches: the elements, and through the two sinks its parts.
+struct Recorded<'a> {
+    elements: &'a mut IndexVector<CompilerNodeIdentifier, bool>,
+    scoped: &'a mut dyn FnMut(u32),
+    used: &'a mut dyn FnMut(u32),
+}
+
+impl Marks<El<'_>> for Recorded<'_> {
+    fn scoped(&mut self, element: El<'_>, relative: Option<&RelativeSelector>) {
+        self.elements[element.identifier] = true;
+        if let Some(relative) = relative {
+            (self.scoped)(relative.id);
+        }
+    }
+
+    fn used(&mut self, selector: u32) {
+        (self.used)(selector);
+    }
 }
 
 struct Facts<'a> {

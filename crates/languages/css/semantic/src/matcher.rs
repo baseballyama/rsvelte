@@ -114,39 +114,51 @@ pub trait Element: Copy {
     }
 }
 
-/// Whether `selector` can select `el` (a [`Match::Maybe`] anywhere counts as yes).
-pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E) -> bool {
-    matches_with(source_text, selector, el, &mut |_, _| {}, &mut |_| {})
+/// What a match records of the elements and the selectors it meets.
+pub trait Marks<E> {
+    /// Whether it records anything. To record what a `:is(...)` holds matches its argument again,
+    /// which a match that only asks would do at every level.
+    const RECORDS: bool = true;
+    /// `element` is one that a selector scopes, and `relative` the compound that scopes it.
+    fn scoped(&mut self, element: E, relative: Option<&RelativeSelector>);
+    /// An element matched the selector.
+    fn used(&mut self, selector: u32);
 }
 
-pub fn matches_with<
-    E: Element,
-    S: FnMut(E, Option<&RelativeSelector>) + ?Sized,
-    U: FnMut(u32) + ?Sized,
->(
+/// The marks of a match that only asks.
+struct Unmarked;
+
+impl<E> Marks<E> for Unmarked {
+    const RECORDS: bool = false;
+
+    fn scoped(&mut self, _: E, _: Option<&RelativeSelector>) {}
+
+    fn used(&mut self, _: u32) {}
+}
+
+/// Whether `selector` can select `el` (a [`Match::Maybe`] anywhere counts as yes).
+pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E) -> bool {
+    matches_with(source_text, selector, el, &mut Unmarked)
+}
+
+pub fn matches_with<E: Element, M: Marks<E>>(
     source_text: &str,
     selector: &ComplexSelector,
     el: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
 ) -> bool {
-    let matched = match_from(source_text, &selector.parts, el, scoped, used, None, true);
+    let matched = match_from(source_text, &selector.parts, el, marks, None, true);
     if matched {
-        used(selector.id);
+        marks.used(selector.id);
     }
     matched
 }
 
-fn match_from<
-    E: Element,
-    S: FnMut(E, Option<&RelativeSelector>) + ?Sized,
-    U: FnMut(u32) + ?Sized,
->(
+fn match_from<E: Element, M: Marks<E>>(
     source_text: &str,
     parts: &[RelativeSelector],
     el: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
     boundary: Option<E>,
     trailing: bool,
 ) -> bool {
@@ -172,10 +184,10 @@ fn match_from<
         {
             return false;
         }
-        return rest.is_empty() || match_from(source_text, rest, el, scoped, used, boundary, true);
+        return rest.is_empty() || match_from(source_text, rest, el, marks, boundary, true);
     }
     let matched = if is_global(source_text, last) {
-        global_compound(source_text, last, el, scoped, used)
+        global_compound(source_text, last, el, marks)
     } else {
         compound(source_text, last, el)
     };
@@ -183,10 +195,10 @@ fn match_from<
         return false;
     }
     if rest.is_empty() {
-        if !fits_before_it(last, el, boundary, scoped) {
+        if !fits_before_it(last, el, boundary, marks) {
             return false;
         }
-        mark(source_text, last, el, scoped, used);
+        mark(source_text, last, el, marks);
         return true;
     }
     let matched = match last
@@ -196,7 +208,7 @@ fn match_from<
         Combinator::Child => {
             let mut found = false;
             for parent in el.parents() {
-                found |= match_from(source_text, rest, parent, scoped, used, boundary, false);
+                found |= match_from(source_text, rest, parent, marks, boundary, false);
             }
             found || el.parents().next().is_none() && all_outside(source_text, rest, el)
         }
@@ -204,7 +216,7 @@ fn match_from<
             let mut found = false;
             for parent in el.ancestors() {
                 if !boundary.is_some_and(|at| parent.same(at)) {
-                    found |= match_from(source_text, rest, parent, scoped, used, boundary, false);
+                    found |= match_from(source_text, rest, parent, marks, boundary, false);
                 }
             }
             found || all_outside(source_text, rest, el)
@@ -215,7 +227,7 @@ fn match_from<
             let adjacent = combinator == Combinator::NextSibling;
             let mut found = false;
             for sibling in el.previous_siblings(adjacent) {
-                found |= match_from(source_text, rest, sibling, scoped, used, boundary, false);
+                found |= match_from(source_text, rest, sibling, marks, boundary, false);
             }
             found
                 || (el.parent().is_none() || el.unknown_sibling(adjacent))
@@ -223,7 +235,7 @@ fn match_from<
         }
     };
     if matched {
-        mark(source_text, last, el, scoped, used);
+        mark(source_text, last, el, marks);
     }
     matched
 }
@@ -244,11 +256,11 @@ fn all_outside<E: Element>(source: &str, parts: &[RelativeSelector], el: E) -> b
 
 /// Whether what comes before the first compound fits: the `:has(...)` subject it is relative to,
 /// or the parent rule its implicit `&` stands for.
-fn fits_before_it<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
+fn fits_before_it<E: Element, M: Marks<E>>(
     first: &RelativeSelector,
     el: E,
     boundary: Option<E>,
-    scoped: &mut S,
+    marks: &mut M,
 ) -> bool {
     if first.combinator == Some(Combinator::Child)
         && boundary.is_some_and(|boundary| !el.parents().any(|parent| parent.same(boundary)))
@@ -257,7 +269,7 @@ fn fits_before_it<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
     }
     if let Some(parent) = first.parent_rule
         && first.implicit_parent
-        && !matches_parent(el, parent, first.combinator, scoped)
+        && !matches_parent(el, parent, first.combinator, marks)
     {
         return false;
     }
@@ -277,17 +289,17 @@ fn fits_before_it<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
 
 /// Whether the parent rule matches where Svelte's implicit `&` puts it, scoping each element it
 /// matches there.
-fn matches_parent<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
+fn matches_parent<E: Element, M: Marks<E>>(
     element: E,
     rule: RuleIdentifier,
     combinator: Option<Combinator>,
-    scoped: &mut S,
+    marks: &mut M,
 ) -> bool {
     let combinator = combinator.unwrap_or(Combinator::Descendant);
     let mut matched = false;
     let mut visit = |candidate: E| {
         if candidate.nesting(rule) {
-            scoped(candidate, None);
+            marks.scoped(candidate, None);
             matched = true;
         }
     };
@@ -312,16 +324,11 @@ fn matches_parent<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized>(
 
 /// A global compound before the last local one, which Svelte matches against the element: a lone
 /// `:global(...)` through its argument, a `:root` or `:host` never, anything else always.
-fn global_compound<
-    E: Element,
-    S: FnMut(E, Option<&RelativeSelector>) + ?Sized,
-    U: FnMut(u32) + ?Sized,
->(
+fn global_compound<E: Element, M: Marks<E>>(
     source_text: &str,
     rel: &RelativeSelector,
     el: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
 ) -> Match {
     if rel
         .simple
@@ -341,7 +348,7 @@ fn global_compound<
     {
         let matched = selectors
             .first()
-            .is_some_and(|selector| matches_with(source_text, selector, el, scoped, used));
+            .is_some_and(|selector| matches_with(source_text, selector, el, marks));
         return if matched { Match::Yes } else { Match::No };
     }
     Match::Yes
@@ -413,7 +420,7 @@ fn compound<E: Element>(source_text: &str, rel: &RelativeSelector, el: E) -> Mat
                 let from_outside = has_from_outside(source_text, rel, el);
                 if selectors.iter().any(|selector| {
                     (from_outside && matches(source_text, selector, el))
-                        || has(source_text, selector, el, &mut |_, _| {}, &mut |_| {})
+                        || has(source_text, selector, el, &mut Unmarked)
                 }) {
                     Match::Maybe
                 } else {
@@ -433,15 +440,17 @@ fn compound<E: Element>(source_text: &str, rel: &RelativeSelector, el: E) -> Mat
     result
 }
 
-fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u32) + ?Sized>(
+fn mark<E: Element, M: Marks<E>>(
     source: &str,
     relative: &RelativeSelector,
     element: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
 ) {
+    if !M::RECORDS {
+        return;
+    }
     // Svelte scopes every element a compound matches, and the compound unless it is outer global.
-    scoped(
+    marks.scoped(
         element,
         (!is_outer_global(source, relative)).then_some(relative),
     );
@@ -453,12 +462,12 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
             match name.text(source) {
                 "is" | "where" => {
                     for selector in selectors {
-                        if !matches_with(source, selector, element, scoped, used)
+                        if !matches_with(source, selector, element, marks)
                             && selector.parts.len() > 1
                         {
-                            used(selector.id);
+                            marks.used(selector.id);
                             for relative in &selector.parts {
-                                mark(source, relative, element, scoped, used);
+                                mark(source, relative, element, marks);
                             }
                         }
                     }
@@ -468,7 +477,7 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
                 // element around it.
                 "not" => {
                     for selector in selectors.iter().filter(|s| s.parts.len() > 1) {
-                        used(selector.id);
+                        marks.used(selector.id);
                         let kept = selector
                             .parts
                             .iter()
@@ -479,7 +488,7 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
                             .map_or(0, |last| last + 1);
                         for part in &selector.parts[..kept] {
                             for at in std::iter::successors(Some(element), E::parent) {
-                                scoped(at, Some(part));
+                                marks.scoped(at, Some(part));
                             }
                         }
                     }
@@ -488,9 +497,9 @@ fn mark<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u3
                     let from_outside = has_from_outside(source, relative, element);
                     for selector in selectors {
                         if from_outside {
-                            matches_with(source, selector, element, scoped, used);
+                            matches_with(source, selector, element, marks);
                         }
-                        has(source, selector, element, scoped, used);
+                        has(source, selector, element, marks);
                     }
                 }
                 _ => {}
@@ -511,16 +520,15 @@ fn has_from_outside<E: Element>(source: &str, rel: &RelativeSelector, element: E
         || all_reach_outside(source, rel, subject, &rule_reaches)
 }
 
-fn has<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u32) + ?Sized>(
+fn has<E: Element, M: Marks<E>>(
     source: &str,
     selector: &ComplexSelector,
     element: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
 ) -> bool {
     // Svelte drops the trailing global compounds, and a selector left empty matches any element.
     if selector.parts.iter().all(|part| is_global(source, part)) {
-        used(selector.id);
+        marks.used(selector.id);
         return true;
     }
     let leading = selector.parts.first().and_then(|p| p.combinator);
@@ -530,51 +538,30 @@ fn has<E: Element, S: FnMut(E, Option<&RelativeSelector>) + ?Sized, U: FnMut(u32
     ) {
         let mut found = false;
         for at in element.following_siblings(leading == Some(Combinator::NextSibling)) {
-            let matched = match_from(
-                source,
-                &selector.parts,
-                at,
-                scoped,
-                used,
-                Some(element),
-                true,
-            );
+            let matched = match_from(source, &selector.parts, at, marks, Some(element), true);
             if matched {
-                used(selector.id);
+                marks.used(selector.id);
             }
             found |= matched;
-            found |= has_descendants(source, selector, at, element, scoped, used);
+            found |= has_descendants(source, selector, at, element, marks);
         }
         return found;
     }
-    has_descendants(source, selector, element, element, scoped, used)
+    has_descendants(source, selector, element, element, marks)
 }
 
-fn has_descendants<
-    E: Element,
-    S: FnMut(E, Option<&RelativeSelector>) + ?Sized,
-    U: FnMut(u32) + ?Sized,
->(
+fn has_descendants<E: Element, M: Marks<E>>(
     source: &str,
     selector: &ComplexSelector,
     element: E,
     boundary: E,
-    scoped: &mut S,
-    used: &mut U,
+    marks: &mut M,
 ) -> bool {
     let mut found = false;
     for at in element.descendants() {
-        let matched = match_from(
-            source,
-            &selector.parts,
-            at,
-            scoped,
-            used,
-            Some(boundary),
-            true,
-        );
+        let matched = match_from(source, &selector.parts, at, marks, Some(boundary), true);
         if matched {
-            used(selector.id);
+            marks.used(selector.id);
         }
         found |= matched;
     }
