@@ -6,6 +6,8 @@ use rsvelte_kernel::source::positions::Span;
 
 /// The wrapper svelte replaces with its expression, which takes its comments.
 pub(super) const PARENTHESES: &str = "ParenthesizedExpression";
+/// The node svelte keeps around a type in parentheses, with the comments of its own.
+pub(super) const TYPE_PARENTHESES: &str = "TSParenthesizedType";
 /// The wrapper svelte replaces with its expression, and drops with its comments.
 const ASSERTION: &str = "TSAsExpression";
 
@@ -16,6 +18,8 @@ pub(super) struct Shape {
     open: Vec<u32>,
     /// How many nodes [`Self::wrap`] added after those the serializer opened.
     wrappers: usize,
+    /// How many of the last wrappers are parentheses around types.
+    types: usize,
 }
 
 pub(super) struct Shaped {
@@ -30,6 +34,8 @@ pub(super) struct Shaped {
     pub(super) place: Option<u32>,
     /// The length of its [`listed`] list.
     pub(super) length: u32,
+    /// Whether acorn has no such node, so no comment is attached to it.
+    pub(super) is_left_out: bool,
 }
 
 impl Shape {
@@ -37,6 +43,7 @@ impl Shape {
         self.nodes.clear();
         self.open.clear();
         self.wrappers = 0;
+        self.types = 0;
     }
 
     /// How many nodes the serializer opened. The rest are wrappers.
@@ -57,9 +64,24 @@ impl Shape {
             key: std::mem::replace(&mut inner.key, "expression"),
             place: inner.place.take(),
             length: 0,
+            is_left_out: false,
         };
         self.nodes.push(outer);
         self.wrappers += 1;
+    }
+
+    /// Puts the `parentheses` around each type, by its order, after every other wrapper.
+    pub(super) fn wrap_types(&mut self, parentheses: &[(u32, Vec<[u32; 2]>)]) {
+        for (index, pairs) in parentheses {
+            for &[start, end] in pairs {
+                self.wrap(self.outermost(*index), TYPE_PARENTHESES, start, end);
+                self.types += 1;
+            }
+        }
+    }
+
+    pub(super) const fn types(&self) -> usize {
+        self.types
     }
 
     /// The outermost wrapper of the written node `node`, or the node itself.
@@ -90,6 +112,13 @@ impl Shape {
         }
     }
 
+    /// Leaves out the nodes from the `first`-th on, of which only a value is written.
+    pub(super) fn leave_out(&mut self, first: u32) {
+        for node in self.nodes.get_mut(first as usize..).unwrap_or_default() {
+            node.is_left_out = true;
+        }
+    }
+
     pub(super) fn open(&mut self, kind: &'static str, key: &'static str, place: Option<u32>) {
         let index = self.nodes.len() as u32;
         self.nodes.push(Shaped {
@@ -100,6 +129,7 @@ impl Shape {
             key,
             place,
             length: 0,
+            is_left_out: false,
         });
         self.open.push(index);
     }

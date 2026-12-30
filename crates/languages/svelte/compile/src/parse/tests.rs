@@ -521,3 +521,34 @@ fn a_comment_after_an_import_source_leaves_its_options_in_a_list() {
         r#""trailingComments":[{"type":"Block","value":" s ","start":39,"end":46}]},"arguments":[{"#
     ));
 }
+
+#[test]
+fn a_comment_after_a_type_parameters_name_is_before_its_constraint_or_default() {
+    // acorn-typescript keeps the name as a string, which takes no comment.
+    let comment = r#""leadingComments":[{"type":"Block","value":" c ""#;
+    for (rest, key) in [("extends U", "constraint"), ("= U", "default")] {
+        let json = syntax_tree(&format!(
+            "<script lang=\"ts\">type X<T /* c */ {rest}> = V;</script>"
+        ));
+        let node = json.split(&format!(r#""{key}":"#)).nth(1).expect(key);
+        assert!(node.contains(comment), "{rest}: {json}");
+        assert_eq!(json.matches("Comments").count(), 1, "{rest}");
+    }
+}
+
+#[test]
+fn a_comment_beside_parentheses_around_a_type_is_theirs() {
+    let json = syntax_tree(
+        "<script lang=\"ts\">let a: A</* c */ (/* d */ (T /* e */) /* f */), U>;</script>",
+    );
+    let json = &json[json.find("\"instance\":{").expect("an instance")..];
+    let types: Vec<_> = json.split("TSParenthesizedType").collect();
+    let [_, outer, inner] = types[..] else {
+        panic!("two pairs: {json}");
+    };
+    // Each pair writes its own comments after the type inside it.
+    let place = |value: &str| json.find(&format!(r#""value":" {value} ""#)).expect(value);
+    assert!(!outer.contains("Comments"));
+    assert!(inner.contains("Comments"));
+    assert!(place("e") < place("d") && place("d") < place("c"), "{json}");
+}

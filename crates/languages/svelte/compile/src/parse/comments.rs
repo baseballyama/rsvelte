@@ -96,10 +96,13 @@ fn strip_line_starts(value: &str, prefix: &str) -> String {
     }
 }
 
-/// The comments of each node of a shape, by the order the serializer opens the nodes.
+/// The comments of each node of a shape, by the order the serializer opens the nodes. The
+/// wrappers are after them.
 pub(super) struct Attached {
     pub(super) leading: Vec<Vec<usize>>,
     pub(super) trailing: Vec<Vec<usize>>,
+    /// The first of the parentheses around types, which are the last wrappers.
+    pub(super) types: usize,
     /// The first candidate left for what follows the shape.
     pub(super) rest: usize,
 }
@@ -120,6 +123,9 @@ pub(super) fn attach(
     let written = shape.written();
     let mut root = 0;
     for mut index in 0..written as u32 {
+        if shape.nodes[index as usize].is_left_out {
+            continue;
+        }
         // A wrapper takes the place of what it wraps among the parent's children.
         while let Some(parent) = shape.nodes[index as usize].parent {
             children[parent as usize].push(index);
@@ -142,6 +148,7 @@ pub(super) fn attach(
         attached: Attached {
             leading: vec![Vec::new(); count],
             trailing: vec![Vec::new(); count],
+            types: count - shape.types(),
             rest: end,
         },
     };
@@ -164,12 +171,10 @@ pub(super) fn attach(
     } = walk;
     attached.rest = queue.front().copied().unwrap_or(end);
     // The wrappers of a node are in order from the innermost out.
-    for wrapper in (written..count).rev() {
-        let (Some(leading), Some(trailing)) = (attached.leading.pop(), attached.trailing.pop())
-        else {
-            break;
-        };
+    for wrapper in (written..attached.types).rev() {
         if shape.nodes[wrapper].kind == PARENTHESES {
+            let leading = std::mem::take(&mut attached.leading[wrapper]);
+            let trailing = std::mem::take(&mut attached.trailing[wrapper]);
             let inner = children[wrapper][0] as usize;
             attached.leading[inner].splice(0..0, leading);
             attached.trailing[inner].extend(trailing);

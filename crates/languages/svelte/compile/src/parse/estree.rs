@@ -312,6 +312,7 @@ impl<'w> Writer<'w> {
             if let Some(stretch) = self.stretch {
                 shape.wrap_assertion(stretch.operand, stretch.to);
             }
+            shape.wrap_types(&parentheses);
             attach(
                 &shape,
                 self.comments,
