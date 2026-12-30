@@ -14,11 +14,11 @@ use rsvelte_kernel::source::positions::{LineBreaks, Span};
 use rsvelte_plugin_interface::{CallError, Function};
 use rsvelte_svelte_semantic::component_input;
 
-use crate::computation::{CompileConfiguration, Validated};
+use crate::computation::Validated;
 use crate::identity::hash_input;
 use crate::rejection::{Reached, Rejection};
 use crate::warnings::Warned;
-use crate::{Configuration, CssHash, CssHashInput, Development, Target};
+use crate::{Configuration, CssHash, CssHashInput, Development, Renderer, Target};
 
 /// The version of the official compiler whose output this compiler reproduces.
 pub const VERSION: &str = "5.63.0";
@@ -48,6 +48,8 @@ pub struct CompileOptions {
     /// The `experimental.async` option: `await` at the top level of a component, in its markup
     /// and in deriveds.
     pub experimental_async: bool,
+    /// The `experimental.customRenderer` option, resolved for this component's file.
+    pub renderer: Renderer,
 }
 
 impl Default for CompileOptions {
@@ -62,6 +64,7 @@ impl Default for CompileOptions {
             css_hash: None,
             custom_element: false,
             experimental_async: false,
+            renderer: Renderer::Dom,
         }
     }
 }
@@ -149,22 +152,28 @@ pub(crate) struct Reported {
     pub(crate) component_sets: ComponentSets,
 }
 
-/// Whether a component's `<svelte:options>` sets the stylesheet option (`css`) and `runes`.
+/// Whether a component's `<svelte:options>` sets the stylesheet option (`css`), `runes` and
+/// `customRenderer`.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct ComponentSets {
     pub stylesheet: bool,
     pub runes: bool,
+    pub renderer: bool,
 }
 
 impl ComponentSets {
     /// The names of the options, separated by spaces.
     #[must_use]
     pub const fn names(self) -> &'static str {
-        match (self.stylesheet, self.runes) {
-            (false, false) => "",
-            (true, false) => "css",
-            (false, true) => "runes",
-            (true, true) => "css runes",
+        match (self.stylesheet, self.runes, self.renderer) {
+            (false, false, false) => "",
+            (true, false, false) => "css",
+            (false, true, false) => "runes",
+            (true, true, false) => "css runes",
+            (false, false, true) => "customRenderer",
+            (true, false, true) => "css customRenderer",
+            (false, true, true) => "runes customRenderer",
+            (true, true, true) => "css runes customRenderer",
         }
     }
 }
@@ -181,7 +190,8 @@ pub(crate) fn compile_reported(
         Function::<CssHash>::new(move |_| answer.get().cloned().expect("asked before it is read"))
     });
     let function = asked.or_else(|| options.css_hash.clone());
-    let own = function.map(|function| registry(options, Some(function)));
+    let own =
+        (function.is_some() || options.renderer.is_enabled()).then(|| registry(options, function));
     let registry = own.as_ref().unwrap_or_else(|| shared_registry(options));
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
     let document = document(filename, source).map_err(Rejection::parsing)?;
@@ -198,7 +208,10 @@ pub(crate) fn compile_reported(
         }
     }
     for_text(source.len(), || {
-        let reported = compile_component(&context, options);
+        let reported = compile_component(&context, options).map_err(|rejection| Rejection {
+            component_sets: component_sets(&context),
+            ..rejection
+        });
         drop(context);
         reported
     })
@@ -220,7 +233,10 @@ fn analyzed(context: DocumentContext<'_>) -> Result<DocumentContext<'_>, Rejecti
         Err(error) => Some(error),
     };
     match error {
-        Some(error) if error.reached != Reached::Analysis => Err(error.clone()),
+        Some(error) if error.reached != Reached::Analysis => Err(Rejection {
+            component_sets: component_sets(&context),
+            ..error.clone()
+        }),
         _ => Ok(context),
     }
 }
@@ -232,6 +248,7 @@ fn component_sets(context: &DocumentContext<'_>) -> ComponentSets {
         |component| ComponentSets {
             stylesheet: component.svelte_option(source, "css").is_some(),
             runes: component.svelte_option(source, "runes").is_some(),
+            renderer: component.svelte_option(source, "customRenderer").is_some(),
         },
     )
 }
@@ -289,13 +306,10 @@ fn registry(options: &CompileOptions, stylesheet_hash: Option<Function<CssHash>>
             crate::StylesheetPlacement::External
         },
         experimental_async: options.experimental_async,
+        renderer: options.renderer.clone(),
     });
     // Every document of this registry is a component, whatever its filename says.
-    registry.provide::<CompileConfiguration>(
-        "svelte",
-        |_| true,
-        move |_| Arc::clone(&configuration),
-    );
+    crate::task::configure(&mut registry, configuration, |_| true);
     registry
 }
 

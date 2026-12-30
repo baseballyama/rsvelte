@@ -1,8 +1,9 @@
 //! The builder's statements and declarations.
 
 use oxc_ast::ast::{
-    BindingIdentifier, BindingPattern, Expression, ImportDeclarationSpecifier, ImportOrExportKind,
-    ModuleExportName, Statement, StringLiteral, VariableDeclarationKind, VariableDeclarator,
+    BindingIdentifier, BindingPattern, BlockStatement, Expression, ImportDeclarationSpecifier,
+    ImportOrExportKind, ModuleExportName, Statement, StringLiteral, VariableDeclarationKind,
+    VariableDeclarator,
 };
 use oxc_span::{SPAN, Span};
 
@@ -78,6 +79,36 @@ impl<'o> Builder<'o> {
             ImportOrExportKind::Value,
             self,
         )
+    }
+
+    /// `import local from "source"`.
+    #[must_use]
+    pub fn import_default(&self, local: &str, source: &str) -> Statement<'o> {
+        let local = BindingIdentifier::new(SPAN, self.str(local), self);
+        Statement::new_import_declaration(
+            SPAN,
+            Some(
+                self.vec([ImportDeclarationSpecifier::new_import_default_specifier(
+                    SPAN, local, self,
+                )]),
+            ),
+            StringLiteral::new(SPAN, self.str(source), None, self),
+            None,
+            None,
+            ImportOrExportKind::Value,
+            self,
+        )
+    }
+
+    /// `try { body } finally { finalizer }`
+    pub fn try_finally(
+        &self,
+        body: impl IntoIterator<Item = Statement<'o>>,
+        finalizer: impl IntoIterator<Item = Statement<'o>>,
+    ) -> Statement<'o> {
+        let body = BlockStatement::boxed(SPAN, self.vec(body), self);
+        let finalizer = BlockStatement::boxed(SPAN, self.vec(finalizer), self);
+        Statement::new_try_statement(SPAN, body, None, Some(finalizer), self)
     }
 
     #[must_use]

@@ -136,6 +136,12 @@ fn wrap_body<'o>(
     (body, function_body)
 }
 
+/// A component with a custom renderer, which renders on the client only.
+pub(super) fn empty<'o>(b: &Builder<'o>, component_name: &str) -> Vec<Statement<'o>> {
+    let function = b.function_declaration_at(SPAN, component_name, b.parameters([]), [], false);
+    vec![export_default(b, function)]
+}
+
 pub(super) fn lower_prepared<'c, 'o>(
     facts: super::LoweringFacts<'c, 'o>,
     prepared: Prepared<'c, 'o>,

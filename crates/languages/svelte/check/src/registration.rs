@@ -33,6 +33,7 @@ static PLUGIN: Plugin = Plugin {
 pub fn register(reg: &mut Registry, config: &Configuration) {
     reg.plugin(&PLUGIN);
     rsvelte_typescript_check::register_service(reg);
+    rsvelte_svelte_compile::svelte_config::register_renderer(reg);
     reg.finish_task(Check {
         identifier: TASK,
         documents: Documents::Matching(rsvelte_svelte_syntax::matches),

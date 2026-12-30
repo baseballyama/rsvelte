@@ -9,10 +9,10 @@
     reason = "each property of an options object costs a call into the JavaScript engine"
 )]
 
-use napi::bindgen_prelude::AsyncTask;
+use napi::bindgen_prelude::{AsyncTask, Either};
 use napi_derive::napi;
 use rsvelte_svelte_compile::{
-    AskHash, CompileOptions, CssHashInput, Development, injects_stylesheet, outcome,
+    AskHash, CompileOptions, CssHashInput, Development, Renderer, injects_stylesheet, outcome,
 };
 
 use crate::{check, command, compiler, format, lint};
@@ -21,7 +21,8 @@ use crate::{check, command, compiler, format, lint};
 #[napi]
 pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 
-/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`.
+/// Compiles a component into the strings of `rsvelte_svelte_compile::outcome`. `custom_renderer` is
+/// the module its elements are created with, or `true` where only other components have one.
 ///
 /// # Errors
 /// An option value this compiler does not take.
@@ -38,6 +39,7 @@ pub fn compile(
     custom_element: Option<bool>,
     stylesheet_hash: Option<compiler::Hash<'_>>,
     experimental_async: Option<bool>,
+    custom_renderer: Option<Either<bool, String>>,
 ) -> napi::Result<Vec<String>> {
     let options = CompileOptions {
         generate: compiler::target(generate.as_deref()).map_err(napi::Error::from_reason)?,
@@ -53,6 +55,11 @@ pub fn compile(
         css_hash: None,
         custom_element: custom_element.unwrap_or(false),
         experimental_async: experimental_async.unwrap_or(false),
+        renderer: match custom_renderer {
+            None | Some(Either::A(false)) => Renderer::Dom,
+            Some(Either::A(true)) => Renderer::Enabled(None),
+            Some(Either::B(module)) => Renderer::Enabled(Some(module)),
+        },
     };
     let ask = stylesheet_hash.map(|function| {
         move |input: CssHashInput<'_>, sets| compiler::hash(&function, input, sets)

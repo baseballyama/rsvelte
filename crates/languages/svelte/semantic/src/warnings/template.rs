@@ -30,6 +30,8 @@ pub(super) struct Context<'a> {
     /// Upstream `analysis.custom_element`: `<svelte:options customElement>` or the option.
     pub(super) custom_element: bool,
     pub(super) options: super::Options,
+    /// The elements are a custom renderer's, which the DOM's rules do not bind.
+    pub(super) custom_renderer: bool,
     /// The component's name and file name, which `<svelte:self>`'s warning suggests.
     pub(super) name: &'a str,
     pub(super) basename: &'a str,

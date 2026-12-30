@@ -75,7 +75,8 @@ fn other_rules_do_not_look_for_a_same_named_file() {
             "svelte.lint.configuration",
             "svelte.parse",
             "svelte.resolve",
-            "svelte.compiler_syntax_tree"
+            "svelte.compiler_syntax_tree",
+            "svelte.renderer"
         ]
     );
 }

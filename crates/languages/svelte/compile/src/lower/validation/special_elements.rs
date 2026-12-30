@@ -5,6 +5,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     MetadataTag, NodeKind,
 };
 
+use super::incompatible_with_custom_renderer;
 use crate::input::CompileInput;
 use crate::lower::attributes::{event_attribute, is_directive, single_expression};
 use crate::lower::global_binding_table::GlobalBinding;
@@ -99,6 +100,17 @@ fn special_element(
     let tree = input.component.compiler_syntax_tree;
     let source = input.component.source_text;
     let attributes = tree.attributes(element.attributes);
+    if tree.custom_renderer
+        && matches!(
+            element.kind,
+            ElementKind::Metadata(Some(
+                MetadataTag::Head | MetadataTag::Window | MetadataTag::Document | MetadataTag::Body
+            ))
+        )
+    {
+        let what = format!("`<{}>`", element.name.text(source));
+        return incompatible_with_custom_renderer(&what, tree.node(identifier).span);
+    }
     match element.kind {
         ElementKind::Metadata(Some(MetadataTag::Head)) | ElementKind::Title => {
             if let Some(attribute) = attributes.first() {

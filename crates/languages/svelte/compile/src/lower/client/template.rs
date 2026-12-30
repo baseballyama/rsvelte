@@ -1,4 +1,4 @@
-use oxc_ast::ast::Expression;
+use oxc_ast::ast::{ArrayExpressionElement, Expression};
 use rsvelte_svelte_syntax::parse::is_void;
 use rsvelte_svelte_syntax::syntax_tree::escape_markup;
 
@@ -124,6 +124,64 @@ impl Template {
             }
             Some(b.array(location))
         }))
+    }
+
+    /// Upstream `as_tree`: `["p", { class: "a" }, "text"]` for an element, a string for a text and
+    /// a hole for a comment.
+    pub(super) fn tree<'o>(&self, b: &Builder<'o>) -> Expression<'o> {
+        // The runtime starts a fragment's effect at its first node, which a comment that anchors
+        // something cannot be.
+        let start = (self.roots.first())
+            .filter(|&&root| matches!(self.arena[root], TplNode::Comment(_)))
+            .map(|_| b.hole());
+        b.array_of(
+            (start.into_iter()).chain(self.roots.iter().map(|&i| self.tree_node(i, b, false))),
+        )
+    }
+
+    fn tree_node<'o>(
+        &self,
+        i: usize,
+        b: &Builder<'o>,
+        first_in_verbatim: bool,
+    ) -> ArrayExpressionElement<'o> {
+        match &self.arena[i] {
+            TplNode::Text(text) => {
+                // The browser drops the newline that starts a `<pre>` or a `<textarea>`.
+                let text = (first_in_verbatim.then(|| {
+                    text.strip_prefix("\r\n")
+                        .or_else(|| text.strip_prefix('\n'))
+                }))
+                .flatten()
+                .unwrap_or(text);
+                b.string(text).into()
+            }
+            TplNode::Comment(None) => b.hole(),
+            TplNode::Comment(Some(data)) => b.array([b.string(&format!("// {data}"))]).into(),
+            TplNode::Element {
+                name,
+                attributes,
+                children,
+                ..
+            } => {
+                let mut parts = vec![b.string(name).into()];
+                if !attributes.is_empty() {
+                    let attributes = attributes.iter().map(|(key, value)| {
+                        let value = value.as_ref().map_or_else(|| b.void0(), |v| b.string(v));
+                        b.init(key, value)
+                    });
+                    parts.push(b.object(attributes).into());
+                } else if !children.is_empty() {
+                    parts.push(b.null().into());
+                }
+                let verbatim = matches!(name.as_str(), "pre" | "textarea");
+                parts.extend(
+                    (children.iter().enumerate())
+                        .map(|(at, &child)| self.tree_node(child, b, verbatim && at == 0)),
+                );
+                b.array_of(parts).into()
+            }
+        }
     }
 
     pub(super) fn markup(&self) -> String {

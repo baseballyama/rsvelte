@@ -3,14 +3,15 @@
 //! They read the default export, evaluated through object literals, literals and `const`
 //! variables only, as `svelte-eslint-parser` reads it (`parseConfig`).
 //!
-//! Of the result, the tools read `compilerOptions.runes`, `compilerOptions.experimental.async` and
+//! Of the result, the tools read `compilerOptions.runes`, `compilerOptions.experimental` and
 //! `kit.files`, which is kept only when every property of it is static.
 //!
-//! `parseConfig` drops `compilerOptions.experimental.async`; a project passes it to `ESLint` by
+//! `parseConfig` drops `compilerOptions.experimental`; a project passes it to `ESLint` by
 //! importing the file into `parserOptions.svelteConfig`, and svelte-check imports the file itself.
-//! rsvelte cannot run the import, so it reads that option the same static way, and a static value
-//! that is not a boolean is the invalid option `compile` rejects. A value with code in it is
-//! unknown here, so the option stays off.
+//! rsvelte cannot run the import, so it reads those options the same static way, and a static value
+//! that `compile` does not take is the invalid option it rejects. A value with code in it is
+//! unknown here, so `async` stays off, and `customRenderer` is on without a module: a component may
+//! then set its own, and any other is checked as one for the DOM.
 //!
 //! svelte-check also takes the options a `vite.config.*` passes the `SvelteKit` or Svelte plugin,
 //! which Vite resolves; [`parse_vite`] reads that argument the same static way.
@@ -27,18 +28,21 @@ use oxc_semantic::{SymbolFlags, SymbolId};
 use oxc_span::SourceType;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
+use rsvelte_svelte_semantic::renderer::Renderer;
 use rsvelte_typescript_semantic::semantic::Semantic;
 use rsvelte_typescript_tree::Tree;
 use serde::Deserialize;
 
 mod directory;
 mod preprocess;
+mod renderer;
 #[cfg(test)]
 mod tests;
 mod vite;
 mod warning_filter;
 
-pub use directory::{DirectoryConfig, in_directory};
+pub use directory::{DirectoryConfig, absolute, in_directory, near};
+pub use renderer::register_renderer;
 pub use vite::parse_vite;
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -63,6 +67,8 @@ pub struct SvelteConfig {
     pub kit: Option<Kit>,
     /// `compilerOptions.experimental.async`.
     pub experimental_async: ExperimentalAsync,
+    /// `compilerOptions.experimental.customRenderer` where it is set, or why `compile` rejects it.
+    pub renderer: Option<Result<Renderer, String>>,
     /// `warningFilter`, or else `onwarn`, as one function: the warning to report, or `None`. Read
     /// from the file, it is a `warningFilter` that tests the warning's code and message against
     /// literals.
@@ -82,27 +88,32 @@ pub enum ExperimentalAsync {
     Invalid,
 }
 
-impl ExperimentalAsync {
-    /// The option as `compile` takes it, or the error it reports at the start for an invalid one.
+impl SvelteConfig {
+    /// Whether `experimental.async` is on, or the error `compile` reports at the start for an
+    /// invalid experimental option.
     ///
     /// # Errors
     ///
-    /// The value is static but no boolean.
-    pub fn enabled(self) -> Result<bool, Diagnostic> {
-        match self {
-            Self::Off => Ok(false),
-            Self::On => Ok(true),
-            Self::Invalid => Err(rsvelte_svelte_syntax::svelte_diagnostics::error(
+    /// The value of an option is static but none that `compile` takes.
+    pub fn is_async(&self) -> Result<bool, Diagnostic> {
+        let invalid = |why: &str| {
+            rsvelte_svelte_syntax::svelte_diagnostics::error(
                 "options_invalid_value",
-                "Invalid compiler option: experimental.async should be true or false, if \
-                 specified",
+                format!("Invalid compiler option: {why}"),
                 Span::new(0, 0),
-            )),
+            )
+        };
+        if self.experimental_async == ExperimentalAsync::Invalid {
+            return Err(invalid(
+                "experimental.async should be true or false, if specified",
+            ));
         }
+        if let Some(Err(why)) = &self.renderer {
+            return Err(invalid(why));
+        }
+        Ok(self.experimental_async == ExperimentalAsync::On)
     }
-}
 
-impl SvelteConfig {
     /// What svelte-check uses where a component has no configuration: its own preprocessor
     /// transpiles TypeScript.
     #[must_use]
@@ -191,6 +202,7 @@ struct Read {
     runes: Option<bool>,
     kit: Option<Kit>,
     experimental_async: Option<ExperimentalAsync>,
+    renderer: Option<Result<Renderer, String>>,
     on_warning: Option<WarningHandler>,
     transpiles_typescript: Option<bool>,
 }
@@ -202,6 +214,7 @@ impl Read {
             runes: self.runes.or(base.runes),
             kit: self.kit.or(base.kit),
             experimental_async: self.experimental_async.or(base.experimental_async),
+            renderer: self.renderer.or(base.renderer),
             on_warning: self.on_warning.or(base.on_warning),
             transpiles_typescript: self.transpiles_typescript.or(base.transpiles_typescript),
         }
@@ -212,6 +225,7 @@ impl Read {
             runes: self.runes,
             kit: self.kit,
             experimental_async: self.experimental_async.unwrap_or_default(),
+            renderer: self.renderer,
             on_warning: self.on_warning,
             transpiles_typescript: self.transpiles_typescript.unwrap_or_default(),
         }
@@ -289,20 +303,21 @@ impl<'a> Evaluator<'a> {
             _ => None,
         };
         let runes = options.and_then(|options| self.flag(options, "runes"));
-        // Svelte's option validation takes only a boolean; anything else fails every compile.
-        let experimental_async =
-            match options.map(|options| self.property(options, "experimental", 0)) {
-                Some(Some(Evaluated::Object(experimental))) => match self
-                    .property(experimental, "async", 0)
-                    .and_then(|value| self.to_static(&value, 0))
-                {
-                    None | Some(Static::Undefined) => None,
-                    Some(Static::Boolean(false)) => Some(ExperimentalAsync::Off),
-                    Some(Static::Boolean(true)) => Some(ExperimentalAsync::On),
-                    Some(_) => Some(ExperimentalAsync::Invalid),
-                },
+        let experimental =
+            match options.and_then(|options| self.property(options, "experimental", 0)) {
+                Some(Evaluated::Object(experimental)) => Some(experimental),
                 _ => None,
             };
+        // Svelte's option validation takes only a boolean; anything else fails every compile.
+        let experimental_async = experimental.and_then(|experimental| {
+            let value = self.property(experimental, "async", 0)?;
+            match self.to_static(&value, 0)? {
+                Static::Undefined => None,
+                Static::Boolean(false) => Some(ExperimentalAsync::Off),
+                Static::Boolean(true) => Some(ExperimentalAsync::On),
+                _ => Some(ExperimentalAsync::Invalid),
+            }
+        });
         let kit = match self.property(config, "kit", 0) {
             Some(Evaluated::Object(kit)) => Some(Kit {
                 files: KitFiles {
@@ -323,6 +338,7 @@ impl<'a> Evaluator<'a> {
             runes,
             kit,
             experimental_async,
+            renderer: experimental.and_then(|experimental| self.renderer(experimental)),
             on_warning,
             transpiles_typescript: (self.function(config, "preprocess"))
                 .map(|preprocess| self.transpiles_typescript(program, preprocess)),

@@ -56,6 +56,7 @@ fn strings(
         Err(Rejection {
             reached,
             diagnostic,
+            component_sets,
         }) => {
             let mut json = StructuredDataWriter::new(false);
             let named = filename.reported(reached == Reached::Analysis);
@@ -65,12 +66,13 @@ fn strings(
                 named.as_deref(),
                 &diagnostic,
             );
+            json.key("sets").write_string(component_sets.names());
             // The first of the `runes` and `css` functions that the official compiler had not
             // asked.
             match reached {
                 Reached::Scopes => json.key("before").write_string("runes"),
                 Reached::Names => json.key("before").write_string("css"),
-                Reached::Analysis => &mut json,
+                Reached::Options | Reached::Analysis => &mut json,
             };
             json.end_object();
             vec![json.finish()]

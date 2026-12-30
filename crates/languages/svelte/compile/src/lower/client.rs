@@ -19,6 +19,7 @@ mod global_bindings;
 mod lets;
 mod markup_tag;
 mod memo;
+mod renderer;
 mod slot_element;
 mod snippets;
 mod special;
@@ -35,6 +36,7 @@ use oxc_span::{SPAN, Span};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::analyze::Analysis;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, CompilerSyntaxTree};
+use rsvelte_svelte_semantic::renderer::Renderer;
 use rsvelte_svelte_semantic::resolve::Resolution;
 pub use rsvelte_svelte_syntax::names::PASSIVE_EVENTS;
 use rsvelte_typescript_tree::Tree;
@@ -46,7 +48,7 @@ use super::names::Names;
 use super::script::Read;
 use super::suspension::{FragmentSteps, Waits};
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
-use crate::input::{CompileInput, Renderer, Target};
+use crate::input::{CompileInput, Target};
 use crate::render_plan::RenderPlan;
 
 type R<T> = Result<T, Diagnostic>;
@@ -177,6 +179,7 @@ struct ClientCompilationContext<'c, 'o> {
     in_store_each: bool,
     development: crate::Development,
     experimental_async: bool,
+    renderer: &'c Renderer,
     tracker: &'c super::dev::Tracker<'c>,
 }
 
@@ -239,6 +242,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         in_store_each: false,
         development: facts.development,
         experimental_async: input.experimental_async,
+        renderer: input.renderer,
         tracker,
     };
     let template = context.fragment(input.component.compiler_syntax_tree.root)?;
@@ -308,9 +312,7 @@ fn side_effect_imports<'o>(
     tracing: bool,
 ) -> Vec<Statement<'o>> {
     let mut imports = Vec::new();
-    match input.renderer {
-        Renderer::Dom => imports.push(import(b, None, "svelte/internal/init-operations")),
-    }
+    renderer::push_imports(b, input.renderer, &mut imports);
     imports.push(import(b, None, "svelte/internal/disclose-version"));
     if tracing {
         imports.push(import(b, None, "svelte/internal/flags/tracing"));
@@ -507,6 +509,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         {
             parameters.push("$$props");
         }
+        let body = self.with_renderer(body, &parameters);
         let parameters = b.parameters(parameters);
         b.function_declaration_at(instance_span, &self.component_name, parameters, body, false)
     }

@@ -97,8 +97,8 @@ it in a worker.
 ## The functions
 
 In these examples, `source` is the text of the file. `@rsvelte/rsvelte/compiler` has the API of
-`svelte/compiler`, `experimental.async` included. It throws on an option it does not support, such as
-`namespace: 'svg'`:
+`svelte/compiler`, `experimental.async` and `experimental.customRenderer` included. It throws on an
+option it does not support, such as `namespace: 'svg'`:
 
 ```js
 import { compile } from '@rsvelte/rsvelte/compiler';

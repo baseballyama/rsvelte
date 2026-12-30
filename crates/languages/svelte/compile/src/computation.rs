@@ -3,6 +3,7 @@
 use rsvelte_kernel::computation::database::{Artifact, DocumentContext, Facet};
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_kernel::diagnostics::Diagnostic;
+use rsvelte_svelte_semantic::renderer::Rendered;
 use rsvelte_svelte_semantic::{Analyzed, Resolved, component_input};
 
 use crate::lower::{CompileErrors, Erasure, TYPESCRIPT_FEATURE, UNSUPPORTED};
@@ -50,7 +51,7 @@ pub(crate) fn compile_input<'a>(
     Some(crate::CompileInput {
         component: component_input(context)?,
         preserve_whitespace: configuration.is_some_and(|c| c.preserve_whitespace),
-        renderer: crate::Renderer::Dom,
+        renderer: context.get::<Rendered>(),
         experimental_async: configuration.is_some_and(|c| c.experimental_async),
     })
 }
@@ -226,7 +227,11 @@ impl Artifact for Validated {
                 })?,
         };
         crate::lower::validate(&input, res, custom_element_option(context))
-            .map(|validation| validation.configured(inject_stylesheet))
+            // Upstream returns the style sheet of a custom renderer's component, which no document
+            // holds.
+            .map(|validation| {
+                validation.configured(inject_stylesheet && !input.renderer.is_named())
+            })
     }
 }
 
@@ -241,7 +246,7 @@ pub fn compile_errors(
     erasure: Erasure,
 ) -> CompileErrors {
     // A style sheet that does not parse leaves no input, though lint may strip that style.
-    let (Some(input), Some(res)) = (component_input(context), context.get::<Resolved>().as_ref())
+    let (Some(input), Some(res)) = (compile_input(context), context.get::<Resolved>().as_ref())
     else {
         return CompileErrors::default();
     };
@@ -254,7 +259,7 @@ pub fn compile_errors(
     let transpiled;
     let validated = match context.get::<Validated>() {
         Err(error) if erasure != Erasure::Svelte && error.diagnostic.code == TYPESCRIPT_FEATURE => {
-            transpiled = crate::lower::validate_erased(&input.into(), res, erasure);
+            transpiled = crate::lower::validate_erased(&input, res, erasure);
             &transpiled
         }
         validated => validated,
@@ -264,7 +269,7 @@ pub fn compile_errors(
         .map_err(|rejection| &rejection.diagnostic);
     match validated {
         Ok(options) => {
-            let raised = crate::lower::rune_error(&input.into(), res, options)
+            let raised = crate::lower::rune_error(&input, res, options)
                 .filter(|(_, error)| lint_raises(error))
                 .into_iter()
                 .collect();
@@ -282,7 +287,7 @@ pub fn compile_errors(
         // The checks after it still run.
         Err(_) => {}
     }
-    let mut errors = crate::lower::mode_independent_errors(&input.into(), res, erasure);
+    let mut errors = crate::lower::mode_independent_errors(&input, res, erasure);
     errors.raised.retain(|(_, error)| error.code != UNSUPPORTED);
     errors.after_analysis = errors
         .after_analysis

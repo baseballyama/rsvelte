@@ -1,6 +1,6 @@
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::{
-    self, Component, TemplateNode, TemplateNodeIdentifier, decode_attribute,
+    self, Component, ElementEnd, TemplateNode, TemplateNodeIdentifier, decode_attribute,
 };
 use rsvelte_typescript_tree::ExpressionIdentifier;
 
@@ -12,22 +12,33 @@ use super::{
 
 #[must_use]
 pub fn lower(c: &Component, source_text: &str) -> CompilerSyntaxTree {
+    lower_for(c, source_text, false)
+}
+
+/// [`lower`] for the DOM, or for a custom renderer.
+#[must_use]
+pub fn lower_for(c: &Component, source_text: &str, custom_renderer: bool) -> CompilerSyntaxTree {
     let mut b = SurfaceBuilder {
         c,
         source_text,
+        custom_renderer,
         raw_text: false,
         attribute_text: false,
         b: CompilerSyntaxTreeBuilder::new(source_text, c.nodes.len(), c.attributes.len()),
         listed: Vec::new(),
     };
     let root = b.list(c.children(c.root), None);
-    b.b.finish(root)
+    CompilerSyntaxTree {
+        custom_renderer,
+        ..b.b.finish(root)
+    }
 }
 
 /// The Svelte frontend: the surface tree as written, to the HIR.
 struct SurfaceBuilder<'a> {
     c: &'a Component,
     source_text: &'a str,
+    custom_renderer: bool,
     raw_text: bool,
     /// Inside a `<textarea>`, whose text upstream decodes as an attribute's.
     attribute_text: bool,
@@ -54,6 +65,23 @@ impl SurfaceBuilder<'_> {
             self.listed.truncate(start);
             children
         })
+    }
+
+    /// Upstream's parser gives a `<script>` or a `<style>` its text even when that is empty.
+    fn empty_text(
+        &mut self,
+        parent: CompilerNodeIdentifier,
+        at: u32,
+        origin: TemplateNodeIdentifier,
+    ) -> Children {
+        let raw = Span::new(at, at);
+        let kind = NodeKind::Text {
+            raw,
+            decoded: None,
+            spelled: false,
+        };
+        let text = self.b.node(kind, raw, Some(parent), origin);
+        self.b.children(&[text])
     }
 
     #[expect(clippy::too_many_lines, reason = "one arm per template node kind")]
@@ -91,6 +119,7 @@ impl SurfaceBuilder<'_> {
                 attributes,
                 children,
                 start_tag,
+                end,
                 ..
             } => {
                 let kind = self.b.element_kind(name.text(source_text), parent);
@@ -120,8 +149,10 @@ impl SurfaceBuilder<'_> {
                 let this = this_index.map(|i| self.b.attributes([lower(i, &surface[i])]).start);
                 let textarea = kind == ElementKind::Regular && name.text(source_text) == "textarea";
                 let content = c.children(children);
-                // Upstream's analysis moves a `<textarea>`'s content but one text into `value`.
+                // Upstream's analysis moves a `<textarea>`'s content but one text into `value`,
+                // which only the DOM's has.
                 let value = (textarea
+                    && !self.custom_renderer
                     && (content.len() > 1
                         || content
                             .first()
@@ -161,6 +192,8 @@ impl SurfaceBuilder<'_> {
                 self.attribute_text = textarea;
                 let children = if moved {
                     Children::default()
+                } else if self.raw_text && content.is_empty() && end == ElementEnd::EndTag {
+                    self.empty_text(identifier, start_tag.end_offset, t)
                 } else {
                     self.list(content, Some(identifier))
                 };

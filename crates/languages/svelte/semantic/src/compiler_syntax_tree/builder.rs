@@ -21,6 +21,7 @@ impl<'s> CompilerSyntaxTreeBuilder<'s> {
                 debug_identifiers: Vec::new(),
                 component_references: Vec::new(),
                 static_slots: Vec::new(),
+                custom_renderer: false,
                 root: Children::default(),
             },
         }

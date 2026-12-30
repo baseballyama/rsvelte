@@ -90,8 +90,8 @@
 	},
 	"scripts": {
 		"generate": "node scripts/generate.ts",
-		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts bundle.test.ts",
-		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts tools.browser.test.ts check-files.browser.test.ts",
+		"test:wasm": "node --test compiler-api.test.ts compiler.test.ts custom-renderer.test.ts bundle.test.ts",
+		"test:browser": "node --conditions=browser --import ./browser.ts --test compiler.test.ts custom-renderer.test.ts tools.browser.test.ts check-files.browser.test.ts",
 		"typecheck": "rsvelte typecheck",
 		"test:eslint-plugin": "node --test eslint-plugin/*.test.ts"
 	},

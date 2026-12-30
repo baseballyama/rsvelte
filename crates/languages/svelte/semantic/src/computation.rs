@@ -5,6 +5,7 @@ use rsvelte_kernel::computation::plugins::{Dependency, Plugin};
 use rsvelte_kernel::computation::registry::Registry;
 use rsvelte_svelte_syntax::{Parsed, fully_parsed, syntax_tree};
 
+use crate::renderer::Rendered;
 use crate::{analyze, compiler_syntax_tree, input, resolve};
 
 #[derive(Debug)]
@@ -55,7 +56,12 @@ impl Artifact for Lowered {
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
         let c = context.get::<Parsed>().as_ref().ok()?;
-        Some(compiler_syntax_tree::lower(c, context.source_text()))
+        let custom = context.get::<Rendered>().module().is_some();
+        Some(compiler_syntax_tree::lower_for(
+            c,
+            context.source_text(),
+            custom,
+        ))
     }
 }
 
@@ -154,6 +160,7 @@ pub fn register(reg: &mut Registry) {
     reg.plugin(&PLUGIN);
     rsvelte_svelte_syntax::register(reg);
     reg.artifact::<Resolved>()
+        .artifact::<Rendered>()
         .artifact::<Lowered>()
         .artifact::<Analyzed>()
         .artifact::<Warned>();

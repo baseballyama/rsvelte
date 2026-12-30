@@ -106,6 +106,20 @@ fn a_svelte_config_mjs_is_read() {
 }
 
 #[test]
+fn a_config_beside_a_parent_directory_step_is_not_read() {
+    let directory = Directory::new(&[
+        (
+            "app/svelte.config.js",
+            "export default { compilerOptions: { runes: true } };",
+        ),
+        ("lib/a.svelte", ""),
+    ]);
+    let file = directory.path("app/../lib/a.svelte");
+    let read = rsvelte_svelte_compile::svelte_config::near(&FileFacts::default(), &file);
+    assert!(read.is_none_or(|config| config.is_ok_and(|config| config.runes.is_none())));
+}
+
+#[test]
 fn a_config_that_does_not_parse_is_an_error() {
     let directory = Directory::new(&[("svelte.config.js", "export default {"), ("a.svelte", "")]);
     let error = svelte_config_near(&FileFacts::default(), &directory.path("a.svelte"))
