@@ -76708,6 +76708,48 @@ export default function _47a3c962534c57c($$anchor, $$props) {
 	}
 ]
 
+=== 44 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	css
+/* (unused) div :is(.a, .b) { color: red }*/
+=== 655 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+C9eaf32a044209cb[$.FILENAME] = 'css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="a svelte-1tpin1j"></div>`), C9eaf32a044209cb[$.FILENAME], [[1, 0]]);
+
+export default function C9eaf32a044209cb($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, C9eaf32a044209cb);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 273 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"div :is(.a, .b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 2,
+			"column": 7,
+			"character": 29
+		},
+		"end": {
+			"line": 2,
+			"column": 22,
+			"character": 44
+		}
+	}
+]
+
 === 80 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	css
 :is(.a:where(.svelte-k62cu0) /* (unused) .b*/) ~ .c.svelte-k62cu0 { color: red }
 === 759 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	js
@@ -79836,6 +79878,94 @@ export default function F18fd587018ddd2d($$anchor, $$props) {
 			"line": 3,
 			"column": 12,
 			"character": 60
+		}
+	}
+]
+
+=== 43 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	css
+
+	/* (unused) .a :has(.b) { color: red }*/
+
+=== 715 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+_e19c2606f952300[$.FILENAME] = 'css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="a svelte-1p47zwl"><b class="b svelte-1p47zwl">x</b></div>`), _e19c2606f952300[$.FILENAME], [[1, 0, [[1, 15]]]]);
+
+export default function _e19c2606f952300($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _e19c2606f952300);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 269 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".a :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 49
+		},
+		"end": {
+			"line": 3,
+			"column": 12,
+			"character": 60
+		}
+	}
+]
+
+=== 45 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	css
+
+	/* (unused) .a > :has(.b) { color: red }*/
+
+=== 715 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+D194f58883e60cf4[$.FILENAME] = 'css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="a svelte-1dmffn4"><b class="b svelte-1dmffn4">x</b></div>`), D194f58883e60cf4[$.FILENAME], [[1, 0, [[1, 15]]]]);
+
+export default function D194f58883e60cf4($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, D194f58883e60cf4);
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 271 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".a > :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 49
+		},
+		"end": {
+			"line": 3,
+			"column": 14,
+			"character": 62
 		}
 	}
 ]

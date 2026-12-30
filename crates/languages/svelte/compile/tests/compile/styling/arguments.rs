@@ -10,8 +10,8 @@ fn arguments_are_marked_up_to_the_first_selector_an_element_misses() {
         ),
         (
             "<p></p>",
-            "p:is(:is(p) p,:where(p)){color:red}",
-            "p.svelte-h:is(:is(/* (unused) p*/) p:where(.svelte-h),:where(p:where(.svelte-h))){color:red}",
+            "p:is(:is(p) p,p){color:red}",
+            "p.svelte-h:is(:is(/* (unused) p*/) p:where(.svelte-h),p:where(.svelte-h)){color:red}",
         ),
         (
             "<p></p>",

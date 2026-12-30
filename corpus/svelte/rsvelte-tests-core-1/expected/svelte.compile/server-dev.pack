@@ -76745,6 +76745,48 @@ export default _47a3c962534c57c;
 	}
 ]
 
+=== 44 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	css
+/* (unused) div :is(.a, .b) { color: red }*/
+=== 692 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	js
+C9eaf32a044209cb[$.FILENAME] = 'css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function C9eaf32a044209cb($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="a svelte-1tpin1j">`);
+			$.push_element($$renderer, 'div', 1, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		C9eaf32a044209cb
+	);
+}
+
+C9eaf32a044209cb.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default C9eaf32a044209cb;
+=== 273 css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \"div :is(.a, .b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 2,
+			"column": 7,
+			"character": 29
+		},
+		"end": {
+			"line": 2,
+			"column": 22,
+			"character": 44
+		}
+	}
+]
+
 === 80 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	css
 :is(.a:where(.svelte-k62cu0) /* (unused) .b*/) ~ .c.svelte-k62cu0 { color: red }
 === 975 css_is_where_branch/is_general_sibling_reports_only_unused_branch/064f75598fab4975.svelte	js
@@ -80208,6 +80250,102 @@ export default F18fd587018ddd2d;
 			"line": 3,
 			"column": 12,
 			"character": 60
+		}
+	}
+]
+
+=== 43 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	css
+
+	/* (unused) .a :has(.b) { color: red }*/
+
+=== 852 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	js
+_e19c2606f952300[$.FILENAME] = 'css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _e19c2606f952300($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="a svelte-1p47zwl">`);
+			$.push_element($$renderer, 'div', 1, 0);
+			$$renderer.push(`<b class="b svelte-1p47zwl">`);
+			$.push_element($$renderer, 'b', 1, 15);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_e19c2606f952300
+	);
+}
+
+_e19c2606f952300.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _e19c2606f952300;
+=== 269 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".a :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 49
+		},
+		"end": {
+			"line": 3,
+			"column": 12,
+			"character": 60
+		}
+	}
+]
+
+=== 45 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	css
+
+	/* (unused) .a > :has(.b) { color: red }*/
+
+=== 852 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	js
+D194f58883e60cf4[$.FILENAME] = 'css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function D194f58883e60cf4($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<div class="a svelte-1dmffn4">`);
+			$.push_element($$renderer, 'div', 1, 0);
+			$$renderer.push(`<b class="b svelte-1dmffn4">`);
+			$.push_element($$renderer, 'b', 1, 15);
+			$$renderer.push(`x</b>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		D194f58883e60cf4
+	);
+}
+
+D194f58883e60cf4.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default D194f58883e60cf4;
+=== 271 css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte	warnings.json
+[
+	{
+		"code": "css_unused_selector",
+		"message": "Unused CSS selector \".a > :has(.b)\"\nhttps://svelte.dev/e/css_unused_selector",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 49
+		},
+		"end": {
+			"line": 3,
+			"column": 14,
+			"character": 62
 		}
 	}
 ]

@@ -84,19 +84,31 @@ impl<E> Marks<E> for Unmarked {
     fn used(&mut self, _: u32) {}
 }
 
+/// Whether an element fits the compound of an id and all that the selector still asks for from
+/// there. The answer and its marks depend on nothing else, so each pair is matched once.
+pub type Reached<E> = FxHashMap<(u32, <E as Element>::Key), bool>;
+
 /// Whether `selector` can select `el` (a [`Match::Maybe`] anywhere counts as yes).
 pub fn matches<E: Element>(source_text: &str, selector: &ComplexSelector, el: E) -> bool {
-    Matcher::new(source_text, selector, Unmarked).selects(selector, el)
+    Matcher::new(
+        source_text,
+        selector,
+        Unmarked,
+        &mut Reached::<E>::default(),
+    )
+    .selects(selector, el)
 }
 
-/// Matches `selector` against each of `elements` and records what it selects.
+/// Matches `selector` against each of `elements` and records what it selects. `reached` serves all
+/// the selectors of a sheet.
 pub fn record<E: Element>(
     source_text: &str,
     selector: &ComplexSelector,
     elements: impl Iterator<Item = E>,
     marks: impl Marks<E>,
+    reached: &mut Reached<E>,
 ) {
-    let mut matcher = Matcher::new(source_text, selector, marks);
+    let mut matcher = Matcher::new(source_text, selector, marks, reached);
     for element in elements {
         matcher.selects(selector, element);
     }
@@ -118,18 +130,21 @@ struct Matcher<'a, E: Element, M> {
     /// The rule's selector that the match is for.
     selector: u32,
     marks: M,
-    /// Whether an element fits a compound and all that the selector still asks for from there. The
-    /// answer and its marks depend on nothing else, so each pair is matched once.
-    reached: FxHashMap<(u32, E::Key), bool>,
+    reached: &'a mut Reached<E>,
 }
 
 impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
-    fn new(source: &'a str, selector: &ComplexSelector, marks: M) -> Self {
+    const fn new(
+        source: &'a str,
+        selector: &ComplexSelector,
+        marks: M,
+        reached: &'a mut Reached<E>,
+    ) -> Self {
         Self {
             source,
             selector: selector.id,
             marks,
-            reached: FxHashMap::default(),
+            reached,
         }
     }
 
@@ -145,8 +160,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     /// [`Self::fits`] for an element that other elements may lead to as well.
     fn reach(&mut self, parts: &[RelativeSelector], el: E, direction: Direction) -> bool {
         let next = direction.next(parts).0;
-        let nests = |simple: &Simple| matches!(simple, Simple::PseudoClass { selectors, .. } if !selectors.is_empty());
-        if parts.len() == 1 && !next.simple.iter().any(nests) {
+        if parts.len() == 1 && !next.simple.iter().any(Simple::holds_selectors) {
             return self.fits(parts, el, direction);
         }
         let key = (next.id, el.key());

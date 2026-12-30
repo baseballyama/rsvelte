@@ -2837,15 +2837,6 @@
 ["svelte/rsvelte-tests-core-2/keyframe_percentage_scoping/a_step_under_an_at_rule_scopes_every_element/2a3cfd5ac73bdf57.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 css-prune matches a @keyframes step such as 0% as a selector that every element satisfies, so it gives every element the scoping class though no rule uses it"
 
-["svelte/rsvelte-tests-core-1/css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/6e19c2606f952300.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 apply_selector scopes the elements of a partial match even when the whole selector fails, so elements get the scoping class of a selector it reports unused and removes"
-
-["svelte/rsvelte-tests-core-1/css_pseudo_class_args/has_subject_must_satisfy_the_preceding_combinators/d194f58883e60cf4.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 apply_selector scopes the elements of a partial match even when the whole selector fails, so elements get the scoping class of a selector it reports unused and removes"
-
-["svelte/rsvelte-tests-core-1/css_is_where_branch/is_descendant_no_match_reports_whole/c9eaf32a044209cb.svelte".skip]
-"svelte.compile" = "upstream bug: svelte 5.57.3 apply_selector scopes the elements of a partial match even when the whole selector fails, so elements get the scoping class of a selector it reports unused and removes"
-
 ["svelte/rsvelte-tests-core-2/legacy_error_parity_3274_3276/custom_element_tag_must_be_a_string_literal/0d00c068ccca4cea.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 validate_tag passes the `[name, value]` pair of an object's `tag` property as the node, so svelte_options_invalid_tagname has no position"
 "svelte.check" = "upstream bug: svelte 5.57.3 validate_tag passes the `[name, value]` pair of an object's `tag` property as the node, so svelte_options_invalid_tagname has no position"

@@ -54,6 +54,7 @@ pub(super) fn analyze(
     let nesting = RefCell::new(FxHashMap::default());
     let candidates = Candidates::new(input.compiler_syntax_tree, input.source_text, sheet);
     let mut duplicates = Duplicates::default();
+    let mut reached = matcher::Reached::<El<'_>>::default();
     let elements_scoped = &mut analysis.scoped;
     sheet.visit_selectors(|selector| {
         if in_global_blocks[selector.id as usize] {
@@ -81,7 +82,7 @@ pub(super) fn analyze(
                             nesting: &nesting,
                             sheet,
                         });
-                matcher::record(input.source_text, selector, elements, marks);
+                matcher::record(input.source_text, selector, elements, marks, &mut reached);
             },
         );
     });

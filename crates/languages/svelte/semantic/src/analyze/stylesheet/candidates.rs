@@ -259,9 +259,7 @@ fn selector_classes<'a>(
         .find(|relative| !matcher::is_global(source, relative))
         .into_iter()
         .flat_map(|relative| matcher::tested(source, relative))
-        .take_while(|simple| {
-            !matches!(simple, Simple::PseudoClass { selectors, .. } if !selectors.is_empty())
-        })
+        .take_while(|simple| !simple.holds_selectors())
         .filter_map(|simple| match simple {
             Simple::Class { name, .. } => Some(sheet.text(*name, source)),
             _ => None,
