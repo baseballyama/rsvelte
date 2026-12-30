@@ -1,23 +1,9 @@
-/* oxlint-disable no-await-in-loop -- A wait asks again only after the last answer. */
+/* oxlint-disable no-await-in-loop -- The steps share one editor. */
 // What VS Code shows and does with the extension running, as an editor user meets it.
 import assert from 'node:assert/strict';
 import * as vscode from 'vscode';
-
-const PATIENCE_MS = 60_000;
-
-/** The first value `probe` gives that is not `undefined`, asked again until the patience ends. */
-async function until<T>(
-	what: string,
-	probe: () => T | undefined | Promise<T | undefined>,
-): Promise<T> {
-	const end = Date.now() + PATIENCE_MS;
-	while (Date.now() < end) {
-		const value = await probe();
-		if (value !== undefined) return value;
-		await new Promise((resolve) => setTimeout(resolve, 200));
-	}
-	throw new Error(`no ${what} within ${PATIENCE_MS} ms`);
-}
+import { features } from './features.ts';
+import { until } from './until.ts';
 
 async function open(name: string, inFolder = 0): Promise<vscode.TextDocument> {
 	const folder = vscode.workspace.workspaceFolders?.[inFolder];
@@ -307,4 +293,6 @@ export async function run(): Promise<void> {
 	});
 	assert.ok(component.startsWith('<script>'), component);
 	assert.ok(component.includes('<b></b>'), component);
+
+	await features();
 }

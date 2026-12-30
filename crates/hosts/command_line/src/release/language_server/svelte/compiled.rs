@@ -5,10 +5,10 @@ use oxc_language_server::uri_utils::uri_to_file_path;
 use rsvelte_svelte_compile::CompileOptions;
 use serde::Serialize;
 use serde_json::value::RawValue;
-use tower_lsp_server::gen_lsp_types::Uri;
 use tower_lsp_server::jsonrpc::Result;
 
 use super::Svelte;
+use crate::release::language_server::rpc::OneUri;
 
 /// The method the Svelte extension for VS Code asks to show a component's compiled code.
 pub(super) const METHOD: &str = "$/getCompiledCode";
@@ -30,16 +30,13 @@ struct Output {
 }
 
 impl Svelte {
-    /// What the open component `uri` compiles to for the browser; `None` where it is not open or
-    /// does not compile.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "a method outside the protocol gets its parameters owned"
-    )]
+    /// What the open component of `asked` compiles to for the browser; `None` where it is not open
+    /// or does not compile.
     pub(super) fn compiled(
         &self,
-        uri: Uri,
+        asked: OneUri,
     ) -> impl Future<Output = Result<Option<Compiled>>> + Send {
+        let uri = asked.into_uri();
         let text = self.text(&uri);
         let compiled = text.and_then(|text| {
             let options = CompileOptions {

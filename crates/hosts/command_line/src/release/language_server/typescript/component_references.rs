@@ -19,7 +19,7 @@ use tower_lsp_server::gen_lsp_types::{
 use super::asks::Asks;
 use super::documents::Documents;
 use crate::release::language_server::convert;
-use crate::release::language_server::rpc::{Id, Message};
+use crate::release::language_server::rpc::{Id, Message, OneUri};
 use crate::release::language_server::workspace::{imports_modules, references_of, sources};
 
 /// The method the Svelte extension for VS Code asks to find the references of a component.
@@ -62,9 +62,16 @@ impl References {
         checker: &mpsc::UnboundedSender<Message>,
         router: &mpsc::UnboundedSender<Message>,
     ) {
-        let component = parameters.and_then(|uri| serde_json::from_str::<Uri>(uri.get()).ok());
-        let Some(target) = component.and_then(|uri| Some(uri_to_file_path(&uri)?.into_owned()))
-        else {
+        let given = parameters.map_or("null", RawValue::get);
+        let component = match serde_json::from_str::<OneUri>(given) {
+            Ok(component) => component.into_uri(),
+            Err(error) => {
+                // The protocol's InvalidParams.
+                drop(router.send(Message::error(id, -32602, &error.to_string())));
+                return;
+            }
+        };
+        let Some(target) = uri_to_file_path(&component).map(std::borrow::Cow::into_owned) else {
             drop(router.send(Message::empty(id)));
             return;
         };

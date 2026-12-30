@@ -112,10 +112,11 @@ used, from the type checker.
 node --run build        # bundle dist/extension.cjs
 node --run package      # dist/rsvelte.vsix, for `code --install-extension`
 node --run test         # the program lookup
-cargo build -p rsvelte_command_line --bin rsvelte
+cargo build -p rsvelte_command_line -p rsvelte_content_mapper --bins
 node --run test:editor  # a real editor, with the debug build
 ```
 
 `test:editor` runs the files the package ships and downloads Visual Studio Code into `generated/`; `VSCODE_VERSION=stable` tests the latest
-release instead of the oldest one `engines` accepts. Other editors can run `rsvelte lsp` too: it
+release instead of the oldest one `engines` accepts. `test/editor/features.ts` uses each feature and command
+once, so add a check there with a new one. Other editors can run `rsvelte lsp` too: it
 talks on standard input and output.

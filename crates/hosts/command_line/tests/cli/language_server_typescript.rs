@@ -497,6 +497,9 @@ fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
     client.open(&file, app);
     let button = root.join("src/lib/Button.svelte");
     let references = client.request("$/getComponentReferences", &json!(uri(&button)));
+    // VS Code's client sends the URI in an array.
+    let listed = client.request("$/getComponentReferences", &json!([uri(&button)]));
+    assert_eq!(listed, references);
     let mut found: Vec<(String, u64, u64, u64)> = (references.as_array().into_iter().flatten())
         .map(|reference| {
             let file = reference["uri"].as_str().unwrap_or_default();
@@ -528,6 +531,8 @@ fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
             at("main.ts", 1, 17, 23),
         ]
     );
+    let refused = client.refused("$/getComponentReferences", &json!({}));
+    assert_eq!(refused["code"], -32602, "{refused}");
     assert_eq!(client.exit(), Some(0));
 }
 

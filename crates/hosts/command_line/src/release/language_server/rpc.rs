@@ -5,6 +5,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::value::RawValue;
 use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::sync::mpsc;
+use tower_lsp_server::gen_lsp_types::Uri;
 
 /// A request's identifier, as its sender chose it.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -84,6 +85,23 @@ impl Message {
     /// A response: a message with an `id` and no `method`.
     pub(super) const fn is_response(&self) -> bool {
         self.method.is_none() && self.id.is_some()
+    }
+}
+
+/// The parameters of a method outside the protocol that takes a URI alone. A client built on
+/// `vscode-jsonrpc`, such as VS Code's, sends one parameter that is no object in an array.
+#[derive(Deserialize)]
+#[serde(untagged, expecting = "a URI, or an array of one URI")]
+pub(super) enum OneUri {
+    Bare(Uri),
+    Listed((Uri,)),
+}
+
+impl OneUri {
+    pub(super) fn into_uri(self) -> Uri {
+        match self {
+            Self::Bare(uri) | Self::Listed((uri,)) => uri,
+        }
     }
 }
 
