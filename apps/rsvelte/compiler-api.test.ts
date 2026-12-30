@@ -100,7 +100,7 @@ test('an option the component sets is taken over the function for it, as svelte 
 
 /** A compile that asks for the stylesheet's hash. */
 const hashes: Compiler['compile'] = (...options) => {
-	options[9]?.('App', 'App.svelte', 'p {}');
+	options[9]?.('App', 'App.svelte', 'p {}', '');
 	return COMPILED;
 };
 
@@ -108,15 +108,17 @@ const throws = (message: string) => () => {
 	throw new Error(message);
 };
 
-test('cssHash is asked once for two compiles, and its error waits for the css function', () => {
+test('cssHash is asked once for two compiles, after the css function', () => {
 	const rsvelte = compiler({ ...compiling(COMPILED), compile: hashes }, VERSION);
 	const asked: string[] = [];
 	const css = () => (asked.push('css'), 'injected');
 	rsvelte.compile('', { css, cssHash: () => (asked.push('cssHash'), 'a') });
-	assert.deepEqual(asked, ['cssHash', 'css']);
+	assert.deepEqual(asked, ['css', 'cssHash']);
 	assert.throws(() => rsvelte.compile('', { css, cssHash: throws('hash') }), /hash/);
 	assert.throws(() => rsvelte.compile('', { css: throws('css'), cssHash: throws('hash') }), /css/);
-	assert.throws(() => rsvelte.compile('', { cssHash: () => '1a' }), /valid CSS class name/);
+	assert.throws(() => rsvelte.compile('', { cssHash: () => '1a' }), {
+		code: 'options_invalid_value',
+	});
 });
 
 test('a customElement function is compiled with again only when it asks for one', () => {
@@ -131,7 +133,9 @@ test('a customElement function is compiled with again only when it asks for one'
 		assert.deepEqual(given, expected, String(answer));
 	}
 	const rsvelte = compiler(compiling(COMPILED), VERSION);
-	assert.throws(() => rsvelte.compile('', { customElement: () => undefined }), /only as a boolean/);
+	assert.throws(() => rsvelte.compile('', { customElement: () => undefined }), {
+		code: 'options_invalid_value',
+	});
 });
 
 test('a css function is compiled with again only when it asks for another css', () => {
@@ -165,8 +169,6 @@ test('an option of another type stops the compiler and is named', () => {
 	const rsvelte = compiler(binding(VERSION), VERSION);
 	for (const [name, value, type] of [
 		['css', 1, 'string'],
-		['cssHash', 'a', 'function'],
-		['customElement', 'a', 'boolean'],
 		['dev', 1, 'boolean'],
 		['generate', true, 'string'],
 		['hmr', 'yes', 'boolean'],

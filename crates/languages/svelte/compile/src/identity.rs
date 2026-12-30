@@ -21,12 +21,7 @@ impl OutputIdentity {
     ) -> Result<Self, rsvelte_plugin_interface::CallError> {
         let mut identity = Self::build(input);
         if let (Some(style), Some(function)) = (input.style, &configuration.css_hash) {
-            let hash = function.call(crate::CssHashInput {
-                // The official compiler passes the name before it makes an identifier of it.
-                name: &component_label(input.given),
-                filename: &hashed_name(input.filename),
-                css: style.content.text(input.source_text),
-            })?;
+            let hash = hash_input(input, style, |input| function.call(input))?;
             if !is_valid_class_name(&hash) {
                 return Err(rsvelte_plugin_interface::CallError(
                     "`cssHash` must return a valid CSS class name that does not need escaping"
@@ -59,6 +54,20 @@ impl OutputIdentity {
             }),
         }
     }
+}
+
+/// Gives `call` what the official compiler gives a `cssHash` function for the stylesheet `style`.
+pub(crate) fn hash_input<R>(
+    input: &ComponentInput<'_>,
+    style: &rsvelte_stylesheet_syntax::StyleSheet,
+    call: impl FnOnce(crate::CssHashInput<'_>) -> R,
+) -> R {
+    call(crate::CssHashInput {
+        // The official compiler passes the name before it makes an identifier of it.
+        name: &component_label(input.given),
+        filename: &hashed_name(input.filename),
+        css: style.content.text(input.source_text),
+    })
 }
 
 /// The name the official compiler hashes: the filename with forward slashes, whichever separator

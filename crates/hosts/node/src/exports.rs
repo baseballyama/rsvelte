@@ -9,10 +9,11 @@
     reason = "each property of an options object costs a call into the JavaScript engine"
 )]
 
-use napi::Env;
 use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
-use rsvelte_svelte_compile::{CompileOptions, Development, injects_stylesheet, outcome};
+use rsvelte_svelte_compile::{
+    AskHash, CompileOptions, CssHashInput, Development, injects_stylesheet, outcome,
+};
 
 use crate::{check, command, compiler, format, lint};
 
@@ -26,7 +27,6 @@ pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 /// An option value this compiler does not take.
 #[napi]
 pub fn compile(
-    env: Env,
     source: String,
     filename: Option<String>,
     root_dir: Option<String>,
@@ -49,12 +49,14 @@ pub fn compile(
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
         inject_stylesheet: injects_stylesheet(stylesheet.as_deref())
             .map_err(napi::Error::from_reason)?,
-        css_hash: stylesheet_hash
-            .map(|function| compiler::hashing(env, &function))
-            .transpose()?,
+        css_hash: None,
         custom_element: custom_element.unwrap_or(false),
     };
-    Ok(outcome(&source, &options))
+    let ask = stylesheet_hash.map(|function| {
+        move |input: CssHashInput<'_>, sets| compiler::hash(&function, input, sets)
+    });
+    let ask = ask.as_ref().map::<&AskHash<'_>, _>(|ask| ask);
+    Ok(outcome(&source, &options, ask))
 }
 
 /// Compiles a `.svelte.js` module.

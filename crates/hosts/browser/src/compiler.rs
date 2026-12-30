@@ -8,12 +8,11 @@
     reason = "a JavaScript string arrives owned"
 )]
 
-use rsvelte_plugin_interface::{CallError, Function};
+use rsvelte_plugin_interface::CallError;
 use rsvelte_svelte_compile::{
-    CompileOptions, CssHash, Development, ModuleCompileOptions, Target, module_outcome, outcome,
-    report,
+    AskHash, CompileOptions, ComponentSets, CssHashInput, Development, ModuleCompileOptions,
+    Target, module_outcome, outcome, report,
 };
-use send_wrapper::SendWrapper;
 use wasm_bindgen::prelude::*;
 
 /// The version of the official compiler whose output this compiler reproduces.
@@ -55,27 +54,26 @@ pub fn compile(
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
         inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet.as_deref())
             .map_err(|error| JsError::new(&error))?,
-        css_hash: stylesheet_hash.map(hashing),
+        css_hash: None,
         custom_element: custom_element.unwrap_or(false),
     };
-    Ok(outcome(source, &options))
-}
-
-/// The caller's hash function, which only the thread that owns its JavaScript engine can call.
-fn hashing(function: js_sys::Function) -> Function<CssHash> {
-    let function = SendWrapper::new(function);
-    Function::<CssHash>::new(move |input| {
-        function
-            .call3(
-                &JsValue::UNDEFINED,
-                &input.name.into(),
-                &input.filename.into(),
-                &input.css.into(),
-            )
-            .ok()
-            .and_then(|hash| hash.as_string())
-            .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
-    })
+    let ask = stylesheet_hash.map(|function| {
+        move |input: CssHashInput<'_>, sets: ComponentSets| {
+            function
+                .call4(
+                    &JsValue::UNDEFINED,
+                    &input.name.into(),
+                    &input.filename.into(),
+                    &input.css.into(),
+                    &sets.names().into(),
+                )
+                .ok()
+                .and_then(|hash| hash.as_string())
+                .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
+        }
+    });
+    let ask = ask.as_ref().map::<&AskHash<'_>, _>(|ask| ask);
+    Ok(outcome(source, &options, ask))
 }
 
 /// Compiles a `.svelte.js` module.

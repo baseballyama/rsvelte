@@ -1,38 +1,32 @@
 //! `compile`, `compileModule` and `parse` over JavaScript's values. A compile error is data in what
 //! they return, so that JavaScript throws it as the official `CompileError`.
 
-use napi::Env;
-use napi::bindgen_prelude::{FnArgs, Function as JavaScriptFunction, Uint32Array};
+use napi::bindgen_prelude::{FnArgs, Function, Uint32Array};
 use napi_derive::napi;
-use rsvelte_plugin_interface::{CallError, Function};
+use rsvelte_plugin_interface::CallError;
 use rsvelte_svelte_compile::{
-    CssHash, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME, module_outcome, report,
+    ComponentSets, CssHashInput, ModuleCompileOptions, Tables, Target, UNKNOWN_FILENAME,
+    module_outcome, report,
 };
-use send_wrapper::SendWrapper;
 
-/// JavaScript's `cssHash`, called with the name, the filename and the stylesheet.
-pub type Hash<'a> = JavaScriptFunction<'a, FnArgs<(String, String, String)>, String>;
+/// JavaScript's `cssHash`, called with the name, the filename, the stylesheet and the names of the
+/// options that the component sets.
+pub type Hash<'a> = Function<'a, FnArgs<(String, String, String, String)>, String>;
 
-/// The caller's hash function, which only the thread that owns its JavaScript engine can call.
-///
 /// # Errors
-/// The engine gives no reference to the function.
-pub fn hashing(env: Env, function: &Hash<'_>) -> napi::Result<Function<CssHash>> {
-    let held = SendWrapper::new((env, function.create_ref()?));
-    Ok(Function::<CssHash>::new(move |input| {
-        let (env, function) = &*held;
-        function
-            .borrow_back(env)
-            .and_then(|function| {
-                let given = (
-                    input.name.to_owned(),
-                    input.filename.to_owned(),
-                    input.css.to_owned(),
-                );
-                function.call(given.into())
-            })
-            .map_err(|error| CallError(error.to_string()))
-    }))
+/// The function threw, or returned no string.
+pub fn hash(
+    function: &Hash<'_>,
+    input: CssHashInput<'_>,
+    sets: ComponentSets,
+) -> Result<String, CallError> {
+    let given = (
+        input.name.to_owned(),
+        input.filename.to_owned(),
+        input.css.to_owned(),
+        sets.names().to_owned(),
+    );
+    (function.call(given.into())).map_err(|error| CallError(error.to_string()))
 }
 
 /// # Errors

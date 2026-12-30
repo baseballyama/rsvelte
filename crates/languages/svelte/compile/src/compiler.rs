@@ -11,11 +11,14 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::performance::stack::for_text;
 use rsvelte_kernel::source::document::{Document, DocumentError};
 use rsvelte_kernel::source::positions::{LineBreaks, Span};
-use rsvelte_plugin_interface::Function;
+use rsvelte_plugin_interface::{CallError, Function};
+use rsvelte_svelte_semantic::component_input;
 
-use crate::computation::CompileConfiguration;
-use crate::rejection::Rejection;
-use crate::{Configuration, CssHash, Development, Target};
+use crate::computation::{CompileConfiguration, Validated};
+use crate::identity::hash_input;
+use crate::rejection::{Reached, Rejection};
+use crate::warnings::Warned;
+use crate::{Configuration, CssHash, CssHashInput, Development, Target};
 
 /// The version of the official compiler whose output this compiler reproduces.
 pub const VERSION: &str = "5.63.0";
@@ -120,7 +123,7 @@ pub struct Stylesheet {
 /// The first [`Diagnostic`]: what the official compiler rejects, or what this port does not
 /// handle yet.
 pub fn compile(source: &str, options: &CompileOptions) -> Result<CompileResult, Diagnostic> {
-    (compile_reported(source, options))
+    (compile_reported(source, options, None))
         .map(|reported| reported.result)
         .map_err(|rejection| rejection.diagnostic)
 }
@@ -137,25 +140,91 @@ pub(crate) struct Reported {
 
 /// Whether a component's `<svelte:options>` sets the stylesheet option (`css`) and `runes`.
 #[derive(Clone, Copy, Debug, Default)]
-pub(crate) struct ComponentSets {
-    pub(crate) stylesheet: bool,
-    pub(crate) runes: bool,
+pub struct ComponentSets {
+    pub stylesheet: bool,
+    pub runes: bool,
 }
 
+impl ComponentSets {
+    /// The names of the options, separated by spaces.
+    #[must_use]
+    pub const fn names(self) -> &'static str {
+        match (self.stylesheet, self.runes) {
+            (false, false) => "",
+            (true, false) => "css",
+            (false, true) => "runes",
+            (true, true) => "css runes",
+        }
+    }
+}
+
+/// Compiles `source`; `ask`, if given, takes the place of [`CompileOptions::css_hash`].
 pub(crate) fn compile_reported(
     source: &str,
     options: &CompileOptions,
+    ask: Option<&AskHash<'_>>,
 ) -> Result<Reported, Rejection> {
-    for_text(source.len(), || compile_component(source, options))
-}
-
-fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported, Rejection> {
-    let own = options.css_hash.is_some().then(|| registry(options));
+    let answer = Arc::new(OnceLock::new());
+    let asked = ask.map(|_| {
+        let answer = Arc::clone(&answer);
+        Function::<CssHash>::new(move |_| answer.get().cloned().expect("asked before it is read"))
+    });
+    let function = asked.or_else(|| options.css_hash.clone());
+    let own = function.map(|function| registry(options, Some(function)));
     let registry = own.as_ref().unwrap_or_else(|| shared_registry(options));
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
     let document = document(filename, source).map_err(Rejection::parsing)?;
     let context = DocumentContext::new(&document, registry.artifacts());
-    let compiled = crate::task::compiled(&context, options.generate, options.development, true)?;
+    if let Some(ask) = ask {
+        for_text(source.len(), || analyzed(&context))?;
+        // Out of `for_text`: a JavaScript engine crashes on a stack that is not its thread's.
+        if let Some(input) = component_input(&context)
+            && let Some(style) = input.style
+        {
+            let sets = component_sets(&context);
+            answer.get_or_init(|| hash_input(&input, style, |input| ask(input, sets)));
+        }
+    }
+    for_text(source.len(), || compile_component(&context, options))
+}
+
+/// What a JavaScript host asks for the hash of a stylesheet, on the thread's own stack, once the
+/// official compiler would: with the options `<svelte:options>` sets.
+pub type AskHash<'a> = dyn Fn(CssHashInput<'_>, ComponentSets) -> Result<String, CallError> + 'a;
+
+/// # Errors
+///
+/// An error that the official compiler raises before it asks for the stylesheet's hash.
+fn analyzed(context: &DocumentContext<'_>) -> Result<(), Rejection> {
+    if component_input(context).is_none() {
+        return Ok(());
+    }
+    let error = match context.get::<Validated>() {
+        Ok(_) => context.get::<Warned>().as_ref().err(),
+        Err(error) => Some(error),
+    };
+    match error {
+        Some(error) if error.reached != Reached::Analysis => Err(error.clone()),
+        _ => Ok(()),
+    }
+}
+
+fn component_sets(context: &DocumentContext<'_>) -> ComponentSets {
+    let source = context.source_text();
+    (context.get::<rsvelte_svelte_syntax::Parsed>().as_ref().ok()).map_or_else(
+        ComponentSets::default,
+        |component| ComponentSets {
+            stylesheet: component.svelte_option(source, "css").is_some(),
+            runes: component.svelte_option(source, "runes").is_some(),
+        },
+    )
+}
+
+fn compile_component(
+    context: &DocumentContext<'_>,
+    options: &CompileOptions,
+) -> Result<Reported, Rejection> {
+    let compiled = crate::task::compiled(context, options.generate, options.development, true)?;
     let map = compiled.javascript.source_map(
         context.source_text(),
         context.lines(LineBreaks::Newline),
@@ -163,14 +232,9 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported,
     );
     // Rendered again with its map, which only this entry point returns.
     let stylesheet = compiled.stylesheet.and_then(|_| {
-        let (code, map) = crate::computation::mapped_stylesheet(&context, options.development.dev)?;
+        let (code, map) = crate::computation::mapped_stylesheet(context, options.development.dev)?;
         Some(Stylesheet { code, map })
     });
-    let component_sets = (context.get::<rsvelte_svelte_syntax::Parsed>().as_ref().ok())
-        .map_or_else(ComponentSets::default, |component| ComponentSets {
-            stylesheet: component.svelte_option(source, "css").is_some(),
-            runes: component.svelte_option(source, "runes").is_some(),
-        });
     Ok(Reported {
         result: CompileResult {
             js: JavaScript {
@@ -181,7 +245,7 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported,
             warnings: compiled.warnings.to_vec(),
         },
         warnings_before_analysis: compiled.warnings_before_analysis,
-        component_sets,
+        component_sets: component_sets(context),
     })
 }
 
@@ -192,14 +256,14 @@ fn shared_registry(options: &CompileOptions) -> &'static Registry {
     let index = usize::from(options.preserve_whitespace)
         | (usize::from(options.inject_stylesheet) << 1)
         | (usize::from(options.custom_element) << 2);
-    REGISTRIES[index].get_or_init(|| registry(options))
+    REGISTRIES[index].get_or_init(|| registry(options, None))
 }
 
-fn registry(options: &CompileOptions) -> Registry {
+fn registry(options: &CompileOptions, css_hash: Option<Function<CssHash>>) -> Registry {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let configuration = Arc::new(Configuration {
-        css_hash: options.css_hash.clone(),
+        css_hash,
         custom_element: options.custom_element,
         preserve_whitespace: options.preserve_whitespace,
         stylesheet: if options.inject_stylesheet {

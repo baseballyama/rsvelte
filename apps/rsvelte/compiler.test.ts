@@ -2,7 +2,9 @@
 // crates/hosts/node's test builds it and runs this file.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { test } from 'node:test';
+import { Worker } from 'node:worker_threads';
 
 import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
 import { parse } from 'acorn';
@@ -153,15 +155,15 @@ test('cssHash may return the class names svelte takes, and what it throws is thr
 		'a.b',
 		1,
 	]) {
+		const options = { filename: `${process.cwd()}/src/A.svelte`, cssHash: () => name };
 		const takes = (compiler: typeof official) => {
 			try {
-				const { css } = compiler.compile(COMPONENT, invalid({ cssHash: () => name }));
-				return css?.code;
-			} catch {
-				return 'throws';
+				return compiler.compile(COMPONENT, invalid(options)).css?.code;
+			} catch (error) {
+				return [fields(error), String(error)];
 			}
 		};
-		assert.equal(takes(rsvelte), takes(official), String(name));
+		assert.deepEqual(takes(rsvelte), takes(official), String(name));
 	}
 	const error = new TypeError('mine');
 	const cssHash = () => {
@@ -171,6 +173,48 @@ test('cssHash may return the class names svelte takes, and what it throws is thr
 		thrown(() => rsvelte.compile(COMPONENT, { cssHash })),
 		error,
 	);
+});
+
+test('a value svelte refuses for customElement or cssHash gives the official error', () => {
+	for (const value of [
+		{ customElement: 'x-a' },
+		{ customElement: null },
+		{ customElement: () => undefined },
+		{ cssHash: 'a' },
+		{ cssHash: null },
+	]) {
+		for (const name of [
+			{},
+			{ filename: 'src\\A.svelte' },
+			{ filename: `${process.cwd()}/A.svelte` },
+		]) {
+			const options = invalid({ ...value, ...name });
+			const ours = thrown(() => rsvelte.compile(COMPONENT, options));
+			const theirs = thrown(() => official.compile(COMPONENT, options));
+			assert.deepEqual(fields(ours), fields(theirs));
+			assert.equal(String(ours), String(theirs));
+		}
+	}
+});
+
+/** Compiles past the size at which the compiler moves to a stack of its own. */
+function compileLarge(compiler: { compile: (source: string, options: object) => any }) {
+	const source = `<script>let x = 1;</script>${'<p class="a">{x}</p>'.repeat(4000)}<style>p { color: red }</style>`;
+	const options = { filename: 'A.svelte', cssHash: ({ hash, css }: any) => `h-${hash(css)}` };
+	return compiler.compile(source, options).css.code;
+}
+
+test('cssHash runs on the stack of its thread, however large the component is', async () => {
+	assert.equal(compileLarge(rsvelte), compileLarge(official));
+	const worker = new Worker(
+		`import { parentPort } from 'node:worker_threads';
+		import * as rsvelte from '@rsvelte/rsvelte/compiler';
+		${compileLarge}
+		parentPort.postMessage(compileLarge(rsvelte));`,
+		{ eval: true, execArgv: ['--input-type=module'] },
+	);
+	const [code] = await once(worker, 'message');
+	assert.equal(code, compileLarge(official));
 });
 
 test('a function for runes gets the filename, as the official compiler asks it', () => {
@@ -247,8 +291,7 @@ test('the option functions are asked as far as svelte gets', () => {
 			} catch {}
 			return calls;
 		};
-		// rsvelte asks `cssHash` first, since only a compile that ran knows whether the others are asked.
-		assert.deepEqual(asked(rsvelte).toSorted(), asked(official).toSorted(), source);
+		assert.deepEqual(asked(rsvelte), asked(official), source);
 	}
 });
 
@@ -306,14 +349,6 @@ test('warningFilter drops the warnings it rejects', () => {
 const invalid = (options: object) => options as never;
 
 test('an option this compiler does not take throws, and its default is taken', () => {
-	assert.throws(
-		() => rsvelte.compile('', invalid({ customElement: 'x-a' })),
-		/takes `customElement` only as a boolean/,
-	);
-	assert.throws(
-		() => rsvelte.compile('', invalid({ cssHash: 'a' })),
-		/`cssHash` only as a function/,
-	);
 	assert.throws(() => rsvelte.compile('', invalid({ css: 'none' })), /"external" or "injected"/);
 	assert.throws(
 		() => rsvelte.compile('', { outputFilename: 'App.js' }),

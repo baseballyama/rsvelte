@@ -18,7 +18,6 @@ compiler = [
   "dep:js-sys",
   "dep:rsvelte_plugin_interface",
   "dep:rsvelte_svelte_compile",
-  "dep:send_wrapper",
 ]
 tools = [
   "dep:oxc_diagnostics",
@@ -61,7 +60,6 @@ rsvelte_kernel.workspace = true
 rsvelte_svelte_compile = { workspace = true, optional = true }
 wasm-bindgen = "=0.2.131"
 js-sys = { version = "=0.3.108", optional = true }
-send_wrapper = { workspace = true, optional = true }
 oxc_diagnostics = { workspace = true, optional = true }
 oxfmt = { workspace = true, optional = true }
 rsvelte_oxc_extension = { workspace = true, optional = true }

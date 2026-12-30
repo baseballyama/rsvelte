@@ -5,9 +5,7 @@ use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::positions::LineIndex;
 
-use crate::compiler::{
-    ComponentSets, Filename, Reported, compile_module_reported, compile_reported,
-};
+use crate::compiler::{AskHash, Filename, Reported, compile_module_reported, compile_reported};
 use crate::rejection::{Reached, Rejection};
 use crate::{CompileOptions, CompileResult, ModuleCompileOptions};
 
@@ -15,11 +13,11 @@ use crate::{CompileOptions, CompileResult, ModuleCompileOptions};
 ///
 /// They are the code, its source map, the warnings as a JSON array and the options its
 /// `<svelte:options>` sets, then the stylesheet's code and source map if there is one. A compile
-/// error is its report alone.
+/// error is its report alone. `ask` gives the hash of the component's stylesheet.
 #[must_use]
-pub fn outcome(source: &str, options: &CompileOptions) -> Vec<String> {
+pub fn outcome(source: &str, options: &CompileOptions, ask: Option<&AskHash<'_>>) -> Vec<String> {
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
-    strings(source, filename, compile_reported(source, options))
+    strings(source, filename, compile_reported(source, options, ask))
 }
 
 /// A module's compile, as [`outcome`] gives a component's.
@@ -46,7 +44,7 @@ fn strings(
             component_sets,
         }) => {
             let warnings = reports(source, filename, &warnings, warnings_before_analysis);
-            let sets = sets(component_sets);
+            let sets = component_sets.names().to_owned();
             let mut strings = vec![javascript.code, javascript.map, warnings, sets];
             strings.extend(
                 stylesheet
@@ -78,17 +76,6 @@ fn strings(
             vec![json.finish()]
         }
     }
-}
-
-/// The names of the options a component sets, separated by spaces.
-fn sets(component: ComponentSets) -> String {
-    match (component.stylesheet, component.runes) {
-        (false, false) => "",
-        (true, false) => "css",
-        (false, true) => "runes",
-        (true, true) => "css runes",
-    }
-    .to_owned()
 }
 
 /// A diagnostic as JSON, its ends as the official compiler counts them.

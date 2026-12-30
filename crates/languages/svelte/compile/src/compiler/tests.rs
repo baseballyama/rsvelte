@@ -326,7 +326,7 @@ fn a_report_names_the_file_below_the_root_once_the_source_parses() {
             root_dir: Some("C:\\root".to_owned()),
             ..CompileOptions::default()
         };
-        crate::outcome(source, &options)
+        crate::outcome(source, &options, None)
     };
     let warned = options(
         "<script>import { writable } from 'svelte/store'; const state = writable(0); \
