@@ -77,6 +77,102 @@ test('a function for css gets the filename and decides as the official compiler 
 	}
 });
 
+const STYLE = '<style>\n\tp { color: red; }\n</style>\n';
+const PROPS = '<script>\n\tlet { a, b: c = true, d = $bindable(1) } = $props();\n';
+
+const CUSTOM_ELEMENTS = [
+	COMPONENT,
+	`${PROPS}\texport function go() {}\n\t$host().focus();\n</script>\n<slot name="x" /><slot />{a}{c}{d}\n${STYLE}`,
+	'<script>let props = $props();</script><p>{props.a}</p>',
+	'<script>let { a, ...rest } = $props();</script><p {...rest}>{a}</p>',
+	'<script lang="ts">let props: { a: number } = $props();</script><p>{props.a}</p>',
+	'<script>let { a } = $props();</script><slot />{@render a()}',
+	`<svelte:options customElement="x-a" />\n${PROPS}</script>\n<p>{a}{c}{d}</p>\n${STYLE}`,
+	`<svelte:options customElement={{ shadow: 'none', props: { a: { reflect: true } } }} />\n${PROPS}</script>\n<p>{a}{c}{d}</p>\n`,
+	'<svelte:options customElement={null} />\n<script>let props = $props();</script>\n<slot />{props.a}',
+];
+
+test('customElement makes each component the custom element svelte makes', () => {
+	for (const source of CUSTOM_ELEMENTS) {
+		for (const generate of ['client', 'server'] as const) {
+			for (const customElement of [true, false, () => true, () => false]) {
+				for (const more of [{}, { dev: true }, { hmr: true }, { css: 'injected' }] as const) {
+					const options = { filename: 'src/App.svelte', generate, customElement, ...more };
+					const label = `${source}\n${generate} ${customElement} ${JSON.stringify(more)}`;
+					const read = (compiler: typeof official) => {
+						try {
+							const { js, css, warnings } = compiler.compile(source, options);
+							return { code: ast(js.code), css: css?.code, warnings: warnings.map(fields) };
+						} catch (error) {
+							return fields(error);
+						}
+					};
+					assert.deepEqual(read(rsvelte), read(official), label);
+				}
+			}
+		}
+	}
+});
+
+test('cssHash gets what svelte gives it and names the classes', () => {
+	const cases = [
+		{ filename: 'src/Button-group.svelte' },
+		{ filename: `${process.cwd()}/src/index.svelte`, dev: true },
+		{ filename: 'src/é.svelte', generate: 'server' },
+		{},
+	] as const;
+	for (const options of cases) {
+		const compiled = (compiler: typeof official) => {
+			const asked: unknown[] = [];
+			const cssHash = ({ hash, ...input }: any) => {
+				asked.push(input);
+				return `é-${hash(input.css + input.name + '\r😀')}`;
+			};
+			const { js, css } = compiler.compile(COMPONENT, { ...options, cssHash });
+			compiler.compile('<p>a</p>', { ...options, cssHash });
+			return { asked, code: ast(js.code), css: css?.code };
+		};
+		assert.deepEqual(compiled(rsvelte), compiled(official));
+	}
+});
+
+test('cssHash may return the class names svelte takes, and what it throws is thrown', () => {
+	for (const name of [
+		'--',
+		'-a',
+		'_',
+		'é',
+		'😀',
+		'-é',
+		'a-1',
+		'',
+		'-',
+		'-1',
+		'1a',
+		'a b',
+		'a.b',
+		1,
+	]) {
+		const takes = (compiler: typeof official) => {
+			try {
+				const { css } = compiler.compile(COMPONENT, invalid({ cssHash: () => name }));
+				return css?.code;
+			} catch {
+				return 'throws';
+			}
+		};
+		assert.equal(takes(rsvelte), takes(official), String(name));
+	}
+	const error = new TypeError('mine');
+	const cssHash = () => {
+		throw error;
+	};
+	assert.equal(
+		thrown(() => rsvelte.compile(COMPONENT, { cssHash })),
+		error,
+	);
+});
+
 test('a function for runes gets the filename, as the official compiler asks it', () => {
 	for (const answer of [true, undefined]) {
 		const asked: string[] = [];
@@ -128,27 +224,31 @@ test('the filename and rootDir name the component, its classes and its reports a
 	}
 });
 
-test('the runes and css functions are asked as far as svelte gets', () => {
+test('the option functions are asked as far as svelte gets', () => {
 	for (const source of [
 		COMPONENT,
 		'<p>{</p>',
 		'<script>console.log($$b);</script>',
 		'<svelte:options css="injected" runes /><p>a</p><style>p { color: red }</style>',
 		'<script lang="ts">enum E { A }</script>',
+		'<script>$host();</script><style>p { color: red }</style>',
 	]) {
 		const asked = (compiler: typeof official) => {
 			const calls: string[] = [];
 			const options = {
 				filename: 'App.svelte',
 				runes: () => (calls.push('runes'), true),
+				customElement: () => (calls.push('customElement'), true),
 				css: () => (calls.push('css'), 'external' as const),
+				cssHash: () => (calls.push('cssHash'), 'a'),
 			};
 			try {
 				compiler.compile(source, options);
 			} catch {}
 			return calls;
 		};
-		assert.deepEqual(asked(rsvelte), asked(official), source);
+		// rsvelte asks `cssHash` first, since only a compile that ran knows whether the others are asked.
+		assert.deepEqual(asked(rsvelte).toSorted(), asked(official).toSorted(), source);
 	}
 });
 
@@ -207,8 +307,12 @@ const invalid = (options: object) => options as never;
 
 test('an option this compiler does not take throws, and its default is taken', () => {
 	assert.throws(
-		() => rsvelte.compile('', { customElement: true }),
-		/takes `customElement` only as false/,
+		() => rsvelte.compile('', invalid({ customElement: 'x-a' })),
+		/takes `customElement` only as a boolean/,
+	);
+	assert.throws(
+		() => rsvelte.compile('', invalid({ cssHash: 'a' })),
+		/`cssHash` only as a function/,
 	);
 	assert.throws(() => rsvelte.compile('', invalid({ css: 'none' })), /"external" or "injected"/);
 	assert.throws(

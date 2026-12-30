@@ -37,6 +37,7 @@ pub struct CompileOptions {
     /// The `css: 'injected'` option.
     pub inject_stylesheet: bool,
     pub css_hash: Option<Function<CssHash>>,
+    pub custom_element: bool,
 }
 
 impl Default for CompileOptions {
@@ -49,6 +50,7 @@ impl Default for CompileOptions {
             preserve_whitespace: false,
             inject_stylesheet: false,
             css_hash: None,
+            custom_element: false,
         }
     }
 }
@@ -148,18 +150,8 @@ pub(crate) fn compile_reported(
 }
 
 fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported, Rejection> {
-    let (preserve_whitespace, inject_stylesheet) =
-        (options.preserve_whitespace, options.inject_stylesheet);
-    let own = (options.css_hash.clone()).map(|stylesheet_hash| {
-        registry(
-            Some(stylesheet_hash),
-            preserve_whitespace,
-            inject_stylesheet,
-        )
-    });
-    let registry = own
-        .as_ref()
-        .unwrap_or_else(|| shared_registry(preserve_whitespace, inject_stylesheet));
+    let own = options.css_hash.is_some().then(|| registry(options));
+    let registry = own.as_ref().unwrap_or_else(|| shared_registry(options));
     let filename = Filename::new(&options.filename, options.root_dir.as_deref());
     let document = document(filename, source).map_err(Rejection::parsing)?;
     let context = DocumentContext::new(&document, registry.artifacts());
@@ -195,23 +187,22 @@ fn compile_component(source: &str, options: &CompileOptions) -> Result<Reported,
 
 /// The registry that every [`compile`] with these options and the default CSS hash reads: to build
 /// one takes a fifth of a one-element component's compile.
-fn shared_registry(preserve_whitespace: bool, inject_stylesheet: bool) -> &'static Registry {
-    static REGISTRIES: [[OnceLock<Registry>; 2]; 2] = [const { [const { OnceLock::new() }; 2] }; 2];
-    REGISTRIES[usize::from(preserve_whitespace)][usize::from(inject_stylesheet)]
-        .get_or_init(|| registry(None, preserve_whitespace, inject_stylesheet))
+fn shared_registry(options: &CompileOptions) -> &'static Registry {
+    static REGISTRIES: [OnceLock<Registry>; 8] = [const { OnceLock::new() }; 8];
+    let index = usize::from(options.preserve_whitespace)
+        | (usize::from(options.inject_stylesheet) << 1)
+        | (usize::from(options.custom_element) << 2);
+    REGISTRIES[index].get_or_init(|| registry(options))
 }
 
-fn registry(
-    stylesheet_hash: Option<Function<CssHash>>,
-    preserve_whitespace: bool,
-    inject_stylesheet: bool,
-) -> Registry {
+fn registry(options: &CompileOptions) -> Registry {
     let mut registry = Registry::new();
     crate::register(&mut registry);
     let configuration = Arc::new(Configuration {
-        css_hash: stylesheet_hash,
-        preserve_whitespace,
-        stylesheet: if inject_stylesheet {
+        css_hash: options.css_hash.clone(),
+        custom_element: options.custom_element,
+        preserve_whitespace: options.preserve_whitespace,
+        stylesheet: if options.inject_stylesheet {
             crate::StylesheetPlacement::Injected
         } else {
             crate::StylesheetPlacement::External

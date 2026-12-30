@@ -21,10 +21,6 @@ use crate::input::{CompileInput, Target};
 pub(super) fn refuse(input: &CompileInput<'_>, res: &Resolution) -> Result<(), Diagnostic> {
     let tree = input.component.compiler_syntax_tree;
     let source = input.component.source_text;
-    let renders = tree
-        .nodes
-        .iter()
-        .any(|node| matches!(node.kind, NodeKind::Render { .. }));
     for node in &tree.nodes {
         let what = match &node.kind {
             NodeKind::Text { .. }
@@ -48,10 +44,6 @@ pub(super) fn refuse(input: &CompileInput<'_>, res: &Resolution) -> Result<(), D
                 }
                 _ => None,
             }),
-            // A custom element may mix them, which upstream compiles and this port does not lower.
-            NodeKind::Element(el) if el.kind == ElementKind::Slot && renders => {
-                Some("a `<slot>` beside a `{@render}` tag")
-            }
             // Upstream reads a `<slot>`'s `let:` from the `$$slotProps` of the component content
             // it is in, and from no binding outside one.
             NodeKind::Element(el)

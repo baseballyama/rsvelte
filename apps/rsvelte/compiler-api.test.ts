@@ -98,6 +98,42 @@ test('an option the component sets is taken over the function for it, as svelte 
 	}
 });
 
+/** A compile that asks for the stylesheet's hash. */
+const hashes: Compiler['compile'] = (...options) => {
+	options[9]?.('App', 'App.svelte', 'p {}');
+	return COMPILED;
+};
+
+const throws = (message: string) => () => {
+	throw new Error(message);
+};
+
+test('cssHash is asked once for two compiles, and its error waits for the css function', () => {
+	const rsvelte = compiler({ ...compiling(COMPILED), compile: hashes }, VERSION);
+	const asked: string[] = [];
+	const css = () => (asked.push('css'), 'injected');
+	rsvelte.compile('', { css, cssHash: () => (asked.push('cssHash'), 'a') });
+	assert.deepEqual(asked, ['cssHash', 'css']);
+	assert.throws(() => rsvelte.compile('', { css, cssHash: throws('hash') }), /hash/);
+	assert.throws(() => rsvelte.compile('', { css: throws('css'), cssHash: throws('hash') }), /css/);
+	assert.throws(() => rsvelte.compile('', { cssHash: () => '1a' }), /valid CSS class name/);
+});
+
+test('a customElement function is compiled with again only when it asks for one', () => {
+	for (const [answer, expected] of [
+		[false, [undefined]],
+		[true, [undefined, true]],
+	] as const) {
+		const given: unknown[] = [];
+		const compile = (...options: unknown[]) => (given.push(options[8]), COMPILED);
+		const rsvelte = compiler({ VERSION, compile, compileModule: unused, parse: unused }, VERSION);
+		rsvelte.compile('', { customElement: () => answer });
+		assert.deepEqual(given, expected, String(answer));
+	}
+	const rsvelte = compiler(compiling(COMPILED), VERSION);
+	assert.throws(() => rsvelte.compile('', { customElement: () => undefined }), /only as a boolean/);
+});
+
 test('a css function is compiled with again only when it asks for another css', () => {
 	for (const [answer, expected] of [
 		['external', [undefined]],
@@ -110,11 +146,16 @@ test('a css function is compiled with again only when it asks for another css', 
 	}
 });
 
-test('compileModule ignores runes and never asks a function for it, as svelte does', () => {
+test("compileModule ignores a component's options and never asks a function for one, as svelte does", () => {
 	const rsvelte = compiler(binding(VERSION), VERSION);
 	let asked = 0;
-	for (const runes of [false, () => (asked++, false)]) {
-		const options = { filename: 'a.svelte.js', runes };
+	for (const option of [false, () => (asked++, false)]) {
+		const options = {
+			filename: 'a.svelte.js',
+			runes: option,
+			customElement: option,
+			cssHash: option,
+		};
 		assert.throws(() => rsvelte.compileModule('', options), /not compiled/);
 	}
 	assert.equal(asked, 0);
@@ -124,6 +165,8 @@ test('an option of another type stops the compiler and is named', () => {
 	const rsvelte = compiler(binding(VERSION), VERSION);
 	for (const [name, value, type] of [
 		['css', 1, 'string'],
+		['cssHash', 'a', 'function'],
+		['customElement', 'a', 'boolean'],
 		['dev', 1, 'boolean'],
 		['generate', true, 'string'],
 		['hmr', 'yes', 'boolean'],

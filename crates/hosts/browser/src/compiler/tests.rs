@@ -11,6 +11,8 @@ fn a_component_compiles_to_the_strings_of_its_outcome() {
         None,
         None,
         None,
+        None,
+        None,
     )
     .unwrap();
     assert_eq!(strings.len(), 6);

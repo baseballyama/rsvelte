@@ -46,6 +46,8 @@ pub enum StylesheetPlacement {
 #[derive(Clone, Debug, Default)]
 pub struct Configuration {
     pub css_hash: Option<Function<CssHash>>,
+    /// The `customElement` option: every component is a custom element too.
+    pub custom_element: bool,
     pub preserve_whitespace: bool,
     pub stylesheet: StylesheetPlacement,
 }

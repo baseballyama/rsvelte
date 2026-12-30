@@ -105,7 +105,11 @@ impl Artifact for Warned {
                 // The suggested import is named as the component, after the file as written; the
                 // official compiler names a source without a name `Self`.
                 (document.path != crate::UNKNOWN_FILENAME).then(|| document.given_name()),
-                Options { server, ..OPTIONS },
+                Options {
+                    custom_element: crate::computation::custom_element_option(context),
+                    server,
+                    ..OPTIONS
+                },
             )
         };
         let found = find(false);

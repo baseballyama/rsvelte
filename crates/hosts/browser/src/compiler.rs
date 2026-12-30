@@ -8,9 +8,12 @@
     reason = "a JavaScript string arrives owned"
 )]
 
+use rsvelte_plugin_interface::{CallError, Function};
 use rsvelte_svelte_compile::{
-    CompileOptions, Development, ModuleCompileOptions, Target, module_outcome, outcome, report,
+    CompileOptions, CssHash, CssHashInput, Development, ModuleCompileOptions, Target,
+    module_outcome, outcome, report,
 };
+use send_wrapper::SendWrapper;
 use wasm_bindgen::prelude::*;
 
 /// The version of the official compiler whose output this compiler reproduces.
@@ -38,6 +41,8 @@ pub fn compile(
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
     stylesheet: Option<String>,
+    custom_element: Option<bool>,
+    stylesheet_hash: Option<js_sys::Function>,
 ) -> Result<Vec<String>, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -50,9 +55,33 @@ pub fn compile(
         preserve_whitespace: preserve_whitespace.unwrap_or(false),
         inject_stylesheet: rsvelte_svelte_compile::injects_stylesheet(stylesheet.as_deref())
             .map_err(|error| JsError::new(&error))?,
-        css_hash: None,
+        css_hash: stylesheet_hash.map(hashing),
+        custom_element: custom_element.unwrap_or(false),
     };
     Ok(outcome(source, &options))
+}
+
+/// The caller's hash function, which only the thread that owns its JavaScript engine can call.
+fn hashing(function: js_sys::Function) -> Function<CssHash> {
+    let function = SendWrapper::new(function);
+    Function::<CssHash>::new(
+        move |CssHashInput {
+                  name,
+                  filename,
+                  css,
+              }| {
+            function
+                .call3(
+                    &JsValue::UNDEFINED,
+                    &name.into(),
+                    &filename.into(),
+                    &css.into(),
+                )
+                .ok()
+                .and_then(|hash| hash.as_string())
+                .ok_or_else(|| CallError("`cssHash` returned no string".to_owned()))
+        },
+    )
 }
 
 /// Compiles a `.svelte.js` module.

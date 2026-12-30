@@ -501,3 +501,43 @@ fn a_stylesheet_hash_function_gets_the_name_before_it_becomes_an_identifier() {
         );
     }
 }
+
+#[test]
+fn the_custom_element_option_registers_a_component_without_a_tag() {
+    let code = |source: &str, custom_element| {
+        let options = CompileOptions {
+            filename: "App.svelte".to_owned(),
+            custom_element,
+            ..CompileOptions::default()
+        };
+        let result = compile(source, &options).expect("compiles");
+        assert_eq!(result.css.is_none(), custom_element, "{source}");
+        result.js.code
+    };
+    // The option holds for the compile that asks for it, whatever ran before.
+    for custom_element in [true, false, true] {
+        let code = code(BUTTON, custom_element);
+        assert_eq!(
+            code.contains("$.create_custom_element(App, {}, [], [], { mode: \"open\" })"),
+            custom_element,
+            "{code}"
+        );
+        assert!(!code.contains("customElements.define"), "{code}");
+    }
+}
+
+#[test]
+fn a_custom_element_mixes_slots_and_render_tags() {
+    let source = "<script>let { a } = $props();</script><slot />{@render a()}";
+    let options = |custom_element| CompileOptions {
+        custom_element,
+        ..CompileOptions::default()
+    };
+    let code = compile(source, &options(true)).expect("compiles").js.code;
+    assert!(
+        code.contains("$.slot(") && code.contains("$.snippet("),
+        "{code}"
+    );
+    let error = compile(source, &options(false)).expect_err("svelte rejects it");
+    assert_eq!(error.code, "slot_snippet_conflict");
+}

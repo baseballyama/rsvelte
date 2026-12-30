@@ -9,9 +9,10 @@
     reason = "each property of an options object costs a call into the JavaScript engine"
 )]
 
+use napi::Env;
 use napi::bindgen_prelude::AsyncTask;
 use napi_derive::napi;
-use rsvelte_svelte_compile::Development;
+use rsvelte_svelte_compile::{CompileOptions, Development, injects_stylesheet, outcome};
 
 use crate::{check, command, compiler, format, lint};
 
@@ -25,6 +26,7 @@ pub const VERSION: &str = rsvelte_svelte_compile::VERSION;
 /// An option value this compiler does not take.
 #[napi]
 pub fn compile(
+    env: Env,
     source: String,
     filename: Option<String>,
     root_dir: Option<String>,
@@ -33,21 +35,26 @@ pub fn compile(
     hmr: Option<bool>,
     preserve_whitespace: Option<bool>,
     stylesheet: Option<String>,
+    custom_element: Option<bool>,
+    stylesheet_hash: Option<compiler::Hash<'_>>,
 ) -> napi::Result<Vec<String>> {
-    let development = Development {
-        dev: dev.unwrap_or(false),
-        hmr: hmr.unwrap_or(false),
-    };
-    compiler::compile(
-        &source,
-        filename,
+    let options = CompileOptions {
+        generate: compiler::target(generate.as_deref()).map_err(napi::Error::from_reason)?,
+        development: Development {
+            dev: dev.unwrap_or(false),
+            hmr: hmr.unwrap_or(false),
+        },
+        filename: compiler::named(filename),
         root_dir,
-        generate.as_deref(),
-        development,
-        preserve_whitespace.unwrap_or(false),
-        stylesheet.as_deref(),
-    )
-    .map_err(napi::Error::from_reason)
+        preserve_whitespace: preserve_whitespace.unwrap_or(false),
+        inject_stylesheet: injects_stylesheet(stylesheet.as_deref())
+            .map_err(napi::Error::from_reason)?,
+        css_hash: stylesheet_hash
+            .map(|function| compiler::hashing(env, &function))
+            .transpose()?,
+        custom_element: custom_element.unwrap_or(false),
+    };
+    Ok(outcome(&source, &options))
 }
 
 /// Compiles a `.svelte.js` module.

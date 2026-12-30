@@ -189,6 +189,15 @@ keeps a rule when an element outside can match (`all_outside` in the CSS crate's
 - Test: `a_rule_that_an_element_outside_the_component_completes_is_used` in the semantic crate's
   `analyze/tests.rs`.
 
+## Custom elements
+
+Svelte's own output fails when it runs in these components, and rsvelte's does not:
+
+- `$state` in the head of a `for` loop or in a `case`. Svelte reads the signal and not its value.
+- `$host()` in the markup of a component without `$props()`. Svelte reads `$$props`, which the
+  component's function does not declare.
+- A store named `state` beside `$state` in the module script. Svelte's output does not parse.
+
 ## Source maps
 
 Svelte maps the output with esrap's locations, and rsvelte follows them. Each node maps its start

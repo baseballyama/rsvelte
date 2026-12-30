@@ -2,7 +2,7 @@
 //! though it is not state.
 
 use oxc_ast::AstKind;
-use oxc_ast::ast::BindingPattern;
+use oxc_ast::ast::{BindingPattern, VariableDeclarator};
 use oxc_semantic::{ScopeId, SymbolId};
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_syntax::syntax_tree::Component;
@@ -54,14 +54,11 @@ pub(super) fn non_reactive_updates(
                     .is_none_or(|(_, in_block)| *in_block)
             });
             if read {
-                let mut at = document_span(scoping.symbol_span(symbol));
-                // Upstream's identifier ends after its type annotation.
-                if let AstKind::VariableDeclarator(d) = resolution.declaration(symbol)
-                    && matches!(d.id, BindingPattern::BindingIdentifier(_))
-                    && let Some(annotation) = &d.type_annotation
-                {
-                    at.end_offset = annotation.span.end;
+                let at = match resolution.declaration(symbol) {
+                    AstKind::VariableDeclarator(declarator) => annotated_identifier(declarator),
+                    _ => None,
                 }
+                .unwrap_or_else(|| document_span(scoping.symbol_span(symbol)));
                 let name = scoping.symbol_name(symbol);
                 let message = format!(
                     "`{name}` is updated, but is not declared with `$state(...)`. Changing its \
@@ -90,6 +87,18 @@ fn in_function(resolution: &Resolution, mut scope: ScopeId, tops: &[ScopeId]) ->
         scope = parent;
     }
     false
+}
+
+/// The one name `declarator` declares, as upstream's identifier spans it: its type annotation too.
+pub(super) fn annotated_identifier(declarator: &VariableDeclarator<'_>) -> Option<Span> {
+    let BindingPattern::BindingIdentifier(identifier) = &declarator.id else {
+        return None;
+    };
+    let mut span = document_span(identifier.span);
+    if let Some(annotation) = &declarator.type_annotation {
+        span.end_offset = annotation.span.end;
+    }
+    Some(span)
 }
 
 #[cfg(test)]
