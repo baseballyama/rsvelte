@@ -37233,6 +37233,22 @@ export async function read() {
 	<!-- .a { color: red; } -->
 </style>
 
+=== 259 pattern/css/assumed-arguments-that-hold-selectors.svelte	svelte	runes	neutral
+<section class="s">
+	<div class="a"><p class="b">x</p></div>
+</section>
+<ul class="g"><li class="h">x</li><b class="c">y</b><em class="d">z</em></ul>
+
+<style>
+	.b:is(.f .b:not(.x .y)) {
+		color: red;
+	}
+
+	.c:where(.f :has(+ .d)) {
+		color: green;
+	}
+</style>
+
 === 225 pattern/css/attribute-selector-value-escapes.svelte	svelte	runes	neutral
 <div data-x="a b" data-y="ab" data-w="a\20 b"></div>
 

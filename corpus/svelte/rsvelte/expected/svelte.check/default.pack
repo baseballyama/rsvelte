@@ -8151,6 +8151,9 @@
 === 3 pattern/css/a-rule-between-markup-comment-tokens.svelte	json
 []
 
+=== 3 pattern/css/assumed-arguments-that-hold-selectors.svelte	json
+[]
+
 === 3 pattern/css/attribute-selector-value-escapes.svelte	json
 []
 

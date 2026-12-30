@@ -189,6 +189,18 @@ keeps a rule when an element outside can match (`all_outside` in the CSS crate's
 - Test: `a_rule_that_an_element_outside_the_component_completes_is_used` in the semantic crate's
   `analyze/tests.rs`.
 
+## The scoping class for a rule that selects nothing
+
+Svelte gives an element the scoping class as soon as part of a selector matches it. When the rest
+then fails, svelte removes the rule but keeps the class, which has no effect: in
+`.z { > :global(div) > .c { … } }` without a `.z`, the `div` gets it. rsvelte gives the class only
+to elements that a kept rule needs.
+
+- Tests: `an_element_that_misses_the_selector_is_not_scoped` and
+  `a_rule_that_selects_nothing_scopes_no_element_of_its_global_compounds` in the semantic crate's
+  `analyze/tests.rs`.
+- The upstream bug is item 78 of [#4939](https://github.com/baseballyama/rsvelte/issues/4939).
+
 ## Custom elements
 
 Svelte's own output fails when it runs in these components, and rsvelte's does not:

@@ -98927,6 +98927,62 @@ A_rule_between_markup_comment_tokens.render = function () {
 };
 
 export default A_rule_between_markup_comment_tokens;
+=== 274 pattern/css/assumed-arguments-that-hold-selectors.svelte	css
+
+	.b.svelte-6po673:is(.f:where(.svelte-6po673) .b:where(.svelte-6po673):not(.x:where(.svelte-6po673) .y:where(.svelte-6po673))) {
+		color: red;
+	}
+
+	.c.svelte-6po673:where(.f:where(.svelte-6po673) :where(.svelte-6po673):has(+ .d:where(.svelte-6po673))) {
+		color: green;
+	}
+
+=== 1626 pattern/css/assumed-arguments-that-hold-selectors.svelte	js
+Assumed_arguments_that_hold_selectors[$.FILENAME] = 'pattern/css/assumed-arguments-that-hold-selectors.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function Assumed_arguments_that_hold_selectors($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<section class="s svelte-6po673">`);
+			$.push_element($$renderer, 'section', 1, 0);
+			$$renderer.push(`<div class="a svelte-6po673">`);
+			$.push_element($$renderer, 'div', 2, 1);
+			$$renderer.push(`<p class="b svelte-6po673">`);
+			$.push_element($$renderer, 'p', 2, 16);
+			$$renderer.push(`x</p>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</section>`);
+			$.pop_element();
+			$$renderer.push(` <ul class="g">`);
+			$.push_element($$renderer, 'ul', 4, 0);
+			$$renderer.push(`<li class="h">`);
+			$.push_element($$renderer, 'li', 4, 14);
+			$$renderer.push(`x</li>`);
+			$.pop_element();
+			$$renderer.push(`<b class="c svelte-6po673">`);
+			$.push_element($$renderer, 'b', 4, 34);
+			$$renderer.push(`y</b>`);
+			$.pop_element();
+			$$renderer.push(`<em class="d svelte-6po673">`);
+			$.push_element($$renderer, 'em', 4, 52);
+			$$renderer.push(`z</em>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+		},
+		Assumed_arguments_that_hold_selectors
+	);
+}
+
+Assumed_arguments_that_hold_selectors.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Assumed_arguments_that_hold_selectors;
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {

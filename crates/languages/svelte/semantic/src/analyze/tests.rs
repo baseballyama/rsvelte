@@ -376,3 +376,56 @@ fn an_element_that_misses_the_selector_is_not_scoped() {
         });
     }
 }
+
+/// The tags of the elements that the rules of `style` scope in `markup`.
+fn scoped_tags(markup: &str, style: &str) -> String {
+    let source = format!("{markup}<style>{style}</style>");
+    let mut tags = Vec::new();
+    analyzed(&source, |_, lowered, analysis| {
+        for (identifier, element) in lowered.elements() {
+            if analysis.scoped[identifier] {
+                tags.push(element.name.text(&source).to_owned());
+            }
+        }
+    });
+    tags.join(" ")
+}
+
+#[test]
+fn an_assumed_argument_scopes_what_its_compounds_hold() {
+    let nested = r#"<section class="s"><div class="a"><p class="b">x</p></div></section>"#;
+    let siblings =
+        r#"<div class="a"><p class="b">x</p><span class="c">y</span><em class="d"></em></div>"#;
+    for (markup, selector, scoped) in [
+        (nested, "p:is(.f p:not(.x .c))", "section div p"),
+        (nested, ".b:is(.f .b:not(.x + .c))", "section div p"),
+        (nested, ".b:is(.f ~ .b:not(.x + .c))", "section div p"),
+        (nested, ".b:is(.f .a:not(.x .c) .b)", "section div p"),
+        (nested, "p:is(.f p:is(.g p:not(.x .c)))", "section div p"),
+        (siblings, ".c:where(.f :has(+ .d))", "span em"),
+        (siblings, ".c:is(.f :has(+ .d))", "span em"),
+        (siblings, "span:is(.f span:has(+ em))", "span em"),
+        (nested, "p:is(.f p:not(.c))", "p"),
+        (nested, "p:is(.f p:is(.x .c))", "p"),
+        (nested, "p:is(.f p:has(.c))", "p"),
+        (nested, "p:is(.f .z:not(.x .c))", "p"),
+        (nested, "p:is(.f p:not(.x .c)).z", ""),
+    ] {
+        let style = format!("{selector} {{ color: red }}");
+        assert_eq!(scoped_tags(markup, &style), scoped, "{selector}");
+    }
+}
+
+#[test]
+fn a_rule_that_selects_nothing_scopes_no_element_of_its_global_compounds() {
+    let markup =
+        r#"<div class="a"><p class="b">x</p><span class="c">y</span><em class="d"></em></div>"#;
+    for style in [
+        ".z { > :global(div) > .c { color: red } }",
+        ".a:is(div) ~ em { > :global(div) > .c { color: red } }",
+    ] {
+        assert_eq!(scoped_tags(markup, style), "", "{style}");
+    }
+    let style = ".a { > :global(p) ~ .c { color: red } }";
+    assert_eq!(scoped_tags(markup, style), "div p span", "{style}");
+}

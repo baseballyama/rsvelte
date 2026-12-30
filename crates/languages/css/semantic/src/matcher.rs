@@ -93,6 +93,8 @@ pub type Reached<E> = FxHashMap<(u32, <E as Element>::Key), Fit>;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fit {
     No,
+    /// It does not fit, and what the compounds that do fit hold is marked for an assumed argument.
+    Assumed,
     /// It fits, and the elements that make it fit are not marked yet.
     Tentative,
     Marked,
@@ -145,6 +147,9 @@ struct Matcher<'a, E: Element, M> {
     /// The match is inside an argument of a compound that the element may still miss, so it marks
     /// no element. Svelte marks them, and gives its class to elements that no selector matches.
     tentative: bool,
+    /// The match is of an argument taken as used although it did not match, so a compound that
+    /// fits marks what its own arguments select even when the compounds before it do not fit.
+    assumed: bool,
 }
 
 impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
@@ -160,6 +165,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
             marks,
             reached,
             tentative: false,
+            assumed: false,
         }
     }
 
@@ -186,13 +192,15 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         }
         let key = (next.id, el.key());
         match self.reached.get(&key) {
-            Some(Fit::No) => return false,
+            Some(Fit::Assumed) => return false,
+            Some(Fit::No) if !self.assumed => return false,
             Some(Fit::Marked) => return true,
             Some(Fit::Tentative) if self.tentative => return true,
             _ => {}
         }
         let matched = self.fits(parts, el, direction);
         let fit = match (matched, self.tentative) {
+            (false, _) if self.assumed => Fit::Assumed,
             (false, _) => Fit::No,
             (true, true) => Fit::Tentative,
             (true, false) => Fit::Marked,
@@ -212,18 +220,22 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
         let (next, rest) = direction.next(parts);
         let nests = next.simple.iter().any(Simple::holds_selectors);
         let tentative = self.tentative;
+        let assumed = std::mem::replace(&mut self.assumed, false);
         self.tentative |= nests;
         let fits_compound = self.compound(next, el);
         self.tentative = tentative;
+        self.assumed = assumed;
         let matched = fits_compound
             && match direction {
                 Direction::Backward => self.before(next, rest, el),
                 Direction::Forward => rest.is_empty() || self.after(rest, el),
             };
+        if nests && !tentative && (matched || assumed && fits_compound) {
+            self.assumed = false;
+            self.compound(next, el);
+            self.assumed = assumed;
+        }
         if matched {
-            if nests && !tentative {
-                self.compound(next, el);
-            }
             self.mark(el);
             if !is_outer_global(self.source, next) {
                 self.marks.compound(next);
@@ -361,7 +373,7 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
                 "is" | "where" => {
                     let mut found = false;
                     for selector in selectors {
-                        found |= self.selects(selector, el) || self.assume(selector);
+                        found |= self.selects(selector, el) || self.assume(selector, el);
                     }
                     found
                 }
@@ -385,14 +397,21 @@ impl<'a, E: Element, M: Marks<E>> Matcher<'a, E, M> {
     }
 
     /// In `a :is(b c)`, `b` may be around `a`, which Svelte cannot tell. It takes an argument of
-    /// more than one compound as used, and scopes the compounds but not what their arguments hold.
-    fn assume(&mut self, selector: &ComplexSelector) -> bool {
+    /// more than one compound as used, scopes the compounds, and marks what the arguments of those
+    /// that fit select.
+    fn assume(&mut self, selector: &ComplexSelector, el: E) -> bool {
         if selector.parts.len() == 1 {
             return false;
         }
         self.marks.used(selector.id);
-        for relative in scoping(self.source, &selector.parts) {
+        let parts = scoping(self.source, &selector.parts);
+        for relative in parts {
             self.marks.compound(relative);
+        }
+        if !self.tentative {
+            self.assumed = true;
+            self.reach(parts, el, Direction::Backward);
+            self.assumed = false;
         }
         true
     }

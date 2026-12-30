@@ -6628,6 +6628,9 @@ https://svelte.dev/e/css_expected_identifier
 === 8 pattern/css/a-rule-between-markup-comment-tokens.svelte	emmet.txt
 0 words
 
+=== 8 pattern/css/assumed-arguments-that-hold-selectors.svelte	emmet.txt
+0 words
+
 === 8 pattern/css/attribute-selector-value-escapes.svelte	emmet.txt
 0 words
 

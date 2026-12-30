@@ -139012,6 +139012,55 @@ if (import.meta.hot) {
 }
 
 export default A_rule_between_markup_comment_tokens;
+=== 274 pattern/css/assumed-arguments-that-hold-selectors.svelte	css
+
+	.b.svelte-6po673:is(.f:where(.svelte-6po673) .b:where(.svelte-6po673):not(.x:where(.svelte-6po673) .y:where(.svelte-6po673))) {
+		color: red;
+	}
+
+	.c.svelte-6po673:where(.f:where(.svelte-6po673) :where(.svelte-6po673):has(+ .d:where(.svelte-6po673))) {
+		color: green;
+	}
+
+=== 1316 pattern/css/assumed-arguments-that-hold-selectors.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+
+Assumed_arguments_that_hold_selectors[$.FILENAME] = 'pattern/css/assumed-arguments-that-hold-selectors.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<section class="s svelte-6po673"><div class="a svelte-6po673"><p class="b svelte-6po673">x</p></div></section> <ul class="g"><li class="h">x</li><b class="c svelte-6po673">y</b><em class="d svelte-6po673">z</em></ul>`, 1), Assumed_arguments_that_hold_selectors[$.FILENAME], [
+	[1, 0, [[2, 1, [[2, 16]]]]],
+	[4, 0, [[4, 14], [4, 34], [4, 52]]]
+]);
+
+function Assumed_arguments_that_hold_selectors($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Assumed_arguments_that_hold_selectors);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+
+	$.next(2);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+if (import.meta.hot) {
+	Assumed_arguments_that_hold_selectors = $.hmr(Assumed_arguments_that_hold_selectors);
+
+	import.meta.hot.accept((module) => {
+		if (!module) return;
+
+		$.cleanup_styles('svelte-6po673');
+		Assumed_arguments_that_hold_selectors[$.HMR].update(module.default);
+	});
+}
+
+export default Assumed_arguments_that_hold_selectors;
 === 336 pattern/css/consecutive-and-column-combinators.svelte	css
 
 	a.svelte-1ggfu26 >> b:where(.svelte-1ggfu26) {
