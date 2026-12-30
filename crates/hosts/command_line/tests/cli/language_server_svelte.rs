@@ -198,9 +198,10 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
                      "position": { "line": line, "character": character } }),
         )
     };
-    // After the `<` of `<p>`: every element and four with a language, as the official server.
+    // After the `<` of `<p>`: every element and four with a language, as the official server. The
+    // editor asks again as a name is typed, which may be a component's.
     let offered = complete(&mut client, &app, 7, 1);
-    assert_eq!(offered["isIncomplete"], false);
+    assert_eq!(offered["isIncomplete"], true);
     let items = offered["items"].as_array().expect("items");
     assert_eq!(items.len(), 131);
     assert_eq!(items[0]["label"], "html");
@@ -212,6 +213,7 @@ fn an_element_completes_as_the_official_language_server_completes_it() {
     );
     // A component being typed, which only the loose parser reads, completes too.
     let offered = complete(&mut client, &typed, 1, 3);
+    assert_eq!(offered["isIncomplete"], false);
     let items = offered["items"].as_array().expect("items");
     assert_eq!(items.len(), 131);
     assert_eq!(
