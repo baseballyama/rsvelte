@@ -66,6 +66,7 @@ fn strings(
                 named.as_deref(),
                 &diagnostic,
             );
+            json.key("sets").write_string(component_sets.names());
             // The first of the `runes` and `css` functions that the official compiler had not
             // asked.
             match reached {
@@ -73,7 +74,6 @@ fn strings(
                 Reached::Names => json.key("before").write_string("css"),
                 Reached::Options | Reached::Analysis => &mut json,
             };
-            json.key("sets").write_string(component_sets.names());
             json.end_object();
             vec![json.finish()]
         }

@@ -291,8 +291,13 @@ function asking(options, ask, run) {
 						return 'svelte';
 					}
 				};
-	const first = run(given, asked);
-	if (thrown) throw thrown.error;
+	const compiled = (/** @type {Answers} */ answered) => {
+		current = answered;
+		const outcome = run(answered, asked);
+		if (thrown) throw thrown.error;
+		return outcome;
+	};
+	const first = compiled(given);
 	/** @type {Report | undefined} */
 	const report = first.length === 1 ? JSON.parse(first[0]) : undefined;
 	if (report?.before === 'runes') return first;
@@ -302,11 +307,7 @@ function asking(options, ask, run) {
 		return first;
 	}
 	const answered = answers(sets);
-	if (same(answered, given)) return first;
-	current = answered;
-	const second = run(answered, asked);
-	if (thrown) throw thrown.error;
-	return second;
+	return same(answered, given) ? first : compiled(answered);
 }
 
 /**
