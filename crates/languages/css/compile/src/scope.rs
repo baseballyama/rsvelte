@@ -357,12 +357,7 @@ impl Renderer<'_> {
                     );
                     self.comment(Span::new(block.end_offset - 1, block.end_offset), "/*");
                 } else if !global {
-                    self.prune(selectors);
-                    for selector in selectors {
-                        if self.used(selector) {
-                            self.selector(selector, inherited_bump, true);
-                        }
-                    }
+                    self.arguments(selectors, inherited_bump, true);
                     // A selector that scopes something bumps the rules inside, even an unused one.
                     child_bump |= selectors
                         .iter()
@@ -486,16 +481,22 @@ impl Renderer<'_> {
                     && !relative.global
                     && matches!(name.text(self.source), "is" | "where" | "has" | "not")
                 {
-                    let negated = name.text(self.source) == "not";
-                    if prune && !negated {
-                        self.prune(selectors);
-                    }
-                    for nested in selectors {
-                        if !prune || negated || self.used(nested) {
-                            self.selector(nested, bumped, prune && !negated);
-                        }
-                    }
+                    self.arguments(selectors, bumped, prune);
                 }
+            }
+        }
+    }
+
+    /// The selectors of a list. Svelte also writes the scopes an unused one holds, inside the
+    /// comment around it, but marks nothing more in it as unused.
+    fn arguments(&mut self, selectors: &[ComplexSelector], bumped: bool, prune: bool) {
+        if prune {
+            self.prune(selectors);
+        }
+        for selector in selectors {
+            let used = !prune || self.used(selector);
+            if used || self.mode != RenderMode::Minify {
+                self.selector(selector, bumped, prune && used);
             }
         }
     }

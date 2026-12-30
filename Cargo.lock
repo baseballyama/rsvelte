@@ -2555,6 +2555,7 @@ version = "0.14.2"
 dependencies = [
  "rsvelte_kernel",
  "rsvelte_stylesheet_syntax",
+ "rustc-hash",
 ]
 
 [[package]]

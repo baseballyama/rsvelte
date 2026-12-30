@@ -5,6 +5,7 @@
 
 use rsvelte_svelte_compile::{OutputIdentity, stylesheet};
 
+mod arguments;
 mod whitespace;
 
 fn scope_rules(markup: &str, rules: &str) -> String {

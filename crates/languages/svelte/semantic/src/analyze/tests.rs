@@ -343,3 +343,21 @@ fn a_deeply_nested_selector_is_matched_a_bounded_number_of_times() {
         });
     }
 }
+
+#[test]
+fn nested_selectors_match_each_element_a_bounded_number_of_times() {
+    // Without a memory of what was matched, each takes as many steps as there are ways to pick
+    // the elements of its levels.
+    let (depth, elements) = (12, 60);
+    let markup = format!("{}x{}", "<b>".repeat(elements), "</b>".repeat(elements));
+    for selector in [
+        format!("{}b{}", ":is(".repeat(depth), ") b".repeat(depth)),
+        format!("b{}b{}", ":has(".repeat(depth), ")".repeat(depth)),
+        vec!["b"; depth].join(" "),
+    ] {
+        let source = format!("{markup}<style>{selector} {{ color: red }}</style>");
+        analyzed(&source, |_, _, analysis| {
+            assert!(analysis.stylesheet_used[0], "{selector}");
+        });
+    }
+}

@@ -111,6 +111,53 @@ impl External<'_> {
     }
 }
 
+/// Per selector of a rule: whether a compound of its rule, or of one around it, can select an
+/// element outside the component, or the outermost holds a `:root` or a `:global(...)`.
+pub(super) fn names_outside(
+    source: &str,
+    sheet: &StyleSheet,
+    outside: &IndexVector<RuleIdentifier, bool>,
+) -> Vec<bool> {
+    fn walk(
+        source: &str,
+        rules: &[Rule],
+        around: Option<bool>,
+        reaches: &impl Fn(RuleIdentifier) -> bool,
+        out: &mut [bool],
+    ) {
+        for rule in rules {
+            let inside = if let RuleKind::Style { selectors, .. } = &rule.kind {
+                let mut parts = selectors.iter().flat_map(|selector| &selector.parts);
+                let found = around == Some(true)
+                    || parts.any(|part| {
+                        reaches_outside(source, part, reaches)
+                            || around.is_none() && holds_root_or_global(source, part)
+                    });
+                for selector in selectors {
+                    out[selector.id as usize] = found;
+                }
+                Some(found)
+            } else {
+                around
+            };
+            walk(source, &rule.children, inside, reaches, out);
+        }
+    }
+    let mut out = vec![false; sheet.selector_count as usize];
+    walk(source, &sheet.rules, None, &|rule| outside[rule], &mut out);
+    out
+}
+
+fn holds_root_or_global(source: &str, compound: &RelativeSelector) -> bool {
+    compound.simple.iter().any(|simple| match simple {
+        Simple::PseudoClass { arguments, .. } => {
+            simple.is_pseudo(source, &["root"])
+                || arguments.is_some() && simple.is_pseudo(source, &["global"])
+        }
+        _ => false,
+    })
+}
+
 /// Whether a compound adds to its `&` only what an element outside the component can meet: an
 /// attribute, a state or a pseudo-element.
 fn narrows_only(source: &str, compound: &RelativeSelector) -> bool {

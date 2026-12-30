@@ -47,6 +47,7 @@ pub(super) fn analyze(
         resolution,
         topology: OnceCell::new(),
         attributes: OnceCell::new(),
+        names_outside: OnceCell::new(),
         rules: OnceCell::new(),
         outside,
     };
@@ -64,22 +65,23 @@ pub(super) fn analyze(
             &mut analysis.stylesheet_used,
             &mut analysis.stylesheet_scoped,
             |used, scoped| {
-                for identifier in candidates.matching(selector, sheet, input.source_text) {
-                    let element = El {
-                        compiler_syntax_tree: input.compiler_syntax_tree,
-                        source_text: input.source_text,
-                        identifier,
-                        facts: &facts,
-                        nesting: &nesting,
-                        sheet,
-                    };
-                    let mut marks = Recorded {
-                        elements: &mut *elements_scoped,
-                        scoped: &mut *scoped,
-                        used: &mut *used,
-                    };
-                    matcher::matches_with(input.source_text, selector, element, &mut marks);
-                }
+                let marks = Recorded {
+                    elements: &mut *elements_scoped,
+                    scoped,
+                    used,
+                };
+                let elements =
+                    candidates
+                        .matching(selector, sheet, input.source_text)
+                        .map(|identifier| El {
+                            compiler_syntax_tree: input.compiler_syntax_tree,
+                            source_text: input.source_text,
+                            identifier,
+                            facts: &facts,
+                            nesting: &nesting,
+                            sheet,
+                        });
+                matcher::record(input.source_text, selector, elements, marks);
             },
         );
     });
@@ -93,11 +95,12 @@ struct Recorded<'a> {
 }
 
 impl Marks<El<'_>> for Recorded<'_> {
-    fn scoped(&mut self, element: El<'_>, relative: Option<&RelativeSelector>) {
+    fn element(&mut self, element: El<'_>) {
         self.elements[element.identifier] = true;
-        if let Some(relative) = relative {
-            (self.scoped)(relative.id);
-        }
+    }
+
+    fn compound(&mut self, relative: &RelativeSelector) {
+        (self.scoped)(relative.id);
     }
 
     fn used(&mut self, selector: u32) {
@@ -113,6 +116,7 @@ struct Facts<'a> {
     rules: OnceCell<IndexVector<RuleIdentifier, Option<&'a Rule>>>,
     /// Per parent rule: whether one of its selectors can select an element outside the component.
     outside: IndexVector<RuleIdentifier, bool>,
+    names_outside: OnceCell<Vec<bool>>,
 }
 
 impl<'a> Facts<'a> {
@@ -125,6 +129,14 @@ impl<'a> Facts<'a> {
             let mut rules = IndexVector::from_element_n(None, sheet.rule_count);
             index_rules(&sheet.rules, &mut rules);
             rules
+        })
+    }
+
+    /// Per selector: whether its rule or one around it names an element outside the component.
+    fn names_outside(&self) -> &[bool] {
+        self.names_outside.get_or_init(|| {
+            let sheet = (self.input.style).expect("stylesheet facts require a stylesheet");
+            external::names_outside(self.input.source_text, sheet, &self.outside)
         })
     }
 
