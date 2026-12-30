@@ -1,6 +1,6 @@
 // Builds a platform's release programs or addon with profile-guided optimization: an instrumented
 // build runs format, lint and typecheck over the corpus sources in pgo-training.json, the addon
-// also compile, and the release build reads the merged profile.
+// also compile and parse, and the release build reads the merged profile.
 //
 //   node tools/release/pgo.ts <programs|addon> --target <triple>
 //
@@ -188,11 +188,11 @@ function buildWithProfile(which: Build, target: string): void {
 	console.error(`profile: ${count} counted blocks`);
 	if (count < COUNT_FLOOR)
 		throw new Error(`the training ran almost nothing (${count} counted blocks)`);
-	// The programs have no compile command. Compile counts enough blocks to pass the floor alone, so
-	// it runs after that check.
+	// The programs have no compile or parse command. Compile counts enough blocks to pass the floor
+	// alone, so it runs after that check.
 	if (which === 'addon') {
 		trainCompile(training, target);
-		console.error(`profile with compile: ${merge(raw, profile)} counted blocks`);
+		console.error(`profile with compile and parse: ${merge(raw, profile)} counted blocks`);
 	}
 	fs.rmSync(training, { recursive: true });
 	const output = cargo(
