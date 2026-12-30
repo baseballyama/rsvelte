@@ -1,0 +1,3292 @@
+# rsvelte pack 1
+=== 6053 src/lib/edra/headless/components/Mermaid.svelte	css
+
+	.mermaid-wrapper {
+		margin-top: 1rem;
+		margin-bottom: 1rem;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		position: relative;
+	}
+	.edit-container.svelte-1hxe4f8 {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--edra-border);
+		border-radius: var(--edra-radius-lg);
+		overflow: hidden;
+		background-color: var(--edra-canvas);
+		height: 28rem;
+	}
+	.toolbar-header.svelte-1hxe4f8 {
+		border-bottom: 1px solid var(--edra-border);
+		background-color: var(--edra-canvas-soft);
+		padding: 0.375rem 0.75rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.header-left.svelte-1hxe4f8,
+	.header-right.svelte-1hxe4f8 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.text-ink {
+		color: var(--edra-ink);
+	}
+	.header-title.svelte-1hxe4f8 {
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--edra-mute);
+	}
+	.lines-count.svelte-1hxe4f8 {
+		color: var(--edra-mute);
+		font-size: 10px;
+	}
+	.divider.svelte-1hxe4f8 {
+		background-color: var(--edra-border);
+		margin-left: 0.25rem;
+		margin-right: 0.25rem;
+		height: 1rem;
+		width: 1px;
+	}
+	.btn-small.svelte-1hxe4f8 {
+		height: 1.75rem;
+		padding-left: 0.625rem;
+		padding-right: 0.625rem;
+		font-size: 0.75rem;
+	}
+	.editor-panels.svelte-1hxe4f8 {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+		overflow: hidden;
+	}
+	.editor-panel-left.svelte-1hxe4f8 {
+		flex: 1;
+		min-height: 0;
+		position: relative;
+	}
+	.editor-panel-left.border-right-only.svelte-1hxe4f8 {
+		border-right: 1px solid var(--edra-border);
+	}
+	.mermaid-code-editor.svelte-1hxe4f8 {
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 1rem;
+		font-family: var(--edra-font-mono);
+		resize: none;
+		border: none;
+		background-color: var(--edra-canvas-soft);
+		font-size: 13px;
+		line-height: 1.625;
+		color: var(--edra-ink);
+		outline: none;
+	}
+	.mermaid-code-editor.svelte-1hxe4f8::placeholder {
+		color: var(--edra-mute);
+	}
+	.keyboard-hints.svelte-1hxe4f8 {
+		position: absolute;
+		display: flex;
+		gap: 0.5rem;
+		font-size: 9px;
+		bottom: 0.5rem;
+		right: 0.5rem;
+		color: var(--edra-mute);
+	}
+	.editor-panel-right.svelte-1hxe4f8 {
+		flex: 1;
+		min-height: 0;
+		overflow: auto;
+		background-color: var(--edra-canvas);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem;
+		position: relative;
+	}
+	.error-box.svelte-1hxe4f8 {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		text-align: center;
+		max-width: 20rem;
+	}
+	.error-icon-wrapper.svelte-1hxe4f8 {
+		background-color: var(--edra-error-soft);
+		display: flex;
+		width: 2rem;
+		height: 2rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: var(--edra-radius-md);
+	}
+	.error-icon {
+		color: var(--edra-error);
+	}
+	.error-text.svelte-1hxe4f8 {
+		color: var(--edra-error);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+	.error-details.svelte-1hxe4f8 {
+		color: var(--edra-mute);
+		font-family: var(--edra-font-mono);
+		font-size: 10px;
+		line-height: 1.625;
+		max-height: 6rem;
+		overflow: auto;
+	}
+	.loading-box.svelte-1hxe4f8 {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.loading-spinner.svelte-1hxe4f8 {
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: 50%;
+		border: 2px solid var(--edra-border);
+		border-top-color: var(--edra-ink);
+		animation: svelte-1hxe4f8-spin 1s linear infinite;
+	}
+	@keyframes svelte-1hxe4f8-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	.loading-text.svelte-1hxe4f8 {
+		color: var(--edra-mute);
+		font-size: 10px;
+	}
+	.mermaid-preview.svelte-1hxe4f8 {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.mermaid-preview.svelte-1hxe4f8 svg {
+		max-width: 100%;
+		height: auto;
+	}
+	.preview-box.svelte-1hxe4f8 {
+		position: relative;
+		width: 100%;
+	}
+	.placeholder-button.svelte-1hxe4f8 {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		gap: 0.5rem;
+		border-radius: var(--edra-radius-lg);
+		border: 1px dashed var(--edra-border);
+		background-color: var(--edra-canvas-soft);
+		padding: 1rem;
+		transition: background-color 150ms ease;
+		min-height: 3.5rem;
+		cursor: pointer;
+	}
+	.placeholder-button.svelte-1hxe4f8:hover {
+		background-color: var(--edra-canvas-soft-2);
+	}
+	.text-mute {
+		color: var(--edra-mute);
+	}
+	.placeholder-text.svelte-1hxe4f8 {
+		color: var(--edra-mute);
+		font-size: 0.875rem;
+	}
+	.rendered-card.svelte-1hxe4f8 {
+		border: 1px solid var(--edra-border);
+		border-radius: var(--edra-radius-lg);
+		overflow: hidden;
+		background-color: var(--edra-canvas);
+	}
+	.mermaid-container.svelte-1hxe4f8 {
+		width: 100%;
+		overflow-x: auto;
+		padding: 1.5rem;
+		display: flex;
+		justify-content: center;
+		min-height: 6rem;
+		align-items: center;
+	}
+	.mermaid-container.svelte-1hxe4f8 svg {
+		max-width: 100%;
+		height: auto;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.rendered-error-footer.svelte-1hxe4f8 {
+		border-top: 1px solid var(--edra-border);
+		background-color: var(--edra-error-soft);
+		padding: 0.5rem 1rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.rendered-error-text.svelte-1hxe4f8 {
+		color: var(--edra-error);
+		font-size: 0.75rem;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.hover-actions.svelte-1hxe4f8 {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+	.preview-box.svelte-1hxe4f8:hover .hover-actions:where(.svelte-1hxe4f8) {
+		opacity: 1;
+	}
+	.success-icon {
+		color: var(--edra-success) !important;
+	}
+	.workflow-icon {
+		width: 1rem;
+		height: 1rem;
+		color: var(--edra-mute);
+	}
+	.tab-btn {
+		padding: 0.25rem 0.5rem !important;
+	}
+	.tab-icon {
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--edra-mute);
+	}
+	.text-icon {
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--edra-mute);
+	}
+	.alert-icon-size {
+		width: 1rem;
+		height: 1rem;
+	}
+	.hidden-element.svelte-1hxe4f8 {
+		display: none !important;
+	}
+
+=== 12647 src/lib/edra/headless/components/Mermaid.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount, onDestroy, tick } from 'svelte';
+import mermaid from 'mermaid';
+import { Tabs, TabsList, TabsTrigger } from '../primitives/tabs/index.ts';
+import { cn } from '$lib/utils.js';
+import Workflow from '@lucide/svelte/icons/workflow';
+import Pencil from '@lucide/svelte/icons/pencil';
+import Copy from '@lucide/svelte/icons/copy';
+import Check from '@lucide/svelte/icons/check';
+import Eye from '@lucide/svelte/icons/eye';
+import Code from '@lucide/svelte/icons/code';
+import Columns2 from '@lucide/svelte/icons/columns-2';
+import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+import { NodeViewWrapper } from '../../tiptap/index.js';
+import Tooltip from './Tooltip.svelte';
+import { Download } from '@lucide/svelte';
+
+export default function Mermaid($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const { node, editor, getPos } = $$props;
+
+		// The committed code from the document
+		const code = $.derived(() => node.textContent);
+
+		// Local editing state
+		let editCode = '';
+
+		let isEditing = false;
+		let mode = 'both';
+		let copied = false;
+
+		// Render state
+		let container = null;
+
+		let previewContainer = null;
+		let error = null;
+		let isRendering = false;
+
+		// Debounce
+		let debounceTimer;
+
+		let renderCounter = 0;
+
+		async function renderMermaid(target, source) {
+			if (!target || !source.trim()) {
+				if (target) target.innerHTML = '';
+
+				error = null;
+
+				return;
+			}
+
+			const thisRender = ++renderCounter;
+
+			isRendering = true;
+
+			const id = `mermaid-${crypto.randomUUID().slice(0, 8)}`;
+
+			try {
+				const { svg, bindFunctions } = await mermaid.render(id, source);
+
+				// Stale check — discard if a newer render was triggered
+				if (thisRender !== renderCounter) return;
+
+				target.innerHTML = svg;
+				bindFunctions?.(target);
+				error = null;
+			} catch(err) {
+				if (thisRender !== renderCounter) return;
+
+				error = err.message?.replace(/[\s\S]*?Syntax error in text[\s\S]*?mermaid version[\s\S]*$/m, '').trim() || err.message || 'Failed to render diagram';
+
+				// Clean up mermaid's orphaned SVG
+				document.getElementById(id)?.remove();
+			} finally {
+				if (thisRender === renderCounter) {
+					isRendering = false;
+				}
+			}
+		}
+
+		function debouncedRender(target, source, delay = 400) {
+			if (debounceTimer) clearTimeout(debounceTimer);
+
+			debounceTimer = setTimeout(() => renderMermaid(target, source), delay);
+		}
+
+		// Render inline preview when code changes (not editing)
+		// Render editor preview when editCode changes
+		onMount(() => {
+			if (container && code()) {
+				renderMermaid(container, code());
+			}
+		});
+
+		onDestroy(() => {
+			if (debounceTimer) clearTimeout(debounceTimer);
+		});
+
+		function enterEditMode() {
+			if (!editor.isEditable) return;
+
+			editCode = code();
+			isEditing = true;
+			error = null;
+		}
+
+		function handleSave() {
+			const trimmed = editCode.trim();
+
+			if (!trimmed) {
+				// Delete the node if empty
+				editor.chain().focus().deleteRange({ from: getPos() ?? 0, to: (getPos() ?? 0) + node.nodeSize }).run();
+			} else {
+				editor.chain().focus().insertContentAt({ from: getPos() ?? 0, to: (getPos() ?? 0) + node.nodeSize }, { type: 'mermaid', content: [{ type: 'text', text: trimmed }] }).run();
+			}
+
+			isEditing = false;
+		}
+
+		function handleCancel() {
+			isEditing = false;
+			error = null;
+		}
+
+		function handleEditorKeydown(e) {
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				handleCancel();
+			}
+
+			if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+				e.preventDefault();
+				handleSave();
+			}
+
+			// Prevent tiptap from handling Tab
+			if (e.key === 'Tab') {
+				e.preventDefault();
+
+				const target = e.target;
+				const start = target.selectionStart;
+				const end = target.selectionEnd;
+
+				editCode = editCode.substring(0, start) + '  ' + editCode.substring(end);
+
+				tick().then(() => {
+					target.selectionStart = target.selectionEnd = start + 2;
+				});
+			}
+		}
+
+		async function copyCode() {
+			const source = isEditing ? editCode : code();
+
+			if (!source) return;
+
+			await navigator.clipboard.writeText(source);
+			copied = true;
+			setTimeout(() => copied = false, 2000);
+		}
+
+		function downloadImage() {
+			const svgEl = container?.querySelector('svg');
+
+			if (!svgEl) return;
+
+			const svgString = new XMLSerializer().serializeToString(svgEl);
+			const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+			const DOMURL = window.URL || window.webkitURL || window;
+			const url = DOMURL.createObjectURL(svgBlob);
+			const rect = svgEl.getBoundingClientRect();
+			const viewBoxWidth = svgEl.viewBox?.baseVal?.width;
+			const viewBoxHeight = svgEl.viewBox?.baseVal?.height;
+			const width = viewBoxWidth && viewBoxWidth > 0 ? viewBoxWidth : rect.width || 800;
+			const height = viewBoxHeight && viewBoxHeight > 0 ? viewBoxHeight : rect.height || 600;
+			const dpr = window.devicePixelRatio || 1;
+			const image = new Image();
+
+			image.onload = () => {
+				const canvas = document.createElement('canvas');
+
+				canvas.width = width * dpr;
+				canvas.height = height * dpr;
+
+				const context = canvas.getContext('2d');
+
+				if (!context) return;
+
+				context.scale(dpr, dpr);
+				context.fillRect(0, 0, width, height);
+				context.drawImage(image, 0, 0, width, height);
+
+				const pngUrl = canvas.toDataURL('image/png');
+				const downloadLink = document.createElement('a');
+
+				downloadLink.href = pngUrl;
+				downloadLink.download = 'mermaid-diagram.png';
+				document.body.appendChild(downloadLink);
+				downloadLink.click();
+				document.body.removeChild(downloadLink);
+				DOMURL.revokeObjectURL(url);
+			};
+
+			image.src = url;
+		}
+
+		const lineCount = $.derived(() => (isEditing ? editCode : code())?.split('\n').length ?? 0);
+
+		NodeViewWrapper($$renderer, {
+			class: 'mermaid-wrapper',
+			contenteditable: false,
+			children: ($$renderer) => {
+				if (isEditing) {
+					$$renderer.push(`<!--[0--><div class="edit-container svelte-1hxe4f8"><div class="toolbar-header svelte-1hxe4f8"><div class="header-left svelte-1hxe4f8">`);
+					Workflow($$renderer, { class: 'workflow-icon text-ink' });
+					$$renderer.push(`<!----> <span class="header-title svelte-1hxe4f8">Mermaid</span> <span class="lines-count svelte-1hxe4f8">${$.escape(lineCount())} lines</span></div> <div class="header-right svelte-1hxe4f8">`);
+
+					Tabs($$renderer, {
+						value: mode,
+						onValueChange: (val) => mode = val,
+						children: ($$renderer) => {
+							TabsList($$renderer, {
+								children: ($$renderer) => {
+									TabsTrigger($$renderer, {
+										value: 'code',
+										class: 'tab-btn',
+										children: ($$renderer) => {
+											Code($$renderer, { class: 'tab-icon' });
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push(`<!----> `);
+
+									TabsTrigger($$renderer, {
+										value: 'both',
+										class: 'tab-btn',
+										children: ($$renderer) => {
+											Columns2($$renderer, { class: 'tab-icon' });
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push(`<!----> `);
+
+									TabsTrigger($$renderer, {
+										value: 'preview',
+										class: 'tab-btn',
+										children: ($$renderer) => {
+											Eye($$renderer, { class: 'tab-icon' });
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push(`<!---->`);
+								},
+								$$slots: { default: true }
+							});
+						},
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!----> <button class="edra-btn edra-btn-ghost edra-btn-icon-xs" title="Copy code">`);
+
+					if (copied) {
+						$$renderer.push('<!--[0-->');
+						Check($$renderer, { class: 'success-icon text-icon' });
+					} else {
+						$$renderer.push('<!--[-1-->');
+						Copy($$renderer, { class: 'text-icon' });
+					}
+
+					$$renderer.push(`<!--]--></button> <div class="divider svelte-1hxe4f8"></div> <button class="edra-btn edra-btn-ghost btn-small svelte-1hxe4f8">Cancel</button> <button class="edra-btn edra-btn-primary btn-small svelte-1hxe4f8">Apply</button></div></div> <div class="editor-panels svelte-1hxe4f8">`);
+
+					if (mode === 'both' || mode === 'code') {
+						$$renderer.push(`<!--[0--><div${$.attr_class(`editor-panel-left ${mode === 'both' ? 'border-right-only' : ''}`, 'svelte-1hxe4f8')}><textarea placeholder="graph TD
+  A[Start] --> B[End]"${$.attr('spellcheck', false)} class="mermaid-code-editor svelte-1hxe4f8">`);
+
+						const $$body = $.escape(editCode);
+
+						if ($$body) {
+							$$renderer.push(`${$$body}`);
+						} else {}
+
+						$$renderer.push(`</textarea> <div class="keyboard-hints svelte-1hxe4f8"><span>⌘↵ Apply</span> <span>Esc Cancel</span></div></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+
+					if (mode === 'both' || mode === 'preview') {
+						$$renderer.push(`<!--[0--><div class="editor-panel-right svelte-1hxe4f8">`);
+
+						if (error) {
+							$$renderer.push(`<!--[0--><div class="error-box svelte-1hxe4f8"><div class="error-icon-wrapper svelte-1hxe4f8">`);
+							TriangleAlert($$renderer, { class: 'error-icon alert-icon-size' });
+							$$renderer.push(`<!----></div> <p class="error-text svelte-1hxe4f8">Syntax Error</p> <p class="error-details svelte-1hxe4f8">${$.escape(error)}</p></div>`);
+						} else if (isRendering) {
+							$$renderer.push(`<!--[1--><div class="loading-box svelte-1hxe4f8"><div class="loading-spinner svelte-1hxe4f8"></div> <span class="loading-text svelte-1hxe4f8">Rendering...</span></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> <div${$.attr_class(`mermaid-preview ${error ? 'hidden-element' : ''}`, 'svelte-1hxe4f8')}></div></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				} else {
+					$$renderer.push(`<!--[-1--><div class="preview-box svelte-1hxe4f8">`);
+
+					if (!code() || code().trim() === '') {
+						$$renderer.push(`<!--[0--><button class="placeholder-button svelte-1hxe4f8">`);
+						Workflow($$renderer, { class: 'workflow-icon text-mute' });
+						$$renderer.push(`<!----> <span class="placeholder-text svelte-1hxe4f8"${$.attr('contenteditable', false)}>Click to add a Mermaid diagram</span></button>`);
+					} else {
+						$$renderer.push(`<!--[-1--><div class="rendered-card svelte-1hxe4f8"><div class="mermaid-container svelte-1hxe4f8"></div> `);
+
+						if (error) {
+							$$renderer.push(`<!--[0--><div class="rendered-error-footer svelte-1hxe4f8">`);
+							TriangleAlert($$renderer, { class: 'error-icon alert-icon-size' });
+							$$renderer.push(`<!----> <p class="rendered-error-text svelte-1hxe4f8">${$.escape(error)}</p></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--></div> `);
+
+						if (editor.isEditable) {
+							$$renderer.push(`<!--[0--><div class="hover-actions svelte-1hxe4f8">`);
+
+							Tooltip($$renderer, {
+								tooltip: 'Download Image',
+								children: ($$renderer) => {
+									$$renderer.push(`<button class="edra-btn edra-btn-ghost edra-btn-icon-xs" title="Download Image">`);
+									Download($$renderer, { class: 'text-icon' });
+									$$renderer.push(`<!----></button>`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Tooltip($$renderer, {
+								tooltip: 'Copy Code',
+								children: ($$renderer) => {
+									$$renderer.push(`<button class="edra-btn edra-btn-ghost edra-btn-icon-xs" title="Copy code">`);
+
+									if (copied) {
+										$$renderer.push('<!--[0-->');
+										Check($$renderer, { class: 'success-icon text-icon' });
+									} else {
+										$$renderer.push('<!--[-1-->');
+										Copy($$renderer, { class: 'text-icon' });
+									}
+
+									$$renderer.push(`<!--]--></button>`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----> `);
+
+							Tooltip($$renderer, {
+								tooltip: 'Edit Mode',
+								children: ($$renderer) => {
+									$$renderer.push(`<button class="edra-btn edra-btn-ghost edra-btn-icon-xs" title="Edit diagram">`);
+									Pencil($$renderer, { class: 'text-icon' });
+									$$renderer.push(`<!----></button>`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!----></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]-->`);
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		});
+	});
+}
+=== 3258 src/lib/edra/headless/components/menu/AI.svelte	css
+
+	.quick-action-item.svelte-1v5syb9 {
+		border: 0;
+		text-align: left;
+		background-color: transparent;
+		color: var(--edra-body);
+		cursor: default;
+		outline: none;
+		gap: 0.375rem;
+		border-radius: var(--edra-radius-sm);
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		padding: 0.375rem 0.5rem;
+		font-size: 0.875rem;
+		transition: background-color 150ms ease;
+	}
+	.quick-action-item.active.svelte-1v5syb9 {
+		background-color: var(--edra-canvas-soft-2);
+		color: var(--edra-ink);
+	}
+	.action-icon {
+		width: 1rem;
+		height: 1rem;
+	}
+	.action-label.svelte-1v5syb9 {
+		flex: 1;
+		font-weight: 500;
+		margin-left: 0.5rem;
+	}
+	.enter-badge.svelte-1v5syb9 {
+		background-color: var(--edra-canvas);
+		color: var(--edra-mute);
+		font-size: 10px;
+		border: 1px solid var(--edra-border);
+		padding: 2px 6px;
+		border-radius: var(--edra-radius-sm);
+	}
+	.ai-bubble-container {
+		position: absolute;
+		background-color: var(--edra-canvas);
+		max-height: 30rem;
+		max-width: 48rem;
+		width: fit-content;
+		box-shadow: var(--edra-shadow-5);
+		border-radius: var(--edra-radius-lg);
+		z-index: 100;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--edra-border);
+		padding: 0;
+	}
+	.status-message-bar.svelte-1v5syb9 {
+		color: var(--edra-body);
+		background-color: var(--edra-canvas-soft);
+		border-top-left-radius: var(--edra-radius-lg);
+		border-top-right-radius: var(--edra-radius-lg);
+		padding: 0.375rem 0.75rem;
+		font-size: 0.75rem;
+		border-bottom: 1px solid var(--edra-border);
+	}
+	.panel-width.svelte-1v5syb9 {
+		width: 24rem;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+	.form-wrapper.svelte-1v5syb9 {
+		border-bottom: 1px solid var(--edra-border);
+		padding: 0.75rem;
+		display: flex;
+		align-items: start;
+		gap: 0.5rem;
+	}
+	.input-textarea.svelte-1v5syb9 {
+		border: 0;
+		outline: none;
+		resize: none;
+		height: auto;
+		max-height: 10rem;
+		background-color: transparent;
+		color: var(--edra-ink);
+		font-size: 0.875rem;
+		width: 100%;
+	}
+	.input-textarea.svelte-1v5syb9::placeholder {
+		color: var(--edra-mute);
+	}
+	.send-btn.svelte-1v5syb9 {
+		border-radius: var(--edra-radius-pill);
+		width: 2rem;
+		height: 2rem;
+		flex-shrink: 0;
+	}
+	.actions-list.svelte-1v5syb9 {
+		max-height: 18rem;
+		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		padding: 0.375rem;
+	}
+	.loading-inner-wrapper.svelte-1v5syb9 {
+		border-radius: var(--edra-radius-sm);
+		padding: 2px;
+	}
+	.loading-row.svelte-1v5syb9 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem;
+	}
+	.sparkle-icon {
+		width: 1rem;
+		height: 1rem;
+	}
+	.animate-sparkle {
+		color: var(--edra-ink);
+		animation: svelte-1v5syb9-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+	}
+	@keyframes svelte-1v5syb9-pulse {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.5;
+		}
+	}
+	.txt-ink.svelte-1v5syb9 {
+		color: var(--edra-ink);
+	}
+	.font-semibold.svelte-1v5syb9 {
+		font-weight: 600;
+	}
+	.confirmation-row.svelte-1v5syb9 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem;
+		border-radius: var(--edra-radius-lg);
+	}
+	.h-8-btn.svelte-1v5syb9 {
+		height: 2rem;
+		padding-left: 0.625rem;
+		padding-right: 0.625rem;
+	}
+	.text-xs-btn.svelte-1v5syb9 {
+		font-size: 0.75rem;
+	}
+
+=== 16278 src/lib/edra/headless/components/menu/AI.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+import {
+	BubbleMenu,
+	getEditor,
+	removeAIHighlight,
+	useEditorTransaction
+} from '../../../tiptap/index.js';
+
+import {
+	AIState,
+	CONTINUE_WRITING_PROMPT,
+	FIX_GRAMMAR_PROMPT,
+	IMPROVE_WRITING_PROMPT,
+	MAKE_LONGER_PROMPT,
+	MAKE_SHORTER_PROMPT,
+	SIMPLIFY_LANGUAGE_PROMPT,
+	SOLVE_PROBLEM_PROMPT,
+	SUMMARIZE_PROMPT
+} from '../../../commands/index.js';
+
+import { fade, slide } from 'svelte/transition';
+
+import {
+	Sparkle,
+	Check,
+	CornerDownLeft,
+	Copy,
+	RotateCcw,
+	Trash2,
+	Brain,
+	ArrowDownWideNarrow,
+	CheckCheck,
+	Feather,
+	PenLine,
+	RefreshCcwDot,
+	Sparkles,
+	TextWrap,
+	Send
+} from '@lucide/svelte';
+
+export default function AI($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let inputTag = null;
+		const editor = getEditor();
+		let inputValue = '';
+		let aiState = AIState.Idle;
+		let aiResponse = '';
+		let activeOptionIndex = 0;
+		let generating = false;
+		let statusMessage = '';
+
+		// Position tracking for inline editor streaming
+		let originalFrom = 0;
+
+		let aiContentFrom = 0;
+		let aiContentTo = 0;
+		let lastPrompt = '';
+		let updateTimer = null;
+		const activeCallAI = $.derived(() => editor.extensionManager.extensions.find((e) => e.name === 'ai-highlight')?.options?.callAI);
+		const transaction = useEditorTransaction(editor);
+
+		function showStatus(msg, duration = 3000) {
+			statusMessage = msg;
+
+			setTimeout(
+				() => {
+					statusMessage = '';
+				},
+				duration
+			);
+		}
+
+		function isAIActive() {
+			void transaction.version;
+
+			return editor.isActive('ai-highlight');
+		}
+
+		function getAIHighlightedText() {
+			void transaction.version;
+
+			let range = { from: -1, to: -1 };
+
+			editor.state.doc.descendants((node, pos) => {
+				if (node.marks.some((mark) => mark.type.name === 'ai-highlight')) {
+					if (range.from === -1) range.from = pos;
+
+					range.to = pos + node.nodeSize;
+				}
+			});
+
+			if (range.from === -1 || range.to === -1) return undefined;
+
+			const slice = editor.view.state.doc.cut(range.from, range.to);
+
+			if (editor.markdown) return editor.markdown.serialize(slice.toJSON());
+
+			return editor.state.doc.textBetween(range.from, range.to);
+		}
+
+		async function processText(type) {
+			const selectedText = getAIHighlightedText();
+
+			if (!selectedText || selectedText.trim().length === 0) {
+				showStatus('Can not get the selected content from editor');
+
+				return;
+			}
+
+			try {
+				let prompt = '';
+
+				switch (type) {
+					case 'shorter':
+						prompt = MAKE_SHORTER_PROMPT(selectedText);
+						break;
+
+					case 'longer':
+						prompt = MAKE_LONGER_PROMPT(selectedText);
+						break;
+
+					case 'summarize':
+						prompt = SUMMARIZE_PROMPT(selectedText);
+						break;
+
+					case 'grammer':
+						prompt = FIX_GRAMMAR_PROMPT(selectedText);
+						break;
+
+					case 'continue':
+						prompt = CONTINUE_WRITING_PROMPT(selectedText);
+						break;
+
+					case 'solve':
+						prompt = SOLVE_PROBLEM_PROMPT(selectedText);
+						break;
+
+					case 'improve':
+						prompt = IMPROVE_WRITING_PROMPT(selectedText);
+						break;
+
+					case 'simplify':
+						prompt = SIMPLIFY_LANGUAGE_PROMPT(selectedText);
+						break;
+				}
+
+				aiState = AIState.Confirmation;
+				await generateAIContent(prompt);
+			} catch(error) {
+				aiState = AIState.Idle;
+				console.error(error);
+				showStatus('Something went wrong!');
+			}
+		}
+
+		async function handleSubmit(e) {
+			if (e) e.preventDefault();
+			if (!inputValue || inputValue.trim().length === 0) return;
+
+			const text = getAIHighlightedText() || '';
+
+			try {
+				const prompt = `${text}\n\n\n${inputValue}`;
+
+				inputValue = '';
+
+				if (inputTag) inputTag.style.height = 'auto';
+
+				aiState = AIState.Confirmation;
+				await generateAIContent(prompt);
+			} catch(error) {
+				aiState = AIState.Idle;
+				console.error(error);
+				showStatus('Something went wrong!');
+			}
+		}
+
+		async function generateAIContent(prompt, isRetry = false) {
+			void transaction.version;
+			generating = true;
+			lastPrompt = prompt;
+			aiResponse = '';
+
+			if (!isRetry) {
+				// Save current selection positions
+				const { from, to } = editor.state.selection;
+
+				originalFrom = from;
+
+				// Calculate insertion position: right after the top-level block containing the selection end
+				const to_ = editor.state.doc.resolve(to);
+
+				const depth = Math.min(to_.depth, 1) || 1;
+
+				aiContentFrom = to_.after(depth);
+				aiContentTo = aiContentFrom;
+			} else {
+				aiContentTo = aiContentFrom;
+			}
+
+			try {
+				const onChunk = (chunk) => {
+					aiResponse += chunk;
+					scheduleEditorUpdate();
+				};
+
+				const onError = (error) => {
+					showStatus('Something went wrong when calling AI.');
+					console.error(error);
+					cleanupAIContent();
+					aiState = AIState.Idle;
+					aiResponse = '';
+					generating = false;
+				};
+
+				if (activeCallAI()) {
+					await activeCallAI()(prompt, onChunk, onError);
+				}
+
+				// Final flush to ensure all content is rendered in the editor
+				flushEditorUpdate();
+			} finally {
+				generating = false;
+			}
+		}
+
+		/** Throttle editor updates to ~100ms to avoid excessive transactions */
+		function scheduleEditorUpdate() {
+			if (updateTimer) return;
+
+			updateTimer = setTimeout(
+				() => {
+					flushEditorUpdate();
+					updateTimer = null;
+				},
+				100
+			);
+		}
+
+		/** Insert or replace the AI content region in the editor with the accumulated response */
+		function flushEditorUpdate() {
+			void transaction.version;
+
+			if (updateTimer) {
+				clearTimeout(updateTimer);
+				updateTimer = null;
+			}
+
+			if (!aiResponse) return;
+
+			try {
+				const oldDocSize = editor.state.doc.content.size;
+
+				if (aiContentFrom >= aiContentTo) {
+					// First insert — no existing AI content to replace
+					editor.chain().command(({ tr }) => {
+						tr.setMeta('addToHistory', false);
+
+						return true;
+					}).insertContentAt(aiContentFrom, aiResponse, { contentType: 'markdown' }).run();
+				} else {
+					// Replace existing AI content with the updated (longer) response
+					editor.chain().command(({ tr }) => {
+						tr.setMeta('addToHistory', false);
+
+						return true;
+					}).insertContentAt({ from: aiContentFrom, to: aiContentTo }, aiResponse, { contentType: 'markdown' }).run();
+				}
+
+				const newDocSize = editor.state.doc.content.size;
+
+				// The content AFTER the AI region is unchanged, so:
+				// newAiContentTo = newDocSize - (oldDocSize - oldAiContentTo)
+				aiContentTo = newDocSize - (oldDocSize - aiContentTo);
+
+				// Highlight the AI-generated content with a distinct color
+				const tr = editor.state.tr;
+
+				tr.setMeta('addToHistory', false);
+				tr.addMark(aiContentFrom, aiContentTo, editor.state.schema.marks['ai-highlight'].create({ color: 'var(--edra-canvas-soft-2)' }));
+				editor.view.dispatch(tr);
+
+				// Move cursor to end of AI content so bubble menu follows it
+				if (aiContentTo > 1) {
+					editor.commands.setTextSelection(aiContentTo - 1);
+				}
+			} catch(error) {
+				console.error('Error updating editor with AI content:', error);
+			}
+		}
+
+		/** Remove AI-generated content from the editor (without adding to undo history) */
+		function cleanupAIContent() {
+			void transaction.version;
+
+			if (aiContentFrom < aiContentTo) {
+				try {
+					editor.chain().command(({ tr }) => {
+						tr.setMeta('addToHistory', false);
+
+						return true;
+					}).deleteRange({ from: aiContentFrom, to: aiContentTo }).run();
+
+					aiContentTo = aiContentFrom;
+				} catch(error) {
+					console.error('Error cleaning up AI content:', error);
+				}
+			}
+		}
+
+		/** Replace: delete original selection, keep AI text */
+		function replaceSelection() {
+			void transaction.version;
+
+			try {
+				const response = aiResponse;
+
+				// Delete everything from original selection start to AI content end
+				editor.chain().deleteRange({ from: originalFrom, to: aiContentTo }).run();
+
+				// Insert the AI response at the original position
+				editor.chain().insertContentAt(originalFrom, response, { contentType: 'markdown' }).run();
+
+				removeAIHighlight(editor);
+				aiState = AIState.Idle;
+				aiResponse = '';
+			} catch(error) {
+				console.error(error);
+				showStatus('Unable to replace. Copy and paste manually.');
+			}
+		}
+
+		/** Insert below: AI text is already below the selection — just accept */
+		function insertNext() {
+			removeAIHighlight(editor);
+			aiState = AIState.Idle;
+			aiResponse = '';
+		}
+
+		/** Copy AI response to clipboard */
+		function copyToClipboard() {
+			window.navigator.clipboard.writeText(aiResponse);
+			showStatus('Copied to clipboard');
+		}
+
+		/** Retry: delete AI content, re-run with same prompt */
+		function retry() {
+			cleanupAIContent();
+			aiResponse = '';
+
+			if (lastPrompt) {
+				generateAIContent(lastPrompt, true);
+			}
+		}
+
+		/** Discard: delete AI content, keep original, reset */
+		function discardChanges() {
+			cleanupAIContent();
+			removeAIHighlight(editor);
+			aiState = AIState.Idle;
+			aiResponse = '';
+		}
+
+		/** Close AI: full cleanup */
+		function closeAI() {
+			if (generating) {
+				generating = false;
+			}
+
+			cleanupAIContent();
+			removeAIHighlight(editor);
+			aiState = AIState.Idle;
+			aiResponse = '';
+			lastPrompt = '';
+		}
+
+		const quickActions = [
+			{
+				id: 'improve',
+				label: 'Improve writing',
+				icon: Sparkles,
+				handler: () => processText('improve')
+			},
+
+			{
+				id: 'grammer',
+				label: 'Fix spelling & grammar',
+				icon: CheckCheck,
+				handler: () => processText('grammer')
+			},
+
+			{
+				id: 'shorter',
+				label: 'Make shorter',
+				icon: ArrowDownWideNarrow,
+				handler: () => processText('shorter')
+			},
+
+			{
+				id: 'longer',
+				label: 'Make longer',
+				icon: TextWrap,
+				handler: () => processText('longer')
+			},
+
+			{
+				id: 'simplify',
+				label: 'Simplify language',
+				icon: Feather,
+				handler: () => processText('simplify')
+			},
+
+			{
+				id: 'summarize',
+				label: 'Summarize',
+				icon: RefreshCcwDot,
+				handler: () => processText('summarize')
+			},
+
+			{
+				id: 'continue',
+				label: 'Continue writing',
+				icon: PenLine,
+				handler: () => processText('continue')
+			},
+
+			{
+				id: 'solve',
+				label: 'Solve problem',
+				icon: Brain,
+				handler: () => processText('solve')
+			}
+		];
+
+		function scrollActiveOptionIntoView() {
+			setTimeout(
+				() => {
+					const activeEl = document.querySelector('.quick-action-active');
+
+					if (activeEl) {
+						activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+					}
+				},
+				0
+			);
+		}
+
+		function handleKeydown(event) {
+			if (!isAIActive() && aiState !== AIState.Confirmation) return;
+
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				closeAI();
+
+				return;
+			}
+
+			if (aiState === AIState.Idle) {
+				const showQuickActions = isAIActive() && inputValue.trim()?.length === 0;
+
+				if (showQuickActions) {
+					if (event.key === 'ArrowDown') {
+						event.preventDefault();
+						activeOptionIndex = (activeOptionIndex + 1) % quickActions.length;
+						scrollActiveOptionIntoView();
+
+						return;
+					}
+
+					if (event.key === 'ArrowUp') {
+						event.preventDefault();
+						activeOptionIndex = (activeOptionIndex - 1 + quickActions.length) % quickActions.length;
+						scrollActiveOptionIntoView();
+
+						return;
+					}
+
+					if (event.key === 'Enter') {
+						event.preventDefault();
+						quickActions[activeOptionIndex].handler();
+
+						return;
+					}
+				} else {
+					if (event.key === 'Enter' && !event.shiftKey) {
+						event.preventDefault();
+						handleSubmit();
+
+						return;
+					}
+				}
+			}
+		}
+
+		function handleInput(e) {
+			const target = e.target;
+
+			target.style.height = `${target.scrollHeight}px`;
+		}
+
+		function MenuButton($$renderer, action, idx) {
+			const Icon = action.icon;
+
+			$$renderer.push(`<button${$.attr_class(`quick-action-item ${activeOptionIndex === idx ? 'active quick-action-active' : ''}`, 'svelte-1v5syb9')}>`);
+
+			if (Icon) {
+				$$renderer.push('<!--[-->');
+				Icon($$renderer, { class: 'action-icon' });
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` <span class="action-label svelte-1v5syb9">${$.escape(action.label)}</span> `);
+
+			if (activeOptionIndex === idx) {
+				$$renderer.push(`<!--[0--><span class="enter-badge svelte-1v5syb9">Enter</span>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></button>`);
+		}
+
+		BubbleMenu($$renderer, {
+			editor,
+			pluginKey: 'ai-bubble-menu',
+			shouldShow: (props) => {
+				const { editor: propsEditor, view } = props;
+
+				if (!propsEditor || !propsEditor.isEditable || propsEditor.isDestroyed) return false;
+				if (!view || propsEditor.view.dragging) return false;
+
+				// Always show during AI confirmation (streaming or action bar)
+				if (aiState === AIState.Confirmation) return true;
+
+				if (propsEditor.isActive('ai-highlight')) return true;
+
+				removeAIHighlight(propsEditor);
+				aiState = AIState.Idle;
+				aiResponse = '';
+
+				return false;
+			},
+			class: 'ai-bubble-container',
+			options: {
+				strategy: 'absolute',
+				autoPlacement: { allowedPlacements: ['bottom-start', 'top-start'] },
+				scrollTarget: editor.view.dom.parentElement ?? window,
+				onShow() {
+					activeOptionIndex = 0;
+					inputTag?.focus({ preventScroll: true });
+				},
+
+				onHide() {
+					inputTag?.blur();
+				}
+			},
+
+			children: ($$renderer) => {
+				if (statusMessage) {
+					$$renderer.push(`<!--[0--><div class="status-message-bar svelte-1v5syb9">${$.escape(statusMessage)}</div>`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (aiState === AIState.Idle) {
+					$$renderer.push(`<!--[0--><div class="panel-width svelte-1v5syb9"><form class="form-wrapper svelte-1v5syb9"><textarea${$.attr('rows', 1)} placeholder="Ask AI anything..." class="input-textarea svelte-1v5syb9">`);
+
+					const $$body = $.escape(inputValue);
+
+					if ($$body) {
+						$$renderer.push(`${$$body}`);
+					} else {}
+
+					$$renderer.push(`</textarea> <button type="submit" class="edra-btn edra-btn-primary edra-btn-icon send-btn svelte-1v5syb9">`);
+					Send($$renderer, { class: 'action-icon' });
+					$$renderer.push(`<!----></button></form> `);
+
+					if (isAIActive() && inputValue.trim()?.length === 0) {
+						$$renderer.push(`<!--[0--><div class="actions-list svelte-1v5syb9"><!--[-->`);
+
+						const each_array = $.ensure_array_like(quickActions);
+
+						for (let idx = 0, $$length = each_array.length; idx < $$length; idx++) {
+							let action = each_array[idx];
+
+							MenuButton($$renderer, action, idx);
+						}
+
+						$$renderer.push(`<!--]--></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div>`);
+				} else if (aiState === AIState.Confirmation) {
+					$$renderer.push('<!--[1-->');
+
+					if (generating) {
+						$$renderer.push(`<!--[0--><div class="loading-inner-wrapper svelte-1v5syb9"><div class="loading-row svelte-1v5syb9">`);
+						Sparkle($$renderer, { class: 'animate-sparkle sparkle-icon' });
+						$$renderer.push(`<!----> <span class="txt-ink font-semibold svelte-1v5syb9">AI is writing...</span></div></div>`);
+					} else {
+						$$renderer.push(`<!--[-1--><div class="confirmation-row svelte-1v5syb9"><button class="edra-btn edra-btn-primary h-8-btn text-xs-btn svelte-1v5syb9">`);
+						Check($$renderer, { class: 'action-icon' });
+						$$renderer.push(`<!----> Replace</button> <button class="edra-btn h-8-btn text-xs-btn svelte-1v5syb9">`);
+						CornerDownLeft($$renderer, { class: 'action-icon' });
+						$$renderer.push(`<!----> Insert</button> <button class="edra-btn h-8-btn text-xs-btn svelte-1v5syb9">`);
+						Copy($$renderer, { class: 'action-icon' });
+						$$renderer.push(`<!----> Copy</button> <button class="edra-btn h-8-btn text-xs-btn svelte-1v5syb9">`);
+						RotateCcw($$renderer, { class: 'action-icon' });
+						$$renderer.push(`<!----> Retry</button> <button class="edra-btn edra-btn-destructive h-8-btn text-xs-btn svelte-1v5syb9">`);
+						Trash2($$renderer, { class: 'action-icon' });
+						$$renderer.push(`<!----> Discard</button></div>`);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		});
+	});
+}
+=== 384 src/lib/edra/headless/components/menu/AI.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 463,
+			"column": 1,
+			"character": 11672
+		},
+		"end": {
+			"line": 463,
+			"column": 28,
+			"character": 11699
+		}
+	}
+]
+
+=== 16306 src/lib/edra/shadcn/components/Mermaid.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount, onDestroy, tick } from 'svelte';
+import mermaid from 'mermaid';
+import { Button } from '$lib/components/ui/button/index.js';
+import * as Tabs from '$lib/components/ui/tabs/index.js';
+import { cn } from '$lib/utils.js';
+import Workflow from '@lucide/svelte/icons/workflow';
+import Pencil from '@lucide/svelte/icons/pencil';
+import Copy from '@lucide/svelte/icons/copy';
+import Check from '@lucide/svelte/icons/check';
+import Eye from '@lucide/svelte/icons/eye';
+import Code from '@lucide/svelte/icons/code';
+import Columns2 from '@lucide/svelte/icons/columns-2';
+import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+import { NodeViewWrapper } from '../../tiptap/index.js';
+import Tooltip from './Tooltip.svelte';
+import { Download } from '@lucide/svelte';
+
+export default function Mermaid($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const { node, editor, getPos } = $$props;
+
+		// The committed code from the document
+		const code = $.derived(() => node.textContent);
+
+		// Local editing state
+		let editCode = '';
+
+		let isEditing = false;
+		let mode = 'both';
+		let copied = false;
+
+		// Render state
+		let container = null;
+
+		let previewContainer = null;
+		let error = null;
+		let isRendering = false;
+
+		// Debounce
+		let debounceTimer;
+
+		let renderCounter = 0;
+
+		async function renderMermaid(target, source) {
+			if (!target || !source.trim()) {
+				if (target) target.innerHTML = '';
+
+				error = null;
+
+				return;
+			}
+
+			const thisRender = ++renderCounter;
+
+			isRendering = true;
+
+			const id = `mermaid-${crypto.randomUUID().slice(0, 8)}`;
+
+			try {
+				const { svg, bindFunctions } = await mermaid.render(id, source);
+
+				// Stale check — discard if a newer render was triggered
+				if (thisRender !== renderCounter) return;
+
+				target.innerHTML = svg;
+				bindFunctions?.(target);
+				error = null;
+			} catch(err) {
+				if (thisRender !== renderCounter) return;
+
+				error = err.message?.replace(/[\s\S]*?Syntax error in text[\s\S]*?mermaid version[\s\S]*$/m, '').trim() || err.message || 'Failed to render diagram';
+
+				// Clean up mermaid's orphaned SVG
+				document.getElementById(id)?.remove();
+			} finally {
+				if (thisRender === renderCounter) {
+					isRendering = false;
+				}
+			}
+		}
+
+		function debouncedRender(target, source, delay = 400) {
+			if (debounceTimer) clearTimeout(debounceTimer);
+
+			debounceTimer = setTimeout(() => renderMermaid(target, source), delay);
+		}
+
+		// Render inline preview when code changes (not editing)
+		// Render editor preview when editCode changes
+		onMount(() => {
+			if (container && code()) {
+				renderMermaid(container, code());
+			}
+		});
+
+		onDestroy(() => {
+			if (debounceTimer) clearTimeout(debounceTimer);
+		});
+
+		function enterEditMode() {
+			if (!editor.isEditable) return;
+
+			editCode = code();
+			isEditing = true;
+			error = null;
+		}
+
+		function handleSave() {
+			const trimmed = editCode.trim();
+
+			if (!trimmed) {
+				// Delete the node if empty
+				editor.chain().focus().deleteRange({ from: getPos() ?? 0, to: (getPos() ?? 0) + node.nodeSize }).run();
+			} else {
+				editor.chain().focus().insertContentAt({ from: getPos() ?? 0, to: (getPos() ?? 0) + node.nodeSize }, { type: 'mermaid', content: [{ type: 'text', text: trimmed }] }).run();
+			}
+
+			isEditing = false;
+		}
+
+		function handleCancel() {
+			isEditing = false;
+			error = null;
+		}
+
+		function handleEditorKeydown(e) {
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				handleCancel();
+			}
+
+			if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+				e.preventDefault();
+				handleSave();
+			}
+
+			// Prevent tiptap from handling Tab
+			if (e.key === 'Tab') {
+				e.preventDefault();
+
+				const target = e.target;
+				const start = target.selectionStart;
+				const end = target.selectionEnd;
+
+				editCode = editCode.substring(0, start) + '  ' + editCode.substring(end);
+
+				tick().then(() => {
+					target.selectionStart = target.selectionEnd = start + 2;
+				});
+			}
+		}
+
+		async function copyCode() {
+			const source = isEditing ? editCode : code();
+
+			if (!source) return;
+
+			await navigator.clipboard.writeText(source);
+			copied = true;
+			setTimeout(() => copied = false, 2000);
+		}
+
+		function downloadImage() {
+			const svgEl = container?.querySelector('svg');
+
+			if (!svgEl) return;
+
+			const svgString = new XMLSerializer().serializeToString(svgEl);
+			const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+			const DOMURL = window.URL || window.webkitURL || window;
+			const url = DOMURL.createObjectURL(svgBlob);
+			const rect = svgEl.getBoundingClientRect();
+			const viewBoxWidth = svgEl.viewBox?.baseVal?.width;
+			const viewBoxHeight = svgEl.viewBox?.baseVal?.height;
+			const width = viewBoxWidth && viewBoxWidth > 0 ? viewBoxWidth : rect.width || 800;
+			const height = viewBoxHeight && viewBoxHeight > 0 ? viewBoxHeight : rect.height || 600;
+			const dpr = window.devicePixelRatio || 1;
+			const image = new Image();
+
+			image.onload = () => {
+				const canvas = document.createElement('canvas');
+
+				canvas.width = width * dpr;
+				canvas.height = height * dpr;
+
+				const context = canvas.getContext('2d');
+
+				if (!context) return;
+
+				context.scale(dpr, dpr);
+
+				// Fill white background
+				context.fillRect(0, 0, width, height);
+
+				context.drawImage(image, 0, 0, width, height);
+
+				const pngUrl = canvas.toDataURL('image/png');
+				const downloadLink = document.createElement('a');
+
+				downloadLink.href = pngUrl;
+				downloadLink.download = 'mermaid-diagram.png';
+				document.body.appendChild(downloadLink);
+				downloadLink.click();
+				document.body.removeChild(downloadLink);
+				DOMURL.revokeObjectURL(url);
+			};
+
+			image.src = url;
+		}
+
+		const lineCount = $.derived(() => (isEditing ? editCode : code())?.split('\n').length ?? 0);
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			NodeViewWrapper($$renderer, {
+				class: 'group relative my-4! flex w-full flex-col items-center overflow-hidden rounded-lg transition-all duration-200',
+				contenteditable: false,
+				children: ($$renderer) => {
+					if (isEditing) {
+						$$renderer.push(`<!--[0--><div class="flex h-112 w-full flex-col overflow-hidden rounded-lg border bg-background"><div class="flex items-center justify-between border-b bg-muted/30 px-3 py-1.5"><div class="flex items-center gap-2">`);
+						Workflow($$renderer, { class: 'size-3.5 text-primary' });
+						$$renderer.push(`<!----> <span class="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Mermaid</span> <span class="text-[10px] text-muted-foreground/50">${$.escape(lineCount())} lines</span></div> <div class="flex items-center gap-1">`);
+
+						if (Tabs.Root) {
+							$$renderer.push('<!--[-->');
+
+							Tabs.Root($$renderer, {
+								get value() {
+									return mode;
+								},
+
+								set value($$value) {
+									mode = $$value;
+									$$settled = false;
+								},
+
+								children: ($$renderer) => {
+									if (Tabs.List) {
+										$$renderer.push('<!--[-->');
+
+										Tabs.List($$renderer, {
+											children: ($$renderer) => {
+												if (Tabs.Trigger) {
+													$$renderer.push('<!--[-->');
+
+													Tabs.Trigger($$renderer, {
+														value: 'code',
+														class: 'px-2 py-1',
+														children: ($$renderer) => {
+															Code($$renderer, {});
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+
+												$$renderer.push(` `);
+
+												if (Tabs.Trigger) {
+													$$renderer.push('<!--[-->');
+
+													Tabs.Trigger($$renderer, {
+														value: 'both',
+														class: 'px-2 py-1',
+														children: ($$renderer) => {
+															Columns2($$renderer, {});
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+
+												$$renderer.push(` `);
+
+												if (Tabs.Trigger) {
+													$$renderer.push('<!--[-->');
+
+													Tabs.Trigger($$renderer, {
+														value: 'preview',
+														class: 'px-2 py-1',
+														children: ($$renderer) => {
+															Eye($$renderer, {});
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						Button($$renderer, {
+							size: 'icon-sm',
+							variant: 'ghost',
+							onclick: copyCode,
+							title: 'Copy code',
+							children: ($$renderer) => {
+								if (copied) {
+									$$renderer.push('<!--[0-->');
+									Check($$renderer, { class: 'text-green-500' });
+								} else {
+									$$renderer.push('<!--[-1-->');
+									Copy($$renderer, {});
+								}
+
+								$$renderer.push(`<!--]-->`);
+							},
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> <div class="mx-1 h-4 w-px bg-border"></div> `);
+
+						Button($$renderer, {
+							size: 'sm',
+							variant: 'ghost',
+							onclick: handleCancel,
+							children: ($$renderer) => {
+								$$renderer.push(`<!---->Cancel`);
+							},
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						Button($$renderer, {
+							size: 'sm',
+							onclick: handleSave,
+							children: ($$renderer) => {
+								$$renderer.push(`<!---->Apply`);
+							},
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----></div></div> <div class="flex min-h-0 flex-1 overflow-hidden">`);
+
+						if (mode === 'both' || mode === 'code') {
+							$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(cn('relative min-h-0 flex-1', mode === 'both' ? 'border-r' : '')))}><textarea placeholder="graph TD
+  A[Start] --> B[End]"${$.attr('spellcheck', false)} class="mermaid-code-editor size-full resize-none border-none bg-muted/20 p-4 font-mono text-[13px] leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/40">`);
+
+							const $$body = $.escape(editCode);
+
+							if ($$body) {
+								$$renderer.push(`${$$body}`);
+							} else {}
+
+							$$renderer.push(`</textarea> <div class="absolute right-2 bottom-2 flex items-center gap-2 text-[9px] text-muted-foreground/50"><span>⌘↵ Apply</span> <span>Esc Cancel</span></div></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> `);
+
+						if (mode === 'both' || mode === 'preview') {
+							$$renderer.push(`<!--[0--><div class="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-background p-6">`);
+
+							if (error) {
+								$$renderer.push(`<!--[0--><div class="flex max-w-xs flex-col items-center gap-2 text-center"><div class="flex size-8 items-center justify-center rounded-lg bg-destructive/10">`);
+								TriangleAlert($$renderer, { class: 'size-4 text-destructive' });
+								$$renderer.push(`<!----></div> <p class="text-xs font-medium text-destructive">Syntax Error</p> <p class="max-h-24 overflow-auto font-mono text-[10px] leading-relaxed text-muted-foreground">${$.escape(error)}</p></div>`);
+							} else if (isRendering && !previewContainer?.innerHTML) {
+								$$renderer.push(`<!--[1--><div class="flex flex-col items-center gap-2"><div class="size-5 animate-spin rounded-full border-2 border-muted-foreground/20 border-t-primary"></div> <span class="text-[10px] text-muted-foreground">Rendering...</span></div>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--> <div${$.attr_class($.clsx(cn('mermaid-preview flex items-center justify-center [&_svg]:h-auto [&_svg]:max-w-full', error ? 'hidden' : '')))}></div></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--></div></div>`);
+					} else {
+						$$renderer.push(`<!--[-1--><div class="group/preview relative w-full">`);
+
+						if (!code() || code().trim() === '') {
+							$$renderer.push(`<!--[0--><button class="flex min-h-14 w-full items-center gap-2 rounded-lg border border-dashed bg-muted/30 p-4 transition-colors hover:bg-muted/50">`);
+							Workflow($$renderer, { class: 'size-4 text-muted-foreground' });
+							$$renderer.push(`<!----> <span class="text-sm text-muted-foreground"${$.attr('contenteditable', false)}>Click to add a Mermaid diagram</span></button>`);
+						} else {
+							$$renderer.push(`<!--[-1--><div class="overflow-hidden rounded-lg border"><div class="mermaid-container flex min-h-24 w-full items-center justify-center overflow-x-auto p-6 [&amp;_svg]:mx-auto [&amp;_svg]:h-auto [&amp;_svg]:max-w-full"></div> `);
+
+							if (error) {
+								$$renderer.push(`<!--[0--><div class="flex items-center gap-2 border-t bg-destructive/5 px-4 py-2">`);
+								TriangleAlert($$renderer, { class: 'size-3.5 shrink-0 text-destructive' });
+								$$renderer.push(`<!----> <p class="truncate text-xs text-destructive">${$.escape(error)}</p></div>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--></div> `);
+
+							if (editor.isEditable) {
+								$$renderer.push(`<!--[0--><div class="absolute top-2 right-2 flex items-center gap-1 opacity-0 transition-opacity group-hover/preview:opacity-100">`);
+
+								Tooltip($$renderer, {
+									tooltip: 'Download Image',
+									children: ($$renderer) => {
+										Button($$renderer, {
+											size: 'icon-sm',
+											variant: 'ghost',
+											onclick: downloadImage,
+											title: 'Download Image',
+											children: ($$renderer) => {
+												Download($$renderer, { class: 'text-muted-foreground' });
+											},
+											$$slots: { default: true }
+										});
+									},
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Tooltip($$renderer, {
+									tooltip: 'Copy Code',
+									children: ($$renderer) => {
+										Button($$renderer, {
+											size: 'icon-sm',
+											variant: 'ghost',
+											onclick: copyCode,
+											title: 'Copy code',
+											children: ($$renderer) => {
+												if (copied) {
+													$$renderer.push('<!--[0-->');
+													Check($$renderer, { class: ' text-green-500' });
+												} else {
+													$$renderer.push('<!--[-1-->');
+													Copy($$renderer, { class: 'text-muted-foreground' });
+												}
+
+												$$renderer.push(`<!--]-->`);
+											},
+											$$slots: { default: true }
+										});
+									},
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								Tooltip($$renderer, {
+									tooltip: 'Edit Mode',
+									children: ($$renderer) => {
+										Button($$renderer, {
+											size: 'icon-sm',
+											variant: 'ghost',
+											onclick: enterEditMode,
+											title: 'Edit diagram',
+											children: ($$renderer) => {
+												Pencil($$renderer, { class: 'text-muted-foreground' });
+											},
+											$$slots: { default: true }
+										});
+									},
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----></div>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						$$renderer.push(`<!--]--></div>`);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				},
+				$$slots: { default: true }
+			});
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 5326 src/routes/docs/configuration/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { Button } from '$lib/components/ui/button/index.js';
+import { ArrowRight, ArrowLeft } from '@lucide/svelte';
+import Code from '$lib/components/custom/docs/Code.svelte';
+
+export default function _page($$renderer) {
+	const propsInterface = `import type { Extensions } from '@tiptap/core';
+
+export interface EdraEditorProps {
+	/** Custom extensions to add or override default Edra extensions */
+	extensions?: Extensions;
+
+	/** Callback invoked whenever the editor content or state changes */
+	onUpdate?: () => void;
+	
+	/**
+	 * When true, disables StarterKit history (undo/redo) for use with
+	 * Yjs Collaboration. Required because Collaboration handles its own history.
+	 */
+	collaborative?: boolean;
+
+	/**
+	 * Callback function to handle file uploads when a user drags/drops, pastes,
+	 * or selects a media file (image, video, audio) to insert.
+	 *
+	 * @param file The file to be uploaded.
+	 * @returns A promise resolving to the uploaded file's URL.
+	 */
+	onFileUpload?: (file: File) => Promise<string>;
+	
+	/**
+	 * Callback to handle AI completion streaming. 
+	 */
+	callAI?: (
+		prompt: string,
+		onChunk: (chunk: string) => void,
+		onError: (error: Error) => void
+	) => Promise<void>;
+}`;
+
+	const initExample = `import { createEditor, Edra } from '$lib/edra/shadcn/index.js';
+
+const editor = createEditor({
+	onUpdate: () => {
+		console.log('Editor content changed!', editor.getJSON());
+	},
+	onFileUpload: async (file: File) => {
+		// Example: Uploading to Vercel Blob or an S3 bucket
+		const response = await fetch('/api/upload', {
+			method: 'POST',
+			body: file
+		});
+		const data = await response.json();
+		return data.url; // Return the public URL to embed it in the editor
+	}
+});`;
+
+	$.head('1q9ccmj', $$renderer, ($$renderer) => {
+		$$renderer.title(($$renderer) => {
+			$$renderer.push(`<title>Configuration &amp; API | Edra Docs</title>`);
+		});
+	});
+
+	$$renderer.push(`<article class="prose dark:prose-invert max-w-none"><h1>Configuration &amp; API</h1> <p class="lead">Learn how to instantiate Edra, configure its behavior, and hook into core events like media
+		uploads and content updates.</p> <hr class="my-6"/> <h2>Instantiating the Editor</h2> <p>Edra provides a <code>createEditor</code> function that returns a fully configured TipTap instance
+		with all of Edra's custom extensions and event bindings attached.</p> <p>The <code>createEditor</code> function accepts an optional <code>EdraEditorProps</code> object:</p> <div class="my-4">`);
+
+	Code($$renderer, { code: propsInterface, language: 'ts' });
+
+	$$renderer.push(`<!----></div> <hr class="my-6"/> <h2>Editor Props Breakdown</h2> <h3><code>extensions</code></h3> <p>An optional array of TipTap extensions. You can use this to add new functionality to the editor
+		or override the default extensions provided by Edra.</p> <h3><code>collaborative</code></h3> <p>When set to <code>true</code>, this disables the default StarterKit history (undo/redo)
+		extension. This is required when using Yjs for collaboration because collaborative editing
+		handles its own history.</p> <h3><code>onUpdate</code></h3> <p>This callback is fired whenever the document content changes. You can use it to sync the
+		editor's state to your parent component, validate data, or trigger autosaves.</p> <h3><code>onFileUpload</code></h3> <p>Whenever a user pastes, drags and drops, or uses the Slash Menu to insert an Image, Video, or
+		Audio file, Edra needs to know how to upload it to your storage provider (like AWS S3, Vercel
+		Blob, Cloudinary, etc.).</p> <p>Edra will automatically render a beautiful loading placeholder in the document while this
+		promise resolves. Once the promise resolves with a URL string, the placeholder is replaced with
+		the actual media block.</p> <div class="callout my-6 rounded-md border-l-4 border-l-blue-500 bg-blue-500/10 p-4"><p class="m-0 font-medium text-blue-700 dark:text-blue-400">Note on Base64 Images</p> <p class="m-0 mt-2 text-sm">If you do not provide an <code>onFileUpload</code> callback, Edra will attempt to use standard base64
+			data URIs for images. However, this is heavily discouraged for production as it severely degrades
+			performance.</p></div> <h3><code>callAI</code></h3> <p>If you want to use the AI Assistant extension, you must provide this callback to communicate
+		with your AI backend route (like an OpenAI streaming endpoint). Edra handles the UI and the
+		streaming chunk injection into the document, but you must provide the network request logic.</p> <hr class="my-6"/> <h2>Example Configuration</h2> <div class="my-4">`);
+
+	Code($$renderer, { code: initExample, language: 'ts' });
+	$$renderer.push(`<!----></div> <div class="mt-12 flex justify-between">`);
+
+	Button($$renderer, {
+		href: '/docs/installation',
+		variant: 'outline',
+		class: 'gap-2',
+		children: ($$renderer) => {
+			ArrowLeft($$renderer, {});
+			$$renderer.push(`<!----> Installation`);
+		},
+		$$slots: { default: true }
+	});
+
+	$$renderer.push(`<!----> `);
+
+	Button($$renderer, {
+		href: '/docs/usages',
+		class: 'gap-2',
+		children: ($$renderer) => {
+			$$renderer.push(`<!---->Usages `);
+			ArrowRight($$renderer, {});
+			$$renderer.push(`<!---->`);
+		},
+		$$slots: { default: true }
+	});
+
+	$$renderer.push(`<!----></div></article>`);
+}
+=== 931 src/routes/headless/+page.svelte	css
+
+	.demo-header.svelte-6s3ww {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1rem;
+		background-color: var(--edra-canvas);
+		border-bottom: 1px solid var(--edra-border);
+	}
+	.demo-container.svelte-6s3ww {
+		border: 1px solid var(--edra-border);
+		border-radius: var(--edra-radius-lg);
+		max-width: 64rem; /* max-w-5xl */
+		margin-left: auto;
+		margin-right: auto;
+		margin-top: 2rem;
+		margin-bottom: 2rem;
+		background-color: var(--edra-canvas);
+		box-shadow: var(--edra-shadow-3);
+		overflow: hidden;
+	}
+	.demo-toolbar {
+		border-bottom: 1px solid var(--edra-border);
+		padding: 4px;
+		background-color: var(--edra-canvas-soft) !important;
+		overflow-x: scroll;
+		max-width: 100% !important;
+	}
+	.demo-content {
+		cursor: auto;
+		padding: 2rem;
+		height: 30rem; /* h-120 */
+		overflow-y: scroll;
+		background-color: var(--edra-canvas);
+	}
+	.demo-content *:outline-none {
+		outline: none;
+	}
+
+=== 3401 src/routes/headless/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import ToggleMode from '$lib/components/custom/ToggleMode.svelte';
+import { Button } from '$lib/components/ui/button/index.js';
+import { createEditor, Edra } from '$lib/edra/headless/index.js';
+import { ArrowLeft } from '@lucide/svelte';
+import { onMount } from 'svelte';
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		/** Sample mock callAI for testing — streams a generic paragraph word-by-word */
+		async function sampleCallAI(_prompt, onChunk, onError) {
+			const paragraph = 'The quick brown fox jumps over the lazy dog. ' + 'This is a sample paragraph generated for testing purposes. ' + 'It demonstrates how the AI streaming interface works by delivering content word by word. ' + 'Each word arrives with a small delay to simulate real-time generation from an AI model.';
+			const words = paragraph.split(' ');
+
+			try {
+				for (const word of words) {
+					await new Promise((r) => setTimeout(r, 100));
+					onChunk(word + ' ');
+				}
+			} catch(error) {
+				onError(error instanceof Error ? error : new Error(String(error)));
+			}
+		}
+
+		const onUpdate = () => {
+			localStorage.setItem('edra-content', JSON.stringify(editor?.getJSON()));
+		};
+
+		const editor = createEditor({ onUpdate, callAI: sampleCallAI });
+
+		onMount(() => {
+			const content = JSON.parse(localStorage.getItem('edra-content') || '[]');
+
+			editor?.commands.setContent(content, { contentType: 'json' });
+		});
+
+		$$renderer.push(`<header class="demo-header svelte-6s3ww">`);
+
+		Button($$renderer, {
+			variant: 'ghost',
+			class: 'nodefault',
+			href: resolve('/'),
+			children: ($$renderer) => {
+				ArrowLeft($$renderer, {});
+				$$renderer.push(`<!----> Edra Headless`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----> `);
+		ToggleMode($$renderer, {});
+		$$renderer.push(`<!----></header> <div class="demo-container svelte-6s3ww">`);
+
+		Edra($$renderer, {
+			editor,
+			children: ($$renderer) => {
+				if (Edra.UseAI) {
+					$$renderer.push('<!--[-->');
+					Edra.UseAI($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.Toolbar) {
+					$$renderer.push('<!--[-->');
+					Edra.Toolbar($$renderer, { class: 'demo-toolbar' });
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.BubbleMenu) {
+					$$renderer.push('<!--[-->');
+					Edra.BubbleMenu($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.Content) {
+					$$renderer.push('<!--[-->');
+					Edra.Content($$renderer, { class: 'demo-content' });
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.DragHandle) {
+					$$renderer.push('<!--[-->');
+					Edra.DragHandle($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></div>`);
+	});
+}
+=== 23704 src/routes/realtime/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import { createEditor, Edra } from '$lib/edra/shadcn/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
+import { Input } from '$lib/components/ui/input/index.js';
+import * as Dialog from '$lib/components/ui/dialog/index.js';
+import * as Popover from '$lib/components/ui/popover/index.js';
+import { ArrowLeft, BookOpen, Pencil, Radio, Shuffle, Users } from '@lucide/svelte';
+import { cn, getRandomColor, getRandomName } from '$lib/utils.js';
+import ToggleMode from '$lib/components/custom/ToggleMode.svelte';
+import { browser } from '$app/environment';
+import { Skeleton } from '$lib/components/ui/skeleton/index.js';
+import './page.css';
+import { HocuspocusProvider } from '@hocuspocus/provider';
+import { Doc } from 'yjs';
+import Collaboration from '@tiptap/extension-collaboration';
+import CollaborationCaret from '@tiptap/extension-collaboration-caret';
+import { PUBLIC_REALTIME_URL } from '$env/static/public';
+
+function avatar($$renderer, name, color, variant) {
+	const classes = variant === 'button'
+		? 'size-5 text-[11px] leading-none'
+		: variant === 'trigger'
+			? 'size-6 text-[10px] leading-none border-2 border-background shadow-sm'
+			: variant === 'list'
+				? 'size-8 shrink-0 text-xs shadow-sm'
+				: 'size-10 shrink-0 text-sm shadow-sm';
+
+	$$renderer.push(`<span${$.attr_class($.clsx(cn('grid place-items-center rounded-md font-bold text-white', classes)))}${$.attr('title', name)} aria-hidden="true"${$.attr_style('', { 'background-color': color })}>${$.escape((name || '?').charAt(0).toUpperCase())}</span>`);
+}
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const USER_STORAGE_KEY = 'edra-realtime-user';
+		const ROOM_NAME = 'edra:demoroom';
+
+		function loadStoredUser() {
+			try {
+				const raw = localStorage.getItem(USER_STORAGE_KEY);
+
+				if (!raw) return null;
+
+				const parsed = JSON.parse(raw);
+
+				if (typeof parsed.name === 'string' && parsed.name.trim() && typeof parsed.color === 'string') {
+					return { name: parsed.name.trim().slice(0, 32), color: parsed.color };
+				}
+			} catch {
+				// ignore
+			}
+
+			return null;
+		}
+
+		function persistUser(user) {
+			localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+		}
+
+		function getInitialUser() {
+			if (browser) {
+				const stored = loadStoredUser();
+
+				if (stored) return stored;
+			}
+
+			return { name: getRandomName(), color: getRandomColor() };
+		}
+
+		async function sampleCallAI(_prompt, onChunk, onError) {
+			const paragraph = 'The quick brown fox jumps over the lazy dog. ' + 'This is a sample paragraph generated for testing purposes. ' + 'It demonstrates how the AI streaming interface works by delivering content word by word. ' + 'Each word arrives with a small delay to simulate real-time generation from an AI model.';
+			const words = paragraph.split(' ');
+
+			try {
+				for (const word of words) {
+					await new Promise((r) => setTimeout(r, 100));
+					onChunk(word + ' ');
+				}
+			} catch(error) {
+				onError(error instanceof Error ? error : new Error(String(error)));
+			}
+		}
+
+		let editor = void 0;
+		let provider;
+		let ydoc;
+		let userDialogOpen = false;
+		let pendingName = '';
+		let pendingColor = '';
+		const initialUser = getInitialUser();
+		let currentUser = initialUser;
+		let status = 'connecting';
+		let activeUsers = [];
+
+		// --- presence sync (rAF-throttled, awareness can fire >60Hz) ---
+		let raf = 0;
+
+		let onStatusHandler;
+		let onSyncHandler;
+		let onAwarenessHandler;
+
+		function scheduleUpdate() {
+			if (raf) return;
+
+			raf = requestAnimationFrame(() => {
+				raf = 0;
+				syncUsers();
+			});
+		}
+
+		function syncUsers() {
+			if (!provider?.awareness) {
+				const fallback = status === 'connected' ? [{ ...currentUser, clientId: 0 }] : [];
+
+				if (fallback.length !== activeUsers.length) activeUsers = fallback;
+
+				return;
+			}
+
+			const selfId = provider.awareness.clientID;
+			const states = provider.awareness.getStates();
+			const list = [];
+
+			states.forEach((st, clientId) => {
+				const user = st?.user;
+
+				if (user?.name) {
+					list.push({
+						name: String(user.name).slice(0, 32),
+						color: user.color || '#7C3AED',
+						clientId
+					});
+				}
+			});
+
+			if (status === 'connected' && !list.some((u) => u.clientId === selfId)) {
+				list.push({ ...currentUser, clientId: selfId });
+			}
+
+			list.sort((a, b) => {
+				if (a.clientId === selfId) return -1;
+				if (b.clientId === selfId) return 1;
+
+				return a.name.localeCompare(b.name);
+			});
+
+			if (list.length === activeUsers.length && list.every((u, i) => u.clientId === activeUsers[i]?.clientId && u.name === activeUsers[i]?.name && u.color === activeUsers[i]?.color)) {
+				return;
+			}
+
+			activeUsers = list;
+		}
+
+		const userCount = $.derived(() => activeUsers.length || (status === 'connected' ? 1 : 0));
+		const visibleUsers = $.derived(() => activeUsers.slice(0, 4));
+		const overflowCount = $.derived(() => Math.max(0, activeUsers.length - 4));
+
+		const statusLabel = $.derived(() => status === 'connected'
+			? 'Live'
+			: status === 'connecting' ? 'Connecting' : 'Offline');
+
+		function openUserDialog() {
+			pendingName = currentUser.name;
+			pendingColor = currentUser.color;
+			userDialogOpen = true;
+		}
+
+		function shufflePendingColor() {
+			pendingColor = getRandomColor();
+		}
+
+		function saveUser() {
+			const name = pendingName.trim().slice(0, 32);
+
+			if (!name) return;
+
+			const next = { name, color: pendingColor };
+
+			currentUser = next;
+			persistUser(next);
+
+			if (editor) {
+				editor.commands.updateUser(next);
+			}
+
+			scheduleUpdate();
+			userDialogOpen = false;
+		}
+
+		if (browser) {
+			ydoc = new Doc();
+			provider = new HocuspocusProvider({ url: PUBLIC_REALTIME_URL, name: ROOM_NAME, document: ydoc });
+
+			onStatusHandler = (e) => {
+				status = e.status;
+				scheduleUpdate();
+			};
+
+			onSyncHandler = () => scheduleUpdate();
+			onAwarenessHandler = () => scheduleUpdate();
+			provider.on('status', onStatusHandler);
+			provider.on('synced', onSyncHandler);
+			provider.on('connect', onSyncHandler);
+
+			provider.on('disconnect', () => {
+				status = 'disconnected';
+				scheduleUpdate();
+			});
+
+			provider.awareness?.on('update', onAwarenessHandler);
+
+			editor = createEditor({
+				collaborative: true,
+				callAI: sampleCallAI,
+				extensions: [
+					Collaboration.configure({ document: ydoc }),
+					CollaborationCaret.configure({ provider, user: initialUser })
+				]
+			});
+		}
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			$.head('16wt24y', $$renderer, ($$renderer) => {
+				$$renderer.title(($$renderer) => {
+					$$renderer.push(`<title>Realtime Workspace | Edra</title>`);
+				});
+			});
+
+			$$renderer.push(`<div class="flex min-h-screen flex-col bg-background text-foreground"><header class="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-background/80 px-3 backdrop-blur supports-backdrop-filter:bg-background/60 sm:px-4 md:px-6"><div class="flex min-w-0 items-center gap-2 sm:gap-3">`);
+
+			Button($$renderer, {
+				variant: 'ghost',
+				size: 'icon',
+				href: resolve('/'),
+				class: 'nodefault shrink-0',
+				children: ($$renderer) => {
+					ArrowLeft($$renderer, { class: 'size-4' });
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> <div class="flex min-w-0 items-center gap-2"><span class="truncate text-sm font-semibold tracking-tight">Realtime</span> <span class="hidden items-center gap-1.5 rounded-full border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground sm:inline-flex">`);
+			Radio($$renderer, { class: 'size-3 shrink-0 opacity-70' });
+			$$renderer.push(`<!----> <span class="truncate">edra:demoroom</span></span></div></div> <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">`);
+
+			if (Popover.Root) {
+				$$renderer.push('<!--[-->');
+
+				Popover.Root($$renderer, {
+					children: ($$renderer) => {
+						if (Popover.Trigger) {
+							$$renderer.push('<!--[-->');
+
+							Popover.Trigger($$renderer, {
+								class: cn('inline-flex h-8 items-center gap-2 rounded-full border px-2.5 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', status === 'connected'
+									? 'border-border bg-card'
+									: status === 'connecting'
+										? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+										: 'border-destructive/30 bg-destructive/10 text-destructive'),
+								'aria-label': 'Collaborators',
+								children: ($$renderer) => {
+									$$renderer.push(`<span class="relative flex size-2 shrink-0">`);
+
+									if (status === 'connected') {
+										$$renderer.push(`<!--[0--><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span> <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>`);
+									} else if (status === 'connecting') {
+										$$renderer.push(`<!--[1--><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-60"></span> <span class="relative inline-flex size-2 rounded-full bg-amber-500"></span>`);
+									} else {
+										$$renderer.push(`<!--[-1--><span class="relative inline-flex size-2 rounded-full bg-destructive"></span>`);
+									}
+
+									$$renderer.push(`<!--]--></span> `);
+
+									if (status === 'connected' && activeUsers.length) {
+										$$renderer.push(`<!--[0--><span class="hidden items-center -space-x-1.5 sm:flex"><!--[-->`);
+
+										const each_array = $.ensure_array_like(visibleUsers());
+
+										for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+											let u = each_array[$$index];
+
+											avatar($$renderer, u.name, u.color, 'trigger');
+										}
+
+										$$renderer.push(`<!--]--> `);
+
+										if (overflowCount() > 0) {
+											$$renderer.push(`<!--[0--><span class="grid size-6 place-items-center rounded-full border-2 border-background bg-muted text-[10px] font-semibold text-muted-foreground">+${$.escape(overflowCount())}</span>`);
+										} else {
+											$$renderer.push('<!--[-1-->');
+										}
+
+										$$renderer.push(`<!--]--></span> <span class="inline-flex items-center gap-1">`);
+										Users($$renderer, { class: 'size-3 opacity-70 sm:hidden' });
+										$$renderer.push(`<!----> <span class="tabular-nums">${$.escape(userCount())}</span></span>`);
+									} else {
+										$$renderer.push(`<!--[-1--><span class="capitalize">${$.escape(statusLabel())}</span>`);
+									}
+
+									$$renderer.push(`<!--]-->`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Popover.Content) {
+							$$renderer.push('<!--[-->');
+
+							Popover.Content($$renderer, {
+								class: 'w-80 p-0',
+								align: 'end',
+								sideOffset: 8,
+								children: ($$renderer) => {
+									$$renderer.push(`<div class="flex items-center justify-between border-b px-3 py-2.5"><div class="flex items-center gap-2"><span${$.attr_class($.clsx(cn('size-2 rounded-full', status === 'connected'
+										? 'bg-emerald-500'
+										: status === 'connecting' ? 'bg-amber-500' : 'bg-destructive')))}></span> <span class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">${$.escape(statusLabel())}</span> <span class="text-xs text-muted-foreground">·</span> <span class="text-xs font-medium tabular-nums">${$.escape(userCount())} ${$.escape(userCount() === 1 ? 'person' : 'people')}</span></div> <span class="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">edra:demoroom</span></div> <div class="max-h-72 overflow-y-auto p-2">`);
+
+									if (activeUsers.length) {
+										$$renderer.push(`<!--[0--><ul class="space-y-0.5"><!--[-->`);
+
+										const each_array_1 = $.ensure_array_like(activeUsers);
+
+										for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+											let u = each_array_1[$$index_1];
+
+											$$renderer.push(`<li class="flex items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-muted/60">`);
+											avatar($$renderer, u.name, u.color, 'list');
+											$$renderer.push(`<!----> <div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><span class="truncate text-sm leading-none font-medium">${$.escape(u.name)}</span> `);
+
+											if (u.clientId === provider?.awareness?.clientID) {
+												$$renderer.push(`<!--[0--><span class="shrink-0 rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-primary">You</span>`);
+											} else {
+												$$renderer.push('<!--[-1-->');
+											}
+
+											$$renderer.push(`<!--]--></div> <span class="flex items-center gap-1 text-[11px] text-muted-foreground"><span class="size-1 rounded-full bg-emerald-500"></span> Active now</span></div></li>`);
+										}
+
+										$$renderer.push(`<!--]--></ul>`);
+									} else {
+										$$renderer.push(`<!--[-1--><p class="px-2 py-6 text-center text-xs text-muted-foreground">No collaborators yet.<br/>Share this page to invite others.</p>`);
+									}
+
+									$$renderer.push(`<!--]--></div> <div class="border-t bg-muted/30 px-3 py-2"><p class="text-[11px] leading-snug text-muted-foreground">Cursors and selections are shown in real time. Changes sync automatically.</p></div>`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					},
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` `);
+
+			Button($$renderer, {
+				variant: 'ghost',
+				size: 'sm',
+				href: resolve('/docs/collaboration'),
+				class: 'nodefault hidden gap-1.5 md:inline-flex',
+				children: ($$renderer) => {
+					BookOpen($$renderer, { class: 'size-4' });
+					$$renderer.push(`<!----> Docs`);
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				variant: 'ghost',
+				size: 'icon',
+				href: resolve('/docs/collaboration'),
+				class: 'nodefault md:hidden',
+				'aria-label': 'Collaboration docs',
+				children: ($$renderer) => {
+					BookOpen($$renderer, { class: 'size-4' });
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				variant: 'outline',
+				class: 'h-8 gap-1.5 px-2 sm:px-2.5',
+				onclick: openUserDialog,
+				'aria-label': 'Edit display name',
+				children: ($$renderer) => {
+					avatar($$renderer, currentUser.name, currentUser.color, 'button');
+					$$renderer.push(`<!----> <span class="hidden max-w-24 truncate text-xs font-medium sm:inline">${$.escape(currentUser.name)}</span> `);
+					Pencil($$renderer, { class: 'hidden size-3 opacity-60 sm:inline' });
+					$$renderer.push(`<!---->`);
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+			ToggleMode($$renderer, {});
+			$$renderer.push(`<!----></div></header> `);
+
+			if (Dialog.Root) {
+				$$renderer.push('<!--[-->');
+
+				Dialog.Root($$renderer, {
+					get open() {
+						return userDialogOpen;
+					},
+
+					set open($$value) {
+						userDialogOpen = $$value;
+						$$settled = false;
+					},
+
+					children: ($$renderer) => {
+						if (Dialog.Content) {
+							$$renderer.push('<!--[-->');
+
+							Dialog.Content($$renderer, {
+								class: 'sm:max-w-md',
+								children: ($$renderer) => {
+									if (Dialog.Header) {
+										$$renderer.push('<!--[-->');
+
+										Dialog.Header($$renderer, {
+											children: ($$renderer) => {
+												if (Dialog.Title) {
+													$$renderer.push('<!--[-->');
+
+													Dialog.Title($$renderer, {
+														children: ($$renderer) => {
+															$$renderer.push(`<!---->Edit display name`);
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+
+												$$renderer.push(` `);
+
+												if (Dialog.Description) {
+													$$renderer.push('<!--[-->');
+
+													Dialog.Description($$renderer, {
+														children: ($$renderer) => {
+															$$renderer.push(`<!---->This name and color are shown to collaborators in the realtime session.`);
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` <div class="grid gap-4 py-2"><div class="flex items-center gap-3">`);
+									avatar($$renderer, pendingName.trim() || currentUser.name, pendingColor, 'dialog');
+									$$renderer.push(`<!----> <div class="min-w-0 flex-1"><span class="block truncate text-sm font-medium">${$.escape(pendingName.trim() || 'Your name')}</span> <span class="text-xs text-muted-foreground">Visible to everyone in this room</span></div> `);
+
+									Button($$renderer, {
+										variant: 'ghost',
+										size: 'icon',
+										class: 'ml-auto shrink-0',
+										onclick: shufflePendingColor,
+										'aria-label': 'Shuffle color',
+										children: ($$renderer) => {
+											Shuffle($$renderer, { class: 'size-4' });
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push(`<!----></div> <div class="grid gap-2"><label for="collab-name" class="text-sm font-medium">Display name</label> `);
+
+									Input($$renderer, {
+										id: 'collab-name',
+										placeholder: 'e.g. Jane Doe',
+										maxlength: 32,
+										autocomplete: 'name',
+										onkeydown: (e) => {
+											if (e.key === 'Enter') saveUser();
+										},
+
+										get value() {
+											return pendingName;
+										},
+
+										set value($$value) {
+											pendingName = $$value;
+											$$settled = false;
+										}
+									});
+
+									$$renderer.push(`<!----> <p class="text-xs text-muted-foreground tabular-nums">${$.escape(pendingName.trim().length)}/32</p></div></div> `);
+
+									if (Dialog.Footer) {
+										$$renderer.push('<!--[-->');
+
+										Dialog.Footer($$renderer, {
+											children: ($$renderer) => {
+												Button($$renderer, {
+													variant: 'outline',
+													onclick: () => userDialogOpen = false,
+													children: ($$renderer) => {
+														$$renderer.push(`<!---->Cancel`);
+													},
+													$$slots: { default: true }
+												});
+
+												$$renderer.push(`<!----> `);
+
+												Button($$renderer, {
+													onclick: saveUser,
+													disabled: !pendingName.trim(),
+													children: ($$renderer) => {
+														$$renderer.push(`<!---->Save`);
+													},
+													$$slots: { default: true }
+												});
+
+												$$renderer.push(`<!---->`);
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					},
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` `);
+
+			if (status !== 'connected') {
+				$$renderer.push(`<!--[0--><div${$.attr_class($.clsx(cn('mx-auto flex w-full max-w-3xl items-center gap-2 rounded-lg border px-3 py-2 text-xs shadow-sm sm:mt-3', status === 'connecting'
+					? 'border-amber-500/20 bg-amber-500/10 text-amber-900 dark:text-amber-200'
+					: 'border-destructive/20 bg-destructive/10 text-destructive')))}><span${$.attr_class($.clsx(cn('size-2 shrink-0 rounded-full', status === 'connecting' ? 'animate-pulse bg-amber-500' : 'bg-destructive')))}></span> <span class="font-medium">${$.escape(status === 'connecting'
+					? 'Connecting to realtime server…'
+					: 'Offline — reconnecting…')}</span> <span class="hidden text-muted-foreground sm:inline">·</span> <span class="hidden text-muted-foreground sm:inline">Edits will sync when back online.</span></div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <h3 class="animate-pulse py-4 text-center">Changes are streamed in real time.</h3> <main class="flex-1 overflow-y-auto pb-24 sm:pb-32">`);
+
+			if (editor) {
+				$$renderer.push('<!--[0-->');
+
+				Edra($$renderer, {
+					editor,
+					children: ($$renderer) => {
+						if (Edra.UseAI) {
+							$$renderer.push('<!--[-->');
+							Edra.UseAI($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Edra.ToC) {
+							$$renderer.push('<!--[-->');
+							Edra.ToC($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Edra.BubbleMenu) {
+							$$renderer.push('<!--[-->');
+							Edra.BubbleMenu($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Edra.Content) {
+							$$renderer.push('<!--[-->');
+
+							Edra.Content($$renderer, {
+								class: cn('mx-auto w-full max-w-3xl cursor-auto px-4 py-4 text-base transition-all duration-300 *:outline-none sm:px-8')
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Edra.DragHandle) {
+							$$renderer.push('<!--[-->');
+							Edra.DragHandle($$renderer, { type: 'extended', class: 'transition-all! duration-300!' });
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					},
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push(`<!--[-1--><div class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8 sm:px-8">`);
+				Skeleton($$renderer, { class: 'h-6 w-3/4' });
+				$$renderer.push(`<!----> `);
+				Skeleton($$renderer, { class: 'h-4 w-full' });
+				$$renderer.push(`<!----> `);
+				Skeleton($$renderer, { class: 'h-4 w-5/6' });
+				$$renderer.push(`<!----> `);
+				Skeleton($$renderer, { class: 'mt-2 h-4 w-full' });
+				$$renderer.push(`<!----> `);
+				Skeleton($$renderer, { class: 'h-4 w-4/5' });
+				$$renderer.push(`<!----> `);
+				Skeleton($$renderer, { class: 'h-4 w-3/5' });
+				$$renderer.push(`<!----></div>`);
+			}
+
+			$$renderer.push(`<!--]--></main></div>`);
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 735 src/routes/realtime/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 237,
+			"column": 1,
+			"character": 7093
+		},
+		"end": {
+			"line": 244,
+			"column": 44,
+			"character": 7389
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`provider` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 79,
+			"column": 5,
+			"character": 2791
+		},
+		"end": {
+			"line": 79,
+			"column": 45,
+			"character": 2831
+		}
+	}
+]
+
+=== 4178 src/routes/templates/ai/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import ToggleMode from '$lib/components/custom/ToggleMode.svelte';
+import { createEditor, Edra } from '$lib/edra/shadcn/index.js';
+import { onMount } from 'svelte';
+import { Button } from '$lib/components/ui/button/index.js';
+import { ArrowLeft } from '@lucide/svelte';
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let words = 0;
+
+		async function sampleCallAI(_prompt, onChunk, onError) {
+			const paragraph = 'The quick brown fox jumps over the lazy dog. ' + 'This is a sample paragraph generated for testing purposes. ' + 'It demonstrates how the AI streaming interface works by delivering content word by word. ' + 'Each word arrives with a small delay to simulate real-time generation from an AI model.';
+			const words = paragraph.split(' ');
+
+			try {
+				for (const word of words) {
+					await new Promise((r) => setTimeout(r, 100));
+					onChunk(word + ' ');
+				}
+			} catch(error) {
+				onError(error instanceof Error ? error : new Error(String(error)));
+			}
+		}
+
+		const onUpdate = () => {
+			localStorage.setItem('edra-content', JSON.stringify(editor?.getJSON()));
+		};
+
+		const editor = createEditor({ onUpdate, callAI: sampleCallAI });
+
+		editor?.on('transaction', () => {
+			words = editor.storage.characterCount.words();
+		});
+
+		onMount(() => {
+			const content = JSON.parse(localStorage.getItem('edra-content') || '[]');
+
+			editor?.commands.setContent(content, { contentType: 'json' });
+		});
+
+		$.head('1yprzb7', $$renderer, ($$renderer) => {
+			$$renderer.title(($$renderer) => {
+				$$renderer.push(`<title>AI Template | Edra</title>`);
+			});
+		});
+
+		$$renderer.push(`<div class="flex min-h-screen flex-col bg-background text-foreground"><header class="sticky top-0 z-50 flex h-14 items-center justify-between border-b bg-background/80 px-6 backdrop-blur"><div class="flex items-center gap-3">`);
+
+		Button($$renderer, {
+			variant: 'ghost',
+			size: 'icon',
+			href: resolve('/'),
+			class: 'nodefault',
+			children: ($$renderer) => {
+				ArrowLeft($$renderer, { class: 'size-4' });
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----> <span class="text-sm font-semibold">AI Editor</span></div> `);
+		ToggleMode($$renderer, {});
+		$$renderer.push(`<!----></header> <main class="flex flex-1 justify-center px-6 py-16"><div class="w-full max-w-5xl rounded-lg border transition-all duration-500">`);
+
+		Edra($$renderer, {
+			editor,
+			children: ($$renderer) => {
+				if (Edra.Toolbar) {
+					$$renderer.push('<!--[-->');
+
+					Edra.Toolbar($$renderer, {
+						class: 'h-fit max-w-full scrollbar-none overflow-x-scroll rounded-t-lg border-b bg-muted p-1 dark:bg-muted/50'
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.UseAI) {
+					$$renderer.push('<!--[-->');
+					Edra.UseAI($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.Content) {
+					$$renderer.push('<!--[-->');
+
+					Edra.Content($$renderer, {
+						class: 'h-150 w-full cursor-auto overflow-y-scroll px-8 py-4 text-base *:outline-none'
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.DragHandle) {
+					$$renderer.push('<!--[-->');
+					Edra.DragHandle($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></div></main> <footer class="sticky bottom-0 flex items-center justify-between border-t bg-muted/40 px-6 py-3 text-xs text-muted-foreground select-none"><span class="flex items-center gap-1.5"><span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span> Clean writing environment</span> <span>${$.escape(words)} words</span></footer></div>`);
+	});
+}
+=== 5857 src/routes/templates/notion/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { resolve } from '$app/paths';
+import ToggleMode from '$lib/components/custom/ToggleMode.svelte';
+import { createEditor, Edra } from '$lib/edra/shadcn/index.js';
+import { onMount } from 'svelte';
+import { Button } from '$lib/components/ui/button/index.js';
+import { ArrowLeft, Columns2 } from '@lucide/svelte';
+import { cn } from '$lib/utils.js';
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let pageTitle = 'Notion-Like Workspace';
+		let fullWidth = false;
+
+		// Mock covers list
+		const covers = [
+			'from-pink-500 via-red-500 to-yellow-500',
+			'from-green-400 to-blue-600',
+			'from-purple-600 to-indigo-600',
+			'from-indigo-400 via-purple-400 to-pink-400'
+		];
+
+		let activeCoverIndex = 0;
+
+		function changeCover() {
+			activeCoverIndex = (activeCoverIndex + 1) % covers.length;
+		}
+
+		const onUpdate = () => {
+			localStorage.setItem('edra-content', JSON.stringify(editor?.getJSON()));
+		};
+
+		/** Sample mock callAI for testing — streams a generic paragraph word-by-word */
+		async function sampleCallAI(_prompt, onChunk, onError) {
+			const paragraph = 'The quick brown fox jumps over the lazy dog. ' + 'This is a sample paragraph generated for testing purposes. ' + 'It demonstrates how the AI streaming interface works by delivering content word by word. ' + 'Each word arrives with a small delay to simulate real-time generation from an AI model.';
+			const words = paragraph.split(' ');
+
+			try {
+				for (const word of words) {
+					await new Promise((r) => setTimeout(r, 100));
+					onChunk(word + ' ');
+				}
+			} catch(error) {
+				onError(error instanceof Error ? error : new Error(String(error)));
+			}
+		}
+
+		const editor = createEditor({ onUpdate, callAI: sampleCallAI });
+
+		onMount(() => {
+			const content = JSON.parse(localStorage.getItem('edra-content') || '[]');
+
+			editor?.commands.setContent(content, { contentType: 'json' });
+		});
+
+		$.head('1ot1wcu', $$renderer, ($$renderer) => {
+			$$renderer.title(($$renderer) => {
+				$$renderer.push(`<title>${$.escape(pageTitle || 'Untitled')} | Edra Workspace</title>`);
+			});
+		});
+
+		$$renderer.push(`<div class="flex min-h-screen flex-col bg-background text-foreground"><header class="sticky top-0 z-50 flex h-14 items-center justify-between border-b bg-background/80 px-6 backdrop-blur"><div class="flex items-center gap-3">`);
+
+		Button($$renderer, {
+			variant: 'ghost',
+			size: 'icon',
+			href: resolve('/'),
+			class: 'nodefault',
+			children: ($$renderer) => {
+				ArrowLeft($$renderer, { class: 'size-4' });
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----> <span class="max-w-40 truncate text-sm font-semibold md:max-w-64">${$.escape(pageTitle || 'Untitled')}</span></div> <div class="flex items-center gap-2">`);
+
+		Button($$renderer, {
+			variant: 'ghost',
+			size: 'sm',
+			onclick: () => fullWidth = !fullWidth,
+			class: 'h-8 gap-1.5 text-xs',
+			children: ($$renderer) => {
+				Columns2($$renderer, { class: 'size-3.5' });
+				$$renderer.push(`<!----> <span>${$.escape(fullWidth ? 'Standard Width' : 'Full Width')}</span>`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----> `);
+		ToggleMode($$renderer, {});
+		$$renderer.push(`<!----></div></header> <div${$.attr_class($.clsx(cn('group relative h-48 w-full bg-linear-to-r transition-all! duration-500!', covers[activeCoverIndex])))}>`);
+
+		Button($$renderer, {
+			variant: 'outline',
+			size: 'sm',
+			onclick: changeCover,
+			class: 'absolute right-6 bottom-4 h-8 border bg-background/90 text-xs opacity-0 shadow-xs transition-opacity group-hover:opacity-100 hover:bg-background',
+			children: ($$renderer) => {
+				$$renderer.push(`<!---->Change cover`);
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></div> <main class="flex-1 grow overflow-y-auto pb-32"><div${$.attr_class($.clsx(cn('mx-auto mb-6 border-b border-border/40 px-8 pt-10 pb-4 transition-all duration-300 md:px-16', fullWidth ? 'max-w-full' : 'max-w-3xl')))}><input type="text"${$.attr('value', pageTitle)} class="w-full border-hidden bg-transparent text-4xl font-bold tracking-tight outline-hidden placeholder:opacity-20 focus:ring-0" placeholder="Untitled Workspace"/></div> `);
+
+		Edra($$renderer, {
+			editor,
+			children: ($$renderer) => {
+				if (Edra.UseAI) {
+					$$renderer.push('<!--[-->');
+					Edra.UseAI($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.ToC) {
+					$$renderer.push('<!--[-->');
+					Edra.ToC($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.BubbleMenu) {
+					$$renderer.push('<!--[-->');
+					Edra.BubbleMenu($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.Content) {
+					$$renderer.push('<!--[-->');
+
+					Edra.Content($$renderer, {
+						class: cn('mx-auto w-full cursor-auto px-8 py-4 text-base transition-all duration-300 *:outline-none', fullWidth ? 'max-w-full' : 'max-w-3xl')
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` `);
+
+				if (Edra.DragHandle) {
+					$$renderer.push('<!--[-->');
+					Edra.DragHandle($$renderer, { type: 'extended', class: 'transition-all! duration-300!' });
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></main></div>`);
+	});
+}

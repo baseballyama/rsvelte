@@ -1,0 +1,3657 @@
+# rsvelte pack 1
+=== 478 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Script_for01_input($$anchor) {
+	for (const key in object) {
+		a();
+	}
+
+	for (const iterator of object) {
+		a();
+	}
+
+	async function f() {
+		for await (const iterator of object) {
+			a();
+		}
+	}
+
+	for (let index = 0; index < array.length; index++) {
+		const element = array[index];
+	}
+}
+=== 479 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-for01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Script_for01_output($$anchor) {
+	for (const key in object) {
+		a();
+	}
+
+	for (const iterator of object) {
+		a();
+	}
+
+	async function f() {
+		for await (const iterator of object) {
+			a();
+		}
+	}
+
+	for (let index = 0; index < array.length; index++) {
+		const element = array[index];
+	}
+}
+=== 340 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Script_unary01_input($$anchor) {
+	async function* fn(...a) {
+		yield a;
+		yield* a;
+		await a;
+		o = { ...a };
+
+		if (b) throw e;
+
+		return a;
+	}
+}
+=== 341 packages/eslint-plugin-svelte/tests/fixtures/rules/indent/invalid/script-unary01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Script_unary01_output($$anchor) {
+	async function* fn(...a) {
+		yield a;
+		yield* a;
+		await a;
+		o = { ...a };
+
+		if (b) throw e;
+
+		return a;
+	}
+}
+=== 5628 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import A from 'A.svelte';
+
+var root = $.from_html(` <input/> <input/> <input/> <!>  <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!>`, 1);
+
+export default function Test01_input($$anchor) {
+	const foo = 'foo';
+	let text = '';
+	let value = '';
+	let input;
+	const myClass = 'my-class';
+	const id = 'id';
+	const attrs = {};
+	const bar = '<div></div>';
+	const o1 = 1;
+	const o2 = 2;
+	const expression = true;
+	const list = [];
+
+	$.next();
+
+	var fragment = root();
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1) });
+
+		debugger;
+	});
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1), o2: $.snapshot(o2) });
+
+		debugger;
+	});
+
+	var text_1 = $.first_child(fragment);
+
+	text_1.nodeValue = 'foo ';
+
+	var input_1 = $.sibling(text_1);
+
+	$.remove_input_defaults(input_1);
+	$.set_class(input_1, 1, 'foo my-class');
+
+	var input_2 = $.sibling(input_1, 2);
+
+	$.remove_input_defaults(input_2);
+	$.set_attribute(input_2, 'id', id);
+
+	var input_3 = $.sibling(input_2, 2);
+
+	$.attribute_effect(input_3, () => ({ ...attrs }), void 0, void 0, void 0, void 0, true);
+
+	var node = $.sibling(input_3, 2);
+
+	$.html(node, () => bar);
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var text_2 = $.text('...');
+
+			$.append($$anchor, text_2);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (expression) $$render(consequent);
+		});
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var text_3 = $.text('...');
+
+			$.append($$anchor, text_3);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var text_4 = $.text('...');
+
+			$.append($$anchor, text_4);
+		};
+
+		$.if(node_2, ($$render) => {
+			if (expression) $$render(consequent_1); else if (expression) $$render(consequent_2, 1);
+		});
+	}
+
+	var node_3 = $.sibling(node_2, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var text_5 = $.text('...');
+
+			$.append($$anchor, text_5);
+		};
+
+		var alternate = ($$anchor) => {
+			var text_6 = $.text('...');
+
+			$.append($$anchor, text_6);
+		};
+
+		$.if(node_3, ($$render) => {
+			if (expression) $$render(consequent_3); else $$render(alternate, -1);
+		});
+	}
+
+	var node_4 = $.sibling(node_3, 2);
+
+	{
+		var consequent_4 = ($$anchor) => {};
+		var alternate_1 = ($$anchor) => {};
+
+		$.if(node_4, ($$render) => {
+			if (expression) $$render(consequent_4); else $$render(alternate_1, -1);
+		});
+	}
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.each(node_5, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_7 = $.text('...');
+
+		$.append($$anchor, text_7);
+	});
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.each(node_6, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_8 = $.text('...');
+
+		$.append($$anchor, text_8);
+	});
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.each(node_7, 17, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_9 = $.text('...');
+
+		$.append($$anchor, text_9);
+	});
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.each(node_8, 19, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_10 = $.text('...');
+
+		$.append($$anchor, text_10);
+	});
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.each(
+		node_9,
+		17,
+		() => list,
+		$.index,
+		($$anchor, item) => {
+			$.next();
+
+			var text_11 = $.text('...');
+
+			$.append($$anchor, text_11);
+		},
+		($$anchor) => {
+			$.next();
+
+			var text_12 = $.text('...');
+
+			$.append($$anchor, text_12);
+		}
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.await(
+		node_10,
+		() => expression,
+		($$anchor) => {
+			var text_15 = $.text('...');
+
+			$.append($$anchor, text_15);
+		},
+		($$anchor, name) => {
+			var text_13 = $.text('...');
+
+			$.append($$anchor, text_13);
+		},
+		($$anchor, name) => {
+			var text_14 = $.text('...');
+
+			$.append($$anchor, text_14);
+		}
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.await(
+		node_11,
+		() => expression,
+		($$anchor) => {
+			var text_17 = $.text('...');
+
+			$.append($$anchor, text_17);
+		},
+		($$anchor, name) => {
+			var text_16 = $.text('...');
+
+			$.append($$anchor, text_16);
+		}
+	);
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.await(node_12, () => expression, null, ($$anchor, name) => {
+		var text_18 = $.text('...');
+
+		$.append($$anchor, text_18);
+	});
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.await(node_13, () => expression, null, void 0, ($$anchor, name) => {
+		var text_19 = $.text('...');
+
+		$.append($$anchor, text_19);
+	});
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.await(node_14, () => expression, null, ($$anchor) => {
+		var text_20 = $.text('...');
+
+		$.append($$anchor, text_20);
+	});
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.await(node_15, () => expression, null, void 0, ($$anchor) => {
+		var text_21 = $.text('...');
+
+		$.append($$anchor, text_21);
+	});
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.await(
+		node_16,
+		() => expression,
+		($$anchor) => {
+			var text_24 = $.text('...');
+
+			$.append($$anchor, text_24);
+		},
+		($$anchor) => {
+			var text_22 = $.text('...');
+
+			$.append($$anchor, text_22);
+		},
+		($$anchor) => {
+			var text_23 = $.text('...');
+
+			$.append($$anchor, text_23);
+		}
+	);
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.key(node_17, () => expression, ($$anchor) => {
+		var text_25 = $.text('...');
+
+		$.append($$anchor, text_25);
+	});
+
+	$.template_effect(() => $.set_attribute(input_1, 'this', input));
+	$.bind_value(input_1, () => text, ($$value) => text = $$value);
+	$.bind_value(input_2, () => value, ($$value) => value = $$value);
+	$.append($$anchor, fragment);
+}
+=== 3743 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 404
+		},
+		"end": {
+			"line": 23,
+			"column": 11,
+			"character": 415
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 416
+		},
+		"end": {
+			"line": 24,
+			"column": 15,
+			"character": 431
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 37,
+			"column": 0,
+			"character": 774
+		},
+		"end": {
+			"line": 37,
+			"column": 61,
+			"character": 835
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 38,
+			"column": 0,
+			"character": 836
+		},
+		"end": {
+			"line": 38,
+			"column": 45,
+			"character": 881
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 39,
+			"column": 0,
+			"character": 882
+		},
+		"end": {
+			"line": 39,
+			"column": 40,
+			"character": 922
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 948
+		},
+		"end": {
+			"line": 41,
+			"column": 41,
+			"character": 989
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 990
+		},
+		"end": {
+			"line": 42,
+			"column": 35,
+			"character": 1025
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1051
+		},
+		"end": {
+			"line": 44,
+			"column": 36,
+			"character": 1087
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 46,
+			"column": 0,
+			"character": 1089
+		},
+		"end": {
+			"line": 46,
+			"column": 51,
+			"character": 1140
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 62
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 66
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 78
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 83
+		}
+	}
+]
+
+=== 5629 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import A from 'A.svelte';
+
+var root = $.from_html(` <input/> <input/> <input/> <!>  <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!>`, 1);
+
+export default function Test01_output($$anchor) {
+	const foo = 'foo';
+	let text = '';
+	let value = '';
+	let input;
+	const myClass = 'my-class';
+	const id = 'id';
+	const attrs = {};
+	const bar = '<div></div>';
+	const o1 = 1;
+	const o2 = 2;
+	const expression = true;
+	const list = [];
+
+	$.next();
+
+	var fragment = root();
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1) });
+
+		debugger;
+	});
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1), o2: $.snapshot(o2) });
+
+		debugger;
+	});
+
+	var text_1 = $.first_child(fragment);
+
+	text_1.nodeValue = 'foo ';
+
+	var input_1 = $.sibling(text_1);
+
+	$.remove_input_defaults(input_1);
+	$.set_class(input_1, 1, 'foo my-class');
+
+	var input_2 = $.sibling(input_1, 2);
+
+	$.remove_input_defaults(input_2);
+	$.set_attribute(input_2, 'id', id);
+
+	var input_3 = $.sibling(input_2, 2);
+
+	$.attribute_effect(input_3, () => ({ ...attrs }), void 0, void 0, void 0, void 0, true);
+
+	var node = $.sibling(input_3, 2);
+
+	$.html(node, () => bar);
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var text_2 = $.text('...');
+
+			$.append($$anchor, text_2);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (expression) $$render(consequent);
+		});
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var text_3 = $.text('...');
+
+			$.append($$anchor, text_3);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var text_4 = $.text('...');
+
+			$.append($$anchor, text_4);
+		};
+
+		$.if(node_2, ($$render) => {
+			if (expression) $$render(consequent_1); else if (expression) $$render(consequent_2, 1);
+		});
+	}
+
+	var node_3 = $.sibling(node_2, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var text_5 = $.text('...');
+
+			$.append($$anchor, text_5);
+		};
+
+		var alternate = ($$anchor) => {
+			var text_6 = $.text('...');
+
+			$.append($$anchor, text_6);
+		};
+
+		$.if(node_3, ($$render) => {
+			if (expression) $$render(consequent_3); else $$render(alternate, -1);
+		});
+	}
+
+	var node_4 = $.sibling(node_3, 2);
+
+	{
+		var consequent_4 = ($$anchor) => {};
+		var alternate_1 = ($$anchor) => {};
+
+		$.if(node_4, ($$render) => {
+			if (expression) $$render(consequent_4); else $$render(alternate_1, -1);
+		});
+	}
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.each(node_5, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_7 = $.text('...');
+
+		$.append($$anchor, text_7);
+	});
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.each(node_6, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_8 = $.text('...');
+
+		$.append($$anchor, text_8);
+	});
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.each(node_7, 17, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_9 = $.text('...');
+
+		$.append($$anchor, text_9);
+	});
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.each(node_8, 19, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_10 = $.text('...');
+
+		$.append($$anchor, text_10);
+	});
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.each(
+		node_9,
+		17,
+		() => list,
+		$.index,
+		($$anchor, item) => {
+			$.next();
+
+			var text_11 = $.text('...');
+
+			$.append($$anchor, text_11);
+		},
+		($$anchor) => {
+			$.next();
+
+			var text_12 = $.text('...');
+
+			$.append($$anchor, text_12);
+		}
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.await(
+		node_10,
+		() => expression,
+		($$anchor) => {
+			var text_15 = $.text('...');
+
+			$.append($$anchor, text_15);
+		},
+		($$anchor, name) => {
+			var text_13 = $.text('...');
+
+			$.append($$anchor, text_13);
+		},
+		($$anchor, name) => {
+			var text_14 = $.text('...');
+
+			$.append($$anchor, text_14);
+		}
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.await(
+		node_11,
+		() => expression,
+		($$anchor) => {
+			var text_17 = $.text('...');
+
+			$.append($$anchor, text_17);
+		},
+		($$anchor, name) => {
+			var text_16 = $.text('...');
+
+			$.append($$anchor, text_16);
+		}
+	);
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.await(node_12, () => expression, null, ($$anchor, name) => {
+		var text_18 = $.text('...');
+
+		$.append($$anchor, text_18);
+	});
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.await(node_13, () => expression, null, void 0, ($$anchor, name) => {
+		var text_19 = $.text('...');
+
+		$.append($$anchor, text_19);
+	});
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.await(node_14, () => expression, null, ($$anchor) => {
+		var text_20 = $.text('...');
+
+		$.append($$anchor, text_20);
+	});
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.await(node_15, () => expression, null, void 0, ($$anchor) => {
+		var text_21 = $.text('...');
+
+		$.append($$anchor, text_21);
+	});
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.await(
+		node_16,
+		() => expression,
+		($$anchor) => {
+			var text_24 = $.text('...');
+
+			$.append($$anchor, text_24);
+		},
+		($$anchor) => {
+			var text_22 = $.text('...');
+
+			$.append($$anchor, text_22);
+		},
+		($$anchor) => {
+			var text_23 = $.text('...');
+
+			$.append($$anchor, text_23);
+		}
+	);
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.key(node_17, () => expression, ($$anchor) => {
+		var text_25 = $.text('...');
+
+		$.append($$anchor, text_25);
+	});
+
+	$.template_effect(() => $.set_attribute(input_1, 'this', input));
+	$.bind_value(input_1, () => text, ($$value) => text = $$value);
+	$.bind_value(input_2, () => value, ($$value) => value = $$value);
+	$.append($$anchor, fragment);
+}
+=== 3745 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always-after-expression/test01-output.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 417
+		},
+		"end": {
+			"line": 23,
+			"column": 12,
+			"character": 429
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 430
+		},
+		"end": {
+			"line": 24,
+			"column": 16,
+			"character": 446
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 37,
+			"column": 0,
+			"character": 799
+		},
+		"end": {
+			"line": 37,
+			"column": 64,
+			"character": 863
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 38,
+			"column": 0,
+			"character": 864
+		},
+		"end": {
+			"line": 38,
+			"column": 47,
+			"character": 911
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 39,
+			"column": 0,
+			"character": 912
+		},
+		"end": {
+			"line": 39,
+			"column": 41,
+			"character": 953
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 979
+		},
+		"end": {
+			"line": 41,
+			"column": 42,
+			"character": 1021
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 1022
+		},
+		"end": {
+			"line": 42,
+			"column": 35,
+			"character": 1057
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1083
+		},
+		"end": {
+			"line": 44,
+			"column": 36,
+			"character": 1119
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 46,
+			"column": 0,
+			"character": 1121
+		},
+		"end": {
+			"line": 46,
+			"column": 52,
+			"character": 1173
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 62
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 66
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 78
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 83
+		}
+	}
+]
+
+=== 5628 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import A from 'A.svelte';
+
+var root = $.from_html(` <input/> <input/> <input/> <!>  <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!>`, 1);
+
+export default function Test01_input($$anchor) {
+	const foo = 'foo';
+	let text = '';
+	let value = '';
+	let input;
+	const myClass = 'my-class';
+	const id = 'id';
+	const attrs = {};
+	const bar = '<div></div>';
+	const o1 = 1;
+	const o2 = 2;
+	const expression = true;
+	const list = [];
+
+	$.next();
+
+	var fragment = root();
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1) });
+
+		debugger;
+	});
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1), o2: $.snapshot(o2) });
+
+		debugger;
+	});
+
+	var text_1 = $.first_child(fragment);
+
+	text_1.nodeValue = 'foo ';
+
+	var input_1 = $.sibling(text_1);
+
+	$.remove_input_defaults(input_1);
+	$.set_class(input_1, 1, 'foo my-class');
+
+	var input_2 = $.sibling(input_1, 2);
+
+	$.remove_input_defaults(input_2);
+	$.set_attribute(input_2, 'id', id);
+
+	var input_3 = $.sibling(input_2, 2);
+
+	$.attribute_effect(input_3, () => ({ ...attrs }), void 0, void 0, void 0, void 0, true);
+
+	var node = $.sibling(input_3, 2);
+
+	$.html(node, () => bar);
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var text_2 = $.text('...');
+
+			$.append($$anchor, text_2);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (expression) $$render(consequent);
+		});
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var text_3 = $.text('...');
+
+			$.append($$anchor, text_3);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var text_4 = $.text('...');
+
+			$.append($$anchor, text_4);
+		};
+
+		$.if(node_2, ($$render) => {
+			if (expression) $$render(consequent_1); else if (expression) $$render(consequent_2, 1);
+		});
+	}
+
+	var node_3 = $.sibling(node_2, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var text_5 = $.text('...');
+
+			$.append($$anchor, text_5);
+		};
+
+		var alternate = ($$anchor) => {
+			var text_6 = $.text('...');
+
+			$.append($$anchor, text_6);
+		};
+
+		$.if(node_3, ($$render) => {
+			if (expression) $$render(consequent_3); else $$render(alternate, -1);
+		});
+	}
+
+	var node_4 = $.sibling(node_3, 2);
+
+	{
+		var consequent_4 = ($$anchor) => {};
+		var alternate_1 = ($$anchor) => {};
+
+		$.if(node_4, ($$render) => {
+			if (expression) $$render(consequent_4); else $$render(alternate_1, -1);
+		});
+	}
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.each(node_5, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_7 = $.text('...');
+
+		$.append($$anchor, text_7);
+	});
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.each(node_6, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_8 = $.text('...');
+
+		$.append($$anchor, text_8);
+	});
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.each(node_7, 17, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_9 = $.text('...');
+
+		$.append($$anchor, text_9);
+	});
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.each(node_8, 19, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_10 = $.text('...');
+
+		$.append($$anchor, text_10);
+	});
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.each(
+		node_9,
+		17,
+		() => list,
+		$.index,
+		($$anchor, item) => {
+			$.next();
+
+			var text_11 = $.text('...');
+
+			$.append($$anchor, text_11);
+		},
+		($$anchor) => {
+			$.next();
+
+			var text_12 = $.text('...');
+
+			$.append($$anchor, text_12);
+		}
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.await(
+		node_10,
+		() => expression,
+		($$anchor) => {
+			var text_15 = $.text('...');
+
+			$.append($$anchor, text_15);
+		},
+		($$anchor, name) => {
+			var text_13 = $.text('...');
+
+			$.append($$anchor, text_13);
+		},
+		($$anchor, name) => {
+			var text_14 = $.text('...');
+
+			$.append($$anchor, text_14);
+		}
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.await(
+		node_11,
+		() => expression,
+		($$anchor) => {
+			var text_17 = $.text('...');
+
+			$.append($$anchor, text_17);
+		},
+		($$anchor, name) => {
+			var text_16 = $.text('...');
+
+			$.append($$anchor, text_16);
+		}
+	);
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.await(node_12, () => expression, null, ($$anchor, name) => {
+		var text_18 = $.text('...');
+
+		$.append($$anchor, text_18);
+	});
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.await(node_13, () => expression, null, void 0, ($$anchor, name) => {
+		var text_19 = $.text('...');
+
+		$.append($$anchor, text_19);
+	});
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.await(node_14, () => expression, null, ($$anchor) => {
+		var text_20 = $.text('...');
+
+		$.append($$anchor, text_20);
+	});
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.await(node_15, () => expression, null, void 0, ($$anchor) => {
+		var text_21 = $.text('...');
+
+		$.append($$anchor, text_21);
+	});
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.await(
+		node_16,
+		() => expression,
+		($$anchor) => {
+			var text_24 = $.text('...');
+
+			$.append($$anchor, text_24);
+		},
+		($$anchor) => {
+			var text_22 = $.text('...');
+
+			$.append($$anchor, text_22);
+		},
+		($$anchor) => {
+			var text_23 = $.text('...');
+
+			$.append($$anchor, text_23);
+		}
+	);
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.key(node_17, () => expression, ($$anchor) => {
+		var text_25 = $.text('...');
+
+		$.append($$anchor, text_25);
+	});
+
+	$.template_effect(() => $.set_attribute(input_1, 'this', input));
+	$.bind_value(input_1, () => text, ($$value) => text = $$value);
+	$.bind_value(input_2, () => value, ($$value) => value = $$value);
+	$.append($$anchor, fragment);
+}
+=== 3743 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-input.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 23,
+			"column": 0,
+			"character": 404
+		},
+		"end": {
+			"line": 23,
+			"column": 11,
+			"character": 415
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 24,
+			"column": 0,
+			"character": 416
+		},
+		"end": {
+			"line": 24,
+			"column": 15,
+			"character": 431
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 37,
+			"column": 0,
+			"character": 774
+		},
+		"end": {
+			"line": 37,
+			"column": 61,
+			"character": 835
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 38,
+			"column": 0,
+			"character": 836
+		},
+		"end": {
+			"line": 38,
+			"column": 45,
+			"character": 881
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 39,
+			"column": 0,
+			"character": 882
+		},
+		"end": {
+			"line": 39,
+			"column": 40,
+			"character": 922
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 948
+		},
+		"end": {
+			"line": 41,
+			"column": 41,
+			"character": 989
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 990
+		},
+		"end": {
+			"line": 42,
+			"column": 35,
+			"character": 1025
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1051
+		},
+		"end": {
+			"line": 44,
+			"column": 36,
+			"character": 1087
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 46,
+			"column": 0,
+			"character": 1089
+		},
+		"end": {
+			"line": 46,
+			"column": 51,
+			"character": 1140
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 62
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 66
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 78
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 83
+		}
+	}
+]
+
+=== 299 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/always/test01-output.svelte	error.json
+{
+	"code": "block_unexpected_character",
+	"message": "Expected a `@` character immediately following the opening bracket\nhttps://svelte.dev/e/block_unexpected_character",
+	"start": {
+		"line": 22,
+		"column": 0,
+		"character": 404
+	},
+	"end": {
+		"line": 22,
+		"column": 5,
+		"character": 409
+	}
+}
+
+=== 299 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-input.svelte	error.json
+{
+	"code": "block_unexpected_character",
+	"message": "Expected a `@` character immediately following the opening bracket\nhttps://svelte.dev/e/block_unexpected_character",
+	"start": {
+		"line": 24,
+		"column": 0,
+		"character": 435
+	},
+	"end": {
+		"line": 24,
+		"column": 5,
+		"character": 440
+	}
+}
+
+=== 5618 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import A from 'A.svelte';
+
+var root = $.from_html(`<div> <input/> <input/> <input/> <!>  <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!> <!></div>`);
+
+export default function Test01_output($$anchor) {
+	const foo = 'foo';
+	let text = '';
+	let value = '';
+	let input;
+	const myClass = 'my-class';
+	const id = 'id';
+	const attrs = {};
+	const bar = '<div></div>';
+	const o1 = 1;
+	const o2 = 2;
+	const expression = true;
+	const list = [];
+	var div = root();
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1) });
+
+		debugger;
+	});
+
+	$.template_effect(() => {
+		console.log({ o1: $.snapshot(o1), o2: $.snapshot(o2) });
+
+		debugger;
+	});
+
+	var text_1 = $.child(div);
+
+	text_1.nodeValue = 'foo ';
+
+	var input_1 = $.sibling(text_1);
+
+	$.remove_input_defaults(input_1);
+	$.set_class(input_1, 1, 'foo my-class');
+
+	var input_2 = $.sibling(input_1, 2);
+
+	$.remove_input_defaults(input_2);
+	$.set_attribute(input_2, 'id', id);
+
+	var input_3 = $.sibling(input_2, 2);
+
+	$.attribute_effect(input_3, () => ({ ...attrs }), void 0, void 0, void 0, void 0, true);
+
+	var node = $.sibling(input_3, 2);
+
+	$.html(node, () => bar);
+
+	var node_1 = $.sibling(node, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var text_2 = $.text('...');
+
+			$.append($$anchor, text_2);
+		};
+
+		$.if(node_1, ($$render) => {
+			if (expression) $$render(consequent);
+		});
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var text_3 = $.text('...');
+
+			$.append($$anchor, text_3);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var text_4 = $.text('...');
+
+			$.append($$anchor, text_4);
+		};
+
+		$.if(node_2, ($$render) => {
+			if (expression) $$render(consequent_1); else if (expression) $$render(consequent_2, 1);
+		});
+	}
+
+	var node_3 = $.sibling(node_2, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var text_5 = $.text('...');
+
+			$.append($$anchor, text_5);
+		};
+
+		var alternate = ($$anchor) => {
+			var text_6 = $.text('...');
+
+			$.append($$anchor, text_6);
+		};
+
+		$.if(node_3, ($$render) => {
+			if (expression) $$render(consequent_3); else $$render(alternate, -1);
+		});
+	}
+
+	var node_4 = $.sibling(node_3, 2);
+
+	{
+		var consequent_4 = ($$anchor) => {};
+		var alternate_1 = ($$anchor) => {};
+
+		$.if(node_4, ($$render) => {
+			if (expression) $$render(consequent_4); else $$render(alternate_1, -1);
+		});
+	}
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.each(node_5, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_7 = $.text('...');
+
+		$.append($$anchor, text_7);
+	});
+
+	var node_6 = $.sibling(node_5, 2);
+
+	$.each(node_6, 17, () => list, $.index, ($$anchor, item) => {
+		$.next();
+
+		var text_8 = $.text('...');
+
+		$.append($$anchor, text_8);
+	});
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.each(node_7, 17, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_9 = $.text('...');
+
+		$.append($$anchor, text_9);
+	});
+
+	var node_8 = $.sibling(node_7, 2);
+
+	$.each(node_8, 19, () => list, (item) => item.key, ($$anchor, item) => {
+		$.next();
+
+		var text_10 = $.text('...');
+
+		$.append($$anchor, text_10);
+	});
+
+	var node_9 = $.sibling(node_8, 2);
+
+	$.each(
+		node_9,
+		17,
+		() => list,
+		$.index,
+		($$anchor, item) => {
+			$.next();
+
+			var text_11 = $.text('...');
+
+			$.append($$anchor, text_11);
+		},
+		($$anchor) => {
+			$.next();
+
+			var text_12 = $.text('...');
+
+			$.append($$anchor, text_12);
+		}
+	);
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.await(
+		node_10,
+		() => expression,
+		($$anchor) => {
+			var text_15 = $.text('...');
+
+			$.append($$anchor, text_15);
+		},
+		($$anchor, name) => {
+			var text_13 = $.text('...');
+
+			$.append($$anchor, text_13);
+		},
+		($$anchor, name) => {
+			var text_14 = $.text('...');
+
+			$.append($$anchor, text_14);
+		}
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	$.await(
+		node_11,
+		() => expression,
+		($$anchor) => {
+			var text_17 = $.text('...');
+
+			$.append($$anchor, text_17);
+		},
+		($$anchor, name) => {
+			var text_16 = $.text('...');
+
+			$.append($$anchor, text_16);
+		}
+	);
+
+	var node_12 = $.sibling(node_11, 2);
+
+	$.await(node_12, () => expression, null, ($$anchor, name) => {
+		var text_18 = $.text('...');
+
+		$.append($$anchor, text_18);
+	});
+
+	var node_13 = $.sibling(node_12, 2);
+
+	$.await(node_13, () => expression, null, void 0, ($$anchor, name) => {
+		var text_19 = $.text('...');
+
+		$.append($$anchor, text_19);
+	});
+
+	var node_14 = $.sibling(node_13, 2);
+
+	$.await(node_14, () => expression, null, ($$anchor) => {
+		var text_20 = $.text('...');
+
+		$.append($$anchor, text_20);
+	});
+
+	var node_15 = $.sibling(node_14, 2);
+
+	$.await(node_15, () => expression, null, void 0, ($$anchor) => {
+		var text_21 = $.text('...');
+
+		$.append($$anchor, text_21);
+	});
+
+	var node_16 = $.sibling(node_15, 2);
+
+	$.await(
+		node_16,
+		() => expression,
+		($$anchor) => {
+			var text_24 = $.text('...');
+
+			$.append($$anchor, text_24);
+		},
+		($$anchor) => {
+			var text_22 = $.text('...');
+
+			$.append($$anchor, text_22);
+		},
+		($$anchor) => {
+			var text_23 = $.text('...');
+
+			$.append($$anchor, text_23);
+		}
+	);
+
+	var node_17 = $.sibling(node_16, 2);
+
+	$.key(node_17, () => expression, ($$anchor) => {
+		var text_25 = $.text('...');
+
+		$.append($$anchor, text_25);
+	});
+
+	$.reset(div);
+	$.template_effect(() => $.set_attribute(input_1, 'this', input));
+	$.bind_value(input_1, () => text, ($$value) => text = $$value);
+	$.bind_value(input_2, () => value, ($$value) => value = $$value);
+	$.append($$anchor, div);
+}
+=== 3743 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/invalid/test01-output.svelte	warnings.json
+[
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 25,
+			"column": 0,
+			"character": 435
+		},
+		"end": {
+			"line": 25,
+			"column": 11,
+			"character": 446
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 26,
+			"column": 0,
+			"character": 447
+		},
+		"end": {
+			"line": 26,
+			"column": 15,
+			"character": 462
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 39,
+			"column": 0,
+			"character": 805
+		},
+		"end": {
+			"line": 39,
+			"column": 61,
+			"character": 866
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 40,
+			"column": 0,
+			"character": 867
+		},
+		"end": {
+			"line": 40,
+			"column": 45,
+			"character": 912
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 41,
+			"column": 0,
+			"character": 913
+		},
+		"end": {
+			"line": 41,
+			"column": 40,
+			"character": 953
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 42,
+			"column": 0,
+			"character": 954
+		},
+		"end": {
+			"line": 42,
+			"column": 41,
+			"character": 995
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 43,
+			"column": 0,
+			"character": 996
+		},
+		"end": {
+			"line": 43,
+			"column": 35,
+			"character": 1031
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 44,
+			"column": 0,
+			"character": 1032
+		},
+		"end": {
+			"line": 44,
+			"column": 36,
+			"character": 1068
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 45,
+			"column": 0,
+			"character": 1069
+		},
+		"end": {
+			"line": 45,
+			"column": 51,
+			"character": 1120
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`text` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 62
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 66
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`value` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 6,
+			"column": 5,
+			"character": 78
+		},
+		"end": {
+			"line": 6,
+			"column": 10,
+			"character": 83
+		}
+	}
+]
+
+=== 299 packages/eslint-plugin-svelte/tests/fixtures/rules/mustache-spacing/valid/always/test01-input.svelte	error.json
+{
+	"code": "block_unexpected_character",
+	"message": "Expected a `@` character immediately following the opening bracket\nhttps://svelte.dev/e/block_unexpected_character",
+	"start": {
+		"line": 24,
+		"column": 0,
+		"character": 435
+	},
+	"end": {
+		"line": 24,
+		"column": 5,
+		"character": 440
+	}
+}
+
+=== 1052 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<label tabindex="0">Click</label> <ul tabindex="0"></ul>`, 1);
+var root_1 = $.from_html(`<div><!></div> <div><!></div>`, 1);
+
+export default function Invalid_svelte_ignore03_input($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.await(
+		node,
+		() => Promise.resolve(42),
+		($$anchor) => {},
+		($$anchor, name) => {
+			var fragment_1 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_1);
+		},
+		($$anchor, name) => {
+			var fragment_2 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_2);
+		}
+	);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node_1 = $.child(div_1);
+
+	$.await(node_1, () => Promise.resolve(42), ($$anchor) => {}, ($$anchor, name) => {
+		var fragment_3 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_3);
+	});
+
+	$.reset(div_1);
+	$.append($$anchor, fragment);
+}
+=== 3529 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 1,
+			"character": 7
+		},
+		"end": {
+			"line": 11,
+			"column": 9,
+			"character": 378
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 179
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 201
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 10,
+			"column": 2,
+			"character": 346
+		},
+		"end": {
+			"line": 10,
+			"column": 24,
+			"character": 368
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 14,
+			"column": 1,
+			"character": 393
+		},
+		"end": {
+			"line": 19,
+			"column": 9,
+			"character": 597
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 565
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 587
+		}
+	}
+]
+
+=== 1060 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-svelte4-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<label tabindex="0">Click</label> <ul tabindex="0"></ul>`, 1);
+var root_1 = $.from_html(`<div><!></div> <div><!></div>`, 1);
+
+export default function Invalid_svelte_ignore03_svelte4_input($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.await(
+		node,
+		() => Promise.resolve(42),
+		($$anchor) => {},
+		($$anchor, name) => {
+			var fragment_1 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_1);
+		},
+		($$anchor, name) => {
+			var fragment_2 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_2);
+		}
+	);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node_1 = $.child(div_1);
+
+	$.await(node_1, () => Promise.resolve(42), ($$anchor) => {}, ($$anchor, name) => {
+		var fragment_3 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_3);
+	});
+
+	$.reset(div_1);
+	$.append($$anchor, fragment);
+}
+=== 3529 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/invalid/invalid-svelte-ignore03-svelte4-input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 1,
+			"character": 7
+		},
+		"end": {
+			"line": 11,
+			"column": 9,
+			"character": 378
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 179
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 201
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 10,
+			"column": 2,
+			"character": 346
+		},
+		"end": {
+			"line": 10,
+			"column": 24,
+			"character": 368
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 14,
+			"column": 1,
+			"character": 393
+		},
+		"end": {
+			"line": 19,
+			"column": 9,
+			"character": 597
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 565
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 587
+		}
+	}
+]
+
+=== 1964 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<label tabindex="0">Click</label> <ul tabindex="0"></ul>`, 1);
+var root_1 = $.from_html(`<div><!></div> <div><!></div> <div><!></div> <div><!></div> <div><!></div>`, 1);
+
+export default function Svelte_ignore07_input($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.await(node, () => Promise.resolve(42), ($$anchor) => {
+		var fragment_1 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_1);
+	});
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node_1 = $.child(div_1);
+
+	$.await(
+		node_1,
+		() => Promise.resolve(42),
+		($$anchor) => {
+			var fragment_4 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_4);
+		},
+		($$anchor, name) => {
+			var fragment_2 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_2);
+		},
+		($$anchor, name) => {
+			var fragment_3 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_3);
+		}
+	);
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_2 = $.child(div_2);
+
+	$.await(
+		node_2,
+		() => Promise.resolve(42),
+		($$anchor) => {
+			var fragment_6 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_6);
+		},
+		($$anchor, name) => {
+			var fragment_5 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_5);
+		}
+	);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var node_3 = $.child(div_3);
+
+	$.await(node_3, () => Promise.resolve(42), null, ($$anchor, n) => {
+		var fragment_7 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_7);
+	});
+
+	$.reset(div_3);
+
+	var div_4 = $.sibling(div_3, 2);
+	var node_4 = $.child(div_4);
+
+	$.await(node_4, () => Promise.resolve(42), null, void 0, ($$anchor, n) => {
+		var fragment_8 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_8);
+	});
+
+	$.reset(div_4);
+	$.append($$anchor, fragment);
+}
+=== 6856 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 97
+		},
+		"end": {
+			"line": 6,
+			"column": 9,
+			"character": 196
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 4,
+			"column": 2,
+			"character": 128
+		},
+		"end": {
+			"line": 4,
+			"column": 35,
+			"character": 161
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 164
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 186
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 301
+		},
+		"end": {
+			"line": 19,
+			"column": 9,
+			"character": 551
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 332
+		},
+		"end": {
+			"line": 11,
+			"column": 35,
+			"character": 365
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 368
+		},
+		"end": {
+			"line": 12,
+			"column": 24,
+			"character": 390
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 14,
+			"column": 2,
+			"character": 407
+		},
+		"end": {
+			"line": 14,
+			"column": 35,
+			"character": 440
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 15,
+			"column": 2,
+			"character": 443
+		},
+		"end": {
+			"line": 15,
+			"column": 24,
+			"character": 465
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 483
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 516
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 519
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 541
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 23,
+			"column": 1,
+			"character": 656
+		},
+		"end": {
+			"line": 29,
+			"column": 9,
+			"character": 830
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 24,
+			"column": 2,
+			"character": 687
+		},
+		"end": {
+			"line": 24,
+			"column": 35,
+			"character": 720
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 25,
+			"column": 2,
+			"character": 723
+		},
+		"end": {
+			"line": 25,
+			"column": 24,
+			"character": 745
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 762
+		},
+		"end": {
+			"line": 27,
+			"column": 35,
+			"character": 795
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 28,
+			"column": 2,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 24,
+			"character": 820
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 935
+		},
+		"end": {
+			"line": 36,
+			"column": 9,
+			"character": 1041
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 973
+		},
+		"end": {
+			"line": 34,
+			"column": 35,
+			"character": 1006
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 1009
+		},
+		"end": {
+			"line": 35,
+			"column": 24,
+			"character": 1031
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 40,
+			"column": 1,
+			"character": 1146
+		},
+		"end": {
+			"line": 43,
+			"column": 9,
+			"character": 1253
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 41,
+			"column": 2,
+			"character": 1185
+		},
+		"end": {
+			"line": 41,
+			"column": 35,
+			"character": 1218
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 42,
+			"column": 2,
+			"character": 1221
+		},
+		"end": {
+			"line": 42,
+			"column": 24,
+			"character": 1243
+		}
+	}
+]
+
+=== 1972 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-svelte4-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<label tabindex="0">Click</label> <ul tabindex="0"></ul>`, 1);
+var root_1 = $.from_html(`<div><!></div> <div><!></div> <div><!></div> <div><!></div> <div><!></div>`, 1);
+
+export default function Svelte_ignore07_svelte4_input($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.await(node, () => Promise.resolve(42), ($$anchor) => {
+		var fragment_1 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_1);
+	});
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node_1 = $.child(div_1);
+
+	$.await(
+		node_1,
+		() => Promise.resolve(42),
+		($$anchor) => {
+			var fragment_4 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_4);
+		},
+		($$anchor, name) => {
+			var fragment_2 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_2);
+		},
+		($$anchor, name) => {
+			var fragment_3 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_3);
+		}
+	);
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_2 = $.child(div_2);
+
+	$.await(
+		node_2,
+		() => Promise.resolve(42),
+		($$anchor) => {
+			var fragment_6 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_6);
+		},
+		($$anchor, name) => {
+			var fragment_5 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_5);
+		}
+	);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var node_3 = $.child(div_3);
+
+	$.await(node_3, () => Promise.resolve(42), null, ($$anchor, n) => {
+		var fragment_7 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_7);
+	});
+
+	$.reset(div_3);
+
+	var div_4 = $.sibling(div_3, 2);
+	var node_4 = $.child(div_4);
+
+	$.await(node_4, () => Promise.resolve(42), null, void 0, ($$anchor, n) => {
+		var fragment_8 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_8);
+	});
+
+	$.reset(div_4);
+	$.append($$anchor, fragment);
+}
+=== 10990 packages/eslint-plugin-svelte/tests/fixtures/rules/no-unused-svelte-ignore/valid/svelte-ignore07-svelte4-input.svelte	warnings.json
+[
+	{
+		"code": "legacy_code",
+		"message": "`a11y-label-has-associated-control` is no longer valid — please use `a11y_label_has_associated_control` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 2,
+			"column": 20,
+			"character": 26
+		},
+		"end": {
+			"line": 2,
+			"column": 53,
+			"character": 59
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 1,
+			"character": 97
+		},
+		"end": {
+			"line": 6,
+			"column": 9,
+			"character": 196
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 4,
+			"column": 2,
+			"character": 128
+		},
+		"end": {
+			"line": 4,
+			"column": 35,
+			"character": 161
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 4,
+			"column": 2,
+			"character": 128
+		},
+		"end": {
+			"line": 4,
+			"column": 35,
+			"character": 161
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 164
+		},
+		"end": {
+			"line": 5,
+			"column": 24,
+			"character": 186
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-label-has-associated-control` is no longer valid — please use `a11y_label_has_associated_control` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 9,
+			"column": 20,
+			"character": 230
+		},
+		"end": {
+			"line": 9,
+			"column": 53,
+			"character": 263
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 301
+		},
+		"end": {
+			"line": 19,
+			"column": 9,
+			"character": 551
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 332
+		},
+		"end": {
+			"line": 11,
+			"column": 35,
+			"character": 365
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 11,
+			"column": 2,
+			"character": 332
+		},
+		"end": {
+			"line": 11,
+			"column": 35,
+			"character": 365
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 12,
+			"column": 2,
+			"character": 368
+		},
+		"end": {
+			"line": 12,
+			"column": 24,
+			"character": 390
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 14,
+			"column": 2,
+			"character": 407
+		},
+		"end": {
+			"line": 14,
+			"column": 35,
+			"character": 440
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 14,
+			"column": 2,
+			"character": 407
+		},
+		"end": {
+			"line": 14,
+			"column": 35,
+			"character": 440
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 15,
+			"column": 2,
+			"character": 443
+		},
+		"end": {
+			"line": 15,
+			"column": 24,
+			"character": 465
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 483
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 516
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 483
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 516
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 519
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 541
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-label-has-associated-control` is no longer valid — please use `a11y_label_has_associated_control` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 22,
+			"column": 20,
+			"character": 585
+		},
+		"end": {
+			"line": 22,
+			"column": 53,
+			"character": 618
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 23,
+			"column": 1,
+			"character": 656
+		},
+		"end": {
+			"line": 29,
+			"column": 9,
+			"character": 830
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 24,
+			"column": 2,
+			"character": 687
+		},
+		"end": {
+			"line": 24,
+			"column": 35,
+			"character": 720
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 24,
+			"column": 2,
+			"character": 687
+		},
+		"end": {
+			"line": 24,
+			"column": 35,
+			"character": 720
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 25,
+			"column": 2,
+			"character": 723
+		},
+		"end": {
+			"line": 25,
+			"column": 24,
+			"character": 745
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 762
+		},
+		"end": {
+			"line": 27,
+			"column": 35,
+			"character": 795
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 27,
+			"column": 2,
+			"character": 762
+		},
+		"end": {
+			"line": 27,
+			"column": 35,
+			"character": 795
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 28,
+			"column": 2,
+			"character": 798
+		},
+		"end": {
+			"line": 28,
+			"column": 24,
+			"character": 820
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-label-has-associated-control` is no longer valid — please use `a11y_label_has_associated_control` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 32,
+			"column": 20,
+			"character": 864
+		},
+		"end": {
+			"line": 32,
+			"column": 53,
+			"character": 897
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 33,
+			"column": 1,
+			"character": 935
+		},
+		"end": {
+			"line": 36,
+			"column": 9,
+			"character": 1041
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 973
+		},
+		"end": {
+			"line": 34,
+			"column": 35,
+			"character": 1006
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 34,
+			"column": 2,
+			"character": 973
+		},
+		"end": {
+			"line": 34,
+			"column": 35,
+			"character": 1006
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 35,
+			"column": 2,
+			"character": 1009
+		},
+		"end": {
+			"line": 35,
+			"column": 24,
+			"character": 1031
+		}
+	},
+	{
+		"code": "legacy_code",
+		"message": "`a11y-label-has-associated-control` is no longer valid — please use `a11y_label_has_associated_control` instead\nhttps://svelte.dev/e/legacy_code",
+		"start": {
+			"line": 39,
+			"column": 20,
+			"character": 1075
+		},
+		"end": {
+			"line": 39,
+			"column": 53,
+			"character": 1108
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 40,
+			"column": 1,
+			"character": 1146
+		},
+		"end": {
+			"line": 43,
+			"column": 9,
+			"character": 1253
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 41,
+			"column": 2,
+			"character": 1185
+		},
+		"end": {
+			"line": 41,
+			"column": 35,
+			"character": 1218
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 41,
+			"column": 2,
+			"character": 1185
+		},
+		"end": {
+			"line": 41,
+			"column": 35,
+			"character": 1218
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 42,
+			"column": 2,
+			"character": 1221
+		},
+		"end": {
+			"line": 42,
+			"column": 24,
+			"character": 1243
+		}
+	}
+]
+
+=== 417 packages/eslint-plugin-svelte/tests/fixtures/rules/prefer-derived-over-derived-by/valid/async-arrow-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Async_arrow_input($$anchor) {
+	let a = 1;
+	const foo = $.derived(async () => await Promise.resolve(a));
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(foo)));
+	$.append($$anchor, text);
+}
+=== 447 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/await01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+export default function Await01_input($$anchor, $$props) {
+	$.push($$props, true);
+
+	let store = writable('hello');
+	const constStore = writable('hello');
+
+	async function foo() {
+		return [await store, await constStore];
+	}
+
+	$.pop();
+}
+=== 591 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/await01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+export default function Await01_output($$anchor, $$props) {
+	$.push($$props, true);
+
+	const $constStore = () => $.store_get(constStore, '$constStore', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let store = writable('hello');
+	const constStore = writable('hello');
+
+	async function foo() {
+		return [await store, await $constStore()];
+	}
+
+	$.pop();
+	$$cleanup();
+}
+=== 464 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/import01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+export default function Import01_input($$anchor, $$props) {
+	$.push($$props, true);
+
+	let store = writable('hello');
+	const constStore = writable('hello');
+
+	async function foo() {
+		return [await import(store), await import(constStore)];
+	}
+
+	$.pop();
+}
+=== 673 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/invalid/import01-output.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+export default function Import01_output($$anchor, $$props) {
+	$.push($$props, true);
+
+	const $store = () => $.store_get(store, '$store', $$stores);
+	const $constStore = () => $.store_get(constStore, '$constStore', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let store = writable('hello');
+	const constStore = writable('hello');
+
+	async function foo() {
+		return [await import($store()), await import($constStore())];
+	}
+
+	$.pop();
+	$$cleanup();
+}
+=== 672 packages/eslint-plugin-svelte/tests/fixtures/rules/require-store-reactive-access/valid/import01-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { writable } from 'svelte/store';
+
+export default function Import01_input($$anchor, $$props) {
+	$.push($$props, true);
+
+	const $store = () => $.store_get(store, '$store', $$stores);
+	const $constStore = () => $.store_get(constStore, '$constStore', $$stores);
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let store = writable('hello');
+	const constStore = writable('hello');
+
+	async function foo() {
+		return [await import($store()), await import($constStore())];
+	}
+
+	$.pop();
+	$$cleanup();
+}
+=== 1060 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/invalid-svelte-ignore03-svelte4-input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<label tabindex="0">Click</label> <ul tabindex="0"></ul>`, 1);
+var root_1 = $.from_html(`<div><!></div> <div><!></div>`, 1);
+
+export default function Invalid_svelte_ignore03_svelte4_input($$anchor) {
+	var fragment = root_1();
+	var div = $.first_child(fragment);
+	var node = $.child(div);
+
+	$.await(
+		node,
+		() => Promise.resolve(42),
+		($$anchor) => {},
+		($$anchor, name) => {
+			var fragment_1 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_1);
+		},
+		($$anchor, name) => {
+			var fragment_2 = root();
+
+			$.next(2);
+			$.append($$anchor, fragment_2);
+		}
+	);
+
+	$.reset(div);
+
+	var div_1 = $.sibling(div, 2);
+	var node_1 = $.child(div_1);
+
+	$.await(node_1, () => Promise.resolve(42), ($$anchor) => {}, ($$anchor, name) => {
+		var fragment_3 = root();
+
+		$.next(2);
+		$.append($$anchor, fragment_3);
+	});
+
+	$.reset(div_1);
+	$.append($$anchor, fragment);
+}
+=== 3529 packages/eslint-plugin-svelte/tests/fixtures/rules/valid-compile/invalid/invalid-svelte-ignore03-svelte4-input.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 1,
+			"character": 7
+		},
+		"end": {
+			"line": 11,
+			"column": 9,
+			"character": 378
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 5,
+			"column": 2,
+			"character": 143
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 176
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 6,
+			"column": 2,
+			"character": 179
+		},
+		"end": {
+			"line": 6,
+			"column": 24,
+			"character": 201
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 9,
+			"column": 2,
+			"character": 310
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 343
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 10,
+			"column": 2,
+			"character": 346
+		},
+		"end": {
+			"line": 10,
+			"column": 24,
+			"character": 368
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 14,
+			"column": 1,
+			"character": 393
+		},
+		"end": {
+			"line": 19,
+			"column": 9,
+			"character": 597
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_label_has_associated_control",
+		"message": "A form label must be associated with a control\nhttps://svelte.dev/e/a11y_label_has_associated_control",
+		"start": {
+			"line": 17,
+			"column": 2,
+			"character": 529
+		},
+		"end": {
+			"line": 17,
+			"column": 35,
+			"character": 562
+		}
+	},
+	{
+		"code": "a11y_no_noninteractive_tabindex",
+		"message": "noninteractive element cannot have nonnegative tabIndex value\nhttps://svelte.dev/e/a11y_no_noninteractive_tabindex",
+		"start": {
+			"line": 18,
+			"column": 2,
+			"character": 565
+		},
+		"end": {
+			"line": 18,
+			"column": 24,
+			"character": 587
+		}
+	}
+]
+

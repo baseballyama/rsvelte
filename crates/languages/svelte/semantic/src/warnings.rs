@@ -115,6 +115,7 @@ impl CompileWarnings {
         "attribute_illegal_colon",
         "attribute_invalid_property_name",
         "attribute_quoted",
+        "await_block_deprecated",
         "bidirectional_control_characters",
         "bind_invalid_each_rest",
         "block_empty",
@@ -201,6 +202,8 @@ pub struct Options {
     pub custom_element: bool,
     /// `generate: 'server'`, whose markup turns on a boolean attribute given an empty string.
     pub server: bool,
+    /// The `experimental.async` option, which deprecates `{#await}`.
+    pub experimental_async: bool,
 }
 
 impl Options {
@@ -212,7 +215,7 @@ impl Options {
         Self {
             runes,
             custom_element: names("tag") || names("customElement"),
-            server: false,
+            ..Self::default()
         }
     }
 }
@@ -280,7 +283,7 @@ pub fn warnings(
             resolution,
             runes,
             custom_element: is_custom_element,
-            server: options.server,
+            options,
             name: &name,
             basename,
         },

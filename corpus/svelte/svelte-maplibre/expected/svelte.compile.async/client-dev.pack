@@ -1,0 +1,1362 @@
+# rsvelte pack 1
+=== 4945 src/lib/DeckGlLayer.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+DeckGlLayer[$.FILENAME] = 'src/lib/DeckGlLayer.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount, onDestroy } from 'svelte';
+
+import {
+	Box,
+	getId,
+	getMapContext,
+	setPopupTarget,
+	updatedDeckGlContext
+} from './context.svelte.js';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'id',
+	'interleaved',
+	'minzoom',
+	'maxzoom',
+	'visible',
+	'interactive',
+	'hovered',
+	'type',
+	'data',
+	'beforeId',
+	'children',
+	'onclick',
+	'onmousemove',
+	'onmouseleave'
+]);
+
+export default function DeckGlLayer($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, DeckGlLayer);
+
+	/** Handle mouse events on this layer. */
+	/** This indicates the currently hovered feature. Setting this attribute has no effect. */
+	/** The deck.gl layer class to create */
+	let id = $.prop($$props, 'id', 19, () => getId('deckgl-layer')),
+		interleaved = $.prop($$props, 'interleaved', 3, false),
+		minzoom = $.prop($$props, 'minzoom', 3, undefined),
+		maxzoom = $.prop($$props, 'maxzoom', 3, undefined),
+		visible = $.prop($$props, 'visible', 3, true),
+		interactive = $.prop($$props, 'interactive', 3, true),
+		hovered = $.prop($$props, 'hovered', 15),
+		beforeId = $.prop($$props, 'beforeId', 3, undefined),
+		onclick = $.prop($$props, 'onclick', 3, undefined),
+		onmousemove = $.prop($$props, 'onmousemove', 3, undefined),
+		onmouseleave = $.prop($$props, 'onmouseleave', 3, undefined),
+		rest = $.rest_props($$props, rest_excludes, 'rest');
+
+	const context = getMapContext();
+
+	const map = $.tag($.derived(() => context.map), 'map'),
+		loaded = $.tag($.derived(() => context.loaded), 'loaded'),
+		minZoomContext = $.tag($.derived(() => context.minzoom), 'minZoomContext'),
+		maxZoomContext = $.tag($.derived(() => context.maxzoom), 'maxZoomContext');
+
+	let deckgl = $.tag($.state(void 0), 'deckgl');
+
+	onMount(async () => {
+		$.set(deckgl, (await $.track_reactivity_loss(import('@deck.gl/mapbox')))(), true);
+	});
+
+	const { layer: layerId, layerEvent } = updatedDeckGlContext();
+
+	layerId.value = id();
+	setPopupTarget(new Box(undefined));
+
+	let zoom = $.tag($.state($.proxy(context.map?.getZoom() ?? 1)), 'zoom');
+
+	function handleZoom() {
+		const currentZoom = $.get(map)?.getZoom();
+
+		if (currentZoom) {
+			$.set(zoom, currentZoom, true);
+		}
+	}
+
+	function handleClick(e) {
+		if (!interactive()) {
+			return;
+		}
+
+		onclick()?.(e);
+		layerEvent.value = { ...e, layerType: 'deckgl', type: 'click' };
+	}
+
+	function handleHover(e) {
+		if (!interactive()) {
+			return;
+		}
+
+		const type = $.strict_equals(e.index, -1, false) ? 'mousemove' : 'mouseleave';
+
+		hovered(e.object ?? undefined);
+
+		const handler = $.strict_equals(type, 'mousemove') ? onmousemove() : onmouseleave();
+
+		handler?.(e);
+		layerEvent.value = { ...e, layerType: 'deckgl', type };
+	}
+
+	let layer = $.tag($.state(void 0), 'layer');
+
+	onDestroy(() => {
+		if ($.get(loaded) && $.get(layer) && $.get(map)) {
+			$.get(map).removeControl($.get(layer));
+			$.get(map).off('zoom', handleZoom);
+			$.get(map).off('zoomend', handleZoom);
+		}
+	});
+
+	$.user_effect(() => {
+		layerId.value = id();
+	});
+
+	let actualMinZoom = $.tag($.derived(() => minzoom() ?? $.get(minZoomContext)), 'actualMinZoom');
+	let actualMaxZoom = $.tag($.derived(() => maxzoom() ?? $.get(maxZoomContext)), 'actualMaxZoom');
+	let visibility = $.tag($.derived(() => visible() && $.get(zoom) >= $.get(actualMinZoom) && $.get(zoom) <= $.get(actualMaxZoom)), 'visibility');
+
+	let options = $.tag(
+		$.derived(() => ({
+			...rest,
+			beforeId: beforeId(),
+			visible: $.get(visibility),
+			data: $$props.data,
+			pickable: interactive(),
+			onClick: handleClick,
+			onHover: handleHover
+		})),
+		'options'
+	);
+
+	$.user_effect(() => {
+		if ($.get(loaded) && $.get(map) && $.get(deckgl) && !$.get(layer)) {
+			$.get(map).on('zoom', handleZoom);
+			$.get(map).on('zoomend', handleZoom);
+			handleZoom();
+
+			$.set(
+				layer,
+				new ($.get(deckgl).MapboxOverlay)({
+					id: id(),
+					interleaved: interleaved(),
+					layers: [new $$props.type($.get(options))]
+				}),
+				true
+			);
+
+			$.get(map).addControl($.get(layer));
+		}
+	});
+
+	$.user_effect(() => {
+		$.get(layer)?.setProps({ layers: [new $$props.type($.get(options))] });
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_1 = $.first_child(fragment_1);
+
+			$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children ?? $.noop), 'render', DeckGlLayer, 155, 2, { snippetName: 'children' });
+			$.append($$anchor, fragment_1);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(layer)) $$render(consequent);
+			}),
+			'if',
+			DeckGlLayer,
+			154,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 361 src/lib/DeckGlLayer.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 65,
+			"column": 18,
+			"character": 1677
+		},
+		"end": {
+			"line": 65,
+			"column": 20,
+			"character": 1679
+		}
+	}
+]
+
+=== 114 src/lib/MapLibre.svelte	css
+
+  .expand-map.svelte-1w7ilhr {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+=== 18025 src/lib/MapLibre.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+MapLibre[$.FILENAME] = 'src/lib/MapLibre.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { flush } from '$lib/flush.js';
+import { Box, createMapContext, setLayerEvent } from './context.svelte.js';
+import { getViewportHash, parseViewportHash } from './hash.js';
+import * as maplibregl from 'maplibre-gl';
+import compare from 'just-compare';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { boundsEqual, convertBoundsToUserFormat } from './types.js';
+import NavigationControl from './NavigationControl.svelte';
+import GeolocateControl from './GeolocateControl.svelte';
+import FullscreenControl from './FullscreenControl.svelte';
+import ScaleControl from './ScaleControl.svelte';
+
+var root = $.from_html(`<!> <!> <!> <!>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.add_locations($.from_html(`<div data-testid="map-container"><!></div>`), MapLibre[$.FILENAME], [[528, 0]]);
+
+export default function MapLibre($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, MapLibre);
+
+	/** The `div` element that the Map is placed into. You can bind to this prop to access the element for yourself.
+	 * Setting it externally will have no effect. */
+	/** The style to use for the map. */
+	/** Tell MapLibre to update the map in place when changing the style, diffing the old style against the new one to
+	 * make minimal changes. If you enable this, be aware of https://github.com/maplibre/maplibre-gl-js/issues/2651,
+	 * which may prevent some style changes from becoming visible when diffing is enabled. */
+	/** How many zoom levels past a source's `maxzoom` to overscale its tiles. Below that, tiles are
+	 * split instead, which improves labeling at high zoom. Pass `null` to overscale at every zoom
+	 * level, restoring the behavior from before MapLibre 6. Only applied when the map is created.
+	 * @default 4 */
+	/** Set to true to track the map viewport in the URL hash. If the URL hash is set, that overrides initial viewport settings. */
+	/** Update the URL when the hash changes, if `hash` is true.
+	 * The default behavior uses `window.history.replaceState`. For SvelteKit, you should
+	 *  `import { replaceState } from '$app/navigation';` and pass something like
+	 *  `updateHash={(u) => replaceState(u, $page.state)}` when instantiating the map.
+	 */
+	/** Override MapLibre's default locale table */
+	/** Set false to hide the default attribution control, so you can add your own. */
+	/** Set true to require hitting ⌘/Ctrl while scrolling to zoom. Or use two fingers on phones. */
+	/** Set to true if you want to export the map as an image */
+	/** Custom images to load into the map. */
+	/** Set to true or a position to add all the standard controls. */
+	/** Filter the map's builtin layers, hiding any for which this function returns false. */
+	/** Function that modifies requests, such as by adding an API key. **/
+	let map = $.prop($$props, 'map', 15, undefined),
+		mapContainer = $.prop($$props, 'mapContainer', 15, undefined),
+		classNames = $.prop($$props, 'class', 3, undefined),
+		diffStyleUpdates = $.prop($$props, 'diffStyleUpdates', 3, false),
+		center = $.prop($$props, 'center', 15, undefined),
+		zoom = $.prop($$props, 'zoom', 15, undefined),
+		pitch = $.prop($$props, 'pitch', 15, 0),
+		bearing = $.prop($$props, 'bearing', 15, 0),
+		bearingSnap = $.prop($$props, 'bearingSnap', 3, 7),
+		bounds = $.prop($$props, 'bounds', 15, undefined),
+		fitBoundsOptions = $.prop($$props, 'fitBoundsOptions', 19, () => ({})),
+		hash = $.prop($$props, 'hash', 3, false),
+		projection = $.prop($$props, 'projection', 3, undefined),
+		updateHash = $.prop($$props, 'updateHash', 3, (url) => {
+			window.history.replaceState(window.history.state, '', url);
+		}),
+		loaded = $.prop($$props, 'loaded', 15, false),
+		minZoom = $.prop($$props, 'minZoom', 3, 0),
+		maxZoom = $.prop($$props, 'maxZoom', 3, 22),
+		minPitch = $.prop($$props, 'minPitch', 3, 0),
+		maxPitch = $.prop($$props, 'maxPitch', 3, 60),
+		renderWorldCopies = $.prop($$props, 'renderWorldCopies', 3, undefined),
+		dragPan = $.prop($$props, 'dragPan', 3, undefined),
+		dragRotate = $.prop($$props, 'dragRotate', 3, undefined),
+		pitchWithRotate = $.prop($$props, 'pitchWithRotate', 3, undefined),
+		antialias = $.prop($$props, 'antialias', 3, undefined),
+		zoomOnDoubleClick = $.prop($$props, 'zoomOnDoubleClick', 3, true),
+		locale = $.prop($$props, 'locale', 3, undefined),
+		interactive = $.prop($$props, 'interactive', 3, true),
+		attributionControl = $.prop($$props, 'attributionControl', 3, undefined),
+		cooperativeGestures = $.prop($$props, 'cooperativeGestures', 3, false),
+		preserveDrawingBuffer = $.prop($$props, 'preserveDrawingBuffer', 3, false),
+		maxBounds = $.prop($$props, 'maxBounds', 3, undefined),
+		images = $.prop($$props, 'images', 19, () => []),
+		standardControls = $.prop($$props, 'standardControls', 3, false),
+		filterLayers = $.prop($$props, 'filterLayers', 3, undefined),
+		transformRequest = $.prop($$props, 'transformRequest', 3, undefined);
+
+	let standardControlsPosition = $.tag($.derived(() => $.strict_equals(typeof standardControls(), 'boolean') ? undefined : standardControls()), 'standardControlsPosition');
+	const mapContext = createMapContext();
+
+	setLayerEvent(new Box(undefined));
+
+	let loadingImages = $.tag($.state($.proxy(new Set())), 'loadingImages');
+
+	async function loadImage(image, force = false) {
+		if (!map()) {
+			return;
+		}
+
+		if (!map()?.loaded() && !force) {
+			return;
+		}
+
+		if ('url' in image) {
+			$.get(loadingImages).add(image.id);
+
+			try {
+				let imageData = (await $.track_reactivity_loss(map().loadImage(image.url)))();
+
+				map().addImage(image.id, imageData.data, image.options);
+				mapContext.loadedImages.add(image.id);
+			} catch(e) {
+				if ($$props.onerror) {
+					$$props.onerror({ error: e });
+				} else {
+					console.error(...$.log_if_contains_state('error', e));
+				}
+			} finally {
+				$.get(loadingImages).delete(image.id);
+			}
+		} else {
+			map().addImage(image.id, image.data, image.options);
+			mapContext.loadedImages.add(image.id);
+		}
+	}
+
+	$.user_effect(() => {
+		if (loaded() && map()?.loaded()) {
+			for (let image of images()) {
+				if (!mapContext.loadedImages.has(image.id) && !$.get(loadingImages).has(image.id) && !map().hasImage(image.id)) {
+					loadImage(image);
+				}
+			}
+		}
+	});
+
+	let allImagesLoaded = $.tag($.derived(() => images().every((image) => mapContext.loadedImages.has(image.id))), 'allImagesLoaded');
+
+	// These variables are used to keep track of what sources / layers
+	// are part of the basemap style vs those that are part of the
+	// user defined sources and layers. This is so we can reconstruct the
+	// user defined sources and layers after a basemap style change which
+	// overwrites all previous sources and layers
+	let lastStyleLayerIds = $.tag($.state(undefined), 'lastStyleLayerIds');
+
+	let lastStyleSourceIds = $.tag($.state(undefined), 'lastStyleSourceIds');
+	let layersToReAddAfterStyleChange = $.tag($.state(undefined), 'layersToReAddAfterStyleChange');
+	let sourcesToReAddAfterStyleChange = $.tag($.state(undefined), 'sourcesToReAddAfterStyleChange');
+
+	function handleError(event) {
+		if ($$props.onerror) {
+			$$props.onerror(event);
+		} else if ($.strict_equals(event.error.name, 'AbortError', false)) {
+			// If there's no error handler, just log it to match the default behavior from MapLibre.
+			// But skip AbortError since that's a normal thing that happens inside certain sources,
+			// and not useful to log.
+			console.error(...$.log_if_contains_state('error', event.error));
+		}
+	}
+
+	function createMap(element) {
+		onHashChange();
+
+		map($.assign(
+			mapContext,
+			'map',
+			'=',
+			new maplibregl.Map({
+				...flush({
+					container: element,
+					style: $$props.style,
+					locale: locale(),
+					center: center(),
+					zoom: zoom(),
+					pitch: pitch(),
+					bearing: bearing(),
+					bearingSnap: bearingSnap(),
+					minZoom: minZoom(),
+					maxZoom: maxZoom(),
+					minPitch: minPitch(),
+					maxPitch: maxPitch(),
+					renderWorldCopies: renderWorldCopies(),
+					dragPan: dragPan(),
+					dragRotate: dragRotate(),
+					pitchWithRotate: pitchWithRotate(),
+					antialias: antialias(),
+					interactive: interactive(),
+					preserveDrawingBuffer: preserveDrawingBuffer(),
+					maxBounds: maxBounds(),
+					bounds: bounds(),
+					attributionControl: attributionControl(),
+					transformRequest: transformRequest(),
+					cooperativeGestures: cooperativeGestures(),
+					aroundCenter: $$props.aroundCenter
+				}),
+
+				// MapLibre tells "absent" (overscale 4 levels) apart from an explicit `undefined`
+				// (overscale everything), and `flush` drops both, so this is applied outside it.
+				...$.strict_equals($$props.zoomLevelsToOverscale, undefined)
+					? {}
+					: {
+						zoomLevelsToOverscale: $$props.zoomLevelsToOverscale ?? undefined
+					}
+			}),
+			'src/​lib/​MapLibre.svelte:266:10'
+		));
+
+		map().on('load', (e) => {
+			e.target.getContainer().setAttribute('data-testid', 'map');
+			e.target.getCanvas().setAttribute('data-testid', 'map-canvas');
+
+			if ($$props.onload) {
+				$$props.onload(map());
+			}
+
+			mapContext.loaded = true;
+			loaded(true);
+		});
+
+		map().on('error', handleError);
+
+		if ($$props.onmovestart) {
+			map().on('movestart', $$props.onmovestart);
+		}
+
+		map().on('moveend', (ev) => {
+			center(ev.target.getCenter());
+			zoom(ev.target.getZoom());
+			pitch(ev.target.getPitch());
+			bearing(ev.target.getBearing());
+			bounds(convertBoundsToUserFormat(ev.target.getBounds(), bounds()));
+			$$props.onmoveend?.(ev);
+
+			if (hash()) {
+				let location = new URL(window.location.href.replace(/(#.+)?$/, getViewportHash(ev.target)));
+
+				updateHash()(location);
+			}
+		});
+
+		if ($$props.onclick) {
+			map().on('click', $$props.onclick);
+		}
+
+		if ($$props.ondblclick) {
+			map().on('dblclick', $$props.ondblclick);
+		}
+
+		if ($$props.oncontextmenu) {
+			map().on('contextmenu', $$props.oncontextmenu);
+		}
+
+		if ($$props.onmousemove) {
+			map().on('mousemove', $$props.onmousemove);
+		}
+
+		if ($$props.onzoomstart) {
+			map().on('zoomstart', $$props.onzoomstart);
+		}
+
+		if ($$props.onzoom) {
+			map().on('zoom', $$props.onzoom);
+		}
+
+		if ($$props.onzoomend) {
+			map().on('zoomend', $$props.onzoomend);
+		}
+
+		if ($$props.onpitch) {
+			map().on('pitch', $$props.onpitch);
+		}
+
+		if ($$props.onrotate) {
+			map().on('rotate', $$props.onrotate);
+		}
+
+		if ($$props.onwheel) {
+			map().on('wheel', $$props.onwheel);
+		}
+
+		if ($$props.ondata) {
+			map().on('data', $$props.ondata);
+		}
+
+		if ($$props.onidle) {
+			map().on('idle', $$props.onidle);
+		}
+
+		// When the basemap style is changed, it nukes all existing layers and sources
+		// Here we listen for style.load events, store the layers and sources that
+		// have come from the new basemap style and then add back in any layers and
+		// styles that where added by the user as sub elements
+		map().on('style.load', (ev) => {
+			if (map()) {
+				if (projection()) {
+					map().setProjection(projection());
+				}
+
+				mapContext.loaded = true;
+				loaded(true);
+
+				const mapStyle = map().getStyle();
+
+				$.set(lastStyleLayerIds, mapStyle.layers.map((l) => l.id), true);
+				$.set(lastStyleSourceIds, Object.keys(mapStyle.sources), true);
+
+				if ($.get(sourcesToReAddAfterStyleChange)) {
+					for (const [id, source] of Object.entries($.get(sourcesToReAddAfterStyleChange))) {
+						map().addSource(id, source);
+					}
+				}
+
+				if ($.get(layersToReAddAfterStyleChange)) {
+					for (const layer of $.get(layersToReAddAfterStyleChange)) {
+						map().addLayer(layer);
+					}
+				}
+
+				// Need to reload images as well when the style is changed.
+				for (const image of images()) {
+					// Force the image to reload, since when this runs map.loaded() == false
+					// but it's actually safe to do so.
+					loadImage(image, true);
+				}
+
+				$$props.onstyleload?.(ev);
+			}
+		});
+
+		map().on('styledata', (ev) => {
+			if (map() && filterLayers()) {
+				const layers = map().getStyle().layers;
+
+				if (layers) {
+					for (let layer of layers) {
+						if (!filterLayers()(layer)) {
+							map().setLayoutProperty(layer.id, 'visibility', 'none');
+						}
+					}
+				}
+			}
+
+			$$props.onstyledata?.(ev);
+		});
+
+		return {
+			destroy() {
+				loaded(false);
+				mapContext.loaded = false;
+				map()?.remove();
+			}
+		};
+	}
+
+	let lastStyle = $.tag($.state($.proxy($$props.style)), 'lastStyle');
+
+	// If the last style is different from the current one
+	// we grab a list of the currrent layers and sources
+	// compare this with the stored list of layer and source ids
+	// to pick out the layers / sources which are not part of the current
+	// basemaps.
+	// We then update the style which will trigger the style.load event on
+	// map which will in turn add the user defined sources and layers back
+	// on to the map
+	$.user_effect(() => {
+		if (map() && !compare($$props.style, $.get(lastStyle))) {
+			const oldMapStyle = map().getStyle();
+
+			if ($.get(lastStyleLayerIds)) {
+				$.set(layersToReAddAfterStyleChange, oldMapStyle.layers.filter((l) => !$.get(lastStyleLayerIds).includes(l.id)), true);
+			}
+
+			if ($.get(lastStyleSourceIds)) {
+				const nonStyleSourceIds = Object.keys(oldMapStyle.sources).filter((sourceId) => !$.get(lastStyleSourceIds).includes(sourceId));
+
+				$.set(sourcesToReAddAfterStyleChange, {}, true);
+
+				for (const id of nonStyleSourceIds) {
+					$.get(sourcesToReAddAfterStyleChange)[id] = oldMapStyle.sources[id];
+				}
+			}
+
+			$.set(lastStyle, $$props.style, true);
+			map().setStyle($$props.style, { diff: diffStyleUpdates() });
+
+			// Changing the style unloads the images. We'll reload them after the map finishes loading the new style.
+			mapContext.loadedImages.clear();
+
+			$.set(loadingImages, new Set(), true);
+		}
+	});
+
+	$.user_effect(() => {
+		if (map()) {
+			let options = {};
+
+			if ($.equals(center(), null, false) && !compare(center(), map().getCenter())) {
+				options.center = center();
+			}
+
+			if ($.equals(zoom(), null, false) && !compare(zoom(), map().getZoom())) {
+				options.zoom = zoom();
+			}
+
+			if ($.equals(bearing(), null, false) && !compare(bearing(), map().getBearing())) {
+				options.bearing = bearing();
+			}
+
+			if ($.equals(pitch(), null, false) && !compare(pitch(), map().getPitch())) {
+				options.pitch = pitch();
+			}
+
+			if (Object.keys(options).length) {
+				map().easeTo(options);
+			}
+		}
+	});
+
+	$.user_effect(() => {
+		if (projection() && loaded()) {
+			map()?.setProjection(projection());
+		}
+	});
+
+	$.user_effect(() => {
+		if (bounds()) {
+			const { equal, bounds: newBounds } = boundsEqual(bounds(), map()?.getBounds());
+
+			if (!equal) {
+				map()?.fitBounds(newBounds, fitBoundsOptions());
+			}
+		}
+	});
+
+	$.user_effect(() => {
+		zoomOnDoubleClick()
+			? map()?.doubleClickZoom.enable()
+			: map()?.doubleClickZoom.disable();
+	});
+
+	function onHashChange() {
+		if (hash()) {
+			let parts = parseViewportHash(window.location.hash);
+
+			if (parts.length >= 3) {
+				zoom(parts[0]);
+				center([parts[2], parts[1]]);
+			}
+
+			if ($.equals(parts.length, 5)) {
+				bearing(parts[3]);
+				pitch(parts[4]);
+			}
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+
+	$.event('hashchange', $.window, onHashChange);
+
+	let classes;
+	var node = $.child(div);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment = root_1();
+			var node_1 = $.first_child(fragment);
+
+			{
+				var consequent = ($$anchor) => {
+					var fragment_1 = root();
+					var node_2 = $.first_child(fragment_1);
+
+					$.add_svelte_meta(
+						() => NavigationControl(node_2, {
+							get position() {
+								return $.get(standardControlsPosition);
+							}
+						}),
+						'component',
+						MapLibre,
+						537,
+						6,
+						{ componentTag: 'NavigationControl' }
+					);
+
+					var node_3 = $.sibling(node_2, 2);
+
+					{
+						let $0 = $.derived(() => ({ ...fitBoundsOptions(), maxZoom: 12 }));
+
+						$.add_svelte_meta(
+							() => GeolocateControl(node_3, {
+								get position() {
+									return $.get(standardControlsPosition);
+								},
+
+								get fitBoundsOptions() {
+									return $.get($0);
+								}
+							}),
+							'component',
+							MapLibre,
+							538,
+							6,
+							{ componentTag: 'GeolocateControl' }
+						);
+					}
+
+					var node_4 = $.sibling(node_3, 2);
+
+					$.add_svelte_meta(
+						() => FullscreenControl(node_4, {
+							get position() {
+								return $.get(standardControlsPosition);
+							}
+						}),
+						'component',
+						MapLibre,
+						542,
+						6,
+						{ componentTag: 'FullscreenControl' }
+					);
+
+					var node_5 = $.sibling(node_4, 2);
+
+					$.add_svelte_meta(
+						() => ScaleControl(node_5, {
+							get position() {
+								return $.get(standardControlsPosition);
+							}
+						}),
+						'component',
+						MapLibre,
+						543,
+						6,
+						{ componentTag: 'ScaleControl' }
+					);
+
+					$.append($$anchor, fragment_1);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if (standardControls()) $$render(consequent);
+					}),
+					'if',
+					MapLibre,
+					536,
+					4
+				);
+			}
+
+			var node_6 = $.sibling(node_1, 2);
+
+			$.add_svelte_meta(
+				() => $.snippet(node_6, () => $$props.children ?? $.noop, () => ({
+					map: map(),
+					loaded: loaded(),
+					loadedImages: mapContext.loadedImages,
+					allImagesLoaded: $.get(allImagesLoaded)
+				})),
+				'render',
+				MapLibre,
+				545,
+				4,
+				{ snippetName: 'children' }
+			);
+
+			$.append($$anchor, fragment);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (map()) $$render(consequent_1);
+			}),
+			'if',
+			MapLibre,
+			535,
+			2
+		);
+	}
+
+	$.reset(div);
+	$.bind_this(div, ($$value) => mapContainer($$value), () => mapContainer());
+	$.action(div, ($$node) => createMap?.($$node));
+	$.template_effect(() => classes = $.set_class(div, 1, $.clsx(classNames()), 'svelte-1w7ilhr', classes, { 'expand-map': !classNames() }));
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 1033 src/lib/MapLibre.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `style`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 430,
+			"column": 25,
+			"character": 13716
+		},
+		"end": {
+			"line": 430,
+			"column": 30,
+			"character": 13721
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 531,
+			"column": 2,
+			"character": 16522
+		},
+		"end": {
+			"line": 531,
+			"column": 32,
+			"character": 16552
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 532,
+			"column": 2,
+			"character": 16555
+		},
+		"end": {
+			"line": 532,
+			"column": 15,
+			"character": 16568
+		}
+	}
+]
+
+=== 5362 src/lib/TopoJSON.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+TopoJSON[$.FILENAME] = 'src/lib/TopoJSON.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getId } from './context.svelte.js';
+import GeoJSON from './GeoJSON.svelte';
+
+export default function TopoJSON($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, TopoJSON);
+
+	/** A TopoJSON Topology object. Mutually exclusive with `url`. */
+	/** URL to a TopoJSON file. Fetched and converted automatically. Mutually exclusive with `data`. */
+	/** Which named object to extract. Defaults to the first object key. */
+	/** Source ID. Defaults to `topojson-N`. */
+	/** Generate a unique id for each feature. This will overwrite existing IDs. */
+	/** Use this property on the feature as the ID. This will overwrite existing IDs. */
+	/** True to calculate line lengths. Required to use a line layer that
+	 * uses the "line-gradient" paint property. */
+	/** Cluster configuration. Only applies to point-feature topologies — polygon/line
+	 * geometries will silently ignore this option. */
+	/** Called with the converted FeatureCollection when data is ready. */
+	/** Called when fetch or conversion fails. */
+	let data = $.prop($$props, 'data', 3, undefined),
+		url = $.prop($$props, 'url', 3, undefined),
+		objectName = $.prop($$props, 'objectName', 3, undefined),
+		id = $.prop($$props, 'id', 19, () => getId('topojson')),
+		generateId = $.prop($$props, 'generateId', 3, false),
+		promoteId = $.prop($$props, 'promoteId', 3, undefined),
+		filter = $.prop($$props, 'filter', 3, undefined),
+		lineMetrics = $.prop($$props, 'lineMetrics', 3, undefined),
+		cluster = $.prop($$props, 'cluster', 3, undefined),
+		maxzoom = $.prop($$props, 'maxzoom', 3, undefined),
+		attribution = $.prop($$props, 'attribution', 3, undefined),
+		buffer = $.prop($$props, 'buffer', 3, undefined),
+		tolerance = $.prop($$props, 'tolerance', 3, undefined),
+		ondata = $.prop($$props, 'ondata', 3, undefined),
+		onerror = $.prop($$props, 'onerror', 3, undefined);
+
+	let geojson = $.tag($.state(undefined), 'geojson');
+
+	/**
+	 * Convert a TopoJSON Topology to a GeoJSON FeatureCollection.
+	 * Uses topojson-client dynamically to keep it as an optional peer dependency.
+	 */
+	async function convert(topo, name) {
+		const { feature } = (await $.track_reactivity_loss(import('topojson-client')))();
+		const key = name ?? Object.keys(topo.objects)[0];
+
+		if (!key) throw new Error('TopoJSON topology has no objects');
+
+		const result = feature(topo, key);
+
+		if ('features' in result) return result;
+
+		return { type: 'FeatureCollection', features: [result] };
+	}
+
+	function handleError(err) {
+		const msg = err instanceof Error ? err.message : String(err);
+
+		onerror()?.(msg);
+
+		if (!onerror()) console.error(...$.log_if_contains_state('error', 'TopoJSON:', msg));
+	}
+
+	// Warn if both data and url are provided
+	$.user_effect(() => {
+		if (data() && url()) {
+			console.warn('TopoJSON: both `data` and `url` provided — `url` takes precedence');
+		}
+	});
+
+	// Convert from `data` prop (only when url is not provided)
+	$.user_effect(() => {
+		if (data() && !url()) {
+			convert(data(), objectName()).then((fc) => {
+				$.set(geojson, fc, true);
+				ondata()?.(fc);
+			}).catch(handleError);
+		}
+	});
+
+	// Fetch + convert from `url` prop
+	$.user_effect(() => {
+		if (!url()) return;
+
+		const controller = new AbortController();
+
+		fetch(url(), { signal: controller.signal }).then((res) => {
+			if (!res.ok) throw new Error(`TopoJSON fetch failed: ${res.status} ${url()}`);
+
+			return res.json();
+		}).then((topo) => convert(topo, objectName())).then((fc) => {
+			$.set(geojson, fc, true);
+			ondata()?.(fc);
+		}).catch((err) => {
+			if (controller.signal.aborted) return;
+
+			handleError(err);
+		});
+
+		return () => {
+			controller.abort();
+		};
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(
+				() => GeoJSON($$anchor, {
+					get data() {
+						return $.get(geojson);
+					},
+
+					get id() {
+						return id();
+					},
+
+					get generateId() {
+						return generateId();
+					},
+
+					get promoteId() {
+						return promoteId();
+					},
+
+					get filter() {
+						return filter();
+					},
+
+					get lineMetrics() {
+						return lineMetrics();
+					},
+
+					get cluster() {
+						return cluster();
+					},
+
+					get maxzoom() {
+						return maxzoom();
+					},
+
+					get attribution() {
+						return attribution();
+					},
+
+					get buffer() {
+						return buffer();
+					},
+
+					get tolerance() {
+						return tolerance();
+					},
+
+					children: $.wrap_snippet(TopoJSON, ($$anchor, $$slotProps) => {
+						var fragment_2 = $.comment();
+						var node_1 = $.first_child(fragment_2);
+
+						$.add_svelte_meta(() => $.snippet(node_1, () => $$props.children ?? $.noop), 'render', TopoJSON, 140, 4, { snippetName: 'children' });
+						$.append($$anchor, fragment_2);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				TopoJSON,
+				127,
+				2,
+				{ componentTag: 'GeoJSON' }
+			);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(geojson)) $$render(consequent);
+			}),
+			'if',
+			TopoJSON,
+			126,
+			0
+		);
+	}
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2167 src/routes/examples/ClusterPopup.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+ClusterPopup[$.FILENAME] = 'src/routes/examples/ClusterPopup.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { getSource, getMapContext } from '$lib/context.svelte.js';
+
+var root = $.add_locations($.from_html(`<div class="text-sm"> </div>`), ClusterPopup[$.FILENAME], [[43, 2]]);
+var root_1 = $.add_locations($.from_html(`<p>Most recent quakes</p> <!>`, 1), ClusterPopup[$.FILENAME], [[41, 0]]);
+
+export default function ClusterPopup($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ClusterPopup);
+
+	const $$d = $.derived(() => getMapContext()),
+		map = $.tag($.derived(() => $.get($$d).map), 'map');
+
+	const source = getSource();
+
+	let innerFeaturesPromise = $.tag(
+		$.derived(async () => {
+			if (!$.get(map) || !source?.value || !$$props.feature) {
+				return [];
+			}
+
+			const features = (await $.track_reactivity_loss($.get(map).getSource(source.value)?.getClusterLeaves($$props.feature.properties.cluster_id, 10000, 0)))() ?? [];
+
+			features.sort((a, b) => {
+				return b.properties.time - a.properties.time;
+			});
+
+			return features;
+		}),
+		'innerFeaturesPromise'
+	);
+
+	// Use this instead of an await template tag to avoid flickering
+	let innerFeatures = $.tag($.state($.proxy([])), 'innerFeatures');
+
+	$.user_effect(() => {
+		$.get(innerFeaturesPromise).then((f) => $.set(innerFeatures, f, true));
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var node = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => $.get(innerFeatures).slice(0, 10), $.index, ($$anchor, feat) => {
+			var div = root();
+			var text = $.only_child(div);
+
+			$.template_effect(($0) => $.set_text(text, `${$0 ?? ''} - ${$.get(feat).properties.mag ?? ''}`), [
+				() => new Date($.get(feat).properties.time).toLocaleDateString()
+			]);
+
+			root.hydrate_assign_locations(div);
+			$.append($$anchor, div);
+		}),
+		'each',
+		ClusterPopup,
+		42,
+		0
+	);
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 5462 src/routes/examples/popup_remote/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/examples/popup_remote/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import MapLibre from '$lib/MapLibre.svelte';
+import DefaultMarker from '$lib/DefaultMarker.svelte';
+import { mapClasses } from '../styles';
+import code from './+page.svelte?raw';
+import serverCode from './[id]/+server.ts?raw';
+import CodeSample from '$site/CodeSample.svelte';
+import Popup from '$lib/Popup.svelte';
+
+var root = $.add_locations($.from_html(`<div class="text-lg font-bold"> </div> <img alt="dog"/>`, 1), _page[$.FILENAME], [[79, 10], [80, 10]]);
+var root_1 = $.add_locations($.from_html(`<div>Loading...</div>`), _page[$.FILENAME], [[82, 10]]);
+var root_2 = $.from_html(`<!> <!> <!>`, 1);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+	maplibregl.setWorkerUrl(maplibreWorkerUrl);
+
+	const markers = [
+		{ lngLat: [-122.2993, 47.4464], label: 'SEA', name: 'Seattle' },
+		{ lngLat: [-159.3438, 21.9788], label: 'LIH', name: 'Lihue' },
+		{
+			lngLat: [2.5479, 49.0097],
+			label: 'CDG',
+			name: 'Paris Charles de Gaulle'
+		},
+
+		{
+			lngLat: [-58.5348, -34.82],
+			label: 'EZE',
+			name: 'Ministro Pistarini'
+		},
+		{ lngLat: [18.6021, -33.9715], label: 'CPT', name: 'Cape Town' },
+		{
+			lngLat: [121.0165, 14.5123],
+			label: 'MNL',
+			name: 'Ninoy Aquino'
+		}
+	];
+
+	let cache = $.tag_proxy($.proxy({}), 'cache');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => MapLibre(node, {
+			style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+			get class() {
+				return mapClasses;
+			},
+			standardControls: true,
+			zoom: 1,
+			center: [-20, 0],
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment_1 = $.comment();
+				var node_1 = $.first_child(fragment_1);
+
+				$.add_svelte_meta(
+					() => $.each(node_1, 17, () => markers, $.index, ($$anchor, $$item) => {
+						let lngLat = () => $.get($$item).lngLat;
+
+						lngLat();
+
+						let name = () => $.get($$item).name;
+
+						name();
+
+						$.add_svelte_meta(
+							() => DefaultMarker($$anchor, {
+								get lngLat() {
+									return lngLat();
+								},
+								draggable: true,
+								children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+									$.add_svelte_meta(
+										() => Popup($$anchor, {
+											offset: [0, -10],
+											onopen: async () => {
+												if (!(name() in cache)) {
+													const resp = (await $.track_reactivity_loss(fetch(`/examples/popup_remote/${name()}`)))();
+													const result = (await $.track_reactivity_loss(resp.json()))();
+
+													cache[name()] = result;
+												}
+											},
+
+											children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+												var fragment_4 = $.comment();
+												var node_2 = $.first_child(fragment_4);
+
+												{
+													var consequent = ($$anchor) => {
+														const result = $.tag($.derived(() => cache[name()]), 'result');
+
+														$.get(result);
+
+														var fragment_5 = root();
+														var div = $.first_child(fragment_5);
+														var text = $.only_child(div, true);
+														var img = $.sibling(div, 2);
+
+														$.template_effect(() => {
+															$.set_text(text, name());
+															$.set_attribute(img, 'src', `https://placedog.net/${$.get(result).width}/${$.get(result).height}`);
+														});
+
+														root.hydrate_assign_locations(fragment_5);
+														$.append($$anchor, fragment_5);
+													};
+
+													var alternate = ($$anchor) => {
+														var div_1 = root_1();
+
+														root_1.hydrate_assign_locations(div_1);
+														$.append($$anchor, div_1);
+													};
+
+													$.add_svelte_meta(
+														() => $.if(node_2, ($$render) => {
+															if (name() in cache) $$render(consequent); else $$render(alternate, -1);
+														}),
+														'if',
+														_page,
+														77,
+														8
+													);
+												}
+
+												$.append($$anchor, fragment_4);
+											}),
+											$$slots: { default: true }
+										}),
+										'component',
+										_page,
+										67,
+										6,
+										{ componentTag: 'Popup' }
+									);
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							_page,
+							66,
+							4,
+							{ componentTag: 'DefaultMarker' }
+						);
+					}),
+					'each',
+					_page,
+					63,
+					2
+				);
+
+				$.append($$anchor, fragment_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		56,
+		0,
+		{ componentTag: 'MapLibre' }
+	);
+
+	var node_3 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => CodeSample(node_3, {
+			get code() {
+				return code;
+			}
+		}),
+		'component',
+		_page,
+		89,
+		0,
+		{ componentTag: 'CodeSample' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => CodeSample(node_4, {
+			get code() {
+				return serverCode;
+			},
+			language: 'typescript',
+			startBoundary: '',
+			endBoundary: ''
+		}),
+		'component',
+		_page,
+		90,
+		0,
+		{ componentTag: 'CodeSample' }
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 381 src/routes/examples/popup_remote/+page.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 78,
+			"column": 10,
+			"character": 2080
+		},
+		"end": {
+			"line": 78,
+			"column": 39,
+			"character": 2109
+		}
+	}
+]
+

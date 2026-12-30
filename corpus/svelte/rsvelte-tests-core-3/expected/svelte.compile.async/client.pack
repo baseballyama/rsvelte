@@ -1,0 +1,5624 @@
+# rsvelte pack 1
+=== 614 rebuilt_declaration_comment_grid/a_plain_comment_before_two_rune_declarators/651b4600e20e633a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _51b4600e20e633a($$anchor, $$props) {
+	var // c
+		a,
+		b;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(() => $$props.p),
+		async () => b = await $.async_derived(() => $$props.q)
+	]);
+
+	var p_1 = root();
+	var text = $.only_child(p_1, true);
+
+	$.template_effect(() => $.set_text(text, typeof $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, p_1);
+}
+=== 462 render_tag_placeholder_counter/render_tag_async_and_call_args_use_distinct_placeholders/0b8ddb29b490cdef.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _b8ddb29b490cdef($$anchor) {
+	let foo;
+
+	function bar() {
+		return 1;
+	}
+
+	async function x() {
+		return 2;
+	}
+
+	$.async($$anchor, void 0, [() => x()], ($$anchor, $1) => {
+		let $0 = $.derived(bar);
+
+		foo($$anchor, () => $.get($1), () => $.get($0));
+	});
+
+	$.next();
+}
+=== 343 reserved_tag_name_3582/a_reserved_tag_name_is_suffixed/24cc3fa539f900cc.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<await>x</await>`);
+
+export default function _4cc3fa539f900cc($$anchor) {
+	let v = 1;
+	let el;
+	var await_1 = root();
+
+	$.append($$anchor, await_1);
+}
+=== 526 rune_argument_await_comment_splice/a_block_comment_before_a_derived_await_stays_inside_the_wrap/421032465c7f042f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _21032465c7f042f($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived((/* c */) => $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 610 rune_argument_await_comment_splice/a_comment_after_await_is_not_read_as_a_division/8f708591deda684e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _f708591deda684e($$anchor, $$props) {
+	$.push($$props, true);
+
+	var c;
+
+	var $$promises = $.run([
+		async () => c = await $.async_derived(async () => {
+			try {
+				return (await $.save($$props.load()))() + 1;
+			} finally {
+				$.unsave();
+			}
+		})
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(c)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 641 rune_argument_await_comment_splice/a_comment_before_a_pickled_await_is_dropped_with_the_tracking_wrap/4eb6babec9e7bf59.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _eb6babec9e7bf59($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(async () => {
+			try {
+				return (await $.save($$props.load()))() + (await $.save($$props.load()))();
+			} finally {
+				$.unsave();
+			}
+		})
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 573 rune_argument_await_comment_splice/a_comment_before_a_state_await_stays_inside_the_wrap/a831d522ef75afb6.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function A831d522ef75afb6($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => {
+			try {
+				return a = $.proxy((await $.save($$props.load()))());
+			} finally {
+				$.unsave();
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, a), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 365 rune_argument_await_comment_splice/a_comment_before_a_state_await_stays_inside_the_wrap/a831d522ef75afb6.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `load`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 31,
+			"character": 67
+		},
+		"end": {
+			"line": 3,
+			"column": 35,
+			"character": 71
+		}
+	}
+]
+
+=== 535 rune_argument_await_comment_splice/a_jsdoc_cast_around_a_derived_await_stays_inside_the_wrap/5ca172ae82eb876c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _ca172ae82eb876c($$anchor, $$props) {
+	$.push($$props, true);
+
+	var b;
+
+	var $$promises = $.run([
+		async () => b = await $.async_derived((/** @type {R} */) => $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(b)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 491 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/18a4ebe5d95e0a26.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _8a4ebe5d95e0a26($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+	var $$promises = $.run([async () => a = /* c */ await $$props.load()]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, a), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 365 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/18a4ebe5d95e0a26.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `load`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 35,
+			"character": 71
+		},
+		"end": {
+			"line": 3,
+			"column": 39,
+			"character": 75
+		}
+	}
+]
+
+=== 526 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/1be65876f06e05cf.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _be65876f06e05cf($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived((/* c */) => $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 526 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/223dfd9139be1ea7.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _23dfd9139be1ea7($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived((// c
+		) => $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 723 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/3cacb4497e975f40.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _cacb4497e975f40($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a,
+		/* c */
+		b;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(() => $$props.load()),
+		async () => b = await $.async_derived(async () => {
+			try {
+				return $.get(a) + (await $.save($$props.load()))();
+			} finally {
+				$.unsave();
+			}
+		})
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}`), void 0, void 0, [$$promises[1]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 595 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/4b3e239b948df8b7.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _b3e239b948df8b7($$anchor, $$props) {
+	$.push($$props, true);
+
+	let a = $.proxy({ v: 0 });
+
+	var $$promises = $.run([
+		async () => {
+			try {
+				return void (a.v = (await $.save($$props.load()))());
+			} finally {
+				$.unsave();
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, a.v), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 357 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/4b3e239b948df8b7.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `load`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 22,
+			"character": 86
+		},
+		"end": {
+			"line": 4,
+			"column": 26,
+			"character": 90
+		}
+	}
+]
+
+=== 608 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/53306b23498e8684.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _3306b23498e8684($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(async () => {
+			try {
+				return (await $.save($$props.load()))().x;
+			} finally {
+				$.unsave();
+			}
+		})
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(a)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 735 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/58ee484b742834af.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _8ee484b742834af($$anchor, $$props) {
+	$.push($$props, true);
+
+	let a = $.state(0);
+
+	var /* c */
+	b;
+
+	var $$promises = $.run([
+		async () => {
+			try {
+				return void $.set(a, (await $.save($$props.load()))(), true);
+			} finally {
+				$.unsave();
+			}
+		},
+		async () => b = await $.async_derived(async () => $.get(a) === await $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}`), void 0, void 0, [$$promises[1]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 357 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/58ee484b742834af.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `load`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 4,
+			"column": 20,
+			"character": 77
+		},
+		"end": {
+			"line": 4,
+			"column": 24,
+			"character": 81
+		}
+	}
+]
+
+=== 633 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/70bad56992828aa2.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _0bad56992828aa2($$anchor, $$props) {
+	$.push($$props, true);
+
+	var x;
+
+	var $$promises = $.run([
+		async () => {
+			try {
+				var $$d = (await $.save($.async_derived(() => $$props.load())))();
+
+				x = $.derived(() => $.get($$d).x);
+			} finally {
+				$.unsave();
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(x)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 643 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/aa070296b685ac5d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Aa070296b685ac5d($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a, /* c */ b;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(() => $$props.load()),
+		async () => b = await $.async_derived((/* d */) => $$props.load())
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(b) ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 700 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/b37577480c8e8e0f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function B37577480c8e8e0f($$anchor, $$props) {
+	$.push($$props, true);
+
+	var p;
+
+	var $$promises = $.run([
+		async () => {
+			try {
+				var $$d = (await $.save($.async_derived(() => $$props.load())))();
+				var $$array = $.derived(() => $.to_array($.get($$d), 1));
+
+				p = $.derived(() => $.get($$array)[0]);
+			} finally {
+				$.unsave();
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, $.get(p)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 836 rune_argument_await_comment_splice/every_rune_argument_await_comment_shape_parses/de1574cf67855729.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function De1574cf67855729($$anchor, $$props) {
+	$.push($$props, true);
+
+	var a,
+		/* x */
+		c;
+
+	var $$promises = $.run([
+		async () => a = await $.async_derived(async () => {
+			try {
+				return (await $.save($$props.load()))() + $$props.load();
+			} finally {
+				$.unsave();
+			}
+		}),
+
+		async () => c = await $.async_derived(async () => {
+			try {
+				return (await $.save($$props.load()))() + 1;
+			} finally {
+				$.unsave();
+			}
+		})
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${$.get(a) ?? ''}${$.get(c) ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 675 server_async_body_comments/a_comment_on_a_hoisted_declarator_survives/15bb072962ab6556.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _5bb072962ab6556($$anchor) {
+	async function f() {
+		const r = /** @type {R} */ (await load());
+
+		return (/* c */ await other());
+	}
+
+	var top,
+		// line comment outside
+		x;
+
+	var $$promises = $.run([async () => top = await load(), () => x = /* init */ 1]);
+	var p = root();
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${top ?? ''}${f}1`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, p);
+}
+=== 552 server_async_body_comments/an_interior_comment_survives_the_hoisted_thunk/83f0c0a8e87ee6dc.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _3f0c0a8e87ee6dc($$anchor, $$props) {
+	$.push($$props, true);
+
+	var r;
+	var $$promises = $.run([async () => r = /* top */ await $$props.p.load()]);
+	var p_1 = root();
+	var text = $.only_child(p_1, true);
+
+	$.template_effect(() => $.set_text(text, r), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, p_1);
+	$.pop();
+}
+=== 362 server_async_body_comments/an_interior_comment_survives_the_hoisted_thunk/83f0c0a8e87ee6dc.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `p`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 3,
+			"column": 27,
+			"character": 59
+		},
+		"end": {
+			"line": 3,
+			"column": 28,
+			"character": 60
+		}
+	}
+]
+
+=== 608 server_async_body_comments/every_line_of_a_comment_run_survives/930b05879778903f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _30b05879778903f($$anchor) {
+	const one = Promise.resolve(1);
+
+	// first line
+	// second line
+	one.then(() => {});
+
+	var total;
+	var $$promises = $.run([async () => total = await $.async_derived(() => one)]);
+	var p = root();
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(total)), void 0, void 0, [$$promises[0]]);
+	$.append($$anchor, p);
+}
+=== 646 server_async_body_comments/function_comments_survive_a_top_level_await/7be56103d7fff72c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _be56103d7fff72c($$anchor) {
+	async function f() {
+		const r = /** @type {R} */ (await load());
+
+		return (/* c */ await other());
+	}
+
+	var top, x;
+	var $$promises = $.run([async () => top = await load(), () => x = /* init */ 1]);
+	var p = root();
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${top ?? ''}${f}1`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, p);
+}
+=== 427 server_async_body_comments/function_comments_without_a_top_level_await/ff8433738c5fc3b3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Ff8433738c5fc3b3($$anchor) {
+	async function f() {
+		const r = /** @type {R} */ (await load());
+
+		return (/* c */ await other());
+	}
+
+	var p = root();
+
+	p.textContent = f;
+	$.append($$anchor, p);
+}
+=== 1478 server_async_const_blocks_reader_4778/a_read_of_an_async_const_waits_for_its_run_slot/4885d6c83fe2b7ac.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+var root = $.from_html(`<!> <div></div> <!> <div></div>`, 1);
+
+export default function _885d6c83fe2b7ac($$anchor) {
+	let obj = { n: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.boundary(node, {}, ($$anchor) => {
+		let h;
+		let n;
+
+		var promises = $.run([
+			async () => h = await $.async_derived(() => Promise.resolve({ n: 42 })),
+			() => n = $.derived(() => $.get(h).n)
+		]);
+
+		var fragment_1 = root();
+		var node_1 = $.first_child(fragment_1);
+
+		$.async(node_1, [promises[1]], void 0, ($$anchor) => {
+			Child(node_1, {
+				get value() {
+					return $.get(n);
+				},
+
+				children: ($$anchor, $$slotProps) => {
+					$.next();
+
+					var text = $.text();
+
+					$.template_effect(() => $.set_text(text, $.get(n)), void 0, void 0, [promises[1]]);
+					$.append($$anchor, text);
+				},
+				$$slots: { default: true }
+			});
+		});
+
+		var div = $.sibling(node_1, 2);
+		var node_2 = $.sibling(div, 2);
+
+		Child(node_2, {
+			get value() {
+				return obj.n;
+			}
+		});
+
+		var div_1 = $.sibling(node_2, 2);
+
+		$.template_effect(
+			() => {
+				$.set_class(div, 1, $.clsx($.get(n)));
+				$.set_class(div_1, 1, $.clsx(obj.n));
+			},
+			void 0,
+			void 0,
+			[promises[1]]
+		);
+
+		$.append($$anchor, fragment_1);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 1912 server_async_const_blocks_reader_4778/an_each_item_shadowing_a_top_level_await_binding_is_not_blocked/93b747c6bae99ada.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+var root = $.from_html(`<!> <div></div>`, 1);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function _3b747c6bae99ada($$anchor) {
+	var t, items;
+
+	var $$promises = $.run([
+		async () => t = await Promise.resolve(1),
+		() => items = [1, 2]
+	]);
+
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.async(node, [$$promises[1]], void 0, (node) => {
+		$.each(node, 17, () => items, $.index, ($$anchor, t, $$index, $$array) => {
+			var fragment_1 = root();
+			var node_1 = $.first_child(fragment_1);
+
+			Child(node_1, {
+				get value() {
+					return $.get(t);
+				}
+			});
+
+			var div = $.sibling(node_1, 2);
+
+			$.template_effect(() => $.set_attribute(div, 'title', $.get(t)));
+			$.append($$anchor, fragment_1);
+		});
+	});
+
+	var node_2 = $.sibling(node, 2);
+
+	$.boundary(node_2, {}, ($$anchor) => {
+		let n;
+
+		var promises = $.run([
+			async () => n = await $.async_derived(() => Promise.resolve(2))
+		]);
+
+		var fragment_2 = root_1();
+		var node_3 = $.first_child(fragment_2);
+
+		$.async(node_3, [$$promises[1]], void 0, (node_3) => {
+			$.each(node_3, 17, () => items, $.index, ($$anchor, t, $$index_1, $$array_1) => {
+				{
+					$.async($$anchor, [promises[0]], void 0, ($$anchor) => {
+						let $0 = $.derived(() => $.get(t) + $.get(n));
+
+						Child($$anchor, {
+							get value() {
+								return $.get($0);
+							}
+						});
+					});
+
+					$.next();
+				}
+			});
+		});
+
+		var node_4 = $.sibling(node_3, 2);
+
+		$.async(node_4, [$$promises[0], promises[0]], void 0, ($$anchor) => {
+			let $0 = $.derived(() => t + $.get(n));
+
+			Child(node_4, {
+				get value() {
+					return $.get($0);
+				}
+			});
+		});
+
+		$.append($$anchor, fragment_2);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 527 server_async_reparse_2315/bare_block_is_thunked_as_a_block/93031eaf014af0f4.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _3031eaf014af0f4($$anchor) {
+	var a, n;
+
+	var $$promises = $.run([
+		async () => a = await fetch('x'),
+		() => {
+			n = 0;
+
+			{
+				n = 1;
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}${n ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+}
+=== 342 server_async_reparse_2315/bare_block_is_thunked_as_a_block/93031eaf014af0f4.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`n` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 39
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 40
+		}
+	}
+]
+
+=== 535 server_async_reparse_2315/braceless_if_else_stays_one_statement/c211af68d43e5233.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function C211af68d43e5233($$anchor) {
+	var a, n;
+
+	var $$promises = $.run([
+		async () => a = await fetch('x'),
+		() => {
+			n = 0;
+
+			if (a) n = 1; else n = 2;
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}${n ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+}
+=== 342 server_async_reparse_2315/braceless_if_else_stays_one_statement/c211af68d43e5233.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`n` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 39
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 40
+		}
+	}
+]
+
+=== 510 server_async_reparse_2315/debugger_statement_is_thunked_as_a_block/fc56963f8479d28a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Fc56963f8479d28a($$anchor) {
+	var a, n;
+
+	var $$promises = $.run([
+		async () => a = await fetch('x'),
+		() => {
+			n = 0;
+
+			debugger;
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}0`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+}
+=== 543 server_async_reparse_2315/do_while_keeps_its_while_clause/50bac62153d838fc.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _0bac62153d838fc($$anchor) {
+	var a, n;
+
+	var $$promises = $.run([
+		async () => a = await fetch('x'),
+		() => {
+			n = 0;
+
+			do {
+				n++;
+			} while (n < 3);
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}${n ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+}
+=== 342 server_async_reparse_2315/do_while_keeps_its_while_clause/50bac62153d838fc.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`n` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 39
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 40
+		}
+	}
+]
+
+=== 556 server_async_reparse_2315/labeled_statement_is_thunked_as_a_block/a5321ab9d05cc0c2.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function A5321ab9d05cc0c2($$anchor) {
+	var a, n;
+
+	var $$promises = $.run([
+		async () => a = await fetch('x'),
+		() => {
+			n = 0;
+
+			outer: for (const q of [1]) {
+				n += q;
+			}
+		}
+	]);
+
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(() => $.set_text(text, `${a ?? ''}${n ?? ''}`), void 0, void 0, [$$promises[0], $$promises[1]]);
+	$.append($$anchor, text);
+}
+=== 342 server_async_reparse_2315/labeled_statement_is_thunked_as_a_block/a5321ab9d05cc0c2.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`n` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 4,
+			"character": 39
+		},
+		"end": {
+			"line": 3,
+			"column": 5,
+			"character": 40
+		}
+	}
+]
+
+=== 887 server_fragment_init_order/async_attribute_element_with_declarations_keeps_its_own_block/b228058a115ad980.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+var root = $.from_html(`<div><!></div>`);
+
+export default function B228058a115ad980($$anchor) {
+	let open = $.state(null);
+	let tag = 'div';
+	let p = $.proxy(Promise.resolve(1));
+	var div = root();
+
+	{
+		let x;
+		var promises = $.run([async () => x = await p]);
+		var node = $.child(div);
+		var bind_get = () => x;
+		var bind_set = (v) => $.set(open, v, true);
+
+		$.async(node, [promises[0]], void 0, ($$anchor) => {
+			Child(node, {
+				get value() {
+					return bind_get();
+				},
+
+				set value($$value) {
+					bind_set($$value);
+				}
+			});
+		});
+
+		$.reset(div);
+	}
+
+	$.template_effect(($0) => $.set_attribute(div, 'title', $0), void 0, [() => p]);
+	$.append($$anchor, div);
+}
+=== 1353 server_fragment_init_order/async_const_let_follows_an_earlier_snippet/70ef8f9bc1150943.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+var root = $.from_html(`<i> </i>`);
+var root_1 = $.from_html(`<!><!>`, 1);
+
+export default function _0ef8f9bc1150943($$anchor) {
+	let open = $.state(null);
+	let tag = 'div';
+	let p = $.proxy(Promise.resolve(1));
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		var consequent = ($$anchor) => {
+			const s = ($$anchor) => {
+				var i = root();
+				var text = $.only_child(i, true);
+
+				$.template_effect(() => $.set_text(text, $.get(open)));
+				$.append($$anchor, i);
+			};
+
+			let a;
+			var promises = $.run([async () => a = await $.async_derived(() => p)]);
+			var fragment_1 = root_1();
+			var node_1 = $.first_child(fragment_1);
+			var bind_get = () => $.get(a);
+			var bind_set = (v) => $.set(open, v, true);
+
+			$.async(node_1, [promises[0]], void 0, ($$anchor) => {
+				Child(node_1, {
+					get value() {
+						return bind_get();
+					},
+
+					set value($$value) {
+						bind_set($$value);
+					}
+				});
+			});
+
+			var node_2 = $.sibling(node_1);
+
+			s(node_2);
+			$.append($$anchor, fragment_1);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(open)) $$render(consequent);
+		});
+	}
+
+	$.append($$anchor, fragment);
+}
+=== 377 server_fragment_init_order/async_const_let_follows_an_earlier_snippet/70ef8f9bc1150943.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 8,
+			"column": 47,
+			"character": 193
+		},
+		"end": {
+			"line": 8,
+			"column": 67,
+			"character": 213
+		}
+	}
+]
+
+=== 805 server_fragment_init_order/element_async_const_lets_precede_its_binds/5cc38767f4cb4020.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+var root = $.from_html(`<div><!></div>`);
+
+export default function _cc38767f4cb4020($$anchor) {
+	let open = $.state(null);
+	let tag = 'div';
+	let p = $.proxy(Promise.resolve(1));
+	var div = root();
+
+	{
+		let x;
+		var promises = $.run([async () => x = await p]);
+		var node = $.child(div);
+		var bind_get = () => x;
+		var bind_set = (v) => $.set(open, v, true);
+
+		$.async(node, [promises[0]], void 0, ($$anchor) => {
+			Child(node, {
+				get value() {
+					return bind_get();
+				},
+
+				set value($$value) {
+					bind_set($$value);
+				}
+			});
+		});
+
+		$.reset(div);
+	}
+
+	$.append($$anchor, div);
+}
+=== 545 server_shadow_constant_fold_3215/a_non_shadowing_name_still_folds/33b135c8a2c76002.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b></b>`);
+
+export default function _3b135c8a2c76002($$anchor) {
+	let n = 7;
+	const pr = Promise.resolve(1);
+	let items = [1, 2];
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => pr, null, ($$anchor, q) => {
+		var b = root();
+
+		b.textContent = '7';
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 347 server_shadow_constant_fold_3215/a_non_shadowing_name_still_folds/33b135c8a2c76002.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 84
+		},
+		"end": {
+			"line": 6,
+			"column": 36,
+			"character": 120
+		}
+	}
+]
+
+=== 757 server_shadow_constant_fold_3215/an_await_value_shadows_the_instance_binding/858a94da8e59646f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b> </b>`);
+
+export default function _58a94da8e59646f($$anchor) {
+	let n = 7;
+	const pr = Promise.resolve(1);
+	let items = [1, 2];
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => pr, null, ($$anchor, $$source) => {
+		var $$value = $.derived(() => {
+			var { n } = $.get($$source);
+
+			return { n };
+		});
+
+		var n = $.derived(() => $.get($$value).n);
+		var b = root();
+		var text = $.only_child(b, true);
+
+		$.template_effect(() => $.set_text(text, $.get(n)));
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 347 server_shadow_constant_fold_3215/an_await_value_shadows_the_instance_binding/858a94da8e59646f.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 84
+		},
+		"end": {
+			"line": 6,
+			"column": 40,
+			"character": 124
+		}
+	}
+]
+
+=== 614 server_shadow_constant_fold_3215/an_await_value_shadows_the_instance_binding/a1118d5eb8e05982.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b> </b>`);
+
+export default function A1118d5eb8e05982($$anchor) {
+	let n = 7;
+	const pr = Promise.resolve(1);
+	let items = [1, 2];
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => pr, null, ($$anchor, n) => {
+		var b = root();
+		var text = $.only_child(b, true);
+
+		$.template_effect(() => $.set_text(text, $.get(n)));
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 347 server_shadow_constant_fold_3215/an_await_value_shadows_the_instance_binding/a1118d5eb8e05982.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 84
+		},
+		"end": {
+			"line": 6,
+			"column": 36,
+			"character": 120
+		}
+	}
+]
+
+=== 306 slot_host_3598/an_intervening_host_breaks_the_direct_child_relation/8d366782c33d725b.svelte	error.json
+{
+	"code": "svelte_fragment_invalid_placement",
+	"message": "`<svelte:fragment>` must be the direct child of a component\nhttps://svelte.dev/e/svelte_fragment_invalid_placement",
+	"start": {
+		"line": 9,
+		"column": 41,
+		"character": 169
+	},
+	"end": {
+		"line": 9,
+		"column": 89,
+		"character": 217
+	}
+}
+
+=== 347 slot_host_3598/an_intervening_host_breaks_the_direct_child_relation/a2754028b9cfd7c1.svelte	error.json
+{
+	"code": "slot_attribute_invalid_placement",
+	"message": "Element with a slot='...' attribute must be a child of a component or a descendant of a custom element\nhttps://svelte.dev/e/slot_attribute_invalid_placement",
+	"start": {
+		"line": 9,
+		"column": 44,
+		"character": 172
+	},
+	"end": {
+		"line": 9,
+		"column": 55,
+		"character": 183
+	}
+}
+
+=== 568 snippet_hoist_expression_kinds_3444/hoist_decision_matches_official_on_client/9f3c5ff15218f145.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+const outer = ($$anchor) => {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => mp, null, ($$anchor, v) => {
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, $.get(v)));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+};
+
+const mp = Promise.resolve(1);
+
+export default function _f3c5ff15218f145($$anchor) {
+	outer($$anchor);
+}
+=== 348 snippet_hoist_expression_kinds_3444/hoist_decision_matches_official_on_client/9f3c5ff15218f145.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 18,
+			"character": 76
+		},
+		"end": {
+			"line": 4,
+			"column": 47,
+			"character": 105
+		}
+	}
+]
+
+=== 249 snippet_param_default_parens_4384/the_client_matches_the_official_compiler/4a893afa07686248.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Await expression cannot be a default value\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 6,
+		"column": 17,
+		"character": 98
+	},
+	"end": {
+		"line": 6,
+		"column": 17,
+		"character": 98
+	}
+}
+
+=== 579 snippet_param_destructuring/render_tag_async_and_call_args_share_one_counter/47d83cc5daa77c71.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+const foo = ($$anchor, a = $.noop, b = $.noop) => {
+	var p_1 = root();
+	var text = $.only_child(p_1);
+
+	$.template_effect(() => $.set_text(text, `${a() ?? ''}${b() ?? ''}`));
+	$.append($$anchor, p_1);
+};
+
+var root = $.from_html(`<p> </p>`);
+
+export default function _7d83cc5daa77c71($$anchor) {
+	$.async($$anchor, void 0, [() => p], ($$anchor, $0) => {
+		foo($$anchor, () => $.get($0), bar);
+	});
+
+	$.next();
+}
+=== 1267 ssr_typescript_erasure/await_and_key_blocks_erase_typescript/2d8019f2e5c6dcea.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+var root_1 = $.from_html(`<span>loading</span>`);
+var root_2 = $.from_html(`<!> <!>`, 1);
+
+export default function _d8019f2e5c6dcea($$anchor, $$props) {
+	$.push($$props, true);
+
+	var fragment = root_2();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => $$props.p,
+		($$anchor) => {
+			var span_2 = root_1();
+
+			$.append($$anchor, span_2);
+		},
+		($$anchor, value) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(value).length));
+			$.append($$anchor, span);
+		},
+		($$anchor, e) => {
+			var span_1 = root();
+			var text_1 = $.only_child(span_1, true);
+
+			$.template_effect(() => $.set_text(text_1, $.get(e).message));
+			$.append($$anchor, span_1);
+		}
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.key(node_1, () => $$props.k, ($$anchor) => {
+		var span_3 = root();
+		var text_2 = $.only_child(span_3, true);
+
+		$.template_effect(($0) => $.set_text(text_2, $0), [() => $$props.k.toFixed(2)]);
+		$.append($$anchor, span_3);
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 ssr_typescript_erasure/await_and_key_blocks_erase_typescript/2d8019f2e5c6dcea.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 91
+		},
+		"end": {
+			"line": 11,
+			"column": 8,
+			"character": 235
+		}
+	}
+]
+
+=== 1214 ssr_typescript_erasure/each_and_await_bindings_erase_typescript/64927bc2427ae582.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+var root_1 = $.from_html(`<!> <!>`, 1);
+
+export default function _4927bc2427ae582($$anchor, $$props) {
+	$.push($$props, true);
+
+	var fragment = root_1();
+	var node = $.first_child(fragment);
+
+	$.each(node, 17, () => $$props.xs, $.index, ($$anchor, x, i) => {
+		const label = $.derived(() => ((v) => `${v}`)($.get(x)));
+		var span = root();
+		var text = $.only_child(span);
+
+		$.template_effect(() => $.set_text(text, `${$.get(label) ?? ''}${i}`));
+		$.append($$anchor, span);
+	});
+
+	var node_1 = $.sibling(node, 2);
+
+	$.await(node_1, () => $$props.p, null, ($$anchor, values) => {
+		var fragment_1 = $.comment();
+		var node_2 = $.first_child(fragment_1);
+
+		$.each(node_2, 17, () => $.get(values), $.index, ($$anchor, v) => {
+			var span_1 = root();
+			var text_1 = $.only_child(span_1, true);
+
+			$.template_effect(($0) => $.set_text(text_1, $0), [() => ((n) => n + 1)($.get(v))]);
+			$.append($$anchor, span_1);
+		});
+
+		$.append($$anchor, fragment_1);
+	});
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 722 ssr_typescript_erasure/each_and_await_bindings_erase_typescript/64927bc2427ae582.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 6,
+			"column": 1,
+			"character": 117
+		},
+		"end": {
+			"line": 6,
+			"column": 44,
+			"character": 160
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 10,
+			"column": 0,
+			"character": 195
+		},
+		"end": {
+			"line": 12,
+			"column": 8,
+			"character": 294
+		}
+	}
+]
+
+=== 531 svelte_head_comment_anchor/svelte_head_keeps_the_trailing_script_comment_exactly_where_official_does/0e54b1257a129e10.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b></b>`);
+
+export default function _e54b1257a129e10($$anchor) {
+	let c = 1;
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		(// x
+		) => p,
+		($$anchor) => {
+			var b = root();
+
+			b.textContent = '1';
+			$.append($$anchor, b);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 346 svelte_head_comment_anchor/svelte_head_keeps_the_trailing_script_comment_exactly_where_official_does/0e54b1257a129e10.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 66
+		},
+		"end": {
+			"line": 6,
+			"column": 28,
+			"character": 94
+		}
+	}
+]
+
+=== 223 tag_directive_parse_errors/await_head_propagates_js_parse_errors/259eb95aabd397a1.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 17,
+		"character": 17
+	},
+	"end": {
+		"line": 1,
+		"column": 17,
+		"character": 17
+	}
+}
+
+=== 222 tag_directive_parse_errors/await_head_propagates_js_parse_errors/79f5f25882e6934e.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	},
+	"end": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	}
+}
+
+=== 716 tag_directive_parse_errors/valid_tags_still_compile/bc59bd10f32a8aa6.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Bc59bd10f32a8aa6($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => p,
+		($$anchor) => {
+			var text_2 = $.text('a');
+
+			$.append($$anchor, text_2);
+		},
+		($$anchor, v) => {
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, text);
+		},
+		($$anchor, e) => {
+			var text_1 = $.text();
+
+			$.template_effect(() => $.set_text(text_1, $.get(e)));
+			$.append($$anchor, text_1);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 tag_directive_parse_errors/valid_tags_still_compile/bc59bd10f32a8aa6.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 44,
+			"character": 44
+		}
+	}
+]
+
+=== 223 tag_expression_parse_errors_3202/a_tag_classifies_exactly_as_a_mustache_carrying_the_same_expression/1664a31ab9d94e56.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 13,
+		"character": 13
+	},
+	"end": {
+		"line": 1,
+		"column": 13,
+		"character": 13
+	}
+}
+
+=== 223 tag_expression_parse_errors_3202/an_await_head_reports_its_parse_error/608d138a5ca63f93.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 11,
+		"character": 11
+	},
+	"end": {
+		"line": 1,
+		"column": 11,
+		"character": 11
+	}
+}
+
+=== 222 tag_expression_parse_errors_3202/an_await_head_reports_its_parse_error/959b839dbf24bea0.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	},
+	"end": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	}
+}
+
+=== 222 tag_expression_parse_errors_3202/an_await_head_reports_its_parse_error/e7cb82d576e90bf1.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to rvalue\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	},
+	"end": {
+		"line": 1,
+		"column": 8,
+		"character": 8
+	}
+}
+
+=== 223 tag_expression_parse_errors_3202/leftover_input_after_a_complete_expression_is_a_missing_brace/056b98e848507b29.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
+=== 223 tag_expression_parse_errors_3202/leftover_input_after_a_complete_expression_is_a_missing_brace/58973a6f83c33218.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	},
+	"end": {
+		"line": 1,
+		"column": 10,
+		"character": 10
+	}
+}
+
+=== 455 tag_expression_parse_errors_3202/valid_tags_still_compile/47fb32c08ad53544.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b>x</b>`);
+
+export default function _7fb32c08ad53544($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => obj.then, ($$anchor) => {
+		var b = root();
+
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 345 tag_expression_parse_errors_3202/valid_tags_still_compile/47fb32c08ad53544.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 33,
+			"character": 33
+		}
+	}
+]
+
+=== 844 tag_expression_parse_errors_3202/valid_tags_still_compile/843bee142a49ca61.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b> </b>`);
+var root_1 = $.from_html(`<b>w</b>`);
+
+export default function _43bee142a49ca61($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => p,
+		($$anchor) => {
+			var b_2 = root_1();
+
+			$.append($$anchor, b_2);
+		},
+		($$anchor, v) => {
+			var b = root();
+			var text = $.only_child(b, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, b);
+		},
+		($$anchor, e) => {
+			var b_1 = root();
+			var text_1 = $.only_child(b_1, true);
+
+			$.template_effect(() => $.set_text(text_1, $.get(e)));
+			$.append($$anchor, b_1);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 tag_expression_parse_errors_3202/valid_tags_still_compile/843bee142a49ca61.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 65,
+			"character": 65
+		}
+	}
+]
+
+=== 548 tag_expression_parse_errors_3202/valid_tags_still_compile/d3441db309c4a6fb.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b> </b>`);
+
+export default function D3441db309c4a6fb($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		var b = root();
+		var text = $.only_child(b, true);
+
+		$.template_effect(() => $.set_text(text, $.get(v)));
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 345 tag_expression_parse_errors_3202/valid_tags_still_compile/d3441db309c4a6fb.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 35,
+			"character": 35
+		}
+	}
+]
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/01ab89c62930db42.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 29,
+		"character": 168
+	},
+	"end": {
+		"line": 7,
+		"column": 65,
+		"character": 204
+	}
+}
+
+=== 334 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/10a45af2bc1348b5.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 7,
+		"character": 146
+	},
+	"end": {
+		"line": 7,
+		"column": 43,
+		"character": 182
+	}
+}
+
+=== 334 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/152f15bc5f29b2b0.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 7,
+		"character": 146
+	},
+	"end": {
+		"line": 7,
+		"column": 43,
+		"character": 182
+	}
+}
+
+=== 331 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/1c9a87d765365d7d.svelte	error.json
+{
+	"code": "svelte_fragment_invalid_attribute",
+	"message": "`<svelte:fragment>` can only have a slot attribute and (optionally) a let: directive\nhttps://svelte.dev/e/svelte_fragment_invalid_attribute",
+	"start": {
+		"line": 7,
+		"column": 33,
+		"character": 172
+	},
+	"end": {
+		"line": 7,
+		"column": 69,
+		"character": 208
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/3f7608c4638c4fbb.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 18,
+		"character": 157
+	},
+	"end": {
+		"line": 7,
+		"column": 54,
+		"character": 193
+	}
+}
+
+=== 313 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/43bd627569e753d5.svelte	error.json
+{
+	"code": "svelte_boundary_invalid_attribute",
+	"message": "Valid attributes on `<svelte:boundary>` are `onerror` and `failed`\nhttps://svelte.dev/e/svelte_boundary_invalid_attribute",
+	"start": {
+		"line": 7,
+		"column": 17,
+		"character": 156
+	},
+	"end": {
+		"line": 7,
+		"column": 53,
+		"character": 192
+	}
+}
+
+=== 274 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/47a230de65c1be2b.svelte	error.json
+{
+	"code": "title_illegal_attribute",
+	"message": "`<title>` cannot have attributes nor directives\nhttps://svelte.dev/e/title_illegal_attribute",
+	"start": {
+		"line": 7,
+		"column": 20,
+		"character": 159
+	},
+	"end": {
+		"line": 7,
+		"column": 56,
+		"character": 195
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/5e73d9e21eaa456e.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 31,
+		"character": 170
+	},
+	"end": {
+		"line": 7,
+		"column": 67,
+		"character": 206
+	}
+}
+
+=== 292 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/602f5797142a8aaf.svelte	error.json
+{
+	"code": "svelte_head_illegal_attribute",
+	"message": "`<svelte:head>` cannot have attributes nor directives\nhttps://svelte.dev/e/svelte_head_illegal_attribute",
+	"start": {
+		"line": 7,
+		"column": 13,
+		"character": 152
+	},
+	"end": {
+		"line": 7,
+		"column": 49,
+		"character": 188
+	}
+}
+
+=== 298 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/777d1ab88c9db3a4.svelte	error.json
+{
+	"code": "svelte_options_invalid_attribute",
+	"message": "`<svelte:options>` can only receive static attributes\nhttps://svelte.dev/e/svelte_options_invalid_attribute",
+	"start": {
+		"line": 7,
+		"column": 16,
+		"character": 155
+	},
+	"end": {
+		"line": 7,
+		"column": 52,
+		"character": 191
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/8e3582e185c35cbb.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 19,
+		"character": 158
+	},
+	"end": {
+		"line": 7,
+		"column": 55,
+		"character": 194
+	}
+}
+
+=== 259 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/973aef994788d89c.svelte	error.json
+{
+	"code": "expected_tag",
+	"message": "Expected 'html', 'render', 'attach', 'const', or 'debug'\nhttps://svelte.dev/e/expected_tag",
+	"start": {
+		"line": 7,
+		"column": 7,
+		"character": 146
+	},
+	"end": {
+		"line": 7,
+		"column": 7,
+		"character": 146
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/b7edd1aba5b635bc.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 17,
+		"character": 156
+	},
+	"end": {
+		"line": 7,
+		"column": 53,
+		"character": 192
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/b87e7f034449d1f5.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 13,
+		"character": 152
+	},
+	"end": {
+		"line": 7,
+		"column": 49,
+		"character": 188
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/c820aa5f36312d10.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 15,
+		"character": 154
+	},
+	"end": {
+		"line": 7,
+		"column": 51,
+		"character": 190
+	}
+}
+
+=== 335 tag_validation_grid_3317_3319/attach_tag_await_matches_official_on_every_host/e9b4ca928cbac7fe.svelte	error.json
+{
+	"code": "illegal_await_expression",
+	"message": "`use:`, `transition:` and `animate:` directives, attachments and bindings do not support await expressions\nhttps://svelte.dev/e/illegal_await_expression",
+	"start": {
+		"line": 7,
+		"column": 20,
+		"character": 159
+	},
+	"end": {
+		"line": 7,
+		"column": 56,
+		"character": 195
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/054deddf20e45e26.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/0b58a4d59473ede5.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 603 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/13328cce0c3a501b.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function _3328cce0c3a501b($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({ s: $.snapshot(s) });
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/13328cce0c3a501b.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 37,
+			"character": 212
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 29,
+			"character": 204
+		}
+	}
+]
+
+=== 225 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/1d1037d7361c8de1.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 603 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/276a7e92381099f6.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function _76a7e92381099f6($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({ s: $.snapshot(s) });
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/276a7e92381099f6.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 35,
+			"character": 210
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 27,
+			"character": 202
+		}
+	}
+]
+
+=== 585 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/3d102885007c8e78.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function _d102885007c8e78($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({});
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/3d102885007c8e78.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 33,
+			"character": 208
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 25,
+			"character": 200
+		}
+	}
+]
+
+=== 225 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/3ee5147470b76d6f.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	},
+	"end": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/493959f30ac70b1f.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5481778d4b12523e.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/59d057a530efbcc8.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 304 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5aaa07e5d03d8613.svelte	error.json
+{
+	"code": "debug_tag_invalid_arguments",
+	"message": "{@debug ...} arguments must be identifiers, not arbitrary expressions\nhttps://svelte.dev/e/debug_tag_invalid_arguments",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 609 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5d6fbadb6274076c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function _d6fbadb6274076c($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({ nope: $.snapshot(nope) });
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5d6fbadb6274076c.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 38,
+			"character": 213
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 30,
+			"character": 205
+		}
+	}
+]
+
+=== 621 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5fdc2c8ed47e41c0.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function _fdc2c8ed47e41c0($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({ s: $.snapshot(s), n: $.snapshot(n) });
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/5fdc2c8ed47e41c0.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 38,
+			"character": 213
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 30,
+			"character": 205
+		}
+	}
+]
+
+=== 225 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/85d58f7abbbd7046.svelte	error.json
+{
+	"code": "expected_token",
+	"message": "Expected token }\nhttps://svelte.dev/e/expected_token",
+	"start": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	},
+	"end": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	}
+}
+
+=== 225 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/9870bacd56448166.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	},
+	"end": {
+		"line": 9,
+		"column": 25,
+		"character": 200
+	}
+}
+
+=== 621 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/bf69f8c16d94b119.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import Child from './Child.svelte';
+
+export default function Bf69f8c16d94b119($$anchor) {
+	let s = 1;
+	let n = 1;
+	let arr = $.proxy([]);
+	let o = $.proxy({ k: 1 });
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => p, null, ($$anchor, v) => {
+		$.template_effect(() => {
+			console.log({ s: $.snapshot(s), s: $.snapshot(s) });
+
+			debugger;
+		});
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 657 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/bf69f8c16d94b119.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 9,
+			"column": 0,
+			"character": 175
+		},
+		"end": {
+			"line": 9,
+			"column": 38,
+			"character": 213
+		}
+	},
+	{
+		"code": "debug_tag_deprecated",
+		"message": "`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead\nhttps://svelte.dev/e/debug_tag_deprecated",
+		"start": {
+			"line": 9,
+			"column": 17,
+			"character": 192
+		},
+		"end": {
+			"line": 9,
+			"column": 30,
+			"character": 205
+		}
+	}
+]
+
+=== 225 tag_validation_grid_3317_3319/debug_tag_argument_shapes_match_official/ef289961099f94c4.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	},
+	"end": {
+		"line": 9,
+		"column": 27,
+		"character": 202
+	}
+}
+
+=== 290 template_binding_strict_names_3728/bare_reserved_names_are_rejected_in_every_template_binding_host/15d6eb7116240f08.svelte	error.json
+{
+	"code": "unexpected_reserved_word",
+	"message": "'eval' is a reserved word in JavaScript and cannot be used here\nhttps://svelte.dev/e/unexpected_reserved_word",
+	"start": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	},
+	"end": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	}
+}
+
+=== 295 template_binding_strict_names_3728/bare_reserved_names_are_rejected_in_every_template_binding_host/24cfdb7b426325fd.svelte	error.json
+{
+	"code": "unexpected_reserved_word",
+	"message": "'arguments' is a reserved word in JavaScript and cannot be used here\nhttps://svelte.dev/e/unexpected_reserved_word",
+	"start": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	},
+	"end": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	}
+}
+
+=== 290 template_binding_strict_names_3728/bare_reserved_names_are_rejected_in_every_template_binding_host/4855b64904624cdc.svelte	error.json
+{
+	"code": "unexpected_reserved_word",
+	"message": "'eval' is a reserved word in JavaScript and cannot be used here\nhttps://svelte.dev/e/unexpected_reserved_word",
+	"start": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	},
+	"end": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	}
+}
+
+=== 295 template_binding_strict_names_3728/bare_reserved_names_are_rejected_in_every_template_binding_host/98997f5102a43cfa.svelte	error.json
+{
+	"code": "unexpected_reserved_word",
+	"message": "'arguments' is a reserved word in JavaScript and cannot be used here\nhttps://svelte.dev/e/unexpected_reserved_word",
+	"start": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	},
+	"end": {
+		"line": 1,
+		"column": 21,
+		"character": 21
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/0aa085cf3109da51.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/0ef382be15967668.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	},
+	"end": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/2ac06dba08739a30.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/2ec4329a5b8688a5.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	},
+	"end": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/3bc5f7a6d6e991f6.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 28,
+		"character": 28
+	},
+	"end": {
+		"line": 1,
+		"column": 28,
+		"character": 28
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/3becdc14f34310b1.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	},
+	"end": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/4fffa2aef3344b9a.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/57416fcbd4f5678c.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	},
+	"end": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/62ada147d57ce665.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	},
+	"end": {
+		"line": 1,
+		"column": 23,
+		"character": 23
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/7de22348c48c5015.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	},
+	"end": {
+		"line": 1,
+		"column": 29,
+		"character": 29
+	}
+}
+
+=== 244 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/8e30702adef573a9.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to arguments in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 28,
+		"character": 28
+	},
+	"end": {
+		"line": 1,
+		"column": 28,
+		"character": 28
+	}
+}
+
+=== 239 template_binding_strict_names_3728/destructured_strict_names_are_rejected_in_every_pattern_host/ce88246975f954d0.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Assigning to eval in strict mode\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	},
+	"end": {
+		"line": 1,
+		"column": 22,
+		"character": 22
+	}
+}
+
+=== 663 template_binding_strict_names_3728/property_keys_and_ordinary_bindings_remain_legal/f7924ad63cf0c83a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function F7924ad63cf0c83a($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => promise, null, ($$anchor, $$source) => {
+		var $$value = $.derived(() => {
+			var { arguments: value } = $.get($$source);
+
+			return { value };
+		});
+
+		var value = $.derived(() => $.get($$value).value);
+		var text = $.text();
+
+		$.template_effect(() => $.set_text(text, $.get(value)));
+		$.append($$anchor, text);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 345 template_binding_strict_names_3728/property_keys_and_ordinary_bindings_remain_legal/f7924ad63cf0c83a.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 57,
+			"character": 57
+		}
+	}
+]
+
+=== 219 template_expression_js_validation_3694_3707/super_and_await_match_the_module_parser_restrictions/2c81a6a97a5162a0.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	},
+	"end": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	}
+}
+
+=== 219 template_expression_js_validation_3694_3707/super_and_await_match_the_module_parser_restrictions/8a8a8fff76057643.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	},
+	"end": {
+		"line": 1,
+		"column": 6,
+		"character": 6
+	}
+}
+
+=== 314 template_expression_js_validation_3694_3707/super_is_still_legal_in_a_method_and_await_is_legal_as_a_property/39cd90fcdd23ee61.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function _9cd90fcdd23ee61($$anchor) {
+	$.next();
+
+	var text = $.text();
+
+	text.nodeValue = obj.await;
+	$.append($$anchor, text);
+}
+=== 523 template_expression_js_validation_3694_3707/super_is_still_legal_in_a_method_and_await_is_legal_as_a_property/dc8ae0a47550afae.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export default function Dc8ae0a47550afae($$anchor, $$props) {
+	$.push($$props, true);
+	$.next();
+
+	var text = $.text();
+
+	$.template_effect(($0) => $.set_text(text, $0), void 0, [
+		async () => {
+			try {
+				return (await $.save((await $.save(value.nested))().one))();
+			} finally {
+				$.unsave();
+			}
+		}
+	]);
+
+	$.append($$anchor, text);
+	$.pop();
+}
+=== 918 template_expression_ts_gate/matches_the_official_compiler/04328b2fa846c684.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _4328b2fa846c684($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/04328b2fa846c684.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 81,
+			"character": 215
+		}
+	}
+]
+
+=== 848 template_expression_ts_gate/matches_the_official_compiler/07010401d0355aa6.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _7010401d0355aa6($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 template_expression_ts_gate/matches_the_official_compiler/07010401d0355aa6.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 71,
+			"character": 71
+		}
+	}
+]
+
+=== 741 template_expression_ts_gate/matches_the_official_compiler/0a091dadf31042de.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _a091dadf31042de($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/0a091dadf31042de.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 111
+		},
+		"end": {
+			"line": 3,
+			"column": 70,
+			"character": 181
+		}
+	}
+]
+
+=== 905 template_expression_ts_gate/matches_the_official_compiler/0fc2ca232084c657.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _fc2ca232084c657($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/0fc2ca232084c657.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 79,
+			"character": 175
+		}
+	}
+]
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/1270b7b2ac64583f.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	},
+	"end": {
+		"line": 1,
+		"column": 26,
+		"character": 26
+	}
+}
+
+=== 264 template_expression_ts_gate/matches_the_official_compiler/284da945db31eb46.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 49,
+		"character": 120
+	},
+	"end": {
+		"line": 2,
+		"column": 49,
+		"character": 120
+	}
+}
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/31e76d4b4b4c8286.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	},
+	"end": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	}
+}
+
+=== 905 template_expression_ts_gate/matches_the_official_compiler/3ffa44ab9ff25664.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _ffa44ab9ff25664($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/3ffa44ab9ff25664.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 81,
+			"character": 177
+		}
+	}
+]
+
+=== 896 template_expression_ts_gate/matches_the_official_compiler/45b294ddbf5c57e3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _5b294ddbf5c57e3($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/45b294ddbf5c57e3.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 81,
+			"character": 177
+		}
+	}
+]
+
+=== 719 template_expression_ts_gate/matches_the_official_compiler/5378b0107cea15c1.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _378b0107cea15c1($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/5378b0107cea15c1.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 68
+		},
+		"end": {
+			"line": 2,
+			"column": 62,
+			"character": 130
+		}
+	}
+]
+
+=== 839 template_expression_ts_gate/matches_the_official_compiler/5d207bb698fa0349.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _d207bb698fa0349($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 template_expression_ts_gate/matches_the_official_compiler/5d207bb698fa0349.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 71,
+			"character": 71
+		}
+	}
+]
+
+=== 896 template_expression_ts_gate/matches_the_official_compiler/6a12d1a4ee521a3b.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function _a12d1a4ee521a3b($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/6a12d1a4ee521a3b.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 71,
+			"character": 167
+		}
+	}
+]
+
+=== 264 template_expression_ts_gate/matches_the_official_compiler/744298b8ab9bccff.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 49,
+		"character": 120
+	},
+	"end": {
+		"line": 2,
+		"column": 49,
+		"character": 120
+	}
+}
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/a34667d6fc181010.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	},
+	"end": {
+		"line": 1,
+		"column": 49,
+		"character": 49
+	}
+}
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/aa592e2a00fb5326.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 51,
+		"character": 51
+	},
+	"end": {
+		"line": 1,
+		"column": 51,
+		"character": 51
+	}
+}
+
+=== 918 template_expression_ts_gate/matches_the_official_compiler/aa59d7a6eadc88f3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Aa59d7a6eadc88f3($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/aa59d7a6eadc88f3.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 71,
+			"character": 205
+		}
+	}
+]
+
+=== 719 template_expression_ts_gate/matches_the_official_compiler/ab59b2d9733e2a66.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Ab59b2d9733e2a66($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/ab59b2d9733e2a66.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 68
+		},
+		"end": {
+			"line": 2,
+			"column": 72,
+			"character": 140
+		}
+	}
+]
+
+=== 741 template_expression_ts_gate/matches_the_official_compiler/ac4d78c03070e853.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Ac4d78c03070e853($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/ac4d78c03070e853.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 111
+		},
+		"end": {
+			"line": 3,
+			"column": 62,
+			"character": 173
+		}
+	}
+]
+
+=== 264 template_expression_ts_gate/matches_the_official_compiler/ad2916d4771d675a.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 51,
+		"character": 122
+	},
+	"end": {
+		"line": 2,
+		"column": 51,
+		"character": 122
+	}
+}
+
+=== 686 template_expression_ts_gate/matches_the_official_compiler/bb1d9f4dfb5be20c.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Bb1d9f4dfb5be20c($$anchor) {
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 template_expression_ts_gate/matches_the_official_compiler/bb1d9f4dfb5be20c.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 0,
+			"character": 0
+		},
+		"end": {
+			"line": 1,
+			"column": 62,
+			"character": 62
+		}
+	}
+]
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/bea8fd65638c8165.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 24,
+		"character": 72
+	},
+	"end": {
+		"line": 2,
+		"column": 24,
+		"character": 72
+	}
+}
+
+=== 719 template_expression_ts_gate/matches_the_official_compiler/c84438b67de0b3d3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function C84438b67de0b3d3($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/c84438b67de0b3d3.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 68
+		},
+		"end": {
+			"line": 2,
+			"column": 70,
+			"character": 138
+		}
+	}
+]
+
+=== 719 template_expression_ts_gate/matches_the_official_compiler/c8c767dca8c5bad7.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function C8c767dca8c5bad7($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/c8c767dca8c5bad7.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 48
+		},
+		"end": {
+			"line": 2,
+			"column": 62,
+			"character": 110
+		}
+	}
+]
+
+=== 264 template_expression_ts_gate/matches_the_official_compiler/cdaf56b235586980.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 51,
+		"character": 122
+	},
+	"end": {
+		"line": 2,
+		"column": 51,
+		"character": 122
+	}
+}
+
+=== 905 template_expression_ts_gate/matches_the_official_compiler/cfc3fee243ebf0a3.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Cfc3fee243ebf0a3($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/cfc3fee243ebf0a3.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 71
+		},
+		"end": {
+			"line": 2,
+			"column": 71,
+			"character": 142
+		}
+	}
+]
+
+=== 918 template_expression_ts_gate/matches_the_official_compiler/cfcadb5bb7645653.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Cfcadb5bb7645653($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/cfcadb5bb7645653.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 79,
+			"character": 213
+		}
+	}
+]
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/dda167487ad5526f.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 2,
+		"column": 26,
+		"character": 74
+	},
+	"end": {
+		"line": 2,
+		"column": 26,
+		"character": 74
+	}
+}
+
+=== 927 template_expression_ts_gate/matches_the_official_compiler/de6a09b1ed768097.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function De6a09b1ed768097($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/de6a09b1ed768097.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 71,
+			"character": 205
+		}
+	}
+]
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/e6f5d39e8f5d4aef.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 51,
+		"character": 51
+	},
+	"end": {
+		"line": 1,
+		"column": 51,
+		"character": 51
+	}
+}
+
+=== 896 template_expression_ts_gate/matches_the_official_compiler/eab9e2c7fb87f91e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Eab9e2c7fb87f91e($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/eab9e2c7fb87f91e.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 79,
+			"character": 175
+		}
+	}
+]
+
+=== 927 template_expression_ts_gate/matches_the_official_compiler/eb11a7f24260c222.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Eb11a7f24260c222($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/eb11a7f24260c222.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 79,
+			"character": 213
+		}
+	}
+]
+
+=== 905 template_expression_ts_gate/matches_the_official_compiler/ef56f2ccca3ce71e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function Ef56f2ccca3ce71e($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/ef56f2ccca3ce71e.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 96
+		},
+		"end": {
+			"line": 2,
+			"column": 71,
+			"character": 167
+		}
+	}
+]
+
+=== 741 template_expression_ts_gate/matches_the_official_compiler/f029579a5a8d96ff.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function F029579a5a8d96ff($$anchor) {
+	let y = "s";
+	let f = (v) => v;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(y),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, v) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/f029579a5a8d96ff.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 111
+		},
+		"end": {
+			"line": 3,
+			"column": 72,
+			"character": 183
+		}
+	}
+]
+
+=== 927 template_expression_ts_gate/matches_the_official_compiler/f4d3f8eed27d1857.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+export const zz = 1;
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function F4d3f8eed27d1857($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.reject({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		void 0,
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 348 template_expression_ts_gate/matches_the_official_compiler/f4d3f8eed27d1857.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 3,
+			"column": 0,
+			"character": 134
+		},
+		"end": {
+			"line": 3,
+			"column": 81,
+			"character": 215
+		}
+	}
+]
+
+=== 896 template_expression_ts_gate/matches_the_official_compiler/f679a72381168b56.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p> </p>`);
+var root_1 = $.from_html(`<p>x</p>`);
+
+export default function F679a72381168b56($$anchor) {
+	let y = "s";
+	let act = () => {};
+	let flip = () => {};
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve({}),
+		($$anchor) => {
+			var p_1 = root_1();
+
+			$.append($$anchor, p_1);
+		},
+		($$anchor, $$source) => {
+			var $$value = $.derived(() => {
+				var { a = y } = $.get($$source);
+
+				return { a };
+			});
+
+			var a = $.derived(() => $.get($$value).a);
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(a)));
+			$.append($$anchor, p);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_expression_ts_gate/matches_the_official_compiler/f679a72381168b56.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 2,
+			"column": 0,
+			"character": 71
+		},
+		"end": {
+			"line": 2,
+			"column": 71,
+			"character": 142
+		}
+	}
+]
+
+=== 262 template_expression_ts_gate/matches_the_official_compiler/f7b1d4185c2f8a2f.svelte	error.json
+{
+	"code": "js_parse_error",
+	"message": "Unexpected token (did you forget to add `lang=\"ts\"`?)\nhttps://svelte.dev/e/js_parse_error",
+	"start": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	},
+	"end": {
+		"line": 1,
+		"column": 24,
+		"character": 24
+	}
+}
+
+=== 284 template_position_tail_comment_3426/tail_comment_lands_in_await_block/9f232274196ba5c4.svelte	error.json
+{
+	"code": "legacy_export_invalid",
+	"message": "Cannot use `export let` in runes mode — use `$props()` instead\nhttps://svelte.dev/e/legacy_export_invalid",
+	"start": {
+		"line": 2,
+		"column": 1,
+		"character": 10
+	},
+	"end": {
+		"line": 2,
+		"column": 18,
+		"character": 27
+	}
+}
+
+=== 697 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/31ac8e214ed52fb7.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _1ac8e214ed52fb7($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(`}`),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/31ac8e214ed52fb7.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 63,
+			"character": 105
+		}
+	}
+]
+
+=== 697 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/5ba1c5f8d3e25885.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _ba1c5f8d3e25885($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve("}"),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/5ba1c5f8d3e25885.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 63,
+			"character": 105
+		}
+	}
+]
+
+=== 758 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/68f66960decb330f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _8f66960decb330f($$anchor, $$props) {
+	$.push($$props, true);
+
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a + (/}/).source),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/68f66960decb330f.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 78,
+			"character": 120
+		}
+	}
+]
+
+=== 760 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/6cda664700b3712e.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _cda664700b3712e($$anchor, $$props) {
+	$.push($$props, true);
+
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a + (/[}]/).source),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/6cda664700b3712e.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 80,
+			"character": 122
+		}
+	}
+]
+
+=== 697 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/920dec3a714560f8.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _20dec3a714560f8($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve('}'),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/920dec3a714560f8.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 63,
+			"character": 105
+		}
+	}
+]
+
+=== 702 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/baab2847ed1364cb.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function Baab2847ed1364cb($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(`${"}"}`),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/baab2847ed1364cb.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 68,
+			"character": 110
+		}
+	}
+]
+
+=== 759 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/c15a58a9be03fd38.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function C15a58a9be03fd38($$anchor, $$props) {
+	$.push($$props, true);
+
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a + (/\}/).source),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_closing_brace_inside_a_literal_does_not_end_the_expression/c15a58a9be03fd38.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 79,
+			"character": 121
+		}
+	}
+]
+
+=== 699 template_scan_lexical_state_3708_3709_3711/a_comment_in_an_await_head_does_not_end_it/85602f44f89a6d2f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _5602f44f89a6d2f($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_comment_in_an_await_head_does_not_end_it/85602f44f89a6d2f.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 73,
+			"character": 115
+		}
+	}
+]
+
+=== 699 template_scan_lexical_state_3708_3709_3711/a_comment_in_an_await_head_does_not_end_it/c12f26de3001c722.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function C12f26de3001c722($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_comment_in_an_await_head_does_not_end_it/c12f26de3001c722.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 5,
+			"column": 35,
+			"character": 113
+		}
+	}
+]
+
+=== 703 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/2ca6a648e63991d5.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _ca6a648e63991d5($$anchor) {
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a / 2),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/2ca6a648e63991d5.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 69,
+			"character": 111
+		}
+	}
+]
+
+=== 794 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/4ee780ef2f436e85.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function _ee780ef2f436e85($$anchor, $$props) {
+	$.push($$props, true);
+
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve((() => {
+			let z = 1;
+
+			z++;
+
+			return z / 2;
+		})()),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 348 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/4ee780ef2f436e85.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 103,
+			"character": 145
+		}
+	}
+]
+
+=== 769 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/f448cacfb207b15a.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<span> </span>`);
+
+export default function F448cacfb207b15a($$anchor, $$props) {
+	$.push($$props, true);
+
+	const obj = { a: 1 };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		() => Promise.resolve(obj.a / 2 + (/x/).source.length),
+		($$anchor) => {
+			var text_1 = $.text('p');
+
+			$.append($$anchor, text_1);
+		},
+		($$anchor, v) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(v)));
+			$.append($$anchor, span);
+		}
+	);
+
+	$.append($$anchor, fragment);
+	$.pop();
+}
+=== 347 template_scan_lexical_state_3708_3709_3711/a_division_is_still_a_division/f448cacfb207b15a.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 4,
+			"column": 0,
+			"character": 42
+		},
+		"end": {
+			"line": 4,
+			"column": 89,
+			"character": 131
+		}
+	}
+]
+
+=== 393 track_loss_comment_runes_instance_2375/a_block_comment_before_the_operand_is_kept/ad5e77fe70ba100b.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function Ad5e77fe70ba100b($$anchor) {
+	async function f() {
+		return await /* hi */ load();
+	}
+
+	let x = 1;
+	var p = root();
+
+	p.textContent = '1';
+	$.append($$anchor, p);
+}
+=== 392 track_loss_comment_runes_instance_2375/a_line_comment_survives/4b4d8e6fa87e9b4f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _b4d8e6fa87e9b4f($$anchor) {
+	async function f() {
+		return await // hi
+		load();
+	}
+
+	let x = 1;
+	var p = root();
+
+	p.textContent = '1';
+	$.append($$anchor, p);
+}
+=== 434 track_loss_comment_runes_instance_2375/an_ignored_await_is_left_alone/3d269b334785b08f.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _d269b334785b08f($$anchor) {
+	async function f() {
+		// svelte-ignore await_reactivity_loss
+		return await /* hi */ load();
+	}
+
+	let x = 1;
+	var p = root();
+
+	p.textContent = '1';
+	$.append($$anchor, p);
+}
+=== 400 track_loss_comment_runes_instance_2375/every_comment_in_the_run_is_kept/43988c69990ae740.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<p></p>`);
+
+export default function _3988c69990ae740($$anchor) {
+	async function f() {
+		return await /* a */ /* b */ load();
+	}
+
+	let x = 1;
+	var p = root();
+
+	p.textContent = '1';
+	$.append($$anchor, p);
+}
+=== 623 trailing_line_comment_3602/await_head_expression_survives/cbb6b349ed958d11.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b> </b>`);
+
+export default function Cbb6b349ed958d11($$anchor) {
+	let flag = true;
+	let rows = $.proxy([1]);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => Promise.resolve(1), null, (
+		$$anchor,
+		// c
+		v
+	) => {
+		var b = root();
+		var text = $.only_child(b, true);
+
+		$.template_effect(() => $.set_text(text, $.get(v)));
+		$.append($$anchor, b);
+	});
+
+	$.append($$anchor, fragment);
+}
+=== 346 trailing_line_comment_3602/await_head_expression_survives/cbb6b349ed958d11.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 6,
+			"column": 0,
+			"character": 71
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 131
+		}
+	}
+]
+
+=== 508 trailing_script_comment_block/trailing_script_comment_survives_exactly_where_official_keeps_it/692bf37c6b7e5f35.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b>y</b>`);
+
+export default function _92bf37c6b7e5f35($$anchor) {
+	let c = 1;
+	let p = Promise.resolve(1);
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		(// x
+		) => p,
+		($$anchor) => {
+			var b = root();
+
+			$.append($$anchor, b);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 345 trailing_script_comment_block/trailing_script_comment_survives_exactly_where_official_keeps_it/692bf37c6b7e5f35.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 7,
+			"column": 0,
+			"character": 67
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 96
+		}
+	}
+]
+
+=== 701 upstream_unparseable_3306/the_shapes_that_already_agreed_are_unchanged/b0889affaa4873ca.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<!><button>b</button>`, 1);
+
+export default function B0889affaa4873ca($$anchor) {
+	let v = "OUTER";
+	var fragment = root();
+	var node = $.first_child(fragment);
+
+	$.await(node, () => Promise.resolve("A"), null, ($$anchor, v) => {
+		var text = $.text();
+
+		$.template_effect(($0) => $.set_text(text, $0), [() => String($.get(v))]);
+		$.append($$anchor, text);
+	});
+
+	var button = $.sibling(node);
+
+	$.delegated('click', button, () => {
+		v = "W";
+	});
+
+	$.append($$anchor, fragment);
+}
+
+$.delegate(['click']);
+=== 347 upstream_unparseable_3306/the_shapes_that_already_agreed_are_unchanged/b0889affaa4873ca.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 1,
+			"column": 33,
+			"character": 33
+		},
+		"end": {
+			"line": 1,
+			"column": 88,
+			"character": 88
+		}
+	}
+]
+
+=== 519 whitespace_only_chunk_region_4492/an_await_block_still_keeps_it_in_a_parameter_list/262ccd119ac1322d.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<b></b>`);
+
+export default function _62ccd119ac1322d($$anchor) {
+	let c = 1;
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.await(
+		node,
+		(// x
+		) => Promise.resolve(c),
+		($$anchor) => {
+			var b = root();
+
+			b.textContent = '1';
+			$.append($$anchor, b);
+		}
+	);
+
+	$.append($$anchor, fragment);
+}
+=== 346 whitespace_only_chunk_region_4492/an_await_block_still_keeps_it_in_a_parameter_list/262ccd119ac1322d.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 37
+		},
+		"end": {
+			"line": 5,
+			"column": 45,
+			"character": 82
+		}
+	}
+]
+

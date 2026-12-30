@@ -4,6 +4,7 @@
 import { svueCompile, vuelteCompile } from './tasks/behaviour.ts';
 import svelteCheck from './tasks/svelte-check.ts';
 import svelteCompile from './tasks/svelte-compile.ts';
+import { svelteCompileAsync, svelteCompileModuleAsync } from './tasks/svelte-compile-async.ts';
 import svelteCompileModule from './tasks/svelte-compile-module.ts';
 import svelteCompileSourcemap from './tasks/svelte-compile-sourcemap.ts';
 import svelteCompletion from './tasks/svelte-completion.ts';
@@ -37,7 +38,9 @@ import type { Task } from './types.ts';
 export const TASKS: Task[] = [
 	svelteCheck,
 	svelteCompile,
+	svelteCompileAsync,
 	svelteCompileModule,
+	svelteCompileModuleAsync,
 	svelteCompileSourcemap,
 	svelteCompletion,
 	svelteCssColors,

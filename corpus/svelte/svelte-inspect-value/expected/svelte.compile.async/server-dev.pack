@@ -1,0 +1,3713 @@
+# rsvelte pack 1
+=== 1757 apps/docs/src/examples/Functions.svelte	js
+import 'svelte/internal/flags/async';
+
+Functions[$.FILENAME] = 'apps/docs/src/examples/Functions.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Inspect from '@components/Inspect.svelte';
+import { getContext } from 'svelte';
+
+function Functions($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			getContext('toc')?.set('Functions', 'functions');
+
+			const arrowFunction = eval(`(num) => num * 2`);
+			const asyncFn = eval(`async (num) => num * 2`);
+
+			const someFunction = eval(`(function someFunction(some, thing) {
+    if (!some) return thing
+    const obj = {
+      some: thing,
+      thing: some,
+      [Symbol('oh')]: 'doodle',
+    }
+
+    try {
+      Math.random()
+    } catch {
+      const { log } = console
+      log('oh no')
+      log(obj)
+    }
+    return some + ' ' + thing
+  })`);
+
+			const generator = eval(`(function* fibonacci() {
+    let current = 1
+    let next = 1
+    while (true) {
+      yield current
+      ;[current, next] = [next, current + next]
+    }
+  })`);
+
+			const asyncGenerator = eval(`(async function* suspensefulFibonacci() {
+  let current = 1
+  let next = 1
+  while (true) {
+    await new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(undefined)
+      }, 1000)
+    })
+    yield current
+    ;[current, next] = [next, current + next]
+  }
+})`);
+
+			Inspect($$renderer, {
+				values: {
+					arrowFunction,
+					asyncFn,
+					someFunction,
+					generator,
+					asyncGenerator
+				},
+				expandLevel: 0
+			});
+		},
+		Functions
+	);
+}
+
+Functions.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Functions;
+=== 1715 apps/docs/src/examples/Iterators.svelte	js
+import 'svelte/internal/flags/async';
+
+Iterators[$.FILENAME] = 'apps/docs/src/examples/Iterators.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Inspect } from '@components';
+
+function Iterators($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			function* fibonacci() {
+				let current = 1;
+				let next = 1;
+
+				while (true) {
+					yield current;
+					[current, next] = [next, current + next];
+				}
+			}
+
+			async function* suspensefulFibonacci() {
+				let current = 1;
+				let next = 1;
+
+				while (true) {
+					await new Promise((resolve) => {
+						setTimeout(
+							() => {
+								resolve(undefined);
+							},
+							Math.ceil(Math.random() * 1000)
+						);
+					});
+
+					yield current;
+					[current, next] = [next, current + next];
+				}
+			}
+
+			let iterators = {
+				fibonacci: fibonacci(),
+				suspensefulFibonacci: suspensefulFibonacci(),
+				array: [1, 2, 3, 4].values(),
+				set: new Set([12, 34, 45]).values(),
+				map: new Map([
+					[0, 0],
+					[{ id: 123 }, 1],
+					[[1, 2, 3], 2],
+					[Symbol('key'), 'value'],
+					[
+						Promise.resolve('foo'),
+						{
+							get something() {
+								return 'something';
+							}
+						}
+					]
+				]).entries(),
+				stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator]()
+			};
+
+			Inspect($$renderer, {
+				class: 'not-content mt',
+				expandLevel: 0,
+				previewDepth: 20,
+				previewEntries: 100,
+				values: iterators
+			});
+		},
+		Iterators
+	);
+}
+
+Iterators.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Iterators;
+=== 1631 apps/docs/src/examples/panel/PanelExample.svelte	css
+
+  .panel-example.svelte-1qmwdx9 {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1ch;
+    border-radius: 8px;
+    background-color: rgb(94, 84, 106);
+    padding: 2ch;
+    width: 100%;
+    height: 800px;
+    overflow: hidden;
+    color: black;
+    font-size: 12px;
+    font-family: monospace;
+  }
+
+  .new-todo.svelte-1qmwdx9 {
+    margin: 2em 0 1em 0;
+    width: 100%;
+    font-size: 1.4em;
+  }
+
+  .board.svelte-1qmwdx9 {
+    margin: 0 3em;
+    max-width: 36em;
+  }
+
+  .left.svelte-1qmwdx9,
+  .right.svelte-1qmwdx9 {
+    float: left;
+    box-sizing: border-box;
+    padding: 0 1em 0 0;
+    width: 50%;
+
+    button:where(.svelte-1qmwdx9) {
+      float: right;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-sizing: border-box;
+      border: none;
+      background-color: transparent;
+      padding: 0 0.5em;
+      height: 1em;
+      color: rgb(170, 30, 30);
+      line-height: 1;
+    }
+  }
+
+  h2.svelte-1qmwdx9 {
+    font-weight: 200;
+    font-size: 2em;
+    user-select: none;
+  }
+
+  label.svelte-1qmwdx9 {
+    display: block;
+    top: 0;
+    left: 0;
+    margin: 0 auto 0.5em auto;
+    border-radius: 2px;
+    background-color: #eee;
+    padding: 0.5em;
+    color: black;
+    font-size: 1em;
+    line-height: 1;
+    user-select: none;
+  }
+
+  input.svelte-1qmwdx9 {
+    margin: 0;
+  }
+
+  .right.svelte-1qmwdx9 label:where(.svelte-1qmwdx9) {
+    background-color: rgb(180, 240, 100);
+  }
+
+  label.svelte-1qmwdx9:hover button:where(.svelte-1qmwdx9) {
+    opacity: 1;
+  }
+
+  p.svelte-1qmwdx9 {
+    color: var(--_text-color);
+  }
+
+=== 7295 apps/docs/src/examples/panel/PanelExample.svelte	js
+import 'svelte/internal/flags/async';
+
+PanelExample[$.FILENAME] = 'apps/docs/src/examples/panel/PanelExample.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { globalOpts } from '@components/global-opts/globalopts.svelte';
+import { onMount } from 'svelte';
+import Inspect, { addToPanel } from 'svelte-inspect-value';
+import { flip } from 'svelte/animate';
+import { quintOut } from 'svelte/easing';
+import { crossfade } from 'svelte/transition';
+
+function PanelExample($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let board;
+			let fullscreenAvailable = false;
+
+			onMount(() => {
+				fullscreenAvailable = document.fullscreenEnabled;
+			});
+
+			const [send, receive] = crossfade({
+				fallback(node) {
+					const style = getComputedStyle(node);
+					const transform = style.transform === 'none' ? '' : style.transform;
+
+					return {
+						duration: 600,
+						easing: quintOut,
+						css: (t) => `
+					transform: ${transform} scale(${t});
+					opacity: ${t}
+				`
+					};
+				}
+			});
+
+			let todos = [
+				{ id: 1, done: false, description: 'write some docs' },
+				{ id: 2, done: false, description: 'tune the banjo' },
+				{ id: 3, done: false, description: 'fix some bugs' },
+				{ id: 4, done: false, description: 'mow the lawn' },
+				{ id: 5, done: true, description: 'feed the turtle' }
+			];
+
+			// svelte-ignore state_referenced_locally
+			let uid = todos.length + 1;
+
+			// @ts-expect-error foo
+			function add(input) {
+				const todo = { id: uid++, done: false, description: input.value };
+
+				todos = [todo, ...todos];
+				input.value = '';
+			}
+
+			// @ts-expect-error foo
+			function remove(todo) {
+				todos = todos.filter((t) => t !== todo);
+			}
+
+			let todo = $.derived(() => todos.filter((t) => !t.done));
+			let done = $.derived(() => todos.filter((t) => t.done));
+
+			addToPanel(
+				'isTurtleFed',
+				() => {
+					const turtle = todos.find((t) => t.description.includes('turtle'));
+
+					if (turtle) {
+						return turtle.done;
+					}
+
+					return 'dunno';
+				},
+				'App.svelte'
+			);
+
+			addToPanel('allTodos', () => todos, 'Added manually');
+
+			async function toggleFullscreen() {
+				if (!document.fullscreenElement) {
+					try {
+						await board.requestFullscreen({ navigationUI: 'show' });
+					} catch(e) {
+						console.error('Error when requesting fullscreen');
+					}
+				} else {
+					await document.exitFullscreen();
+				}
+			}
+
+			$$renderer.push(`<div class="panel-example not-content svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'div', 90, 0);
+
+			if (fullscreenAvailable) {
+				$$renderer.push(`<!--[0--><button>`);
+				$.push_element($$renderer, 'button', 92, 4);
+				$$renderer.push(`toggle fullscreen</button>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (Inspect.Panel) {
+				$$renderer.push('<!--[-->');
+
+				Inspect.Panel($$renderer, $.spread_props([
+					globalOpts,
+					{
+						values: { todo: todo(), done: done() },
+						align: 'right bottom',
+						heading: 'todos',
+						expandLevel: 1,
+						previewEntries: Infinity,
+						style: 'position:absolute',
+						appearance: 'solid',
+						open: true,
+						zIndex: 999,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<p style="font-size: 1rem;background-color: var(--_background-color); width: 100%; padding: 0.5em; border-radius: var(--_border-radius); border: 1px solid var(--_border-color); text-align: center" class="svelte-1qmwdx9">`);
+							$.push_element($$renderer, 'p', 106, 4);
+							$$renderer.push(`👈 Try resizing the panel!<br/>`);
+							$.push_element($$renderer, 'br', 109, 32);
+							$.pop_element();
+							$$renderer.push(` Double-click the edge to reset size.</p>`);
+							$.pop_element();
+						}),
+						$$slots: { default: true }
+					}
+				]));
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` <div class="board svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'div', 114, 2);
+			$$renderer.push(`<input class="new-todo svelte-1qmwdx9" name="new-todo" placeholder="what needs to be done?"/>`);
+			$.push_element($$renderer, 'input', 115, 4);
+			$.pop_element();
+			$$renderer.push(` <div class="left svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'div', 122, 4);
+			$$renderer.push(`<h2 class="svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'h2', 123, 6);
+			$$renderer.push(`todo</h2>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array = $.ensure_array_like(todos.filter((t) => !t.done));
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let todo = each_array[$$index];
+
+				$$renderer.push(`<label class="svelte-1qmwdx9">`);
+				$.push_element($$renderer, 'label', 125, 8);
+				$$renderer.push(`<input${$.attr('name', todo.description)} type="checkbox"${$.attr('checked', todo.done, true)} class="svelte-1qmwdx9"/>`);
+				$.push_element($$renderer, 'input', 126, 10);
+				$.pop_element();
+				$$renderer.push(` ${$.escape(todo.description)} <button class="svelte-1qmwdx9">`);
+				$.push_element($$renderer, 'button', 128, 10);
+				$$renderer.push(`x</button>`);
+				$.pop_element();
+				$$renderer.push(` <button class="svelte-1qmwdx9">`);
+				$.push_element($$renderer, 'button', 129, 10);
+				$$renderer.push(`i</button>`);
+				$.pop_element();
+				$$renderer.push(`</label>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="right svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'div', 134, 4);
+			$$renderer.push(`<h2 class="svelte-1qmwdx9">`);
+			$.push_element($$renderer, 'h2', 135, 6);
+			$$renderer.push(`done</h2>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(todos.filter((t) => t.done));
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let todo = each_array_1[$$index_1];
+
+				$$renderer.push(`<label class="svelte-1qmwdx9">`);
+				$.push_element($$renderer, 'label', 137, 8);
+				$$renderer.push(`<input${$.attr('name', todo.description)} type="checkbox"${$.attr('checked', todo.done, true)} class="svelte-1qmwdx9"/>`);
+				$.push_element($$renderer, 'input', 138, 10);
+				$.pop_element();
+				$$renderer.push(` ${$.escape(todo.description)} <button class="svelte-1qmwdx9">`);
+				$.push_element($$renderer, 'button', 140, 10);
+				$$renderer.push(`x</button>`);
+				$.pop_element();
+				$$renderer.push(`</label>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Inspect($$renderer, $.spread_props([
+				globalOpts,
+				{
+					values: { msg: 'add to panel from here 👉', allTodos: todos },
+					showLength: false,
+					name: 'all',
+					style: 'max-width: 420px'
+				}
+			]));
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		PanelExample
+	);
+}
+
+PanelExample.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default PanelExample;
+=== 542 packages/svelte/src/doclib/Ace.svelte	css
+
+  .wrapper.svelte-12y4zxs {
+    position: relative;
+    border: 1px solid var(--docs-border-color);
+    border-radius: 8px;
+    background-color: #1e2c3e;
+    padding: 0.5em;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .wrapper.svelte-12y4zxs:focus-within {
+    border-color: var(--red);
+
+    &.valid {
+      border-color: var(--green);
+    }
+  }
+
+  .ace.svelte-12y4zxs {
+    width: 100%;
+    height: auto;
+  }
+
+  span.svelte-12y4zxs {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 10px;
+    font-family: monospace;
+  }
+
+=== 2376 packages/svelte/src/doclib/Ace.svelte	js
+import 'svelte/internal/flags/async';
+
+Ace[$.FILENAME] = 'packages/svelte/src/doclib/Ace.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { browser } from '$app/environment';
+import { untrack } from 'svelte';
+
+function Ace($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { value, onchange, valid, message } = $$props;
+			let editor = void 0;
+			let div = void 0;
+
+			function setValue(value) {
+				editor?.setValue(value);
+			}
+
+			async function initEditor(ele) {
+				const { default: ace } = await import('brace');
+
+				editor = ace.edit(ele);
+
+				if (editor) {
+					editor.$blockScrolling = Infinity;
+				}
+
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				window['ace'] = ace;
+
+				//@ts-expect-error nonono
+				await import('brace/mode/javascript');
+
+				await import('./brace-theme.js');
+
+				if (editor) {
+					editor.$blockScrolling = Infinity;
+					editor.setTheme('ace/theme/inspect');
+					editor.getSession().setMode('ace/mode/javascript');
+
+					editor.setOptions({
+						maxLines: 100,
+						minLines: 12,
+						showLineNumbers: false,
+						showFoldWidgets: false,
+						showPrintMargin: false,
+						showGutter: false,
+						highlightActiveLine: false
+					});
+
+					// editor!.setValue('const hello = "hello world!"')
+					editor.session.on('change', () => {
+						const val = editor?.getValue();
+
+						if (val && onchange) {
+							onchange(val);
+						}
+					});
+				}
+			}
+
+			$$renderer.push(`<div${$.attr_class('wrapper svelte-12y4zxs', void 0, { 'valid': valid })}>`);
+			$.push_element($$renderer, 'div', 71, 0);
+			$$renderer.push(`<div class="ace svelte-12y4zxs">`);
+			$.push_element($$renderer, 'div', 72, 2);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <span class="svelte-12y4zxs">`);
+			$.push_element($$renderer, 'span', 73, 2);
+
+			if (message) {
+				$$renderer.push(`<!--[0-->${$.escape(message)}`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></span>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$.bind_props($$props, { setValue });
+		},
+		Ace
+	);
+}
+
+Ace.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Ace;
+=== 346 packages/svelte/src/doclib/Ace.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 71,
+			"column": 21,
+			"character": 1785
+		},
+		"end": {
+			"line": 71,
+			"column": 32,
+			"character": 1796
+		}
+	}
+]
+
+=== 1204 packages/svelte/src/doclib/Code.svelte	css
+
+  .code.svelte-1g6xvrs {
+    position: relative;
+    border: 1px solid var(--docs-border-color);
+    border-radius: 8px;
+    background-color: var(--bg-code);
+    padding: 1em;
+    overflow: hidden;
+    font-size: 12px;
+
+    & .shiki {
+      border: none;
+    }
+  }
+
+  .code.multi.svelte-1g6xvrs {
+    border-top-left-radius: 0;
+
+    .label:where(.svelte-1g6xvrs) {
+      display: none;
+      opacity: 0;
+    }
+  }
+
+  .util.svelte-1g6xvrs {
+    /* color: var(--fg); */
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    z-index: 10;
+    border-bottom: 1px solid var(--docs-border-color);
+    border-left: 1px solid var(--docs-border-color);
+    border-radius: 0 8px 0 8px;
+    background-color: var(--bg-lighter);
+    padding-inline: 0.5em;
+    padding-block: 0.25em;
+    font-size: 14px;
+    font-size: 12px;
+    font-family: monospace;
+
+    button:where(.svelte-1g6xvrs) {
+      transition: all 250ms linear;
+      border: none;
+      padding: 0;
+      width: 1em;
+      height: 1em;
+
+      &.copied {
+        color: var(--green);
+      }
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+=== 3347 packages/svelte/src/doclib/Code.svelte	js
+import 'svelte/internal/flags/async';
+
+Code[$.FILENAME] = 'packages/svelte/src/doclib/Code.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Copy from '$doclib/icons/Copy.svelte';
+import Inspect from '$lib/Inspect.svelte';
+import { getContext } from 'svelte';
+import { fly } from 'svelte/transition';
+import { highlight } from './shiki.js';
+
+function Code($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				code,
+				label = 'example',
+				language = 'svelte',
+				children,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const multi = getContext('multi');
+			let highlighted = $.derived(() => children ? undefined : highlight(code, language));
+			let copied = false;
+			let timeout;
+
+			async function copyCode() {
+				try {
+					await navigator.clipboard.writeText(code);
+					copied = true;
+
+					if (timeout) window.clearTimeout(timeout);
+
+					timeout = window.setTimeout(
+						() => {
+							copied = false;
+						},
+						5000
+					);
+				} catch(e) {
+					console.error(e);
+					copied = false;
+				}
+			}
+
+			{
+				$.prevent_snippet_stringification(failed);
+
+				function failed($$renderer, error, reset) {
+					$.validate_snippet_args($$renderer);
+					Inspect($$renderer, { value: error });
+					$$renderer.push(`<!----> <button>`);
+					$.push_element($$renderer, 'button', 42, 4);
+					$$renderer.push(`retry</button>`);
+					$.pop_element();
+				}
+
+				$$renderer.boundary({ failed }, ($$renderer) => {
+					$$renderer.push(`<!--[-->`);
+
+					{
+						$$renderer.push(`<div${$.attributes({ class: 'code', ...rest }, 'svelte-1g6xvrs', { multi })}>`);
+						$.push_element($$renderer, 'div', 44, 2);
+						$$renderer.push(`<div class="util svelte-1g6xvrs">`);
+						$.push_element($$renderer, 'div', 45, 4);
+
+						if (label) {
+							$$renderer.push(`<!--[0--><div class="label svelte-1g6xvrs">`);
+							$.push_element($$renderer, 'div', 47, 8);
+							$$renderer.push(`${$.escape(label)}</div>`);
+							$.pop_element();
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> <button title="copy code"${$.attr_class('svelte-1g6xvrs', void 0, { 'copied': copied })}>`);
+						$.push_element($$renderer, 'button', 49, 6);
+						Copy($$renderer, {});
+						$$renderer.push(`<!----></button>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+						$$renderer.push(` `);
+
+						if (children) {
+							$$renderer.push('<!--[0-->');
+							$.validate_snippet(children)($$renderer);
+							$$renderer.push(`<!---->`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+
+							$.await(
+								$$renderer,
+								highlighted(),
+								() => {
+									$$renderer.push(`...`);
+								},
+								(result) => {
+									$$renderer.push(`<div>`);
+									$.push_element($$renderer, 'div', 58, 8);
+									$$renderer.push(`${$.html(result)}</div>`);
+									$.pop_element();
+								}
+							);
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						$$renderer.push(`<!--]--></div>`);
+						$.pop_element();
+					}
+
+					$$renderer.push(`<!--]-->`);
+				});
+			}
+		},
+		Code
+	);
+}
+
+Code.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Code;
+=== 1038 packages/svelte/src/doclib/Code.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 44,
+			"column": 20,
+			"character": 1242
+		},
+		"end": {
+			"line": 44,
+			"column": 31,
+			"character": 1253
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 14,
+			"character": 1373
+		},
+		"end": {
+			"line": 49,
+			"column": 26,
+			"character": 1385
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 55,
+			"column": 6,
+			"character": 1517
+		},
+		"end": {
+			"line": 62,
+			"column": 14,
+			"character": 1726
+		}
+	}
+]
+
+=== 184 packages/svelte/src/doclib/examples/AllTypes.svelte	css
+
+  label.svelte-1st6fhr {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1ch;
+    margin: 0 !important;
+    width: 100%;
+    font-size: 0.8em;
+  }
+
+=== 11633 packages/svelte/src/doclib/examples/AllTypes.svelte	js
+import 'svelte/internal/flags/async';
+
+AllTypes[$.FILENAME] = 'packages/svelte/src/doclib/examples/AllTypes.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { browser } from '$app/environment';
+import Inspect from '$lib/Inspect.svelte';
+import { Observable, interval } from 'rxjs';
+import { readable, writable } from 'svelte/store';
+import sprite from './media/squirtle.png';
+import audio from './media/squirtle_cry.ogg';
+import { GLOBAL_OPTIONS_CONTEXT } from '$lib/options.svelte.js';
+import { getContext } from 'svelte';
+
+function AllTypes($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { seeFlashing = false, $$slots, $$events, ...props } = $$props;
+
+			class Greeter {
+				static staticProperty = 'hi';
+				nonStatic = 'yo';
+				name = 'World';
+
+				constructor(name) {
+					this.name = name;
+				}
+			}
+
+			function* fibonacci() {
+				let current = 1;
+				let next = 1;
+
+				while (true) {
+					yield current;
+					[current, next] = [next, current + next];
+				}
+			}
+
+			const string1 = 'Que ma joie demeure';
+			const segmenterFrGrapheme = new Intl.Segmenter('fr', { granularity: 'word' });
+			const segments = segmenterFrGrapheme.segment(string1)[Symbol.iterator]();
+
+			class StringSubclass extends String {
+				static staticprop = { test: 1 };
+				anotherProp = { test: 1 };
+
+				constructor(value) {
+					super(value);
+				}
+			}
+
+			function customStore(initialValue = 0) {
+				let interval;
+
+				let val = writable(initialValue, () => {
+					if (browser) {
+						interval = window.setInterval(
+							() => {
+								val.update((n) => n + 1);
+							},
+							500
+						);
+					}
+
+					return () => {
+						clearInterval(interval);
+					};
+				});
+
+				return {
+					...val,
+					set value(v) {
+						val.set(v);
+					}
+				};
+			}
+
+			const o = new Observable((subscriber) => {
+				subscriber.next(1);
+				subscriber.next(2);
+				subscriber.next(3);
+
+				setTimeout(
+					() => {
+						subscriber.next(4);
+						subscriber.complete();
+					},
+					1000
+				);
+			});
+
+			const fakeStore = { subscribe: () => {} };
+
+			const allTypes = {
+				lotsOfChildren: [
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'a\nb',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar',
+					'f00\n\tbar'
+				],
+				stores: {
+					a: readable('test'),
+					ab: writable('test'),
+					b: writable({ testing: 'haha' }),
+					b2: writable({ testing: 'haha' }),
+					c: customStore(),
+					o,
+					interval: interval(1230),
+					fakeStore
+				},
+				strings: {
+					basic: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+					multilineString: 'check\n\tthis\n\t\tout',
+					urlString: 'https://zombo.com',
+					mediaStrings: { image: sprite, audio }
+				},
+				bigint: 9007199254740991n,
+				bools: [true, false],
+				symb: Symbol('abcd'),
+				reg: /([\w.\-_]+)?\w+@[\w-_]+(\.\w+){1,}/gim,
+				nil: [undefined, null, NaN, Infinity],
+				array: [1, 2, 3],
+				set: new Set([1, 2, 3]),
+				map: new Map([
+					[0, 0],
+					['ya', 'yayaya'],
+					[{ id: 123 }, 1],
+					[[1, 2, 3], 2],
+					[Symbol('key'), 'value'],
+					[
+						Promise.resolve('foo'),
+						{
+							get something() {
+								return 'something';
+							}
+						}
+					],
+					[null, 'null'],
+					[undefined, 'undef']
+				]),
+				date: new Date('1970-01-02 03:45:57'),
+				url: new URL('https://alicebob.website/?ref=abcdefg#about'),
+				promise: Promise.resolve({
+					name: 'a',
+					b: { name: 'b', c: { name: 'c', d: { name: 'd' } } },
+					g: [{ name: 'b', c: { name: 'c', d: { name: 'd' } } }],
+					d: {}
+				}),
+
+				nesting: {
+					nestedObjects: {
+						b: { name: 'b', c: { name: 'c', d: { name: 'd' } } },
+						g: [{ test: 1, a: 2, b: 2 }],
+						name: 'a'
+					},
+					nestedPromises: {
+						promises: { a: new Promise(() => {}), b: Promise.resolve('foo') }
+					},
+					nestedArrays: [[[[[[[[[[[[[[[[['end']]]]]]]]]]]]]]]]]
+				},
+				functions: {
+					double: (value) => 2 * value,
+					normalFunction: function (some = 'some', thing) {
+						return some + thing;
+					},
+					asyncOneLiner: async (v) => new Promise((r) => setTimeout(() => r(v), v)),
+					asyncfn: async function () {
+						const boop = await Promise.resolve('boop');
+
+						return boop;
+					},
+					test: eval(`(function* generator() { yield 'a' })`),
+					test2: eval(`(async function* generator() { yield 'a' })`),
+					yieldTwo: function* () {
+						yield 2;
+					},
+
+					asynchronousGenerator: async function* () {
+						yield 2;
+					},
+
+					get asArray() {
+						return Object.values({
+							double: (value) => 2 * value,
+							normalFunction: function (some = 'some', thing) {
+								return some + thing;
+							},
+
+							// eslint-disable-next-line @typescript-eslint/no-explicit-any
+							asyncOneLiner: async (v) => new Promise((r) => setTimeout(() => r(v), v)),
+
+							asyncfn: async function () {
+								const boop = await Promise.resolve('boop');
+
+								return boop;
+							},
+							test: eval(`(function* generator() { yield 'a' })`),
+							test2: eval(`(async function* generator() { yield 'a' })`),
+							yieldTwo: function* () {
+								yield 2;
+							},
+
+							asynchronousGenerator: async function* () {
+								yield 2;
+							}
+						});
+					}
+				},
+				gettersAndSetters: {
+					get anObject() {
+						return { a: { b: { c: { d: { e: 'end' } } } } };
+					},
+					count: 1,
+					get current() {
+						this.getterAccessedTimes++;
+
+						return this.count;
+					},
+
+					set current(value) {
+						this.count = value;
+					},
+
+					get throws() {
+						// eslint-disable-next-line no-console
+						console.trace('throwing getter accessed');
+
+						throw 'yeet';
+					},
+
+					set throws(value) {
+						throw 'throwing';
+					},
+					getterAccessedTimes: 0,
+					get getterWithSideEffect() {
+						this.test += '@';
+
+						return 'something';
+					},
+
+					get throwSomething() {
+						// eslint-disable-next-line @typescript-eslint/no-explicit-any
+						let goof;
+
+						goof.doesNotExist.doesNotExist();
+
+						// throw new Error('yayaya')
+						return 'blah';
+					},
+
+					set throwSomething(value) {
+						JSON.parse('t');
+					},
+
+					get self() {
+						return this;
+					},
+					test: '@'
+				},
+				typedArrays: {
+					eight: new Int8Array([1, 2, 3]),
+					Uint8Array: new Uint8Array([1, 2, 3]),
+					Uint8ClampedArray: new Uint8ClampedArray([1, 2, 3]),
+					sixteen: new Int16Array([1, 2, 3, 4, 5]),
+					Uint16Array: new Uint16Array([1, 2, 3]),
+					thirtytwo: new Int32Array([1, 2, 3, 4, 5]),
+					Uint32Array: new Uint32Array([1, 2, 3]),
+					Float32Array: new Float32Array([1.2, 3.4, 5.6]),
+					Float64Array: new Float64Array([1.2345, 3.4, 5.6]),
+					BigInt64Array: new BigInt64Array([1n, 2n, 3n]),
+					BigUint64Array: new BigUint64Array([1n])
+				},
+				classes: {
+					classCtr: Greeter,
+					classInstance: new Greeter('You'),
+					classNoEntries: class Foo {}
+				},
+				errors: {
+					error: new Error('oh no!'),
+					typeerror: new TypeError('snapple')
+				},
+				body: null,
+				iterators: {
+					array: [1, 2, 3, 4].values(),
+					set: new Set([12, 34, 45]).values(),
+					map: new Map([
+						[0, 0],
+						[{ id: 123 }, 1],
+						[[1, 2, 3], 2],
+						[Symbol('key'), 'value'],
+						[
+							Promise.resolve('foo'),
+							{
+								get something() {
+									return 'something';
+								}
+							}
+						]
+					]).entries(),
+					fib: fibonacci(),
+					stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator](),
+					// elements: browser ? document.body.childNodes.values() : null,
+					segments,
+
+					string: {
+						value: 'test1test2',
+						regExp: /t(e)(st(?<digit>\d?))/g,
+						get matchAll() {
+							return this.value.matchAll(this.regExp);
+						},
+
+						get exec() {
+							return this.regExp.exec(this.value);
+						},
+
+						get match() {
+							return this.value.match(this.regExp);
+						}
+					}
+				},
+				number: 0,
+				weirdKeys: {
+					42: 'numbers are cool',
+					punctuation: {
+						'=': 'eq',
+						'@': 'at',
+						'-': '',
+						':': '',
+						';': '',
+						'.': '',
+						',': '',
+						'!': 1,
+						'?': '',
+						'¡': '¿',
+						'¿': '!',
+						'#': '',
+						'~': 'tilde',
+						'*': 'asterisk'
+					},
+					braces: { '{': '', '}': '', '[': '', ']': '', '<': '', '>': '' },
+					quotes: { '"': 'double quote', "'": 'single quote', '`': 'backtick' },
+					slashesandEscaped: {
+						'\\': 'backslash',
+						'//': { hmm: 'test' },
+						'\n': 'newline',
+						'\t': 'tab',
+						'\r': 'carriage return'
+					},
+					accented: {
+						a: { å: '', à: '', ä: '', á: '', â: '', ã: '', ā: '', ạ: '' },
+						e: { é: 'é', è: 'é', ê: 'ê', ë: '', ė: '' }
+					},
+					à: '',
+					æ: '',
+					whiteSpace: {
+						'': 'empty string key',
+						' ': 'space string key',
+						'  ': 'double space string key',
+						'      starts   ': ' a    ',
+						'spaces in between': ' a    '
+					},
+					_: 'underscores are legit',
+					$: 'dollar signs should be legit',
+					'asdf\\': 'oo',
+					[Symbol('')]: 'agaga'
+				},
+				arbitraryObjects: {
+					notice: 'objects without a defined specialized view component.\nproperties are enumerated and nested.',
+					// navigator: browser ? navigator : null,
+					registry: new FinalizationRegistry(() => {})
+				},
+				empties: {
+					object: {},
+					array: [],
+					set: new Set(),
+					map: new Map(),
+					string: ''
+				},
+				primitiveCtr: {
+					str: new String('yup'),
+					num: new Number(),
+					num2: new Number(1),
+					bool: new Boolean(),
+					strsubclass: new StringSubclass('test'),
+					subclass: StringSubclass
+				}
+			};
+
+			const globalOptions = getContext(GLOBAL_OPTIONS_CONTEXT);
+
+			const allTypesSearch = $.derived(() => {
+				const globalOpts = typeof globalOptions === 'function' ? globalOptions() : globalOptions;
+
+				if (globalOpts?.search === false) {
+					return 'highlight';
+				}
+
+				return globalOpts?.search ?? undefined;
+			});
+
+			$.prevent_snippet_stringification(heading);
+
+			function heading($$renderer, collapsed) {
+				$.validate_snippet_args($$renderer);
+				$$renderer.push(`<!---->DEMO `);
+
+				if (!collapsed) {
+					$$renderer.push(`<!--[0--><label class="svelte-1st6fhr">`);
+					$.push_element($$renderer, 'label', 473, 4);
+					$$renderer.push(`increment number <input type="checkbox"${$.attr('checked', seeFlashing, true)}/>`);
+					$.push_element($$renderer, 'input', 479, 6);
+					$.pop_element();
+					$$renderer.push(`</label>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			Inspect($$renderer, $.spread_props([
+				{
+					heading,
+					name: 'allTypes',
+					values: allTypes,
+					search: allTypesSearch()
+				},
+				props,
+				{ expandLevel: 0 }
+			]));
+
+			$.bind_props($$props, { seeFlashing });
+		},
+		AllTypes
+	);
+}
+
+AllTypes.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default AllTypes;
+=== 2537 packages/svelte/src/doclib/examples/Functions.svelte	js
+import 'svelte/internal/flags/async';
+
+Functions[$.FILENAME] = 'packages/svelte/src/doclib/examples/Functions.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Inspect from '$lib/index.js';
+import { getContext } from 'svelte';
+
+function Functions($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			getContext('toc')?.set('Functions', 'functions');
+
+			const arrowFunction = eval(`(num) => num * 2`);
+			const asyncFn = eval(`async (num) => num * 2`);
+
+			const someFunction = eval(`(function someFunction(some, thing) {
+    if (!some) return thing
+    const obj = {
+      some: thing,
+      thing: some,
+      [Symbol('oh')]: 'doodle',
+    }
+
+    try {
+      Math.random()
+    } catch {
+      const { log } = console
+      log('oh no')
+      log(obj)
+    }
+    return some + ' ' + thing
+  })`);
+
+			const generator = eval(`(function* fibonacci() {
+    let current = 1
+    let next = 1
+    while (true) {
+      yield current
+      ;[current, next] = [next, current + next]
+    }
+  })`);
+
+			const asyncGenerator = eval(`(async function* suspensefulFibonacci() {
+  let current = 1
+  let next = 1
+  while (true) {
+    await new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(undefined)
+      }, 1000)
+    })
+    yield current
+    ;[current, next] = [next, current + next]
+  }
+})`);
+
+			$$renderer.push(`<div class="flex col">`);
+			$.push_element($$renderer, 'div', 50, 0);
+			$$renderer.push(`<h3 id="functions">`);
+			$.push_element($$renderer, 'h3', 51, 2);
+			$$renderer.push(`Functions</h3>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 52, 2);
+			$$renderer.push(`Display bodies of functions with <code>`);
+			$.push_element($$renderer, 'code', 52, 38);
+			$$renderer.push(`hljs</code>`);
+			$.pop_element();
+			$$renderer.push(` syntax highlighting.</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (Inspect.Values.Expand0) {
+				$$renderer.push('<!--[-->');
+
+				Inspect.Values.Expand0($$renderer, {
+					arrowFunction,
+					asyncFn,
+					someFunction,
+					generator,
+					asyncGenerator
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Functions
+	);
+}
+
+Functions.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Functions;
+=== 3062 packages/svelte/src/doclib/examples/Iterators.svelte	js
+import 'svelte/internal/flags/async';
+
+Iterators[$.FILENAME] = 'packages/svelte/src/doclib/examples/Iterators.svelte';
+
+import * as $ from 'svelte/internal/server';
+import _Inspect from '$lib/index.js';
+import { getContext } from 'svelte';
+import Code from '../Code.svelte';
+import Stack from '../Stack.svelte';
+import rawCode from './iterators.txt?raw';
+
+function Iterators($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { code } = $$props;
+
+			function* fibonacci() {
+				let current = 1;
+				let next = 1;
+
+				while (true) {
+					yield current;
+					[current, next] = [next, current + next];
+				}
+			}
+
+			async function* suspensefulFibonacci() {
+				let current = 1;
+				let next = 1;
+
+				while (true) {
+					await new Promise((resolve) => {
+						setTimeout(
+							() => {
+								resolve(undefined);
+							},
+							Math.ceil(Math.random() * 1000)
+						);
+					});
+
+					yield current;
+					[current, next] = [next, current + next];
+				}
+			}
+
+			let iterators = {
+				fibonacci: fibonacci(),
+				suspensefulFibonacci: suspensefulFibonacci(),
+				array: [1, 2, 3, 4].values(),
+				set: new Set([12, 34, 45]).values(),
+				map: new Map([
+					[0, 0],
+					[{ id: 123 }, 1],
+					[[1, 2, 3], 2],
+					[Symbol('key'), 'value'],
+					[
+						Promise.resolve('foo'),
+						{
+							get something() {
+								return 'something';
+							}
+						}
+					]
+				]).entries(),
+				stringIterator: ('abdcdefghijklmnopqrstuvwxyzæøå')[Symbol.iterator]()
+			};
+
+			getContext('toc')?.set('Iterators & Generators', 'iterators');
+
+			const Inspect = _Inspect.Values.withOptions(() => ({ expandLevel: 0, previewDepth: 20, previewEntries: Infinity }));
+
+			$$renderer.push(`<div class="flex col">`);
+			$.push_element($$renderer, 'div', 68, 0);
+			$$renderer.push(`<h3 id="iterators">`);
+			$.push_element($$renderer, 'h3', 69, 2);
+			$$renderer.push(`Iterators &amp; Generators</h3>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 70, 2);
+			$$renderer.push(`Iterators have to be iterated manually since doing so directly affects the source iterator.</p>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Stack($$renderer, {
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					Code($$renderer, {
+						code: rawCode,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`${$.html(code)}`);
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push(`<!----> <div style="flex-basis: 50%">`);
+					$.push_element($$renderer, 'div', 77, 4);
+					Inspect($$renderer, $.spread_props([iterators]));
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		Iterators
+	);
+}
+
+Iterators.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Iterators;
+=== 10616 packages/svelte/src/lib/Wrapper.svelte	css
+
+  @import './vars.css';
+  @import './themes.css';
+
+  @keyframes svelte-nn2nwk-markback {
+    from {
+      scale: 2;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  @keyframes svelte-nn2nwk-block {
+    from {
+      transform: scale(1, 1.2);
+      color: var(--_text-color);
+    }
+    to {
+      transform: scale(1, 1);
+      color: currentColor;
+    }
+  }
+
+   .svelte-inspect-value::selection {
+    background-color: var(--_text-selection-background);
+    color: var(--_text-color);
+  }
+
+   .svelte-inspect-value ::selection {
+    background-color: var(--_text-selection-background);
+    color: var(--_text-color);
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk:not(.noanimate) {
+    transition-duration: var(--__transition-duration);
+    transition-property: color, background-color, border-color, border;
+    transition-timing-function: ease-in-out;
+  }
+
+   .svelte-inspect-value {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+    }
+  }
+
+   .svelte-inspect-value.noanimate * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk {
+    position: relative;
+    box-sizing: border-box;
+    box-sizing: border-box;
+    container-type: inline-size;
+    margin: 0;
+    border: 1px solid var(--_border-color);
+    border-radius: var(--_border-radius);
+    background: var(--_background);
+    background-color: var(--_background-color);
+    width: var(--inspect-width, 100%);
+    min-width: var(--inspect-min-width, 360px);
+    max-width: var(--inspect-max-width, 100%);
+    overflow: hidden;
+    color: var(--_text-color);
+    font-size: var(--inspect-font-size, 12px);
+    line-height: 1.5em;
+    font-family: var(--inspect-font, monospace);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-font-smoothing: subpixel-antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    .heading:where(.svelte-nn2nwk) {
+      display: flex;
+      position: relative;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1ch;
+      border-bottom: 1px solid var(--_border-color);
+      padding-inline: 0.25em;
+      padding-block: 0.25em;
+      min-height: 2em;
+      max-height: 2em;
+      overflow: hidden;
+      color: var(--_text-color);
+      font-weight: bold;
+      font-size: calc(var(--inspect-font-size, 12px) - 0px);
+
+      .heading-collapse-button:where(.svelte-nn2nwk) {
+        all: unset;
+        display: flex;
+        flex: 0 1 50%;
+        align-items: center;
+        gap: 0.5em;
+        box-sizing: border-box;
+        padding-right: 0.25em;
+        overflow: hidden;
+
+        &:hover {
+          background-color: transparent;
+        }
+
+        .heading-text:where(.svelte-nn2nwk) {
+          text-overflow: ellipsis;
+        }
+      }
+
+      .heading-extra:where(.svelte-nn2nwk) {
+        display: flex;
+        flex: 1 0 60%;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.5em;
+        max-width: 26em;
+      }
+
+      &.collapsed {
+        border: none;
+      }
+    }
+
+    &.borderless {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+
+      .body:where(.svelte-nn2nwk) {
+        border: none;
+        background-color: transparent;
+        padding: 0;
+      }
+
+      .heading:where(.svelte-nn2nwk) {
+        padding-inline: 0.25em;
+        font-weight: bold;
+      }
+    }
+
+    &.dense {
+      border: none;
+      border-radius: 0;
+
+      .body:where(.svelte-nn2nwk) {
+        border: none;
+        padding: 0;
+      }
+
+      .heading:where(.svelte-nn2nwk) {
+        border-bottom: none;
+        padding-inline: 0.25em;
+      }
+
+      &.in-fixed {
+        .body:where(.svelte-nn2nwk),
+        .heading:where(.svelte-nn2nwk) {
+          border-top: 1px solid var(--_border-color);
+        }
+      }
+    }
+
+    .typebuffer:where(.svelte-nn2nwk) {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.5em;
+      transform: translate(-50%, 0);
+      z-index: 1;
+      border: 1px solid var(--_border-color);
+      border-bottom: none;
+      border-radius: var(--_border-radius) var(--_border-radius) 0 0;
+      background-color: var(--_background-color);
+      padding: 1ch;
+      width: 90%;
+      max-width: 360px;
+      overflow: clip;
+      color: var(--_button-color);
+      font-size: 1em;
+      line-height: 1;
+      text-align: left;
+
+      .block:where(.svelte-nn2nwk) {
+        transform-origin: center 150%;
+        animation-duration: 250ms;
+        animation-timing-function: ease-in;
+        animation-iteration-count: 1;
+        animation-name: svelte-nn2nwk-block;
+        line-height: 1;
+      }
+    }
+
+    &:focus-within .typebuffer:where(.svelte-nn2nwk) {
+      display: flex;
+    }
+  }
+
+  .svelte-inspect-value.in-fixed.svelte-nn2nwk {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk:has(.heading:where(.svelte-nn2nwk)) {
+    min-height: 26px;
+
+    .body:where(.svelte-nn2nwk) {
+      padding-top: 0;
+    }
+  }
+
+  .body.svelte-nn2nwk {
+    /** compact */
+    position: relative;
+    transition: padding-top var(--__transition-duration) ease-in-out;
+    padding: var(--_padding-compact);
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    --__indent: var(--_indent-compact, 0.5em);
+    --line-gap: 0.375em;
+    --unit-display: none;
+
+    @container (inline-size > 360px) {
+      padding: var(--_padding-compact);
+      --__indent: var(--_indent, 0.75em);
+      --line-gap: 0.5em;
+      --unit-display: inline-flex;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .indent {
+    &.string {
+      border-color: var(--_string-value-color);
+      overflow-x: auto;
+    }
+
+    &.function,
+    &.asyncfunction,
+    &.asyncgeneratorfunction,
+    &.generatorfunction {
+      border-color: var(--_function-name-color);
+      overflow-x: auto;
+    }
+
+    &.error {
+      border-color: var(--_error-color);
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .type {
+    flex-shrink: 0;
+    transition: color var(--__transition-duration) ease-in-out;
+    color: var(--_object-type-color);
+    font-weight: 900;
+    font-size: 0.857em;
+
+    &.null,
+    &.undefined {
+      border-radius: 2px;
+      background-color: var(--_niltype-bg-color);
+      padding-inline: 0.5em;
+      height: 1.3em;
+      color: var(--_niltype-text-color);
+      line-height: 1.3em;
+    }
+
+    &.string {
+      color: var(--_string-type-color);
+    }
+
+    &.number {
+      color: var(--_number-type-color);
+    }
+
+    &.boolean {
+      color: var(--_boolean-type-color);
+    }
+
+    &.array {
+      color: var(--_array-type-color);
+    }
+
+    &.object {
+      color: var(--_object-type-color);
+    }
+
+    &.bigint {
+      color: var(--_bigint-type-color);
+    }
+
+    &.error,
+    &.InspectError {
+      color: var(--_error-color);
+    }
+
+    &.regexp {
+      color: var(--_regex-type-color);
+    }
+
+    &.date {
+      color: var(--_date-type-color);
+    }
+
+    &.function,
+    &.asyncfunction,
+    &.asyncgeneratorfunction,
+    &.generatorfunction {
+      color: var(--_function-type-color);
+    }
+
+    &.symbol {
+      color: var(--_symbol-type-color);
+    }
+
+    &.map {
+      color: var(--_map-type-color);
+    }
+
+    &.url {
+      color: var(--_url-type-color);
+    }
+
+    &.urlsearchparams {
+      color: var(--_urlsearchparams-type-color);
+    }
+
+    &.set {
+      color: var(--_set-type-color);
+    }
+
+    &.class {
+      color: var(--_class-type-color);
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk .value {
+    transition: color var(--__transition-duration) ease-in-out;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.string {
+      color: var(--_string-value-color);
+    }
+
+    &.multi {
+      padding: var(--_indent);
+      padding-left: 0.75em;
+      overflow-x: auto;
+      overflow-y: clip;
+      line-height: 1;
+      text-overflow: unset;
+      white-space: pre;
+    }
+
+    &.number {
+      color: var(--_number-value-color);
+    }
+
+    &.boolean {
+      color: var(--_boolean-value-color);
+    }
+
+    &.array {
+      color: var(--_array-type-color);
+    }
+
+    &.object {
+      color: var(--_object-type-color);
+    }
+
+    &.bigint {
+      color: var(--_bigint-value-color);
+    }
+
+    &.url {
+      color: var(--_url-type-color);
+    }
+
+    &.urlsearchparams {
+      color: var(--_urlsearchparams-type-color);
+    }
+
+    &.error {
+      color: var(--_error-color);
+    }
+
+    &.regexp {
+      color: var(--_regex-value-color);
+    }
+
+    &.date {
+      color: var(--_date-type-color);
+    }
+
+    &.function {
+      color: var(--_function-name-color);
+    }
+
+    &.symbol {
+      color: var(--_symbol-value-color);
+    }
+
+    &.map {
+      color: var(--_map-type-color);
+    }
+
+    &.class {
+      color: var(--_class-name-color);
+    }
+
+    &.html {
+      padding-inline: 0.5em;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk code {
+    font-size: inherit;
+    font-family: inherit;
+  }
+
+  .svelte-inspect-value.svelte-nn2nwk mark {
+    all: unset;
+    box-sizing: border-box;
+    /* outline: 1px solid black; */
+    border-radius: 2px;
+    background-color: var(--_text-search-highlight-color);
+    height: 1em;
+    height: 100%;
+    overflow: visible;
+    color: var(--_background-color);
+    line-height: 1.5;
+    /* text-decoration: underline; */
+    /* text-decoration-style: wavy; */
+    /* text-decoration-color: var(--_text-search-highlight-color); */
+    /* text-decoration */
+    /* text-decoration-thickness: 1px; */
+  }
+
+  .collapse.svelte-nn2nwk {
+    all: unset;
+    all: unset;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: color var(--__transition-duration) ease-in-out;
+    cursor: pointer;
+    margin: 0;
+    border: none;
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    width: 1em;
+    min-width: 1em;
+    max-width: 1em;
+    height: 1em;
+    overflow: visible;
+    color: var(--_caret-color);
+    user-select: none;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--_caret-hover-color);
+    }
+
+    &:focus {
+      color: var(--_caret-focus-color);
+    }
+
+    &:focus-visible {
+      transform: scale(1.2);
+      color: var(--_caret-focus-color);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    :where(.svelte-nn2nwk) {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+=== 11061 packages/svelte/src/lib/Wrapper.svelte	js
+import 'svelte/internal/flags/async';
+
+Wrapper[$.FILENAME] = 'packages/svelte/src/lib/Wrapper.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getContext, onDestroy, setContext } from 'svelte';
+import { scope } from './attachments/focus.js';
+import * as i from './components/icons/index.js';
+import NodeActionButton from './components/NodeActionButton.svelte';
+import NodeIconButton from './components/NodeIconButton.svelte';
+import Search from './components/Search.svelte';
+import { setAddDestroyCallback, setSearchContext } from './contexts.js';
+import { useOptions } from './options.svelte.js';
+import { useState } from './state.svelte.js';
+import { fly, slide } from './transition/index.js';
+import { createTypingBufferContext } from './typingbuffer.svelte.js';
+import { wait } from './util.js';
+import { clearSearchCache, parseSearchTerms } from './util/search.js';
+import { tinykeys } from './util/hotkeys.js';
+
+function Wrapper($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const id = $.props_id($$renderer);
+
+			let {
+				onlog,
+				oninspectvaluechange,
+				showExpandCollapse = false,
+				headingExtra,
+				onhandleclick,
+				heading,
+				children,
+				class: classValue,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const inFixed = getContext(Symbol.for('siv.fixed'));
+			const collapseState = useState();
+			const options = useOptions();
+			const destroyCallbacks = [];
+			const typingBuffer = createTypingBufferContext(id);
+
+			let $$d = $.derived(() => options.value),
+				search = $.derived(() => $$d().search),
+				animRate = $.derived(() => $$d().animRate);
+
+			let collapsed = false;
+			let searchInput = '';
+			let matchingPaths = [];
+			let terms = $.derived(() => search() && searchInput.length ? parseSearchTerms(searchInput) : []);
+			let wrapperEle = void 0;
+			let searchEle = void 0;
+			let lastFocusedEle = void 0;
+			let settingCollapse = false;
+
+			setSearchContext(() => ({
+				searching: searchInput.length > 1,
+				matchingPaths,
+				query: searchInput,
+				terms: terms()
+			}));
+
+			setContext(Symbol.for('siv.focus-id'), id);
+
+			setAddDestroyCallback((cb) => {
+				destroyCallbacks.push(cb);
+			});
+
+			function activeElementInWrapper() {
+				return wrapperEle?.contains(document.activeElement);
+			}
+
+			// set up hotkeys
+			onDestroy(() => {
+				for (const callback of destroyCallbacks) {
+					callback();
+				}
+			});
+
+			function onSearchKeyDown(event) {
+				if (event.key === 'Escape' && lastFocusedEle != null) {
+					lastFocusedEle.focus();
+					lastFocusedEle = null;
+				}
+			}
+
+			function searchWithQuery(queryText) {
+				searchInput = queryText;
+				searchEle?.search();
+			}
+
+			let hasExpandedTopLevel = $.derived(() => {
+				if (!showExpandCollapse) return false;
+				if (settingCollapse) return true;
+
+				const paths = Object.entries(collapseState.value).map((e) => e[0]);
+
+				for (const p of paths) {
+					if (p.split('.').length === 1 && collapseState.value[p].collapsed === false) {
+						return true;
+					}
+				}
+
+				return false;
+			});
+
+			async function setCollapse(collapsed) {
+				if (!settingCollapse) {
+					settingCollapse = collapsed ? 'collapsing' : 'expanding';
+
+					const paths = Object.entries(collapseState.value).map((e) => e[0]);
+
+					for (const p of collapsed ? paths.toReversed() : paths) {
+						if (p.split('.').length === 1) {
+							if (collapseState.value[p]?.collapsed !== collapsed) {
+								collapseState.setCollapse(p, { collapsed });
+								await wait(); // avoid forced reflow (and get nice stagger effect)
+							}
+						}
+					}
+
+					settingCollapse = false;
+				}
+			}
+
+			// FIXME: only works for currently visible values but is the "cheapest" cache bust strat for now
+			function onNestedValueChange() {
+				clearSearchCache();
+				searchEle?.clearPrevQuery();
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div${$.attributes(
+					{
+						class: $.clsx(['svelte-inspect-value', inFixed && 'in-fixed', classValue]),
+						'data-focus-id': id,
+						...rest
+					},
+					'svelte-nn2nwk',
+					void 0,
+					{ '--transition-rate': animRate() }
+				)}>`);
+
+				$.push_element($$renderer, 'div', 180, 0);
+
+				if (heading || search()) {
+					$$renderer.push(`<!--[0--><div${$.attr_class('heading svelte-nn2nwk', void 0, { 'collapsed': collapsed })}>`);
+					$.push_element($$renderer, 'div', 190, 4);
+					$$renderer.push(`<button class="heading-collapse-button svelte-nn2nwk">`);
+					$.push_element($$renderer, 'button', 195, 6);
+					$$renderer.push(`<div class="collapse svelte-nn2nwk">`);
+					$.push_element($$renderer, 'div', 196, 8);
+
+					if (i.Caret) {
+						$$renderer.push('<!--[-->');
+
+						i.Caret($$renderer, {
+							style: `rotate: ${$.stringify(collapsed ? 0 : 90)}deg; transition: rotate var(--__transition-duration) var(--_back-out)`
+						});
+
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+
+					$$renderer.push(`</div>`);
+					$.pop_element();
+					$$renderer.push(` `);
+
+					if (typeof heading === 'string') {
+						$$renderer.push(`<!--[0--><span class="heading-text svelte-nn2nwk">`);
+						$.push_element($$renderer, 'span', 204, 10);
+						$$renderer.push(`${$.escape(heading)}</span>`);
+						$.pop_element();
+					} else if (typeof heading === 'function') {
+						$$renderer.push('<!--[1-->');
+						$.validate_snippet(heading)($$renderer, collapsed);
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></button>`);
+					$.pop_element();
+					$$renderer.push(` <div class="heading-extra svelte-nn2nwk">`);
+					$.push_element($$renderer, 'div', 211, 6);
+
+					if (search() && !collapsed) {
+						$$renderer.push('<!--[0-->');
+
+						Search($$renderer, {
+							onkeydown: onSearchKeyDown,
+							get matchingPaths() {
+								return matchingPaths;
+							},
+
+							set matchingPaths($$value) {
+								matchingPaths = $$value;
+								$$settled = false;
+							},
+
+							get query() {
+								return searchInput;
+							},
+
+							set query($$value) {
+								searchInput = $$value;
+								$$settled = false;
+							}
+						});
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+
+					if (showExpandCollapse && !collapsed) {
+						$$renderer.push('<!--[0-->');
+
+						NodeIconButton($$renderer, {
+							title: `${hasExpandedTopLevel() ? 'collapse' : 'expand'} all`,
+							onclick: () => setCollapse(hasExpandedTopLevel()),
+							disabled: settingCollapse !== false,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								if (i.ExpandCollapse) {
+									$$renderer.push('<!--[-->');
+									i.ExpandCollapse($$renderer, { expand: !hasExpandedTopLevel(), setting: settingCollapse });
+									$$renderer.push('<!--]-->');
+								} else {
+									$$renderer.push('<!--[!-->');
+									$$renderer.push('<!--]-->');
+								}
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						NodeIconButton($$renderer, {
+							onclick: onlog,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								if (i.Console) {
+									$$renderer.push('<!--[-->');
+									i.Console($$renderer, {});
+									$$renderer.push('<!--]-->');
+								} else {
+									$$renderer.push('<!--[!-->');
+									$$renderer.push('<!--]-->');
+								}
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+					$.validate_snippet(headingExtra, true)?.($$renderer);
+					$$renderer.push(`<!----></div>`);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (!collapsed) {
+					$$renderer.push('<!--[0-->');
+
+					if (typingBuffer.current.length) {
+						$$renderer.push(`<!--[0--><div class="typebuffer svelte-nn2nwk">`);
+						$.push_element($$renderer, 'div', 238, 6);
+						$$renderer.push(`<div style="height: 1em; width: 1em; flex-shrink: 0" class="svelte-nn2nwk">`);
+						$.push_element($$renderer, 'div', 242, 8);
+
+						if (i.Search) {
+							$$renderer.push('<!--[-->');
+							i.Search($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(`</div>`);
+						$.pop_element();
+						$$renderer.push(` <div style="display: flex" class="svelte-nn2nwk">`);
+						$.push_element($$renderer, 'div', 245, 8);
+						$$renderer.push(`<!--[-->`);
+
+						const each_array = $.ensure_array_like(typingBuffer.current);
+
+						for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+							let c = each_array[i];
+
+							$$renderer.push(`<div style="color: var(--_text-color); width: 1ch;" class="svelte-nn2nwk">`);
+							$.push_element($$renderer, 'div', 247, 12);
+							$$renderer.push(`${$.escape(c)}</div>`);
+							$.pop_element();
+						}
+
+						$$renderer.push(`<!--]--><!---->`);
+
+						{
+							$$renderer.push(`<span class="block svelte-nn2nwk">`);
+							$.push_element($$renderer, 'span', 253, 44);
+							$$renderer.push(`▊</span>`);
+							$.pop_element();
+						}
+
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+						$$renderer.push(`</div>`);
+						$.pop_element();
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> <div class="body svelte-nn2nwk">`);
+					$.push_element($$renderer, 'div', 257, 4);
+
+					{
+						$.prevent_snippet_stringification(failed);
+
+						function failed($$renderer, _, reset) {
+							$.validate_snippet_args($$renderer);
+							$$renderer.push(`<!---->root error (see console) `);
+
+							NodeActionButton($$renderer, {
+								onclick: reset,
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->reset`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push(`<!---->`);
+						}
+
+						$$renderer.boundary({ failed }, ($$renderer) => {
+							$$renderer.push(`<!--[-->`);
+
+							{
+								$.validate_snippet(children)($$renderer);
+								$$renderer.push(`<!---->`);
+							}
+
+							$$renderer.push(`<!--]-->`);
+						});
+					}
+
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+			$.bind_props($$props, { searchWithQuery });
+		},
+		Wrapper
+	);
+}
+
+Wrapper.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Wrapper;
+=== 347 packages/svelte/src/lib/Wrapper.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 192,
+			"column": 6,
+			"character": 5548
+		},
+		"end": {
+			"line": 192,
+			"column": 21,
+			"character": 5563
+		}
+	}
+]
+
+=== 10531 packages/svelte/src/lib/components/GetterSetter.svelte	js
+import 'svelte/internal/flags/async';
+
+GetterSetter[$.FILENAME] = 'packages/svelte/src/lib/components/GetterSetter.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { tick } from 'svelte';
+import { slide } from '../transition/index.js';
+import { getPreviewLevel, useSearchContext, useValueCache } from '../contexts.js';
+import { useOptions } from '../options.svelte.js';
+import { InspectError } from '../types.js';
+import { descriptorPrefix, nodeActionKeydown, stringifyPath } from '../util.js';
+import Entry from './Entry.svelte';
+import Expandable from './Expandable.svelte';
+import Input from './Input.svelte';
+import InspectErrorView from './InspectErrorView.svelte';
+import Node from './Node.svelte';
+import NodeActionButton from './NodeActionButton.svelte';
+import Preview from './Preview.svelte';
+import CloseIcon from './icons/CloseIcon.svelte';
+import NodeIconButton from './NodeIconButton.svelte';
+
+function GetterSetter($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				value,
+				display,
+				key,
+				path: prevPath = [],
+				descriptor,
+				children,
+				keyPrefix: _keyPrefix,
+				usedefaults,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const options = useOptions();
+			const previewLevel = getPreviewLevel();
+			const valueCache = useValueCache();
+			const searchResult = useSearchContext();
+			let valueRetrieved = false;
+			let getterValue = void 0;
+			let error = void 0;
+			let isSetting = false;
+			let inputText = '';
+			let inputState = 'untouched';
+			let inputValue = void 0;
+			let path = $.derived(() => key != null && prevPath ? [...prevPath, key] : ['root']);
+			let keyPrefix = $.derived(() => `${_keyPrefix ?? ''} ${descriptorPrefix(descriptor)}`);
+			let inputElement = void 0;
+			let setButton = void 0;
+			let stringifiedPath = $.derived(() => stringifyPath(path()));
+			let hasCachedValue = $.derived(() => valueCache.has(stringifiedPath()));
+
+			let retrievedValue = $.derived(() => valueRetrieved
+				? getterValue
+				: hasCachedValue() ? valueCache.get(stringifiedPath()) : undefined);
+
+			let match = $.derived(() => searchResult?.().matchingPaths.includes(stringifiedPath()));
+
+			function callGetter(e) {
+				e.stopPropagation();
+
+				try {
+					valueRetrieved = true;
+
+					const newGetterValue = descriptor.get?.call(value);
+
+					getterValue = newGetterValue;
+					valueCache.set(stringifiedPath(), getterValue);
+				} catch(e) {
+					valueCache.delete(stringifiedPath());
+					error = new InspectError('getter call failed', descriptor.get, { cause: e });
+					valueRetrieved = false;
+				}
+			}
+
+			function callSetter(e) {
+				e.stopPropagation();
+
+				if (inputState === 'valid') {
+					try {
+						descriptor.set?.call(value, inputValue);
+
+						// stateContext.setGetterValue(path, inputValue)
+					} catch(e) {
+						error = new InspectError('setter call failed', descriptor.set, { cause: e });
+
+						// stateContext.setGetterValue(path, undefined)
+					} finally {
+						isSetting = false;
+						inputText = '';
+						inputValue = undefined;
+						inputState = 'untouched';
+					}
+				} else {
+					inputState = 'invalid';
+				}
+			}
+
+			function reset() {
+				error = undefined;
+				getterValue = undefined;
+				valueRetrieved = false;
+				valueCache.delete(stringifiedPath());
+			}
+
+			async function onkeyup(event) {
+				const value = event.currentTarget.value;
+
+				if (value.length) {
+					try {
+						inputValue = JSON.parse(value);
+						inputState = 'valid';
+					} catch {
+						inputState = 'invalid';
+					}
+				} else {
+					inputState = 'untouched';
+				}
+			}
+
+			async function onkeydown(event) {
+				event.stopPropagation();
+
+				if (event.key === 'Escape') {
+					isSetting = false;
+					inputText = '';
+					inputState = 'untouched';
+					await tick();
+					setButton?.focus();
+
+					return;
+				}
+
+				if (event.key === 'Enter') {
+					callSetter(event);
+				}
+			}
+
+			async function showInput(e) {
+				e.stopPropagation();
+				isSetting = true;
+				await tick();
+				inputElement?.focus();
+			}
+
+			async function hideInput(e) {
+				e.stopPropagation();
+				isSetting = false;
+				await tick();
+				setButton?.focus();
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				if (error) {
+					$$renderer.push('<!--[0-->');
+
+					InspectErrorView($$renderer, {
+						keyPrefix: keyPrefix(),
+						reset,
+						key,
+						path: path(),
+						value: error
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+
+					{
+						$.prevent_snippet_stringification(valuePreview);
+
+						function valuePreview($$renderer, { showPreview }) {
+							$.validate_snippet_args($$renderer);
+
+							if (isSetting) {
+								$$renderer.push('<!--[0-->');
+
+								Input($$renderer, {
+									type: 'text',
+									class: inputState,
+									transition: slide,
+									transitionParams: { axis: 'x', duration: options.transitionDuration },
+									placeholder: 'json',
+									style: 'max-width: 20ch',
+									containerAttrs: { style: 'max-width: 20ch;' },
+									onclick: (e) => {
+										e.stopPropagation();
+									},
+									onkeydown,
+									onkeyup,
+									get value() {
+										return inputText;
+									},
+
+									set value($$value) {
+										inputText = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----> `);
+
+								NodeActionButton($$renderer, {
+									title: `set ${$.stringify(key?.toString())}`,
+									onclick: callSetter,
+									onkeydown: nodeActionKeydown(callSetter),
+									style: 'padding-right: 0.5em',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->set`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!----> `);
+
+								NodeIconButton($$renderer, {
+									title: 'cancel',
+									onclick: hideInput,
+									onkeydown: nodeActionKeydown(hideInput),
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										CloseIcon($$renderer, {});
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push(`<!---->`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+
+								if (descriptor.set && previewLevel === 0) {
+									$$renderer.push('<!--[0-->');
+
+									NodeActionButton($$renderer, {
+										title: `set ${$.stringify(key?.toString())}`,
+										onclick: showInput,
+										onkeydown: nodeActionKeydown(showInput),
+										children: $.prevent_snippet_stringification(($$renderer) => {
+											$$renderer.push(`<!---->set`);
+										}),
+										$$slots: { default: true }
+									});
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]--> `);
+
+								if (descriptor.get) {
+									$$renderer.push('<!--[0-->');
+
+									if (previewLevel === 0) {
+										$$renderer.push('<!--[0-->');
+
+										NodeActionButton($$renderer, {
+											title: `get ${$.stringify(key?.toString())}`,
+											onclick: callGetter,
+											onkeydown: nodeActionKeydown(callGetter),
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												$$renderer.push(`<!---->get`);
+											}),
+											$$slots: { default: true }
+										});
+									} else {
+										$$renderer.push('<!--[-1-->');
+									}
+
+									$$renderer.push(`<!--]--> `);
+
+									Preview($$renderer, {
+										usedefaults,
+										showPreview: (hasCachedValue() || valueRetrieved) && showPreview,
+										singleValue: { value: retrievedValue() },
+										style: previewLevel > 0 ? 'margin-left: -0.5em' : '',
+										bracketStyle: 'color: var(--_comment-color)',
+										showKey: false,
+										startLevel: 0,
+										prefix: '(',
+										postfix: ')',
+										keyDelim: '',
+										path: path()
+									});
+
+									$$renderer.push(`<!---->`);
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]-->`);
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						Expandable($$renderer, $.spread_props([
+							{
+								key,
+								keyPrefix: keyPrefix(),
+								path: path(),
+								keyDelim: previewLevel > 0 ? '' : ':',
+								value: descriptor,
+								showLength: false,
+								keepPreviewOnExpand: true,
+								length: 1,
+								match: match()
+							},
+							rest,
+							{
+								valuePreview,
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (descriptor.get) {
+										$$renderer.push('<!--[0-->');
+
+										Entry($$renderer, {
+											i: 0,
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												Node($$renderer, {
+													key: 'value',
+													value: retrievedValue(),
+													path: path(),
+													usedefaults
+												});
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push(`<!----> `);
+
+										Entry($$renderer, {
+											i: 1,
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												Node($$renderer, {
+													key: 'getter',
+													value: descriptor.get,
+													path: path(),
+													usedefaults
+												});
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push(`<!---->`);
+									} else {
+										$$renderer.push('<!--[-1-->');
+									}
+
+									$$renderer.push(`<!--]--> `);
+
+									if (descriptor.set) {
+										$$renderer.push('<!--[0-->');
+
+										Entry($$renderer, {
+											i: 2,
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												Node($$renderer, {
+													key: 'setter',
+													value: descriptor.set,
+													path: path(),
+													usedefaults
+												});
+											}),
+											$$slots: { default: true }
+										});
+									} else {
+										$$renderer.push('<!--[-1-->');
+									}
+
+									$$renderer.push(`<!--]-->`);
+								}),
+								$$slots: { valuePreview: true, default: true }
+							}
+						]));
+					}
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		GetterSetter
+	);
+}
+
+GetterSetter.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default GetterSetter;
+=== 4440 packages/svelte/src/lib/components/IteratorView.svelte	js
+import 'svelte/internal/flags/async';
+
+IteratorView[$.FILENAME] = 'packages/svelte/src/lib/components/IteratorView.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import { getPreviewLevel, useValueCache } from '../contexts.js';
+import { stringifyPath } from '../util.js';
+import Expandable from './Expandable.svelte';
+import Node from './Node.svelte';
+import NodeActionButton from './NodeActionButton.svelte';
+import Preview from './Preview.svelte';
+import PropertyList from './PropertyList.svelte';
+import { nodeActionKeydown } from '../util.js';
+
+function IteratorView($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				value: iterator,
+				key = undefined,
+				type,
+				path = [],
+				showKey,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const valueCache = useValueCache();
+			const previewLevel = getPreviewLevel();
+			let stringifiedPath = $.derived(() => stringifyPath(path));
+			let hasCached = $.derived(() => valueCache.has(stringifiedPath()));
+			let unwrap = [];
+			let busy = false;
+			let isDone = false;
+
+			onMount(() => {
+				if (hasCached()) {
+					const cachedValue = valueCache.get(stringifiedPath());
+
+					if (cachedValue) {
+						unwrap = cachedValue.unwrap;
+						isDone = cachedValue.done;
+					}
+				}
+			});
+
+			async function next(e) {
+				e.stopPropagation();
+				busy = true;
+
+				const { value, done } = await iterator.next();
+
+				busy = false;
+
+				if (typeof done === 'boolean') isDone = done;
+
+				if (!done) {
+					unwrap.push(value);
+				}
+
+				valueCache.set(stringifiedPath(), { unwrap: $.snapshot(unwrap), done: isDone });
+			}
+
+			async function complete(e) {
+				e.stopPropagation();
+				busy = true;
+
+				let result = await iterator.next();
+				let i = 0;
+
+				while (!result.done && i < 100) {
+					i++;
+					unwrap.push(result.value);
+					result = await iterator.next();
+
+					if (typeof result.done === 'boolean') isDone = result.done;
+				}
+
+				busy = false;
+				valueCache.set(stringifiedPath(), { unwrap: $.snapshot(unwrap), done: isDone });
+			}
+
+			{
+				$.prevent_snippet_stringification(valuePreview);
+
+				function valuePreview($$renderer, { showPreview }) {
+					$.validate_snippet_args($$renderer);
+
+					if (!previewLevel) {
+						$$renderer.push('<!--[0-->');
+
+						NodeActionButton($$renderer, {
+							busy,
+							disabled: isDone,
+							onclick: next,
+							onkeydown: nodeActionKeydown(next),
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->${$.escape(isDone ? 'done' : 'next')}`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						if (!isDone) {
+							$$renderer.push('<!--[0-->');
+
+							NodeActionButton($$renderer, {
+								busy,
+								disabled: isDone,
+								onclick: complete,
+								onkeydown: nodeActionKeydown(complete),
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->100`);
+								}),
+								$$slots: { default: true }
+							});
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]-->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+
+					Preview($$renderer, {
+						path,
+						list: unwrap,
+						prefix: '[',
+						postfix: ']',
+						showPreview,
+						showKey: false
+					});
+
+					$$renderer.push(`<!---->`);
+				}
+
+				Expandable($$renderer, $.spread_props([
+					{ value: iterator, key, type, path },
+					{ length: unwrap.length, showKey, showLength: false },
+					rest,
+					{
+						valuePreview,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							{
+								$.prevent_snippet_stringification(item);
+
+								function item($$renderer, { key }) {
+									$.validate_snippet_args($$renderer);
+									Node($$renderer, { key, path, value: unwrap[key] });
+								}
+
+								PropertyList($$renderer, {
+									value: unwrap,
+									keys: [...unwrap.keys()],
+									item,
+									$$slots: { item: true }
+								});
+							}
+						}),
+						$$slots: { valuePreview: true, default: true }
+					}
+				]));
+			}
+		},
+		IteratorView
+	);
+}
+
+IteratorView.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default IteratorView;
+=== 6082 packages/svelte/src/lib/components/Search.svelte	js
+import 'svelte/internal/flags/async';
+
+Search[$.FILENAME] = 'packages/svelte/src/lib/components/Search.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getContext, onDestroy } from 'svelte';
+import * as icons from './icons/index.js';
+import { useOptions } from '../options.svelte.js';
+import { useState } from '../state.svelte.js';
+import { wait } from '../util.js';
+import { getAncestorPaths, searchStructuredIndex } from '../util/search.js';
+import Input from './Input.svelte';
+import NodeIconButton from './NodeIconButton.svelte';
+
+function Search($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const // svelte-ignore state_referenced_locally
+			id = $.props_id($$renderer);
+
+			let {
+				query = '',
+				matchingPaths = [],
+				onkeydown,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			const collapseState = useState();
+			const options = useOptions();
+
+			const $$d = $.derived(() => options.value),
+				initialMode = $.derived(() => $$d().searchMode),
+				searchKind = $.derived(() => $$d().search);
+
+			let searchEle = void 0;
+			let prevQuery = void 0;
+			let mode = initialMode();
+			const buildIndex = getContext(Symbol.for('siv.build-index'));
+
+			async function expandMatchingPaths() {
+				for (const path of matchingPaths) {
+					collapseState.setCollapse(path, { collapsed: false });
+					await wait();
+				}
+			}
+
+			function searchWithQuery(queryText) {
+				query = queryText;
+				search();
+			}
+
+			function search() {
+				if (query.length) {
+					if (prevQuery === query && matchingPaths.length > 0 && matchingPaths.length > 0) {
+						expandMatchingPaths();
+						prevQuery = undefined;
+
+						return;
+					}
+
+					prevQuery = query;
+
+					const sIndex = buildIndex?.();
+
+					if (sIndex) {
+						const hits = searchStructuredIndex(sIndex, query, mode);
+
+						if (hits.length) {
+							let precedingPaths = new Set();
+
+							hits.forEach((p) => {
+								getAncestorPaths(p).forEach((path) => precedingPaths.add(path));
+							});
+
+							matchingPaths = [...precedingPaths, ...hits].sort((a, b) => a.length - b.length);
+						} else {
+							matchingPaths = [];
+						}
+					}
+				} else {
+					matchingPaths = [];
+					prevQuery = undefined;
+				}
+			}
+
+			function onSearchKeyDown(event) {
+				if (event.key === 'Enter') {
+					search();
+				} else if (event.key === 'Escape') {
+					matchingPaths = [];
+					prevQuery = undefined;
+				}
+
+				onkeydown?.(event);
+			}
+
+			async function focus() {
+				searchEle?.focus();
+			}
+
+			onDestroy(() => {
+				matchingPaths = [];
+			});
+
+			function clearPrevQuery() {
+				prevQuery = undefined;
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				{
+					$.prevent_snippet_stringification(icon);
+
+					function icon($$renderer) {
+						$.validate_snippet_args($$renderer);
+
+						if (matchingPaths.length > 0) {
+							$$renderer.push('<!--[0-->');
+
+							NodeIconButton($$renderer, {
+								title: 'clear search',
+								onclick: () => {
+									query = '';
+								},
+
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (icons.Close) {
+										$$renderer.push('<!--[-->');
+										icons.Close($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> `);
+
+						if (query.split(' ').filter(Boolean).length > 1) {
+							$$renderer.push('<!--[0-->');
+
+							NodeIconButton($$renderer, {
+								'data-testid': 'search-mode-btn',
+								style: 'min-width: 1ch; overflow: hidden;',
+								title: mode === 'and'
+									? 'AND — node must match all terms'
+									: 'OR — node must match one of the terms',
+
+								onclick: () => {
+									if (mode === 'and') {
+										mode = 'or';
+									} else {
+										mode = 'and';
+									}
+								},
+
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (icons.AndOr) {
+										$$renderer.push('<!--[-->');
+										icons.AndOr($$renderer, { mode });
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> `);
+
+						NodeIconButton($$renderer, {
+							onclick: search,
+							disabled: query.length === 0,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								if (icons.Search) {
+									$$renderer.push('<!--[-->');
+									icons.Search($$renderer, {});
+									$$renderer.push('<!--]-->');
+								} else {
+									$$renderer.push('<!--[!-->');
+									$$renderer.push('<!--]-->');
+								}
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!---->`);
+					}
+
+					Input($$renderer, $.spread_props([
+						{
+							id,
+							type: 'search',
+							transitionParams: { axis: 'x' },
+							onkeydown: onSearchKeyDown,
+							placeholder: prevQuery ?? 'search',
+							style: 'padding-right: 0; font-size: 0.857em'
+						},
+						rest,
+						{
+							get value() {
+								return query;
+							},
+
+							set value($$value) {
+								query = $$value;
+								$$settled = false;
+							},
+							icon,
+							$$slots: { icon: true }
+						}
+					]));
+				}
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+
+			$.bind_props($$props, {
+				query,
+				matchingPaths,
+				searchWithQuery,
+				search,
+				focus,
+				clearPrevQuery
+			});
+		},
+		Search
+	);
+}
+
+Search.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Search;
+=== 774 packages/svelte/src/lib/components/Tools.svelte	css
+
+  .tools.svelte-201b35 {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25em;
+    opacity: 0;
+    z-index: calc(var(--index) + 1);
+    backdrop-filter: blur(1px);
+    transition: opacity var(--__transition-duration) ease-in-out allow-discrete;
+    border-left: 1px solid var(--_tools-border-color);
+    background-color: var(--_tools-background-color);
+    padding-inline: 0.5em;
+    max-height: 1.5em;
+    overflow: clip;
+    font-size: 1em;
+  }
+
+  .line:hover .tools.svelte-201b35,
+  .line:focus-within .tools.svelte-201b35 {
+    display: flex;
+    opacity: 1;
+    transition: opacity var(--__transition-duration) ease-in-out allow-discrete;
+  }
+
+=== 9072 packages/svelte/src/lib/components/Tools.svelte	js
+import 'svelte/internal/flags/async';
+
+Tools[$.FILENAME] = 'packages/svelte/src/lib/components/Tools.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getContext } from 'svelte';
+import { globalInspectState } from '../Panel.svelte';
+import { getAddDestroyCallbackFn } from '../contexts.js';
+import { globalValues } from '../global.svelte.js';
+import { copyToClipBoard, logToConsole } from '../hello.svelte.js';
+import { useOptions } from '../options.svelte.js';
+import { useState } from '../state.svelte.js';
+import { isPromise, stringifyPath, wait } from '../util.js';
+import { buildSearchIndex } from '../util/search.js';
+import NodeIconButton from './NodeIconButton.svelte';
+import * as icons from './icons/index.js';
+
+function Tools($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { value, type = '', path = [] } = $$props;
+			let copied = false;
+			const SIV_DEBUG = getContext(Symbol.for('SIV.DEBUG'));
+			const fixed = getContext(Symbol.for('siv.fixed'));
+			const addOnDestroyCallback = getAddDestroyCallbackFn();
+			let options = useOptions();
+
+			let $$d = $.derived(() => options.value),
+				onCopy = $.derived(() => $$d().onCopy),
+				canCopy = $.derived(() => $$d().canCopy),
+				onLog = $.derived(() => $$d().onLog),
+				showTools = $.derived(() => $$d().showTools);
+
+			let inspectState = useState();
+			let stringifiedPath = $.derived(() => stringifyPath(path));
+			let level = $.derived(() => path.length);
+			let settingCollapse = false;
+
+			let showCopyButton = $.derived(() => {
+				if (onCopy()) {
+					if (canCopy()) return canCopy()(value, type, path);
+
+					return true;
+				}
+
+				return [
+					'array',
+					'object',
+					'number',
+					'bigint',
+					'string',
+					'undefined',
+					'null',
+					'date',
+					'boolean'
+				].includes(type ?? '');
+			});
+
+			let nodeState = $.derived(() => inspectState.value[stringifyPath(path)]);
+			let childNodes = $.derived(() => Object.entries(inspectState.value).filter(([k]) => k.startsWith(stringifiedPath()) && k.split('.').length === level() + 1));
+			let hasExpandedChildren = $.derived(() => childNodes().some(([, state]) => !state.collapsed));
+			let hasChildren = $.derived(() => childNodes().length > 0);
+			let copyTimeout = void 0;
+
+			function onCopySuccess() {
+				copied = true;
+
+				if (copyTimeout) window.clearTimeout(copyTimeout);
+
+				copyTimeout = window.setTimeout(
+					() => {
+						copied = false;
+					},
+					5000
+				);
+			}
+
+			async function runCustomCopy() {
+				let ret;
+
+				try {
+					ret = onCopy()($.snapshot(value), $.snapshot(type), $.snapshot(path));
+
+					if (isPromise(ret)) {
+						const wasCopied = await ret;
+
+						if (wasCopied) onCopySuccess();
+					} else if (typeof ret === 'boolean') {
+						if (ret) onCopySuccess();
+					}
+				} catch(e) {
+					console.error('[Inspect] error running custom onCopy callback:', e);
+					copied = false;
+				}
+			}
+
+			async function copy() {
+				if (onCopy()) {
+					runCustomCopy();
+				} else {
+					try {
+						await copyToClipBoard(value, type);
+						onCopySuccess();
+					} catch(e) {
+						console.error(e);
+						copied = false;
+					}
+				}
+			}
+
+			function log() {
+				if (onLog()) {
+					onLog()(value, type, path);
+				} else {
+					logToConsole(path, value, type);
+				}
+			}
+
+			const collapseAction = {
+				hint: 'Collapse children',
+				action: async () => {
+					settingCollapse = 'collapsing';
+
+					for (const [path, state] of childNodes().toReversed()) {
+						if (!state.collapsed) {
+							inspectState.setCollapse(path, { collapsed: true });
+							await wait();
+						}
+					}
+
+					settingCollapse = false;
+				},
+				expand: false
+			};
+
+			const expandAction = {
+				hint: 'Expand children',
+				action: async () => {
+					settingCollapse = 'expanding';
+
+					for (const [path, state] of childNodes()) {
+						if (state.collapsed) {
+							inspectState.setCollapse(path, { collapsed: false });
+							await wait();
+						}
+					}
+
+					settingCollapse = false;
+				},
+				expand: true
+			};
+
+			let expandSelfAndChildrenAction = {
+				hint: 'Expand node and children',
+				action: async () => {
+					inspectState.setCollapse(stringifiedPath(), { collapsed: false });
+					expandAction.action();
+				},
+				expand: true
+			};
+
+			function getTreeAction(nodeState) {
+				if (nodeState) {
+					if (nodeState.collapsed) {
+						return expandSelfAndChildrenAction;
+					}
+
+					if (hasChildren()) {
+						return hasExpandedChildren() ? collapseAction : expandAction;
+					}
+				}
+
+				return undefined;
+			}
+
+			let treeAction = $.derived(() => getTreeAction(nodeState()));
+
+			let panelValueAction = $.derived(() => {
+				if (globalInspectState.mounted.size) {
+					if (globalValues.has(stringifiedPath())) {
+						return {
+							add: false,
+							hint: 'Remove from panel',
+							action: () => {
+								globalValues.delete(stringifiedPath());
+							}
+						};
+					} else if (!fixed) {
+						return {
+							add: true,
+							hint: 'Add to panel',
+							action: () => {
+								globalValues.set(stringifiedPath(), {
+									get value() {
+										return value;
+									},
+									note: { title: 'Added manually' }
+								});
+
+								addOnDestroyCallback(() => {
+									globalValues.delete(stringifiedPath());
+								});
+							}
+						};
+					}
+				}
+
+				return undefined;
+			});
+
+			function debugNode() {
+				const { log } = console;
+
+				log({
+					globalInspectState,
+					indexed: buildSearchIndex({ value, options: options.value })
+				});
+			}
+
+			if (showTools()) {
+				$$renderer.push(`<!--[0--><div class="tools svelte-201b35">`);
+				$.push_element($$renderer, 'div', 208, 2);
+
+				if (SIV_DEBUG?.()) {
+					$$renderer.push('<!--[0-->');
+
+					NodeIconButton($$renderer, {
+						onclick: debugNode,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->?`);
+						}),
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (panelValueAction()) {
+					$$renderer.push('<!--[0-->');
+
+					NodeIconButton($$renderer, {
+						title: panelValueAction().hint,
+						onclick: panelValueAction().action,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (icons.PanelValue) {
+								$$renderer.push('<!--[-->');
+								icons.PanelValue($$renderer, { add: panelValueAction().add });
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (treeAction()) {
+					$$renderer.push('<!--[0-->');
+
+					NodeIconButton($$renderer, {
+						disabled: settingCollapse !== false,
+						title: treeAction().hint,
+						'aria-label': treeAction().hint,
+						onclick: treeAction().action,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (icons.ExpandCollapse) {
+								$$renderer.push('<!--[-->');
+								icons.ExpandCollapse($$renderer, { expand: treeAction()?.expand, setting: settingCollapse });
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				NodeIconButton($$renderer, {
+					title: 'Log value to console',
+					'aria-label': 'Log value to console',
+					onclick: () => log(),
+					style: 'font-size: 1em;width: 1.5em; height: 1.5em;',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (icons.Console) {
+							$$renderer.push('<!--[-->');
+							icons.Console($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----> `);
+
+				if (showCopyButton()) {
+					$$renderer.push('<!--[0-->');
+
+					NodeIconButton($$renderer, {
+						title: 'Copy value to clipboard',
+						'aria-label': 'Copy value to clipboard',
+						onclick: () => copy(),
+						success: copied,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (icons.Clipboard) {
+								$$renderer.push('<!--[-->');
+								icons.Clipboard($$renderer, { copied });
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		Tools
+	);
+}
+
+Tools.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Tools;

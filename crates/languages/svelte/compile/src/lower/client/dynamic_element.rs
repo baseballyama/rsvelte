@@ -7,6 +7,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::attributes::{DynamicTag, dynamic_tag, is_behaviour, single_expression};
 use crate::lower::builder::Runtime;
+use crate::lower::suspension::Suspension;
 use crate::render_plan::Namespace;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
@@ -24,10 +25,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         };
         let attributes = tree.attributes(element.attributes);
         let tag = &tree.attributes[element.this.expect("dynamic tag is validated")];
-        let tag = match dynamic_tag(&tag.value) {
-            DynamicTag::Text(tag) => b.string(&tag),
-            DynamicTag::Expression(e) => self.expression(e),
+        let (tag, suspension) = match dynamic_tag(&tag.value) {
+            DynamicTag::Text(tag) => (b.string(&tag), Suspension::default()),
+            DynamicTag::Expression(e) => (self.expression(e), self.suspension(e)),
         };
+        let (tag, awaited) = self.awaited(&suspension, tag, "$$tag");
         let get_tag = b.thunk(tag);
         let name = NodeVar::bare(self.names.generate("$$element"));
         let mut inner = Lists::default();
@@ -45,11 +47,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         });
         let first = actual.next();
         if let Some(attribute) = first {
+            let name_text = attribute.name.text(self.source_text);
             if actual.next().is_none()
-                && attribute
-                    .name
-                    .text(self.source_text)
-                    .eq_ignore_ascii_case("class")
+                && name_text.eq_ignore_ascii_case("class")
                 && matches!(attribute.value, AttributeValue::Static(_))
             {
                 self.set_class(
@@ -111,9 +111,11 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         );
         frag.tpl.push_comment();
         statements.push(b.statement(call));
-        lists
-            .initializer
-            .push(super::single_or_block(b, statements));
+        lists.initializer.push(if suspension.is_async() {
+            self.suspended(node, &suspension, awaited, "$$tag", statements)
+        } else {
+            super::single_or_block(b, statements)
+        });
         Ok(())
     }
 

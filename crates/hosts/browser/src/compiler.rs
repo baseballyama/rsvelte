@@ -42,6 +42,7 @@ pub fn compile(
     stylesheet: Option<String>,
     custom_element: Option<bool>,
     stylesheet_hash: Option<js_sys::Function>,
+    experimental_async: Option<bool>,
 ) -> Result<Vec<String>, JsError> {
     let options = CompileOptions {
         generate: target(generate.as_deref())?,
@@ -56,6 +57,7 @@ pub fn compile(
             .map_err(|error| JsError::new(&error))?,
         css_hash: None,
         custom_element: custom_element.unwrap_or(false),
+        experimental_async: experimental_async.unwrap_or(false),
     };
     let ask = stylesheet_hash.map(|function| {
         move |input: CssHashInput<'_>, sets: ComponentSets| {
@@ -87,12 +89,14 @@ pub fn compile_module(
     root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
+    experimental_async: Option<bool>,
 ) -> Result<Vec<String>, JsError> {
     let options = ModuleCompileOptions {
         generate: target(generate.as_deref())?,
         dev: dev.unwrap_or(false),
         filename: filename.unwrap_or_else(|| ModuleCompileOptions::default().filename),
         root_dir,
+        experimental_async: experimental_async.unwrap_or(false),
     };
     Ok(module_outcome(source, &options))
 }

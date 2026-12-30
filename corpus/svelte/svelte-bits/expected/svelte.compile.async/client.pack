@@ -1,0 +1,3063 @@
+# rsvelte pack 1
+=== 9582 src/lib/components/docs/preview/TabsLayout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+import Dependencies from './Dependencies.svelte';
+import { dependenciesForSlug } from '$lib/constants/componentDependencies';
+import { stripSvelteBitsHeader } from '$lib/utils/svelte-bits-source-header';
+import { UseClipboard } from '$lib/hooks/use-clipboard.svelte';
+
+var root = $.from_svg(`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`, 1);
+var root_1 = $.from_svg(`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Prompt`, 1);
+var root_2 = $.from_html(`<button type="button" class="tab-action" aria-label="Copy AI prompt" title="Copy AI prompt"><!></button>`);
+var root_3 = $.from_html(`<button type="button" class="tab-action" aria-label="Reset props" title="Reset props">Reset</button>`);
+var root_4 = $.from_html(`<div class="tab-panel" data-active="true" role="tabpanel"><div class="demo-container"><!></div> <!> <!> <!></div>`);
+var root_5 = $.from_html(`<div class="tab-panel" data-active="true" role="tabpanel"><!></div>`);
+var root_6 = $.from_html(`<div class="tabs-root"><div class="tabs-list" role="tablist" aria-label="Component example sections" tabindex="-1"><button type="button" role="tab" class="tab-trigger"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Preview</button> <button type="button" role="tab" class="tab-trigger"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Code</button> <div class="tab-actions"><!> <!></div></div> <!></div>`);
+
+export default function TabsLayout($$anchor, $$props) {
+	$.push($$props, true);
+
+	let hasChanges = $.prop($$props, 'hasChanges', 3, false),
+		usage = $.prop($$props, 'usage', 3, ''),
+		source = $.prop($$props, 'source', 3, ''),
+		props = $.prop($$props, 'props', 19, () => []);
+
+	let active = $.state('preview');
+	const previewTabId = $.derived(() => `${page.params.subcategory ?? 'component'}-preview-tab`);
+	const codeTabId = $.derived(() => `${page.params.subcategory ?? 'component'}-code-tab`);
+	const previewPanelId = $.derived(() => `${page.params.subcategory ?? 'component'}-preview-panel`);
+	const codePanelId = $.derived(() => `${page.params.subcategory ?? 'component'}-code-panel`);
+	const dependencyList = $.derived(() => dependenciesForSlug(page.params.subcategory));
+	const promptComponentName = $.derived(() => $$props.componentName ?? page.params.subcategory?.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(''));
+	const hasPrompt = $.derived(() => Boolean($.get(promptComponentName) && source()));
+	const clipboard = new UseClipboard();
+
+	function buildPrompt() {
+		const sourceShown = stripSvelteBitsHeader(source());
+		const deps = $.get(dependencyList).join(', ');
+
+		let prompt = `## Integrate the <${$.get(promptComponentName)} /> component from Svelte Bits
+
+You are helping integrate an open-source Svelte component into an existing application.
+
+### Component: ${$.get(promptComponentName)}
+### Variant: TypeScript + Tailwind
+${deps ? `### Dependencies: ${deps}` : ''}
+
+---
+
+### Usage Example
+\`\`\`svelte
+${usage()}
+\`\`\`
+`;
+
+		if (props().length > 0) {
+			prompt += `
+### Props
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+${props().map((p) => `| ${p.name} | ${p.type} | ${p.default || '—'} | ${p.description} |`).join('\n')}
+`;
+		}
+
+		prompt += `
+### Full Component Source
+\`\`\`svelte
+${sourceShown}
+\`\`\`
+
+### Integration Instructions
+1. Install any listed dependencies.
+2. Copy the component source into the appropriate directory in the project.
+3. Import and render the component using the usage example above as a starting point.
+4. Adjust props as needed for the specific use case — refer to the props table for all available options.
+`;
+
+		return prompt;
+	}
+
+	async function copyPrompt() {
+		if (!$.get(hasPrompt)) return;
+
+		await clipboard.copy(buildPrompt());
+	}
+
+	function selectTab(tab) {
+		$.set(active, tab, true);
+
+		requestAnimationFrame(() => {
+			document.getElementById(tab === 'preview' ? $.get(previewTabId) : $.get(codeTabId))?.focus();
+		});
+	}
+
+	function handleTabKey(event) {
+		if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+			event.preventDefault();
+			selectTab($.get(active) === 'preview' ? 'code' : 'preview');
+		} else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+			event.preventDefault();
+			selectTab($.get(active) === 'preview' ? 'code' : 'preview');
+		} else if (event.key === 'Home') {
+			event.preventDefault();
+			selectTab('preview');
+		} else if (event.key === 'End') {
+			event.preventDefault();
+			selectTab('code');
+		}
+	}
+
+	var div = root_6();
+	var div_1 = $.child(div);
+	var button = $.child(div_1);
+	var button_1 = $.sibling(button, 2);
+	var div_2 = $.sibling(button_1, 2);
+	var node = $.child(div_2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var button_2 = root_2();
+			var node_1 = $.child(button_2);
+
+			{
+				var consequent = ($$anchor) => {
+					var fragment = root();
+
+					$.next();
+					$.append($$anchor, fragment);
+				};
+
+				var alternate = ($$anchor) => {
+					var fragment_1 = root_1();
+
+					$.next();
+					$.append($$anchor, fragment_1);
+				};
+
+				$.if(node_1, ($$render) => {
+					if (clipboard.copied) $$render(consequent); else $$render(alternate, -1);
+				});
+			}
+
+			$.reset(button_2);
+			$.delegated('click', button_2, copyPrompt);
+			$.append($$anchor, button_2);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(hasPrompt)) $$render(consequent_1);
+		});
+	}
+
+	var node_2 = $.sibling(node, 2);
+
+	{
+		var consequent_2 = ($$anchor) => {
+			var button_3 = root_3();
+
+			$.delegated('click', button_3, function (...$$args) {
+				$$props.onreset?.apply(this, $$args);
+			});
+
+			$.append($$anchor, button_3);
+		};
+
+		$.if(node_2, ($$render) => {
+			if ($$props.onreset && $.get(active) === 'preview' && hasChanges()) $$render(consequent_2);
+		});
+	}
+
+	$.reset(div_2);
+	$.reset(div_1);
+
+	var node_3 = $.sibling(div_1, 2);
+
+	{
+		var consequent_5 = ($$anchor) => {
+			var div_3 = root_4();
+			var div_4 = $.child(div_3);
+			var node_4 = $.child(div_4);
+
+			$.snippet(node_4, () => $$props.preview);
+			$.reset(div_4);
+
+			var node_5 = $.sibling(div_4, 2);
+
+			{
+				var consequent_3 = ($$anchor) => {
+					var fragment_2 = $.comment();
+					var node_6 = $.first_child(fragment_2);
+
+					$.snippet(node_6, () => $$props.customize);
+					$.append($$anchor, fragment_2);
+				};
+
+				$.if(node_5, ($$render) => {
+					if ($$props.customize) $$render(consequent_3);
+				});
+			}
+
+			var node_7 = $.sibling(node_5, 2);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var fragment_3 = $.comment();
+					var node_8 = $.first_child(fragment_3);
+
+					$.snippet(node_8, () => $$props.propTable);
+					$.append($$anchor, fragment_3);
+				};
+
+				$.if(node_7, ($$render) => {
+					if ($$props.propTable) $$render(consequent_4);
+				});
+			}
+
+			var node_9 = $.sibling(node_7, 2);
+
+			Dependencies(node_9, {
+				get dependencyList() {
+					return $.get(dependencyList);
+				}
+			});
+
+			$.reset(div_3);
+
+			$.template_effect(() => {
+				$.set_attribute(div_3, 'id', $.get(previewPanelId));
+				$.set_attribute(div_3, 'aria-labelledby', $.get(previewTabId));
+			});
+
+			$.append($$anchor, div_3);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var div_5 = root_5();
+			var node_10 = $.child(div_5);
+
+			$.snippet(node_10, () => $$props.code);
+			$.reset(div_5);
+
+			$.template_effect(() => {
+				$.set_attribute(div_5, 'id', $.get(codePanelId));
+				$.set_attribute(div_5, 'aria-labelledby', $.get(codeTabId));
+			});
+
+			$.append($$anchor, div_5);
+		};
+
+		$.if(node_3, ($$render) => {
+			if ($.get(active) === 'preview') $$render(consequent_5); else $$render(alternate_1, -1);
+		});
+	}
+
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_attribute(button, 'id', $.get(previewTabId));
+		$.set_attribute(button, 'aria-selected', $.get(active) === 'preview');
+		$.set_attribute(button, 'aria-controls', $.get(previewPanelId));
+		$.set_attribute(button, 'tabindex', $.get(active) === 'preview' ? 0 : -1);
+		$.set_attribute(button, 'data-active', $.get(active) === 'preview');
+		$.set_attribute(button_1, 'id', $.get(codeTabId));
+		$.set_attribute(button_1, 'aria-selected', $.get(active) === 'code');
+		$.set_attribute(button_1, 'aria-controls', $.get(codePanelId));
+		$.set_attribute(button_1, 'tabindex', $.get(active) === 'code' ? 0 : -1);
+		$.set_attribute(button_1, 'data-active', $.get(active) === 'code');
+	});
+
+	$.delegated('keydown', div_1, handleTabKey);
+	$.delegated('click', button, () => selectTab('preview'));
+	$.delegated('click', button_1, () => selectTab('code'));
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['keydown', 'click']);
+=== 27309 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import * as THREE from 'three';
+
+import {
+	BloomEffect,
+	ChromaticAberrationEffect,
+	EffectComposer,
+	EffectPass,
+	RenderPass
+} from 'postprocessing';
+
+import * as faceapi from 'face-api.js';
+
+var root = $.from_html(`<div class="pointer-events-none absolute right-3 bottom-3 h-[132px] w-[220px] overflow-hidden rounded-lg border border-white/25 bg-black font-sans text-[12px] leading-[1.2] text-white shadow-[0_4px_16px_rgba(0,0,0,0.4)]"><video playsinline="" autoplay="" class="h-full w-full -scale-x-100 object-cover"></video> <div class="absolute top-2 left-2 rounded-[6px] bg-black/50 px-[6px] py-[2px] backdrop-blur-[4px]"> </div></div>`);
+var root_1 = $.from_html(`<div><!></div>`);
+
+export default function GridScan($$anchor, $$props) {
+	$.push($$props, true);
+
+	let enableWebcam = $.prop($$props, 'enableWebcam', 3, false),
+		showPreview = $.prop($$props, 'showPreview', 3, false),
+		modelsPath = $.prop($$props, 'modelsPath', 3, 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights'),
+		sensitivity = $.prop($$props, 'sensitivity', 3, 0.55),
+		lineThickness = $.prop($$props, 'lineThickness', 3, 1),
+		linesColor = $.prop($$props, 'linesColor', 3, '#222222'),
+		scanColor = $.prop($$props, 'scanColor', 3, '#ff8a3d'),
+		scanOpacity = $.prop($$props, 'scanOpacity', 3, 0.4),
+		gridScale = $.prop($$props, 'gridScale', 3, 0.1),
+		lineStyle = $.prop($$props, 'lineStyle', 3, 'solid'),
+		lineJitter = $.prop($$props, 'lineJitter', 3, 0.1),
+		scanDirection = $.prop($$props, 'scanDirection', 3, 'pingpong'),
+		enablePost = $.prop($$props, 'enablePost', 3, true),
+		bloomIntensity = $.prop($$props, 'bloomIntensity', 3, 0),
+		bloomThreshold = $.prop($$props, 'bloomThreshold', 3, 0),
+		bloomSmoothing = $.prop($$props, 'bloomSmoothing', 3, 0),
+		chromaticAberration = $.prop($$props, 'chromaticAberration', 3, 0.002),
+		noiseIntensity = $.prop($$props, 'noiseIntensity', 3, 0.01),
+		scanGlow = $.prop($$props, 'scanGlow', 3, 0.5),
+		scanSoftness = $.prop($$props, 'scanSoftness', 3, 2),
+		scanPhaseTaper = $.prop($$props, 'scanPhaseTaper', 3, 0.9),
+		scanDuration = $.prop($$props, 'scanDuration', 3, 2.0),
+		scanDelay = $.prop($$props, 'scanDelay', 3, 2.0),
+		enableGyro = $.prop($$props, 'enableGyro', 3, false),
+		scanOnClick = $.prop($$props, 'scanOnClick', 3, false),
+		snapBackDelay = $.prop($$props, 'snapBackDelay', 3, 250),
+		className = $.prop($$props, 'class', 3, '');
+
+	const current = $.derived(() => ({
+		lineThickness: lineThickness(),
+		linesColor: linesColor(),
+		scanColor: scanColor(),
+		scanOpacity: scanOpacity(),
+		gridScale: gridScale(),
+		lineStyle: lineStyle(),
+		lineJitter: lineJitter(),
+		scanDirection: scanDirection(),
+		bloomIntensity: bloomIntensity(),
+		bloomThreshold: bloomThreshold(),
+		bloomSmoothing: bloomSmoothing(),
+		chromaticAberration: chromaticAberration(),
+		noiseIntensity: noiseIntensity(),
+		scanGlow: scanGlow(),
+		scanSoftness: scanSoftness(),
+		scanPhaseTaper: scanPhaseTaper(),
+		scanDuration: scanDuration(),
+		scanDelay: scanDelay(),
+		enableGyro: enableGyro(),
+		scanOnClick: scanOnClick(),
+		snapBackDelay: snapBackDelay(),
+		sensitivity: sensitivity()
+	}));
+
+	let containerRef;
+	let videoRef;
+	let modelsReady = $.state(false);
+	let uiFaceActive = $.state(false);
+
+	const vert = `
+varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+
+	const frag = `
+precision highp float;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform vec2 uSkew;
+uniform float uTilt;
+uniform float uYaw;
+uniform float uLineThickness;
+uniform vec3 uLinesColor;
+uniform vec3 uScanColor;
+uniform float uGridScale;
+uniform float uLineStyle;
+uniform float uLineJitter;
+uniform float uScanOpacity;
+uniform float uScanDirection;
+uniform float uNoise;
+uniform float uBloomOpacity;
+uniform float uScanGlow;
+uniform float uScanSoftness;
+uniform float uPhaseTaper;
+uniform float uScanDuration;
+uniform float uScanDelay;
+varying vec2 vUv;
+uniform float uScanStarts[8];
+uniform float uScanCount;
+const int MAX_SCANS = 8;
+float smoother01(float a, float b, float x){ float t = clamp((x - a) / max(1e-5, (b - a)), 0.0, 1.0); return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+  vec2 p = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
+  vec3 ro = vec3(0.0);
+  vec3 rd = normalize(vec3(p, 2.0));
+  float cR = cos(uTilt), sR = sin(uTilt);
+  rd.xy = mat2(cR, -sR, sR, cR) * rd.xy;
+  float cY = cos(uYaw), sY = sin(uYaw);
+  rd.xz = mat2(cY, -sY, sY, cY) * rd.xz;
+  vec2 skew = clamp(uSkew, vec2(-0.7), vec2(0.7));
+  rd.xy += skew * rd.z;
+  vec3 color = vec3(0.0);
+  float minT = 1e20;
+  float gridScale = max(1e-5, uGridScale);
+  float fadeStrength = 2.0;
+  vec2 gridUV = vec2(0.0);
+  float hitIsY = 1.0;
+  for (int i = 0; i < 4; i++) {
+    float isY = float(i < 2);
+    float pos = mix(-0.2, 0.2, float(i)) * isY + mix(-0.5, 0.5, float(i - 2)) * (1.0 - isY);
+    float num = pos - (isY * ro.y + (1.0 - isY) * ro.x);
+    float den = isY * rd.y + (1.0 - isY) * rd.x;
+    float t = num / den;
+    vec3 h = ro + rd * t;
+    float depthBoost = smoothstep(0.0, 3.0, h.z);
+    h.xy += skew * 0.15 * depthBoost;
+    bool use = t > 0.0 && t < minT;
+    gridUV = use ? mix(h.zy, h.xz, isY) / gridScale : gridUV;
+    minT = use ? t : minT;
+    hitIsY = use ? isY : hitIsY;
+  }
+  vec3 hit = ro + rd * minT;
+  float dist = length(hit - ro);
+  float jitterAmt = clamp(uLineJitter, 0.0, 1.0);
+  if (jitterAmt > 0.0) {
+    vec2 j = vec2(sin(gridUV.y * 2.7 + iTime * 1.8), cos(gridUV.x * 2.3 - iTime * 1.6)) * (0.15 * jitterAmt);
+    gridUV += j;
+  }
+  float fx = fract(gridUV.x); float fy = fract(gridUV.y);
+  float ax = min(fx, 1.0 - fx); float ay = min(fy, 1.0 - fy);
+  float wx = fwidth(gridUV.x); float wy = fwidth(gridUV.y);
+  float halfPx = max(0.0, uLineThickness) * 0.5;
+  float tx = halfPx * wx; float ty = halfPx * wy;
+  float aax = wx; float aay = wy;
+  float lineX = 1.0 - smoothstep(tx, tx + aax, ax);
+  float lineY = 1.0 - smoothstep(ty, ty + aay, ay);
+  if (uLineStyle > 0.5) {
+    float dashRepeat = 4.0; float dashDuty = 0.5;
+    float vy = fract(gridUV.y * dashRepeat); float vx = fract(gridUV.x * dashRepeat);
+    float dashMaskY = step(vy, dashDuty); float dashMaskX = step(vx, dashDuty);
+    if (uLineStyle < 1.5) { lineX *= dashMaskY; lineY *= dashMaskX; }
+    else {
+      float dotRepeat = 6.0; float dotWidth = 0.18;
+      float cy = abs(fract(gridUV.y * dotRepeat) - 0.5); float cx = abs(fract(gridUV.x * dotRepeat) - 0.5);
+      float dotMaskY = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.y * dotRepeat), cy);
+      float dotMaskX = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.x * dotRepeat), cx);
+      lineX *= dotMaskY; lineY *= dotMaskX;
+    }
+  }
+  float primaryMask = max(lineX, lineY);
+  vec2 gridUV2 = (hitIsY > 0.5 ? hit.xz : hit.zy) / gridScale;
+  if (jitterAmt > 0.0) {
+    vec2 j2 = vec2(cos(gridUV2.y * 2.1 - iTime * 1.4), sin(gridUV2.x * 2.5 + iTime * 1.7)) * (0.15 * jitterAmt);
+    gridUV2 += j2;
+  }
+  float fx2 = fract(gridUV2.x); float fy2 = fract(gridUV2.y);
+  float ax2 = min(fx2, 1.0 - fx2); float ay2 = min(fy2, 1.0 - fy2);
+  float wx2 = fwidth(gridUV2.x); float wy2 = fwidth(gridUV2.y);
+  float tx2 = halfPx * wx2; float ty2 = halfPx * wy2;
+  float aax2 = wx2; float aay2 = wy2;
+  float lineX2 = 1.0 - smoothstep(tx2, tx2 + aax2, ax2);
+  float lineY2 = 1.0 - smoothstep(ty2, ty2 + aay2, ay2);
+  if (uLineStyle > 0.5) {
+    float dashRepeat2 = 4.0; float dashDuty2 = 0.5;
+    float vy2m = fract(gridUV2.y * dashRepeat2); float vx2m = fract(gridUV2.x * dashRepeat2);
+    float dashMaskY2 = step(vy2m, dashDuty2); float dashMaskX2 = step(vx2m, dashDuty2);
+    if (uLineStyle < 1.5) { lineX2 *= dashMaskY2; lineY2 *= dashMaskX2; }
+    else {
+      float dotRepeat2 = 6.0; float dotWidth2 = 0.18;
+      float cy2 = abs(fract(gridUV2.y * dotRepeat2) - 0.5); float cx2 = abs(fract(gridUV2.x * dotRepeat2) - 0.5);
+      float dotMaskY2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.y * dotRepeat2), cy2);
+      float dotMaskX2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.x * dotRepeat2), cx2);
+      lineX2 *= dotMaskY2; lineY2 *= dotMaskX2;
+    }
+  }
+  float altMask = max(lineX2, lineY2);
+  float edgeDistX = min(abs(hit.x - (-0.5)), abs(hit.x - 0.5));
+  float edgeDistY = min(abs(hit.y - (-0.2)), abs(hit.y - 0.2));
+  float edgeDist = mix(edgeDistY, edgeDistX, hitIsY);
+  float edgeGate = 1.0 - smoothstep(gridScale * 0.5, gridScale * 2.0, edgeDist);
+  altMask *= edgeGate;
+  float lineMask = max(primaryMask, altMask);
+  float fade = exp(-dist * fadeStrength);
+  float dur = max(0.05, uScanDuration);
+  float del = max(0.0, uScanDelay);
+  float scanZMax = 2.0;
+  float widthScale = max(0.1, uScanGlow);
+  float sigma = max(0.001, 0.18 * widthScale * uScanSoftness);
+  float sigmaA = sigma * 2.0;
+  float combinedPulse = 0.0; float combinedAura = 0.0;
+  float cycle = dur + del; float tCycle = mod(iTime, cycle);
+  float scanPhase = clamp((tCycle - del) / dur, 0.0, 1.0);
+  float phase = scanPhase;
+  if (uScanDirection > 0.5 && uScanDirection < 1.5) phase = 1.0 - phase;
+  else if (uScanDirection > 1.5) {
+    float t2 = mod(max(0.0, iTime - del), 2.0 * dur);
+    phase = (t2 < dur) ? (t2 / dur) : (1.0 - (t2 - dur) / dur);
+  }
+  float scanZ = phase * scanZMax;
+  float dz = abs(hit.z - scanZ);
+  float lineBand = exp(-0.5 * (dz * dz) / (sigma * sigma));
+  float taper = clamp(uPhaseTaper, 0.0, 0.49);
+  float headW = taper; float tailW = taper;
+  float headFade = smoother01(0.0, headW, phase);
+  float tailFade = 1.0 - smoother01(1.0 - tailW, 1.0, phase);
+  float phaseWindow = headFade * tailFade;
+  float pulseBase = lineBand * phaseWindow;
+  combinedPulse += pulseBase * clamp(uScanOpacity, 0.0, 1.0);
+  float auraBand = exp(-0.5 * (dz * dz) / (sigmaA * sigmaA));
+  combinedAura += (auraBand * 0.25) * phaseWindow * clamp(uScanOpacity, 0.0, 1.0);
+  for (int i = 0; i < MAX_SCANS; i++) {
+    if (float(i) >= uScanCount) break;
+    float tActiveI = iTime - uScanStarts[i];
+    float phaseI = clamp(tActiveI / dur, 0.0, 1.0);
+    if (uScanDirection > 0.5 && uScanDirection < 1.5) phaseI = 1.0 - phaseI;
+    else if (uScanDirection > 1.5) phaseI = (phaseI < 0.5) ? (phaseI * 2.0) : (1.0 - (phaseI - 0.5) * 2.0);
+    float scanZI = phaseI * scanZMax;
+    float dzI = abs(hit.z - scanZI);
+    float lineBandI = exp(-0.5 * (dzI * dzI) / (sigma * sigma));
+    float headFadeI = smoother01(0.0, headW, phaseI);
+    float tailFadeI = 1.0 - smoother01(1.0 - tailW, 1.0, phaseI);
+    float phaseWindowI = headFadeI * tailFadeI;
+    combinedPulse += lineBandI * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+    float auraBandI = exp(-0.5 * (dzI * dzI) / (sigmaA * sigmaA));
+    combinedAura += (auraBandI * 0.25) * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+  }
+  float lineVis = lineMask;
+  vec3 gridCol = uLinesColor * lineVis * fade;
+  vec3 scanCol = uScanColor * combinedPulse;
+  vec3 scanAura = uScanColor * combinedAura;
+  color = gridCol + scanCol + scanAura;
+  float n = fract(sin(dot(gl_FragCoord.xy + vec2(iTime * 123.4), vec2(12.9898,78.233))) * 43758.5453123);
+  color += (n - 0.5) * uNoise;
+  color = clamp(color, 0.0, 1.0);
+  float alpha = clamp(max(lineVis, combinedPulse), 0.0, 1.0);
+  float gx = 1.0 - smoothstep(tx * 2.0, tx * 2.0 + aax * 2.0, ax);
+  float gy = 1.0 - smoothstep(ty * 2.0, ty * 2.0 + aay * 2.0, ay);
+  float halo = max(gx, gy) * fade;
+  alpha = max(alpha, halo * clamp(uBloomOpacity, 0.0, 1.0));
+  fragColor = vec4(color, alpha);
+}
+void main(){ vec4 c; mainImage(c, vUv * iResolution.xy); gl_FragColor = c; }
+`;
+
+	function srgbColor(hex) {
+		return new THREE.Color(hex).convertSRGBToLinear();
+	}
+
+	function smoothDampVec2(curr, target, vel, smoothTime, deltaTime) {
+		smoothTime = Math.max(0.0001, smoothTime);
+
+		const omega = 2 / smoothTime;
+		const x = omega * deltaTime;
+		const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+		const change = curr.clone().sub(target);
+		const originalTo = target.clone();
+		const newTarget = curr.clone().sub(change);
+		const temp = vel.clone().addScaledVector(change, omega).multiplyScalar(deltaTime);
+
+		vel.sub(temp.clone().multiplyScalar(omega));
+		vel.multiplyScalar(exp);
+
+		const out = newTarget.clone().add(change.add(temp).multiplyScalar(exp));
+		const origMinusCurr = originalTo.clone().sub(curr);
+		const outMinusOrig = out.clone().sub(originalTo);
+
+		if (origMinusCurr.dot(outMinusOrig) > 0) {
+			out.copy(originalTo);
+			vel.set(0, 0);
+		}
+
+		return out;
+	}
+
+	function smoothDampFloat(curr, target, velRef, smoothTime, deltaTime) {
+		smoothTime = Math.max(0.0001, smoothTime);
+
+		const omega = 2 / smoothTime;
+		const x = omega * deltaTime;
+		const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+		const change = curr - target;
+		const originalTo = target;
+		const newTarget = curr - change;
+		const temp = (velRef.v + omega * change) * deltaTime;
+
+		velRef.v = (velRef.v - omega * temp) * exp;
+
+		let out = newTarget + (change + temp) * exp;
+
+		if ((originalTo - curr) * (out - originalTo) > 0) {
+			out = originalTo;
+			velRef.v = 0;
+		}
+
+		return out;
+	}
+
+	function medianPush(buf, v, maxLen) {
+		buf.push(v);
+
+		if (buf.length > maxLen) buf.shift();
+	}
+
+	function median(buf) {
+		if (buf.length === 0) return 0;
+
+		const a = [...buf].sort((x, y) => x - y);
+		const mid = Math.floor(a.length / 2);
+
+		return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) * 0.5;
+	}
+
+	function centroid(pts) {
+		let x = 0, y = 0;
+		const n = pts.length || 1;
+
+		for (const p of pts) {
+			x += p.x;
+			y += p.y;
+		}
+
+		return { x: x / n, y: y / n };
+	}
+
+	function dist2(a, b) {
+		return Math.hypot(a.x - b.x, a.y - b.y);
+	}
+
+	onMount(() => {
+		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+		renderer.setSize(containerRef.clientWidth, containerRef.clientHeight);
+		renderer.outputColorSpace = THREE.SRGBColorSpace;
+		renderer.toneMapping = THREE.NoToneMapping;
+		renderer.autoClear = false;
+		renderer.setClearColor(0x000000, 0);
+
+		// eslint-disable-next-line svelte/no-dom-manipulating
+		containerRef.appendChild(renderer.domElement);
+
+		const MAX_SCANS = 8;
+
+		const uniforms = {
+			iResolution: {
+				value: new THREE.Vector3(containerRef.clientWidth, containerRef.clientHeight, renderer.getPixelRatio())
+			},
+			iTime: { value: 0 },
+			uSkew: { value: new THREE.Vector2(0, 0) },
+			uTilt: { value: 0 },
+			uYaw: { value: 0 },
+			uLineThickness: { value: lineThickness() },
+			uLinesColor: { value: srgbColor(linesColor()) },
+			uScanColor: { value: srgbColor(scanColor()) },
+			uGridScale: { value: gridScale() },
+			uLineStyle: {
+				value: lineStyle() === 'dashed' ? 1 : lineStyle() === 'dotted' ? 2 : 0
+			},
+			uLineJitter: { value: Math.max(0, Math.min(1, lineJitter() || 0)) },
+			uScanOpacity: { value: scanOpacity() },
+			uNoise: { value: noiseIntensity() },
+			uBloomOpacity: { value: bloomIntensity() },
+			uScanGlow: { value: scanGlow() },
+			uScanSoftness: { value: scanSoftness() },
+			uPhaseTaper: { value: scanPhaseTaper() },
+			uScanDuration: { value: scanDuration() },
+			uScanDelay: { value: scanDelay() },
+			uScanDirection: {
+				value: scanDirection() === 'backward' ? 1 : scanDirection() === 'pingpong' ? 2 : 0
+			},
+			uScanStarts: { value: new Array(MAX_SCANS).fill(0) },
+			uScanCount: { value: 0 }
+		};
+
+		const material = new THREE.ShaderMaterial({
+			uniforms,
+			vertexShader: vert,
+			fragmentShader: frag,
+			transparent: true,
+			depthWrite: false,
+			depthTest: false
+		});
+
+		const scene = new THREE.Scene();
+		const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+		const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+
+		scene.add(quad);
+
+		let composer = null;
+		let bloom = null;
+		let chroma = null;
+
+		if (enablePost()) {
+			composer = new EffectComposer(renderer);
+			composer.addPass(new RenderPass(scene, camera));
+
+			bloom = new BloomEffect({
+				intensity: 1.0,
+				luminanceThreshold: bloomThreshold(),
+				luminanceSmoothing: bloomSmoothing()
+			});
+
+			bloom.blendMode.opacity.value = Math.max(0, bloomIntensity());
+
+			chroma = new ChromaticAberrationEffect({
+				offset: new THREE.Vector2(chromaticAberration(), chromaticAberration()),
+				radialModulation: true,
+				modulationOffset: 0.0
+			});
+
+			const ep = new EffectPass(camera, bloom, chroma);
+
+			ep.renderToScreen = true;
+			composer.addPass(ep);
+		}
+
+		const onResize = () => {
+			const w = containerRef.clientWidth,
+				h = containerRef.clientHeight;
+
+			renderer.setSize(w, h);
+			uniforms.iResolution.value.set(w, h, renderer.getPixelRatio());
+			composer?.setSize(w, h);
+		};
+
+		window.addEventListener('resize', onResize);
+
+		const lookTarget = new THREE.Vector2(0, 0);
+		const lookCurrent = new THREE.Vector2(0, 0);
+		const lookVel = new THREE.Vector2(0, 0);
+		let tiltTarget = 0, tiltCurrent = 0;
+		const tiltVel = { v: 0 };
+		let yawTarget = 0, yawCurrent = 0;
+		const yawVel = { v: 0 };
+		const scanStarts = [];
+		let leaveTimer = null;
+
+		const pushScan = (t) => {
+			if (scanStarts.length >= MAX_SCANS) scanStarts.shift();
+
+			scanStarts.push(t);
+
+			const buf = new Array(MAX_SCANS).fill(0);
+
+			for (let i = 0; i < scanStarts.length; i++) buf[i] = scanStarts[i];
+
+			uniforms.uScanStarts.value = buf;
+			uniforms.uScanCount.value = scanStarts.length;
+		};
+
+		const onMove = (e) => {
+			if ($.get(uiFaceActive)) return;
+
+			if (leaveTimer) {
+				clearTimeout(leaveTimer);
+				leaveTimer = null;
+			}
+
+			const rect = containerRef.getBoundingClientRect();
+			const nx = (e.clientX - rect.left) / rect.width * 2 - 1;
+			const ny = -((e.clientY - rect.top) / rect.height * 2 - 1);
+
+			lookTarget.set(nx, ny);
+		};
+
+		const onClick = async () => {
+			const nowSec = performance.now() / 1000;
+
+			if ($.get(current).scanOnClick) pushScan(nowSec);
+
+			if ($.get(current).enableGyro && typeof window !== 'undefined') {
+				const D = window.DeviceOrientationEvent;
+
+				if (D?.requestPermission) {
+					try {
+						await D.requestPermission();
+					} catch {
+						/* noop */
+					}
+				}
+			}
+		};
+
+		const onEnter = () => {
+			if (leaveTimer) {
+				clearTimeout(leaveTimer);
+				leaveTimer = null;
+			}
+		};
+
+		const onLeave = () => {
+			if ($.get(uiFaceActive)) return;
+			if (leaveTimer) clearTimeout(leaveTimer);
+
+			leaveTimer = window.setTimeout(
+				() => {
+					lookTarget.set(0, 0);
+					tiltTarget = 0;
+					yawTarget = 0;
+				},
+				Math.max(0, $.get(current).snapBackDelay || 0)
+			);
+		};
+
+		containerRef.addEventListener('mousemove', onMove);
+		containerRef.addEventListener('mouseenter', onEnter);
+		containerRef.addEventListener('mouseleave', onLeave);
+		containerRef.addEventListener('click', onClick);
+
+		const gyroHandler = (e) => {
+			if (!$.get(current).enableGyro || $.get(uiFaceActive)) return;
+
+			const gamma = e.gamma ?? 0;
+			const beta = e.beta ?? 0;
+			const nx = THREE.MathUtils.clamp(gamma / 45, -1, 1);
+			const ny = THREE.MathUtils.clamp(-beta / 30, -1, 1);
+
+			lookTarget.set(nx, ny);
+			tiltTarget = THREE.MathUtils.degToRad(gamma) * 0.4;
+		};
+
+		window.addEventListener('deviceorientation', gyroHandler);
+
+		// Face-api.js path
+		let modelsCanceled = false;
+
+		(async () => {
+			if (!enableWebcam()) return;
+
+			try {
+				await Promise.all([
+					faceapi.nets.tinyFaceDetector.loadFromUri(modelsPath()),
+					faceapi.nets.faceLandmark68TinyNet.loadFromUri(modelsPath())
+				]);
+
+				if (!modelsCanceled) $.set(modelsReady, true);
+			} catch {
+				/* noop */
+			}
+		})();
+
+		let stopFace = false;
+		let faceStream = null;
+		const bufX = [], bufY = [], bufT = [], bufYaw = [];
+
+		(async function startFace() {
+			while (!$.get(modelsReady) && enableWebcam() && !stopFace) await new Promise((r) => setTimeout(r, 100));
+
+			if (!enableWebcam() || stopFace || !videoRef) return;
+
+			try {
+				faceStream = await navigator.mediaDevices.getUserMedia({
+					video: {
+						facingMode: 'user',
+						width: { ideal: 1280 },
+						height: { ideal: 720 }
+					},
+					audio: false
+				});
+
+				videoRef.srcObject = faceStream;
+				await videoRef.play();
+			} catch {
+				return;
+			}
+
+			const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+			let lastDetect = 0;
+
+			const detect = async (ts) => {
+				if (stopFace) return;
+
+				if (ts - lastDetect >= 33) {
+					lastDetect = ts;
+
+					try {
+						const res = await faceapi.detectSingleFace(videoRef, opts).withFaceLandmarks(true);
+
+						if (res && res.detection) {
+							const det = res.detection;
+							const box = det.box;
+							const vw = videoRef.videoWidth || 1;
+							const vh = videoRef.videoHeight || 1;
+							const cx = box.x + box.width * 0.5;
+							const cy = box.y + box.height * 0.5;
+							const nx = cx / vw * 2 - 1;
+							const ny = cy / vh * 2 - 1;
+
+							medianPush(bufX, nx, 5);
+							medianPush(bufY, ny, 5);
+
+							const nxm = median(bufX);
+							const nym = median(bufY);
+							const look = new THREE.Vector2(Math.tanh(nxm), Math.tanh(nym));
+							const sNorm = THREE.MathUtils.clamp($.get(current).sensitivity, 0, 1);
+							const depthResponse = THREE.MathUtils.lerp(0.25, 0.45, sNorm);
+							const faceSize = Math.min(1, Math.hypot(box.width / vw, box.height / vh));
+							const depthScale = 1 + depthResponse * (faceSize - 0.25);
+
+							lookTarget.copy(look.multiplyScalar(depthScale));
+
+							const lc = centroid(res.landmarks.getLeftEye());
+							const rc = centroid(res.landmarks.getRightEye());
+							const tilt = Math.atan2(rc.y - lc.y, rc.x - lc.x);
+
+							medianPush(bufT, tilt, 5);
+							tiltTarget = median(bufT);
+
+							const nose = res.landmarks.getNose();
+							const tip = nose[nose.length - 1] || nose[Math.floor(nose.length / 2)];
+							const jaw = res.landmarks.getJawOutline();
+							const leftCheek = jaw[3] || jaw[2];
+							const rightCheek = jaw[13] || jaw[14];
+							const dL = dist2(tip, leftCheek);
+							const dR = dist2(tip, rightCheek);
+							const eyeDist = Math.hypot(rc.x - lc.x, rc.y - lc.y) + 1e-6;
+							let yawSig = THREE.MathUtils.clamp((dR - dL) / (eyeDist * 1.6), -1, 1);
+
+							yawSig = Math.tanh(yawSig);
+							medianPush(bufYaw, yawSig, 5);
+							yawTarget = median(bufYaw);
+							$.set(uiFaceActive, true);
+						} else {
+							$.set(uiFaceActive, false);
+						}
+					} catch {
+						$.set(uiFaceActive, false);
+					}
+				}
+
+				const v = videoRef;
+
+				if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => detect(performance.now())); else requestAnimationFrame(detect);
+			};
+
+			requestAnimationFrame(detect);
+		})();
+
+		let last = performance.now();
+		let raf = 0;
+
+		const tick = () => {
+			const now = performance.now();
+			const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
+
+			last = now;
+
+			const sNorm = THREE.MathUtils.clamp($.get(current).sensitivity, 0, 1);
+			const skewScale = THREE.MathUtils.lerp(0.06, 0.2, sNorm);
+			const tiltScale = THREE.MathUtils.lerp(0.12, 0.3, sNorm);
+			const yawScale = THREE.MathUtils.lerp(0.1, 0.28, sNorm);
+			const smoothTime = THREE.MathUtils.lerp(0.45, 0.12, sNorm);
+			const yBoost = THREE.MathUtils.lerp(1.2, 1.6, sNorm);
+
+			lookCurrent.copy(smoothDampVec2(lookCurrent, lookTarget, lookVel, smoothTime, dt));
+			tiltCurrent = smoothDampFloat(tiltCurrent, tiltTarget, tiltVel, smoothTime, dt);
+			yawCurrent = smoothDampFloat(yawCurrent, yawTarget, yawVel, smoothTime, dt);
+			uniforms.uSkew.value.set(lookCurrent.x * skewScale, -lookCurrent.y * yBoost * skewScale);
+			uniforms.uTilt.value = tiltCurrent * tiltScale;
+			uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent * yawScale, -0.6, 0.6);
+			uniforms.iTime.value = now / 1000;
+			uniforms.uLineThickness.value = $.get(current).lineThickness;
+			uniforms.uLinesColor.value.copy(srgbColor($.get(current).linesColor));
+			uniforms.uScanColor.value.copy(srgbColor($.get(current).scanColor));
+			uniforms.uGridScale.value = $.get(current).gridScale;
+			uniforms.uLineStyle.value = $.get(current).lineStyle === 'dashed' ? 1 : $.get(current).lineStyle === 'dotted' ? 2 : 0;
+			uniforms.uLineJitter.value = Math.max(0, Math.min(1, $.get(current).lineJitter || 0));
+			uniforms.uBloomOpacity.value = Math.max(0, $.get(current).bloomIntensity);
+			uniforms.uNoise.value = Math.max(0, $.get(current).noiseIntensity);
+			uniforms.uScanGlow.value = $.get(current).scanGlow;
+			uniforms.uScanOpacity.value = Math.max(0, Math.min(1, $.get(current).scanOpacity));
+
+			uniforms.uScanDirection.value = $.get(current).scanDirection === 'backward'
+				? 1
+				: $.get(current).scanDirection === 'pingpong' ? 2 : 0;
+
+			uniforms.uScanSoftness.value = $.get(current).scanSoftness;
+			uniforms.uPhaseTaper.value = $.get(current).scanPhaseTaper;
+			uniforms.uScanDuration.value = Math.max(0.05, $.get(current).scanDuration);
+			uniforms.uScanDelay.value = Math.max(0, $.get(current).scanDelay);
+
+			if (bloom) {
+				bloom.blendMode.opacity.value = Math.max(0, $.get(current).bloomIntensity);
+
+				const bm = bloom;
+
+				bm.luminanceMaterial.threshold = $.get(current).bloomThreshold;
+				bm.luminanceMaterial.smoothing = $.get(current).bloomSmoothing;
+			}
+
+			if (chroma) chroma.offset.set($.get(current).chromaticAberration, $.get(current).chromaticAberration);
+
+			renderer.clear(true, true, true);
+
+			if (composer) composer.render(dt); else renderer.render(scene, camera);
+
+			raf = requestAnimationFrame(tick);
+		};
+
+		raf = requestAnimationFrame(tick);
+
+		return () => {
+			cancelAnimationFrame(raf);
+			window.removeEventListener('resize', onResize);
+			window.removeEventListener('deviceorientation', gyroHandler);
+			containerRef.removeEventListener('mousemove', onMove);
+			containerRef.removeEventListener('mouseenter', onEnter);
+			containerRef.removeEventListener('mouseleave', onLeave);
+			containerRef.removeEventListener('click', onClick);
+
+			if (leaveTimer) clearTimeout(leaveTimer);
+
+			modelsCanceled = true;
+			stopFace = true;
+
+			if (faceStream) faceStream.getTracks().forEach((t) => t.stop());
+
+			if (videoRef) {
+				videoRef.pause();
+				videoRef.srcObject = null;
+			}
+
+			material.dispose();
+			quad.geometry.dispose();
+			composer?.dispose();
+			renderer.dispose();
+			renderer.forceContextLoss();
+
+			if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+		};
+	});
+
+	var div = root_1();
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root();
+			var video = $.child(div_1);
+
+			video.muted = true;
+			$.bind_this(video, ($$value) => videoRef = $$value, () => videoRef);
+
+			var div_2 = $.sibling(video, 2);
+			var text = $.only_child(div_2, true);
+
+			$.reset(div_1);
+
+			$.template_effect(() => $.set_text(text, enableWebcam()
+				? $.get(modelsReady)
+					? $.get(uiFaceActive) ? 'Face: tracking' : 'Face: searching'
+					: 'Loading models'
+				: 'Webcam disabled'));
+
+			$.append($$anchor, div_1);
+		};
+
+		$.if(node, ($$render) => {
+			if (showPreview()) $$render(consequent);
+		});
+	}
+
+	$.reset(div);
+	$.bind_this(div, ($$value) => containerRef = $$value, () => containerRef);
+	$.template_effect(() => $.set_class(div, 1, `relative h-full w-full overflow-hidden ${className() ?? ''}`));
+	$.append($$anchor, div);
+	$.pop();
+}
+=== 356 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`videoRef` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 76,
+			"column": 5,
+			"character": 2291
+		},
+		"end": {
+			"line": 76,
+			"column": 31,
+			"character": 2317
+		}
+	}
+]
+
+=== 6698 src/lib/components/library/Components/Masonry/Masonry.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount, tick } from 'svelte';
+import { gsap } from 'gsap';
+
+var root = $.from_html(`<div class="color-overlay absolute inset-0 rounded-[10px] bg-gradient-to-tr from-pink-500/50 to-sky-500/50 opacity-0 pointer-events-none"></div>`);
+var root_1 = $.from_html(`<div class="absolute box-content" style="will-change:transform,width,height,opacity;" role="presentation"><div class="relative w-full h-full bg-cover bg-center rounded-[10px] shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)] uppercase text-[10px] leading-[10px]"><!></div></div>`);
+var root_2 = $.from_html(`<div class="relative w-full h-full"></div>`);
+
+export default function Masonry($$anchor, $$props) {
+	$.push($$props, true);
+
+	let ease = $.prop($$props, 'ease', 3, 'power3.out'),
+		duration = $.prop($$props, 'duration', 3, 0.6),
+		stagger = $.prop($$props, 'stagger', 3, 0.05),
+		animateFrom = $.prop($$props, 'animateFrom', 3, 'bottom'),
+		scaleOnHover = $.prop($$props, 'scaleOnHover', 3, true),
+		hoverScale = $.prop($$props, 'hoverScale', 3, 0.95),
+		blurToFocus = $.prop($$props, 'blurToFocus', 3, true),
+		colorShiftOnHover = $.prop($$props, 'colorShiftOnHover', 3, false);
+
+	let containerRef;
+	let width = $.state(0);
+	let columns = $.state(1);
+	let imagesReady = $.state(false);
+	let hasMounted = false;
+
+	function computeColumns() {
+		if (typeof window === 'undefined') return 1;
+		if (matchMedia('(min-width:1500px)').matches) return 5;
+		if (matchMedia('(min-width:1000px)').matches) return 4;
+		if (matchMedia('(min-width:600px)').matches) return 3;
+		if (matchMedia('(min-width:400px)').matches) return 2;
+
+		return 1;
+	}
+
+	const grid = $.derived(() => {
+		if (!$.get(width)) return [];
+
+		const colHeights = new Array($.get(columns)).fill(0);
+		const gap = 16;
+		const totalGaps = ($.get(columns) - 1) * gap;
+		const columnWidth = ($.get(width) - totalGaps) / $.get(columns);
+
+		return $$props.items.map((child) => {
+			const col = colHeights.indexOf(Math.min(...colHeights));
+			const x = col * (columnWidth + gap);
+			const height = child.height / 2;
+			const y = colHeights[col];
+
+			colHeights[col] += height + gap;
+
+			return { ...child, x, y, w: columnWidth, h: height };
+		});
+	});
+
+	function getInitialPosition(item) {
+		const containerRect = containerRef?.getBoundingClientRect();
+
+		if (!containerRect) return { x: item.x, y: item.y };
+
+		let direction = animateFrom();
+
+		if (animateFrom() === 'random') {
+			const dirs = ['top', 'bottom', 'left', 'right'];
+
+			direction = dirs[Math.floor(Math.random() * dirs.length)];
+		}
+
+		switch (direction) {
+			case 'top':
+				return { x: item.x, y: -200 };
+
+			case 'bottom':
+				return { x: item.x, y: window.innerHeight + 200 };
+
+			case 'left':
+				return { x: -200, y: item.y };
+
+			case 'right':
+				return { x: window.innerWidth + 200, y: item.y };
+
+			case 'center':
+				return {
+					x: containerRect.width / 2 - item.w / 2,
+					y: containerRect.height / 2 - item.h / 2
+				};
+
+			default:
+				return { x: item.x, y: item.y + 100 };
+		}
+	}
+
+	async function preloadImages(urls) {
+		await Promise.all(urls.map((src) => new Promise((resolve) => {
+			const img = new Image();
+
+			img.src = src;
+			img.onload = img.onerror = () => resolve();
+		})));
+	}
+
+	$.user_effect(() => {
+		void $$props.items;
+		$.set(imagesReady, false);
+		preloadImages($$props.items.map((i) => i.img)).then(() => $.set(imagesReady, true));
+	});
+
+	$.user_effect(() => {
+		if (!$.get(imagesReady) || !$.get(grid).length) return;
+
+		(async () => {
+			await tick();
+
+			$.get(grid).forEach((item, index) => {
+				const selector = `[data-key="${item.id}"]`;
+				const animProps = { x: item.x, y: item.y, width: item.w, height: item.h };
+
+				if (!hasMounted) {
+					const start = getInitialPosition(item);
+
+					gsap.fromTo(
+						selector,
+						{
+							opacity: 0,
+							x: start.x,
+							y: start.y,
+							width: item.w,
+							height: item.h,
+							...blurToFocus() && { filter: 'blur(10px)' }
+						},
+						{
+							opacity: 1,
+							...animProps,
+							...blurToFocus() && { filter: 'blur(0px)' },
+							duration: 0.8,
+							ease: 'power3.out',
+							delay: index * stagger()
+						}
+					);
+				} else {
+					gsap.to(selector, {
+						...animProps,
+						duration: duration(),
+						ease: ease(),
+						overwrite: 'auto'
+					});
+				}
+			});
+
+			hasMounted = true;
+		})();
+	});
+
+	function handleEnter(id, el) {
+		if (scaleOnHover()) gsap.to(`[data-key="${id}"]`, { scale: hoverScale(), duration: 0.3, ease: 'power2.out' });
+
+		if (colorShiftOnHover()) {
+			const overlay = el.querySelector('.color-overlay');
+
+			if (overlay) gsap.to(overlay, { opacity: 0.3, duration: 0.3 });
+		}
+	}
+
+	function handleLeave(id, el) {
+		if (scaleOnHover()) gsap.to(`[data-key="${id}"]`, { scale: 1, duration: 0.3, ease: 'power2.out' });
+
+		if (colorShiftOnHover()) {
+			const overlay = el.querySelector('.color-overlay');
+
+			if (overlay) gsap.to(overlay, { opacity: 0, duration: 0.3 });
+		}
+	}
+
+	onMount(() => {
+		$.set(columns, computeColumns(), true);
+
+		const queries = [
+			'(min-width:1500px)',
+			'(min-width:1000px)',
+			'(min-width:600px)',
+			'(min-width:400px)'
+		];
+
+		const handler = () => $.set(columns, computeColumns(), true);
+
+		queries.forEach((q) => matchMedia(q).addEventListener('change', handler));
+
+		const ro = new ResizeObserver(([entry]) => $.set(width, entry.contentRect.width, true));
+
+		if (containerRef) ro.observe(containerRef);
+
+		return () => {
+			queries.forEach((q) => matchMedia(q).removeEventListener('change', handler));
+			ro.disconnect();
+		};
+	});
+
+	var div = root_2();
+
+	$.each(div, 21, () => $.get(grid), (item) => item.id, ($$anchor, item) => {
+		var div_1 = root_1();
+		var div_2 = $.child(div_1);
+		var node = $.child(div_2);
+
+		{
+			var consequent = ($$anchor) => {
+				var div_3 = root();
+
+				$.append($$anchor, div_3);
+			};
+
+			$.if(node, ($$render) => {
+				if (colorShiftOnHover()) $$render(consequent);
+			});
+		}
+
+		$.reset(div_2);
+		$.reset(div_1);
+
+		$.template_effect(() => {
+			$.set_attribute(div_1, 'data-key', $.get(item).id);
+			$.set_style(div_2, `background-image:url(${$.get(item).img ?? ''});`);
+		});
+
+		$.delegated('click', div_1, () => window.open($.get(item).url, '_blank', 'noopener'));
+		$.event('mouseenter', div_1, (e) => handleEnter($.get(item).id, e.currentTarget));
+		$.event('mouseleave', div_1, (e) => handleLeave($.get(item).id, e.currentTarget));
+		$.append($$anchor, div_1);
+	});
+
+	$.reset(div);
+	$.bind_this(div, ($$value) => containerRef = $$value, () => containerRef);
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 7929 src/lib/components/library/Components/ReflectiveCard/ReflectiveCard.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+
+var root = $.from_html(`<div><svg class="absolute w-0 h-0 pointer-events-none opacity-0" aria-hidden="true"><defs><filter id="metallic-displacement" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="turbulence" numOctaves="2" result="noise"></feTurbulence><feColorMatrix in="noise" type="luminanceToAlpha" result="noiseAlpha"></feColorMatrix><feDisplacementMap in="SourceGraphic" in2="noise" xChannelSelector="R" yChannelSelector="G" result="rippled"></feDisplacementMap><feSpecularLighting in="noiseAlpha" specularExponent="20" lighting-color="#ffffff" result="light"><fePointLight x="0" y="0" z="300"></fePointLight></feSpecularLighting><feComposite in="light" in2="rippled" operator="in" result="light-effect"></feComposite><feBlend in="light-effect" in2="rippled" mode="screen" result="metallic-result"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="solidAlpha"></feColorMatrix><feMorphology in="solidAlpha" operator="erode" radius="45" result="erodedAlpha"></feMorphology><feGaussianBlur in="erodedAlpha" stdDeviation="10" result="blurredMap"></feGaussianBlur><feComponentTransfer in="blurredMap" result="glassMap"><feFuncA type="linear" slope="0.5" intercept="0"></feFuncA></feComponentTransfer><feDisplacementMap in="metallic-result" in2="glassMap" xChannelSelector="A" yChannelSelector="A" result="final"></feDisplacementMap></filter></defs></svg> <video autoplay="" playsinline="" class="absolute top-0 left-0 w-full h-full object-cover scale-[1.2] -scale-x-100 z-0 opacity-90 transition-[filter] duration-300" style="filter: saturate(var(--saturation, 0)) contrast(120%) brightness(110%) blur(var(--blur-strength, 12px)) url(#metallic-displacement);"></video> <div class="absolute inset-0 z-10 opacity-[var(--roughness,0.4)] pointer-events-none bg-[url('data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%20200%20200%27%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%3E%3Cfilter%20id%3D%27noiseFilter%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23noiseFilter)%27%2F%3E%3C%2Fsvg%3E')] mix-blend-overlay"></div> <div class="absolute inset-0 z-20 bg-[linear-gradient(135deg,rgba(255,255,255,0.4)_0%,rgba(255,255,255,0.1)_40%,rgba(255,255,255,0)_50%,rgba(255,255,255,0.1)_60%,rgba(255,255,255,0.3)_100%)] pointer-events-none mix-blend-overlay opacity-[var(--metalness,1)]"></div> <div class="absolute inset-0 rounded-[20px] p-[1px] bg-[linear-gradient(135deg,rgba(255,255,255,0.8)_0%,rgba(255,255,255,0.2)_50%,rgba(255,255,255,0.6)_100%)] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude] z-20 pointer-events-none"></div> <div class="relative z-10 h-full flex flex-col justify-between p-8 text-[var(--text-color,white)] bg-[var(--overlay-color,rgba(255,255,255,0.05))]"><div class="flex justify-between items-center border-b border-white/20 pb-4"><div class="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] px-2 py-1 bg-white/10 rounded border border-white/20"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> <span>SECURE ACCESS</span></div> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.5.5 0 0 1-.96 0L9.24 2.18a.5.5 0 0 0-.96 0l-2.35 8.36A2 2 0 0 1 4 12H2"></path></svg></div> <div class="flex-1 flex flex-col justify-end items-center text-center gap-6 mb-8"><div class="text-center"><h2 class="text-2xl font-bold tracking-[0.05em] m-0 mb-2 drop-shadow-md">ALEXANDER DOE</h2> <p class="text-xs tracking-[0.2em] opacity-70 m-0 uppercase">SENIOR DEVELOPER</p></div></div> <div class="flex justify-between items-end border-t border-white/20 pt-6"><div class="flex flex-col gap-1"><span class="text-[9px] tracking-[0.1em] opacity-60">ID NUMBER</span> <span class="font-mono text-sm tracking-[0.05em]">8901-2345-6789</span></div> <div class="opacity-40"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg></div></div></div></div>`);
+
+export default function ReflectiveCard($$anchor, $$props) {
+	$.push($$props, true);
+
+	let blurStrength = $.prop($$props, 'blurStrength', 3, 12),
+		color = $.prop($$props, 'color', 3, 'white'),
+		metalness = $.prop($$props, 'metalness', 3, 1),
+		roughness = $.prop($$props, 'roughness', 3, 0.4),
+		overlayColor = $.prop($$props, 'overlayColor', 3, 'rgba(255, 255, 255, 0.1)'),
+		displacementStrength = $.prop($$props, 'displacementStrength', 3, 20),
+		noiseScale = $.prop($$props, 'noiseScale', 3, 1),
+		specularConstant = $.prop($$props, 'specularConstant', 3, 1.2),
+		grayscale = $.prop($$props, 'grayscale', 3, 1),
+		glassDistortion = $.prop($$props, 'glassDistortion', 3, 0),
+		className = $.prop($$props, 'class', 3, '');
+
+	let videoRef;
+	const baseFrequency = $.derived(() => 0.03 / Math.max(0.1, noiseScale()));
+	const saturation = $.derived(() => 1 - Math.max(0, Math.min(1, grayscale())));
+
+	onMount(() => {
+		let stream = null;
+
+		(async () => {
+			try {
+				stream = await navigator.mediaDevices.getUserMedia({
+					video: {
+						width: { ideal: 640 },
+						height: { ideal: 480 },
+						facingMode: 'user'
+					}
+				});
+
+				if (videoRef) videoRef.srcObject = stream;
+			} catch(err) {
+				console.error('Error accessing webcam:', err);
+			}
+		})();
+
+		return () => {
+			stream?.getTracks().forEach((t) => t.stop());
+		};
+	});
+
+	var div = root();
+	var svg = $.child(div);
+	var defs = $.child(svg);
+	var filter = $.child(defs);
+	var feTurbulence = $.child(filter);
+	var feDisplacementMap = $.sibling(feTurbulence, 2);
+	var feSpecularLighting = $.sibling(feDisplacementMap);
+	var feDisplacementMap_1 = $.sibling(feSpecularLighting, 7);
+
+	$.reset(filter);
+	$.reset(defs);
+	$.reset(svg);
+
+	var video = $.sibling(svg, 2);
+
+	video.muted = true;
+	$.bind_this(video, ($$value) => videoRef = $$value, () => videoRef);
+	$.next(8);
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_class(div, 1, `relative w-[320px] h-[500px] rounded-[20px] overflow-hidden bg-[#1a1a1a] shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.1)_inset] isolate font-sans ${className()}`);
+		$.set_style(div, `--blur-strength:${blurStrength() ?? ''}px;--metalness:${metalness() ?? ''};--roughness:${roughness() ?? ''};--overlay-color:${overlayColor() ?? ''};--text-color:${color() ?? ''};--saturation:${$.get(saturation) ?? ''};`);
+		$.set_attribute(feTurbulence, 'baseFrequency', $.get(baseFrequency));
+		$.set_attribute(feDisplacementMap, 'scale', displacementStrength());
+		$.set_attribute(feSpecularLighting, 'surfaceScale', displacementStrength());
+		$.set_attribute(feSpecularLighting, 'specularConstant', specularConstant());
+		$.set_attribute(feDisplacementMap_1, 'scale', glassDistortion());
+	});
+
+	$.append($$anchor, div);
+	$.pop();
+}
+=== 370 src/lib/components/library/Components/Stepper/Stepper.svelte	css
+
+	@keyframes svelte-15qsqvs-stepper-enter {
+		from { transform: translateX(var(--enter-x)); opacity: 0; }
+		to { transform: translateX(0); opacity: 1; }
+	}
+	.next-button.svelte-15qsqvs {
+		background-color: #ff8a4c;
+		color: #120f17;
+	}
+	.next-button.svelte-15qsqvs:hover { background-color: #ff7a36; }
+	.next-button.svelte-15qsqvs:active { background-color: #e86a2a; }
+
+=== 8695 src/lib/components/library/Components/Stepper/Stepper.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { tick } from 'svelte';
+
+var root = $.from_svg(`<svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`);
+var root_1 = $.from_html(`<div class="h-3 w-3 rounded-full bg-[#120F17]"></div>`);
+var root_2 = $.from_html(`<span class="text-sm"> </span>`);
+var root_3 = $.from_html(`<div class="relative mx-2 h-0.5 flex-1 overflow-hidden rounded bg-neutral-600"><div class="absolute left-0 top-0 h-full transition-[width,background-color] duration-[400ms]"></div></div>`);
+var root_4 = $.from_html(`<div role="button" tabindex="0"><div class="flex h-8 w-8 items-center justify-center rounded-full font-semibold transition-[background-color,color] duration-300"><!></div></div> <!>`, 1);
+var root_5 = $.from_html(`<div><div class="px-8"><!></div></div>`);
+var root_6 = $.from_html(`<button> </button>`);
+var root_7 = $.from_html(`<div><div><!> <button class="next-button duration-350 flex items-center justify-center rounded-full py-1.5 px-3.5 font-medium tracking-tight transition svelte-15qsqvs"> </button></div></div>`);
+var root_8 = $.from_html(`<div class="flex min-h-full flex-1 flex-col items-center justify-center p-4 sm:aspect-[4/3] md:aspect-[2/1]"><div style="border:1px solid #222;"><div></div> <div><!></div> <!></div></div>`);
+
+export default function Stepper($$anchor, $$props) {
+	$.push($$props, true);
+
+	let initialStep = $.prop($$props, 'initialStep', 3, 1),
+		stepCircleContainerClass = $.prop($$props, 'stepCircleContainerClass', 3, ''),
+		stepContainerClass = $.prop($$props, 'stepContainerClass', 3, ''),
+		contentClass = $.prop($$props, 'contentClass', 3, ''),
+		footerClass = $.prop($$props, 'footerClass', 3, ''),
+		backButtonText = $.prop($$props, 'backButtonText', 3, 'Back'),
+		nextButtonText = $.prop($$props, 'nextButtonText', 3, 'Continue'),
+		disableStepIndicators = $.prop($$props, 'disableStepIndicators', 3, false),
+		accentColor = $.prop($$props, 'accentColor', 3, '#FF8A4C');
+
+	let currentStep = $.state($.proxy(initialStep()));
+	let direction = $.state(0);
+	let parentHeight = $.state(0);
+	let measureRef = $.state(null);
+	const totalSteps = $.derived(() => $$props.steps.length);
+	const isCompleted = $.derived(() => $.get(currentStep) > $.get(totalSteps));
+	const isLastStep = $.derived(() => $.get(currentStep) === $.get(totalSteps));
+
+	function updateStep(n) {
+		$.set(currentStep, n, true);
+
+		if (n > $.get(totalSteps)) $$props.onFinalStepCompleted?.(); else $$props.onStepChange?.(n);
+	}
+
+	function back() {
+		if ($.get(currentStep) > 1) {
+			$.set(direction, -1);
+			updateStep($.get(currentStep) - 1);
+		}
+	}
+
+	function next() {
+		if (!$.get(isLastStep)) {
+			$.set(direction, 1);
+			updateStep($.get(currentStep) + 1);
+		}
+	}
+
+	function complete() {
+		$.set(direction, 1);
+		updateStep($.get(totalSteps) + 1);
+	}
+
+	function goTo(n) {
+		if (disableStepIndicators()) return;
+		if (n === $.get(currentStep)) return;
+
+		$.set(direction, n > $.get(currentStep) ? 1 : -1, true);
+		updateStep(n);
+	}
+
+	$.user_effect(() => {
+		void $.get(currentStep);
+
+		(async () => {
+			await tick();
+
+			if ($.get(measureRef)) $.set(parentHeight, $.get(measureRef).offsetHeight, true);
+		})();
+	});
+
+	var div = root_8();
+	var div_1 = $.child(div);
+	var div_2 = $.child(div_1);
+
+	$.each(div_2, 21, () => $$props.steps, $.index, ($$anchor, _, i) => {
+		const stepNumber = $.derived(() => i + 1);
+
+		const status = $.derived(() => $.get(currentStep) === $.get(stepNumber)
+			? 'active'
+			: $.get(currentStep) < $.get(stepNumber) ? 'inactive' : 'complete');
+
+		var fragment = root_4();
+		var div_3 = $.first_child(fragment);
+		var div_4 = $.child(div_3);
+		var node = $.child(div_4);
+
+		{
+			var consequent = ($$anchor) => {
+				var svg = root();
+
+				$.append($$anchor, svg);
+			};
+
+			var consequent_1 = ($$anchor) => {
+				var div_5 = root_1();
+
+				$.append($$anchor, div_5);
+			};
+
+			var alternate = ($$anchor) => {
+				var span = root_2();
+				var text = $.only_child(span, true);
+
+				$.template_effect(() => $.set_text(text, $.get(stepNumber)));
+				$.append($$anchor, span);
+			};
+
+			$.if(node, ($$render) => {
+				if ($.get(status) === 'complete') $$render(consequent); else if ($.get(status) === 'active') $$render(consequent_1, 1); else $$render(alternate, -1);
+			});
+		}
+
+		$.reset(div_4);
+		$.reset(div_3);
+
+		var node_1 = $.sibling(div_3, 2);
+
+		{
+			var consequent_2 = ($$anchor) => {
+				var div_6 = root_3();
+				var div_7 = $.only_child(div_6);
+
+				$.template_effect(() => $.set_style(div_7, $.get(currentStep) > $.get(stepNumber)
+					? `width:100%;background-color:${accentColor()};`
+					: 'width:0;background-color:transparent;'));
+
+				$.append($$anchor, div_6);
+			};
+
+			$.if(node_1, ($$render) => {
+				if (i < $$props.steps.length - 1) $$render(consequent_2);
+			});
+		}
+
+		$.template_effect(() => {
+			$.set_class(div_3, 1, `relative outline-none focus:outline-none ${disableStepIndicators() ? 'pointer-events-none opacity-50' : 'cursor-pointer'}`, 'svelte-15qsqvs');
+
+			$.set_style(div_4, $.get(status) === 'inactive'
+				? 'background:#222;color:#a3a3a3;'
+				: `background:${accentColor()};color:${accentColor()};`);
+		});
+
+		$.delegated('click', div_3, () => goTo($.get(stepNumber)));
+		$.delegated('keydown', div_3, (e) => (e.key === 'Enter' || e.key === ' ') && goTo($.get(stepNumber)));
+		$.append($$anchor, fragment);
+	});
+
+	$.reset(div_2);
+
+	var div_8 = $.sibling(div_2, 2);
+	var node_2 = $.child(div_8);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			var fragment_1 = $.comment();
+			var node_3 = $.first_child(fragment_1);
+
+			$.key(node_3, () => $.get(currentStep), ($$anchor) => {
+				var div_9 = root_5();
+				var div_10 = $.child(div_9);
+				var node_4 = $.child(div_10);
+
+				$.snippet(node_4, () => $$props.steps[$.get(currentStep) - 1] ?? $.noop);
+				$.reset(div_10);
+				$.reset(div_9);
+				$.bind_this(div_9, ($$value) => $.set(measureRef, $$value), () => $.get(measureRef));
+				$.template_effect(() => $.set_style(div_9, `position:absolute;left:0;right:0;top:0;animation:stepper-enter 0.4s cubic-bezier(0.4,0,0.2,1) forwards;--enter-x:${$.get(direction) >= 0 ? '-100%' : '100%'};`));
+				$.append($$anchor, div_9);
+			});
+
+			$.append($$anchor, fragment_1);
+		};
+
+		$.if(node_2, ($$render) => {
+			if (!$.get(isCompleted)) $$render(consequent_3);
+		});
+	}
+
+	$.reset(div_8);
+
+	var node_5 = $.sibling(div_8, 2);
+
+	{
+		var consequent_5 = ($$anchor) => {
+			var div_11 = root_7();
+			var div_12 = $.child(div_11);
+			var node_6 = $.child(div_12);
+
+			{
+				var consequent_4 = ($$anchor) => {
+					var button = root_6();
+					var text_1 = $.only_child(button, true);
+
+					$.template_effect(() => {
+						$.set_class(
+							button,
+							1,
+							`duration-350 rounded px-2 py-1 transition ${$.get(currentStep) === 1
+								? 'pointer-events-none opacity-50 text-neutral-400'
+								: 'text-neutral-400 hover:text-neutral-700'}`,
+							'svelte-15qsqvs'
+						);
+
+						$.set_text(text_1, backButtonText());
+					});
+
+					$.delegated('click', button, back);
+					$.append($$anchor, button);
+				};
+
+				$.if(node_6, ($$render) => {
+					if ($.get(currentStep) !== 1) $$render(consequent_4);
+				});
+			}
+
+			var button_1 = $.sibling(node_6, 2);
+			var text_2 = $.only_child(button_1, true);
+
+			$.reset(div_12);
+			$.reset(div_11);
+
+			$.template_effect(() => {
+				$.set_class(div_11, 1, `px-8 pb-8 ${footerClass()}`, 'svelte-15qsqvs');
+				$.set_class(div_12, 1, `mt-10 flex ${$.get(currentStep) !== 1 ? 'justify-between' : 'justify-end'}`, 'svelte-15qsqvs');
+				$.set_text(text_2, $.get(isLastStep) ? 'Complete' : nextButtonText());
+			});
+
+			$.delegated('click', button_1, function (...$$args) {
+				($.get(isLastStep) ? complete : next)?.apply(this, $$args);
+			});
+
+			$.append($$anchor, div_11);
+		};
+
+		$.if(node_5, ($$render) => {
+			if (!$.get(isCompleted)) $$render(consequent_5);
+		});
+	}
+
+	$.reset(div_1);
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_class(div_1, 1, `mx-auto w-full max-w-md rounded-4xl shadow-xl ${stepCircleContainerClass()}`, 'svelte-15qsqvs');
+		$.set_class(div_2, 1, `${stepContainerClass()} flex w-full items-center p-8`, 'svelte-15qsqvs');
+		$.set_class(div_8, 1, `space-y-2 px-8 ${contentClass()}`, 'svelte-15qsqvs');
+		$.set_style(div_8, `position:relative;overflow:hidden;height:${($.get(isCompleted) ? 0 : $.get(parentHeight)) ?? ''}px;transition:height 0.4s cubic-bezier(0.5,1,0.5,1);`);
+	});
+
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click', 'keydown']);
+=== 1131 src/lib/components/library/Components/Stepper/Stepper.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialStep`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 42,
+			"column": 26,
+			"character": 982
+		},
+		"end": {
+			"line": 42,
+			"column": 37,
+			"character": 993
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 86,
+			"column": 4,
+			"character": 2300
+		},
+		"end": {
+			"line": 86,
+			"column": 31,
+			"character": 2327
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 87,
+			"column": 4,
+			"character": 2332
+		},
+		"end": {
+			"line": 87,
+			"column": 112,
+			"character": 2440
+		}
+	}
+]
+
+=== 751 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	css
+
+	div.svelte-7nwm30 canvas {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		image-rendering: optimizeSpeed;
+		image-rendering: -moz-crisp-edges;
+		image-rendering: -o-crisp-edges;
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: optimize-contrast;
+		image-rendering: crisp-edges;
+		image-rendering: pixelated;
+	}
+
+	div.svelte-7nwm30 pre {
+		margin: 0;
+		user-select: none;
+		padding: 0;
+		line-height: 1em;
+		text-align: left;
+		position: absolute;
+		left: 0;
+		top: 0;
+		background-image: radial-gradient(circle, #ff6188 0%, #fc9867 50%, #ffd866 100%);
+		background-attachment: fixed;
+		-webkit-text-fill-color: transparent;
+		-webkit-background-clip: text;
+		z-index: 9;
+		mix-blend-mode: difference;
+	}
+
+=== 14781 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import * as THREE from 'three';
+
+var root = $.from_html(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/> <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>`, 1);
+var root_1 = $.from_html(`<div style="position:absolute;width:100%;height:100%;" class="svelte-7nwm30"></div>`);
+
+export default function ASCIIText($$anchor, $$props) {
+	$.push($$props, true);
+
+	const vertexShader = `
+varying vec2 vUv;
+uniform float uTime;
+uniform float mouse;
+uniform float uEnableWaves;
+void main() {
+    vUv = uv;
+    float time = uTime * 5.;
+    float waveFactor = uEnableWaves;
+    vec3 transformed = position;
+    transformed.x += sin(time + position.y) * 0.5 * waveFactor;
+    transformed.y += cos(time + position.z) * 0.15 * waveFactor;
+    transformed.z += sin(time + position.x) * waveFactor;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
+}
+`;
+
+	const fragmentShader = `
+varying vec2 vUv;
+uniform float mouse;
+uniform float uTime;
+uniform sampler2D uTexture;
+void main() {
+    float time = uTime;
+    vec2 pos = vUv;
+    float move = sin(time + mouse) * 0.01;
+    float r = texture2D(uTexture, pos + cos(time * 2. - time + pos.x) * .01).r;
+    float g = texture2D(uTexture, pos + tan(time * .5 + pos.x - time) * .01).g;
+    float b = texture2D(uTexture, pos - cos(time * 2. + time + pos.y) * .01).b;
+    float a = texture2D(uTexture, pos).a;
+    gl_FragColor = vec4(r, g, b, a);
+}
+`;
+
+	function mapRange(n, start, stop, start2, stop2) {
+		return (n - start) / (stop - start) * (stop2 - start2) + start2;
+	}
+
+	const PX_RATIO = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+
+	class AsciiFilter {
+		renderer;
+		domElement;
+		pre;
+		canvas;
+		context;
+		deg;
+		invert;
+		fontSize;
+		fontFamily;
+		charset;
+		width = 0;
+		height = 0;
+		center = { x: 0, y: 0 };
+		mouse = { x: 0, y: 0 };
+		cols = 0;
+		rows = 0;
+
+		constructor(renderer, { fontSize, fontFamily, charset, invert } = {}) {
+			this.renderer = renderer;
+			this.domElement = document.createElement('div');
+			this.domElement.style.position = 'absolute';
+			this.domElement.style.top = '0';
+			this.domElement.style.left = '0';
+			this.domElement.style.width = '100%';
+			this.domElement.style.height = '100%';
+			this.pre = document.createElement('pre');
+			this.domElement.appendChild(this.pre);
+			this.canvas = document.createElement('canvas');
+			this.context = this.canvas.getContext('2d');
+			this.domElement.appendChild(this.canvas);
+			this.deg = 0;
+			this.invert = invert ?? true;
+			this.fontSize = fontSize ?? 12;
+			this.fontFamily = fontFamily ?? "'Courier New', monospace";
+			this.charset = charset ?? ' .\'`^",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
+
+			if (this.context) {
+				this.context.imageSmoothingEnabled = false;
+			}
+
+			this.onMouseMove = this.onMouseMove.bind(this);
+			document.addEventListener('mousemove', this.onMouseMove);
+		}
+
+		setSize(width, height) {
+			this.width = width;
+			this.height = height;
+			this.renderer.setSize(width, height);
+			this.reset();
+			this.center = { x: width / 2, y: height / 2 };
+			this.mouse = { x: this.center.x, y: this.center.y };
+		}
+
+		reset() {
+			if (this.context) {
+				this.context.font = `${this.fontSize}px ${this.fontFamily}`;
+
+				const charWidth = this.context.measureText('A').width;
+
+				this.cols = Math.floor(this.width / (this.fontSize * (charWidth / this.fontSize)));
+				this.rows = Math.floor(this.height / this.fontSize);
+				this.canvas.width = this.cols;
+				this.canvas.height = this.rows;
+				this.pre.style.fontFamily = this.fontFamily;
+				this.pre.style.fontSize = `${this.fontSize}px`;
+				this.pre.style.margin = '0';
+				this.pre.style.padding = '0';
+				this.pre.style.lineHeight = '1em';
+				this.pre.style.position = 'absolute';
+				this.pre.style.left = '50%';
+				this.pre.style.top = '50%';
+				this.pre.style.transform = 'translate(-50%, -50%)';
+				this.pre.style.zIndex = '9';
+				this.pre.style.backgroundAttachment = 'fixed';
+				this.pre.style.mixBlendMode = 'difference';
+			}
+		}
+
+		render(scene, camera) {
+			this.renderer.render(scene, camera);
+
+			const w = this.canvas.width;
+			const h = this.canvas.height;
+
+			if (this.context) {
+				this.context.clearRect(0, 0, w, h);
+
+				if (w && h) {
+					this.context.drawImage(this.renderer.domElement, 0, 0, w, h);
+				}
+
+				this.asciify(this.context, w, h);
+				this.hue();
+			}
+		}
+
+		onMouseMove(e) {
+			this.mouse = { x: e.clientX * PX_RATIO, y: e.clientY * PX_RATIO };
+		}
+
+		get dx() {
+			return this.mouse.x - this.center.x;
+		}
+
+		get dy() {
+			return this.mouse.y - this.center.y;
+		}
+
+		hue() {
+			const deg = Math.atan2(this.dy, this.dx) * 180 / Math.PI;
+
+			this.deg += (deg - this.deg) * 0.075;
+			this.domElement.style.filter = `hue-rotate(${this.deg.toFixed(1)}deg)`;
+		}
+
+		asciify(ctx, w, h) {
+			if (w && h) {
+				const imgData = ctx.getImageData(0, 0, w, h).data;
+				let str = '';
+
+				for (let y = 0; y < h; y++) {
+					for (let x = 0; x < w; x++) {
+						const i = x * 4 + y * 4 * w;
+						const r = imgData[i];
+						const g = imgData[i + 1];
+						const b = imgData[i + 2];
+						const a = imgData[i + 3];
+
+						if (a === 0) {
+							str += ' ';
+
+							continue;
+						}
+
+						let gray = (0.3 * r + 0.6 * g + 0.1 * b) / 255;
+						let idx = Math.floor((1 - gray) * (this.charset.length - 1));
+
+						if (this.invert) idx = this.charset.length - idx - 1;
+
+						str += this.charset[idx];
+					}
+
+					str += '\n';
+				}
+
+				this.pre.innerHTML = str;
+			}
+		}
+
+		dispose() {
+			document.removeEventListener('mousemove', this.onMouseMove);
+		}
+	}
+
+	class CanvasTxt {
+		canvas;
+		context;
+		txt;
+		fontSize;
+		fontFamily;
+		color;
+		font;
+
+		constructor(
+			txt,
+			{ fontSize = 200, fontFamily = 'Arial', color = '#fdf9f3' } = {}
+		) {
+			this.canvas = document.createElement('canvas');
+			this.context = this.canvas.getContext('2d');
+			this.txt = txt;
+			this.fontSize = fontSize;
+			this.fontFamily = fontFamily;
+			this.color = color;
+			this.font = `600 ${this.fontSize}px ${this.fontFamily}`;
+		}
+
+		resize() {
+			if (this.context) {
+				this.context.font = this.font;
+
+				const metrics = this.context.measureText(this.txt);
+				const textWidth = Math.ceil(metrics.width) + 20;
+				const textHeight = Math.ceil(metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) + 20;
+
+				this.canvas.width = textWidth;
+				this.canvas.height = textHeight;
+			}
+		}
+
+		render() {
+			if (this.context) {
+				this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+				this.context.fillStyle = this.color;
+				this.context.font = this.font;
+
+				const metrics = this.context.measureText(this.txt);
+				const yPos = 10 + metrics.actualBoundingBoxAscent;
+
+				this.context.fillText(this.txt, 10, yPos);
+			}
+		}
+
+		get width() {
+			return this.canvas.width;
+		}
+
+		get height() {
+			return this.canvas.height;
+		}
+
+		get texture() {
+			return this.canvas;
+		}
+	}
+
+	class CanvAscii {
+		textString;
+		asciiFontSize;
+		textFontSize;
+		textColor;
+		planeBaseHeight;
+		container;
+		width;
+		height;
+		enableWaves;
+		camera;
+		scene;
+		mouse;
+		textCanvas;
+		texture;
+		geometry;
+		material;
+		mesh;
+		renderer;
+		filter;
+		center;
+		animationFrameId = 0;
+
+		constructor(opts, containerElem, width, height) {
+			this.textString = opts.text;
+			this.asciiFontSize = opts.asciiFontSize;
+			this.textFontSize = opts.textFontSize;
+			this.textColor = opts.textColor;
+			this.planeBaseHeight = opts.planeBaseHeight;
+			this.container = containerElem;
+			this.width = width;
+			this.height = height;
+			this.enableWaves = opts.enableWaves;
+			this.camera = new THREE.PerspectiveCamera(45, this.width / this.height, 1, 1000);
+			this.camera.position.z = 30;
+			this.scene = new THREE.Scene();
+			this.mouse = { x: this.width / 2, y: this.height / 2 };
+			this.onMouseMove = this.onMouseMove.bind(this);
+		}
+
+		async init() {
+			try {
+				await document.fonts.load('600 200px "IBM Plex Mono"');
+				await document.fonts.load('500 12px "IBM Plex Mono"');
+			} catch {
+				// ignore font load errors and proceed with fallback fonts
+			}
+
+			await document.fonts.ready;
+			this.setMesh();
+			this.setRenderer();
+		}
+
+		setMesh() {
+			this.textCanvas = new CanvasTxt(this.textString, {
+				fontSize: this.textFontSize,
+				fontFamily: 'IBM Plex Mono',
+				color: this.textColor
+			});
+
+			this.textCanvas.resize();
+			this.textCanvas.render();
+			this.texture = new THREE.CanvasTexture(this.textCanvas.texture);
+			this.texture.minFilter = THREE.NearestFilter;
+
+			const textAspect = this.textCanvas.width / this.textCanvas.height;
+			const baseH = this.planeBaseHeight;
+			const planeW = baseH * textAspect;
+			const planeH = baseH;
+
+			this.geometry = new THREE.PlaneGeometry(planeW, planeH, 36, 36);
+
+			this.material = new THREE.ShaderMaterial({
+				vertexShader,
+				fragmentShader,
+				transparent: true,
+				uniforms: {
+					uTime: { value: 0 },
+					mouse: { value: 1.0 },
+					uTexture: { value: this.texture },
+					uEnableWaves: { value: this.enableWaves ? 1.0 : 0.0 }
+				}
+			});
+
+			this.mesh = new THREE.Mesh(this.geometry, this.material);
+			this.scene.add(this.mesh);
+		}
+
+		setRenderer() {
+			this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+			this.renderer.setPixelRatio(1);
+			this.renderer.setClearColor(0x000000, 0);
+
+			this.filter = new AsciiFilter(this.renderer, {
+				fontFamily: 'IBM Plex Mono',
+				fontSize: this.asciiFontSize,
+				invert: true
+			});
+
+			this.container.appendChild(this.filter.domElement);
+			this.setSize(this.width, this.height);
+			this.container.addEventListener('mousemove', this.onMouseMove);
+			this.container.addEventListener('touchmove', this.onMouseMove);
+		}
+
+		setSize(w, h) {
+			this.width = w;
+			this.height = h;
+			this.camera.aspect = w / h;
+			this.camera.updateProjectionMatrix();
+			this.filter.setSize(w, h);
+			this.center = { x: w / 2, y: h / 2 };
+		}
+
+		load() {
+			this.animate();
+		}
+
+		onMouseMove(evt) {
+			const e = evt.touches ? evt.touches[0] : evt;
+			const bounds = this.container.getBoundingClientRect();
+
+			this.mouse = { x: e.clientX - bounds.left, y: e.clientY - bounds.top };
+		}
+
+		animate() {
+			const animateFrame = () => {
+				this.animationFrameId = requestAnimationFrame(animateFrame);
+				this.render();
+			};
+
+			animateFrame();
+		}
+
+		render() {
+			const time = new Date().getTime() * 0.001;
+
+			this.textCanvas.render();
+			this.texture.needsUpdate = true;
+			this.mesh.material.uniforms.uTime.value = Math.sin(time);
+			this.updateRotation();
+			this.filter.render(this.scene, this.camera);
+		}
+
+		updateRotation() {
+			const x = mapRange(this.mouse.y, 0, this.height, 0.5, -0.5);
+			const y = mapRange(this.mouse.x, 0, this.width, -0.5, 0.5);
+
+			this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.05;
+			this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.05;
+		}
+
+		clear() {
+			this.scene.traverse((object) => {
+				const obj = object;
+
+				if (!obj.isMesh) return;
+
+				[obj.material].flat().forEach((material) => {
+					material.dispose();
+
+					Object.keys(material).forEach((key) => {
+						const matProp = material[key];
+
+						if (matProp && typeof matProp === 'object' && 'dispose' in matProp && typeof matProp.dispose === 'function') {
+							matProp.dispose();
+						}
+					});
+				});
+
+				obj.geometry.dispose();
+			});
+
+			this.scene.clear();
+		}
+
+		dispose() {
+			cancelAnimationFrame(this.animationFrameId);
+
+			if (this.filter) {
+				this.filter.dispose();
+
+				if (this.filter.domElement.parentNode) {
+					this.container.removeChild(this.filter.domElement);
+				}
+			}
+
+			this.container.removeEventListener('mousemove', this.onMouseMove);
+			this.container.removeEventListener('touchmove', this.onMouseMove);
+			this.clear();
+
+			if (this.renderer) {
+				this.renderer.dispose();
+				this.renderer.forceContextLoss();
+			}
+		}
+	}
+
+	let text = $.prop($$props, 'text', 3, 'David!'),
+		asciiFontSize = $.prop($$props, 'asciiFontSize', 3, 8),
+		textFontSize = $.prop($$props, 'textFontSize', 3, 200),
+		textColor = $.prop($$props, 'textColor', 3, '#FF8A4C'),
+		planeBaseHeight = $.prop($$props, 'planeBaseHeight', 3, 8),
+		enableWaves = $.prop($$props, 'enableWaves', 3, true);
+
+	let containerEl = $.state(void 0);
+
+	$.user_effect(() => {
+		void text();
+		void asciiFontSize();
+		void textFontSize();
+		void textColor();
+		void planeBaseHeight();
+		void enableWaves();
+
+		if (!$.get(containerEl)) return;
+
+		let cancelled = false;
+		let instance = null;
+		let observer = null;
+		let ro = null;
+
+		const createAndInit = async (container, w, h) => {
+			const inst = new CanvAscii(
+				{
+					text: text(),
+					asciiFontSize: asciiFontSize(),
+					textFontSize: textFontSize(),
+					textColor: textColor(),
+					planeBaseHeight: planeBaseHeight(),
+					enableWaves: enableWaves()
+				},
+				container,
+				w,
+				h
+			);
+
+			await inst.init();
+
+			return inst;
+		};
+
+		const setup = async () => {
+			if (!$.get(containerEl)) return;
+
+			const { width, height } = $.get(containerEl).getBoundingClientRect();
+
+			if (width === 0 || height === 0) {
+				observer = new IntersectionObserver(
+					async ([entry]) => {
+						if (cancelled) return;
+
+						if (entry.isIntersecting && entry.boundingClientRect.width > 0 && entry.boundingClientRect.height > 0) {
+							const { width: w, height: h } = entry.boundingClientRect;
+
+							observer?.disconnect();
+							observer = null;
+
+							if (!cancelled && $.get(containerEl)) {
+								instance = await createAndInit($.get(containerEl), w, h);
+
+								if (!cancelled && instance) instance.load();
+							}
+						}
+					},
+					{ threshold: 0.1 }
+				);
+
+				observer.observe($.get(containerEl));
+
+				return;
+			}
+
+			instance = await createAndInit($.get(containerEl), width, height);
+
+			if (!cancelled && instance) {
+				instance.load();
+
+				ro = new ResizeObserver((entries) => {
+					if (!entries[0] || !instance) return;
+
+					const { width: w, height: h } = entries[0].contentRect;
+
+					if (w > 0 && h > 0) instance.setSize(w, h);
+				});
+
+				if ($.get(containerEl)) ro.observe($.get(containerEl));
+			}
+		};
+
+		setup();
+
+		return () => {
+			cancelled = true;
+			observer?.disconnect();
+			ro?.disconnect();
+
+			if (instance) {
+				instance.dispose();
+				instance = null;
+			}
+		};
+	});
+
+	var div = root_1();
+
+	$.head('7nwm30', ($$anchor) => {
+		var fragment = root();
+
+		$.next(4);
+		$.append($$anchor, fragment);
+	});
+
+	$.bind_this(div, ($$value) => $.set(containerEl, $$value), () => $.get(containerEl));
+	$.append($$anchor, div);
+	$.pop();
+}
+=== 11195 src/lib/components/library/TextAnimations/FuzzyText/FuzzyText.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+
+var root = $.from_html(`<canvas></canvas>`);
+
+export default function FuzzyText($$anchor, $$props) {
+	$.push($$props, true);
+
+	let text = $.prop($$props, 'text', 3, ''),
+		fontSize = $.prop($$props, 'fontSize', 3, 'clamp(2rem, 10vw, 10rem)'),
+		fontWeight = $.prop($$props, 'fontWeight', 3, 900),
+		fontFamily = $.prop($$props, 'fontFamily', 3, 'inherit'),
+		color = $.prop($$props, 'color', 3, '#fff'),
+		enableHover = $.prop($$props, 'enableHover', 3, true),
+		baseIntensity = $.prop($$props, 'baseIntensity', 3, 0.18),
+		hoverIntensity = $.prop($$props, 'hoverIntensity', 3, 0.5),
+		fuzzRange = $.prop($$props, 'fuzzRange', 3, 30),
+		fps = $.prop($$props, 'fps', 3, 60),
+		direction = $.prop($$props, 'direction', 3, 'horizontal'),
+		transitionDuration = $.prop($$props, 'transitionDuration', 3, 0),
+		clickEffect = $.prop($$props, 'clickEffect', 3, false),
+		glitchMode = $.prop($$props, 'glitchMode', 3, false),
+		glitchInterval = $.prop($$props, 'glitchInterval', 3, 2000),
+		glitchDuration = $.prop($$props, 'glitchDuration', 3, 200),
+		gradient = $.prop($$props, 'gradient', 3, null),
+		letterSpacing = $.prop($$props, 'letterSpacing', 3, 0),
+		className = $.prop($$props, 'class', 3, '');
+
+	let canvasEl = $.state(void 0);
+
+	$.user_effect(() => {
+		void text();
+		void fontSize();
+		void fontWeight();
+		void fontFamily();
+		void color();
+		void enableHover();
+		void baseIntensity();
+		void hoverIntensity();
+		void fuzzRange();
+		void fps();
+		void direction();
+		void transitionDuration();
+		void clickEffect();
+		void glitchMode();
+		void glitchInterval();
+		void glitchDuration();
+		void gradient();
+		void letterSpacing();
+
+		let animationFrameId = 0;
+		let isCancelled = false;
+		let glitchTimeoutId;
+		let glitchEndTimeoutId;
+		let clickTimeoutId;
+		let teardown = null;
+		const canvas = $.get(canvasEl);
+
+		if (!canvas) return;
+
+		const init = async () => {
+			const ctx = canvas.getContext('2d');
+
+			if (!ctx) return;
+
+			const computedFontFamily = fontFamily() === 'inherit'
+				? window.getComputedStyle(canvas).fontFamily || 'sans-serif'
+				: fontFamily();
+
+			const fontSizeStr = typeof fontSize() === 'number' ? `${fontSize()}px` : fontSize();
+			const fontString = `${fontWeight()} ${fontSizeStr} ${computedFontFamily}`;
+
+			try {
+				await document.fonts.load(fontString);
+			} catch {
+				await document.fonts.ready;
+			}
+
+			if (isCancelled) return;
+
+			let numericFontSize;
+
+			if (typeof fontSize() === 'number') {
+				numericFontSize = fontSize();
+			} else {
+				const temp = document.createElement('span');
+
+				temp.style.fontSize = fontSize();
+				document.body.appendChild(temp);
+
+				const computedSize = window.getComputedStyle(temp).fontSize;
+
+				numericFontSize = parseFloat(computedSize);
+				document.body.removeChild(temp);
+			}
+
+			const offscreen = document.createElement('canvas');
+			const offCtx = offscreen.getContext('2d');
+
+			if (!offCtx) return;
+
+			offCtx.font = `${fontWeight()} ${fontSizeStr} ${computedFontFamily}`;
+			offCtx.textBaseline = 'alphabetic';
+
+			let totalWidth = 0;
+
+			if (letterSpacing() !== 0) {
+				for (const char of text()) {
+					totalWidth += offCtx.measureText(char).width + letterSpacing();
+				}
+
+				totalWidth -= letterSpacing();
+			} else {
+				totalWidth = offCtx.measureText(text()).width;
+			}
+
+			const metrics = offCtx.measureText(text());
+			const actualLeft = metrics.actualBoundingBoxLeft ?? 0;
+
+			const actualRight = letterSpacing() !== 0
+				? totalWidth
+				: metrics.actualBoundingBoxRight ?? metrics.width;
+
+			const actualAscent = metrics.actualBoundingBoxAscent ?? numericFontSize;
+			const actualDescent = metrics.actualBoundingBoxDescent ?? numericFontSize * 0.2;
+			const textBoundingWidth = Math.ceil(letterSpacing() !== 0 ? totalWidth : actualLeft + actualRight);
+			const tightHeight = Math.ceil(actualAscent + actualDescent);
+			const extraWidthBuffer = 10;
+			const offscreenWidth = textBoundingWidth + extraWidthBuffer;
+
+			offscreen.width = offscreenWidth;
+			offscreen.height = tightHeight;
+
+			const xOffset = extraWidthBuffer / 2;
+
+			offCtx.font = `${fontWeight()} ${fontSizeStr} ${computedFontFamily}`;
+			offCtx.textBaseline = 'alphabetic';
+
+			if (gradient() && Array.isArray(gradient()) && gradient().length >= 2) {
+				const grad = offCtx.createLinearGradient(0, 0, offscreenWidth, 0);
+
+				gradient().forEach((c, i) => grad.addColorStop(i / (gradient().length - 1), c));
+				offCtx.fillStyle = grad;
+			} else {
+				offCtx.fillStyle = color();
+			}
+
+			if (letterSpacing() !== 0) {
+				let xPos = xOffset;
+
+				for (const char of text()) {
+					offCtx.fillText(char, xPos, actualAscent);
+					xPos += offCtx.measureText(char).width + letterSpacing();
+				}
+			} else {
+				offCtx.fillText(text(), xOffset - actualLeft, actualAscent);
+			}
+
+			const horizontalMargin = fuzzRange() + 20;
+			const verticalMargin = 0;
+
+			canvas.width = offscreenWidth + horizontalMargin * 2;
+			canvas.height = tightHeight + verticalMargin * 2;
+			ctx.translate(horizontalMargin, verticalMargin);
+
+			const interactiveLeft = horizontalMargin + xOffset;
+			const interactiveTop = verticalMargin;
+			const interactiveRight = interactiveLeft + textBoundingWidth;
+			const interactiveBottom = interactiveTop + tightHeight;
+			let isHovering = false;
+			let isClicking = false;
+			let isGlitching = false;
+			let currentIntensity = baseIntensity();
+			let targetIntensity = baseIntensity();
+			let lastFrameTime = 0;
+			const frameDuration = 1000 / fps();
+
+			const startGlitchLoop = () => {
+				if (!glitchMode() || isCancelled) return;
+
+				glitchTimeoutId = setTimeout(
+					() => {
+						if (isCancelled) return;
+
+						isGlitching = true;
+
+						glitchEndTimeoutId = setTimeout(
+							() => {
+								isGlitching = false;
+								startGlitchLoop();
+							},
+							glitchDuration()
+						);
+					},
+					glitchInterval()
+				);
+			};
+
+			if (glitchMode()) startGlitchLoop();
+
+			const run = (timestamp) => {
+				if (isCancelled) return;
+
+				if (timestamp - lastFrameTime < frameDuration) {
+					animationFrameId = window.requestAnimationFrame(run);
+
+					return;
+				}
+
+				lastFrameTime = timestamp;
+				ctx.clearRect(-fuzzRange() - 20, -fuzzRange() - 10, offscreenWidth + 2 * (fuzzRange() + 20), tightHeight + 2 * (fuzzRange() + 10));
+
+				if (isClicking) {
+					targetIntensity = 1;
+				} else if (isGlitching) {
+					targetIntensity = 1;
+				} else if (isHovering) {
+					targetIntensity = hoverIntensity();
+				} else {
+					targetIntensity = baseIntensity();
+				}
+
+				if (transitionDuration() > 0) {
+					const step = 1 / (transitionDuration() / frameDuration);
+
+					if (currentIntensity < targetIntensity) {
+						currentIntensity = Math.min(currentIntensity + step, targetIntensity);
+					} else if (currentIntensity > targetIntensity) {
+						currentIntensity = Math.max(currentIntensity - step, targetIntensity);
+					}
+				} else {
+					currentIntensity = targetIntensity;
+				}
+
+				if (direction() === 'horizontal') {
+					for (let j = 0; j < tightHeight; j++) {
+						const dx = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange());
+
+						ctx.drawImage(offscreen, 0, j, offscreenWidth, 1, dx, j, offscreenWidth, 1);
+					}
+				} else if (direction() === 'vertical') {
+					for (let i = 0; i < offscreenWidth; i++) {
+						const dy = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange());
+
+						ctx.drawImage(offscreen, i, 0, 1, tightHeight, i, dy, 1, tightHeight);
+					}
+				} else {
+					for (let j = 0; j < tightHeight; j++) {
+						const dx = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange());
+
+						ctx.drawImage(offscreen, 0, j, offscreenWidth, 1, dx, j, offscreenWidth, 1);
+					}
+
+					const tempData = ctx.getImageData(0, 0, offscreenWidth + fuzzRange(), tightHeight + fuzzRange());
+
+					ctx.clearRect(-fuzzRange() - 20, -fuzzRange() - 10, offscreenWidth + 2 * (fuzzRange() + 20), tightHeight + 2 * (fuzzRange() + 10));
+					ctx.putImageData(tempData, 0, 0);
+
+					for (let i = 0; i < offscreenWidth + fuzzRange(); i++) {
+						const dy = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange() * 0.5);
+						const colData = ctx.getImageData(i, 0, 1, tightHeight + fuzzRange());
+
+						ctx.clearRect(i, -fuzzRange(), 1, tightHeight + 2 * fuzzRange());
+						ctx.putImageData(colData, i, dy);
+					}
+				}
+
+				animationFrameId = window.requestAnimationFrame(run);
+			};
+
+			animationFrameId = window.requestAnimationFrame(run);
+
+			const isInsideTextArea = (x, y) => x >= interactiveLeft && x <= interactiveRight && y >= interactiveTop && y <= interactiveBottom;
+
+			const handleMouseMove = (e) => {
+				if (!enableHover()) return;
+
+				const rect = canvas.getBoundingClientRect();
+				const x = e.clientX - rect.left;
+				const y = e.clientY - rect.top;
+
+				isHovering = isInsideTextArea(x, y);
+			};
+
+			const handleMouseLeave = () => {
+				isHovering = false;
+			};
+
+			const handleClick = () => {
+				if (!clickEffect()) return;
+
+				isClicking = true;
+
+				if (clickTimeoutId) clearTimeout(clickTimeoutId);
+
+				clickTimeoutId = setTimeout(
+					() => {
+						isClicking = false;
+					},
+					150
+				);
+			};
+
+			const handleTouchMove = (e) => {
+				if (!enableHover()) return;
+
+				e.preventDefault();
+
+				const rect = canvas.getBoundingClientRect();
+				const touch = e.touches[0];
+
+				if (!touch) return;
+
+				const x = touch.clientX - rect.left;
+				const y = touch.clientY - rect.top;
+
+				isHovering = isInsideTextArea(x, y);
+			};
+
+			const handleTouchEnd = () => {
+				isHovering = false;
+			};
+
+			if (enableHover()) {
+				canvas.addEventListener('mousemove', handleMouseMove);
+				canvas.addEventListener('mouseleave', handleMouseLeave);
+				canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+				canvas.addEventListener('touchend', handleTouchEnd);
+			}
+
+			if (clickEffect()) {
+				canvas.addEventListener('click', handleClick);
+			}
+
+			teardown = () => {
+				window.cancelAnimationFrame(animationFrameId);
+
+				if (glitchTimeoutId) clearTimeout(glitchTimeoutId);
+				if (glitchEndTimeoutId) clearTimeout(glitchEndTimeoutId);
+				if (clickTimeoutId) clearTimeout(clickTimeoutId);
+
+				if (enableHover()) {
+					canvas.removeEventListener('mousemove', handleMouseMove);
+					canvas.removeEventListener('mouseleave', handleMouseLeave);
+					canvas.removeEventListener('touchmove', handleTouchMove);
+					canvas.removeEventListener('touchend', handleTouchEnd);
+				}
+
+				if (clickEffect()) {
+					canvas.removeEventListener('click', handleClick);
+				}
+			};
+		};
+
+		init();
+
+		return () => {
+			isCancelled = true;
+			window.cancelAnimationFrame(animationFrameId);
+
+			if (glitchTimeoutId) clearTimeout(glitchTimeoutId);
+			if (glitchEndTimeoutId) clearTimeout(glitchEndTimeoutId);
+			if (clickTimeoutId) clearTimeout(clickTimeoutId);
+
+			teardown?.();
+		};
+	});
+
+	var canvas_1 = root();
+
+	$.bind_this(canvas_1, ($$value) => $.set(canvasEl, $$value), () => $.get(canvasEl));
+	$.template_effect(() => $.set_class(canvas_1, 1, $.clsx(className())));
+	$.append($$anchor, canvas_1);
+	$.pop();
+}
+=== 9083 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { animate } from 'motion';
+
+var root = $.from_html(`<span style="display:inline-block;"> </span>`);
+var root_1 = $.from_html(`<span class="text-rotate-space" style="white-space:pre;"></span>`);
+var root_2 = $.from_html(`<span style="display:inline-flex;"><!> <!></span>`);
+var root_3 = $.from_html(`<span style="display:flex;flex-wrap:wrap;white-space:pre-wrap;position:relative;"><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"> </span> <span aria-hidden="true"></span></span>`);
+
+export default function RotatingText($$anchor, $$props) {
+	$.push($$props, true);
+
+	let rotationInterval = $.prop($$props, 'rotationInterval', 3, 2000),
+		staggerDuration = $.prop($$props, 'staggerDuration', 3, 0),
+		staggerFrom = $.prop($$props, 'staggerFrom', 3, 'first'),
+		loop = $.prop($$props, 'loop', 3, true),
+		auto = $.prop($$props, 'auto', 3, true),
+		splitBy = $.prop($$props, 'splitBy', 3, 'characters'),
+		mainClassName = $.prop($$props, 'mainClassName', 3, ''),
+		splitLevelClassName = $.prop($$props, 'splitLevelClassName', 3, ''),
+		elementLevelClassName = $.prop($$props, 'elementLevelClassName', 3, ''),
+		transitionDamping = $.prop($$props, 'transitionDamping', 3, 25),
+		transitionStiffness = $.prop($$props, 'transitionStiffness', 3, 300),
+		initialY = $.prop($$props, 'initialY', 3, '100%'),
+		animateY = $.prop($$props, 'animateY', 3, 0),
+		exitY = $.prop($$props, 'exitY', 3, '-120%');
+
+	let currentTextIndex = $.state(0);
+	let displayedIndex = $.state(0);
+	let isSwapping = $.state(false);
+	let elementsByKey = {};
+
+	function splitIntoCharacters(s) {
+		if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+			const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+
+			return Array.from(segmenter.segment(s), (seg) => seg.segment);
+		}
+
+		return Array.from(s);
+	}
+
+	function splitText(value) {
+		if (splitBy() === 'characters') {
+			const words = value.split(' ');
+
+			return words.map((word, i) => ({
+				characters: splitIntoCharacters(word),
+				needsSpace: i !== words.length - 1
+			}));
+		}
+
+		if (splitBy() === 'words') {
+			return value.split(' ').map((word, i, arr) => ({ characters: [word], needsSpace: i !== arr.length - 1 }));
+		}
+
+		if (splitBy() === 'lines') {
+			return value.split('\n').map((line, i, arr) => ({ characters: [line], needsSpace: i !== arr.length - 1 }));
+		}
+
+		return value.split(splitBy()).map((part, i, arr) => ({ characters: [part], needsSpace: i !== arr.length - 1 }));
+	}
+
+	const elements = $.derived(() => splitText($$props.texts[$.get(displayedIndex)] ?? ''));
+	const totalChars = $.derived(() => $.get(elements).reduce((sum, w) => sum + w.characters.length, 0));
+
+	function getStaggerDelay(index, total) {
+		if (staggerFrom() === 'first') return index * staggerDuration();
+		if (staggerFrom() === 'last') return (total - 1 - index) * staggerDuration();
+
+		if (staggerFrom() === 'center') {
+			const center = Math.floor(total / 2);
+
+			return Math.abs(center - index) * staggerDuration();
+		}
+
+		if (staggerFrom() === 'random') {
+			const randomIndex = Math.floor(Math.random() * total);
+
+			return Math.abs(randomIndex - index) * staggerDuration();
+		}
+
+		return Math.abs(staggerFrom() - index) * staggerDuration();
+	}
+
+	function collectElements() {
+		const out = [];
+		let charIdx = 0;
+
+		for (const wordObj of $.get(elements)) {
+			for (let c = 0; c < wordObj.characters.length; c++) {
+				const node = elementsByKey[`${$.get(displayedIndex)}:${charIdx}`];
+
+				if (node) out.push({ node, index: charIdx });
+
+				charIdx++;
+			}
+		}
+
+		return out;
+	}
+
+	async function animateIn() {
+		const items = collectElements();
+
+		const promises = items.map(({ node, index }) => {
+			node.style.transform = `translateY(${typeof initialY() === 'number' ? initialY() + 'px' : initialY()})`;
+			node.style.opacity = '0';
+
+			const controls = animate(
+				node,
+				{
+					y: typeof animateY() === 'number' ? animateY() : animateY(),
+					opacity: 1
+				},
+				{
+					type: 'spring',
+					damping: transitionDamping(),
+					stiffness: transitionStiffness(),
+					delay: getStaggerDelay(index, $.get(totalChars))
+				}
+			);
+
+			return controls.finished ?? Promise.resolve();
+		});
+
+		await Promise.all(promises);
+	}
+
+	async function animateOut() {
+		const items = collectElements();
+
+		if (items.length === 0) return;
+
+		const promises = items.map(({ node, index }) => {
+			const controls = animate(
+				node,
+				{
+					y: typeof exitY() === 'number' ? exitY() : exitY(),
+					opacity: 0
+				},
+				{
+					type: 'spring',
+					damping: transitionDamping(),
+					stiffness: transitionStiffness(),
+					delay: getStaggerDelay(index, $.get(totalChars))
+				}
+			);
+
+			return controls.finished ?? Promise.resolve();
+		});
+
+		await Promise.all(promises);
+	}
+
+	function handleIndexChange(newIndex) {
+		$.set(currentTextIndex, newIndex, true);
+		$$props.onNext?.(newIndex);
+	}
+
+	function next() {
+		const nextIndex = $.get(currentTextIndex) === $$props.texts.length - 1
+			? loop() ? 0 : $.get(currentTextIndex)
+			: $.get(currentTextIndex) + 1;
+
+		if (nextIndex !== $.get(currentTextIndex)) handleIndexChange(nextIndex);
+	}
+
+	function previous() {
+		const prevIndex = $.get(currentTextIndex) === 0
+			? loop() ? $$props.texts.length - 1 : $.get(currentTextIndex)
+			: $.get(currentTextIndex) - 1;
+
+		if (prevIndex !== $.get(currentTextIndex)) handleIndexChange(prevIndex);
+	}
+
+	function jumpTo(index) {
+		const validIndex = Math.max(0, Math.min(index, $$props.texts.length - 1));
+
+		if (validIndex !== $.get(currentTextIndex)) handleIndexChange(validIndex);
+	}
+
+	function reset() {
+		if ($.get(currentTextIndex) !== 0) handleIndexChange(0);
+	}
+
+	$.user_effect(() => {
+		if (!auto()) return;
+
+		void rotationInterval();
+
+		const id = setInterval(() => next(), rotationInterval());
+
+		return () => clearInterval(id);
+	});
+
+	let firstRender = true;
+
+	$.user_effect(() => {
+		void $.get(displayedIndex);
+
+		if (firstRender) {
+			firstRender = false;
+			queueMicrotask(() => animateIn());
+		}
+	});
+
+	$.user_effect(() => {
+		void $.get(currentTextIndex);
+
+		if ($.get(currentTextIndex) === $.get(displayedIndex)) return;
+		if ($.get(isSwapping)) return;
+
+		$.set(isSwapping, true);
+
+		(async () => {
+			await animateOut();
+			$.set(displayedIndex, $.get(currentTextIndex), true);
+			await Promise.resolve();
+			await animateIn();
+			$.set(isSwapping, false);
+
+			if ($.get(currentTextIndex) !== $.get(displayedIndex)) {
+				const target = $.get(currentTextIndex);
+
+				queueMicrotask(() => {
+					if (target !== $.get(displayedIndex) && !$.get(isSwapping)) {
+						$.set(isSwapping, true);
+
+						(async () => {
+							await animateOut();
+							$.set(displayedIndex, target, true);
+							await Promise.resolve();
+							await animateIn();
+							$.set(isSwapping, false);
+						})();
+					}
+				});
+			}
+		})();
+	});
+
+	var $$exports = { next, previous, jumpTo, reset };
+	var span = root_3();
+	var span_1 = $.child(span);
+	var text = $.only_child(span_1, true);
+	var span_2 = $.sibling(span_1, 2);
+
+	$.each(span_2, 21, () => $.get(elements), $.index, ($$anchor, wordObj, wordIndex) => {
+		const previousCharsCount = $.derived(() => $.get(elements).slice(0, wordIndex).reduce((sum, w) => sum + w.characters.length, 0));
+		var span_3 = root_2();
+		var node_1 = $.child(span_3);
+
+		$.each(node_1, 17, () => $.get(wordObj).characters, $.index, ($$anchor, char, charIndex) => {
+			var span_4 = root();
+			var text_1 = $.only_child(span_4, true);
+
+			$.bind_this(span_4, ($$value, previousCharsCount, charIndex) => elementsByKey[`${$.get(displayedIndex)}:${previousCharsCount + charIndex}`] = $$value, (previousCharsCount, charIndex) => elementsByKey?.[`${$.get(displayedIndex)}:${previousCharsCount + charIndex}`], () => [$.get(previousCharsCount), charIndex]);
+
+			$.template_effect(() => {
+				$.set_class(span_4, 1, `text-rotate-element ${elementLevelClassName() ?? ''}`);
+				$.set_text(text_1, $.get(char));
+			});
+
+			$.append($$anchor, span_4);
+		});
+
+		var node_2 = $.sibling(node_1, 2);
+
+		{
+			var consequent = ($$anchor) => {
+				var span_5 = root_1();
+
+				$.append($$anchor, span_5);
+			};
+
+			$.if(node_2, ($$render) => {
+				if ($.get(wordObj).needsSpace) $$render(consequent);
+			});
+		}
+
+		$.reset(span_3);
+		$.template_effect(() => $.set_class(span_3, 1, `text-rotate-word ${splitLevelClassName() ?? ''}`));
+		$.append($$anchor, span_3);
+	});
+
+	$.reset(span_2);
+	$.reset(span);
+
+	$.template_effect(() => {
+		$.set_class(span, 1, `text-rotate ${mainClassName() ?? ''}`);
+		$.set_text(text, $$props.texts[$.get(currentTextIndex)]);
+		$.set_class(span_2, 1, $.clsx(splitBy() === 'lines' ? 'text-rotate-lines' : 'text-rotate'));
+
+		$.set_style(span_2, splitBy() === 'lines'
+			? 'display:flex;flex-direction:column;width:100%;'
+			: 'display:flex;flex-wrap:wrap;white-space:pre-wrap;position:relative;');
+	});
+
+	$.append($$anchor, span);
+
+	return $.pop($$exports);
+}
+=== 382 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 253,
+			"column": 3,
+			"character": 7135
+		},
+		"end": {
+			"line": 255,
+			"column": 54,
+			"character": 7252
+		}
+	}
+]
+

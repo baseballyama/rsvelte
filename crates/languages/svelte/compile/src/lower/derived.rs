@@ -4,29 +4,10 @@
 use oxc_ast::ast::Expression;
 use rsvelte_svelte_semantic::resolve::Resolution;
 
-use super::Builder;
-use super::builder::Runtime;
-
-/// Upstream's `b.thunk(value)`, except that `() => f()` stays an arrow where the component
-/// reassigns the function that `source`, the expression `value` was built from, calls.
-pub(super) fn callback<'o>(
-    b: &Builder<'o>,
-    res: &Resolution,
-    source: Option<&Expression<'_>>,
-    value: Expression<'o>,
-) -> Expression<'o> {
-    let reassigned = match source {
-        Some(Expression::CallExpression(call)) => match &call.callee {
-            Expression::Identifier(callee) => {
-                (res.symbol(callee)).is_some_and(|symbol| res.reassigned(symbol))
-            }
-            _ => false,
-        },
-        _ => false,
-    };
-    if reassigned {
-        b.arrow(b.parameters([]), value)
-    } else {
-        b.thunk(value)
-    }
+/// Whether `source` is a call of a function the component reassigns: upstream's `b.thunk` then
+/// keeps `() => f()` an arrow, so that the derived reads the function again.
+pub(super) fn calls_reassigned(res: &Resolution, source: &Expression<'_>) -> bool {
+    matches!(source, Expression::CallExpression(call)
+        if matches!(&call.callee, Expression::Identifier(callee)
+            if res.symbol(callee).is_some_and(|symbol| res.reassigned(symbol))))
 }

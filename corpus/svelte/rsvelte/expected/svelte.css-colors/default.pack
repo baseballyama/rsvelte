@@ -4457,6 +4457,74 @@
 
 === 0 pattern/ambient-names/Chart.svelte	colors.txt
 
+=== 0 pattern/async/actions-and-directives-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/await-in-a-binding-is-refused.svelte	colors.txt
+
+=== 0 pattern/async/await-in-a-directive-is-refused.svelte	colors.txt
+
+=== 0 pattern/async/awaits-that-keep-their-context.svelte	colors.txt
+
+=== 0 pattern/async/boundary-with-waiting-content.svelte	colors.txt
+
+=== 0 pattern/async/chained-conditions.svelte	colors.txt
+
+=== 0 pattern/async/component-props-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/component-reads-a-waiting-const.svelte	colors.txt
+
+=== 0 pattern/async/component-reads-a-waiting-declaration.svelte	colors.txt
+
+=== 0 pattern/async/constant-read-by-a-boundary-snippet.svelte	colors.txt
+
+=== 0 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	colors.txt
+
+=== 0 pattern/async/constants-that-wait-for-the-script.svelte	colors.txt
+
+=== 0 pattern/async/debug-reads-waiting-names.svelte	colors.txt
+
+=== 0 pattern/async/declarations-in-an-element-that-waits.svelte	colors.txt
+
+=== 0 pattern/async/dynamic-element-that-awaits-its-tag.svelte	colors.txt
+
+=== 0 pattern/async/dynamic-elements-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	colors.txt
+
+=== 0 pattern/async/head-and-title-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/inspect-tag-that-awaits.svelte	colors.txt
+
+=== 0 pattern/async/inspect-tags-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/keys-and-promises-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/lists-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/loops-that-assign-each-value.svelte	colors.txt
+
+=== 0 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	colors.txt
+
+=== 0 pattern/async/render-tag-that-awaits-its-snippet.svelte	colors.txt
+
+=== 0 pattern/async/slots-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/snippets-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/statements-of-a-waiting-script.svelte	colors.txt
+
+=== 0 pattern/async/stores-that-wait.svelte	colors.txt
+
+=== 0 pattern/async/text-and-markup.svelte	colors.txt
+
+=== 0 pattern/async/title-reads-a-waiting-name.svelte	colors.txt
+
+=== 0 pattern/async/values-of-form-elements.svelte	colors.txt
+
+=== 0 pattern/async/values-of-one-element.svelte	colors.txt
+
+=== 0 pattern/async/waterfall-comments.svelte	colors.txt
+
 === 0 pattern/bind-dashed-name.svelte	colors.txt
 
 === 0 pattern/bind-dollar-store-member-name.svelte	colors.txt

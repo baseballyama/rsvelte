@@ -1,0 +1,3437 @@
+# rsvelte pack 1
+=== 4680 src/lib/components/AiSettingsView.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { Button } from '$lib/components/ui/button';
+import { Input } from '$lib/components/ui/input';
+import { Switch } from './ui/switch';
+import { invoke } from '@tauri-apps/api/core';
+import { onMount } from 'svelte';
+import PasswordInput from './PasswordInput.svelte';
+import { uiStore } from '$lib/ui.svelte';
+
+export default function AiSettingsView($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let aiEnabled = false;
+		let apiKey = '';
+		let modelAssociations = {};
+		let isApiKeySet = false;
+
+		async function loadSettings() {
+			try {
+				isApiKeySet = await invoke('is_ai_api_key_set');
+
+				const settings = await invoke('get_ai_settings');
+
+				aiEnabled = settings.enabled;
+				modelAssociations = settings.modelAssociations ?? {};
+			} catch(error) {
+				console.error('Failed to load AI settings:', error);
+
+				uiStore.toasts.set(Date.now(), {
+					id: Date.now(),
+					title: 'Failed to load AI settings',
+					message: String(error),
+					style: 'FAILURE'
+				});
+			}
+		}
+
+		async function saveSettings() {
+			try {
+				if (apiKey) {
+					await invoke('set_ai_api_key', { key: apiKey });
+					apiKey = '';
+				}
+
+				const settingsToSave = { enabled: aiEnabled, modelAssociations };
+
+				await invoke('set_ai_settings', { settings: settingsToSave });
+				uiStore.toasts.set(Date.now(), { id: Date.now(), title: 'AI Settings Saved', style: 'SUCCESS' });
+				await loadSettings();
+			} catch(error) {
+				console.error('Failed to save AI settings:', error);
+
+				uiStore.toasts.set(Date.now(), {
+					id: Date.now(),
+					title: 'Failed to save AI settings',
+					message: String(error),
+					style: 'FAILURE'
+				});
+			}
+		}
+
+		async function clearApiKey() {
+			await invoke('clear_ai_api_key');
+			apiKey = '';
+			await loadSettings();
+		}
+
+		onMount(loadSettings);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			$$renderer.push(`<div class="mx-auto max-w-screen-md space-y-6 p-6"><div class="space-y-2"><h3 class="text-lg font-medium">General AI Settings</h3> <div class="flex items-center space-x-2">`);
+
+			Switch($$renderer, {
+				id: 'ai-enabled',
+				get checked() {
+					return aiEnabled;
+				},
+
+				set checked($$value) {
+					aiEnabled = $$value;
+					$$settled = false;
+				}
+			});
+
+			$$renderer.push(`<!----> <label for="ai-enabled" class="text-sm font-medium">Enable AI Features</label></div></div> <div class="space-y-2"><h3 class="text-lg font-medium">API Key</h3> <p class="text-muted-foreground text-sm">Your OpenRouter API key is stored securely in your system's keychain.</p> <div class="flex items-center gap-2">`);
+
+			PasswordInput($$renderer, {
+				placeholder: isApiKeySet ? '••••••••••••' : 'Enter your OpenRouter API key',
+				class: 'flex-grow',
+				get value() {
+					return apiKey;
+				},
+
+				set value($$value) {
+					apiKey = $$value;
+					$$settled = false;
+				}
+			});
+
+			$$renderer.push(`<!----> `);
+
+			if (isApiKeySet) {
+				$$renderer.push('<!--[0-->');
+
+				Button($$renderer, {
+					variant: 'destructive',
+					onclick: clearApiKey,
+					children: ($$renderer) => {
+						$$renderer.push(`<!---->Clear`);
+					},
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div></div> <div class="space-y-2"><h3 class="text-lg font-medium">Model Associations</h3> <p class="text-muted-foreground text-sm">Associate internal model identifiers with specific models available through OpenRouter.</p> <div class="grid grid-cols-[auto_1fr] items-center gap-4"><!--[-->`);
+
+			const each_array = $.ensure_array_like(Object.entries(modelAssociations));
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let [raycastModel, openRouterModel] = each_array[$$index];
+
+				$$renderer.push(`<span class="text-sm font-medium">${$.escape(raycastModel)}</span> `);
+
+				Input($$renderer, {
+					value: openRouterModel,
+					onchange: (e) => {
+						modelAssociations[raycastModel] = e.target?.value;
+					},
+					class: 'w-full'
+				});
+
+				$$renderer.push(`<!---->`);
+			}
+
+			$$renderer.push(`<!--]--></div></div> <div class="flex justify-end">`);
+
+			Button($$renderer, {
+				onclick: saveSettings,
+				children: ($$renderer) => {
+					$$renderer.push(`<!---->Save AI Settings`);
+				},
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div></div>`);
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 14889 src/lib/components/ClipboardHistoryView.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { invoke } from '@tauri-apps/api/core';
+import { onMount, tick, untrack } from 'svelte';
+import { VList } from 'virtua/svelte';
+import { Loader2 } from '@lucide/svelte';
+import ListItemBase from './nodes/shared/ListItemBase.svelte';
+import { convertFileSrc } from '@tauri-apps/api/core';
+import { writeText } from '@tauri-apps/plugin-clipboard-manager';
+import * as Select from './ui/select';
+import ActionBar from './nodes/shared/ActionBar.svelte';
+import BaseList from './BaseList.svelte';
+import HeaderInput from './HeaderInput.svelte';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import InfoList from './InfoList.svelte';
+import clipboardHistoryCommandIcon from '$lib/assets/command-clipboard-history-1616x16@2x.png?inline';
+
+export default function ClipboardHistoryView($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onBack } = $$props;
+		let allItems = [];
+		let selectedIndex = 0;
+		let searchText = '';
+		let filter = 'all';
+		let listContainerEl = null;
+		let isInitialMount = true;
+		let currentPage = 0;
+		let hasMore = true;
+		let isFetching = false;
+		let selectedItemContent = null;
+		let virtualizedLines = [];
+		let isContentLoading = false;
+
+		const displayedItems = $.derived(() => {
+			const items = [];
+			const pinned = allItems.filter((item) => item.isPinned);
+			const recent = allItems.filter((item) => !item.isPinned);
+
+			if (pinned.length > 0) {
+				items.push({ id: 'header-pinned', itemType: 'header', data: 'Pinned' });
+				pinned.forEach((item) => items.push({ id: item.id, itemType: 'item', data: item }));
+			}
+
+			if (recent.length > 0) {
+				items.push({ id: 'header-recent', itemType: 'header', data: 'Most Recent' });
+				recent.forEach((item) => items.push({ id: item.id, itemType: 'item', data: item }));
+			}
+
+			return items;
+		});
+
+		const selectedItem = $.derived(() => displayedItems()[selectedIndex]?.itemType === 'item' ? displayedItems()[selectedIndex].data : null);
+
+		const iconMap = new Map([
+			['text', 'text-16'],
+			['image', 'image-16'],
+			['color', 'swatch-16'],
+			['link', 'link-16'],
+			['file', 'blank-document-16']
+		]);
+
+		const PAGE_SIZE = 50;
+
+		const loadMoreItems = async () => {
+			if (isFetching || !hasMore) return;
+
+			isFetching = true;
+
+			try {
+				const newItems = await invoke('history_get_items', {
+					filter,
+					limit: PAGE_SIZE,
+					offset: currentPage * PAGE_SIZE,
+					searchTerm: searchText || null
+				});
+
+				if (newItems.length < PAGE_SIZE) hasMore = false;
+
+				allItems = currentPage === 0 ? newItems : [...allItems, ...newItems];
+				currentPage += 1;
+			} catch(e) {
+				console.error('Failed to fetch clipboard history:', e);
+			} finally {
+				isFetching = false;
+			}
+		};
+
+		const resetAndFetch = () => {
+			allItems = [];
+			currentPage = 0;
+			hasMore = true;
+
+			if (isFetching) return;
+
+			selectedIndex = 0;
+			tick().then(loadMoreItems);
+		};
+
+		const formatDateTime = (dateString) => `Today at ${new Date(dateString).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+
+		const handleCopy = async (item) => {
+			const content = item.contentValue ?? await invoke('history_get_item_content', { id: item.id });
+
+			await writeText(content);
+			await invoke('history_item_was_copied', { id: item.id });
+
+			const updatedItems = allItems.map((i) => i.id === item.id ? { ...i, timesCopied: i.timesCopied + 1 } : i);
+
+			allItems = updatedItems;
+		};
+
+		const handlePin = async (item) => {
+			await invoke('history_toggle_pin', { id: item.id });
+			resetAndFetch();
+		};
+
+		const handleDelete = async (item) => {
+			await invoke('history_delete_item', { id: item.id });
+			resetAndFetch();
+		};
+
+		onMount(() => {
+			const container = listContainerEl;
+
+			if (!container) return;
+
+			const onScroll = () => {
+				if (container.scrollHeight > container.clientHeight && container.scrollHeight - container.scrollTop - container.clientHeight < 200) {
+					loadMoreItems();
+				}
+			};
+
+			container.addEventListener('scroll', onScroll);
+			resetAndFetch();
+			isInitialMount = false;
+
+			return () => container.removeEventListener('scroll', onScroll);
+		});
+
+		const actions = $.derived(() => selectedItem()
+			? [
+				{
+					title: 'Copy to Clipboard',
+					handler: () => handleCopy(selectedItem())
+				},
+
+				{
+					title: selectedItem().isPinned ? 'Unpin' : 'Pin',
+					shortcut: { key: 'P', modifiers: ['cmd', 'shift'] },
+					handler: () => handlePin(selectedItem())
+				},
+
+				{
+					title: 'Delete',
+					shortcut: { key: 'x', modifiers: ['ctrl'] },
+					handler: () => handleDelete(selectedItem())
+				}
+			]
+			: []);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					{
+						function actions($$renderer) {
+							if (Select.Root) {
+								$$renderer.push('<!--[-->');
+
+								Select.Root($$renderer, {
+									type: 'single',
+									get value() {
+										return filter;
+									},
+
+									set value($$value) {
+										filter = $$value;
+										$$settled = false;
+									},
+
+									children: ($$renderer) => {
+										if (Select.Trigger) {
+											$$renderer.push('<!--[-->');
+
+											Select.Trigger($$renderer, {
+												class: 'w-32',
+												children: ($$renderer) => {
+													$$renderer.push(`<!---->${$.escape(filter === 'all'
+														? 'All Types'
+														: filter.charAt(0).toUpperCase() + filter.slice(1) + 's')}`);
+												},
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (Select.Content) {
+											$$renderer.push('<!--[-->');
+
+											Select.Content($$renderer, {
+												children: ($$renderer) => {
+													if (Select.Item) {
+														$$renderer.push('<!--[-->');
+
+														Select.Item($$renderer, {
+															value: 'all',
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->All Types`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+
+													$$renderer.push(` `);
+
+													if (Select.Item) {
+														$$renderer.push('<!--[-->');
+
+														Select.Item($$renderer, {
+															value: 'text',
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->Text`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+
+													$$renderer.push(` `);
+
+													if (Select.Item) {
+														$$renderer.push('<!--[-->');
+
+														Select.Item($$renderer, {
+															value: 'image',
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->Images`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+
+													$$renderer.push(` `);
+
+													if (Select.Item) {
+														$$renderer.push('<!--[-->');
+
+														Select.Item($$renderer, {
+															value: 'link',
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->Links`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+
+													$$renderer.push(` `);
+
+													if (Select.Item) {
+														$$renderer.push('<!--[-->');
+
+														Select.Item($$renderer, {
+															value: 'color',
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->Colors`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+												},
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+									},
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}
+
+						Header($$renderer, {
+							showBackButton: true,
+							onPopView: onBack,
+							actions,
+							children: ($$renderer) => {
+								HeaderInput($$renderer, {
+									placeholder: 'Type to filter entries...',
+									autofocus: true,
+									class: '!pl-2.5',
+									get value() {
+										return searchText;
+									},
+
+									set value($$value) {
+										searchText = $$value;
+										$$settled = false;
+									}
+								});
+							},
+							$$slots: { actions: true, default: true }
+						});
+					}
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grid grow grid-cols-[minmax(0,_1.5fr)_minmax(0,_2.5fr)] overflow-y-hidden"><div class="flex-grow overflow-y-auto border-r">`);
+
+					{
+						function itemSnippet($$renderer, { item, isSelected, onclick: itemOnClick }) {
+							if (item.itemType === 'header') {
+								$$renderer.push(`<!--[0--><h3 class="text-muted-foreground px-4 pt-2.5 pb-1 text-xs font-semibold uppercase">${$.escape(item.data)}</h3>`);
+							} else if (item.itemType === 'item') {
+								$$renderer.push('<!--[1-->');
+
+								const clipboardItem = item.data;
+
+								$$renderer.push(`<button class="w-full">`);
+
+								ListItemBase($$renderer, {
+									icon: iconMap.get(clipboardItem.contentType) ?? 'question-mark-circle-16',
+									title: clipboardItem.preview ?? clipboardItem.contentValue ?? '',
+									isSelected
+								});
+
+								$$renderer.push(`<!----></button>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						BaseList($$renderer, {
+							items: displayedItems(),
+							onenter: (item) => handleCopy(item.data),
+							isItemSelectable: (item) => item.itemType === 'item',
+							get selectedIndex() {
+								return selectedIndex;
+							},
+
+							set selectedIndex($$value) {
+								selectedIndex = $$value;
+								$$settled = false;
+							},
+							itemSnippet,
+							$$slots: { itemSnippet: true }
+						});
+					}
+
+					$$renderer.push(`<!----> `);
+
+					if (isFetching && allItems.length > 0) {
+						$$renderer.push(`<!--[0--><div class="text-muted-foreground flex h-10 items-center justify-center">`);
+						Loader2($$renderer, { class: 'size-4 animate-spin' });
+						$$renderer.push(`<!----></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div> <div class="flex flex-col overflow-y-hidden">`);
+
+					if (selectedItem()) {
+						$$renderer.push(`<!--[0--><div class="relative flex-grow overflow-y-auto p-4">`);
+
+						if (isContentLoading) {
+							$$renderer.push(`<!--[0--><div class="bg-background/50 absolute inset-0 z-10 flex items-center justify-center backdrop-blur-sm">`);
+							Loader2($$renderer, { class: 'text-muted-foreground size-6 animate-spin' });
+							$$renderer.push(`<!----></div>`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--> `);
+
+						if (selectedItemContent) {
+							$$renderer.push('<!--[0-->');
+
+							if (selectedItem().contentType === 'color') {
+								$$renderer.push(`<!--[0--><div class="flex flex-col items-center justify-center gap-4 py-8"><div class="size-24 rounded-full border"${$.attr_style('', { 'background-color': selectedItemContent })}></div> <p class="font-mono text-lg">${$.escape(selectedItemContent)}</p></div>`);
+							} else if (selectedItem().contentType === 'image') {
+								$$renderer.push(`<!--[1--><img${$.attr('src', convertFileSrc(selectedItemContent))} alt="Clipboard content" class="mx-auto max-h-full max-w-full rounded-lg object-contain"/>`);
+							} else if (virtualizedLines.length > 0) {
+								$$renderer.push(`<!--[2--><div class="h-full font-mono text-sm">`);
+
+								{
+									function children($$renderer, item) {
+										$$renderer.push(`<div class="whitespace-pre">${$.escape(item)}</div>`);
+									}
+
+									VList($$renderer, { data: virtualizedLines, children, $$slots: { default: true } });
+								}
+
+								$$renderer.push(`<!----></div>`);
+							} else if (selectedItem().contentType === 'text') {
+								$$renderer.push(`<!--[3--><div class="rounded bg-black/10 p-4 font-mono text-sm whitespace-pre-wrap">${$.escape(selectedItemContent)}</div>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]-->`);
+						} else {
+							$$renderer.push('<!--[-1-->');
+						}
+
+						$$renderer.push(`<!--]--></div> `);
+
+						InfoList($$renderer, {
+							title: 'Information',
+							items: [
+								{
+									label: 'Application',
+									value: selectedItem().sourceAppName ?? 'Unknown'
+								},
+
+								{
+									label: 'Content type',
+									value: selectedItem().contentType.charAt(0).toUpperCase() + selectedItem().contentType.slice(1)
+								},
+								{ label: 'Times copied', value: selectedItem().timesCopied },
+								{
+									label: 'Last copied',
+									value: formatDateTime(selectedItem().lastCopiedAt)
+								},
+
+								{
+									label: 'First copied',
+									value: formatDateTime(selectedItem().firstCopiedAt)
+								}
+							]
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				}
+
+				function footer($$renderer) {
+					if (selectedItem()) {
+						$$renderer.push('<!--[0-->');
+
+						ActionBar($$renderer, {
+							actions: actions(),
+							icon: clipboardHistoryCommandIcon,
+							title: 'Clipboard History'
+						});
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 382 src/lib/components/ClipboardHistoryView.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 272,
+			"column": 7,
+			"character": 8007
+		},
+		"end": {
+			"line": 272,
+			"column": 58,
+			"character": 8058
+		}
+	}
+]
+
+=== 8658 src/lib/components/Extensions.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { ExtensionSchema } from '$lib/store';
+import { invoke } from '@tauri-apps/api/core';
+import ExtensionListView from './extensions/ExtensionListView.svelte';
+import ExtensionDetailView from './extensions/ExtensionDetailView.svelte';
+import ImageLightbox from './extensions/ImageLightbox.svelte';
+import CategoryFilter from './extensions/CategoryFilter.svelte';
+import { extensionsStore } from './extensions/store.svelte';
+import HeaderInput from './HeaderInput.svelte';
+import { viewManager } from '$lib/viewManager.svelte';
+import ExtensionInstallConfirm from './extensions/ExtensionInstallConfirm.svelte';
+import { fetch } from '@tauri-apps/plugin-http';
+import ActionBar from '$lib/components/nodes/shared/ActionBar.svelte';
+import { openUrl } from '@tauri-apps/plugin-opener';
+import { writeText } from '@tauri-apps/plugin-clipboard-manager';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import storeCommandIcon from '$lib/assets/command-store-1616x16@2x.png?inline';
+
+export default function Extensions($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onBack, onInstall } = $$props;
+		let selectedExtension = null;
+		let detailedExtension = null;
+		let isDetailLoading = false;
+		let expandedImageUrl = null;
+		let isInstalling = false;
+		let vlistInstance = null;
+		let showConfirmationDialog = false;
+		let confirmationViolations = [];
+		let extensionForConfirmation = null;
+		let displayedItems = [];
+		const selectedListItem = $.derived(() => displayedItems[extensionsStore.selectedIndex]);
+		const selectedListExtension = $.derived(() => selectedListItem()?.itemType === 'item' ? selectedListItem().data : null);
+
+		const handleScroll = () => {
+			if (!vlistInstance) return;
+
+			if (vlistInstance.getScrollSize() - vlistInstance.getScrollOffset() - vlistInstance.getViewportSize() < 500) {
+				extensionsStore.loadMore();
+			}
+		};
+
+		function handleOpenInBrowser() {
+			if (!selectedListExtension()) return;
+
+			const { author, name: slug } = selectedListExtension();
+
+			openUrl(`https://raycast.com/${author.handle}/${slug}`);
+		}
+
+		function handleCopyExtensionUrl() {
+			if (!selectedListExtension()) return;
+
+			const { author, name: slug } = selectedListExtension();
+
+			writeText(`https://raycast.com/${author.handle}/${slug}`);
+		}
+
+		function handleViewReadme() {
+			if (!selectedListExtension() || !selectedListExtension().readme_url) return;
+
+			openUrl(selectedListExtension().readme_url);
+		}
+
+		function handleViewSourceCode() {
+			if (!selectedListExtension() || !selectedListExtension().source_url) return;
+
+			openUrl(selectedListExtension().source_url);
+		}
+
+		async function installExtension(extensionToInstall) {
+			if (isInstalling) return;
+
+			isInstalling = true;
+
+			try {
+				const result = await invoke('install_extension', {
+					downloadUrl: extensionToInstall.download_url,
+					slug: extensionToInstall.name,
+					force: false
+				});
+
+				if (result.status === 'success') {
+					onInstall();
+				} else if (result.status === 'requiresConfirmation' && result.violations) {
+					extensionForConfirmation = extensionToInstall;
+					confirmationViolations = result.violations;
+					showConfirmationDialog = true;
+				}
+			} catch(e) {
+				console.error('Installation failed', e);
+			} finally {
+				isInstalling = false;
+			}
+		}
+
+		async function handleInstall() {
+			const extensionToInstall = detailedExtension || selectedExtension;
+
+			if (extensionToInstall) {
+				await installExtension(extensionToInstall);
+			}
+		}
+
+		async function handleForceInstall() {
+			showConfirmationDialog = false;
+
+			const extensionToInstall = extensionForConfirmation;
+
+			if (!extensionToInstall) return;
+
+			isInstalling = true;
+
+			try {
+				await invoke('install_extension', {
+					downloadUrl: extensionToInstall.download_url,
+					slug: extensionToInstall.name,
+					force: true
+				});
+
+				onInstall();
+			} catch(e) {
+				console.error('Forced installation failed', e);
+			} finally {
+				isInstalling = false;
+			}
+		}
+
+		const actions = $.derived(() => selectedListExtension()
+			? [
+				{
+					title: 'Show Details',
+					handler: () => selectedExtension = selectedListExtension()
+				},
+
+				{
+					title: isInstalling ? 'Installing...' : 'Install Extension',
+					handler: () => installExtension(selectedListExtension()),
+					disabled: isInstalling
+				},
+
+				{
+					title: 'Open in Browser',
+					shortcut: { key: 'o', modifiers: ['opt', 'ctrl'] },
+					handler: handleOpenInBrowser
+				},
+
+				{
+					title: 'Copy Extension URL',
+					shortcut: { key: '.', modifiers: ['ctrl'] },
+					handler: handleCopyExtensionUrl
+				},
+
+				{
+					title: 'View README',
+					shortcut: { key: 'r', modifiers: ['opt', 'shift', 'ctrl'] },
+					handler: handleViewReadme,
+					disabled: !selectedListExtension().readme_url
+				},
+
+				{
+					title: 'View Source Code',
+					shortcut: { key: 'o', modifiers: ['shift', 'ctrl'] },
+					handler: handleViewSourceCode,
+					disabled: !selectedListExtension().source_url
+				}
+			]
+			: []);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					{
+						function actions($$renderer) {
+							if (!selectedExtension) {
+								$$renderer.push('<!--[0-->');
+								CategoryFilter($$renderer, {});
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						Header($$renderer, {
+							showBackButton: true,
+							onPopView: () => selectedExtension ? selectedExtension = null : onBack(),
+							isLoading: extensionsStore.isLoading && !selectedExtension || isDetailLoading,
+							actions,
+							children: ($$renderer) => {
+								if (!selectedExtension) {
+									$$renderer.push('<!--[0-->');
+
+									HeaderInput($$renderer, {
+										placeholder: 'Search Store for extensions...',
+										autofocus: true,
+										class: '!pl-2.5',
+										get value() {
+											return extensionsStore.searchText;
+										},
+
+										set value($$value) {
+											extensionsStore.searchText = $$value;
+											$$settled = false;
+										}
+									});
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]-->`);
+							},
+							$$slots: { actions: true, default: true }
+						});
+					}
+				}
+
+				function content($$renderer) {
+					if (selectedExtension) {
+						$$renderer.push('<!--[0-->');
+
+						const extensionToShow = detailedExtension || selectedExtension;
+
+						ExtensionDetailView($$renderer, {
+							extension: extensionToShow,
+							isInstalling,
+							onInstall: handleInstall,
+							onOpenLightbox: (imageUrl) => expandedImageUrl = imageUrl
+						});
+					} else {
+						$$renderer.push(`<!--[-1--><div class="grow overflow-y-auto" role="listbox"${$.attr('tabindex', -1)}>`);
+
+						ExtensionListView($$renderer, {
+							items: displayedItems,
+							onSelect: (ext) => selectedExtension = ext,
+							onScroll: handleScroll,
+							get vlistInstance() {
+								return vlistInstance;
+							},
+
+							set vlistInstance($$value) {
+								vlistInstance = $$value;
+								$$settled = false;
+							}
+						});
+
+						$$renderer.push(`<!----></div>`);
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				function footer($$renderer) {
+					if (!selectedExtension && selectedListExtension()) {
+						$$renderer.push('<!--[0-->');
+						ActionBar($$renderer, { title: 'Store', icon: storeCommandIcon, actions: actions() });
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+
+			$$renderer.push(`<!----> `);
+
+			if (expandedImageUrl) {
+				$$renderer.push('<!--[0-->');
+
+				ImageLightbox($$renderer, {
+					imageUrl: expandedImageUrl,
+					onClose: () => expandedImageUrl = null
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			ExtensionInstallConfirm($$renderer, {
+				violations: confirmationViolations,
+				onconfirm: handleForceInstall,
+				oncancel: () => showConfirmationDialog = false,
+				get open() {
+					return showConfirmationDialog;
+				},
+
+				set open($$value) {
+					showConfirmationDialog = $$value;
+					$$settled = false;
+				}
+			});
+
+			$$renderer.push(`<!---->`);
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 382 src/lib/components/Extensions.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 293,
+			"column": 3,
+			"character": 8866
+		},
+		"end": {
+			"line": 293,
+			"column": 68,
+			"character": 8931
+		}
+	}
+]
+
+=== 6682 src/lib/components/FileSearchView.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { invoke } from '@tauri-apps/api/core';
+import { tick, untrack } from 'svelte';
+import { Loader2, Folder, File } from '@lucide/svelte';
+import ListItemBase from './nodes/shared/ListItemBase.svelte';
+import { writeText } from '@tauri-apps/plugin-clipboard-manager';
+import ActionBar from './nodes/shared/ActionBar.svelte';
+import BaseList from './BaseList.svelte';
+import { open } from '@tauri-apps/plugin-shell';
+import { focusManager } from '$lib/focus.svelte';
+import HeaderInput from './HeaderInput.svelte';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import InfoList from './InfoList.svelte';
+import fileSearchCommandIcon from '$lib/assets/command-file-search-1616x16@2x.png?inline';
+
+export default function FileSearchView($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		// unix timestamp
+		let { onBack } = $$props;
+
+		let searchResults = [];
+		let selectedIndex = 0;
+		let searchText = '';
+		let isFetching = false;
+		let searchInputEl = null;
+		const selectedItem = $.derived(() => searchResults[selectedIndex]);
+
+		const fetchFiles = async () => {
+			if (isFetching) return;
+
+			isFetching = true;
+
+			try {
+				const newItems = await invoke('search_files', { term: searchText });
+
+				searchResults = newItems;
+
+				if (selectedIndex >= newItems.length) {
+					selectedIndex = 0;
+				}
+			} catch(e) {
+				console.error('Failed to fetch files:', e);
+			} finally {
+				isFetching = false;
+			}
+		};
+
+		const formatDateTime = (timestamp) => {
+			const date = new Date(timestamp * 1000);
+
+			if (date.getFullYear() < 1971) return 'N/A';
+
+			return date.toLocaleString();
+		};
+
+		const handleOpen = async (item) => {
+			await open(item.path);
+			onBack();
+		};
+
+		const handleShow = async (item) => {
+			await invoke('show_in_finder', { path: item.path });
+		};
+
+		const handleCopyPath = async (item) => {
+			await writeText(item.path);
+		};
+
+		const handleDelete = async (item) => {
+			await invoke('trash', { paths: [item.path] });
+			fetchFiles();
+		};
+
+		const actions = $.derived(() => selectedItem()
+			? [
+				{ title: 'Open', handler: () => handleOpen(selectedItem()) },
+				{
+					title: 'Show in File Manager',
+					shortcut: { key: 'Enter', modifiers: ['cmd'] },
+					handler: () => handleShow(selectedItem())
+				},
+
+				{
+					title: 'Copy Path',
+					shortcut: { key: 'c', modifiers: ['ctrl'] },
+					handler: () => handleCopyPath(selectedItem())
+				},
+
+				{
+					title: 'Move to Trash',
+					shortcut: { key: 'x', modifiers: ['ctrl'] },
+					handler: () => handleDelete(selectedItem())
+				}
+			]
+			: []);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					Header($$renderer, {
+						showBackButton: true,
+						onPopView: onBack,
+						children: ($$renderer) => {
+							HeaderInput($$renderer, {
+								placeholder: 'Search for files and folders...',
+								autofocus: true,
+								class: '!pl-2.5',
+								get value() {
+									return searchText;
+								},
+
+								set value($$value) {
+									searchText = $$value;
+									$$settled = false;
+								},
+
+								get ref() {
+									return searchInputEl;
+								},
+
+								set ref($$value) {
+									searchInputEl = $$value;
+									$$settled = false;
+								}
+							});
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grid grow grid-cols-[minmax(0,_1.5fr)_minmax(0,_2.5fr)] overflow-y-hidden"><div class="flex-grow overflow-y-auto border-r">`);
+
+					if (isFetching && searchResults.length === 0) {
+						$$renderer.push(`<!--[0--><div class="text-muted-foreground flex h-full items-center justify-center">`);
+						Loader2($$renderer, { class: 'size-6 animate-spin' });
+						$$renderer.push(`<!----></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--> `);
+
+					{
+						function itemSnippet($$renderer, { item, isSelected, onclick }) {
+							$$renderer.push(`<button class="w-full text-left">`);
+
+							ListItemBase($$renderer, {
+								icon: item.fileType === 'directory' ? 'folder-16' : 'blank-document-16',
+								title: item.name,
+								subtitle: item.parentPath,
+								isSelected
+							});
+
+							$$renderer.push(`<!----></button>`);
+						}
+
+						BaseList($$renderer, {
+							items: searchResults.map((item) => ({ ...item, id: item.path })),
+							onenter: (item) => handleOpen(item),
+							get selectedIndex() {
+								return selectedIndex;
+							},
+
+							set selectedIndex($$value) {
+								selectedIndex = $$value;
+								$$settled = false;
+							},
+							itemSnippet,
+							$$slots: { itemSnippet: true }
+						});
+					}
+
+					$$renderer.push(`<!----></div> <div class="flex flex-col overflow-y-hidden">`);
+
+					if (selectedItem()) {
+						$$renderer.push(`<!--[0--><div class="flex h-full flex-col items-center justify-center p-4"><div class="mb-4">`);
+
+						if (selectedItem().fileType === 'directory') {
+							$$renderer.push('<!--[0-->');
+							Folder($$renderer, { class: 'size-24 text-gray-500' });
+						} else {
+							$$renderer.push('<!--[-1-->');
+							File($$renderer, { class: 'size-24 text-gray-500' });
+						}
+
+						$$renderer.push(`<!--]--></div> <p class="text-xl font-semibold">${$.escape(selectedItem().name)}</p> <p class="text-muted-foreground text-sm">${$.escape(selectedItem().path)}</p></div> `);
+
+						InfoList($$renderer, {
+							title: 'Information',
+							items: [
+								{
+									label: 'Type',
+									value: selectedItem().fileType.charAt(0).toUpperCase() + selectedItem().fileType.slice(1)
+								},
+
+								{
+									label: 'Last Modified',
+									value: formatDateTime(selectedItem().lastModified)
+								}
+							]
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				}
+
+				function footer($$renderer) {
+					if (selectedItem()) {
+						$$renderer.push('<!--[0-->');
+
+						ActionBar($$renderer, {
+							actions: actions(),
+							icon: fileSearchCommandIcon,
+							title: 'Search Files'
+						});
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 6428 src/lib/components/ImportSnippets.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { open } from '@tauri-apps/plugin-dialog';
+import { readTextFile } from '@tauri-apps/plugin-fs';
+import { invoke } from '@tauri-apps/api/core';
+import { Button } from '$lib/components/ui/button';
+import Icon from '$lib/components/Icon.svelte';
+import { ArrowLeft, CheckCircle, Info, ArrowRight, Loader2 } from '@lucide/svelte';
+import ActionBar from '$lib/components/nodes/shared/ActionBar.svelte';
+import { onMount } from 'svelte';
+import snippetIcon from '$lib/assets/snippets-package-1616x16@2x.png?inline';
+
+export default function ImportSnippets($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onBack, snippetsToImport = null } = $$props;
+		let importState = 'idle';
+		let result = null;
+		let error = null;
+
+		async function importFromData(snippets) {
+			try {
+				importState = 'importing';
+				error = null;
+
+				const jsonContent = JSON.stringify(snippets);
+				const importResult = await invoke('import_snippets', { jsonContent });
+
+				result = importResult;
+				importState = 'result';
+			} catch(e) {
+				const err = e instanceof Error ? e.message : String(e);
+
+				error = err.startsWith('Command import_snippets failed:')
+					? err.substring(('Command import_snippets failed:').length).trim()
+					: err;
+
+				importState = 'error';
+			}
+		}
+
+		async function selectAndImportFile() {
+			try {
+				const selected = await open({
+					multiple: false,
+					filters: [{ name: 'JSON', extensions: ['json'] }]
+				});
+
+				if (typeof selected === 'string') {
+					importState = 'importing';
+					error = null;
+
+					const jsonContent = await readTextFile(selected);
+					const importResult = await invoke('import_snippets', { jsonContent });
+
+					result = importResult;
+					importState = 'result';
+				}
+			} catch(e) {
+				const err = e instanceof Error ? e.message : String(e);
+
+				error = err.startsWith('Command import_snippets failed:')
+					? err.substring(('Command import_snippets failed:').length).trim()
+					: err;
+
+				importState = 'error';
+			}
+		}
+
+		onMount(() => {
+			if (snippetsToImport && snippetsToImport.length > 0) {
+				importFromData(snippetsToImport);
+			}
+		});
+
+		$$renderer.push(`<div class="text-foreground flex h-screen flex-col"><header class="absolute top-4 left-4 z-10">`);
+
+		Button($$renderer, {
+			variant: 'ghost',
+			size: 'icon',
+			class: 'rounded-full text-white/80',
+			onclick: onBack,
+			children: ($$renderer) => {
+				ArrowLeft($$renderer, { class: 'size-5' });
+			},
+			$$slots: { default: true }
+		});
+
+		$$renderer.push(`<!----></header> <div class="flex flex-1 flex-col items-center justify-center p-6 text-center text-white"><div class="relative mb-2 flex h-20 w-20 items-center justify-center"><div class="absolute z-10 flex size-14 items-center justify-center rounded-[22px]"${$.attr_style('', { 'background-color': '#F94144' })}>`);
+		Icon($$renderer, { icon: 'snippets-16', class: 'size-8 text-white' });
+		$$renderer.push(`<!----></div></div> <h1 class="mb-2 text-4xl font-bold">Import Snippets</h1> `);
+
+		if (importState === 'idle' && !snippetsToImport) {
+			$$renderer.push(`<!--[0--><p class="mb-4 text-lg text-white/70">Learn more about supported JSON format <a href="https://manual.raycast.com/snippets/how-to-import-snippets" class="font-medium text-white hover:underline">here</a>.</p>`);
+		} else if (importState === 'importing') {
+			$$renderer.push(`<!--[1--><p class="mb-4 text-lg text-white/70">Importing snippets...</p>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (importState === 'result' && result) {
+			$$renderer.push(`<!--[0--><div class="my-4 space-y-3 text-left text-sm"><div class="flex items-center gap-2">`);
+			CheckCircle($$renderer, { class: 'size-4 text-green-400' });
+			$$renderer.push(`<!----> <span>${$.escape(result.snippetsAdded)} snippets added</span></div> `);
+
+			if (result.duplicatesSkipped > 0) {
+				$$renderer.push(`<!--[0--><div class="flex items-center gap-2">`);
+				Info($$renderer, { class: 'size-4 text-gray-400' });
+				$$renderer.push(`<!----> <span>${$.escape(result.duplicatesSkipped)} duplicates skipped</span></div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (importState === 'error') {
+			$$renderer.push(`<!--[0--><p class="my-4 max-w-md text-red-400">${$.escape(error)}</p>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div> `);
+
+		{
+			function primaryAction($$renderer) {
+				if (importState === 'result') {
+					$$renderer.push('<!--[0-->');
+
+					Button($$renderer, {
+						class: 'bg-white/10 text-white hover:bg-white/20',
+						onclick: () => {
+							onBack();
+						},
+
+						children: ($$renderer) => {
+							$$renderer.push(`<!---->Go to Search Snippets `);
+							ArrowRight($$renderer, { class: 'ml-2 size-4' });
+							$$renderer.push(`<!---->`);
+						},
+						$$slots: { default: true }
+					});
+				} else if (importState === 'error') {
+					$$renderer.push('<!--[1-->');
+
+					Button($$renderer, {
+						class: 'bg-white/10 text-white hover:bg-white/20',
+						onclick: () => {
+							if (snippetsToImport) {
+								importFromData(snippetsToImport);
+							} else {
+								importState = 'idle';
+								error = null;
+							}
+						},
+
+						children: ($$renderer) => {
+							$$renderer.push(`<!---->Try Again`);
+						},
+						$$slots: { default: true }
+					});
+				} else {
+					$$renderer.push('<!--[-1-->');
+
+					Button($$renderer, {
+						class: 'bg-white/10 text-white hover:bg-white/20',
+						onclick: selectAndImportFile,
+						disabled: importState === 'importing' || !!snippetsToImport,
+						children: ($$renderer) => {
+							if (importState === 'importing') {
+								$$renderer.push('<!--[0-->');
+								Loader2($$renderer, { class: 'mr-2 size-4 animate-spin' });
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--> ${$.escape(importState === 'importing' ? 'Importing...' : 'Select File')}`);
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			ActionBar($$renderer, {
+				title: 'Import Snippets',
+				icon: snippetIcon,
+				primaryAction,
+				$$slots: { primaryAction: true }
+			});
+		}
+
+		$$renderer.push(`<!----></div>`);
+	});
+}
+=== 7957 src/lib/components/QuicklinkForm.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { invoke } from '@tauri-apps/api/core';
+import { onMount } from 'svelte';
+import { Button } from '$lib/components/ui/button';
+import { Input } from '$lib/components/ui/input';
+import { Textarea } from '$lib/components/ui/textarea';
+import * as Select from '$lib/components/ui/select';
+import Icon from '$lib/components/Icon.svelte';
+import { Save } from '@lucide/svelte';
+import { quicklinksStore } from '$lib/quicklinks.svelte';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import ActionBar from './nodes/shared/ActionBar.svelte';
+import quicklinkIcon from '$lib/assets/quicklinks-package-1616x16@2x.png?inline';
+
+export default function QuicklinkForm($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { quicklink, onBack, onSave } = $$props;
+		let name = quicklink?.name ?? '';
+		let link = quicklink?.link ?? '';
+		let application = quicklink?.application ?? 'Default';
+		let icon = quicklink?.icon ?? 'link-16';
+		let applications = [];
+		let error = '';
+
+		onMount(async () => {
+			try {
+				applications = await invoke('get_installed_apps');
+			} catch(e) {
+				console.error('Failed to fetch installed apps:', e);
+			}
+		});
+
+		async function handleSave() {
+			if (!name.trim()) {
+				error = 'Name cannot be empty';
+
+				return;
+			}
+
+			error = '';
+
+			const data = {
+				name,
+				link,
+				application: application === 'Default' ? undefined : application,
+				icon: icon === 'link-16' ? undefined : icon
+			};
+
+			try {
+				if (quicklink) {
+					await quicklinksStore.update(quicklink.id, data);
+				} else {
+					await quicklinksStore.create(data);
+				}
+
+				onSave();
+			} catch(e) {
+				error = e instanceof Error ? e.message : String(e);
+			}
+		}
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					Header($$renderer, {
+						showBackButton: true,
+						onPopView: onBack,
+						children: ($$renderer) => {
+							$$renderer.push(`<div class="flex items-center gap-3 !pl-2.5">`);
+							Icon($$renderer, { icon: 'link-16', class: 'size-6' });
+							$$renderer.push(`<!----> <h1 class="text-lg font-medium">${$.escape(quicklink ? 'Edit Quicklink' : 'Create Quicklink')}</h1></div>`);
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grow overflow-y-auto p-6"><div class="mx-auto max-w-xl space-y-6"><div class="grid grid-cols-[120px_1fr] items-center gap-4"><label for="name" class="text-right text-sm text-gray-400">Name</label> `);
+
+					Input($$renderer, {
+						id: 'name',
+						placeholder: 'Quicklink name',
+						get value() {
+							return name;
+						},
+
+						set value($$value) {
+							name = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----></div> <div class="grid grid-cols-[120px_1fr] items-start gap-4"><label for="link" class="pt-2 text-right text-sm text-gray-400">Link</label> <div>`);
+
+					Textarea($$renderer, {
+						id: 'link',
+						placeholder: 'https://google.com/search?q={argument}',
+						get value() {
+							return link;
+						},
+
+						set value($$value) {
+							link = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----> <p class="text-muted-foreground mt-1 text-xs">Include <span class="text-foreground font-mono">{argument}</span> for context like
+							the selected or copied text in the link.</p></div></div> <div class="grid grid-cols-[120px_1fr] items-center gap-4"><label for="open-with" class="text-right text-sm text-gray-400">Open With</label> `);
+
+					if (Select.Root) {
+						$$renderer.push('<!--[-->');
+
+						Select.Root($$renderer, {
+							type: 'single',
+							get value() {
+								return application;
+							},
+
+							set value($$value) {
+								application = $$value;
+								$$settled = false;
+							},
+
+							children: ($$renderer) => {
+								if (Select.Trigger) {
+									$$renderer.push('<!--[-->');
+
+									Select.Trigger($$renderer, {
+										id: 'open-with',
+										class: 'w-full',
+										children: ($$renderer) => {
+											const selectedApp = applications.find((a) => a.exec === application);
+
+											$$renderer.push(`<!---->${$.escape(selectedApp?.name ?? 'Default')}`);
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push('<!--]-->');
+								} else {
+									$$renderer.push('<!--[!-->');
+									$$renderer.push('<!--]-->');
+								}
+
+								$$renderer.push(` `);
+
+								if (Select.Content) {
+									$$renderer.push('<!--[-->');
+
+									Select.Content($$renderer, {
+										children: ($$renderer) => {
+											if (Select.Item) {
+												$$renderer.push('<!--[-->');
+
+												Select.Item($$renderer, {
+													value: 'Default',
+													children: ($$renderer) => {
+														$$renderer.push(`<!---->Default`);
+													},
+													$$slots: { default: true }
+												});
+
+												$$renderer.push('<!--]-->');
+											} else {
+												$$renderer.push('<!--[!-->');
+												$$renderer.push('<!--]-->');
+											}
+
+											$$renderer.push(` <!--[-->`);
+
+											const each_array = $.ensure_array_like(applications);
+
+											for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+												let app = each_array[$$index];
+
+												if (Select.Item) {
+													$$renderer.push('<!--[-->');
+
+													Select.Item($$renderer, {
+														value: app.exec,
+														children: ($$renderer) => {
+															$$renderer.push(`<!---->${$.escape(app.name)}`);
+														},
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											}
+
+											$$renderer.push(`<!--]-->`);
+										},
+										$$slots: { default: true }
+									});
+
+									$$renderer.push('<!--]-->');
+								} else {
+									$$renderer.push('<!--[!-->');
+									$$renderer.push('<!--]-->');
+								}
+							},
+							$$slots: { default: true }
+						});
+
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+
+					$$renderer.push(`</div> <div class="grid grid-cols-[120px_1fr] items-center gap-4"><label for="icon" class="text-right text-sm text-gray-400">Icon</label> `);
+
+					Input($$renderer, {
+						id: 'icon',
+						placeholder: 'link-16',
+						get value() {
+							return icon;
+						},
+
+						set value($$value) {
+							icon = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----></div> `);
+
+					if (error) {
+						$$renderer.push(`<!--[0--><p class="text-center text-red-500">${$.escape(error)}</p>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				}
+
+				function footer($$renderer) {
+					{
+						function primaryAction($$renderer, { props }) {
+							Button($$renderer, $.spread_props([
+								props,
+								{
+									onclick: handleSave,
+									children: ($$renderer) => {
+										Save($$renderer, { class: 'mr-2 size-4' });
+										$$renderer.push(`<!----> Save Quicklink`);
+									},
+									$$slots: { default: true }
+								}
+							]));
+						}
+
+						ActionBar($$renderer, {
+							icon: quicklinkIcon,
+							title: 'Create Quicklink',
+							primaryAction,
+							$$slots: { primaryAction: true }
+						});
+					}
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 1872 src/lib/components/QuicklinkForm.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 30,
+			"column": 19,
+			"character": 964
+		},
+		"end": {
+			"line": 30,
+			"column": 28,
+			"character": 973
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 31,
+			"column": 19,
+			"character": 1007
+		},
+		"end": {
+			"line": 31,
+			"column": 28,
+			"character": 1016
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 32,
+			"column": 26,
+			"character": 1057
+		},
+		"end": {
+			"line": 32,
+			"column": 35,
+			"character": 1066
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `quicklink`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 33,
+			"column": 19,
+			"character": 1114
+		},
+		"end": {
+			"line": 33,
+			"column": 28,
+			"character": 1123
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 109,
+			"column": 7,
+			"character": 3336
+		},
+		"end": {
+			"line": 109,
+			"column": 78,
+			"character": 3407
+		}
+	}
+]
+
+=== 7275 src/lib/components/SearchSnippets.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { invoke } from '@tauri-apps/api/core';
+import { onMount, untrack } from 'svelte';
+import { Loader2 } from '@lucide/svelte';
+import ListItemBase from './nodes/shared/ListItemBase.svelte';
+import ActionBar from './nodes/shared/ActionBar.svelte';
+import BaseList from './BaseList.svelte';
+import HeaderInput from './HeaderInput.svelte';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import InfoList from './InfoList.svelte';
+import snippetIcon from '$lib/assets/snippets-package-1616x16@2x.png?inline';
+
+export default function SearchSnippets($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onBack } = $$props;
+		let snippets = [];
+		let selectedIndex = 0;
+		let searchText = '';
+		let isFetching = false;
+
+		const displayedItems = $.derived(() => {
+			const items = [];
+			let lastHeader = '';
+			const today = new Date();
+
+			today.setHours(0, 0, 0, 0);
+
+			const yesterday = new Date(today);
+
+			yesterday.setDate(yesterday.getDate() - 1);
+
+			for (const snippet of snippets) {
+				const snippetDate = new Date(snippet.updatedAt);
+				let header = '';
+				const snippetDay = new Date(snippetDate);
+
+				snippetDay.setHours(0, 0, 0, 0);
+
+				if (snippetDay.getTime() === today.getTime()) {
+					header = 'Today';
+				} else if (snippetDay.getTime() === yesterday.getTime()) {
+					header = 'Yesterday';
+				} else {
+					header = snippetDay.toLocaleDateString(undefined, { year: 'numeric', month: 'long' });
+				}
+
+				if (header !== lastHeader) {
+					items.push({ id: `header-${header}`, itemType: 'header', data: header });
+					lastHeader = header;
+				}
+
+				items.push({ id: snippet.id, itemType: 'item', data: snippet });
+			}
+
+			return items;
+		});
+
+		const selectedItem = $.derived(() => displayedItems()[selectedIndex]?.itemType === 'item' ? displayedItems()[selectedIndex].data : null);
+
+		const fetchSnippets = async () => {
+			if (isFetching) return;
+
+			isFetching = true;
+
+			try {
+				const newItems = await invoke('list_snippets', { searchTerm: searchText || null });
+
+				snippets = newItems;
+
+				if (selectedIndex >= newItems.length) {
+					selectedIndex = 0;
+				}
+			} catch(e) {
+				console.error('Failed to fetch snippets:', e);
+			} finally {
+				isFetching = false;
+			}
+		};
+
+		const formatDateTime = (dateString) => {
+			const date = new Date(dateString);
+
+			if (date.getFullYear() < 1971) return 'Never';
+
+			return `Today at ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+		};
+
+		const handlePaste = async (item) => {
+			await invoke('paste_snippet_content', { content: item.content });
+			await invoke('snippet_was_used', { id: item.id });
+
+			const updatedItems = snippets.map((i) => i.id === item.id
+				? {
+					...i,
+					timesUsed: i.timesUsed + 1,
+					lastUsedAt: new Date().toISOString()
+				}
+				: i);
+
+			snippets = updatedItems;
+			onBack();
+		};
+
+		const handleDelete = async (item) => {
+			await invoke('delete_snippet', { id: item.id });
+			fetchSnippets();
+		};
+
+		onMount(() => {
+			fetchSnippets();
+		});
+
+		const actions = $.derived(() => selectedItem()
+			? [
+				{ title: 'Paste', handler: () => handlePaste(selectedItem()) },
+				{
+					title: 'Delete',
+					shortcut: { key: 'x', modifiers: ['ctrl'] },
+					handler: () => handleDelete(selectedItem())
+				}
+			]
+			: []);
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					Header($$renderer, {
+						showBackButton: true,
+						onPopView: onBack,
+						children: ($$renderer) => {
+							HeaderInput($$renderer, {
+								placeholder: 'Search snippets...',
+								autofocus: true,
+								class: '!pl-2.5',
+								get value() {
+									return searchText;
+								},
+
+								set value($$value) {
+									searchText = $$value;
+									$$settled = false;
+								}
+							});
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grid grow grid-cols-[minmax(0,_1.5fr)_minmax(0,_2.5fr)] overflow-y-hidden"><div class="flex-grow overflow-y-auto border-r">`);
+
+					if (isFetching && snippets.length === 0) {
+						$$renderer.push(`<!--[0--><div class="text-muted-foreground flex h-full items-center justify-center">`);
+						Loader2($$renderer, { class: 'size-6 animate-spin' });
+						$$renderer.push(`<!----></div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+
+						{
+							function itemSnippet($$renderer, { item, isSelected, onclick: itemOnClick }) {
+								if (item.itemType === 'header') {
+									$$renderer.push(`<!--[0--><h3 class="text-muted-foreground px-4 pt-2.5 pb-1 text-xs font-semibold uppercase">${$.escape(item.data)}</h3>`);
+								} else if (item.itemType === 'item') {
+									$$renderer.push('<!--[1-->');
+
+									const snippetItem = item.data;
+
+									$$renderer.push(`<button class="w-full text-left">`);
+
+									ListItemBase($$renderer, {
+										icon: 'snippets-16',
+										title: snippetItem.name,
+										subtitle: snippetItem.keyword,
+										isSelected
+									});
+
+									$$renderer.push(`<!----></button>`);
+								} else {
+									$$renderer.push('<!--[-1-->');
+								}
+
+								$$renderer.push(`<!--]-->`);
+							}
+
+							BaseList($$renderer, {
+								items: displayedItems(),
+								onenter: (item) => handlePaste(item.data),
+								isItemSelectable: (item) => item.itemType === 'item',
+								get selectedIndex() {
+									return selectedIndex;
+								},
+
+								set selectedIndex($$value) {
+									selectedIndex = $$value;
+									$$settled = false;
+								},
+								itemSnippet,
+								$$slots: { itemSnippet: true }
+							});
+						}
+					}
+
+					$$renderer.push(`<!--]--></div> <div class="flex flex-col overflow-y-hidden">`);
+
+					if (selectedItem()) {
+						$$renderer.push(`<!--[0--><div class="relative flex-grow overflow-y-auto p-4"><div class="font-mono text-sm whitespace-pre-wrap">${$.escape(selectedItem().content)}</div></div> `);
+
+						InfoList($$renderer, {
+							title: 'Information',
+							items: [
+								{ label: 'Name', value: selectedItem().name },
+								{ label: 'Content type', value: 'Text' },
+								{ label: 'Times used', value: selectedItem().timesUsed },
+								{
+									label: 'Last used',
+									value: formatDateTime(selectedItem().lastUsedAt)
+								}
+							]
+						});
+
+						$$renderer.push(`<!---->`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				}
+
+				function footer($$renderer) {
+					if (selectedItem()) {
+						$$renderer.push('<!--[0-->');
+
+						ActionBar($$renderer, {
+							actions: actions(),
+							icon: snippetIcon,
+							title: 'Search Snippets'
+						});
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]-->`);
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 382 src/lib/components/SearchSnippets.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 194,
+			"column": 8,
+			"character": 5100
+		},
+		"end": {
+			"line": 194,
+			"column": 51,
+			"character": 5143
+		}
+	}
+]
+
+=== 20249 src/lib/components/SettingsView.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { Input } from '$lib/components/ui/input';
+import Icon from '$lib/components/Icon.svelte';
+import { Checkbox } from './ui/checkbox';
+import * as Select from './ui/select';
+import BaseList from './BaseList.svelte';
+import { Button } from './ui/button';
+import path from 'path';
+import { open as openDialog } from '@tauri-apps/plugin-dialog';
+import { appsStore } from '$lib/apps.svelte';
+import PasswordInput from './PasswordInput.svelte';
+import * as Tabs from '$lib/components/ui/tabs';
+import AiSettingsView from './AiSettingsView.svelte';
+import { viewManager } from '$lib/viewManager.svelte';
+
+export default function SettingsView($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			plugins,
+			onBack,
+			onSavePreferences,
+			onGetPreferences,
+			currentPreferences
+		} = $$props;
+
+		const pluginToSelectInSettings = $.derived(() => viewManager.pluginToSelectInSettings);
+		let selectedIndex = 0;
+		let preferenceValues = {};
+		let searchText = '';
+		let activeTab = 'extensions';
+		const apps = $.derived(() => appsStore.apps);
+
+		const displayItems = $.derived(() => {
+			const items = [];
+			const extensions = new Map();
+
+			for (const plugin of plugins) {
+				if (!extensions.has(plugin.pluginName)) {
+					extensions.set(plugin.pluginName, []);
+				}
+
+				extensions.get(plugin.pluginName).push(plugin);
+			}
+
+			const lowerSearchText = searchText.toLowerCase();
+
+			for (const [, commands] of extensions.entries()) {
+				const firstCommand = commands[0];
+				const hasGlobalPrefs = firstCommand.preferences && firstCommand.preferences.length > 0;
+				const commandsWithPrefs = commands.filter((p) => p.commandPreferences && p.commandPreferences.length > 0);
+
+				if (!hasGlobalPrefs && commandsWithPrefs.length === 0) continue;
+
+				const extensionMatches = firstCommand.pluginTitle.toLowerCase().includes(lowerSearchText) || (firstCommand.description ?? '').toLowerCase().includes(lowerSearchText);
+				const matchingCommands = commandsWithPrefs.filter((c) => c.title.toLowerCase().includes(lowerSearchText) || (c.description ?? '').toLowerCase().includes(lowerSearchText));
+
+				if (searchText && !extensionMatches && matchingCommands.length === 0) {
+					continue;
+				}
+
+				items.push({
+					id: firstCommand.pluginName,
+					type: 'extension',
+					itemType: 'item',
+					data: firstCommand,
+					isLastInGroup: false
+				});
+
+				const commandsToShow = extensionMatches ? commandsWithPrefs : matchingCommands;
+
+				commandsToShow.forEach((command, index) => {
+					items.push({
+						id: `${command.pluginName}/${command.commandName}`,
+						type: 'command',
+						itemType: 'item',
+						data: command,
+						isLastInGroup: index === commandsToShow.length - 1
+					});
+				});
+			}
+
+			return items;
+		});
+
+		const selectedItem = $.derived(() => displayItems()[selectedIndex]);
+
+		const preferencesToShow = $.derived(() => {
+			if (!selectedItem()) return [];
+
+			return selectedItem().type === 'extension'
+				? selectedItem().data.preferences ?? []
+				: selectedItem().data.commandPreferences ?? [];
+		});
+
+		function handleKeydown(event) {
+			if (event.key === 'Escape' && !event.defaultPrevented) {
+				event.preventDefault();
+				onBack();
+			}
+		}
+
+		function handleSave() {
+			if (selectedItem()) {
+				onSavePreferences(selectedItem().data.pluginName, preferenceValues);
+			}
+		}
+
+		function handlePreferenceChange(prefName, value) {
+			const newValues = { ...preferenceValues };
+
+			newValues[prefName] = value;
+			preferenceValues = newValues;
+		}
+
+		function getPreferenceValue(pref) {
+			return preferenceValues[pref.name] ?? pref.default ?? '';
+		}
+
+		async function browse(type, prefName) {
+			const result = await openDialog({ directory: type === 'directory', multiple: false });
+
+			if (typeof result === 'string') {
+				handlePreferenceChange(prefName, result);
+			}
+		}
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			$$renderer.push(`<main class="bg-background text-foreground h-screen">`);
+
+			if (Tabs.Root) {
+				$$renderer.push('<!--[-->');
+
+				Tabs.Root($$renderer, {
+					class: 'h-full pt-2',
+					get value() {
+						return activeTab;
+					},
+
+					set value($$value) {
+						activeTab = $$value;
+						$$settled = false;
+					},
+
+					children: ($$renderer) => {
+						if (Tabs.List) {
+							$$renderer.push('<!--[-->');
+
+							Tabs.List($$renderer, {
+								class: 'mx-auto',
+								children: ($$renderer) => {
+									if (Tabs.Trigger) {
+										$$renderer.push('<!--[-->');
+
+										Tabs.Trigger($$renderer, {
+											value: 'extensions',
+											children: ($$renderer) => {
+												$$renderer.push(`<!---->Extensions`);
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									if (Tabs.Trigger) {
+										$$renderer.push('<!--[-->');
+
+										Tabs.Trigger($$renderer, {
+											value: 'ai',
+											children: ($$renderer) => {
+												$$renderer.push(`<!---->AI`);
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Tabs.Content) {
+							$$renderer.push('<!--[-->');
+
+							Tabs.Content($$renderer, {
+								value: 'ai',
+								children: ($$renderer) => {
+									AiSettingsView($$renderer, {});
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Tabs.Content) {
+							$$renderer.push('<!--[-->');
+
+							Tabs.Content($$renderer, {
+								value: 'extensions',
+								class: 'flex h-full',
+								children: ($$renderer) => {
+									$$renderer.push(`<div class="flex w-80 flex-col border-r"><header class="mb-2 flex h-15 shrink-0 items-center border-b"><button class="hover:bg-accent mr-2 rounded p-1">`);
+									Icon($$renderer, { icon: 'chevron-left-16', class: 'size-4' });
+									$$renderer.push(`<!----></button> `);
+
+									Input($$renderer, {
+										class: 'rounded-none border-none !bg-transparent',
+										placeholder: 'Filter by name...',
+										get value() {
+											return searchText;
+										},
+
+										set value($$value) {
+											searchText = $$value;
+											$$settled = false;
+										}
+									});
+
+									$$renderer.push(`<!----></header> <div class="flex-1 overflow-y-auto">`);
+
+									{
+										function itemSnippet($$renderer, { item, isSelected, onclick }) {
+											const assetsPath = path.dirname(item.data.pluginPath) + '/assets';
+
+											$$renderer.push(`<div class="relative"><button type="button"${$.attr_class('hover:bg-accent/50 flex w-full items-center gap-3 py-3 text-left', void 0, {
+												'bg-accent': isSelected,
+												'pl-4': item.type === 'extension',
+												'pl-12': item.type === 'command'
+											})}><div class="flex size-8 shrink-0 items-center justify-center">`);
+
+											Icon($$renderer, {
+												icon: item.data.icon || 'app-window-16',
+												assetsPath,
+												class: 'size-5'
+											});
+
+											$$renderer.push(`<!----></div> <div class="flex min-w-0 flex-col"><span class="truncate text-sm font-medium">${$.escape(item.type === 'extension' ? item.data.pluginTitle : item.data.title)}</span> <span class="text-muted-foreground truncate text-xs">${$.escape(item.type === 'extension' ? 'Extension' : 'Command')}</span></div></button></div>`);
+										}
+
+										BaseList($$renderer, {
+											items: displayItems(),
+											onenter: () => {},
+											get selectedIndex() {
+												return selectedIndex;
+											},
+
+											set selectedIndex($$value) {
+												selectedIndex = $$value;
+												$$settled = false;
+											},
+											itemSnippet,
+											$$slots: { itemSnippet: true }
+										});
+									}
+
+									$$renderer.push(`<!----></div></div> <div class="flex h-full flex-1 flex-col overflow-y-auto px-4">`);
+
+									if (selectedItem()) {
+										$$renderer.push(`<!--[0--><div><div class="mb-6 flex items-start justify-between"><div><h2 class="text-lg font-medium">${$.escape(selectedItem().type === 'extension'
+											? selectedItem().data.pluginTitle
+											: selectedItem().data.title)}</h2> <p class="text-muted-foreground mt-1 text-sm">${$.escape(selectedItem().type === 'extension'
+											? 'These settings apply to the entire extension.'
+											: 'These settings apply only to this command.')}</p></div> `);
+
+										Button($$renderer, {
+											onclick: handleSave,
+											children: ($$renderer) => {
+												$$renderer.push(`<!---->Save`);
+											},
+											$$slots: { default: true }
+										});
+
+										$$renderer.push(`<!----></div> `);
+
+										if (preferencesToShow().length > 0) {
+											$$renderer.push(`<!--[0--><div class="max-w-md space-y-6"><!--[-->`);
+
+											const each_array = $.ensure_array_like(preferencesToShow());
+
+											for (let $$index_2 = 0, $$length = each_array.length; $$index_2 < $$length; $$index_2++) {
+												let pref = each_array[$$index_2];
+
+												if (pref.type === 'checkbox') {
+													$$renderer.push(`<!--[0--><div class="space-y-2">`);
+
+													if (pref.title) {
+														$$renderer.push(`<!--[0--><div class="text-sm font-medium">${$.escape(pref.title)} `);
+
+														if (pref.required) {
+															$$renderer.push(`<!--[0--><span class="text-red-500">*</span>`);
+														} else {
+															$$renderer.push('<!--[-1-->');
+														}
+
+														$$renderer.push(`<!--]--></div>`);
+													} else {
+														$$renderer.push('<!--[-1-->');
+													}
+
+													$$renderer.push(`<!--]--> `);
+
+													if (pref.description) {
+														$$renderer.push(`<!--[0--><p class="text-muted-foreground text-xs">${$.escape(pref.description)}</p>`);
+													} else {
+														$$renderer.push('<!--[-1-->');
+													}
+
+													$$renderer.push(`<!--]--> <label class="flex items-center gap-2">`);
+
+													Checkbox($$renderer, {
+														checked: getPreferenceValue(pref),
+														onCheckedChange: (checked) => handlePreferenceChange(pref.name, checked)
+													});
+
+													$$renderer.push(`<!----> <span class="text-sm">${$.escape(pref.label)}</span></label></div>`);
+												} else {
+													$$renderer.push(`<!--[-1--><div class="space-y-2"><div class="text-sm font-medium">${$.escape(pref.title)} `);
+
+													if (pref.required) {
+														$$renderer.push(`<!--[0--><span class="text-red-500">*</span>`);
+													} else {
+														$$renderer.push('<!--[-1-->');
+													}
+
+													$$renderer.push(`<!--]--></div> `);
+
+													if (pref.description) {
+														$$renderer.push(`<!--[0--><p class="text-muted-foreground text-xs">${$.escape(pref.description)}</p>`);
+													} else {
+														$$renderer.push('<!--[-1-->');
+													}
+
+													$$renderer.push(`<!--]--> `);
+
+													if (pref.type === 'textfield') {
+														$$renderer.push('<!--[0-->');
+
+														Input($$renderer, {
+															value: getPreferenceValue(pref),
+															onchange: (e) => handlePreferenceChange(pref.name, e.target?.value),
+															placeholder: pref.default
+														});
+													} else if (pref.type === 'password') {
+														$$renderer.push('<!--[1-->');
+
+														PasswordInput($$renderer, {
+															value: getPreferenceValue(pref),
+															onchange: (e) => handlePreferenceChange(pref.name, e.target?.value),
+															placeholder: '••••••••••••'
+														});
+													} else if (pref.type === 'dropdown' && pref.data) {
+														$$renderer.push('<!--[2-->');
+
+														if (Select.Root) {
+															$$renderer.push('<!--[-->');
+
+															Select.Root($$renderer, {
+																value: getPreferenceValue(pref),
+																onValueChange: (value) => handlePreferenceChange(pref.name, value),
+																type: 'single',
+																children: ($$renderer) => {
+																	if (Select.Trigger) {
+																		$$renderer.push('<!--[-->');
+
+																		Select.Trigger($$renderer, {
+																			class: 'bg-background border-border w-full rounded border px-3 py-2 text-sm',
+																			children: ($$renderer) => {
+																				const preference = pref.data.find((option) => option.value === getPreferenceValue(pref));
+
+																				$$renderer.push(`<!---->${$.escape(preference?.title ?? pref.default)}`);
+																			},
+																			$$slots: { default: true }
+																		});
+
+																		$$renderer.push('<!--]-->');
+																	} else {
+																		$$renderer.push('<!--[!-->');
+																		$$renderer.push('<!--]-->');
+																	}
+
+																	$$renderer.push(` `);
+
+																	if (Select.Content) {
+																		$$renderer.push('<!--[-->');
+
+																		Select.Content($$renderer, {
+																			children: ($$renderer) => {
+																				$$renderer.push(`<!--[-->`);
+
+																				const each_array_1 = $.ensure_array_like(pref.data);
+
+																				for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
+																					let option = each_array_1[$$index];
+
+																					if (Select.Item) {
+																						$$renderer.push('<!--[-->');
+
+																						Select.Item($$renderer, {
+																							value: option.value,
+																							children: ($$renderer) => {
+																								$$renderer.push(`<!---->${$.escape(option.title)}`);
+																							},
+																							$$slots: { default: true }
+																						});
+
+																						$$renderer.push('<!--]-->');
+																					} else {
+																						$$renderer.push('<!--[!-->');
+																						$$renderer.push('<!--]-->');
+																					}
+																				}
+
+																				$$renderer.push(`<!--]-->`);
+																			},
+																			$$slots: { default: true }
+																		});
+
+																		$$renderer.push('<!--]-->');
+																	} else {
+																		$$renderer.push('<!--[!-->');
+																		$$renderer.push('<!--]-->');
+																	}
+																},
+																$$slots: { default: true }
+															});
+
+															$$renderer.push('<!--]-->');
+														} else {
+															$$renderer.push('<!--[!-->');
+															$$renderer.push('<!--]-->');
+														}
+													} else if (pref.type === 'appPicker') {
+														$$renderer.push('<!--[3-->');
+
+														if (Select.Root) {
+															$$renderer.push('<!--[-->');
+
+															Select.Root($$renderer, {
+																value: getPreferenceValue(pref) || undefined,
+																onValueChange: (value) => handlePreferenceChange(pref.name, value),
+																type: 'single',
+																children: ($$renderer) => {
+																	if (Select.Trigger) {
+																		$$renderer.push('<!--[-->');
+
+																		Select.Trigger($$renderer, {
+																			class: 'w-full',
+																			children: ($$renderer) => {
+																				const selectedApp = apps().find((a) => a.exec === getPreferenceValue(pref));
+
+																				$$renderer.push(`<!---->${$.escape(selectedApp?.name ?? 'Select Application')}`);
+																			},
+																			$$slots: { default: true }
+																		});
+
+																		$$renderer.push('<!--]-->');
+																	} else {
+																		$$renderer.push('<!--[!-->');
+																		$$renderer.push('<!--]-->');
+																	}
+
+																	$$renderer.push(` `);
+
+																	if (Select.Content) {
+																		$$renderer.push('<!--[-->');
+
+																		Select.Content($$renderer, {
+																			children: ($$renderer) => {
+																				$$renderer.push(`<!--[-->`);
+
+																				const each_array_2 = $.ensure_array_like(apps());
+
+																				for (let $$index_1 = 0, $$length = each_array_2.length; $$index_1 < $$length; $$index_1++) {
+																					let app = each_array_2[$$index_1];
+
+																					if (Select.Item) {
+																						$$renderer.push('<!--[-->');
+
+																						Select.Item($$renderer, {
+																							value: app.exec,
+																							children: ($$renderer) => {
+																								$$renderer.push(`<!---->${$.escape(app.name)}`);
+																							},
+																							$$slots: { default: true }
+																						});
+
+																						$$renderer.push('<!--]-->');
+																					} else {
+																						$$renderer.push('<!--[!-->');
+																						$$renderer.push('<!--]-->');
+																					}
+																				}
+
+																				$$renderer.push(`<!--]-->`);
+																			},
+																			$$slots: { default: true }
+																		});
+
+																		$$renderer.push('<!--]-->');
+																	} else {
+																		$$renderer.push('<!--[!-->');
+																		$$renderer.push('<!--]-->');
+																	}
+																},
+																$$slots: { default: true }
+															});
+
+															$$renderer.push('<!--]-->');
+														} else {
+															$$renderer.push('<!--[!-->');
+															$$renderer.push('<!--]-->');
+														}
+													} else if (pref.type === 'file' || pref.type === 'directory') {
+														$$renderer.push(`<!--[4--><div class="flex items-center gap-2">`);
+
+														Input($$renderer, {
+															value: getPreferenceValue(pref),
+															onchange: (e) => handlePreferenceChange(pref.name, e.target?.value),
+															placeholder: pref.default,
+															class: 'flex-grow'
+														});
+
+														$$renderer.push(`<!----> `);
+
+														Button($$renderer, {
+															variant: 'outline',
+															onclick: () => browse(pref.type, pref.name),
+															children: ($$renderer) => {
+																$$renderer.push(`<!---->Browse...`);
+															},
+															$$slots: { default: true }
+														});
+
+														$$renderer.push(`<!----></div>`);
+													} else {
+														$$renderer.push('<!--[-1-->');
+													}
+
+													$$renderer.push(`<!--]--></div>`);
+												}
+
+												$$renderer.push(`<!--]-->`);
+											}
+
+											$$renderer.push(`<!--]--></div>`);
+										} else {
+											$$renderer.push(`<!--[-1--><div class="flex h-full items-center justify-center"><div class="text-center"><p class="text-muted-foreground">No preferences to configure.</p></div></div>`);
+										}
+
+										$$renderer.push(`<!--]--></div>`);
+									} else {
+										$$renderer.push(`<!--[-1--><div class="flex h-full flex-1 items-center justify-center"><div class="text-center"><p class="text-muted-foreground">Select an item to configure its settings</p></div></div>`);
+									}
+
+									$$renderer.push(`<!--]--></div>`);
+								},
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					},
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</main>`);
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 1490 src/lib/components/SettingsView.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 198,
+			"column": 7,
+			"character": 6098
+		},
+		"end": {
+			"line": 198,
+			"column": 75,
+			"character": 6166
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 203,
+			"column": 9,
+			"character": 6327
+		},
+		"end": {
+			"line": 203,
+			"column": 37,
+			"character": 6355
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 307,
+			"column": 14,
+			"character": 10079
+		},
+		"end": {
+			"line": 309,
+			"column": 16,
+			"character": 10201
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 325,
+			"column": 14,
+			"character": 10853
+		},
+		"end": {
+			"line": 327,
+			"column": 16,
+			"character": 10960
+		}
+	}
+]
+
+=== 8418 src/lib/components/SnippetForm.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { invoke } from '@tauri-apps/api/core';
+import { Button } from '$lib/components/ui/button';
+import { Input } from '$lib/components/ui/input';
+import { Textarea } from '$lib/components/ui/textarea';
+import Icon from '$lib/components/Icon.svelte';
+import { Save } from '@lucide/svelte';
+import { uiStore } from '$lib/ui.svelte';
+import MainLayout from './layout/MainLayout.svelte';
+import Header from './layout/Header.svelte';
+import ActionBar from './nodes/shared/ActionBar.svelte';
+import snippetIcon from '$lib/assets/snippets-package-1616x16@2x.png?inline';
+
+export default function SnippetForm($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { onBack, onSave } = $$props;
+		let name = '';
+		let keyword = '';
+		let snippetContent = '';
+		let error = '';
+		const PLACEHOLDER_REGEX = /\{(?<name>\w+)(?<attributes>(?:\s+\w+=(?:"[^"]*"|\S+))*)?(?<modifiers>(?:\s*\|\s*[\w%-]+)*)\}/g;
+
+		const VALID_PLACEHOLDERS = new Set([
+			'clipboard',
+			'snippet',
+			'cursor',
+			'date',
+			'time',
+			'datetime',
+			'day',
+			'uuid'
+		]);
+
+		const VALID_MODIFIERS = new Set([
+			'uppercase',
+			'lowercase',
+			'trim',
+			'percent-encode',
+			'json-stringify'
+		]);
+
+		const VALID_ATTRIBUTES = {
+			clipboard: new Set(['offset']),
+			snippet: new Set(['name']),
+			date: new Set(['offset', 'format']),
+			time: new Set(['offset', 'format']),
+			datetime: new Set(['offset', 'format']),
+			day: new Set(['offset', 'format'])
+		};
+
+		const ATTRIBUTE_REGEX = /\s*(?<key>\w+)\s*=\s*"(?:[^"]*)"/g;
+
+		function parseAttributes(attrStr) {
+			if (!attrStr) return {};
+
+			const attributes = {};
+
+			for (const match of attrStr.matchAll(ATTRIBUTE_REGEX)) {
+				if (match.groups) {
+					attributes[match.groups.key] = 'dummy';
+				}
+			}
+
+			return attributes;
+		}
+
+		function parseModifiers(modStr) {
+			if (!modStr) return [];
+
+			return modStr.split('|').map((s) => s.trim()).filter(Boolean);
+		}
+
+		function validatePlaceholder(name, attributes, modifiers) {
+			if (!VALID_PLACEHOLDERS.has(name)) return false;
+
+			const validAttrsForPlaceholder = VALID_ATTRIBUTES[name] || new Set();
+
+			for (const attrName in attributes) {
+				if (!validAttrsForPlaceholder.has(attrName)) return false;
+			}
+
+			for (const mod of modifiers) {
+				if (!VALID_MODIFIERS.has(mod)) return false;
+			}
+
+			return true;
+		}
+
+		const parsedContent = $.derived(() => {
+			if (!snippetContent) return [];
+
+			const parts = [];
+			let lastIndex = 0;
+			let cursorCount = 0;
+
+			for (const match of snippetContent.matchAll(PLACEHOLDER_REGEX)) {
+				if (match.index > lastIndex) {
+					parts.push({
+						text: snippetContent.substring(lastIndex, match.index),
+						type: 'text'
+					});
+				}
+
+				const placeholderName = match.groups.name;
+				const attributes = parseAttributes(match.groups.attributes);
+				const modifiers = parseModifiers(match.groups.modifiers);
+				let isValid = validatePlaceholder(placeholderName, attributes, modifiers);
+
+				if (placeholderName === 'cursor') {
+					cursorCount++;
+
+					if (cursorCount > 1) {
+						isValid = false;
+					}
+				}
+
+				const bracketType = isValid ? 'valid-bracket' : 'invalid-bracket';
+				const nameType = isValid ? 'valid-name' : 'invalid-name';
+
+				parts.push({ text: '{', type: bracketType });
+				parts.push({ text: match[0].slice(1, -1), type: nameType });
+				parts.push({ text: '}', type: bracketType });
+				lastIndex = match.index + match[0].length;
+			}
+
+			if (lastIndex < snippetContent.length) {
+				parts.push({ text: snippetContent.substring(lastIndex), type: 'text' });
+			}
+
+			return parts;
+		});
+
+		async function handleSave() {
+			if (!name.trim() || !keyword.trim() || !snippetContent.trim()) {
+				error = 'All fields are required.';
+
+				return;
+			}
+
+			error = '';
+
+			try {
+				await invoke('create_snippet', { name, keyword, content: snippetContent });
+				uiStore.toasts.set(Date.now(), { id: Date.now(), title: 'Snippet Created', style: 'SUCCESS' });
+				onSave();
+			} catch(e) {
+				const errorMessage = e instanceof Error ? e.message : String(e);
+
+				error = errorMessage;
+				console.error('Failed to create snippet:', e);
+			}
+		}
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					Header($$renderer, {
+						showBackButton: true,
+						onPopView: onBack,
+						children: ($$renderer) => {
+							$$renderer.push(`<div class="flex items-center gap-3 !pl-2.5">`);
+							Icon($$renderer, { icon: 'snippets-16', class: 'size-6' });
+							$$renderer.push(`<!----> <h1 class="text-lg font-medium">Create Snippet</h1></div>`);
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grow overflow-y-auto p-6"><div class="mx-auto max-w-xl space-y-6"><div class="grid grid-cols-[120px_1fr] items-center gap-4"><label for="name" class="text-right text-sm text-gray-400">Name</label> `);
+
+					Input($$renderer, {
+						id: 'name',
+						placeholder: 'Snippet name',
+						get value() {
+							return name;
+						},
+
+						set value($$value) {
+							name = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----></div> <div class="grid grid-cols-[120px_1fr] items-center gap-4"><label for="keyword" class="text-right text-sm text-gray-400">Keyword</label> `);
+
+					Input($$renderer, {
+						id: 'keyword',
+						placeholder: '!email',
+						get value() {
+							return keyword;
+						},
+
+						set value($$value) {
+							keyword = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----></div> <div class="grid grid-cols-[120px_1fr] items-start gap-4"><label for="content" class="pt-2 text-right text-sm text-gray-400">Snippet</label> <div class="grid w-full"><div aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 min-h-32 w-full rounded-md border-transparent bg-transparent px-3 py-2 font-mono text-sm break-words whitespace-pre-wrap"><!--[-->`);
+
+					const each_array = $.ensure_array_like(parsedContent());
+
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+						let part = each_array[$$index];
+
+						$$renderer.push(`<span${$.attr_class('', void 0, {
+							'text-blue-400': part.type === 'valid-bracket',
+							'text-red-400': part.type === 'invalid-bracket' || part.type === 'invalid-name',
+							'text-foreground': part.type === 'text' || part.type === 'valid-name'
+						})}>${$.escape(part.text)}</span>`);
+					}
+
+					$$renderer.push(`<!--]--> <span>​</span></div> `);
+
+					Textarea($$renderer, {
+						id: 'content',
+						placeholder: 'Enter your snippet content... e.g. Hello {clipboard | uppercase}!',
+						class: 'caret-foreground col-start-1 row-start-1 min-h-32 resize-none !bg-transparent font-mono text-transparent',
+						spellcheck: false,
+						get value() {
+							return snippetContent;
+						},
+
+						set value($$value) {
+							snippetContent = $$value;
+							$$settled = false;
+						}
+					});
+
+					$$renderer.push(`<!----></div></div> `);
+
+					if (error) {
+						$$renderer.push(`<!--[0--><p class="text-center text-red-500">${$.escape(error)}</p>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></div></div>`);
+				}
+
+				function footer($$renderer) {
+					{
+						function primaryAction($$renderer, { props }) {
+							Button($$renderer, $.spread_props([
+								props,
+								{
+									onclick: handleSave,
+									children: ($$renderer) => {
+										Save($$renderer, { class: 'mr-2 size-4' });
+										$$renderer.push(`<!----> Create Snippet`);
+									},
+									$$slots: { default: true }
+								}
+							]));
+						}
+
+						ActionBar($$renderer, {
+							actions: [
+								{
+									title: 'Create Snippet',
+									handler: handleSave,
+									shortcut: { key: 'enter', modifiers: ['cmd'] }
+								}
+							],
+							icon: snippetIcon,
+							title: 'Create Snippet',
+							primaryAction,
+							$$slots: { primaryAction: true }
+						});
+					}
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 347 src/lib/components/SnippetForm.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 200,
+			"column": 9,
+			"character": 5721
+		},
+		"end": {
+			"line": 200,
+			"column": 60,
+			"character": 5772
+		}
+	}
+]
+
+=== 8347 src/lib/components/command-palette/CommandPalette.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import Calculator from '$lib/components/Calculator.svelte';
+import BaseList from '$lib/components/BaseList.svelte';
+import ListItemBase from '../nodes/shared/ListItemBase.svelte';
+import path from 'path';
+import { tick } from 'svelte';
+import { appsStore } from '$lib/apps.svelte';
+import { frecencyStore } from '$lib/frecency.svelte';
+import { quicklinksStore } from '$lib/quicklinks.svelte';
+import { useCommandPaletteItems, useCommandPaletteActions } from '$lib/command-palette.svelte';
+import CommandPaletteActionBar from './ActionBar.svelte';
+import { focusManager } from '$lib/focus.svelte';
+import HeaderInput from '../HeaderInput.svelte';
+import { Input } from '$lib/components/ui/input';
+import MainLayout from '../layout/MainLayout.svelte';
+import Header from '../layout/Header.svelte';
+
+export default function CommandPalette($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { plugins, onRunPlugin } = $$props;
+		const installedApps = $.derived(() => appsStore.apps);
+		const quicklinks = $.derived(() => quicklinksStore.quicklinks);
+		const frecencyData = $.derived(() => frecencyStore.data);
+		let searchText = '';
+		let quicklinkArgument = '';
+		let selectedIndex = 0;
+		let listElement = null;
+		let searchInputEl = null;
+		let argumentInputEl = null;
+		let selectedQuicklinkForArgument = null;
+
+		const $$d = $.derived(useCommandPaletteItems({
+				searchText: () => searchText,
+				plugins: () => plugins,
+				installedApps: () => installedApps(),
+				quicklinks: () => quicklinks(),
+				frecencyData: () => frecencyData(),
+				selectedQuicklinkForArgument: () => selectedQuicklinkForArgument
+			})),
+			displayItems = $.derived(() => $$d().displayItems);
+
+		const selectedItem = $.derived(() => displayItems()[selectedIndex]);
+
+		function resetState() {
+			searchText = '';
+			quicklinkArgument = '';
+			selectedIndex = 0;
+			selectedQuicklinkForArgument = null;
+		}
+
+		function focusArgumentInput() {
+			focusManager.requestFocus('quicklink-argument');
+		}
+
+		async function setSearchText(text) {
+			searchText = text;
+		}
+
+		const actions = useCommandPaletteActions({
+			selectedItem: () => selectedItem(),
+			onRunPlugin,
+			resetState,
+			focusArgumentInput
+		});
+
+		async function handleArgumentKeydown(e) {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+
+				if (selectedQuicklinkForArgument) {
+					await actions.executeQuicklink(selectedQuicklinkForArgument, quicklinkArgument);
+				}
+			} else if (e.key === 'Escape' || e.key === 'Backspace' && quicklinkArgument === '') {
+				e.preventDefault();
+				focusManager.releaseFocus('quicklink-argument');
+			}
+		}
+
+		let $$settled = true;
+		let $$inner_renderer;
+
+		function $$render_inner($$renderer) {
+			{
+				function header($$renderer) {
+					Header($$renderer, {
+						children: ($$renderer) => {
+							$$renderer.push(`<div class="relative flex w-full items-center">`);
+
+							HeaderInput($$renderer, {
+								placeholder: selectedQuicklinkForArgument
+									? selectedQuicklinkForArgument.name
+									: 'Search for apps and commands...',
+								autofocus: true,
+								class: '!pl-0',
+								get value() {
+									return searchText;
+								},
+
+								set value($$value) {
+									searchText = $$value;
+									$$settled = false;
+								},
+
+								get ref() {
+									return searchInputEl;
+								},
+
+								set ref($$value) {
+									searchInputEl = $$value;
+									$$settled = false;
+								}
+							});
+
+							$$renderer.push(`<!----> `);
+
+							if (selectedQuicklinkForArgument) {
+								$$renderer.push(`<!--[0--><div class="pointer-events-none absolute top-0 left-0 flex h-full w-full items-center pl-4"><span class="text-lg whitespace-pre text-transparent">${$.escape(searchText || selectedQuicklinkForArgument.name)}</span> <span class="w-2"></span> <div class="pointer-events-auto"><div class="inline-grid items-center"><span class="invisible col-start-1 row-start-1 px-3 text-base whitespace-pre md:text-sm" aria-hidden="true">${$.escape(quicklinkArgument || 'Query')}</span> `);
+
+								Input($$renderer, {
+									class: 'border-border col-start-1 row-start-1 h-7 w-full',
+									placeholder: 'Query',
+									onkeydown: handleArgumentKeydown,
+									get value() {
+										return quicklinkArgument;
+									},
+
+									set value($$value) {
+										quicklinkArgument = $$value;
+										$$settled = false;
+									},
+
+									get ref() {
+										return argumentInputEl;
+									},
+
+									set ref($$value) {
+										argumentInputEl = $$value;
+										$$settled = false;
+									}
+								});
+
+								$$renderer.push(`<!----></div></div></div>`);
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--></div>`);
+						},
+						$$slots: { default: true }
+					});
+				}
+
+				function content($$renderer) {
+					$$renderer.push(`<div class="grow overflow-y-auto" data-testid="command-palette-content">`);
+
+					{
+						function itemSnippet($$renderer, { item, isSelected, onclick }) {
+							if (item.type === 'calculator') {
+								$$renderer.push('<!--[0-->');
+
+								Calculator($$renderer, {
+									searchText: item.data.value,
+									mathResult: item.data.result,
+									mathResultType: item.data.resultType,
+									isSelected,
+									onSelect: onclick
+								});
+							} else if (item.type === 'plugin') {
+								$$renderer.push('<!--[1-->');
+
+								const assetsPath = path.dirname(item.data.pluginPath) + '/assets';
+
+								{
+									function accessories($$renderer) {
+										$$renderer.push(`<span class="text-muted-foreground ml-auto text-xs whitespace-nowrap">Command</span>`);
+									}
+
+									ListItemBase($$renderer, {
+										title: item.data.title,
+										subtitle: item.data.pluginTitle,
+										icon: item.data.icon || 'app-window-16',
+										assetsPath,
+										isSelected,
+										onclick,
+										accessories,
+										$$slots: { accessories: true }
+									});
+								}
+							} else if (item.type === 'app') {
+								$$renderer.push('<!--[2-->');
+
+								{
+									function accessories($$renderer) {
+										$$renderer.push(`<span class="text-muted-foreground ml-auto text-xs whitespace-nowrap">Application</span>`);
+									}
+
+									ListItemBase($$renderer, {
+										title: item.data.name,
+										subtitle: item.data.comment,
+										icon: item.data.icon_path ?? 'app-window-16',
+										isSelected,
+										onclick,
+										accessories,
+										$$slots: { accessories: true }
+									});
+								}
+							} else if (item.type === 'quicklink') {
+								$$renderer.push('<!--[3-->');
+
+								{
+									function accessories($$renderer) {
+										$$renderer.push(`<span class="text-muted-foreground ml-auto text-xs whitespace-nowrap">Quicklink</span>`);
+									}
+
+									ListItemBase($$renderer, {
+										title: item.data.name,
+										subtitle: item.data.link.replace(/\{argument\}/g, '...'),
+										icon: item.data.icon ?? 'link-16',
+										isSelected,
+										onclick,
+										accessories,
+										$$slots: { accessories: true }
+									});
+								}
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]-->`);
+						}
+
+						BaseList($$renderer, {
+							items: displayItems().map((item) => ({ ...item, itemType: 'item' })),
+							onenter: actions.handleEnter,
+							get selectedIndex() {
+								return selectedIndex;
+							},
+
+							set selectedIndex($$value) {
+								selectedIndex = $$value;
+								$$settled = false;
+							},
+
+							get listElement() {
+								return listElement;
+							},
+
+							set listElement($$value) {
+								listElement = $$value;
+								$$settled = false;
+							},
+							itemSnippet,
+							$$slots: { itemSnippet: true }
+						});
+					}
+
+					$$renderer.push(`<!----></div>`);
+				}
+
+				function footer($$renderer) {
+					CommandPaletteActionBar($$renderer, { selectedItem: selectedItem(), actions, setSearchText });
+				}
+
+				MainLayout($$renderer, {
+					header,
+					content,
+					footer,
+					$$slots: { header: true, content: true, footer: true }
+				});
+			}
+		}
+
+		do {
+			$$settled = true;
+			$$inner_renderer = $$renderer.copy();
+			$$render_inner($$inner_renderer);
+		} while (!$$settled);
+
+		$$renderer.subsume($$inner_renderer);
+	});
+}
+=== 756 src/lib/components/command-palette/CommandPalette.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `onRunPlugin`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 85,
+			"column": 2,
+			"character": 2621
+		},
+		"end": {
+			"line": 85,
+			"column": 13,
+			"character": 2632
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 183,
+			"column": 6,
+			"character": 5353
+		},
+		"end": {
+			"line": 183,
+			"column": 74,
+			"character": 5421
+		}
+	}
+]
+

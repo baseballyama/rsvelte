@@ -8,6 +8,7 @@ use oxc_span::SPAN;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind};
 
 use crate::lower::builder::Runtime;
+use crate::lower::server::promises::Child;
 use crate::lower::server::template::Template;
 use crate::lower::server::{BLOCK_CLOSE, BLOCK_OPEN, BLOCK_OPEN_ELSE, R, ServerCompilationContext};
 
@@ -63,7 +64,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 
         let for_loop = self.each_loop(&index, &array_id, body);
 
-        if let Some(f) = each.fallback {
+        let block = if let Some(f) = each.fallback {
             let open = self.push_literal(BLOCK_OPEN);
             let fallback = self.fragment(f)?;
             let fallback = self.prepend_block_marker(fallback, BLOCK_OPEN_ELSE);
@@ -73,13 +74,13 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 b.number(0.0),
             );
             let statement = b.if_(test, b.block([open, for_loop]), Some(fallback));
-            template.statement(array_declaration);
-            template.statement(statement);
+            [array_declaration, statement]
         } else {
             template.text(BLOCK_OPEN);
-            template.statement(array_declaration);
-            template.statement(for_loop);
-        }
+            [array_declaration, for_loop]
+        };
+        let suspension = self.waits.of_block(each.collection, [each.context]);
+        template.statements(self.suspended(&suspension, Child::Block, block));
         template.text(BLOCK_CLOSE);
         Ok(())
     }

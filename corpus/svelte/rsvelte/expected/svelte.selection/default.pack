@@ -60217,6 +60217,142 @@ https://svelte.dev/e/js_parse_error
 15:26 15:8-15:26 15:0-15:36
 15:36 15:0-15:36
 
+=== 191 pattern/async/actions-and-directives-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/await-in-a-binding-is-refused.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/await-in-a-directive-is-refused.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/awaits-that-keep-their-context.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/boundary-with-waiting-content.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/chained-conditions.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/component-props-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/component-reads-a-waiting-const.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/component-reads-a-waiting-declaration.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/constant-read-by-a-boundary-snippet.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/constants-that-wait-for-the-script.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/debug-reads-waiting-names.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/declarations-in-an-element-that-waits.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/dynamic-element-that-awaits-its-tag.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/dynamic-elements-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/head-and-title-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/inspect-tag-that-awaits.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/inspect-tags-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/keys-and-promises-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/lists-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/loops-that-assign-each-value.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/render-tag-that-awaits-its-snippet.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/slots-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/snippets-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/statements-of-a-waiting-script.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/stores-that-wait.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/text-and-markup.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/title-reads-a-waiting-name.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/values-of-form-elements.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/values-of-one-element.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
+=== 191 pattern/async/waterfall-comments.svelte	error.txt
+Cannot use `await` in deriveds and template expressions, or at the top level of a component, unless the `experimental.async` compiler option is `true`
+https://svelte.dev/e/experimental_async
+
 === 73 pattern/bind-dashed-name.svelte	error.txt
 `bind:a-b` is not a valid binding
 https://svelte.dev/e/bind_invalid_name

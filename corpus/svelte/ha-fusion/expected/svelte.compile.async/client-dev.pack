@@ -1,0 +1,1170 @@
+# rsvelte pack 1
+=== 1164 src/lib/Components/CustomJs.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+CustomJs[$.FILENAME] = 'src/lib/Components/CustomJs.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { base } from '$app/paths';
+import { onMount, onDestroy } from 'svelte';
+
+export default function CustomJs($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CustomJs);
+
+	let script;
+
+	onMount(async () => {
+		try {
+			const response = (await $.track_reactivity_loss(fetch(`${base}/_api/custom_js`)))();
+			const data = (await $.track_reactivity_loss(response.json()))();
+
+			if (response.ok) {
+				script = document.createElement('script');
+
+				const blob = new Blob([data], { type: 'application/javascript' });
+
+				script.src = URL.createObjectURL(blob);
+				document.head.appendChild(script);
+			} else {
+				throw new Error(data);
+			}
+		} catch(error) {
+			console.error(...$.log_if_contains_state('error', 'Custom JavaScript', error));
+		}
+	});
+
+	onDestroy(() => {
+		if (script) {
+			document.head.removeChild(script);
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+=== 2647 src/lib/Drawer/AppearanceButton.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+AppearanceButton[$.FILENAME] = 'src/lib/Drawer/AppearanceButton.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { lang, ripple } from '$lib/Stores';
+import { base } from '$app/paths';
+import { openModal } from 'svelte-modals';
+import Ripple from 'svelte-ripple';
+import Icon from '@iconify/svelte';
+
+var root = $.add_locations($.from_html(`<button class="button"><figure><!></figure> <span> </span></button>`), AppearanceButton[$.FILENAME], [[38, 0, [[45, 1], [49, 1]]]]);
+
+export default function AppearanceButton($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, AppearanceButton);
+
+	const $ripple = () => (
+		$.validate_store(ripple, 'ripple'),
+		$.store_get(ripple, '$ripple', $$stores)
+	);
+
+	const $lang = () => (
+		$.validate_store(lang, 'lang'),
+		$.store_get(lang, '$lang', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	let themes;
+
+	/**
+	 * Opens modal
+	 */
+	function handleClick() {
+		openModal(() => import('$lib/Modal/AppearanceConfig.svelte'), { themes });
+	}
+
+	/**
+	 * Preloads module before click event
+	 */
+	async function handlePointer() {
+		(await $.track_reactivity_loss(import('$lib/Modal/AppearanceConfig.svelte')))();
+
+		try {
+			const response = (await $.track_reactivity_loss(fetch(`${base}/_api/get_all_themes`)))();
+			const data = (await $.track_reactivity_loss(response.json()))();
+
+			if (response.ok) {
+				themes = data;
+			} else {
+				throw new Error(data.message);
+			}
+		} catch(error) {
+			console.error(...$.log_if_contains_state('error', error));
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root();
+	var figure = $.child(button);
+
+	$.set_style(figure, '', {}, { 'margin-right': '0.1rem' });
+
+	var node = $.child(figure);
+
+	$.add_svelte_meta(
+		() => Icon(node, {
+			icon: 'material-symbols:invert-colors-rounded',
+			height: 'none'
+		}),
+		'component',
+		AppearanceButton,
+		46,
+		2,
+		{ componentTag: 'Icon' }
+	);
+
+	$.reset(figure);
+
+	var span = $.sibling(figure, 2);
+	var text = $.only_child(span, true);
+
+	$.reset(button);
+	$.effect(() => $.event('click', button, handleClick));
+	$.effect(() => $.event('pointerenter', button, handlePointer));
+	$.effect(() => $.event('pointerdown', button, handlePointer));
+	$.action(button, ($$node, $$action_arg) => Ripple?.($$node, $$action_arg), $ripple);
+	$.template_effect(($0) => $.set_text(text, $0), [() => $lang()('appearance')]);
+	root.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 1400 src/lib/Drawer/AppearanceButton.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 40,
+			"column": 1,
+			"character": 810
+		},
+		"end": {
+			"line": 40,
+			"column": 23,
+			"character": 832
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerenter` to listen to the pointerenter event is deprecated. Use the event attribute `onpointerenter` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 41,
+			"column": 1,
+			"character": 834
+		},
+		"end": {
+			"line": 41,
+			"column": 32,
+			"character": 865
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerdown` to listen to the pointerdown event is deprecated. Use the event attribute `onpointerdown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 42,
+			"column": 1,
+			"character": 867
+		},
+		"end": {
+			"line": 42,
+			"column": 31,
+			"character": 897
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 43,
+			"column": 1,
+			"character": 899
+		},
+		"end": {
+			"line": 43,
+			"column": 21,
+			"character": 919
+		}
+	}
+]
+
+=== 57 src/lib/Drawer/CodeButton.svelte	css
+
+	span.svelte-1lcp3iu {
+		text-transform: capitalize;
+	}
+
+=== 2095 src/lib/Drawer/CodeButton.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+CodeButton[$.FILENAME] = 'src/lib/Drawer/CodeButton.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { lang, ripple } from '$lib/Stores';
+import { openModal } from 'svelte-modals';
+import Ripple from 'svelte-ripple';
+import Icon from '@iconify/svelte';
+
+var root = $.add_locations($.from_html(`<button class="button"><figure><!></figure> <span class="svelte-1lcp3iu"> </span></button>`), CodeButton[$.FILENAME], [[22, 0, [[29, 1], [33, 1]]]]);
+
+export default function CodeButton($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, CodeButton);
+
+	const $ripple = () => (
+		$.validate_store(ripple, 'ripple'),
+		$.store_get(ripple, '$ripple', $$stores)
+	);
+
+	const $lang = () => (
+		$.validate_store(lang, 'lang'),
+		$.store_get(lang, '$lang', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	/**
+	 * Opens modal
+	 */
+	function handleClick() {
+		openModal(() => import('$lib/Modal/CodeConfig.svelte'));
+	}
+
+	/**
+	 * Preloads module before click event
+	 */
+	async function handlePointer() {
+		(await $.track_reactivity_loss(import('$lib/Modal/CodeConfig.svelte')))();
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root();
+	var figure = $.child(button);
+	var node = $.child(figure);
+
+	$.add_svelte_meta(() => Icon(node, { icon: 'ph:code-bold', height: 'none' }), 'component', CodeButton, 30, 2, { componentTag: 'Icon' });
+	$.reset(figure);
+
+	var span = $.sibling(figure, 2);
+	var text = $.only_child(span, true);
+
+	$.reset(button);
+	$.effect(() => $.event('click', button, handleClick));
+	$.effect(() => $.event('pointerenter', button, handlePointer));
+	$.effect(() => $.event('pointerdown', button, handlePointer));
+	$.action(button, ($$node, $$action_arg) => Ripple?.($$node, $$action_arg), $ripple);
+	$.template_effect(($0) => $.set_text(text, $0), [() => $lang()('code')]);
+	root.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 1400 src/lib/Drawer/CodeButton.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 24,
+			"column": 1,
+			"character": 468
+		},
+		"end": {
+			"line": 24,
+			"column": 23,
+			"character": 490
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerenter` to listen to the pointerenter event is deprecated. Use the event attribute `onpointerenter` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 25,
+			"column": 1,
+			"character": 492
+		},
+		"end": {
+			"line": 25,
+			"column": 32,
+			"character": 523
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerdown` to listen to the pointerdown event is deprecated. Use the event attribute `onpointerdown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 26,
+			"column": 1,
+			"character": 525
+		},
+		"end": {
+			"line": 26,
+			"column": 31,
+			"character": 555
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 27,
+			"column": 1,
+			"character": 557
+		},
+		"end": {
+			"line": 27,
+			"column": 21,
+			"character": 577
+		}
+	}
+]
+
+=== 78 src/lib/Drawer/SayButton.svelte	css
+
+	.response.svelte-10agxu6 {
+		padding-left: 0.4rem;
+		align-self: center;
+	}
+
+=== 6173 src/lib/Drawer/SayButton.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+SayButton[$.FILENAME] = 'src/lib/Drawer/SayButton.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { connection, lang, motion, selectedLanguage, ripple } from '$lib/Stores';
+import { onMount } from 'svelte';
+import { fade } from 'svelte/transition';
+import Icon from '@iconify/svelte';
+import Ripple from 'svelte-ripple';
+
+var root = $.add_locations($.from_html(`<span>...</span>`), SayButton[$.FILENAME], [[124, 2]]);
+var root_1 = $.add_locations($.from_html(`<span> </span> <span> </span>`, 1), SayButton[$.FILENAME], [[126, 2], [127, 2]]);
+var root_2 = $.add_locations($.from_html(`<span> </span>`), SayButton[$.FILENAME], [[129, 2]]);
+var root_3 = $.add_locations($.from_html(`<button class="button"><figure><!></figure> </button> <div class="response svelte-10agxu6"><!></div>`, 1), SayButton[$.FILENAME], [[108, 0, [[115, 1]]], [122, 0]]);
+
+export default function SayButton($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, SayButton);
+
+	const $selectedLanguage = () => (
+		$.validate_store(selectedLanguage, 'selectedLanguage'),
+		$.store_get(selectedLanguage, '$selectedLanguage', $$stores)
+	);
+
+	const $ripple = () => (
+		$.validate_store(ripple, 'ripple'),
+		$.store_get(ripple, '$ripple', $$stores)
+	);
+
+	const $lang = () => (
+		$.validate_store(lang, 'lang'),
+		$.store_get(lang, '$lang', $$stores)
+	);
+
+	const $motion = () => (
+		$.validate_store(motion, 'motion'),
+		$.store_get(motion, '$motion', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+
+	/**
+	 * BETA: Rewrite component!
+	 */
+	let recognizing;
+
+	let speech;
+	let interim = '';
+	let final = '';
+	let response;
+
+	async function processConversation(input) {
+		connection.subscribe(async (conn) => {
+			try {
+				if (conn?.sendMessagePromise) {
+					const res = (await $.track_reactivity_loss(conn.sendMessagePromise({
+						type: 'conversation/process',
+						text: input,
+						language: $selectedLanguage()
+					})))();
+
+					response = res?.response?.speech?.plain?.speech;
+
+					setTimeout(
+						() => {
+							final = '';
+							interim = '';
+							response = undefined;
+						},
+						2000
+					);
+				}
+			} catch(error) {
+				console.error(...$.log_if_contains_state('error', 'Error:', error));
+			}
+		});
+	}
+
+	onMount(() => {
+		const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+		if (SpeechRecognition) {
+			speech = new SpeechRecognition();
+			speech.continuous = true;
+			speech.interimResults = true;
+			speech.lang = $selectedLanguage();
+
+			speech.onstart = () => {
+				recognizing = true;
+			};
+
+			speech.onresult = (event) => {
+				interim = '';
+
+				for (let i = event.resultIndex; i < event.results.length; ++i) {
+					if (event.results[i].isFinal) {
+						final += event.results[i][0].transcript;
+					} else {
+						interim += event.results[i][0].transcript;
+					}
+				}
+			};
+
+			speech.onend = () => {
+				recognizing = false;
+			};
+
+			speech.onerror = (event) => {
+				console.error(...$.log_if_contains_state('error', 'Error in speech recognition:', event.error));
+			};
+		} else {
+			console.error('Speech recognition not supported in this browser.');
+		}
+	});
+
+	function startRecognition() {
+		// isPressed = true;
+		final = '';
+
+		interim = '';
+		response = undefined;
+
+		if (!recognizing) {
+			speech.start();
+		}
+	}
+
+	async function stopRecognition() {
+		// isPressed = false;
+		if (recognizing) {
+			setTimeout(
+				async () => {
+					speech.stop();
+
+					let iterations = 0;
+
+					while ($.strict_equals(final, '') && iterations < 10) {
+						(await $.track_reactivity_loss(new Promise((resolve) => setTimeout(resolve, 100))))();
+						iterations++;
+					}
+
+					if ($.strict_equals(final, '', false)) {
+						processConversation(final);
+					}
+				},
+				1000
+			);
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_3();
+	var button = $.first_child(fragment);
+	var figure = $.child(button);
+	var node = $.child(figure);
+
+	$.add_svelte_meta(() => Icon(node, { icon: 'solar:user-speak-rounded-bold', height: 'none' }), 'component', SayButton, 116, 2, { componentTag: 'Icon' });
+	$.reset(figure);
+
+	var text = $.sibling(figure);
+
+	$.reset(button);
+	$.effect(() => $.event('pointerdown', button, startRecognition));
+	$.effect(() => $.event('pointerup', button, stopRecognition));
+	$.effect(() => $.event('pointerleave', button, stopRecognition));
+	$.action(button, ($$node, $$action_arg) => Ripple?.($$node, $$action_arg), $ripple);
+
+	var div = $.sibling(button, 2);
+	var node_1 = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var span = root();
+
+			$.transition(1, span, () => fade, () => ({ delay: $motion() / 2, duration: $motion() / 2 }));
+			root.hydrate_assign_locations(span);
+			$.append($$anchor, span);
+		};
+
+		var consequent_1 = ($$anchor) => {
+			var fragment_1 = root_1();
+			var span_1 = $.first_child(fragment_1);
+			var text_1 = $.only_child(span_1, true);
+			var span_2 = $.sibling(span_1, 2);
+			var text_2 = $.only_child(span_2, true);
+
+			$.template_effect(() => {
+				$.set_text(text_1, final);
+				$.set_text(text_2, interim);
+			});
+
+			root_1.hydrate_assign_locations(fragment_1);
+			$.append($$anchor, fragment_1);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var span_3 = root_2();
+			var text_3 = $.only_child(span_3, true);
+
+			$.template_effect(() => $.set_text(text_3, response));
+			$.transition(3, span_3, () => fade, () => ({ delay: $motion() / 2, duration: $motion() / 2 }));
+			root_2.hydrate_assign_locations(span_3);
+			$.append($$anchor, span_3);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_1, ($$render) => {
+				if (recognizing && !(final || interim)) $$render(consequent); else if (recognizing && (final || interim)) $$render(consequent_1, 1); else if (response) $$render(consequent_2, 2);
+			}),
+			'if',
+			SayButton,
+			123,
+			1
+		);
+	}
+
+	$.reset(div);
+	$.template_effect(($0) => $.set_text(text, ` ${$0 ?? ''}`), [() => $lang()('say')]);
+	root_3.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 2831 src/lib/Drawer/SayButton.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerdown` to listen to the pointerdown event is deprecated. Use the event attribute `onpointerdown` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 1,
+			"character": 2420
+		},
+		"end": {
+			"line": 110,
+			"column": 34,
+			"character": 2453
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerup` to listen to the pointerup event is deprecated. Use the event attribute `onpointerup` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 111,
+			"column": 1,
+			"character": 2455
+		},
+		"end": {
+			"line": 111,
+			"column": 31,
+			"character": 2485
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:pointerleave` to listen to the pointerleave event is deprecated. Use the event attribute `onpointerleave` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 112,
+			"column": 1,
+			"character": 2487
+		},
+		"end": {
+			"line": 112,
+			"column": 34,
+			"character": 2520
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 113,
+			"column": 1,
+			"character": 2522
+		},
+		"end": {
+			"line": 113,
+			"column": 21,
+			"character": 2542
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`recognizing` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 12,
+			"column": 5,
+			"character": 300
+		},
+		"end": {
+			"line": 12,
+			"column": 25,
+			"character": 320
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`interim` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 15,
+			"column": 5,
+			"character": 346
+		},
+		"end": {
+			"line": 15,
+			"column": 12,
+			"character": 353
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`final` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 16,
+			"column": 5,
+			"character": 365
+		},
+		"end": {
+			"line": 16,
+			"column": 10,
+			"character": 370
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`response` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 17,
+			"column": 5,
+			"character": 382
+		},
+		"end": {
+			"line": 17,
+			"column": 33,
+			"character": 410
+		}
+	}
+]
+
+=== 2967 src/lib/Drawer/ViewButton.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+ViewButton[$.FILENAME] = 'src/lib/Drawer/ViewButton.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { dashboard, lang, ripple, record } from '$lib/Stores';
+import { createEventDispatcher, tick } from 'svelte';
+import Ripple from 'svelte-ripple';
+import Icon from '@iconify/svelte';
+import { generateId } from '$lib/Utils';
+
+var root = $.add_locations($.from_html(`<button class="button dropdown"><figure><!></figure> </button>`), ViewButton[$.FILENAME], [[55, 0, [[56, 1]]]]);
+
+export default function ViewButton($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ViewButton);
+
+	const $lang = () => (
+		$.validate_store(lang, 'lang'),
+		$.store_get(lang, '$lang', $$stores)
+	);
+
+	const $dashboard = () => (
+		$.validate_store(dashboard, 'dashboard'),
+		$.store_get(dashboard, '$dashboard', $$stores)
+	);
+
+	const $record = () => (
+		$.validate_store(record, 'record'),
+		$.store_get(record, '$record', $$stores)
+	);
+
+	const $ripple = () => (
+		$.validate_store(ripple, 'ripple'),
+		$.store_get(ripple, '$ripple', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const dispatch = createEventDispatcher();
+
+	/**
+	 * Adds a new view to `$dashboard`
+	 */
+	async function handleClick() {
+		// if a view with the default name "Overview" already exists
+		// append an increasing number to the name e.g. "Overview 2"
+		const placeholder = $lang()('overview');
+
+		const id = generateId($dashboard());
+		let count = 1;
+		let name = placeholder;
+
+		while ($dashboard().views.find((view) => $.strict_equals(view.name, name))) {
+			count += 1;
+			name = `${placeholder} ${count}`;
+		}
+
+		// prepend view
+		$.store_mutate(dashboard, $.untrack($dashboard).views = [{ name, id, sections: [] }, ...$dashboard().views], $.untrack($dashboard));
+
+		$record()();
+
+		// click new view
+		(await $.track_reactivity_loss(tick()))();
+
+		const button = document.getElementById(String(id));
+
+		if (button) {
+			button.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+			button.click();
+		}
+
+		dispatch('clicked');
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button_1 = root();
+	var figure = $.child(button_1);
+
+	$.set_style(figure, '', {}, { width: '1.35rem' });
+
+	var node = $.child(figure);
+
+	$.add_svelte_meta(() => Icon(node, { icon: 'fluent:tab-add-24-filled', height: 'none' }), 'component', ViewButton, 57, 2, { componentTag: 'Icon' });
+	$.reset(figure);
+
+	var text = $.sibling(figure);
+
+	$.reset(button_1);
+	$.effect(() => $.event('click', button_1, handleClick));
+	$.action(button_1, ($$node, $$action_arg) => Ripple?.($$node, $$action_arg), $ripple);
+	$.template_effect(($0) => $.set_text(text, ` ${$0 ?? ''}`), [() => $lang()('add_view')]);
+	root.hydrate_assign_locations(button_1);
+	$.append($$anchor, button_1);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 665 src/lib/Drawer/ViewButton.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 55,
+			"column": 32,
+			"character": 1182
+		},
+		"end": {
+			"line": 55,
+			"column": 54,
+			"character": 1204
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 55,
+			"column": 55,
+			"character": 1205
+		},
+		"end": {
+			"line": 55,
+			"column": 75,
+			"character": 1225
+		}
+	}
+]
+
+=== 385 src/lib/Settings/Version.svelte	css
+
+	div.svelte-1qqrdc9 {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 10px;
+		align-items: center;
+	}
+
+	button.svelte-1qqrdc9 {
+		margin-top: 2rem;
+		max-width: 12rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	p.svelte-1qqrdc9 {
+		margin-block-end: 0.6rem;
+		font-size: 0.9rem;
+		opacity: 0.75;
+	}
+
+	a.svelte-1qqrdc9 {
+		color: #00dbff;
+	}
+
+=== 6230 src/lib/Settings/Version.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Version[$.FILENAME] = 'src/lib/Settings/Version.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+import { base } from '$app/paths';
+import { lang, ripple } from '$lib/Stores';
+import Ripple from 'svelte-ripple';
+
+var root = $.add_locations($.from_html(`<!> <a href="https://github.com/matt8707/ha-fusion/releases" target="_blank" class="svelte-1qqrdc9"> </a>`, 1), Version[$.FILENAME], [[119, 4]]);
+var root_1 = $.add_locations($.from_html(`<div class="svelte-1qqrdc9"><span><h2>Version</h2> <p class="svelte-1qqrdc9"><!></p></span> <button class="action done svelte-1qqrdc9"> </button></div>`), Version[$.FILENAME], [[108, 0, [[109, 1, [[110, 2], [111, 2]]], [130, 1]]]]);
+
+export default function Version($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Version);
+
+	const $lang = () => (
+		$.validate_store(lang, 'lang'),
+		$.store_get(lang, '$lang', $$stores)
+	);
+
+	const $ripple = () => (
+		$.validate_store(ripple, 'ripple'),
+		$.store_get(ripple, '$ripple', $$stores)
+	);
+
+	const [$$stores, $$cleanup] = $.setup_stores();
+	const debug = false;
+	let installed;
+	let latest;
+	let last_updated;
+	let timeout;
+	let busy = false;
+	let error_code;
+
+	onMount(async () => {
+		try {
+			const response = (await $.track_reactivity_loss(fetch(`${base}/_api/version`, { headers: { 'Content-Type': 'application/json' } })))();
+			const data = (await $.track_reactivity_loss(response.json()))();
+
+			const diff = data?.last_updated
+				? new Date().getTime() - new Date(data.last_updated).getTime()
+				: Infinity;
+
+			// fetch new data if missing or older than a day
+			if (diff > 86400000) {
+				if (debug) console.debug('stale version');
+
+				installed = data?.installed;
+				(await $.track_reactivity_loss(fetchLatest()))();
+			} else {
+				installed = data?.installed;
+				latest = data?.latest;
+				last_updated = data?.last_updated;
+
+				if (debug) console.debug(...$.log_if_contains_state('debug', 'version loaded from file:', latest));
+			}
+		} catch(err) {
+			console.error(...$.log_if_contains_state('error', err));
+		}
+	});
+
+	async function fetchLatest() {
+		clearTimeout(timeout);
+
+		try {
+			if (debug) console.debug('fetching latest version from github');
+
+			const url = 'https://api.github.com/repos/matt8707/ha-fusion/releases/latest';
+			const response = (await $.track_reactivity_loss(fetch(url)))();
+
+			if (!response.ok) {
+				error_code = response.status;
+				console.error(...$.log_if_contains_state('error', response.status));
+			}
+
+			const data = (await $.track_reactivity_loss(response.json()))();
+
+			latest = data?.tag_name;
+
+			// save latest data
+			if (latest) save(latest);
+		} catch(err) {
+			console.error(...$.log_if_contains_state('error', err));
+		}
+	}
+
+	async function save(latest) {
+		try {
+			if (debug) console.debug('saving version file');
+
+			last_updated = new Date().toISOString();
+
+			const response = (await $.track_reactivity_loss(fetch(`${base}/_api/version`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ latest, installed, last_updated })
+			})))();
+
+			const result = (await $.track_reactivity_loss(response.json()))();
+
+			if ($.strict_equals(result?.message, 'success')) {
+				// add frontend ui response
+				if (debug) console.debug('version file saved');
+			}
+		} catch(err) {
+			console.error(...$.log_if_contains_state('error', err));
+		} finally {
+			timeout = setTimeout(
+				() => {
+					busy = false;
+				},
+				750
+			);
+		}
+	}
+
+	function compare(installed, latest) {
+		return latest.localeCompare(installed, undefined, { numeric: true, sensitivity: 'base' });
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var span = $.child(div);
+	var p = $.sibling($.child(span), 2);
+	var node = $.child(p);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var fragment = root();
+			var node_1 = $.first_child(fragment);
+
+			{
+				var consequent = ($$anchor) => {
+					var text = $.text();
+
+					$.template_effect(($0) => $.set_text(text, `${$0 ?? ''} ${latest ?? ''}`), [() => $lang()('update_available')]);
+					$.append($$anchor, text);
+				};
+
+				var d = $.derived(() => compare(installed, latest) > 0);
+
+				var alternate = ($$anchor) => {
+					var text_1 = $.text();
+
+					$.template_effect(($0) => $.set_text(text_1, `${$0 ?? ''} ${installed ?? ''}`), [() => $lang()('update_up_to_date')]);
+					$.append($$anchor, text_1);
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.get(d)) $$render(consequent); else $$render(alternate, -1);
+					}),
+					'if',
+					Version,
+					113,
+					4
+				);
+			}
+
+			var a = $.sibling(node_1, 2);
+			var text_2 = $.only_child(a, true);
+
+			$.template_effect(($0) => $.set_text(text_2, $0), [() => $lang()('update_release_notes')]);
+			root.hydrate_assign_locations(fragment);
+			$.append($$anchor, fragment);
+		};
+
+		var consequent_2 = ($$anchor) => {
+			var text_3 = $.text();
+
+			$.template_effect(($0) => $.set_text(text_3, `${$0 ?? ''}: ${error_code ?? ''}`), [() => $lang()('error')]);
+			$.append($$anchor, text_3);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var text_4 = $.text();
+
+			$.template_effect(($0) => $.set_text(text_4, $0), [() => $lang()('loading')]);
+			$.append($$anchor, text_4);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (installed && latest) $$render(consequent_1); else if (error_code) $$render(consequent_2, 1); else $$render(alternate_1, -1);
+			}),
+			'if',
+			Version,
+			112,
+			3
+		);
+	}
+
+	$.reset(p);
+	$.reset(span);
+
+	var button = $.sibling(span, 2);
+	var text_5 = $.only_child(button, true);
+
+	$.effect(() => $.event('click', button, $.preventDefault(() => {
+		busy = true;
+		fetchLatest();
+	})));
+
+	$.action(button, ($$node, $$action_arg) => Ripple?.($$node, $$action_arg), () => ({ ...$ripple(), color: 'rgba(0, 0, 0, 0.35)' }));
+	$.reset(div);
+	$.template_effect(($0) => $.set_text(text_5, $0), [() => $lang()(busy ? 'checking_updates' : 'check_updates')]);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	var $$pop = $.pop($$exports);
+
+	$$cleanup();
+
+	return $$pop;
+}
+=== 2063 src/lib/Settings/Version.svelte	warnings.json
+[
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 132,
+			"column": 2,
+			"character": 2936
+		},
+		"end": {
+			"line": 135,
+			"column": 4,
+			"character": 3007
+		}
+	},
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 136,
+			"column": 2,
+			"character": 3010
+		},
+		"end": {
+			"line": 139,
+			"column": 4,
+			"character": 3075
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`installed` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 9,
+			"column": 5,
+			"character": 201
+		},
+		"end": {
+			"line": 9,
+			"column": 22,
+			"character": 218
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`latest` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 10,
+			"column": 5,
+			"character": 225
+		},
+		"end": {
+			"line": 10,
+			"column": 19,
+			"character": 239
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`busy` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 14,
+			"column": 5,
+			"character": 319
+		},
+		"end": {
+			"line": 14,
+			"column": 9,
+			"character": 323
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`error_code` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 15,
+			"column": 5,
+			"character": 338
+		},
+		"end": {
+			"line": 15,
+			"column": 23,
+			"character": 356
+		}
+	}
+]
+

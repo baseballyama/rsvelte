@@ -1,7 +1,7 @@
 use oxc_ast::ast::Statement;
 
 use crate::lower::builder::Runtime;
-use crate::lower::client::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, Prev, R};
+use crate::lower::client::{ClientCompilationContext, Frag, Lists, NodeVar, Prev, R};
 use crate::render_plan::{Item, Namespace};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
@@ -22,10 +22,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let fragment = NodeVar::bare(self.names.generate("fragment"));
         let anchor = self.names.generate("anchor");
         let mut content = Frag {
-            memo: Memo {
-                entries: Vec::new(),
-                derived: frag.memo.derived,
-            },
+            memo: frag.memo.sibling(),
             ..Frag::default()
         };
         let mut lists = Lists::default();

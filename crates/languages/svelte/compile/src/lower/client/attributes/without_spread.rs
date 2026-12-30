@@ -3,7 +3,7 @@ use std::borrow::Cow;
 use oxc_ast::ast::{Expression, Statement};
 use rsvelte_svelte_semantic::analyze::cannot_be_set_statically;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    Attribute, AttributeValue, CompilerNodeIdentifier, NodeKind,
+    Attribute, AttributeValue, CompilerNodeIdentifier, NodeKind, Part,
 };
 
 use crate::input::Target;
@@ -13,6 +13,7 @@ use crate::lower::attributes::{
 };
 use crate::lower::bindings::needs_special_value;
 use crate::lower::builder::Runtime;
+use crate::lower::client::memo::effect_arguments;
 use crate::lower::client::{
     ClientCompilationContext, Frag, Lists, Memo, NodeVar, R, normalize_attribute,
 };
@@ -201,9 +202,16 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     /// itself nor drops all selected ones but the last; the mode itself is set before the value.
     fn multiple(&self, node: &NodeVar, a: &Attribute, frag: &mut Frag<'o>, l: &mut Lists<'o>) {
         let b = self.b;
+        frag.tpl.set_prop("multiple", Some(String::new()));
+        if self.is_async(a) {
+            // The mode and the selection share an effect, so that they wait for the same.
+            let (value, _) = self.attribute_value(a, &mut frag.memo, false);
+            let call = b.runtime("set_multiple", [node.id(b), value]);
+            l.update.push(b.statement(call));
+            return;
+        }
         let mut memo = Memo::default();
         let (value, has_state) = self.attribute_value(a, &mut memo, false);
-        frag.tpl.set_prop("multiple", Some(String::new()));
         if matches!(&value, Expression::BooleanLiteral(literal) if literal.value) {
             return;
         }
@@ -212,20 +220,34 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             .push(self.isolated_update(memo, call, has_state));
     }
 
+    /// Whether the attribute's value waits for something.
+    pub(in crate::lower::client) fn is_async(&self, a: &Attribute) -> bool {
+        match &a.value {
+            &(AttributeValue::Expression { expression, .. }
+            | AttributeValue::Shorthand(expression)) => self.suspension(expression).is_async(),
+            AttributeValue::Interpolated(parts) => parts.iter().any(|part| {
+                matches!(*part, Part::Expression { expression, .. }
+                    if self.suspension(expression).is_async())
+            }),
+            _ => false,
+        }
+    }
+
     /// An update in an effect of its own.
     fn isolated_update(
         &self,
         memo: Memo<'o>,
-        call: Expression<'o>,
+        mut call: Expression<'o>,
         has_state: bool,
     ) -> Statement<'o> {
         let b = self.b;
         if !has_state {
             return b.statement(call);
         }
-        let (parameters, values) = memo.into_effect(b);
-        let effect = vec![Some(b.arrow(parameters, call)), values];
-        b.statement(b.runtime_some("template_effect", effect))
+        let effect = memo.into_effect_of(self, &mut call);
+        let callback = b.arrow(effect.parameters, call);
+        let arguments = effect_arguments(callback, effect.values);
+        b.statement(b.runtime_some("template_effect", arguments))
     }
 
     fn static_attribute(

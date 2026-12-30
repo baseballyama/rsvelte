@@ -5,6 +5,8 @@ pub struct CompileInput<'a> {
     pub component: ComponentInput<'a>,
     pub preserve_whitespace: bool,
     pub renderer: Renderer,
+    /// The `experimental.async` option: `await` suspends rendering instead of being an error.
+    pub experimental_async: bool,
 }
 
 impl<'a> From<ComponentInput<'a>> for CompileInput<'a> {
@@ -13,6 +15,7 @@ impl<'a> From<ComponentInput<'a>> for CompileInput<'a> {
             component,
             preserve_whitespace: false,
             renderer: Renderer::Dom,
+            experimental_async: false,
         }
     }
 }

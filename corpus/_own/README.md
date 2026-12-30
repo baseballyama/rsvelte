@@ -33,7 +33,7 @@ enough for svelte-check.
 
 `rsvelte/errors/` holds a component for each error or warning code no other unit raises, named
 after the code. The codes `uncovered-codes.txt` still lists need a compile option, legacy mode,
-experimental async, a custom renderer or a file that is not a component, or svelte never raises
+a custom renderer or a file that is not a component, or svelte never raises
 them. `mutants/` is the output of
 `node tools/oracle/mutate.ts`: it breaks one node of each component of the MIT sources, and keeps
 a copy that svelte rejects. It keeps two for each mutation, code and kind of node, under

@@ -1,0 +1,436 @@
+# rsvelte pack 1
+=== 9442 svelte/demos/cases/Messages.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Messages[$.FILENAME] = 'svelte/demos/cases/Messages.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { Modal, Text, TextArea, Portal, Button } from "../../src/index";
+import { getContext } from "svelte";
+
+var root = $.add_locations($.from_html(`<div style="margin-top: 20px;"><!> <!> <!></div>`), Messages[$.FILENAME], [[83, 4]]);
+var root_1 = $.from_html(`Some text here <!>`, 1);
+
+var root_2 = $.add_locations($.from_html(`<div class="demo-box"><h3>Notice</h3> <div class="demo-row"><!> <!> <!> <!> <!> <!></div></div> <div class="demo-box"><h3>Confirm / Alert</h3> <!> <!></div> <div class="demo-box"><h3>Custom dialog</h3> <!> <!> <!> <!></div>`, 1), Messages[$.FILENAME], [
+	[41, 0, [[42, 1], [43, 1]]],
+	[58, 0, [[59, 1]]],
+	[64, 0, [[65, 1]]]
+]);
+
+export default function Messages($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Messages);
+
+	const { showNotice, showModal } = getContext("wx-helpers");
+
+	function notice(type, text) {
+		showNotice({ type, expire: -1, text: text || "Button clicked" });
+	}
+
+	async function confirm() {
+		try {
+			(await $.track_reactivity_loss(showModal({ title: "Confirm", message: "Will we do it ?" })))();
+		} catch(er) {
+			console.log(...$.log_if_contains_state('log', "confirm was rejected", er));
+		}
+	}
+
+	function alert() {
+		showModal({ message: "Something happens", buttons: ["ok"] });
+	}
+
+	let custom1 = $.tag($.state(void 0), 'custom1');
+	let custom2 = $.tag($.state(void 0), 'custom2');
+
+	function hideAll() {
+		$.set(custom1, $.set(custom2, false), true);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var div = $.first_child(fragment);
+	var div_1 = $.sibling($.child(div), 2);
+	var node = $.child(div_1);
+
+	$.add_svelte_meta(
+		() => Button(node, {
+			type: 'primary',
+			onclick: () => notice(""),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_1 = $.text('Show Notice');
+
+				$.append($$anchor, text_1);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		44,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_1 = $.sibling(node, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_1, {
+			onclick: () => notice("info"),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_2 = $.text('Show Info');
+
+				$.append($$anchor, text_2);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		45,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_2 = $.sibling(node_1, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_2, {
+			onclick: () => notice("warning"),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_3 = $.text('Show Warning');
+
+				$.append($$anchor, text_3);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		46,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_3 = $.sibling(node_2, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_3, {
+			onclick: () => notice("success"),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_4 = $.text('Show Success');
+
+				$.append($$anchor, text_4);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		47,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_4 = $.sibling(node_3, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_4, {
+			onclick: () => notice("danger"),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_5 = $.text('Show Danger');
+
+				$.append($$anchor, text_5);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		48,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	var node_5 = $.sibling(node_4, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_5, {
+			onclick: () => notice("info", "very long text goes here to show word wrap"),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_6 = $.text('Show Long message');
+
+				$.append($$anchor, text_6);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		49,
+		2,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+
+	var div_2 = $.sibling(div, 2);
+	var node_6 = $.sibling($.child(div_2), 2);
+
+	$.add_svelte_meta(
+		() => Button(node_6, {
+			type: 'primary',
+			onclick: confirm,
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_7 = $.text('Show Confirm');
+
+				$.append($$anchor, text_7);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		60,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	var node_7 = $.sibling(node_6, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_7, {
+			onclick: alert,
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_8 = $.text('Show Alert');
+
+				$.append($$anchor, text_8);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		61,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var node_8 = $.sibling($.child(div_3), 2);
+
+	$.add_svelte_meta(
+		() => Button(node_8, {
+			type: 'primary',
+			onclick: () => $.set(custom1, !$.get(custom1)),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_9 = $.text('Show Prompt');
+
+				$.append($$anchor, text_9);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		66,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	var node_9 = $.sibling(node_8, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(
+				() => Portal($$anchor, {
+					children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+						$.add_svelte_meta(
+							() => Modal($$anchor, {
+								title: 'Custom Prompt',
+								onconfirm: hideAll,
+								oncancel: hideAll,
+								children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+									$.add_svelte_meta(() => Text($$anchor, { select: true, focus: true, value: 'Some' }), 'component', Messages, 72, 4, { componentTag: 'Text' });
+								}),
+								$$slots: { default: true }
+							}),
+							'component',
+							Messages,
+							71,
+							3,
+							{ componentTag: 'Modal' }
+						);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				Messages,
+				70,
+				2,
+				{ componentTag: 'Portal' }
+			);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_9, ($$render) => {
+				if ($.get(custom1)) $$render(consequent);
+			}),
+			'if',
+			Messages,
+			69,
+			1
+		);
+	}
+
+	var node_10 = $.sibling(node_9, 2);
+
+	$.add_svelte_meta(
+		() => Button(node_10, {
+			onclick: () => $.set(custom2, !$.get(custom2)),
+			children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+				$.next();
+
+				var text_10 = $.text('Show Dialog');
+
+				$.append($$anchor, text_10);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Messages,
+		77,
+		1,
+		{ componentTag: 'Button' }
+	);
+
+	var node_11 = $.sibling(node_10, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			{
+				const footer = $.wrap_snippet(Messages, function ($$anchor) {
+					$.validate_snippet_args(...arguments);
+
+					var div_4 = root();
+					var node_12 = $.child(div_4);
+
+					$.add_svelte_meta(
+						() => Button(node_12, {
+							onclick: hideAll,
+							children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_11 = $.text('Yes');
+
+								$.append($$anchor, text_11);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Messages,
+						84,
+						5,
+						{ componentTag: 'Button' }
+					);
+
+					var node_13 = $.sibling(node_12, 2);
+
+					$.add_svelte_meta(
+						() => Button(node_13, {
+							onclick: hideAll,
+							children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_12 = $.text('No');
+
+								$.append($$anchor, text_12);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Messages,
+						85,
+						5,
+						{ componentTag: 'Button' }
+					);
+
+					var node_14 = $.sibling(node_13, 2);
+
+					$.add_svelte_meta(
+						() => Button(node_14, {
+							onclick: hideAll,
+							children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_13 = $.text('Maybe');
+
+								$.append($$anchor, text_13);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Messages,
+						86,
+						5,
+						{ componentTag: 'Button' }
+					);
+
+					$.reset(div_4);
+					root.hydrate_assign_locations(div_4);
+					$.append($$anchor, div_4);
+				});
+
+				$.add_svelte_meta(
+					() => Modal($$anchor, {
+						footer,
+						children: $.wrap_snippet(Messages, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var fragment_5 = root_1();
+							var node_15 = $.sibling($.first_child(fragment_5));
+
+							$.add_svelte_meta(() => TextArea(node_15, { placeholder: 'Some text' }), 'component', Messages, 81, 3, { componentTag: 'TextArea' });
+							$.append($$anchor, fragment_5);
+						}),
+						$$slots: { footer: true, default: true }
+					}),
+					'component',
+					Messages,
+					79,
+					2,
+					{ componentTag: 'Modal' }
+				);
+			}
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_11, ($$render) => {
+				if ($.get(custom2)) $$render(consequent_1);
+			}),
+			'if',
+			Messages,
+			78,
+			1
+		);
+	}
+
+	$.reset(div_3);
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}

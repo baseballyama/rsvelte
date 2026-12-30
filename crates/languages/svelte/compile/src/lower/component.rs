@@ -8,7 +8,7 @@ use oxc_span::{GetSpanMut, SPAN, Span};
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Attribute, AttributeValue, Children, CompilerNodeIdentifier, CompilerSyntaxTree, Element,
-    ElementKind, MetadataTag, NodeKind, Snippet,
+    ElementKind, MetadataTag, NodeKind, Part, Snippet,
 };
 use rsvelte_svelte_semantic::resolve::{BindingKind, Resolution};
 use rsvelte_typescript_tree::{ExpressionIdentifier, Tree};
@@ -18,6 +18,7 @@ use super::attributes::{is_directive, single_expression};
 use super::builder::Runtime;
 use super::javascript::member_root;
 use super::snippets::{is_dynamic_render, render_call};
+use super::suspension::{Blockers, Waits};
 use crate::input::Target;
 use crate::render_plan::{Item, Region};
 
@@ -144,6 +145,40 @@ impl Callee {
     pub(super) const fn is_dynamic(self) -> bool {
         matches!(self, Self::Dynamic(_) | Self::This(_))
     }
+}
+
+/// What a component's props and its name wait for, in the order they are written; an `on:`
+/// handler is read only when its event fires.
+pub(super) fn component_blockers(
+    tree: &CompilerSyntaxTree,
+    waits: &Waits<'_>,
+    element: &Element,
+    callee: Callee,
+) -> Blockers {
+    let mut blockers = Blockers::default();
+    let mut read = |e| blockers.extend(&waits.of(e).blockers);
+    for attribute in tree.attributes(element.attributes) {
+        match &attribute.value {
+            &(AttributeValue::Expression { expression, .. }
+            | AttributeValue::Shorthand(expression)
+            | AttributeValue::Spread(expression)
+            | AttributeValue::Bind(expression)
+            | AttributeValue::Attach(expression)) => read(expression),
+            AttributeValue::Interpolated(parts) => {
+                for part in parts {
+                    if let &Part::Expression { expression, .. } = part {
+                        read(expression);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    match callee {
+        Callee::Static(name) | Callee::Dynamic(name) | Callee::This(name) => read(name),
+        Callee::OwnFunction => {}
+    }
+    blockers
 }
 
 struct Unlocated;

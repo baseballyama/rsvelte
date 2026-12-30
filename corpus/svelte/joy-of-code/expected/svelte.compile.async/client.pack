@@ -1,0 +1,467 @@
+# rsvelte pack 1
+=== 701 posts/learn-svelte/examples/example-loader.svelte	css
+
+	.example.svelte-14xmduv {
+		accent-color: orangered;
+
+		height: 400px;
+		margin-bottom: var(--spacing-32);
+		background: var(--clr-code-bg);
+		border-radius: var(--rounded-20);
+		text-align: center;
+		box-shadow: var(--shadow-md);
+		overflow: hidden auto;
+
+		.content:where(.svelte-14xmduv) {
+			height: 100%;
+		}
+
+		/* :global {*/
+			.container {
+				height: 100%;
+				display: grid;
+				place-content: center;
+				padding: var(--spacing-24);
+			}
+
+			button {
+				padding: var(--spacing-16);
+				border: 4px solid var(--clr-primary);
+				border-radius: var(--rounded-20);
+				text-transform: capitalize;
+				transition: scale 0.15s ease-out;
+
+				&:active {
+					scale: 0.9;
+				}
+			}
+		/*}*/
+	}
+
+=== 1961 posts/learn-svelte/examples/example-loader.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { fade } from 'svelte/transition';
+
+var root = $.with_script($.from_html(`<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>`, 1));
+var root_1 = $.from_html(`<div class="container"><button>Show example</button></div>`);
+var root_2 = $.from_html(`<div class="content svelte-14xmduv"><!></div>`);
+var root_3 = $.from_html(`<div class="example svelte-14xmduv"><!></div>`);
+
+export default function Example_loader($$anchor, $$props) {
+	$.push($$props, true);
+
+	let status = $.state('load');
+	let Component = $.state(null);
+
+	// @ts-ignore
+	const modules = import.meta.glob('./*.svelte');
+
+	async function load() {
+		const module = modules[`./${$$props.name}.svelte`];
+
+		if (module) {
+			$.set(Component, (await module()).default, true);
+			$.set(status, 'loaded');
+		} else {
+			console.error(`${$$props.name}.svelte not found`);
+		}
+	}
+
+	var div = root_3();
+
+	$.head('14xmduv', ($$anchor) => {
+		var fragment = root();
+
+		$.next(2);
+		$.append($$anchor, fragment);
+	});
+
+	var node = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var div_1 = root_1();
+			var button = $.only_child(div_1);
+
+			$.delegated('click', button, load);
+			$.append($$anchor, div_1);
+		};
+
+		var alternate = ($$anchor) => {
+			var div_2 = root_2();
+			var node_1 = $.child(div_2);
+
+			$.component(node_1, () => $.get(Component), ($$anchor, Component_1) => {
+				Component_1($$anchor, {});
+			});
+
+			$.reset(div_2);
+			$.transition(3, div_2, () => fade);
+			$.append($$anchor, div_2);
+		};
+
+		$.if(node, ($$render) => {
+			if ($.get(status) === 'load') $$render(consequent); else $$render(alternate, -1);
+		});
+	}
+
+	$.reset(div);
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 212 posts/learn-svelte/examples/pokemon-search.svelte	css
+
+	input.svelte-m5x4cx {
+		padding: var(--spacing-16);
+		color: #000;
+		border-radius: var(--rounded-20);
+	}
+
+	img.svelte-m5x4cx {
+		width: 200px;
+		margin-top: var(--spacing-24);
+		image-rendering: pixelated;
+	}
+
+=== 1334 posts/learn-svelte/examples/pokemon-search.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { getAbortSignal } from 'svelte';
+
+var root = $.from_html(`<div class="container"><div><input type="search" placeholder="Enter Pokemon name" class="svelte-m5x4cx"/> <img class="svelte-m5x4cx"/></div></div>`);
+
+export default function Pokemon_search($$anchor, $$props) {
+	$.push($$props, true);
+
+	let pokemon = $.state('charizard');
+	let image = $.state('');
+
+	async function getPokemon(pokemon) {
+		const baseUrl = 'https://pokeapi.co/api/v2/pokemon';
+		const response = await fetch(`${baseUrl}/${pokemon}`, { signal: getAbortSignal() });
+
+		if (!response.ok) throw new Error('💣️ oops!');
+
+		return response.json();
+	}
+
+	$.user_effect(() => {
+		getPokemon($.get(pokemon)).then((data) => {
+			$.set(image, data.sprites.front_default, true);
+		});
+	});
+
+	var div = root();
+	var div_1 = $.child(div);
+	var input = $.child(div_1);
+	var img = $.sibling(input, 2);
+
+	$.reset(div_1);
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_attribute(img, 'src', $.get(image));
+		$.set_attribute(img, 'alt', $.get(pokemon));
+	});
+
+	$.delegated('input', input, (e) => $.set(pokemon, e.target.value, true));
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['input']);
+=== 460 posts/learn-svelte/examples/reactive-map.svelte	css
+
+	.container.svelte-2hwqol {
+		text-align: left;
+	}
+
+	input.svelte-2hwqol,
+	button.svelte-2hwqol {
+		width: 100%;
+	}
+
+	input.svelte-2hwqol {
+		margin-bottom: var(--spacing-32);
+		padding: var(--spacing-16);
+		color: #000;
+		border-radius: var(--rounded-20);
+	}
+
+	summary.svelte-2hwqol {
+		text-transform: capitalize;
+	}
+
+	details.svelte-2hwqol {
+		overflow: hidden;
+		margin-bottom: var(--spacing-32);
+
+		.data:where(.svelte-2hwqol) {
+			height: 200px;
+		}
+	}
+
+=== 2373 posts/learn-svelte/examples/reactive-map.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { getAbortSignal } from 'svelte';
+import { SvelteMap } from 'svelte/reactivity';
+
+var root = $.from_html(`<details class="svelte-2hwqol"><summary class="svelte-2hwqol"> </summary> <div class="data svelte-2hwqol"><pre> </pre></div></details>`);
+var root_1 = $.from_html(`<div class="container svelte-2hwqol"><div><input type="search" placeholder="Enter Pokemon name" class="svelte-2hwqol"/> <div class="pokemon"></div> <button class="svelte-2hwqol">🧹 Clear</button></div></div>`);
+
+export default function Reactive_map($$anchor, $$props) {
+	$.push($$props, true);
+
+	let name = $.state('');
+	const pokemon = new SvelteMap();
+
+	async function getPokemon() {
+		if (!$.get(name) || pokemon.has($.get(name))) return;
+
+		const baseUrl = 'https://pokeapi.co/api/v2/pokemon';
+		const response = await fetch(`${baseUrl}/${$.get(name)}`, { signal: getAbortSignal() });
+
+		if (!response.ok) throw new Error('💣️ oops!');
+
+		const data = await response.json();
+
+		pokemon.set($.get(name), data);
+	}
+
+	$.user_effect(() => {
+		getPokemon();
+	});
+
+	var div = root_1();
+	var div_1 = $.child(div);
+
+	$.set_style(div_1, '', {}, { width: '400px' });
+
+	var input = $.child(div_1);
+
+	$.remove_input_defaults(input);
+
+	var div_2 = $.sibling(input, 2);
+
+	$.each(div_2, 21, () => pokemon, $.index, ($$anchor, $$item, $$index, $$array) => {
+		let $$array_1 = $.derived_safe_equal(() => $.to_array($.get($$item), 2));
+		let name = () => $.get($$array_1)[0];
+		let details = () => $.get($$array_1)[1];
+		var details_1 = root();
+		var summary = $.child(details_1);
+		var text = $.only_child(summary, true);
+		var div_3 = $.sibling(summary, 2);
+		var pre = $.child(div_3);
+		var text_1 = $.only_child(pre, true);
+
+		$.reset(div_3);
+		$.reset(details_1);
+
+		$.template_effect(
+			($0) => {
+				$.set_text(text, name());
+				$.set_text(text_1, $0);
+			},
+			[() => JSON.stringify(details(), null, 2)]
+		);
+
+		$.append($$anchor, details_1);
+	});
+
+	$.reset(div_2);
+
+	var button = $.sibling(div_2, 2);
+
+	$.reset(div_1);
+	$.reset(div);
+	$.bind_value(input, () => $.get(name), ($$value) => $.set(name, $$value));
+	$.delegated('click', button, () => pokemon.clear());
+	$.append($$anchor, div);
+	$.pop();
+}
+
+$.delegate(['click']);
+=== 397 src/lib/embed/youtube.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import 'lite-youtube-embed/src/lite-yt-embed.css';
+
+export default function Youtube($$anchor, $$props) {
+	$.push($$props, true);
+
+	// @ts-ignore
+	$.user_effect(async () => {
+		await import('lite-youtube-embed');
+	});
+
+	$.pop();
+}
+=== 1260 src/lib/ui/newsletter.svelte	css
+
+	form.svelte-1w81ggn {
+		display: flex;
+		max-width: 360px;
+		height: 48px;
+		margin: var(--spacing-16) 0;
+		border-radius: var(--rounded-4);
+		border: 1px solid var(--clr-input-border);
+		box-shadow: var(--shadow-sm);
+
+		input:where(.svelte-1w81ggn) {
+			width: 100%;
+			padding: var(--spacing-8) var(--spacing-16);
+			background-color: var(--clr-input-bg);
+			border-radius: var(--rounded-4) 0 0 var(--rounded-4);
+			flex: 1;
+
+			&::placeholder {
+				color: var(--clr-input-placeholder-txt);
+			}
+		}
+
+		button:where(.svelte-1w81ggn) {
+			padding: var(--spacing-8);
+			color: var(--clr-input-txt);
+			background-color: var(--clr-primary);
+			border-radius: 0 var(--rounded-4) var(--rounded-4) 0;
+
+			span:where(.svelte-1w81ggn) {
+				font-size: var(--font-16);
+				font-weight: 700;
+				text-box: trim-both cap alphabetic;
+			}
+
+			@media (width >= 860px) {
+				display: flex;
+				align-items: center;
+				gap: var(--spacing-4);
+			}
+
+			svg {
+				display: none;
+
+				@media (width >= 860px) {
+					display: block;
+				}
+			}
+		}
+	}
+
+	.message.svelte-1w81ggn {
+		margin-bottom: var(--spacing-16);
+		font-weight: 700;
+
+		.error:where(.svelte-1w81ggn) {
+			color: hsl(9 100% 64%);
+		}
+
+		.success:where(.svelte-1w81ggn) {
+			color: var(--clr-primary);
+		}
+	}
+
+=== 2613 src/lib/ui/newsletter.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/client';
+import { fade } from 'svelte/transition';
+import { Envelope } from '$lib/icons';
+
+var root = $.from_html(`<span class="error svelte-1w81ggn"> </span>`);
+var root_1 = $.from_html(`<span class="success svelte-1w81ggn"> </span>`);
+var root_2 = $.from_html(`<form class="svelte-1w81ggn"><label for="email" class="sr-only">Enter your email</label> <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="on" class="svelte-1w81ggn"/> <button type="submit" class="svelte-1w81ggn"><!> <span class="svelte-1w81ggn">Subscribe</span></button></form> <div class="message svelte-1w81ggn"><!> <!></div>`, 1);
+
+export default function Newsletter($$anchor) {
+	let email = $.state('');
+	let error = $.state('');
+	let success = $.state('');
+
+	async function onsubmit(e) {
+		e.preventDefault();
+
+		const response = await fetch('/api/subscribe', {
+			method: 'post',
+			body: JSON.stringify($.get(email)),
+			headers: { 'Content-Type': 'application/json' }
+		});
+
+		const subscribe = await response.json();
+
+		if (subscribe.error) {
+			$.set(success, '');
+			$.set(error, subscribe.error, true);
+		}
+
+		if (subscribe.success) {
+			$.set(error, '');
+			$.set(success, subscribe.success, true);
+		}
+	}
+
+	var fragment = root_2();
+	var form = $.first_child(fragment);
+	var input = $.sibling($.child(form), 2);
+
+	$.remove_input_defaults(input);
+
+	var button = $.sibling(input, 2);
+	var node = $.child(button);
+
+	Envelope(node, { width: 24, height: 24, 'aria-hidden': true });
+	$.next(2);
+	$.reset(button);
+	$.reset(form);
+
+	var div = $.sibling(form, 2);
+	var node_1 = $.child(div);
+
+	{
+		var consequent = ($$anchor) => {
+			var span = root();
+			var text = $.only_child(span, true);
+
+			$.template_effect(() => $.set_text(text, $.get(error)));
+			$.transition(1, span, () => fade);
+			$.append($$anchor, span);
+		};
+
+		$.if(node_1, ($$render) => {
+			if ($.get(error)) $$render(consequent);
+		});
+	}
+
+	var node_2 = $.sibling(node_1, 2);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var span_1 = root_1();
+			var text_1 = $.only_child(span_1, true);
+
+			$.template_effect(() => $.set_text(text_1, $.get(success)));
+			$.transition(1, span_1, () => fade);
+			$.append($$anchor, span_1);
+		};
+
+		$.if(node_2, ($$render) => {
+			if ($.get(success)) $$render(consequent_1);
+		});
+	}
+
+	$.reset(div);
+	$.event('submit', form, onsubmit);
+	$.bind_value(input, () => $.get(email), ($$value) => $.set(email, $$value));
+	$.append($$anchor, fragment);
+}

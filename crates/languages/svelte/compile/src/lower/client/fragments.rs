@@ -5,6 +5,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     Children, CompilerNodeIdentifier, ElementKind, MetadataTag, NodeKind,
 };
 
+use super::memo::{Effect, effect_arguments};
 use super::template::Template;
 use super::{ClientCompilationContext, Frag, Lists, NodeVar, Prev, R};
 use crate::lower::builder::Runtime;
@@ -17,7 +18,7 @@ pub(super) const TEMPLATE_FRAGMENT: u32 = 1;
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `Fragment` visitor: the statements of one block.
     pub(super) fn fragment(&mut self, children: Children) -> R<Vec<Statement<'o>>> {
-        self.fragment_without(children, |_| false)
+        self.fragment_without(children, |_, _| false)
     }
 
     /// Upstream `Fragment` over the children but the hoisted ones for which `skipped` holds,
@@ -25,7 +26,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn fragment_without(
         &mut self,
         children: Children,
-        skipped: fn(&NodeKind) -> bool,
+        skipped: impl Fn(&Self, &NodeKind) -> bool,
     ) -> R<Vec<Statement<'o>>> {
         let plan = self.plan;
         self.region_without(plan.fragment(children), skipped)
@@ -35,7 +36,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     pub(super) fn region_without(
         &mut self,
         region: &Region,
-        skipped: fn(&NodeKind) -> bool,
+        skipped: impl Fn(&Self, &NodeKind) -> bool,
     ) -> R<Vec<Statement<'o>>> {
         let (mut snippets, body) =
             self.collecting_snippets(|context| context.fragment_body(region, skipped));
@@ -56,14 +57,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     fn fragment_body(
         &mut self,
         cleaned: &Region,
-        skipped: fn(&NodeKind) -> bool,
+        skipped: impl Fn(&Self, &NodeKind) -> bool,
     ) -> R<Vec<Statement<'o>>> {
         let b = self.b;
         let items = &cleaned.items;
         let mut frag = Frag::default();
         let mut l = Lists::default();
-        self.fragment_hoisted(&cleaned.hoisted, skipped, &mut frag, &mut l)?;
+        self.fragment_hoisted(&cleaned.hoisted, &skipped, &mut frag, &mut l)?;
         if items.is_empty() {
+            self.run_steps(&mut l);
             l.lets.append(&mut l.consts);
             l.lets.append(&mut l.initializer);
             l.lets.append(&mut l.after);
@@ -108,7 +110,9 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                 // the anchor.
                 let anchor = NodeVar::bare("$$anchor");
                 match standalone {
-                    Standalone::Render(tag) => self.render_tag(tag, &anchor, &mut frag, &mut l),
+                    Standalone::Render(tag) => {
+                        self.render_tag(tag, &anchor, true, &mut frag, &mut l);
+                    }
                     Standalone::Component(component) => {
                         self.component(component, &anchor, true, &mut frag, &mut l)?;
                     }
@@ -136,6 +140,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             self.append(&identifier)
         });
 
+        self.run_steps(&mut l);
         let mut body = std::mem::take(&mut l.lets);
         body.append(&mut l.consts);
         if cleaned.text_first {
@@ -150,6 +155,14 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         body.extend(hydrate_locations);
         body.extend(close);
         Ok(body)
+    }
+
+    /// `var promises = $.run([…])`, after the names its steps assign.
+    pub(super) fn run_steps(&self, l: &mut Lists<'o>) {
+        let b = self.b;
+        if let Some((name, steps)) = l.steps.take(b, &self.waits) {
+            l.consts.push(b.var(&name, b.runtime("run", [steps])));
+        }
     }
 
     /// The fragment's only node, when it is a regular element, with its name.
@@ -193,12 +206,12 @@ impl<'o> ClientCompilationContext<'_, 'o> {
     fn fragment_hoisted(
         &mut self,
         identifiers: &[CompilerNodeIdentifier],
-        skipped: fn(&NodeKind) -> bool,
+        skipped: &impl Fn(&Self, &NodeKind) -> bool,
         frag: &mut Frag<'o>,
         lists: &mut Lists<'o>,
     ) -> R<()> {
         for &identifier in identifiers {
-            if skipped(&self.compiler_syntax_tree.node(identifier).kind) {
+            if skipped(self, &self.compiler_syntax_tree.node(identifier).kind) {
                 continue;
             }
             self.hoisted_element(identifier, frag, lists)?;
@@ -222,7 +235,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         })
     }
 
-    fn append(&self, node: &NodeVar) -> Statement<'o> {
+    pub(super) fn append(&self, node: &NodeVar) -> Statement<'o> {
         let b = self.b;
         b.statement(b.runtime("append", [b.id("$$anchor"), node.id(b)]))
     }
@@ -234,7 +247,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         mut update: Vec<Statement<'o>>,
     ) -> Statement<'o> {
         let b = self.b;
-        let (parameters, values) = std::mem::take(&mut frag.memo).into_effect(b);
+        let Effect { parameters, values } =
+            std::mem::take(&mut frag.memo).into_effect(self, &mut update);
         let callback = match update.as_mut_slice() {
             [Statement::ExpressionStatement(s)] => {
                 let e = std::mem::replace(&mut s.expression, b.null());
@@ -242,9 +256,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             }
             _ => b.arrow_block(parameters, update, false),
         };
-        let mut arguments = vec![Some(callback)];
-        arguments.push(values);
-        b.statement(b.runtime_some("template_effect", arguments))
+        b.statement(b.runtime_some("template_effect", effect_arguments(callback, values)))
     }
 
     /// Upstream `transform_template`: hoists `var root = $.from_html(…)` (shared by identical

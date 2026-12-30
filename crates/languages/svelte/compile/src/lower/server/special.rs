@@ -2,9 +2,11 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
     CompilerNodeIdentifier, ElementKind, MetadataTag, NodeKind,
 };
 
+use super::promises::Child;
 use super::template::Template;
 use super::{R, ServerCompilationContext};
 use crate::lower::builder::Runtime;
+use crate::lower::suspension::Suspension;
 use crate::lower::unsupported;
 
 /// Which of a fragment's hoisted nodes a pass lowers. Upstream's `Fragment` sets a `<title>` after
@@ -47,12 +49,13 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                 NodeKind::Snippet(_) => self.snippet(identifier)?,
                 NodeKind::Const { .. } => self.const_tag(identifier),
                 &NodeKind::Declaration { declaration } => {
-                    let lowered = self.declaration_tag(declaration);
-                    self.snippets.extend(lowered);
+                    self.declaration_tag(identifier, declaration);
                 }
                 // The tags the markup writes are items of their region, so this is an inspection.
                 &NodeKind::Expression { expression } => {
-                    template.statement(self.b.statement(self.expression(expression)));
+                    let inspection = self.b.statement(self.expression(expression));
+                    let suspension = self.suspension(expression);
+                    template.statements(self.suspended(&suspension, Child::Inline, [inspection]));
                 }
                 &NodeKind::Debug { identifiers } => {
                     let (b, tree) = (self.b, self.compiler_syntax_tree);
@@ -63,7 +66,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                         identifiers,
                         |e| self.expression(e),
                     );
-                    template.statements(body);
+                    let suspension = Suspension {
+                        awaits: false,
+                        blockers: (self.waits).of_each(tree.debug_identifiers(identifiers)),
+                    };
+                    template.statements(self.suspended(&suspension, Child::Inline, body));
                 }
                 _ => self.special_element(identifier, template)?,
             }

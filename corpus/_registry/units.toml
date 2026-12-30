@@ -64,6 +64,7 @@
 "svelte.check" = "upstream bug: svelte2tsx types a forwarded event from the component itself through its own render function, so svelte-check reports 7023 on `$$render` and drops the props errors of the self-reference"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/svelte-commerce/src/lib/core/components/plugins/whatsapp-chat-button.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
@@ -78,6 +79,7 @@
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 "svelte.hover" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it shows no hover past it"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6's HTML scanner ends a start tag at a `>` inside an attribute expression, such as `=>`, so it offers other completions or none past it"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/networking-toolbox/src/lib/components/tools/IPv6SolicitedNode.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#fill-separator-measure"
@@ -85,6 +87,7 @@
 
 ["svelte/primo/src/lib/builder/views/modal/SitePages/SitePages.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/shadcn-svelte-extras/src/lib/components/ui/chat/loading-dots.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
@@ -185,18 +188,22 @@
 ["svelte/edra/src/lib/edra/shadcn/components/menu/AI.svelte".skip]
 "svelte.format/project" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry"
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/networking-toolbox/src/lib/components/tools/CDSCDNSKEYBuilder.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/svelte-commerce/src/lib/theme/wine/WineHomepage.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/svelte-render-scan/src/routes/+page.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/networking-toolbox/src/lib/components/tools/NSEC3Hash.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/svelte-commerce/src/lib/core/components/image/lazy-img.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
@@ -211,6 +218,7 @@
 ["svelte/syntaxfm-website/src/lib/transcript/Transcript.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 "svelte.completion" = "upstream bug: svelte-language-server 0.18.6 decides a place is inside `{...}` or a script by its own scan of braces, which counts a brace in a string, a comment or a style sheet, so it offers no completions there"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/language-tools/packages/svelte2tsx/test/htmlx2jsx/samples/comments-around-if/input.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter_core/DIVERGENCES.md#multiline-text-measure"
@@ -225,6 +233,8 @@
 "svelte.compile/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 "svelte.compile/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 "svelte.compile/client-hmr" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile.async/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile.async/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 
 ["svelte/appwrite-console/src/routes/(console)/project-[region]-[project]/overview/onboard.svelte".skip]
 "svelte.compile" = "upstream bug: a rule nested in a `:global(...)` rule gives the scoping class to every ancestor of the elements it matches, although no selector needs it"
@@ -241,6 +251,7 @@
 
 ["svelte/threlte/apps/docs/src/components/ContactForm/ContactForm.svelte".skip]
 "svelte.compile" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
+"svelte.compile.async" = "upstream bug: a percentage keyframe step such as `0%` is matched as an element selector, so the elements its rule reaches get the scoping class"
 
 ["svelte/eslint-plugin-svelte/packages/eslint-plugin-svelte/tests/fixtures/rules/consistent-selector-style/valid/type-id-class/recursive-loop01-input.svelte".skip]
 "svelte.compile/client" = "upstream bug: two `const`s initialised with each other evaluate as a known `undefined`, so an attribute that reads one is set once instead of in an effect"
@@ -310,6 +321,8 @@
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (25:2)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (39:2)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (39:2)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (27:2)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (40:2)"
 
 ["svelte/rsvelte-tests-core-1/bind_host_axis_3264/legal_bindings_still_compile_on_every_host/e2b7a8af8920172b.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 turns a `bind:this` shorthand on `<svelte:element>` into an assignment to `this`, which does not parse"
@@ -387,21 +400,29 @@
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:2)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (33:2)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (46:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/6e483153331698b2.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (30:2)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (32:2)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/a39cef6c28fe2987.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (30:2)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (44:2)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (32:2)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 
 ["svelte/rsvelte-tests-core-3/upstream_unparseable_3306/a_write_past_a_catch_parameter_of_the_same_name_uses_the_setter/c32a03c10d0346fb.svelte".skip]
 "svelte.compile/client" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (31:2)"
 "svelte.compile/client-dev" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
 "svelte.compile/client-hmr" = "svelte 5.59.1 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (45:2)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (33:2)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: Assigning to rvalue (46:2)"
 
 ["svelte/rsvelte-tests-core-3/render_tag_block_local_snippet_2031/alternate_scope_survives_a_zero_gap_sibling/44dcbd5771d4ec41.svelte".skip]
 "svelte.compile/server" = "svelte 5.57.3 emits JavaScript the canonicalizer cannot parse: Identifier 'row' has already been declared (7:10)"
@@ -1913,11 +1934,15 @@
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 "svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 "svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile.async/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile.async/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 
 ["svelte/rsvelte-tests-core-1/await_catch_transform_conformance_4111/a_destructured_catch_binding_leaks_too/37e8d7f376ff461d.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 "svelte.compile/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 "svelte.compile/client-hmr" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile.async/client" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
+"svelte.compile.async/client-dev" = "upstream bug: svelte 5.57.3 leaks an `{:catch}` binding's transform past its block, so a read of the prop of the same name calls `$.get` on a plain value"
 
 ["svelte/rsvelte-tests-core-2/for_head_rune_reads_3300/derived_declared_in_a_for_head_keeps_every_read_transform/44abeca9c53d077e.svelte".skip]
 "svelte.compile/client" = "upstream bug: svelte 5.57.3 does not transform the reads and writes of a `$state` or `$derived` declared in a `for` head, so the loop compares and updates the signal itself"
@@ -2433,6 +2458,7 @@
 "svelte.lint" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
+"svelte.compile.async" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/06a6ed83909b32c0.svelte".skip]
 "svelte.css-hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
@@ -2444,6 +2470,7 @@
 "svelte.lint" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 "svelte.hover" = "oracle limit: the oracle picks hover places from the compiler's tree, and the compiler rejects this script"
 "svelte.completion" = "oracle limit: the oracle picks completion places from the compiler's tree, and the compiler rejects this script"
+"svelte.compile.async" = "upstream bug: acorn-typescript reports an `await` in a namespace body as 'Cannot use await in class static initialization block'"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/070bec3752f0534a.svelte".skip]
 "svelte.compile" = "upstream bug: svelte 5.57.3 checks the body of a `declare` namespace, module or global for values, and refuses a `const` there, though erasing the types leaves nothing"
@@ -2453,6 +2480,10 @@
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/10142769056c4df0.svelte".skip]
 "svelte.lint" = "upstream bug: typescript-eslint's scope manager makes the name `export as namespace` declares into a reference, so no-undef reports it as undefined"
 "svelte.check" = "upstream bug: svelte2tsx finds a top-level `await` with TypeScript's parser, which reads `await` as an identifier in a script without an import or export, so svelte-check reports a valid top-level await as an undeclared name"
+"svelte.compile.async/server" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (5:1)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (9:1)"
+"svelte.compile.async/server-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (15:1)"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/1237e93118c4d573.svelte".skip]
 "svelte.check" = "upstream bug: svelte2tsx finds a top-level `await` with TypeScript's parser, which reads `await` as an identifier in a script without an import or export, so svelte-check reports a valid top-level await as an undeclared name"
@@ -2468,6 +2499,10 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/64ff442ba3ca2771.svelte".skip]
 "svelte.check" = "upstream bug: svelte2tsx finds a top-level `await` with TypeScript's parser, which reads `await` as an identifier in a script without an import or export, so svelte-check reports a valid top-level await as an undeclared name"
+"svelte.compile.async/server" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (5:1)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (9:1)"
+"svelte.compile.async/server-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (15:1)"
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/674835c11438dabe.svelte".skip]
 "svelte.check" = "upstream bug: svelte2tsx finds a top-level `await` with TypeScript's parser, which reads `await` as an identifier in a script without an import or export, so svelte-check reports a valid top-level await as an undeclared name"
@@ -5171,6 +5206,8 @@
 "svelte.compile/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 "svelte.compile/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 "svelte.compile/client-hmr" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile.async/client" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
+"svelte.compile.async/client-dev" = "upstream bug: a `{:catch}` branch shares its parent's transforms, so its error's `$.get` read leaks by name to the blocks after it"
 
 ["svelte/rsvelte-tests-core-2/module_destructure_state_assign/same_named_plain_values_are_not_signals/2f896a111888b079.svelte.js".skip]
 "svelte.compileModule/server" = "upstream bug: the server drops `$state.snapshot` from a declarator's initializer (`let a = $state.snapshot(x)` emits `let a = x`), so the copy aliases the original"
@@ -5615,6 +5652,10 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/716a6da8d466f8b2.svelte".skip]
 "svelte.check" = "oracle: svelte-check 4.7.8 reports 2503 on this file alone, as rsvelte does, and also beside the one other unit that reads `Z`; the shared corpus workspace drops it (mechanism unknown)"
+"svelte.compile.async/server" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (5:1)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (9:1)"
+"svelte.compile.async/server-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (15:1)"
 
 ["svelte/rsvelte-tests-core-2/plain_js_typescript_diagnostics_3304/a_plain_component_script_uses_the_same_diagnostic_after_its_offset/0987dd6e6407d320.svelte".skip]
 "svelte.check" = "checker: TS 7 spans 8017 over a JavaScript overload signature and adds 8010 for its parameter type, where TS 6 reports only 8017 at its name"
@@ -7336,6 +7377,10 @@
 
 ["svelte/rsvelte-tests/rsvelte_projection/svelte2tsx_top_level_await/render_is_async_exactly_when_upstream_sees_a_top_level_await/ff097426cad6ba2f.svelte".skip]
 "svelte.lint" = "upstream bug: typescript-eslint's scope manager makes the name `export as namespace` declares into a reference, so no-undef reports it as undefined"
+"svelte.compile.async/server" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (5:1)"
+"svelte.compile.async/client" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (9:1)"
+"svelte.compile.async/server-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (10:3)"
+"svelte.compile.async/client-dev" = "svelte 5.63.0 emits JavaScript the canonicalizer cannot parse: 'import' and 'export' may only appear at the top level (15:1)"
 
 ["svelte/svelte/packages/svelte/tests/parser-legacy/samples/action-with-call/input.svelte".skip]
 "svelte.lint" = "upstream bug: svelte-eslint-parser gives a directive name a second reference at a span that is not the name, so no-undef reports it twice, once outside the name"
@@ -11722,3 +11767,16 @@
 
 ["svelte/svelte-eslint-parser/tests/fixtures/parser/ast/svelte5/function-binding-with-comment01-input.svelte".skip]
 "svelte.format" = "oxc formatter: crates/oxc_formatter/DIVERGENCES.md#sequence-indent-in-parens"
+
+["svelte/rsvelte/pattern/async/render-tag-that-awaits-its-snippet.svelte".skip]
+"svelte.compile.async/client" = "upstream bug: svelte 5.63.0 leaves the `await` of a render tag's own snippet, as in `{@render (await load())()}`, in a function that is not async, which does not parse"
+"svelte.compile.async/client-dev" = "upstream bug: svelte 5.63.0 leaves the `await` of a render tag's own snippet, as in `{@render (await load())()}`, in a function that is not async, which does not parse"
+
+["svelte/rsvelte/pattern/async/dynamic-element-that-awaits-its-tag.svelte".skip]
+"svelte.compile.async/server-dev" = "upstream bug: svelte 5.63.0 declares the awaited tag of a `<svelte:element>` in the component's function, which is not async, so a development build's output does not parse"
+
+["svelte/rsvelte/pattern/async/inspect-tag-that-awaits.svelte".skip]
+"svelte.compile.async/client-dev" = "upstream bug: svelte 5.63.0 leaves the `await` of an `{$inspect(await x)}` tag in a function that is not async in a client development build, which does not parse"
+
+["svelte/rsvelte/pattern/async/dynamic-elements-that-wait.svelte".skip]
+"svelte.compile.async/server-dev" = "upstream bug: svelte 5.63.0's development build reads the tag of a `<svelte:element>` before the promise it waits for resolves"

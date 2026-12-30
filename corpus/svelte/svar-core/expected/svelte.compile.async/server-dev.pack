@@ -1,0 +1,260 @@
+# rsvelte pack 1
+=== 6784 svelte/demos/cases/Messages.svelte	js
+import 'svelte/internal/flags/async';
+
+Messages[$.FILENAME] = 'svelte/demos/cases/Messages.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Modal, Text, TextArea, Portal, Button } from "../../src/index";
+import { getContext } from "svelte";
+
+function Messages($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const { showNotice, showModal } = getContext("wx-helpers");
+
+			function notice(type, text) {
+				showNotice({ type, expire: -1, text: text || "Button clicked" });
+			}
+
+			async function confirm() {
+				try {
+					await showModal({ title: "Confirm", message: "Will we do it ?" });
+				} catch(er) {
+					console.log("confirm was rejected", er);
+				}
+			}
+
+			function alert() {
+				showModal({ message: "Something happens", buttons: ["ok"] });
+			}
+
+			let custom1 = void 0;
+			let custom2 = void 0;
+
+			function hideAll() {
+				custom1 = custom2 = false;
+			}
+
+			$$renderer.push(`<div class="demo-box">`);
+			$.push_element($$renderer, 'div', 41, 0);
+			$$renderer.push(`<h3>`);
+			$.push_element($$renderer, 'h3', 42, 1);
+			$$renderer.push(`Notice</h3>`);
+			$.pop_element();
+			$$renderer.push(` <div class="demo-row">`);
+			$.push_element($$renderer, 'div', 43, 1);
+
+			Button($$renderer, {
+				type: 'primary',
+				onclick: () => notice(""),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Notice`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: () => notice("info"),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Info`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: () => notice("warning"),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Warning`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: () => notice("success"),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Success`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: () => notice("danger"),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Danger`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: () => notice("info", "very long text goes here to show word wrap"),
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Long message`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="demo-box">`);
+			$.push_element($$renderer, 'div', 58, 0);
+			$$renderer.push(`<h3>`);
+			$.push_element($$renderer, 'h3', 59, 1);
+			$$renderer.push(`Confirm / Alert</h3>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Button($$renderer, {
+				type: 'primary',
+				onclick: confirm,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Confirm`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			Button($$renderer, {
+				onclick: alert,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Alert`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="demo-box">`);
+			$.push_element($$renderer, 'div', 64, 0);
+			$$renderer.push(`<h3>`);
+			$.push_element($$renderer, 'h3', 65, 1);
+			$$renderer.push(`Custom dialog</h3>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			Button($$renderer, {
+				type: 'primary',
+				onclick: () => custom1 = !custom1,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Prompt`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			if (custom1) {
+				$$renderer.push('<!--[0-->');
+
+				Portal($$renderer, {
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						Modal($$renderer, {
+							title: 'Custom Prompt',
+							onconfirm: hideAll,
+							oncancel: hideAll,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								Text($$renderer, { select: true, focus: true, value: 'Some' });
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					$$slots: { default: true }
+				});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			Button($$renderer, {
+				onclick: () => custom2 = !custom2,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Show Dialog`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> `);
+
+			if (custom2) {
+				$$renderer.push('<!--[0-->');
+
+				{
+					$.prevent_snippet_stringification(footer);
+
+					function footer($$renderer) {
+						$.validate_snippet_args($$renderer);
+						$$renderer.push(`<div style="margin-top: 20px;">`);
+						$.push_element($$renderer, 'div', 83, 4);
+
+						Button($$renderer, {
+							onclick: hideAll,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->Yes`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						Button($$renderer, {
+							onclick: hideAll,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->No`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----> `);
+
+						Button($$renderer, {
+							onclick: hideAll,
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								$$renderer.push(`<!---->Maybe`);
+							}),
+							$$slots: { default: true }
+						});
+
+						$$renderer.push(`<!----></div>`);
+						$.pop_element();
+					}
+
+					Modal($$renderer, {
+						footer,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<!---->Some text here `);
+							TextArea($$renderer, { placeholder: 'Some text' });
+							$$renderer.push(`<!---->`);
+						}),
+						$$slots: { footer: true, default: true }
+					});
+				}
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		Messages
+	);
+}
+
+Messages.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Messages;

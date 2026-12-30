@@ -4,9 +4,11 @@
 //! name generation are shared; only the parts where the targets really differ (DOM building on
 //! the client, string pushing on the server) live in `client` and `server`.
 
+mod async_arrow;
 mod attributes;
 mod binding_groups;
 mod bindings;
+mod blockers;
 mod builder;
 mod class_fields;
 mod client;
@@ -29,6 +31,7 @@ mod shorthand_names;
 mod slot_element;
 mod snippets;
 mod stores;
+mod suspension;
 #[cfg(test)]
 mod tests;
 mod unsupported_syntax;
@@ -207,6 +210,7 @@ pub(crate) struct Prepared<'c, 'o> {
     names: names::Names<'c>,
     each_index: FxHashMap<CompilerNodeIdentifier, String>,
     binding_groups: binding_groups::BindingGroups,
+    waits: suspension::Waits<'c>,
     /// The module script, imports included. Upstream places it apart from `hoisted`, and the
     /// client and server place it differently.
     module: Vec<Statement<'o>>,

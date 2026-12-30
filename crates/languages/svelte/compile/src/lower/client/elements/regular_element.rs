@@ -5,7 +5,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{
 
 use crate::lower::attributes::{is_directive, is_load_error_element, lowercase};
 use crate::lower::builder::Runtime;
-use crate::lower::client::{ClientCompilationContext, Frag, Lists, Memo, NodeVar, R};
+use crate::lower::client::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `RegularElement`.
@@ -129,28 +129,34 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let holds_snippet = holds(|k| matches!(k, NodeKind::Snippet(_)));
         let declares = holds(|k| matches!(k, NodeKind::Declaration { .. }));
         let parent_memo = (holds_snippet || declares).then(|| {
-            let derived = frag.memo.derived;
-            std::mem::replace(
-                &mut frag.memo,
-                Memo {
-                    entries: Vec::new(),
-                    derived,
-                },
-            )
+            let own = frag.memo.sibling();
+            std::mem::replace(&mut frag.memo, own)
         });
         // Upstream's children share the fragment's consts unless they declare their own; a slot's
         // element may hold `{@const}`s, which join them.
         let shared = if declares {
-            Vec::new()
+            Lists::default()
         } else {
-            std::mem::take(&mut l.consts)
+            Lists {
+                consts: std::mem::take(&mut l.consts),
+                steps: std::mem::take(&mut l.steps),
+                ..Lists::default()
+            }
         };
         let (snippets, child) = self.collecting_snippets(|context| {
             context.element_children(identifier, node, frag, shared)
         });
         let mut child = child?;
-        if !declares {
+        if declares {
+            self.run_steps(&mut child);
+        } else {
             l.consts = std::mem::take(&mut child.consts);
+            l.steps = std::mem::take(&mut child.steps);
+            // Upstream's block runs the shared steps so far, and so does the fragment again.
+            if holds_snippet && let Some((name, steps)) = l.steps.repeat(self.b, &self.waits) {
+                let run = self.b.runtime("run", [steps]);
+                l.consts.push(self.b.var(&name, run));
+            }
         }
         if snippets.is_empty() && !declares {
             if self.an.dynamic[identifier] {

@@ -50,4 +50,6 @@ pub struct Configuration {
     pub custom_element: bool,
     pub preserve_whitespace: bool,
     pub stylesheet: StylesheetPlacement,
+    /// The `experimental.async` option.
+    pub experimental_async: bool,
 }

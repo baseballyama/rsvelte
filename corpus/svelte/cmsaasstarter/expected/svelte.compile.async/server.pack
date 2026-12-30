@@ -1,0 +1,500 @@
+# rsvelte pack 1
+=== 5150 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { enhance, applyAction } from "$app/forms";
+import { page } from "$app/stores";
+
+export default function Settings_module($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+
+		const fieldError = (liveForm, name) => {
+			let errors = liveForm?.errorFields ?? [];
+
+			return errors.includes(name);
+		};
+
+		// Page state
+		let loading = false;
+
+		let showSuccess = false;
+
+		// default is "text"
+		// Module context
+		let {
+			editable = false,
+			dangerous = false,
+			title = "",
+			message = "",
+			fields,
+			formTarget = "",
+			successTitle = "Success",
+			successBody = "",
+			editButtonTitle = null,
+			editLink = null,
+			saveButtonTitle = "Save"
+		} = $$props;
+
+		const handleSubmit = () => {
+			loading = true;
+
+			return async ({ update, result }) => {
+				await update({ reset: false });
+				await applyAction(result);
+				loading = false;
+
+				if (result.type === "success") {
+					showSuccess = true;
+				}
+			};
+		};
+
+		$$renderer.push(`<div class="card p-6 pb-7 mt-8 max-w-xl flex flex-col md:flex-row shadow-sm">`);
+
+		if (title) {
+			$$renderer.push(`<!--[0--><div class="text-xl font-bold mb-3 w-48 md:pr-8 flex-none">${$.escape(title)}</div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> <div class="w-full min-w-48">`);
+
+		if (!showSuccess) {
+			$$renderer.push('<!--[0-->');
+
+			if (message) {
+				$$renderer.push(`<!--[0--><div${$.attr_class(`mb-6 ${dangerous ? 'alert alert-warning' : ''}`)}>`);
+
+				if (dangerous) {
+					$$renderer.push(`<!--[0--><svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> <span>${$.escape(message)}</span></div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <form class="form-widget flex flex-col" method="POST"${$.attr('action', formTarget)}><!--[-->`);
+
+			const each_array = $.ensure_array_like(fields);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let field = each_array[$$index];
+
+				if (field.label) {
+					$$renderer.push(`<!--[0--><label${$.attr('for', field.id)}><span class="text-sm text-gray-500">${$.escape(field.label)}</span></label>`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--> `);
+
+				if (editable) {
+					$$renderer.push(`<!--[0--><input${$.attr('id', field.id)}${$.attr('name', field.id)}${$.attr('type', field.inputType ?? "text")}${$.attr('disabled', !editable, true)}${$.attr('placeholder', field.placeholder ?? field.label ?? "")}${$.attr_class(`${fieldError($.store_get($$store_subs ??= {}, '$page', page)?.form, field.id) ? 'input-error' : ''} input-sm mt-1 input input-bordered w-full max-w-xs mb-3 text-base py-4`)}${$.attr('value', $.store_get($$store_subs ??= {}, '$page', page).form
+						? $.store_get($$store_subs ??= {}, '$page', page).form[field.id]
+						: field.initialValue)}${$.attr('maxlength', field.maxlength ? field.maxlength : null)}/>`);
+				} else {
+					$$renderer.push(`<!--[-1--><div class="text-lg mb-3">${$.escape(field.initialValue)}</div>`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if ($.store_get($$store_subs ??= {}, '$page', page)?.form?.errorMessage) {
+				$$renderer.push(`<!--[0--><p class="text-red-700 text-sm font-bold mt-1">${$.escape($.store_get($$store_subs ??= {}, '$page', page)?.form?.errorMessage)}</p>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (editable) {
+				$$renderer.push(`<!--[0--><div><button type="submit"${$.attr_class(`ml-auto btn btn-sm mt-3 min-w-[145px] ${dangerous ? 'btn-error' : 'btn-primary btn-outline'}`)}${$.attr('disabled', loading, true)}>`);
+
+				if (loading) {
+					$$renderer.push(`<!--[0--><span class="loading loading-spinner loading-md align-middle mx-3"></span>`);
+				} else {
+					$$renderer.push(`<!--[-1-->${$.escape(saveButtonTitle)}`);
+				}
+
+				$$renderer.push(`<!--]--></button></div>`);
+			} else if (editButtonTitle && editLink) {
+				$$renderer.push(`<!--[1--><a${$.attr('href', editLink)} class="mt-1"><button${$.attr_class(`btn btn-outline btn-sm ${dangerous ? 'btn-error' : ''} min-w-[145px]`)}>${$.escape(editButtonTitle)}</button></a>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></form>`);
+		} else {
+			$$renderer.push(`<!--[-1--><div><div class="text-l font-bold">${$.escape(successTitle)}</div> <div class="text-base">${$.escape(successBody)}</div></div> <a href="/account/settings"><button class="btn btn-outline btn-sm mt-3 min-w-[145px]">Return to Settings</button></a>`);
+		}
+
+		$$renderer.push(`<!--]--></div></div>`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 310 src/routes/(admin)/account/(menu)/settings/settings_module.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 97,
+			"column": 8,
+			"character": 2516
+		},
+		"end": {
+			"line": 97,
+			"column": 34,
+			"character": 2542
+		}
+	}
+]
+
+=== 3089 src/routes/(admin)/account/create_profile/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { applyAction, enhance } from "$app/forms";
+import "../../../../app.css";
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let { data, form } = $$props;
+		let user = $.derived(() => data.user);
+		let profile = $.derived(() => data.profile);
+		let loading = false;
+		let fullName = $.derived(() => profile()?.full_name ?? "");
+		let companyName = $.derived(() => profile()?.company_name ?? "");
+		let website = $.derived(() => profile()?.website ?? "");
+
+		const fieldError = (liveForm, name) => {
+			let errors = liveForm?.errorFields ?? [];
+
+			return errors.includes(name);
+		};
+
+		const handleSubmit = () => {
+			loading = true;
+
+			return async ({ update, result }) => {
+				await update({ reset: false });
+				await applyAction(result);
+				loading = false;
+			};
+		};
+
+		$.head('jtffe2', $$renderer, ($$renderer) => {
+			$$renderer.title(($$renderer) => {
+				$$renderer.push(`<title>Create Profile</title>`);
+			});
+		});
+
+		$$renderer.push(`<div class="text-center content-center max-w-lg mx-auto min-h-[100vh] pb-12 flex items-center place-content-center"><div class="flex flex-col w-64 lg:w-80"><div><h1 class="text-2xl font-bold mb-6">Create Profile</h1> <form class="form-widget" method="POST" action="/account/api?/updateProfile"><div class="mt-4"><label for="fullName"><span class="text-l text-center">Your Name</span></label> <input id="fullName" name="fullName" type="text" placeholder="Your full name"${$.attr_class(`${fieldError(form, 'fullName') ? 'input-error' : ''} mt-1 input input-bordered w-full max-w-xs`)}${$.attr('value', form?.fullName ?? fullName())} maxlength="50"/></div> <div class="mt-4"><label for="companyName"><span class="text-l text-center">Company Name</span></label> <input id="companyName" name="companyName" type="text" placeholder="Company name"${$.attr_class(`${fieldError(form, 'companyName') ? 'input-error' : ''} mt-1 input input-bordered w-full max-w-xs`)}${$.attr('value', form?.companyName ?? companyName())} maxlength="50"/></div> <div class="mt-4"><label for="website"><span class="text-l text-center">Company Website</span></label> <input id="website" name="website" type="text" placeholder="Company website"${$.attr_class(`${fieldError(form, 'website') ? 'input-error' : ''} mt-1 input input-bordered w-full max-w-xs`)}${$.attr('value', form?.website ?? website())} maxlength="50"/></div> `);
+
+		if (form?.errorMessage) {
+			$$renderer.push(`<!--[0--><p class="text-red-700 text-sm font-bold text-center mt-3">${$.escape(form?.errorMessage)}</p>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> <div class="mt-4"><input type="submit" class="btn btn-primary mt-3 btn-wide"${$.attr('value', loading ? "..." : "Create Profile")}${$.attr('disabled', loading, true)}/></div></form> <div class="text-sm text-slate-800 mt-14">You are logged in as ${$.escape(user()?.email)}. <br/> <a class="underline" href="/account/sign_out">Sign out</a></div></div></div></div>`);
+	});
+}
+=== 310 src/routes/(admin)/account/create_profile/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 60,
+			"column": 8,
+			"character": 1493
+		},
+		"end": {
+			"line": 60,
+			"column": 34,
+			"character": 1519
+		}
+	}
+]
+
+=== 4659 src/routes/(marketing)/contact_us/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { enhance, applyAction } from "$app/forms";
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let errors = {};
+		let loading = false;
+		let showSuccess = false;
+
+		const formFields = [
+			{
+				id: "first_name",
+				label: "First Name *",
+				inputType: "text",
+				autocomplete: "given-name"
+			},
+
+			{
+				id: "last_name",
+				label: "Last Name *",
+				inputType: "text",
+				autocomplete: "family-name"
+			},
+
+			{
+				id: "email",
+				label: "Email *",
+				inputType: "email",
+				autocomplete: "email"
+			},
+
+			{
+				id: "phone",
+				label: "Phone Number",
+				inputType: "tel",
+				autocomplete: "tel"
+			},
+
+			{
+				id: "company",
+				label: "Company Name",
+				inputType: "text",
+				autocomplete: "organization"
+			},
+
+			{
+				id: "message",
+				label: "Message",
+				inputType: "textarea",
+				autocomplete: "off"
+			}
+		];
+
+		const handleSubmit = () => {
+			loading = true;
+			errors = {};
+
+			return async ({ update, result }) => {
+				await update({ reset: false });
+				await applyAction(result);
+				loading = false;
+
+				if (result.type === "success") {
+					showSuccess = true;
+				} else if (result.type === "failure") {
+					errors = result.data?.errors ?? {};
+				} else if (result.type === "error") {
+					errors = { _: "An error occurred. Please check inputs and try again." };
+				}
+			};
+		};
+
+		$$renderer.push(`<div class="flex flex-col lg:flex-row mx-auto my-4 min-h-[70vh] place-items-center lg:place-items-start place-content-center"><div class="max-w-[400px] lg:max-w-[500px] flex flex-col place-content-center p-4 lg:mr-8 lg:mb-8 lg:min-h-[70vh]"><div class="px-6"><h1 class="text-2xl lg:text-4xl font-bold mb-4">Contact Us</h1> <p class="text-lg">Talk to one of our service professionals to:</p> <ul class="list-disc list-outside pl-6 py-4 space-y-1"><li>Get a live demo</li> <li>Discuss your specific needs</li> <li>Get a quote</li> <li>Answer any technical questions you have</li></ul> <p>Once you complete the form, we'll reach out to you! *</p> <p class="text-sm pt-8">*Not really for this demo page, but you should say something like that
+        😉</p></div></div> <div class="flex flex-col grow m-4 lg:ml-10 min-w-[300px] stdphone:min-w-[360px] max-w-[400px] place-content-center lg:min-h-[70vh]">`);
+
+		if (showSuccess) {
+			$$renderer.push(`<!--[0--><div class="flex flex-col place-content-center lg:min-h-[70vh]"><div class="card card-bordered shadow-lg py-6 px-6 mx-2 lg:mx-0 lg:p-6 mb-10"><div class="text-2xl font-bold mb-4">Thank you!</div> <p>We've received your message and will be in touch soon.</p></div></div>`);
+		} else {
+			$$renderer.push(`<!--[-1--><div class="card card-bordered shadow-lg p-4 pt-6 mx-2 lg:mx-0 lg:p-6"><form class="form-widget flex flex-col" method="POST" action="?/submitContactUs"><!--[-->`);
+
+			const each_array = $.ensure_array_like(formFields);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let field = each_array[$$index];
+
+				$$renderer.push(`<label${$.attr('for', field.id)}><div class="flex flex-row"><div class="text-base font-bold">${$.escape(field.label)}</div> `);
+
+				if (errors[field.id]) {
+					$$renderer.push(`<!--[0--><div class="text-red-600 grow text-sm ml-2 text-right">${$.escape(errors[field.id])}</div>`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]--></div> `);
+
+				if (field.inputType === "textarea") {
+					$$renderer.push(`<!--[0--><textarea${$.attr('id', field.id)}${$.attr('name', field.id)}${$.attr('autocomplete', field.autocomplete)}${$.attr('rows', 4)}${$.attr_class(`${errors[field.id] ? 'input-error' : ''} h-24 input-sm mt-1 input input-bordered w-full mb-3 text-base py-4`)}></textarea>`);
+				} else {
+					$$renderer.push(`<!--[-1--><input${$.attr('id', field.id)}${$.attr('name', field.id)}${$.attr('type', field.inputType)}${$.attr('autocomplete', field.autocomplete)}${$.attr_class(`${errors[field.id] ? 'input-error' : ''} input-sm mt-1 input input-bordered w-full mb-3 text-base py-4`)}/>`);
+				}
+
+				$$renderer.push(`<!--]--></label>`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (Object.keys(errors).length > 0) {
+				$$renderer.push(`<!--[0--><p class="text-red-600 text-sm mb-2">Please resolve above issues.</p>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <button${$.attr_class(`btn btn-primary ${loading ? 'btn-disabled' : ''}`)}>${$.escape(loading ? "Submitting" : "Submit")}</button></form></div>`);
+		}
+
+		$$renderer.push(`<!--]--></div></div>`);
+	});
+}
+=== 313 src/routes/(marketing)/contact_us/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 115,
+			"column": 10,
+			"character": 3326
+		},
+		"end": {
+			"line": 115,
+			"column": 36,
+			"character": 3352
+		}
+	}
+]
+
+=== 4790 src/routes/(marketing)/search/+page.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { page } from "$app/stores";
+import { browser } from "$app/environment";
+import { onMount } from "svelte";
+import Fuse from "fuse.js";
+import { goto } from "$app/navigation";
+import { dev } from "$app/environment";
+
+export default function _page($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+
+		const fuseOptions = {
+			keys: [
+				{ name: "title", weight: 3 },
+				{ name: "description", weight: 2 },
+				{ name: "body", weight: 1 }
+			],
+			ignoreLocation: true,
+			threshold: 0.3
+		};
+
+		let fuse = void 0;
+		let loading = true;
+		let error = false;
+
+		onMount(async () => {
+			try {
+				const response = await fetch("/search/api.json");
+
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`);
+				}
+
+				const searchData = await response.json();
+
+				if (searchData && searchData.index && searchData.indexData) {
+					const index = Fuse.parseIndex(searchData.index);
+
+					fuse = new Fuse(searchData.indexData, fuseOptions, index);
+				}
+			} catch(e) {
+				console.error("Failed to load search data", e);
+				error = true;
+			} finally {
+				loading = false;
+				document.getElementById("search-input")?.focus();
+			}
+		});
+
+		let results = [];
+
+		// searchQuery is $page.url.hash minus the "#" at the beginning if present
+		let searchQuery = decodeURIComponent($.store_get($$store_subs ??= {}, '$page', page).url.hash.slice(1) ?? "");
+
+		// Update the URL hash when searchQuery changes so the browser can bookmark/share the search results
+		let focusItem = 0;
+
+		function onKeyDown(event) {
+			if (event.key === "Escape") {
+				searchQuery = "";
+			} else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+				focusItem += event.key === "ArrowDown" ? 1 : -1;
+
+				if (focusItem < 0) {
+					focusItem = 0;
+				} else if (focusItem > results.length) {
+					focusItem = results.length;
+				}
+
+				if (focusItem === 0) {
+					document.getElementById("search-input")?.focus();
+				} else {
+					document.getElementById(`search-result-${focusItem}`)?.focus();
+				}
+			}
+		}
+
+		$.head('1ou5319', $$renderer, ($$renderer) => {
+			$$renderer.push(`<meta name="description" content="Search our website."/>`);
+
+			$$renderer.title(($$renderer) => {
+				$$renderer.push(`<title>Search</title>`);
+			});
+		});
+
+		$$renderer.push(`<div class="py-8 lg:py-12 px-6 max-w-lg mx-auto"><div class="text-3xl lg:text-5xl font-medium text-primary flex gap-3 items-baseline text-center place-content-center"><div class="text-center leading-relaxed font-bold bg-clip-text text-transparent bg-linear-to-r from-primary to-accent">Search</div></div> <label class="input input-bordered flex items-center gap-2 mt-10 mb-5 w-full"><input id="search-input" type="text" class="grow w-full" placeholder="Search"${$.attr('value', searchQuery)} aria-label="Search input"/></label> `);
+
+		if (loading && searchQuery.length > 0) {
+			$$renderer.push(`<!--[0--><div class="text-center mt-10 text-accent text-xl">Loading...</div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (error) {
+			$$renderer.push(`<!--[0--><div class="text-center mt-10 text-accent text-xl">Error connecting to search. Please try again later.</div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (!loading && searchQuery.length > 0 && results.length === 0 && !error) {
+			$$renderer.push(`<!--[0--><div class="text-center mt-10 text-accent text-xl">No results found</div> `);
+
+			if (dev) {
+				$$renderer.push(`<!--[0--><div class="text-center mt-4 font-mono">Development mode only message: if you're missing content, rebuild your
+        local search index with \`npm run build\`</div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> <div><!--[-->`);
+
+		const each_array = $.ensure_array_like(results);
+
+		for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+			let result = each_array[i];
+
+			$$renderer.push(`<a${$.attr('href', result.item.path || "/")}${$.attr('id', `search-result-${$.stringify(i + 1)}`)} class="card my-6 bg-white shadow-xl flex-row overflow-hidden focus:mx-[-10px] focus:my-[-5px] focus:border-4 focus:border-secondary"><div class="flex-none w-6 md:w-32 bg-secondary"></div> <div class="py-6 px-6"><div class="text-xl">${$.escape(result.item.title)}</div> <div class="text-sm text-accent">${$.escape(result.item.path)}</div> <div class="text-slate-500">${$.escape(result.item.description)}</div></div></a>`);
+		}
+
+		$$renderer.push(`<!--]--></div> <div></div></div>`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}

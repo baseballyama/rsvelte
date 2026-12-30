@@ -166,7 +166,7 @@ impl<'a> Template<'a> {
             self.found.by_target |= a11y::check_element(
                 component,
                 self.context.resolution,
-                self.context.server,
+                self.context.options.server,
                 source,
                 name,
                 span,

@@ -4,8 +4,8 @@
 use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{
     ArrowFunctionExpression, AssignmentOperator, AssignmentTarget, AssignmentTargetMaybeDefault,
-    AssignmentTargetProperty, AssignmentTargetPropertyIdentifier, AwaitExpression, BindingPattern,
-    Class, Expression, Function, IdentifierReference, ObjectMethodKind, PropertyKey,
+    AssignmentTargetProperty, AssignmentTargetPropertyIdentifier, AwaitExpression, Class,
+    Expression, Function, IdentifierReference, ObjectMethodKind, PropertyKey,
     SimpleAssignmentTarget, Statement,
 };
 use oxc_ast_visit::{Visit, VisitMut, walk_mut};
@@ -16,7 +16,8 @@ use super::ScriptRewrite;
 use super::writes::mutates_signal;
 use crate::input::Target;
 use crate::lower::Builder;
-use crate::lower::builder::Runtime;
+use crate::lower::async_arrow::{Body, async_arrow};
+use crate::lower::builder::{Runtime, unthunk};
 use crate::lower::javascript::{is_simple_expression, literal_key_name};
 use crate::lower::names::Names;
 
@@ -107,11 +108,13 @@ impl<'o> ScriptRewrite<'_, 'o> {
         let Expression::Identifier(parameter) = &rhs else {
             unreachable!("the value is a name or `$$value`")
         };
-        let iife = b.arrow_block(
-            b.formal_parameters([b.parameter(b.binding_at(&parameter.name, parameter.span))]),
-            statements,
-            asynchronous,
-        );
+        let parameter = b.parameter(b.binding_at(&parameter.name, parameter.span));
+        let parameters = b.formal_parameters([parameter]);
+        let iife = if asynchronous && self.within.instance {
+            async_arrow(b, parameters, Body::Block(statements))
+        } else {
+            b.arrow_block(parameters, statements, asynchronous)
+        };
         let call = b.call(b.parenthesized(iife), [value]);
         Some(if asynchronous {
             Expression::new_await_expression(oxc_span::SPAN, call, b)
@@ -144,7 +147,7 @@ impl<'o> ScriptRewrite<'_, 'o> {
 
     /// Upstream `with_setters`: native destructuring that writes each name with a transform
     /// through a setter, whose body takes the usual one.
-    fn set_through_setters(&self, target: &mut AssignmentTarget<'o>) {
+    pub(super) fn set_through_setters(&self, target: &mut AssignmentTarget<'o>) {
         let b = self.b;
         match target {
             AssignmentTarget::AssignmentTargetIdentifier(name) => {
@@ -444,7 +447,7 @@ fn fallback<'o>(
         // Upstream's arrow drops the `async` of `async () => await x` when `x` does not await.
         let thunk = match fallback {
             Expression::AwaitExpression(awaited) if !is_expression_async(&awaited.argument) => {
-                b.arrow(b.parameters([]), awaited.unbox().argument)
+                unthunk(b.arrow(b.parameters([]), awaited.unbox().argument))
             }
             fallback => Expression::new_arrow_function_expression(
                 oxc_span::SPAN,
@@ -480,15 +483,8 @@ pub fn is_expression_async(e: &Expression<'_>) -> bool {
     finds.0
 }
 
-/// Upstream `has_await_expression` of a pattern a declaration or a block binds.
-pub(in crate::lower) fn awaits_in_pattern(pattern: &BindingPattern<'_>) -> bool {
-    let mut finds = FindsAwait::default();
-    finds.visit_binding_pattern(pattern);
-    finds.0
-}
-
 #[derive(Default)]
-struct FindsAwait(bool);
+pub(super) struct FindsAwait(pub(super) bool);
 
 impl<'a> Visit<'a> for FindsAwait {
     fn visit_await_expression(&mut self, _: &AwaitExpression<'a>) {

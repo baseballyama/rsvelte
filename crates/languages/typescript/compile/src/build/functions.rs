@@ -206,19 +206,24 @@ impl<'o> Builder<'o> {
         parameter
     }
 
+    /// `...name`
+    #[must_use]
+    pub fn rest_parameter(&self, name: &str) -> ArenaBox<'o, ast::FormalParameterRest<'o>> {
+        let element = ast::BindingRestElement::new(SPAN, self.binding(name), self);
+        ast::FormalParameterRest::boxed(SPAN, [], element, None, self)
+    }
+
     /// `function (...rest) { body }`.
     pub fn rest_function(
         &self,
         rest: &str,
         body: impl IntoIterator<Item = Statement<'o>>,
     ) -> Expression<'o> {
-        let element = ast::BindingRestElement::new(SPAN, self.binding(rest), self);
-        let rest = ast::FormalParameterRest::boxed(SPAN, [], element, None, self);
         let parameters = FormalParameters::boxed(
             SPAN,
             FormalParameterKind::FormalParameter,
             self.vec([]),
-            Some(rest),
+            Some(self.rest_parameter(rest)),
             self,
         );
         self.function_expression(None, parameters, body, false)

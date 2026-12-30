@@ -5,6 +5,7 @@ use rsvelte_svelte_semantic::compiler_syntax_tree::{Children, CompilerNodeIdenti
 use rsvelte_svelte_semantic::resolve::TemplateScope;
 use rsvelte_typescript_tree::PatternIdentifier;
 
+use crate::lower::async_arrow::{Body, async_arrow};
 use crate::lower::builder::Runtime;
 use crate::lower::client::{ClientCompilationContext, Frag, Lists, NodeVar, R};
 use crate::lower::paths::bound_names;
@@ -24,7 +25,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let NodeKind::Await(block) = &self.compiler_syntax_tree.node(identifier).kind else {
             unreachable!("an await block")
         };
-        let promise = b.thunk(self.expression(block.expression));
+        let suspension = (self.waits).of_block(block.expression, [block.value, block.error]);
+        let promise = self.expression(block.expression);
+        let promise = if suspension.awaits {
+            async_arrow(b, b.parameters([]), Body::Expression(promise))
+        } else {
+            b.thunk(promise)
+        };
         let then = match block.then() {
             Some(then) => {
                 Some(self.await_branch(then, block.value, TemplateScope::Then(identifier))?)
@@ -50,8 +57,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             vec![Some(node.id(b)), Some(promise), Some(pending), then, catch],
         );
         let start = self.compiler_syntax_tree.node(identifier).span.start_offset;
-        l.initializer
-            .push(self.svelte_meta(call, start, "await", None));
+        let statement = self.svelte_meta(call, start, "await", None);
+        l.initializer.push(if suspension.is_async() {
+            // The block itself shows that it awaits, so nothing waits for the promise.
+            let blockers = self.waits.array(b, &suspension.blockers);
+            let render = b.arrow_block(b.parameters([node.name()]), [statement], false);
+            b.statement(b.runtime("async", [node.id(b), blockers, b.array([]), render]))
+        } else {
+            statement
+        });
         Ok(())
     }
 

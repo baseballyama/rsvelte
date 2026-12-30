@@ -132,6 +132,7 @@ fn a_module_script_and_a_module_keep_their_comments() {
             generate,
             dev: false,
             root_dir: None,
+            experimental_async: false,
         };
         let compiled = compile_module(module, &options).unwrap_or_else(|e| panic!("{e:?}"));
         let output: String = (compiled.js.code.chars())

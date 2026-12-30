@@ -37,6 +37,7 @@ pub fn compile(
     stylesheet: Option<String>,
     custom_element: Option<bool>,
     stylesheet_hash: Option<compiler::Hash<'_>>,
+    experimental_async: Option<bool>,
 ) -> napi::Result<Vec<String>> {
     let options = CompileOptions {
         generate: compiler::target(generate.as_deref()).map_err(napi::Error::from_reason)?,
@@ -51,6 +52,7 @@ pub fn compile(
             .map_err(napi::Error::from_reason)?,
         css_hash: None,
         custom_element: custom_element.unwrap_or(false),
+        experimental_async: experimental_async.unwrap_or(false),
     };
     let ask = stylesheet_hash.map(|function| {
         move |input: CssHashInput<'_>, sets| compiler::hash(&function, input, sets)
@@ -70,10 +72,17 @@ pub fn compile_module(
     root_dir: Option<String>,
     generate: Option<String>,
     dev: Option<bool>,
+    experimental_async: Option<bool>,
 ) -> napi::Result<Vec<String>> {
-    let dev = dev.unwrap_or(false);
-    compiler::compile_module(&source, filename, root_dir, generate.as_deref(), dev)
-        .map_err(napi::Error::from_reason)
+    compiler::compile_module(
+        &source,
+        filename,
+        root_dir,
+        generate.as_deref(),
+        dev.unwrap_or(false),
+        experimental_async.unwrap_or(false),
+    )
+    .map_err(napi::Error::from_reason)
 }
 
 /// Parses a component into its modern AST, with the loose parser for an editor when `loose`, for

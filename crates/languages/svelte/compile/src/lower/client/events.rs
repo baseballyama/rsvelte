@@ -134,13 +134,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             _ => None,
         };
         let not_import = symbol.is_none_or(|s| !self.res.scoping().symbol_flags(s).is_import());
+        // The handler of a name a step assigns is read when the event fires.
+        let waits = matches!(source, Expression::Identifier(name) if self.waits.blocks(name));
         // Upstream `binding.is_function()`: a function nothing reassigns or mutates.
         let function = symbol.is_some_and(|s| {
             self.res.binding(s).is_function && !self.res.reassigned(s) && self.res.mutations(s) == 0
         });
         match &built {
             Expression::ArrowFunctionExpression(_) | Expression::FunctionExpression(_) => built,
-            Expression::Identifier(_) if function || (!dev && not_import) => built,
+            Expression::Identifier(_) if function || (!dev && not_import && !waits) => built,
             _ => {
                 let mut h = built;
                 if meta.has_call {

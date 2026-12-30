@@ -1,0 +1,3016 @@
+# rsvelte pack 1
+=== 2459 src/lib/components/button.svelte	js
+import 'svelte/internal/flags/async';
+
+Button_1[$.FILENAME] = 'src/lib/components/button.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { Button } from '$lib/components/ui/button';
+import { Spinner } from '$lib/components/ui/spinner';
+import { cn } from '$lib/utils.js';
+
+export const sizeMap = {
+	default: { icon: 'icon', normal: 'default' },
+	xs: { icon: 'icon-xs', normal: 'xs' },
+	sm: { icon: 'icon-sm', normal: 'sm' },
+	lg: { icon: 'icon-lg', normal: 'lg' }
+};
+
+function Button_1($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				ref = null,
+				loading: loadingProp = false,
+				onClickPromise,
+				onclick,
+				disabled,
+				class: className,
+				children,
+				$$slots,
+				$$events,
+				...restProps
+			} = $$props;
+
+			let pending = false;
+			const loading = $.derived(() => loadingProp || pending);
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				Button($$renderer, $.spread_props([
+					{
+						class: cn(loading() && '[&_svg:not([data-loading-icon])]:hidden', className),
+						disabled: loading() || disabled,
+						onclick: async (e) => {
+							onclick?.(e);
+
+							if (onClickPromise) {
+								pending = true;
+
+								try {
+									await onClickPromise(e);
+								} finally {
+									pending = false;
+								}
+							}
+						}
+					},
+					restProps,
+					{
+						get ref() {
+							return ref;
+						},
+
+						set ref($$value) {
+							ref = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (loading()) {
+								$$renderer.push('<!--[0-->');
+								Spinner($$renderer, { 'data-icon': 'inline-start', 'data-loading-icon': true });
+							} else {
+								$$renderer.push('<!--[-1-->');
+							}
+
+							$$renderer.push(`<!--]--> `);
+							$.validate_snippet(children, true)?.($$renderer);
+							$$renderer.push(`<!---->`);
+						}),
+						$$slots: { default: true }
+					}
+				]));
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+			$.bind_props($$props, { ref });
+		},
+		Button_1
+	);
+}
+
+Button_1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Button_1;
+=== 5191 src/lib/components/demo.svelte	js
+import 'svelte/internal/flags/async';
+
+Demo_1[$.FILENAME] = 'src/lib/components/demo.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as Demo from '$lib/components/ui/demo';
+import { cn } from '$lib/utils';
+import { Spinner } from './ui/spinner';
+
+function Demo_1($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { demo, class: className } = $$props;
+			const ComponentPromise = $.derived(() => import(`$lib/demos/${demo}.svelte`).then(({ default: Component }) => Component));
+
+			if (Demo.Root) {
+				$$renderer.push('<!--[-->');
+
+				Demo.Root($$renderer, {
+					class: 'mt-6',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (Demo.ActionsGroup) {
+							$$renderer.push('<!--[-->');
+
+							Demo.ActionsGroup($$renderer, {
+								class: 'justify-between',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (Demo.Tabs) {
+										$$renderer.push('<!--[-->');
+										Demo.Tabs($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									if (Demo.ActionsGroup) {
+										$$renderer.push('<!--[-->');
+
+										Demo.ActionsGroup($$renderer, {
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												if (Demo.ControlGroup) {
+													$$renderer.push('<!--[-->');
+
+													Demo.ControlGroup($$renderer, {
+														children: $.prevent_snippet_stringification(($$renderer) => {
+															if (Demo.Fullscreen) {
+																$$renderer.push('<!--[-->');
+																Demo.Fullscreen($$renderer, {});
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+
+															$$renderer.push(` `);
+
+															if (Demo.ControlGroupSeparator) {
+																$$renderer.push('<!--[-->');
+																Demo.ControlGroupSeparator($$renderer, {});
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+
+															$$renderer.push(` `);
+
+															if (Demo.ControlRefresh) {
+																$$renderer.push('<!--[-->');
+																Demo.ControlRefresh($$renderer, {});
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+														}),
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Demo.Preview) {
+							$$renderer.push('<!--[-->');
+
+							Demo.Preview($$renderer, {
+								type: 'component',
+								demo,
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<div data-toc-ignore=""${$.attr_class($.clsx(cn('flex h-full w-full max-w-full items-center justify-center p-4', className)))}>`);
+									$.push_element($$renderer, 'div', 30, 2);
+
+									$.await(
+										$$renderer,
+										ComponentPromise(),
+										() => {
+											Spinner($$renderer, {});
+										},
+										(Component) => {
+											if (Component) {
+												$$renderer.push('<!--[-->');
+												Component($$renderer, {});
+												$$renderer.push('<!--]-->');
+											} else {
+												$$renderer.push('<!--[!-->');
+												$$renderer.push('<!--]-->');
+											}
+										}
+									);
+
+									$$renderer.push(`<!--]--></div>`);
+									$.pop_element();
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Demo.Code) {
+							$$renderer.push('<!--[-->');
+
+							Demo.Code($$renderer, {
+								code: import(`$lib/demos/${demo}.svelte?raw`).then(({ default: Code }) => Code)
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		Demo_1
+	);
+}
+
+Demo_1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Demo_1;
+=== 350 src/lib/components/demo.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 34,
+			"column": 3,
+			"character": 835
+		},
+		"end": {
+			"line": 38,
+			"column": 11,
+			"character": 927
+		}
+	}
+]
+
+=== 5853 src/lib/components/docs/command/command.svelte	js
+import 'svelte/internal/flags/async';
+
+Command_1[$.FILENAME] = 'src/lib/components/docs/command/command.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as Dialog from '$lib/components/ui/dialog';
+import * as Command from '$lib/components/ui/command';
+import { goto } from '$app/navigation';
+import { commandContext } from '$lib/context';
+import { groupedDocs } from '$lib/features/docs/docs';
+
+function Command_1($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const commandState = commandContext.get();
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				if (Dialog.Root) {
+					$$renderer.push('<!--[-->');
+
+					Dialog.Root($$renderer, {
+						get open() {
+							return commandState.current;
+						},
+
+						set open($$value) {
+							commandState.current = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (Dialog.Content) {
+								$$renderer.push('<!--[-->');
+
+								Dialog.Content($$renderer, {
+									class: 'top-[35%] p-0',
+									showCloseButton: false,
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										if (Command.Root) {
+											$$renderer.push('<!--[-->');
+
+											Command.Root($$renderer, {
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													if (Command.Input) {
+														$$renderer.push('<!--[-->');
+														Command.Input($$renderer, { placeholder: 'Search for extras...' });
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+
+													$$renderer.push(` `);
+
+													if (Command.List) {
+														$$renderer.push('<!--[-->');
+
+														Command.List($$renderer, {
+															class: 'min-h-[300px]',
+															children: $.prevent_snippet_stringification(($$renderer) => {
+																if (Command.Empty) {
+																	$$renderer.push('<!--[-->');
+
+																	Command.Empty($$renderer, {
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<!---->No results found.`);
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+
+																$$renderer.push(` <!--[-->`);
+
+																const each_array = $.ensure_array_like(Object.entries(groupedDocs));
+
+																for (let $$index_1 = 0, $$length = each_array.length; $$index_1 < $$length; $$index_1++) {
+																	let [group, routes] = each_array[$$index_1];
+
+																	if (Command.Group) {
+																		$$renderer.push('<!--[-->');
+
+																		Command.Group($$renderer, {
+																			heading: group,
+																			children: $.prevent_snippet_stringification(($$renderer) => {
+																				$$renderer.push(`<!--[-->`);
+
+																				const each_array_1 = $.ensure_array_like(routes);
+
+																				for (let $$index = 0, $$length = each_array_1.length; $$index < $$length; $$index++) {
+																					let route = each_array_1[$$index];
+
+																					if (Command.Item) {
+																						$$renderer.push('<!--[-->');
+
+																						Command.Item($$renderer, {
+																							onclick: async () => {
+																								await goto(route.href);
+																								commandState.setFalse();
+																							},
+
+																							children: $.prevent_snippet_stringification(($$renderer) => {
+																								$$renderer.push(`<!---->${$.escape(route.title)}`);
+																							}),
+																							$$slots: { default: true }
+																						});
+
+																						$$renderer.push('<!--]-->');
+																					} else {
+																						$$renderer.push('<!--[!-->');
+																						$$renderer.push('<!--]-->');
+																					}
+																				}
+
+																				$$renderer.push(`<!--]-->`);
+																			}),
+																			$$slots: { default: true }
+																		});
+
+																		$$renderer.push('<!--]-->');
+																	} else {
+																		$$renderer.push('<!--[!-->');
+																		$$renderer.push('<!--]-->');
+																	}
+																}
+
+																$$renderer.push(`<!--]-->`);
+															}),
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		Command_1
+	);
+}
+
+Command_1.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Command_1;
+=== 5208 src/lib/components/docs/examples/file-drop-zone.svelte	js
+import 'svelte/internal/flags/async';
+
+File_drop_zone[$.FILENAME] = 'src/lib/components/docs/examples/file-drop-zone.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import * as FileDropZone from '$lib/components/ui/file-drop-zone';
+import { Progress } from '$lib/components/ui/progress';
+import { sleep } from '$lib/utils/sleep';
+import XIcon from '@lucide/svelte/icons/x';
+import { onDestroy } from 'svelte';
+import { toast } from 'svelte-sonner';
+import { SvelteDate } from 'svelte/reactivity';
+
+function File_drop_zone($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const onUpload = async (files) => {
+				await Promise.allSettled(files.map((file) => uploadFile(file)));
+			};
+
+			const onFileRejected = async ({ reason, file }) => {
+				toast.error(`${file.name} failed to upload!`, { description: reason });
+			};
+
+			const uploadFile = async (file) => {
+				// don't upload duplicate files
+				if (files.find((f) => f.name === file.name)) return;
+
+				const urlPromise = new Promise((resolve) => {
+					// add some fake loading time
+					sleep(1000).then(() => resolve(URL.createObjectURL(file)));
+				});
+
+				files.push({
+					name: file.name,
+					type: file.type,
+					size: file.size,
+					uploadedAt: Date.now(),
+					url: urlPromise
+				});
+
+				// we await since we don't want the onUpload to be complete until the files are actually uploaded
+				await urlPromise;
+			};
+
+			let files = [];
+			let date = new SvelteDate();
+
+			onDestroy(async () => {
+				for (const file of files) {
+					URL.revokeObjectURL(await file.url);
+				}
+			});
+
+			$$renderer.push(`<div class="flex w-full flex-col gap-2">`);
+			$.push_element($$renderer, 'div', 71, 0);
+
+			if (FileDropZone.Root) {
+				$$renderer.push('<!--[-->');
+
+				FileDropZone.Root($$renderer, {
+					onUpload,
+					onFileRejected,
+					maxFileSize: 3 * FileDropZone.MEGABYTE,
+					accept: 'image/*',
+					maxFiles: 4,
+					fileCount: files.length,
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (FileDropZone.Trigger) {
+							$$renderer.push('<!--[-->');
+							FileDropZone.Trigger($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` <div class="flex flex-col gap-2">`);
+			$.push_element($$renderer, 'div', 82, 1);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(files);
+
+			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+				let file = each_array[i];
+
+				$$renderer.push(`<div class="border-border flex place-items-center justify-between gap-2 rounded-md border p-2">`);
+				$.push_element($$renderer, 'div', 84, 3);
+				$$renderer.push(`<div class="flex place-items-center gap-2">`);
+				$.push_element($$renderer, 'div', 87, 4);
+
+				$.await($$renderer, file.url, () => {}, (src) => {
+					$$renderer.push(`<div class="relative size-9 overflow-clip">`);
+					$.push_element($$renderer, 'div', 89, 6);
+					$$renderer.push(`<img${$.attr('src', src)}${$.attr('alt', file.name)} class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-clip"/>`);
+					$.push_element($$renderer, 'img', 90, 7);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				});
+
+				$$renderer.push(`<!--]--> <div class="flex flex-col">`);
+				$.push_element($$renderer, 'div', 97, 5);
+				$$renderer.push(`<span class="text-nowrap">`);
+				$.push_element($$renderer, 'span', 98, 6);
+				$$renderer.push(`${$.escape(file.name)}</span>`);
+				$.pop_element();
+				$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+				$.push_element($$renderer, 'span', 99, 6);
+				$$renderer.push(`${$.escape(FileDropZone.displaySize(file.size))}</span>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				$.await(
+					$$renderer,
+					file.url,
+					() => {
+						Progress($$renderer, {
+							class: 'h-2 w-full grow',
+							value: (date.getTime() - file.uploadedAt) / 1000 * 100,
+							max: 100
+						});
+					},
+					(url) => {
+						Button($$renderer, {
+							variant: 'outline',
+							size: 'icon',
+							onclick: () => {
+								URL.revokeObjectURL(url);
+								files = [...files.slice(0, i), ...files.slice(i + 1)];
+							},
+
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								XIcon($$renderer, {});
+							}),
+							$$slots: { default: true }
+						});
+					}
+				);
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		File_drop_zone
+	);
+}
+
+File_drop_zone.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default File_drop_zone;
+=== 703 src/lib/components/docs/examples/file-drop-zone.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 88,
+			"column": 5,
+			"character": 2250
+		},
+		"end": {
+			"line": 96,
+			"column": 13,
+			"character": 2503
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 102,
+			"column": 4,
+			"character": 2710
+		},
+		"end": {
+			"line": 119,
+			"column": 12,
+			"character": 3109
+		}
+	}
+]
+
+=== 17211 src/lib/components/docs/examples/github-merge.svelte	js
+import 'svelte/internal/flags/async';
+
+Github_merge[$.FILENAME] = 'src/lib/components/docs/examples/github-merge.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as SplitButton from '$lib/components/ui/split-button';
+import { Separator } from '$lib/components/ui/separator';
+import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
+import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
+
+function Github_merge($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let primary = 'squash';
+			let update = 'merge';
+
+			function sleep(ms) {
+				return new Promise((resolve) => setTimeout(resolve, ms));
+			}
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				$$renderer.push(`<div class="bg-card text-card-foreground relative flex flex-col overflow-hidden rounded-lg border shadow-xs">`);
+				$.push_element($$renderer, 'div', 15, 0);
+				$$renderer.push(`<div class="flex items-start gap-3 p-4">`);
+				$.push_element($$renderer, 'div', 18, 1);
+				CircleDashedIcon($$renderer, { class: 'mt-0.5 size-5 shrink-0 text-green-500' });
+				$$renderer.push(`<!----> <div class="flex-1">`);
+				$.push_element($$renderer, 'div', 20, 2);
+				$$renderer.push(`<h3 class="text-sm font-semibold">`);
+				$.push_element($$renderer, 'h3', 21, 3);
+				$$renderer.push(`All checks have passed</h3>`);
+				$.pop_element();
+				$$renderer.push(` <p class="text-muted-foreground text-xs">`);
+				$.push_element($$renderer, 'p', 22, 3);
+				$$renderer.push(`1 skipped, 6 successful checks</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+				Separator($$renderer, {});
+				$$renderer.push(`<!----> <div class="flex items-start gap-3 p-4">`);
+				$.push_element($$renderer, 'div', 28, 1);
+
+				CircleCheckIcon($$renderer, {
+					class: 'mt-0.5 size-5 shrink-0 fill-green-500/15 text-green-500'
+				});
+
+				$$renderer.push(`<!----> <div class="flex-1">`);
+				$.push_element($$renderer, 'div', 30, 2);
+				$$renderer.push(`<h3 class="text-sm font-semibold">`);
+				$.push_element($$renderer, 'h3', 31, 3);
+				$$renderer.push(`No conflicts with base branch</h3>`);
+				$.pop_element();
+				$$renderer.push(` <p class="text-muted-foreground text-xs">`);
+				$.push_element($$renderer, 'p', 32, 3);
+				$$renderer.push(`It's <span class="text-foreground underline underline-offset-2">`);
+				$.push_element($$renderer, 'span', 33, 9);
+				$$renderer.push(`12 commits</span>`);
+				$.pop_element();
+				$$renderer.push(` behind (base commit: <code class="text-xs">`);
+				$.push_element($$renderer, 'code', 34, 25);
+				$$renderer.push(`28c320c</code>`);
+				$.pop_element();
+				$$renderer.push(`)</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				if (SplitButton.Root) {
+					$$renderer.push('<!--[-->');
+
+					SplitButton.Root($$renderer, {
+						onClickPromise: async () => {
+							await sleep(1000);
+						},
+
+						get value() {
+							return update;
+						},
+
+						set value($$value) {
+							update = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (SplitButton.Action) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Action($$renderer, {
+									value: 'merge',
+									size: 'sm',
+									variant: 'outline',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->Update branch`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (SplitButton.Action) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Action($$renderer, {
+									value: 'rebase',
+									size: 'sm',
+									variant: 'outline',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->Rebase branch`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (SplitButton.Select) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Select($$renderer, {
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										if (SplitButton.SelectTrigger) {
+											$$renderer.push('<!--[-->');
+											SplitButton.SelectTrigger($$renderer, { size: 'sm', variant: 'outline' });
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (SplitButton.SelectContent) {
+											$$renderer.push('<!--[-->');
+
+											SplitButton.SelectContent($$renderer, {
+												class: 'max-w-64',
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													if (SplitButton.SelectGroup) {
+														$$renderer.push('<!--[-->');
+
+														SplitButton.SelectGroup($$renderer, {
+															children: $.prevent_snippet_stringification(($$renderer) => {
+																if (SplitButton.SelectAction) {
+																	$$renderer.push('<!--[-->');
+
+																	SplitButton.SelectAction($$renderer, {
+																		value: 'merge',
+																		class: 'flex flex-col gap-0.5',
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<span class="font-medium">`);
+																			$.push_element($$renderer, 'span', 54, 7);
+																			$$renderer.push(`Update with merge commit</span>`);
+																			$.pop_element();
+																			$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																			$.push_element($$renderer, 'span', 55, 7);
+																			$$renderer.push(`The merge commit will be associated with your account.</span>`);
+																			$.pop_element();
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+
+																$$renderer.push(` `);
+
+																if (SplitButton.SelectAction) {
+																	$$renderer.push('<!--[-->');
+
+																	SplitButton.SelectAction($$renderer, {
+																		value: 'rebase',
+																		class: 'flex flex-col gap-0.5',
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<span class="font-medium">`);
+																			$.push_element($$renderer, 'span', 60, 7);
+																			$$renderer.push(`Update with rebase</span>`);
+																			$.pop_element();
+																			$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																			$.push_element($$renderer, 'span', 61, 7);
+
+																			$$renderer.push(`This pull request will be rebased on top of the latest changes and then force
+								pushed.</span>`);
+
+																			$.pop_element();
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+															}),
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+				Separator($$renderer, {});
+				$$renderer.push(`<!----> <div class="flex flex-wrap items-center gap-3 p-4">`);
+				$.push_element($$renderer, 'div', 74, 1);
+
+				if (SplitButton.Root) {
+					$$renderer.push('<!--[-->');
+
+					SplitButton.Root($$renderer, {
+						onClickPromise: async () => {
+							await sleep(1000);
+						},
+
+						get value() {
+							return primary;
+						},
+
+						set value($$value) {
+							primary = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (SplitButton.Action) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Action($$renderer, {
+									value: 'merge',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->Merge changes`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (SplitButton.Action) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Action($$renderer, {
+									value: 'squash',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->Squash and merge`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (SplitButton.Action) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Action($$renderer, {
+									value: 'rebase',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										$$renderer.push(`<!---->Rebase and merge`);
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (SplitButton.Select) {
+								$$renderer.push('<!--[-->');
+
+								SplitButton.Select($$renderer, {
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										if (SplitButton.SelectTrigger) {
+											$$renderer.push('<!--[-->');
+											SplitButton.SelectTrigger($$renderer, {});
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (SplitButton.SelectContent) {
+											$$renderer.push('<!--[-->');
+
+											SplitButton.SelectContent($$renderer, {
+												class: 'max-w-72',
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													if (SplitButton.SelectGroup) {
+														$$renderer.push('<!--[-->');
+
+														SplitButton.SelectGroup($$renderer, {
+															children: $.prevent_snippet_stringification(($$renderer) => {
+																if (SplitButton.SelectAction) {
+																	$$renderer.push('<!--[-->');
+
+																	SplitButton.SelectAction($$renderer, {
+																		value: 'merge',
+																		class: 'flex flex-col gap-0.5',
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<span class="font-medium">`);
+																			$.push_element($$renderer, 'span', 89, 7);
+																			$$renderer.push(`Create a merge commit</span>`);
+																			$.pop_element();
+																			$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																			$.push_element($$renderer, 'span', 90, 7);
+																			$$renderer.push(`All commits from this branch will be added to the base branch via a merge commit.</span>`);
+																			$.pop_element();
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+
+																$$renderer.push(` `);
+
+																if (SplitButton.SelectAction) {
+																	$$renderer.push('<!--[-->');
+
+																	SplitButton.SelectAction($$renderer, {
+																		value: 'squash',
+																		class: 'flex flex-col gap-0.5',
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<span class="font-medium">`);
+																			$.push_element($$renderer, 'span', 95, 7);
+																			$$renderer.push(`Squash and merge</span>`);
+																			$.pop_element();
+																			$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																			$.push_element($$renderer, 'span', 96, 7);
+																			$$renderer.push(`The 1 commit from this branch will be added to the base branch.</span>`);
+																			$.pop_element();
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+
+																$$renderer.push(` `);
+
+																if (SplitButton.SelectAction) {
+																	$$renderer.push('<!--[-->');
+
+																	SplitButton.SelectAction($$renderer, {
+																		value: 'rebase',
+																		class: 'flex flex-col gap-0.5',
+																		children: $.prevent_snippet_stringification(($$renderer) => {
+																			$$renderer.push(`<span class="font-medium">`);
+																			$.push_element($$renderer, 'span', 101, 7);
+																			$$renderer.push(`Rebase and merge</span>`);
+																			$.pop_element();
+																			$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																			$.push_element($$renderer, 'span', 102, 7);
+																			$$renderer.push(`The 1 commit from this branch will be rebased and added to the base branch.</span>`);
+																			$.pop_element();
+																		}),
+																		$$slots: { default: true }
+																	});
+
+																	$$renderer.push('<!--]-->');
+																} else {
+																	$$renderer.push('<!--[!-->');
+																	$$renderer.push('<!--]-->');
+																}
+															}),
+															$$slots: { default: true }
+														});
+
+														$$renderer.push('<!--]-->');
+													} else {
+														$$renderer.push('<!--[!-->');
+														$$renderer.push('<!--]-->');
+													}
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` <p class="text-muted-foreground flex-1 text-xs">`);
+				$.push_element($$renderer, 'p', 110, 2);
+				$$renderer.push(`You can also merge this with the command line. <a href="#/" class="text-foreground underline underline-offset-2">`);
+				$.push_element($$renderer, 'a', 112, 3);
+				$$renderer.push(`View command line instructions.</a>`);
+				$.pop_element();
+				$$renderer.push(`</p>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` <div class="text-muted-foreground flex justify-end px-4 pb-3 text-xs">`);
+				$.push_element($$renderer, 'div', 118, 1);
+				$$renderer.push(`Still in progress? <a href="#/" class="underline underline-offset-2">`);
+				$.push_element($$renderer, 'a', 119, 26);
+				$$renderer.push(`Convert to draft</a>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+		},
+		Github_merge
+	);
+}
+
+Github_merge.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Github_merge;
+=== 7587 src/lib/components/docs/examples/signup-form.svelte	js
+import 'svelte/internal/flags/async';
+
+Signup_form[$.FILENAME] = 'src/lib/components/docs/examples/signup-form.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import { Label } from '$lib/components/ui/label';
+import * as Card from '$lib/components/ui/card';
+import * as Password from '$lib/components/ui/password';
+import { Input } from '$lib/components/ui/input';
+import { sleep } from '$lib/utils/sleep';
+import { enhance } from '$app/forms';
+import * as Field from '$lib/components/ui/field';
+
+function Signup_form($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let loading = false;
+
+			async function submit() {
+				loading = true;
+				await sleep(500);
+				loading = false;
+			}
+
+			if (Card.Root) {
+				$$renderer.push('<!--[-->');
+
+				Card.Root($$renderer, {
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (Card.Header) {
+							$$renderer.push('<!--[-->');
+
+							Card.Header($$renderer, {
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (Card.Title) {
+										$$renderer.push('<!--[-->');
+
+										Card.Title($$renderer, {
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												$$renderer.push(`<!---->Create an account`);
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									if (Card.Description) {
+										$$renderer.push('<!--[-->');
+
+										Card.Description($$renderer, {
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												$$renderer.push(`<!---->Enter your email below to create your account`);
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (Card.Content) {
+							$$renderer.push('<!--[-->');
+
+							Card.Content($$renderer, {
+								class: 'flex flex-col gap-4',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<form method="POST" class="flex flex-col gap-4">`);
+									$.push_element($$renderer, 'form', 28, 2);
+
+									if (Field.Group) {
+										$$renderer.push('<!--[-->');
+
+										Field.Group($$renderer, {
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												if (Field.Field) {
+													$$renderer.push('<!--[-->');
+
+													Field.Field($$renderer, {
+														children: $.prevent_snippet_stringification(($$renderer) => {
+															Label($$renderer, {
+																children: $.prevent_snippet_stringification(($$renderer) => {
+																	$$renderer.push(`<!---->Email`);
+																}),
+																$$slots: { default: true }
+															});
+
+															$$renderer.push(`<!----> `);
+
+															Input($$renderer, {
+																name: 'email',
+																type: 'email',
+																placeholder: 'm@example.com',
+																required: true
+															});
+
+															$$renderer.push(`<!---->`);
+														}),
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+
+												$$renderer.push(` `);
+
+												if (Field.Field) {
+													$$renderer.push('<!--[-->');
+
+													Field.Field($$renderer, {
+														children: $.prevent_snippet_stringification(($$renderer) => {
+															Label($$renderer, {
+																children: $.prevent_snippet_stringification(($$renderer) => {
+																	$$renderer.push(`<!---->Password`);
+																}),
+																$$slots: { default: true }
+															});
+
+															$$renderer.push(`<!----> `);
+
+															if (Password.Root) {
+																$$renderer.push('<!--[-->');
+
+																Password.Root($$renderer, {
+																	children: $.prevent_snippet_stringification(($$renderer) => {
+																		if (Password.Input) {
+																			$$renderer.push('<!--[-->');
+
+																			Password.Input($$renderer, {
+																				name: 'password',
+																				required: true,
+																				placeholder: 'Password',
+																				children: $.prevent_snippet_stringification(($$renderer) => {
+																					if (Password.ToggleVisibility) {
+																						$$renderer.push('<!--[-->');
+																						Password.ToggleVisibility($$renderer, {});
+																						$$renderer.push('<!--]-->');
+																					} else {
+																						$$renderer.push('<!--[!-->');
+																						$$renderer.push('<!--]-->');
+																					}
+																				}),
+																				$$slots: { default: true }
+																			});
+
+																			$$renderer.push('<!--]-->');
+																		} else {
+																			$$renderer.push('<!--[!-->');
+																			$$renderer.push('<!--]-->');
+																		}
+
+																		$$renderer.push(` `);
+
+																		if (Password.Strength) {
+																			$$renderer.push('<!--[-->');
+																			Password.Strength($$renderer, {});
+																			$$renderer.push('<!--]-->');
+																		} else {
+																			$$renderer.push('<!--[!-->');
+																			$$renderer.push('<!--]-->');
+																		}
+																	}),
+																	$$slots: { default: true }
+																});
+
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+														}),
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									Button($$renderer, {
+										type: 'submit',
+										class: 'w-full',
+										loading,
+										children: $.prevent_snippet_stringification(($$renderer) => {
+											$$renderer.push(`<!---->Create account`);
+										}),
+										$$slots: { default: true }
+									});
+
+									$$renderer.push(`<!----></form>`);
+									$.pop_element();
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		Signup_form
+	);
+}
+
+Signup_form.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Signup_form;
+=== 308 src/lib/components/docs/examples/signup-form.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 34,
+			"column": 3,
+			"character": 859
+		},
+		"end": {
+			"line": 34,
+			"column": 14,
+			"character": 870
+		}
+	}
+]
+
+=== 3292 src/lib/components/site-header.svelte	js
+import 'svelte/internal/flags/async';
+
+Site_header[$.FILENAME] = 'src/lib/components/site-header.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Logo from './logo.svelte';
+import { LightSwitch } from './ui/light-switch';
+import LayoutToggle from './layout-toggle.svelte';
+import { Separator } from './ui/separator';
+import MobileSheet from './mobile-sheet.svelte';
+import { GitHubButton, getStars } from './ui/github-button';
+import { onMount } from 'svelte';
+
+$.prevent_snippet_stringification(HeaderLink);
+
+function HeaderLink($$renderer, { href, name }) {
+	$.validate_snippet_args($$renderer);
+	$$renderer.push(`<a${$.attr('href', href)} class="hover:bg-secondary flex h-7 items-center justify-center rounded-md px-2.5 text-sm transition-all">`);
+	$.push_element($$renderer, 'a', 44, 1);
+	$$renderer.push(`${$.escape(name)}</a>`);
+	$.pop_element();
+}
+
+function Site_header($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const STARS_FALLBACK = 525;
+			let stars = STARS_FALLBACK;
+			const repo = { owner: 'ieedan', repo: 'shadcn-svelte-extras' };
+
+			onMount(async () => {
+				stars = await getStars({ ...repo, fallback: STARS_FALLBACK });
+			});
+
+			$$renderer.push(`<header class="bg-background sticky top-0 z-10 flex flex-col items-center">`);
+			$.push_element($$renderer, 'header', 21, 0);
+			$$renderer.push(`<div class="site-container flex h-(--header-height) w-full items-center justify-between">`);
+			$.push_element($$renderer, 'div', 22, 1);
+			MobileSheet($$renderer, {});
+			$$renderer.push(`<!----> <div class="hidden items-center md:flex">`);
+			$.push_element($$renderer, 'div', 24, 2);
+			$$renderer.push(`<a href="/">`);
+			$.push_element($$renderer, 'a', 25, 3);
+			Logo($$renderer, { class: 'mr-2 size-6' });
+			$$renderer.push(`<!----></a>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			HeaderLink($$renderer, { href: '/docs', name: 'Docs' });
+			$$renderer.push(`<!----> `);
+			HeaderLink($$renderer, { href: '/components', name: 'Components' });
+			$$renderer.push(`<!----> `);
+			HeaderLink($$renderer, { href: '/hooks', name: 'Hooks' });
+			$$renderer.push(`<!----> `);
+			HeaderLink($$renderer, { href: '/actions', name: 'Actions' });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(` <div class="flex items-center gap-2 **:data-[slot=separator]:h-4!">`);
+			$.push_element($$renderer, 'div', 33, 2);
+			GitHubButton($$renderer, { variant: 'ghost', size: 'sm', repo, stars });
+			$$renderer.push(`<!----> `);
+			Separator($$renderer, { orientation: 'vertical' });
+			$$renderer.push(`<!----> `);
+			LayoutToggle($$renderer, { class: 'hidden xl:flex' });
+			$$renderer.push(`<!----> `);
+			Separator($$renderer, { orientation: 'vertical', class: 'hidden xl:block' });
+			$$renderer.push(`<!----> `);
+			LightSwitch($$renderer, { variant: 'ghost', size: 'sm' });
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(`</header>`);
+			$.pop_element();
+		},
+		Site_header
+	);
+}
+
+Site_header.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Site_header;
+=== 3931 src/lib/components/ui/copy-button/copy-button.svelte	js
+import 'svelte/internal/flags/async';
+
+Copy_button[$.FILENAME] = 'src/lib/components/ui/copy-button/copy-button.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import { UseClipboard } from '$lib/hooks/use-clipboard.svelte';
+import { cn } from '$lib/utils.js';
+import { mergeProps } from 'bits-ui';
+import CheckIcon from '@lucide/svelte/icons/check';
+import CopyIcon from '@lucide/svelte/icons/copy';
+import XIcon from '@lucide/svelte/icons/x';
+import { scale } from 'svelte/transition';
+
+function Copy_button($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let {
+				ref = null,
+				text,
+				icon,
+				animationDuration = 500,
+				variant = 'ghost',
+				size = 'icon',
+				onCopy,
+				class: className,
+				tabindex,
+				children,
+				$$slots,
+				$$events,
+				...rest
+			} = $$props;
+
+			// this way if the user passes text then the button will be the default size
+			// svelte-ignore state_referenced_locally
+			if (size === 'icon' && children) {
+				size = 'default';
+			}
+
+			const clipboard = new UseClipboard();
+
+			const merged = $.derived(() => mergeProps(rest, {
+				onclick: async () => {
+					const status = await clipboard.copy(text);
+
+					onCopy?.(status);
+				}
+			}));
+
+			let $$settled = true;
+			let $$inner_renderer;
+
+			function $$render_inner($$renderer) {
+				Button($$renderer, $.spread_props([
+					{
+						variant,
+						size,
+						tabindex,
+						class: cn('flex items-center gap-2', className),
+						type: 'button',
+						name: 'copy'
+					},
+					merged(),
+					{
+						get ref() {
+							return ref;
+						},
+
+						set ref($$value) {
+							ref = $$value;
+							$$settled = false;
+						},
+
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (clipboard.status === 'success') {
+								$$renderer.push(`<!--[0--><div>`);
+								$.push_element($$renderer, 'div', 75, 2);
+								CheckIcon($$renderer, { tabindex: -1 });
+								$$renderer.push(`<!----> <span class="sr-only">`);
+								$.push_element($$renderer, 'span', 77, 3);
+								$$renderer.push(`Copied</span>`);
+								$.pop_element();
+								$$renderer.push(`</div>`);
+								$.pop_element();
+							} else if (clipboard.status === 'failure') {
+								$$renderer.push(`<!--[1--><div>`);
+								$.push_element($$renderer, 'div', 80, 2);
+								XIcon($$renderer, { tabindex: -1 });
+								$$renderer.push(`<!----> <span class="sr-only">`);
+								$.push_element($$renderer, 'span', 82, 3);
+								$$renderer.push(`Failed to copy</span>`);
+								$.pop_element();
+								$$renderer.push(`</div>`);
+								$.pop_element();
+							} else {
+								$$renderer.push(`<!--[-1--><div>`);
+								$.push_element($$renderer, 'div', 85, 2);
+
+								if (icon) {
+									$$renderer.push('<!--[0-->');
+									$.validate_snippet(icon)($$renderer);
+									$$renderer.push(`<!---->`);
+								} else {
+									$$renderer.push('<!--[-1-->');
+									CopyIcon($$renderer, { tabindex: -1 });
+								}
+
+								$$renderer.push(`<!--]--> <span class="sr-only">`);
+								$.push_element($$renderer, 'span', 91, 3);
+								$$renderer.push(`Copy</span>`);
+								$.pop_element();
+								$$renderer.push(`</div>`);
+								$.pop_element();
+							}
+
+							$$renderer.push(`<!--]--> `);
+							$.validate_snippet(children, true)?.($$renderer);
+							$$renderer.push(`<!---->`);
+						}),
+						$$slots: { default: true }
+					}
+				]));
+			}
+
+			do {
+				$$settled = true;
+				$$inner_renderer = $$renderer.copy();
+				$$render_inner($$inner_renderer);
+			} while (!$$settled);
+
+			$$renderer.subsume($$inner_renderer);
+			$.bind_props($$props, { ref });
+		},
+		Copy_button
+	);
+}
+
+Copy_button.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Copy_button;
+=== 2346 src/lib/components/ui/demo/demo-code.svelte	js
+import 'svelte/internal/flags/async';
+
+Demo_code[$.FILENAME] = 'src/lib/components/ui/demo/demo-code.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as Tabs from '$lib/components/ui/tabs';
+import { cn } from '$lib/utils';
+import { Portal } from 'bits-ui';
+import * as Code from '$lib/components/ui/code';
+import { useDemoCode } from './demo.svelte.js';
+import { box } from 'svelte-toolbelt';
+
+function Demo_code($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const uid = $.props_id($$renderer);
+			let { code, class: className, $$slots, $$events, ...rest } = $$props;
+			const codeState = useDemoCode({ code: box.with(() => code) });
+
+			if (Tabs.Content) {
+				$$renderer.push('<!--[-->');
+
+				Tabs.Content($$renderer, $.spread_props([
+					{
+						id: `${uid}-code`,
+						value: 'code',
+						class: cn('border-border rounded-md border', className)
+					},
+					rest
+				]));
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` `);
+
+			Portal($$renderer, {
+				to: `#${uid}-code`,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$.await($$renderer, codeState.code, () => {}, (code) => {
+						if (Code.Root) {
+							$$renderer.push('<!--[-->');
+
+							Code.Root($$renderer, {
+								lang: 'svelte',
+								code,
+								class: 'aspect-video border-none [&_pre]:aspect-video',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (Code.CopyButton) {
+										$$renderer.push('<!--[-->');
+										Code.CopyButton($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					});
+
+					$$renderer.push(`<!--]-->`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!---->`);
+		},
+		Demo_code
+	);
+}
+
+Demo_code.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Demo_code;
+=== 350 src/lib/components/ui/demo/demo-code.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 38,
+			"column": 1,
+			"character": 899
+		},
+		"end": {
+			"line": 42,
+			"column": 9,
+			"character": 1069
+		}
+	}
+]
+
+=== 1029 src/lib/components/ui/phone-input/flag.svelte	js
+import 'svelte/internal/flags/async';
+
+Flag[$.FILENAME] = 'src/lib/components/ui/phone-input/flag.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getFlag } from './flags';
+
+function Flag($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { country = null } = $$props;
+
+			$$renderer.push(`<span class="bg-foreground/20 flex h-4 w-6 shrink-0 overflow-clip rounded-sm [&amp;>svg]:h-4! [&amp;>svg]:w-6!">`);
+			$.push_element($$renderer, 'span', 12, 0);
+
+			$.await($$renderer, getFlag(country), () => {}, (flag) => {
+				if (flag) {
+					$$renderer.push(`<!--[0-->${$.html(flag)}`);
+				} else {
+					$$renderer.push('<!--[-1-->');
+				}
+
+				$$renderer.push(`<!--]-->`);
+			});
+
+			$$renderer.push(`<!--]--></span>`);
+			$.pop_element();
+		},
+		Flag
+	);
+}
+
+Flag.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Flag;
+=== 349 src/lib/components/ui/phone-input/flag.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 15,
+			"column": 1,
+			"character": 325
+		},
+		"end": {
+			"line": 20,
+			"column": 9,
+			"character": 467
+		}
+	}
+]
+
+=== 931 src/lib/demos/button-on-click-promise.svelte	js
+import 'svelte/internal/flags/async';
+
+Button_on_click_promise[$.FILENAME] = 'src/lib/demos/button-on-click-promise.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import { sleep } from '$lib/utils/sleep';
+
+function Button_on_click_promise($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			async function work() {
+				await sleep(1000);
+			}
+
+			Button($$renderer, {
+				onClickPromise: work,
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Save`);
+				}),
+				$$slots: { default: true }
+			});
+		},
+		Button_on_click_promise
+	);
+}
+
+Button_on_click_promise.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Button_on_click_promise;
+=== 1938 src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte	js
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog_skip_confirmation[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog-skip-confirmation.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import { ConfirmDeleteDialog, confirmDelete } from '$lib/components/ui/confirm-delete-dialog';
+import { sleep } from '$lib/utils/sleep';
+import { toast } from 'svelte-sonner';
+
+function Confirm_delete_dialog_skip_confirmation($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let loading = false;
+
+			async function submit() {
+				loading = true;
+				await sleep(500);
+				toast.success('Deleted!');
+				loading = false;
+			}
+
+			ConfirmDeleteDialog($$renderer, {});
+			$$renderer.push(`<!----> <div class="flex flex-col items-center justify-center gap-2">`);
+			$.push_element($$renderer, 'div', 19, 0);
+
+			Button($$renderer, {
+				loading,
+				variant: 'destructive',
+				size: 'lg',
+				onclick: (e) => {
+					confirmDelete({
+						title: 'Delete',
+						description: 'Are you sure you want to delete this item?',
+						skipConfirmation: e.shiftKey,
+						onConfirm: submit
+					});
+				},
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Delete`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----> <span class="text-muted-foreground text-sm">`);
+			$.push_element($$renderer, 'span', 35, 1);
+			$$renderer.push(`Shift + Click to skip confirmation.</span>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Confirm_delete_dialog_skip_confirmation
+	);
+}
+
+Confirm_delete_dialog_skip_confirmation.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Confirm_delete_dialog_skip_confirmation;
+=== 1589 src/lib/demos/confirm-delete-dialog-with-text.svelte	js
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog_with_text[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog-with-text.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import { ConfirmDeleteDialog, confirmDelete } from '$lib/components/ui/confirm-delete-dialog';
+import { sleep } from '$lib/utils/sleep';
+import { toast } from 'svelte-sonner';
+
+function Confirm_delete_dialog_with_text($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			ConfirmDeleteDialog($$renderer, {});
+			$$renderer.push(`<!----> <div class="flex items-center justify-center">`);
+			$.push_element($$renderer, 'div', 10, 0);
+
+			Button($$renderer, {
+				variant: 'destructive',
+				size: 'lg',
+				onclick: () => {
+					confirmDelete({
+						title: 'Delete',
+						description: 'Are you sure you want to delete this item?',
+						input: { confirmationText: 'Please' },
+						onConfirm: async () => {
+							await sleep(500);
+							toast.success('Deleted!');
+						}
+					});
+				},
+
+				children: $.prevent_snippet_stringification(($$renderer) => {
+					$$renderer.push(`<!---->Delete`);
+				}),
+				$$slots: { default: true }
+			});
+
+			$$renderer.push(`<!----></div>`);
+			$.pop_element();
+		},
+		Confirm_delete_dialog_with_text
+	);
+}
+
+Confirm_delete_dialog_with_text.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Confirm_delete_dialog_with_text;
+=== 8620 src/lib/demos/confirm-delete-dialog.svelte	js
+import 'svelte/internal/flags/async';
+
+Confirm_delete_dialog[$.FILENAME] = 'src/lib/demos/confirm-delete-dialog.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { buttonVariants } from '$lib/components/ui/button';
+import { confirmDelete, ConfirmDeleteDialog } from '$lib/components/ui/confirm-delete-dialog';
+import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
+import * as Avatar from '$lib/components/ui/avatar';
+import { Badge } from '$lib/components/ui/badge';
+import Github from '$lib/components/logos/github.svelte';
+import { sleep } from '$lib/utils/sleep';
+
+function Confirm_delete_dialog($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let projects = [
+				{
+					name: 'shadcn-svelte',
+					url: 'https://shadcn-svelte.com',
+					githubUrl: 'https://github.com/huntabyte/shadcn-svelte',
+					faviconUrl: 'https://shadcn-svelte.com/favicon.ico'
+				},
+
+				{
+					name: 'shadcn-svelte-extras',
+					url: 'https://shadcn-svelte-extras.com',
+					githubUrl: 'https://github.com/ieedan/shadcn-svelte-extras',
+					faviconUrl: 'https://shadcn-svelte-extras.com/favicon.svg'
+				},
+
+				{
+					name: 'jsrepo.dev',
+					url: 'https://jsrepo.dev',
+					githubUrl: 'https://github.com/jsrepojs/jsrepo',
+					faviconUrl: 'https://jsrepo.com/favicon.png'
+				},
+
+				{
+					name: 'jsrepo.com',
+					url: 'https://jsrepo.com',
+					githubUrl: 'https://github.com/jsrepojs/jsrepo.com',
+					faviconUrl: 'https://jsrepo.com/favicon.png'
+				}
+			];
+
+			ConfirmDeleteDialog($$renderer, {});
+			$$renderer.push(`<!----> <div class="@container w-full p-6">`);
+			$.push_element($$renderer, 'div', 48, 0);
+			$$renderer.push(`<div class="grid w-full grid-cols-1 gap-2 @sm:grid-cols-2 @2xl:grid-cols-3">`);
+			$.push_element($$renderer, 'div', 49, 1);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(projects);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let project = each_array[$$index];
+
+				$$renderer.push(`<div class="hover:bg-accent/50 border-border relative flex w-full flex-col gap-2 rounded-md border p-4 transition-colors">`);
+				$.push_element($$renderer, 'div', 51, 3);
+				$$renderer.push(`<div class="flex items-center justify-between">`);
+				$.push_element($$renderer, 'div', 54, 4);
+				$$renderer.push(`<a href="#/" class="flex items-center gap-2">`);
+				$.push_element($$renderer, 'a', 55, 5);
+
+				if (Avatar.Root) {
+					$$renderer.push('<!--[-->');
+
+					Avatar.Root($$renderer, {
+						class: 'rounded-md',
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (Avatar.Image) {
+								$$renderer.push('<!--[-->');
+								Avatar.Image($$renderer, { src: project.faviconUrl });
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(` <div class="flex flex-col">`);
+				$.push_element($$renderer, 'div', 59, 6);
+				$$renderer.push(`<span class="text-sm font-medium">`);
+				$.push_element($$renderer, 'span', 60, 7);
+				$$renderer.push(`${$.escape(project.name)}</span>`);
+				$.pop_element();
+				$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+				$.push_element($$renderer, 'span', 61, 7);
+				$$renderer.push(`${$.escape(new URL(project.url).hostname)}</span>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</a>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				if (DropdownMenu.Root) {
+					$$renderer.push('<!--[-->');
+
+					DropdownMenu.Root($$renderer, {
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							if (DropdownMenu.Trigger) {
+								$$renderer.push('<!--[-->');
+
+								DropdownMenu.Trigger($$renderer, {
+									class: buttonVariants({ variant: 'ghost', size: 'icon' }),
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										EllipsisIcon($$renderer, { class: 'size-4' });
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+
+							$$renderer.push(` `);
+
+							if (DropdownMenu.Content) {
+								$$renderer.push('<!--[-->');
+
+								DropdownMenu.Content($$renderer, {
+									align: 'end',
+									children: $.prevent_snippet_stringification(($$renderer) => {
+										if (DropdownMenu.Item) {
+											$$renderer.push('<!--[-->');
+
+											DropdownMenu.Item($$renderer, {
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													$$renderer.push(`<!---->Add Favorite`);
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (DropdownMenu.Item) {
+											$$renderer.push('<!--[-->');
+
+											DropdownMenu.Item($$renderer, {
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													$$renderer.push(`<!---->View Logs`);
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (DropdownMenu.Item) {
+											$$renderer.push('<!--[-->');
+
+											DropdownMenu.Item($$renderer, {
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													$$renderer.push(`<!---->Archive`);
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (DropdownMenu.Separator) {
+											$$renderer.push('<!--[-->');
+											DropdownMenu.Separator($$renderer, {});
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+
+										$$renderer.push(` `);
+
+										if (DropdownMenu.Item) {
+											$$renderer.push('<!--[-->');
+
+											DropdownMenu.Item($$renderer, {
+												variant: 'destructive',
+												onSelect: () => {
+													confirmDelete({
+														title: 'Delete repository',
+														description: 'Are you sure you want to delete this repository?',
+														onConfirm: async () => {
+															await sleep(250);
+															projects = projects.filter((p) => p.url !== project.url);
+														}
+													});
+												},
+
+												children: $.prevent_snippet_stringification(($$renderer) => {
+													$$renderer.push(`<!---->Delete`);
+												}),
+												$$slots: { default: true }
+											});
+
+											$$renderer.push('<!--]-->');
+										} else {
+											$$renderer.push('<!--[!-->');
+											$$renderer.push('<!--]-->');
+										}
+									}),
+									$$slots: { default: true }
+								});
+
+								$$renderer.push('<!--]-->');
+							} else {
+								$$renderer.push('<!--[!-->');
+								$$renderer.push('<!--]-->');
+							}
+						}),
+						$$slots: { default: true }
+					});
+
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				Badge($$renderer, {
+					variant: 'secondary',
+					class: 'w-fit',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						Github($$renderer, { class: 'size-4' });
+						$$renderer.push(`<!----> ${$.escape(project.githubUrl.slice(('https://github.com/').length))}`);
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		Confirm_delete_dialog
+	);
+}
+
+Confirm_delete_dialog.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Confirm_delete_dialog;
+=== 5157 src/lib/demos/file-drop-zone.svelte	js
+import 'svelte/internal/flags/async';
+
+File_drop_zone[$.FILENAME] = 'src/lib/demos/file-drop-zone.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Button from '$lib/components/button.svelte';
+import * as FileDropZone from '$lib/components/ui/file-drop-zone';
+import { Progress } from '$lib/components/ui/progress';
+import { sleep } from '$lib/utils/sleep';
+import XIcon from '@lucide/svelte/icons/x';
+import { onDestroy } from 'svelte';
+import { toast } from 'svelte-sonner';
+import { SvelteDate } from 'svelte/reactivity';
+
+function File_drop_zone($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const onUpload = async (files) => {
+				await Promise.allSettled(files.map((file) => uploadFile(file)));
+			};
+
+			const onFileRejected = async ({ reason, file }) => {
+				toast.error(`${file.name} failed to upload!`, { description: reason });
+			};
+
+			const uploadFile = async (file) => {
+				// don't upload duplicate files
+				if (files.find((f) => f.name === file.name)) return;
+
+				const urlPromise = new Promise((resolve) => {
+					// add some fake loading time
+					sleep(1000).then(() => resolve(URL.createObjectURL(file)));
+				});
+
+				files.push({
+					name: file.name,
+					type: file.type,
+					size: file.size,
+					uploadedAt: Date.now(),
+					url: urlPromise
+				});
+
+				// we await since we don't want the onUpload to be complete until the files are actually uploaded
+				await urlPromise;
+			};
+
+			let files = [];
+			let date = new SvelteDate();
+
+			onDestroy(async () => {
+				for (const file of files) {
+					URL.revokeObjectURL(await file.url);
+				}
+			});
+
+			$$renderer.push(`<div class="flex w-full flex-col gap-2 p-6">`);
+			$.push_element($$renderer, 'div', 71, 0);
+
+			if (FileDropZone.Root) {
+				$$renderer.push('<!--[-->');
+
+				FileDropZone.Root($$renderer, {
+					onUpload,
+					onFileRejected,
+					maxFileSize: 3 * FileDropZone.MEGABYTE,
+					accept: 'image/*',
+					maxFiles: 4,
+					fileCount: files.length,
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (FileDropZone.Trigger) {
+							$$renderer.push('<!--[-->');
+							FileDropZone.Trigger($$renderer, {});
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(` <div class="flex flex-col gap-2">`);
+			$.push_element($$renderer, 'div', 82, 1);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(files);
+
+			for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+				let file = each_array[i];
+
+				$$renderer.push(`<div class="flex place-items-center justify-between gap-2">`);
+				$.push_element($$renderer, 'div', 84, 3);
+				$$renderer.push(`<div class="flex place-items-center gap-2">`);
+				$.push_element($$renderer, 'div', 85, 4);
+
+				$.await($$renderer, file.url, () => {}, (src) => {
+					$$renderer.push(`<div class="relative size-9 overflow-clip">`);
+					$.push_element($$renderer, 'div', 87, 6);
+					$$renderer.push(`<img${$.attr('src', src)}${$.attr('alt', file.name)} class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-clip"/>`);
+					$.push_element($$renderer, 'img', 88, 7);
+					$.pop_element();
+					$$renderer.push(`</div>`);
+					$.pop_element();
+				});
+
+				$$renderer.push(`<!--]--> <div class="flex flex-col">`);
+				$.push_element($$renderer, 'div', 95, 5);
+				$$renderer.push(`<span class="text-nowrap">`);
+				$.push_element($$renderer, 'span', 96, 6);
+				$$renderer.push(`${$.escape(file.name)}</span>`);
+				$.pop_element();
+				$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+				$.push_element($$renderer, 'span', 97, 6);
+				$$renderer.push(`${$.escape(FileDropZone.displaySize(file.size))}</span>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(`</div>`);
+				$.pop_element();
+				$$renderer.push(` `);
+
+				$.await(
+					$$renderer,
+					file.url,
+					() => {
+						Progress($$renderer, {
+							class: 'h-2 w-full grow',
+							value: (date.getTime() - file.uploadedAt) / 1000 * 100,
+							max: 100
+						});
+					},
+					(url) => {
+						Button($$renderer, {
+							variant: 'outline',
+							size: 'icon',
+							onclick: () => {
+								URL.revokeObjectURL(url);
+								files = [...files.slice(0, i), ...files.slice(i + 1)];
+							},
+
+							children: $.prevent_snippet_stringification(($$renderer) => {
+								XIcon($$renderer, {});
+							}),
+							$$slots: { default: true }
+						});
+					}
+				);
+
+				$$renderer.push(`<!--]--></div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		File_drop_zone
+	);
+}
+
+File_drop_zone.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default File_drop_zone;
+=== 703 src/lib/demos/file-drop-zone.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 86,
+			"column": 5,
+			"character": 2210
+		},
+		"end": {
+			"line": 94,
+			"column": 13,
+			"character": 2463
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 100,
+			"column": 4,
+			"character": 2670
+		},
+		"end": {
+			"line": 117,
+			"column": 12,
+			"character": 3069
+		}
+	}
+]
+
+=== 854 src/lib/demos/github-button.svelte	js
+import 'svelte/internal/flags/async';
+
+Github_button[$.FILENAME] = 'src/lib/demos/github-button.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import { GitHubButton, getStars } from '$lib/components/ui/github-button';
+
+function Github_button($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let stars = 500;
+			const repo = { owner: 'ieedan', repo: 'shadcn-svelte-extras' };
+
+			onMount(async () => {
+				stars = await getStars({ ...repo, fallback: 500 });
+			});
+
+			GitHubButton($$renderer, { repo, stars });
+		},
+		Github_button
+	);
+}
+
+Github_button.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Github_button;
+=== 3769 src/lib/demos/image-cropper.svelte	js
+import 'svelte/internal/flags/async';
+
+Image_cropper[$.FILENAME] = 'src/lib/demos/image-cropper.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { getFileFromUrl } from '$lib/components/ui/image-cropper';
+import * as ImageCropper from '$lib/components/ui/image-cropper';
+import { toast } from 'svelte-sonner';
+
+function Image_cropper($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			if (ImageCropper.Root) {
+				$$renderer.push('<!--[-->');
+
+				ImageCropper.Root($$renderer, {
+					src: 'https://github.com/shadcn.png',
+					onCropped: async (url) => {
+						// if you need the file for a form you can call getFileFromUrl with the cropped url
+						const file = await getFileFromUrl(url);
+
+						console.log(file);
+					},
+
+					onUnsupportedFile: (file) => {
+						toast.error(`Unsupported file type: ${file.type}`);
+					},
+
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (ImageCropper.UploadTrigger) {
+							$$renderer.push('<!--[-->');
+
+							ImageCropper.UploadTrigger($$renderer, {
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (ImageCropper.Preview) {
+										$$renderer.push('<!--[-->');
+										ImageCropper.Preview($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (ImageCropper.Dialog) {
+							$$renderer.push('<!--[-->');
+
+							ImageCropper.Dialog($$renderer, {
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (ImageCropper.Cropper) {
+										$$renderer.push('<!--[-->');
+										ImageCropper.Cropper($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									if (ImageCropper.Controls) {
+										$$renderer.push('<!--[-->');
+
+										ImageCropper.Controls($$renderer, {
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												if (ImageCropper.Cancel) {
+													$$renderer.push('<!--[-->');
+													ImageCropper.Cancel($$renderer, {});
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+
+												$$renderer.push(` `);
+
+												if (ImageCropper.Crop) {
+													$$renderer.push('<!--[-->');
+													ImageCropper.Crop($$renderer, {});
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		Image_cropper
+	);
+}
+
+Image_cropper.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Image_cropper;
+=== 7438 src/lib/demos/split-button.svelte	js
+import 'svelte/internal/flags/async';
+
+Split_button[$.FILENAME] = 'src/lib/demos/split-button.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as SplitButton from '$lib/components/ui/split-button';
+
+function Split_button($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			function sleep(ms) {
+				return new Promise((resolve) => setTimeout(resolve, ms));
+			}
+
+			if (SplitButton.Root) {
+				$$renderer.push('<!--[-->');
+
+				SplitButton.Root($$renderer, {
+					onClickPromise: async () => {
+						await sleep(1000);
+					},
+
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						if (SplitButton.Action) {
+							$$renderer.push('<!--[-->');
+
+							SplitButton.Action($$renderer, {
+								value: 'merge',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->Merge changes`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (SplitButton.Action) {
+							$$renderer.push('<!--[-->');
+
+							SplitButton.Action($$renderer, {
+								value: 'squash',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->Squash and merge`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (SplitButton.Action) {
+							$$renderer.push('<!--[-->');
+
+							SplitButton.Action($$renderer, {
+								value: 'rebase',
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									$$renderer.push(`<!---->Rebase and merge`);
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+
+						$$renderer.push(` `);
+
+						if (SplitButton.Select) {
+							$$renderer.push('<!--[-->');
+
+							SplitButton.Select($$renderer, {
+								children: $.prevent_snippet_stringification(($$renderer) => {
+									if (SplitButton.SelectTrigger) {
+										$$renderer.push('<!--[-->');
+										SplitButton.SelectTrigger($$renderer, {});
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+
+									$$renderer.push(` `);
+
+									if (SplitButton.SelectContent) {
+										$$renderer.push('<!--[-->');
+
+										SplitButton.SelectContent($$renderer, {
+											class: 'max-w-64',
+											children: $.prevent_snippet_stringification(($$renderer) => {
+												if (SplitButton.SelectGroup) {
+													$$renderer.push('<!--[-->');
+
+													SplitButton.SelectGroup($$renderer, {
+														children: $.prevent_snippet_stringification(($$renderer) => {
+															if (SplitButton.SelectAction) {
+																$$renderer.push('<!--[-->');
+
+																SplitButton.SelectAction($$renderer, {
+																	value: 'merge',
+																	class: 'flex flex-col gap-0.5',
+																	children: $.prevent_snippet_stringification(($$renderer) => {
+																		$$renderer.push(`<span>`);
+																		$.push_element($$renderer, 'span', 22, 5);
+																		$$renderer.push(`Create a merge commit</span>`);
+																		$.pop_element();
+																		$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																		$.push_element($$renderer, 'span', 23, 5);
+																		$$renderer.push(`All commits from this branch will be added to the base branch via a merge commit.</span>`);
+																		$.pop_element();
+																	}),
+																	$$slots: { default: true }
+																});
+
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+
+															$$renderer.push(` `);
+
+															if (SplitButton.SelectAction) {
+																$$renderer.push('<!--[-->');
+
+																SplitButton.SelectAction($$renderer, {
+																	value: 'squash',
+																	class: 'flex flex-col gap-0.5',
+																	children: $.prevent_snippet_stringification(($$renderer) => {
+																		$$renderer.push(`<span>`);
+																		$.push_element($$renderer, 'span', 28, 5);
+																		$$renderer.push(`Squash and merge</span>`);
+																		$.pop_element();
+																		$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																		$.push_element($$renderer, 'span', 29, 5);
+																		$$renderer.push(`The 2 commits from this branch will be combined into one commit in the base branch.</span>`);
+																		$.pop_element();
+																	}),
+																	$$slots: { default: true }
+																});
+
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+
+															$$renderer.push(` `);
+
+															if (SplitButton.SelectAction) {
+																$$renderer.push('<!--[-->');
+
+																SplitButton.SelectAction($$renderer, {
+																	value: 'rebase',
+																	class: 'flex flex-col gap-0.5',
+																	children: $.prevent_snippet_stringification(($$renderer) => {
+																		$$renderer.push(`<span>`);
+																		$.push_element($$renderer, 'span', 34, 5);
+																		$$renderer.push(`Rebase this branch onto the base branch</span>`);
+																		$.pop_element();
+																		$$renderer.push(` <span class="text-muted-foreground text-xs">`);
+																		$.push_element($$renderer, 'span', 35, 5);
+																		$$renderer.push(`The 2 commits from this branch will be rebased and added to the base branch.</span>`);
+																		$.pop_element();
+																	}),
+																	$$slots: { default: true }
+																});
+
+																$$renderer.push('<!--]-->');
+															} else {
+																$$renderer.push('<!--[!-->');
+																$$renderer.push('<!--]-->');
+															}
+														}),
+														$$slots: { default: true }
+													});
+
+													$$renderer.push('<!--]-->');
+												} else {
+													$$renderer.push('<!--[!-->');
+													$$renderer.push('<!--]-->');
+												}
+											}),
+											$$slots: { default: true }
+										});
+
+										$$renderer.push('<!--]-->');
+									} else {
+										$$renderer.push('<!--[!-->');
+										$$renderer.push('<!--]-->');
+									}
+								}),
+								$$slots: { default: true }
+							});
+
+							$$renderer.push('<!--]-->');
+						} else {
+							$$renderer.push('<!--[!-->');
+							$$renderer.push('<!--]-->');
+						}
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		Split_button
+	);
+}
+
+Split_button.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default Split_button;
+=== 2389 src/routes/demos/[...path]/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'src/routes/demos/[...path]/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import Delayed from '$lib/components/delayed.svelte';
+import { Spinner } from '$lib/components/ui/spinner/index.js';
+import { page } from '$app/state';
+import { Button } from '$lib/components/ui/button';
+import { MinimizeIcon } from '@lucide/svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { data } = $$props;
+			const ComponentPromise = import(`$lib/demos/${data.path}.svelte`);
+			const from = $.derived(() => page.url.searchParams.get('from'));
+
+			$$renderer.push(`<div class="flex min-h-dvh place-items-center justify-center">`);
+			$.push_element($$renderer, 'div', 15, 0);
+
+			$.await(
+				$$renderer,
+				ComponentPromise,
+				() => {
+					Delayed($$renderer, {
+						delay: 1000,
+						children: $.prevent_snippet_stringification(($$renderer) => {
+							$$renderer.push(`<span class="text-muted-foreground flex items-center gap-2">`);
+							$.push_element($$renderer, 'span', 19, 3);
+							Spinner($$renderer, {});
+							$$renderer.push(`<!----> Loading...</span>`);
+							$.pop_element();
+						}),
+						$$slots: { default: true }
+					});
+				},
+				({ default: Component }) => {
+					if (Component) {
+						$$renderer.push('<!--[-->');
+						Component($$renderer, {});
+						$$renderer.push('<!--]-->');
+					} else {
+						$$renderer.push('<!--[!-->');
+						$$renderer.push('<!--]-->');
+					}
+				}
+			);
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (from() !== null) {
+				$$renderer.push(`<!--[0--><div class="fixed top-4 right-4">`);
+				$.push_element($$renderer, 'div', 28, 1);
+
+				Button($$renderer, {
+					href: from(),
+					size: 'icon',
+					variant: 'ghost',
+					children: $.prevent_snippet_stringification(($$renderer) => {
+						MinimizeIcon($$renderer, {});
+					}),
+					$$slots: { default: true }
+				});
+
+				$$renderer.push(`<!----></div>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 715 src/routes/demos/[...path]/+page.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `data`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 10,
+			"column": 47,
+			"character": 350
+		},
+		"end": {
+			"line": 10,
+			"column": 51,
+			"character": 354
+		}
+	},
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 16,
+			"column": 1,
+			"character": 506
+		},
+		"end": {
+			"line": 25,
+			"column": 9,
+			"character": 798
+		}
+	}
+]
+

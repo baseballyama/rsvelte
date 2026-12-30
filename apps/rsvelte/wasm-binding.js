@@ -3,8 +3,8 @@
 /**
  * @typedef {{
  *   version(): string,
- *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: unknown): import('./compiler-api.js').Outcome,
- *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown): import('./compiler-api.js').Outcome,
+ *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: unknown, experimentalAsync?: unknown): import('./compiler-api.js').Outcome,
+ *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, experimentalAsync?: unknown): import('./compiler-api.js').Outcome,
  *   parse(source: Uint8Array, loose: boolean, epoch: number, known: number): { tokens?: Uint32Array, literals?: string, kinds?: string, epoch?: number, first?: number, keys?: string, error?: string, free(): void },
  * }} Module
  */

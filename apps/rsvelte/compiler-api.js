@@ -15,8 +15,8 @@ import { held, syntaxTree } from './syntax-tree.js';
  * @typedef {{ tokens?: Uint32Array | null, literals?: string | null, kinds?: string | null, epoch?: number | null, first?: number | null, keys?: string | null, error?: string | null }} Parsed
  * @typedef {{
  *   VERSION: string,
- *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: Hash): Outcome,
- *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown): Outcome,
+ *   compile(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, hmr?: unknown, preserveWhitespace?: unknown, css?: unknown, customElement?: unknown, cssHash?: Hash, experimentalAsync?: unknown): Outcome,
+ *   compileModule(source: string, filename?: unknown, rootDir?: unknown, generate?: unknown, dev?: unknown, experimentalAsync?: unknown): Outcome,
  *   parse(source: string, loose: boolean, epoch: number, known: number): Parsed,
  * }} Compiler
  * @typedef {(css: unknown, customElement: unknown, cssHash?: Hash) => Outcome} Run
@@ -40,6 +40,7 @@ const COMPONENT = new Set([
 	'cssHash',
 	'customElement',
 	'dev',
+	'experimental',
 	'filename',
 	'generate',
 	'hmr',
@@ -48,7 +49,7 @@ const COMPONENT = new Set([
 	'sourcemap',
 	'warningFilter',
 ]);
-const MODULE = new Set(['dev', 'filename', 'generate', 'rootDir', 'warningFilter']);
+const MODULE = new Set(['dev', 'experimental', 'filename', 'generate', 'rootDir', 'warningFilter']);
 
 /**
  * `compile`, `compileModule` and `parse` over `binding`. Throws unless `installed`, the version of
@@ -75,6 +76,7 @@ export function compiler(binding, installed) {
 			const dev = typed('dev', 'boolean', options.dev);
 			const hmr = typed('hmr', 'boolean', options.hmr);
 			const preserveWhitespace = typed('preserveWhitespace', 'boolean', options.preserveWhitespace);
+			const async = experimentalAsync(options);
 			/** @type {Run} */
 			const run = (css, customElement, cssHash) =>
 				binding.compile(
@@ -88,6 +90,7 @@ export function compiler(binding, installed) {
 					css,
 					customElement,
 					cssHash,
+					async,
 				);
 			return result(source, options, asking(options, ask, run));
 		},
@@ -103,10 +106,11 @@ export function compiler(binding, installed) {
 			const [filename, rootDir] = named(options);
 			const generate = typed('generate', 'string', options.generate);
 			const dev = typed('dev', 'boolean', options.dev);
+			const async = experimentalAsync(options);
 			return result(
 				source,
 				options,
-				binding.compileModule(source, filename, rootDir, generate, dev),
+				binding.compileModule(source, filename, rootDir, generate, dev, async),
 			);
 		},
 		/**
@@ -296,6 +300,22 @@ function typed(name, type, value) {
 	if (value !== undefined && value !== null && typeof value !== type)
 		throw new Error(`rsvelte/compiler takes \`${name}\` only as a ${type}`);
 	return value;
+}
+
+/**
+ * `experimental.async`; throws on another experimental option, which the binding does not read.
+ * @param {Record<string, unknown>} options
+ */
+function experimentalAsync({ experimental }) {
+	if (experimental === undefined || experimental === null) return undefined;
+	if (typeof experimental !== 'object')
+		throw new Error('rsvelte/compiler takes `experimental` only as an object');
+	const { async, ...others } = /** @type {Record<string, unknown>} */ (experimental);
+	for (const name of Object.keys(others)) {
+		if (others[name] !== undefined)
+			throw new Error(`rsvelte/compiler does not take the option \`experimental.${name}\` yet`);
+	}
+	return typed('experimental.async', 'boolean', async);
 }
 
 /**

@@ -6,6 +6,7 @@ use crate::input::Target;
 use crate::lower::attributes::style_directives_object;
 use crate::lower::builder::Runtime;
 use crate::lower::client::{ClientCompilationContext, Lists, Memo, NodeVar};
+use crate::lower::suspension::Suspension;
 
 impl<'o> ClientCompilationContext<'_, 'o> {
     /// Upstream `build_set_style`; `attribute` is `None` for the empty `style` upstream's analysis
@@ -90,27 +91,35 @@ impl<'o> ClientCompilationContext<'_, 'o> {
                     || self.res.is_store_subscription(&identifier.name),
                     |symbol| self.res.binding(symbol).kind != BindingKind::Normal,
                 );
+                let suspension = self.suspension(expression);
+                memo.blockers.extend(&suspension.blockers);
+                let has_state = has_state || suspension.is_async();
                 (self.expression(expression), has_state)
             }
             &StyleValue::Expression { expression, .. } => {
                 let built = self.expression(expression);
-                let has_state = self.an.meta(expression).has_state;
+                let has_state = self.may_change(expression);
                 (self.memoize(memo, expression, built, false), has_state)
             }
-            // Upstream memoizes the whole chunk when a part calls.
-            StyleValue::Interpolated(parts)
-                if parts.iter().any(|p| {
-                    matches!(p, Part::Expression { expression, .. }
-                        if self.an.meta(*expression).has_call)
-                }) =>
-            {
+            // Upstream memoizes the whole chunk when a part calls or awaits.
+            StyleValue::Interpolated(parts) => {
+                let mut has_call = false;
+                let mut suspension = Suspension::default();
+                for part in parts {
+                    if let &Part::Expression { expression, .. } = part {
+                        has_call |= self.an.meta(expression).has_call;
+                        suspension.merge(&self.suspension(expression));
+                    }
+                }
                 let items = self.chunk_items(parts);
                 let (value, has_state) = self.chunk(&items, None, false);
-                (self.memoize_value(memo, value), has_state)
-            }
-            StyleValue::Interpolated(parts) => {
-                let items = self.chunk_items(parts);
-                self.template_chunk(&items, memo, false)
+                let value = if has_call || suspension.awaits {
+                    self.memoize_built(memo, &suspension, value)
+                } else {
+                    memo.blockers.extend(&suspension.blockers);
+                    value
+                };
+                (value, has_state)
             }
             StyleValue::Empty => unreachable!(
                 "the unsupported syntax check refuses a `style:` directive without a \

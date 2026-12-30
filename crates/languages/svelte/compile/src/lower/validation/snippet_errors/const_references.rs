@@ -5,7 +5,7 @@ use oxc_semantic::ScopeId;
 use rsvelte_kernel::diagnostics::Diagnostic;
 use rsvelte_kernel::source::positions::Span;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{
-    CompilerNodeIdentifier, CompilerSyntaxTree, NodeKind,
+    CompilerNodeIdentifier, CompilerSyntaxTree, ElementKind, MetadataTag, NodeKind,
 };
 use rsvelte_svelte_semantic::resolve::{Resolution, TemplateScope};
 use rsvelte_svelte_semantic::warnings::Raised;
@@ -13,6 +13,7 @@ use rsvelte_svelte_semantic::warnings::Raised;
 use crate::input::CompileInput;
 use crate::lower::error;
 use crate::lower::paths::bound_names;
+use crate::lower::snippets::snippet_name;
 use crate::lower::validation::raised_in_walk;
 
 /// The first reference, in document order, from a snippet to a `{@const}` or `{let}` declared
@@ -53,7 +54,7 @@ pub(super) fn invalid_reference(
                     let Some(snippet) = innermost(tree, &snippets, span.start) else {
                         continue;
                     };
-                    if hoisted_out_of(tree, res, snippet, scope) {
+                    if hoisted_out_of(input, res, snippet, scope) {
                         first = Some((span.start, span.end, binding.name.to_string()));
                     }
                 }
@@ -95,24 +96,38 @@ fn innermost(
 }
 
 /// Whether `snippet`, or a snippet around it, is hoisted out of the content whose scope is
-/// `scope`. Only a snippet directly in a component is: it becomes one of the component's props,
-/// declared outside its content. A snippet anywhere else stays inside the content and reads its
-/// names.
+/// `scope`. A snippet directly in a component is: it becomes one of the component's props,
+/// declared outside its content. So is a boundary's `failed` or `pending`, unless the boundary
+/// repeats its `{@const}`s there, as it does without `experimental.async`. A snippet anywhere else
+/// stays inside the content and reads its names.
 fn hoisted_out_of(
-    tree: &CompilerSyntaxTree,
+    input: &CompileInput<'_>,
     res: &Resolution,
     snippet: CompilerNodeIdentifier,
     scope: ScopeId,
 ) -> bool {
+    let tree = input.component.compiler_syntax_tree;
+    let boundary_prop = |snippet| {
+        input.experimental_async
+            && matches!(
+                snippet_name(input.component.javascript, snippet),
+                "failed" | "pending"
+            )
+    };
     let mut current = Some(snippet);
     while let Some(identifier) = current {
         let node = tree.node(identifier);
-        if let (NodeKind::Snippet(_), Some(parent)) = (&node.kind, node.parent)
+        if let (NodeKind::Snippet(snippet), Some(parent)) = (&node.kind, node.parent)
             && let NodeKind::Element(el) = &tree.node(parent).kind
-            && el.kind.renders_component()
-            && res.template_scope(TemplateScope::Fragment(el.children)) == Some(scope)
+            && (el.kind.renders_component()
+                || el.kind == ElementKind::Metadata(Some(MetadataTag::Boundary))
+                    && boundary_prop(snippet))
         {
-            return true;
+            let declares = res.template_scope(TemplateScope::Fragment(el.children)) == Some(scope);
+            // Upstream looks no further than the first content a snippet leaves.
+            if declares || input.experimental_async {
+                return declares;
+            }
         }
         current = node.parent;
     }

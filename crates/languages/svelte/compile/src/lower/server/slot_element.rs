@@ -1,5 +1,6 @@
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, NodeKind};
 
+use super::promises::{Child, Promises};
 use super::template::Template;
 use super::{BLOCK_CLOSE, BLOCK_OPEN, R, ServerCompilationContext};
 use crate::input::Target;
@@ -18,12 +19,15 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             unreachable!("a slot element")
         };
         let (mut name, mut properties, mut spreads) = (None, Vec::new(), Vec::new());
+        let mut promises = Promises::default();
         for attribute in slot_attributes(tree.attributes(element.attributes), self.source_text) {
             match attribute {
-                SlotAttribute::Spread(e) => spreads.push(self.expression(e)),
-                SlotAttribute::Name(a) => name = Some(self.attribute_value(a, false, false)),
+                SlotAttribute::Spread(e) => spreads.push(self.promised(e, &mut promises)),
+                SlotAttribute::Name(a) => {
+                    name = Some(self.attribute_value(a, false, false, &mut promises));
+                }
                 SlotAttribute::Prop(a) => {
-                    let value = self.attribute_value(a, false, false);
+                    let value = self.attribute_value(a, false, false, &mut promises);
                     properties.push(b.init(a.name.text(self.source_text), value));
                 }
             }
@@ -45,7 +49,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
             Target::Server,
         );
         template.text(BLOCK_OPEN);
-        template.statement(b.statement(call));
+        let call = [b.statement(call)];
+        template.statements(self.after_promises(promises, Child::Block, call));
         template.text(BLOCK_CLOSE);
         Ok(())
     }

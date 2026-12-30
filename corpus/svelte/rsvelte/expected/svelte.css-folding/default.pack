@@ -4123,6 +4123,74 @@
 []
 === 2 pattern/ambient-names/Chart.svelte	folding.json
 []
+=== 2 pattern/async/actions-and-directives-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/await-in-a-binding-is-refused.svelte	folding.json
+[]
+=== 2 pattern/async/await-in-a-directive-is-refused.svelte	folding.json
+[]
+=== 2 pattern/async/awaits-that-keep-their-context.svelte	folding.json
+[]
+=== 2 pattern/async/boundary-with-waiting-content.svelte	folding.json
+[]
+=== 2 pattern/async/chained-conditions.svelte	folding.json
+[]
+=== 2 pattern/async/component-props-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/component-reads-a-waiting-const.svelte	folding.json
+[]
+=== 2 pattern/async/component-reads-a-waiting-declaration.svelte	folding.json
+[]
+=== 2 pattern/async/constant-read-by-a-boundary-snippet.svelte	folding.json
+[]
+=== 2 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	folding.json
+[]
+=== 2 pattern/async/constants-that-wait-for-the-script.svelte	folding.json
+[]
+=== 2 pattern/async/debug-reads-waiting-names.svelte	folding.json
+[]
+=== 2 pattern/async/declarations-in-an-element-that-waits.svelte	folding.json
+[]
+=== 2 pattern/async/dynamic-element-that-awaits-its-tag.svelte	folding.json
+[]
+=== 2 pattern/async/dynamic-elements-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	folding.json
+[]
+=== 2 pattern/async/head-and-title-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/inspect-tag-that-awaits.svelte	folding.json
+[]
+=== 2 pattern/async/inspect-tags-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/keys-and-promises-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/lists-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/loops-that-assign-each-value.svelte	folding.json
+[]
+=== 2 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	folding.json
+[]
+=== 2 pattern/async/render-tag-that-awaits-its-snippet.svelte	folding.json
+[]
+=== 2 pattern/async/slots-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/snippets-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/statements-of-a-waiting-script.svelte	folding.json
+[]
+=== 2 pattern/async/stores-that-wait.svelte	folding.json
+[]
+=== 2 pattern/async/text-and-markup.svelte	folding.json
+[]
+=== 2 pattern/async/title-reads-a-waiting-name.svelte	folding.json
+[]
+=== 2 pattern/async/values-of-form-elements.svelte	folding.json
+[]
+=== 2 pattern/async/values-of-one-element.svelte	folding.json
+[]
+=== 2 pattern/async/waterfall-comments.svelte	folding.json
+[]
 === 2 pattern/bind-dashed-name.svelte	folding.json
 []
 === 2 pattern/bind-dollar-store-member-name.svelte	folding.json

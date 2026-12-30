@@ -1,0 +1,2963 @@
+# rsvelte pack 1
+=== 1217 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { batch_redirect } from './data.remote.js';
+
+var root = $.add_locations($.from_html(`<button id="trigger">trigger</button> <p id="status"> </p>`, 1), _page[$.FILENAME], [[18, 0], [19, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let status = $.tag($.state('idle'), 'status');
+
+	async function run() {
+		$.set(status, 'pending');
+
+		try {
+			(await $.track_reactivity_loss(batch_redirect('a')))();
+			$.set(status, 'resolved');
+		} catch {
+			$.set(status, 'rejected');
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var p = $.sibling(button, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(status)));
+	$.delegated('click', button, run);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1163 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { get_count, increment } from './form.remote.ts';
+
+var root = $.add_locations($.from_html(`<p id="count"> </p> <form><button type="submit" id="submit">Submit</button></form>`, 1), _page[$.FILENAME], [[6, 0], [9, 0, [[14, 1]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const count = get_count();
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p, true);
+	var form = $.sibling(p, 2);
+
+	$.attribute_effect(form, ($0) => ({ ...$0 }), [
+		() => increment.for((count.current || 1) && 'a').enhance(async ({ submit }) => {
+			(await $.track_reactivity_loss(submit()))();
+		})
+	]);
+
+	$.template_effect(() => $.set_text(text, count.current));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2345 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { set_message } from '../[test_name]/form.remote.js';
+import * as v from 'valibot';
+
+var root = $.add_locations($.from_html(`<form><label><span>Message</span> <input/> <input/></label> <p id="issue"> </p> <p id="value"> </p> <button id="set-and-validate" type="button">Set & validate</button> <button>Submit</button></form>`), _page[$.FILENAME], [
+	[
+		14,
+		0,
+		[
+			[15, 1, [[16, 2], [17, 2], [18, 2]]],
+			[21, 1],
+			[24, 1],
+			[26, 1],
+			[36, 1]
+		]
+	]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const schema = v.object({
+		test_name: v.string(),
+		message: v.picklist(
+			[
+				'hello',
+				'goodbye',
+				'unexpected error',
+				'expected error',
+				'redirect'
+			],
+			'message is invalid'
+		)
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var form = root();
+
+	$.attribute_effect(form, ($0) => ({ ...$0 }), [() => set_message.preflight(schema)]);
+
+	var label = $.child(form);
+	var input = $.sibling($.child(label), 2);
+
+	$.attribute_effect(input, ($0) => ({ ...$0 }), [() => set_message.fields.message.as('text')], void 0, void 0, void 0, true);
+
+	var input_1 = $.sibling(input, 2);
+
+	$.attribute_effect(
+		input_1,
+		($0) => ({ ...$0 }),
+		[
+			() => set_message.fields.test_name.as('hidden', 'imperative')
+		],
+		void 0,
+		void 0,
+		void 0,
+		true
+	);
+
+	$.reset(label);
+
+	var p = $.sibling(label, 2);
+	var text = $.only_child(p, true);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1, true);
+	var button = $.sibling(p_1, 2);
+
+	$.next(2);
+	$.reset(form);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_text(text, $0);
+			$.set_text(text_1, $1);
+		},
+		[
+			() => set_message.fields.message.issues()?.[0]?.message ?? 'ok',
+			() => set_message.fields.message.value()
+		]
+	);
+
+	$.delegated('click', button, async function click() {
+		set_message.fields.message.set('hello');
+		(await $.track_reactivity_loss(set_message.validate({ all: true })))();
+	});
+
+	root.hydrate_assign_locations(form);
+	$.append($$anchor, form);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 3177 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { create } from './form.remote.ts';
+import * as v from 'valibot';
+
+var root = $.add_locations($.from_html(`<p data-failing-issue=""> </p>`), _page[$.FILENAME], [[44, 1]]);
+
+var root_1 = $.add_locations($.from_html(`<form><input/> <button>submit passing</button></form> <p data-passing-pending=""> </p> <p data-passing-result=""> </p> <hr/> <form><input/> <button>submit failing</button></form> <p data-failing-pending=""> </p> <!>`, 1), _page[$.FILENAME], [
+	[29, 0, [[30, 1], [31, 1]]],
+	[33, 0],
+	[34, 0],
+	[36, 0],
+	[38, 0, [[39, 1], [40, 1]]],
+	[42, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const passing_schema = v.pipeAsync(v.object({ name: v.string() }), v.checkAsync(
+		async () => {
+			(await $.track_reactivity_loss(new Promise((resolve) => setTimeout(resolve, 500))))();
+
+			return true;
+		},
+		'async check failed'
+	));
+
+	const failing_schema = v.pipeAsync(v.object({ name: v.string() }), v.checkAsync(
+		async () => {
+			(await $.track_reactivity_loss(new Promise((resolve) => setTimeout(resolve, 500))))();
+
+			return false;
+		},
+		'async check failed'
+	));
+
+	const passing = create.for('passing');
+	const failing = create.for('failing');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var form = $.first_child(fragment);
+
+	$.attribute_effect(form, ($0) => ({ 'data-passing': true, ...$0 }), [() => passing.preflight(passing_schema)]);
+
+	var input = $.child(form);
+
+	$.attribute_effect(input, ($0) => ({ ...$0, value: 'test' }), [() => passing.fields.name.as('text')], void 0, void 0, void 0, true);
+	$.next(2);
+	$.reset(form);
+
+	var p = $.sibling(form, 2);
+	var text = $.only_child(p);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1);
+	var form_1 = $.sibling(p_1, 4);
+
+	$.attribute_effect(form_1, ($0) => ({ 'data-failing': true, ...$0 }), [() => failing.preflight(failing_schema)]);
+
+	var input_1 = $.child(form_1);
+
+	$.attribute_effect(input_1, ($0) => ({ ...$0, value: 'test' }), [() => failing.fields.name.as('text')], void 0, void 0, void 0, true);
+	$.next(2);
+	$.reset(form_1);
+
+	var p_2 = $.sibling(form_1, 2);
+	var text_2 = $.only_child(p_2);
+	var node = $.sibling(p_2, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => failing.fields.allIssues(), $.index, ($$anchor, issue) => {
+			var p_3 = root();
+			var text_3 = $.only_child(p_3, true);
+
+			$.template_effect(() => $.set_text(text_3, $.get(issue).message));
+			root.hydrate_assign_locations(p_3);
+			$.append($$anchor, p_3);
+		}),
+		'each',
+		_page,
+		43,
+		0
+	);
+
+	$.template_effect(() => {
+		$.set_text(text, `passing pending: ${passing.pending ?? ''}`);
+		$.set_text(text_1, `passing result: ${passing.result ?? ''}`);
+		$.set_text(text_2, `failing pending: ${failing.pending ?? ''}`);
+	});
+
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1731 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { redirect_form, reset_form } from './form.remote';
+
+var root = $.add_locations($.from_html(`<form><button>Return</button> <button>Redirect</button></form> <div id="result"> </div> <form><button id="redirect-other">Redirect to another page</button></form>`, 1), _page[$.FILENAME], [[5, 0, [[6, 1], [7, 1]]], [10, 0], [12, 0, [[18, 1]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var form = $.first_child(fragment);
+
+	$.attribute_effect(form, () => ({ ...reset_form }));
+
+	var button = $.child(form);
+
+	$.attribute_effect(button, ($0) => ({ id: 'return', ...$0 }), [() => reset_form.fields.action.as('submit', 'return')]);
+
+	var button_1 = $.sibling(button, 2);
+
+	$.attribute_effect(button_1, ($0) => ({ id: 'redirect', ...$0 }), [() => reset_form.fields.action.as('submit', 'redirect')]);
+	$.reset(form);
+
+	var div = $.sibling(form, 2);
+	var text = $.only_child(div, true);
+	var form_1 = $.sibling(div, 2);
+
+	$.attribute_effect(form_1, ($0) => ({ ...$0 }), [
+		() => redirect_form.enhance(async ({ submit }) => {
+			(await $.track_reactivity_loss(submit()))();
+			sessionStorage.setItem('submit-resolved-pathname', location.pathname);
+		})
+	]);
+
+	$.template_effect(() => $.set_text(text, reset_form.result));
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1729 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { set_message } from './form.remote.ts';
+
+var root = $.add_locations($.from_html(`<label><input type="checkbox" data-should-submit=""/> should submit</label> <form><button>submit</button></form> <p data-pending=""> </p>`, 1), _page[$.FILENAME], [[13, 0, [[14, 1]]], [18, 0, [[24, 1]]], [27, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let should_submit = $.tag($.state(false), 'should_submit');
+	const pendings_arr = [];
+
+	const pendings = $.tag(
+		$.derived(() => {
+			pendings_arr.push(set_message.pending);
+
+			return pendings_arr.join(', ');
+		}),
+		'pendings'
+	);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var label = $.first_child(fragment);
+	var input = $.child(label);
+
+	$.remove_input_defaults(input);
+	$.next();
+	$.reset(label);
+
+	var form = $.sibling(label, 2);
+
+	$.attribute_effect(form, ($0) => ({ ...$0 }), [
+		() => set_message.enhance(async ({ submit }) => {
+			if (!$.get(should_submit)) return;
+
+			(await $.track_reactivity_loss(submit()))();
+		})
+	]);
+
+	var p = $.sibling(form, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(pendings)));
+
+	$.bind_checked(
+		input,
+		function get() {
+			return $.get(should_submit);
+		},
+		function set($$value) {
+			$.set(should_submit, $$value);
+		}
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 2423 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { update, release } from './snapshot.remote.ts';
+
+var root = $.add_locations($.from_html(`<form><input/> <button>submit</button></form> <form><button>release</button></form> <p id="status"> </p> <p id="captured"> </p> <p id="live"> </p>`, 1), _page[$.FILENAME], [
+	[9, 0, [[26, 1], [27, 1]]],
+	[30, 0, [[31, 1]]],
+	[34, 0],
+	[35, 0],
+	[36, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let status = $.tag($.state('idle'), 'status');
+	let captured = $.tag($.state('none'), 'captured');
+	let live = $.tag($.state('none'), 'live');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var form_1 = $.first_child(fragment);
+
+	$.attribute_effect(form_1, ($0) => ({ ...$0 }), [
+		() => update.enhance(async (form) => {
+			// take a snapshot of the fields *before* doing any async work
+			const data = form.fields.value();
+
+			// the submission is held open by the server, giving the test a window
+			// to mutate the form state after the snapshot has been taken
+			$.set(status, 'submitting');
+
+			(await $.track_reactivity_loss(form.submit()))();
+			$.set(status, 'done');
+
+			// the snapshot should reflect the values at the time it was taken, not
+			// any changes to the form that happened post-submission
+			$.set(captured, data.a?.b?.c, true);
+
+			$.set(live, form.fields.a.b.c.value(), true);
+		})
+	]);
+
+	var input = $.child(form_1);
+
+	$.attribute_effect(input, ($0) => ({ ...$0 }), [() => update.fields.a.b.c.as('text')], void 0, void 0, void 0, true);
+	$.next(2);
+	$.reset(form_1);
+
+	var form_2 = $.sibling(form_1, 2);
+
+	$.attribute_effect(form_2, () => ({ ...release }));
+
+	var p = $.sibling(form_2, 2);
+	var text = $.only_child(p);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1);
+	var p_2 = $.sibling(p_1, 2);
+	var text_2 = $.only_child(p_2);
+
+	$.template_effect(() => {
+		$.set_text(text, `status: ${$.get(status) ?? ''}`);
+		$.set_text(text_1, `captured: ${$.get(captured) ?? ''}`);
+		$.set_text(text_2, `live: ${$.get(live) ?? ''}`);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1889 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { my_form } from './form.remote.ts';
+
+var root = $.add_locations($.from_html(`<a href="/remote/form/submit-field-value/page2">Page 2</a> <form><button>1</button> <button>5</button> <button id="no-value" type="submit">no value</button></form> <p id="captured"> </p> <p id="result"> </p>`, 1), _page[$.FILENAME], [
+	[13, 0],
+	[15, 0, [[16, 1], [17, 1], [18, 1]]],
+	[21, 0],
+	[22, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let captured = $.tag($.state(null), 'captured');
+
+	my_form.enhance(async ({ fields, submit }) => {
+		// the submit field's value should already reflect the clicked button
+		$.set(captured, fields.quantity.value(), true);
+
+		(await $.track_reactivity_loss(submit()))();
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var form = $.sibling($.first_child(fragment), 2);
+
+	$.attribute_effect(form, () => ({ ...my_form }));
+
+	var button = $.child(form);
+
+	$.attribute_effect(button, ($0) => ({ id: 'one', ...$0 }), [() => my_form.fields.quantity.as('submit', 1)]);
+
+	var button_1 = $.sibling(button, 2);
+
+	$.attribute_effect(button_1, ($0) => ({ id: 'five', ...$0 }), [() => my_form.fields.quantity.as('submit', 5)]);
+	$.next(2);
+	$.reset(form);
+
+	var p = $.sibling(form, 2);
+	var text = $.only_child(p, true);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1, true);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(captured));
+		$.set_text(text_1, my_form.result);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1640 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { my_form } from '../form.remote.ts';
+
+var root = $.add_locations($.from_html(`<form><input/> <button id="submit" type="submit">submit</button></form> <p id="captured"> </p> <p id="result"> </p>`, 1), _page[$.FILENAME], [[13, 0, [[14, 1], [15, 1]]], [18, 0], [19, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let captured = $.tag($.state(null), 'captured');
+
+	my_form.enhance(async ({ fields, submit }) => {
+		// the submit field's value should already reflect the clicked button
+		$.set(captured, fields.quantity.value(), true);
+
+		(await $.track_reactivity_loss(submit()))();
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var form = $.first_child(fragment);
+
+	$.attribute_effect(form, () => ({ ...my_form }));
+
+	var input = $.child(form);
+
+	$.attribute_effect(input, ($0) => ({ id: 'input', ...$0 }), [() => my_form.fields.quantity.as('number')], void 0, void 0, void 0, true);
+	$.next(2);
+	$.reset(form);
+
+	var p = $.sibling(form, 2);
+	var text = $.only_child(p, true);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1, true);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(captured));
+		$.set_text(text_1, my_form.result);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 7180 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { issue_path_form, my_form, my_form_2, unmount_form } from './form.remote.ts';
+import * as v from 'valibot';
+
+var root = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[27, 2]]);
+var root_1 = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[33, 2]]);
+var root_2 = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[41, 2]]);
+var root_3 = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[72, 2]]);
+var root_4 = $.add_locations($.from_html(`<form><input/></form>`), _page[$.FILENAME], [[83, 1, [[84, 2]]]]);
+
+var root_5 = $.add_locations($.from_html(`<form><!> <input/> <!> <input/> <button>submit</button> <!> <button>submit (imperative validation)</button></form> <button id="trigger-validate">trigger validation</button> <form><input/> <button type="button" id="validate">Validate</button> <pre id="allIssues"> </pre></form> <form><!> <input/> <p data-error=""> </p> <button>submit</button></form> <!> <button id="unmount-then-validate">unmount then validate</button> <p id="unmount-error"> </p>`, 1), _page[$.FILENAME], [
+	[20, 0, [[30, 1], [36, 1], [38, 1], [44, 1]]],
+	[48, 0],
+	[52, 0, [[53, 1], [54, 1], [57, 1]]],
+	[60, 0, [[75, 1], [77, 1], [79, 1]]],
+	[88, 0],
+	[103, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const schema = v.object({
+		foo: v.picklist(['a', 'b', 'c']),
+		bar: v.picklist(['d', 'e']),
+		button: v.literal('submitter')
+	});
+
+	const unmount_schema = v.object({ qux: v.picklist(['a', 'b']) });
+	let error = $.tag($.state(false), 'error');
+	let mounted = $.tag($.state(true), 'mounted');
+	let unmount_error = $.tag($.state('no error'), 'unmount_error');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_5();
+	var form = $.first_child(fragment);
+	var event_handler = () => my_form.validate();
+	var event_handler_1 = () => my_form.validate();
+
+	$.attribute_effect(
+		form,
+		($0) => ({
+			id: 'my-form',
+			...$0,
+			oninput: event_handler,
+			onfocusout: event_handler_1
+		}),
+		[() => my_form.preflight(schema)]
+	);
+
+	var node = $.child(form);
+
+	$.add_svelte_meta(
+		() => $.each(node, 17, () => my_form.fields.foo.issues(), $.index, ($$anchor, issue) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(issue).message));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'each',
+		_page,
+		26,
+		1
+	);
+
+	var input = $.sibling(node, 2);
+
+	$.attribute_effect(input, ($0) => ({ ...$0 }), [() => my_form.fields.foo.as('text')], void 0, void 0, void 0, true);
+
+	var node_1 = $.sibling(input, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_1, 17, () => my_form.fields.bar.issues(), $.index, ($$anchor, issue) => {
+			var p_1 = root_1();
+			var text_1 = $.only_child(p_1, true);
+
+			$.template_effect(() => $.set_text(text_1, $.get(issue).message));
+			root_1.hydrate_assign_locations(p_1);
+			$.append($$anchor, p_1);
+		}),
+		'each',
+		_page,
+		32,
+		1
+	);
+
+	var input_1 = $.sibling(node_1, 2);
+
+	$.attribute_effect(input_1, ($0) => ({ ...$0 }), [() => my_form.fields.bar.as('text')], void 0, void 0, void 0, true);
+
+	var button = $.sibling(input_1, 2);
+
+	$.attribute_effect(button, ($0) => ({ ...$0 }), [() => my_form.fields.button.as('submit', 'incorrect_value')]);
+
+	var node_2 = $.sibling(button, 2);
+
+	$.add_svelte_meta(
+		() => $.each(node_2, 17, () => my_form.fields.button.issues(), $.index, ($$anchor, issue) => {
+			var p_2 = root_2();
+			var text_2 = $.only_child(p_2, true);
+
+			$.template_effect(() => $.set_text(text_2, $.get(issue).message));
+			root_2.hydrate_assign_locations(p_2);
+			$.append($$anchor, p_2);
+		}),
+		'each',
+		_page,
+		40,
+		1
+	);
+
+	var button_1 = $.sibling(node_2, 2);
+
+	$.attribute_effect(button_1, ($0) => ({ ...$0 }), [() => my_form.fields.button.as('submit', 'submitter')]);
+	$.reset(form);
+
+	var button_2 = $.sibling(form, 2);
+	var form_1 = $.sibling(button_2, 2);
+
+	$.attribute_effect(form_1, () => ({ id: 'issue-path-form', ...issue_path_form }));
+
+	var input_2 = $.child(form_1);
+
+	$.attribute_effect(input_2, ($0) => ({ ...$0 }), [() => issue_path_form.fields.nested.value.as('text')], void 0, void 0, void 0, true);
+
+	var button_3 = $.sibling(input_2, 2);
+	var pre = $.sibling(button_3, 2);
+	var text_3 = $.only_child(pre, true);
+
+	$.reset(form_1);
+
+	var form_2 = $.sibling(form_1, 2);
+
+	$.attribute_effect(form_2, ($0) => ({ id: 'my-form-2', ...$0 }), [
+		() => my_form_2.enhance(async ({ submit }) => {
+			$.set(error, false);
+
+			try {
+				(await $.track_reactivity_loss(submit()))();
+			} catch {
+				$.set(error, true);
+			}
+		})
+	]);
+
+	var node_3 = $.child(form_2);
+
+	$.add_svelte_meta(
+		() => $.each(node_3, 17, () => my_form_2.fields.baz.issues(), $.index, ($$anchor, issue) => {
+			var p_3 = root_3();
+			var text_4 = $.only_child(p_3, true);
+
+			$.template_effect(() => $.set_text(text_4, $.get(issue).message));
+			root_3.hydrate_assign_locations(p_3);
+			$.append($$anchor, p_3);
+		}),
+		'each',
+		_page,
+		71,
+		1
+	);
+
+	var input_3 = $.sibling(node_3, 2);
+
+	$.attribute_effect(input_3, ($0) => ({ ...$0 }), [() => my_form_2.fields.baz.as('text')], void 0, void 0, void 0, true);
+
+	var p_4 = $.sibling(input_3, 2);
+	var text_5 = $.only_child(p_4, true);
+
+	$.next(2);
+	$.reset(form_2);
+
+	var node_4 = $.sibling(form_2, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var form_3 = root_4();
+
+			$.attribute_effect(form_3, ($0) => ({ id: 'unmount-form', ...$0 }), [() => unmount_form.preflight(unmount_schema)]);
+
+			var input_4 = $.child(form_3);
+
+			$.attribute_effect(input_4, ($0) => ({ ...$0 }), [() => unmount_form.fields.qux.as('text')], void 0, void 0, void 0, true);
+			$.reset(form_3);
+			root_4.hydrate_assign_locations(form_3);
+			$.append($$anchor, form_3);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_4, ($$render) => {
+				if ($.get(mounted)) $$render(consequent);
+			}),
+			'if',
+			_page,
+			82,
+			0
+		);
+	}
+
+	var button_4 = $.sibling(node_4, 2);
+	var p_5 = $.sibling(button_4, 2);
+	var text_6 = $.only_child(p_5, true);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text_3, $0);
+			$.set_text(text_5, $.get(error) ? 'An error occurred' : 'No error');
+			$.set_text(text_6, $.get(unmount_error));
+		},
+		[() => JSON.stringify(issue_path_form.fields.allIssues())]
+	);
+
+	$.delegated('click', button_2, function click() {
+		return my_form.validate({ all: true });
+	});
+
+	$.delegated('click', button_3, function click_1() {
+		return issue_path_form.validate({ all: true });
+	});
+
+	$.delegated('click', button_4, async function click_2() {
+		const validated = unmount_form.validate({ all: true });
+
+		$.set(mounted, false);
+
+		try {
+			(await $.track_reactivity_loss(validated))();
+		} catch(e) {
+			$.set(unmount_error, /** @type {Error} */ e.message, true);
+		}
+	});
+
+	root_5.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1868 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { get_value, get_call_count } from './isomorphic.remote.js';
+
+var root = $.add_locations($.from_html(`<p>call count: <span id="call-count"> </span></p> <button id="await-dedupe">await x3 simultaneously</button> <p>dedupe: <span id="dedupe"> </span></p>`, 1), _page[$.FILENAME], [[8, 0, [[8, 15]]], [10, 0], [26, 0, [[26, 11]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let call_count = $.tag($.state('-'), 'call_count');
+	let dedupe_status = $.tag($.state('idle'), 'dedupe_status');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var span = $.sibling($.child(p));
+	var text = $.only_child(span, true);
+
+	$.reset(p);
+
+	var button = $.sibling(p, 2);
+	var p_1 = $.sibling(button, 2);
+	var span_1 = $.sibling($.child(p_1));
+	var text_1 = $.only_child(span_1, true);
+
+	$.reset(p_1);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(call_count));
+		$.set_text(text_1, $.get(dedupe_status));
+	});
+
+	$.delegated('click', button, async function click() {
+		$.set(dedupe_status, 'pending');
+
+		const [a, b, c] = (await $.track_reactivity_loss(Promise.all([get_value(), get_value(), get_value()])))();
+
+		if ($.strict_equals(a, b) && $.strict_equals(b, c)) {
+			$.set(dedupe_status, 'dedupe ok');
+		} else {
+			$.set(dedupe_status, 'mismatch');
+		}
+
+		$.set(call_count, String((await $.track_reactivity_loss(get_call_count()))()), true);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 2496 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { get_value, get_connection_count, trigger } from './data.remote.js';
+
+var root = $.add_locations($.from_html(`<button id="trigger-error">trigger error</button> <button id="trigger-redirect">trigger redirect</button> <button id="trigger-yield">trigger yield</button> <button id="refresh-connections">refresh connections</button> <p id="value"> </p> <p id="error"> </p> <p id="connected"> </p> <p id="done"> </p> <p id="connections"> </p>`, 1), _page[$.FILENAME], [
+	[13, 0],
+	[14, 0],
+	[15, 0],
+	[16, 0],
+	[18, 0],
+	[19, 0],
+	[22, 0],
+	[23, 0],
+	[24, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const live = get_value();
+	let connections = $.tag($.state('pending'), 'connections');
+
+	async function refresh_connections() {
+		$.set(connections, String((await $.track_reactivity_loss(get_connection_count()))()), true);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var button_3 = $.sibling(button_2, 2);
+	var p = $.sibling(button_3, 2);
+	var text = $.only_child(p, true);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1, true);
+	var p_2 = $.sibling(p_1, 2);
+	var text_2 = $.only_child(p_2, true);
+	var p_3 = $.sibling(p_2, 2);
+	var text_3 = $.only_child(p_3, true);
+	var p_4 = $.sibling(p_3, 2);
+	var text_4 = $.only_child(p_4, true);
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_text(text, live.current);
+			$.set_text(text_1, live.error ? `${live.error.status} ${live.error.message}` : '');
+			$.set_text(text_2, $0);
+			$.set_text(text_3, $1);
+			$.set_text(text_4, $.get(connections));
+		},
+		[() => String(live.connected), () => String(live.done)]
+	);
+
+	$.delegated('click', button, function click() {
+		return trigger('error');
+	});
+
+	$.delegated('click', button_1, function click_1() {
+		return trigger('redirect');
+	});
+
+	$.delegated('click', button_2, function click_2() {
+		return trigger('yield');
+	});
+
+	$.delegated('click', button_3, refresh_connections);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 6410 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/live/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { refreshAll } from '$app/navigation';
+import LiveView from './LiveView.svelte';
+
+import {
+	increment,
+	reset,
+	drop,
+	get_count,
+	reconnect_live,
+	reconnect_requested_live,
+	reconnect_live_form,
+	notify_only,
+	get_stats
+} from './live.remote.js';
+
+var root = $.add_locations($.from_html(`<p id="detached">detached</p>`), _page[$.FILENAME], [[104, 1]]);
+
+var root_1 = $.add_locations($.from_html(`<button id="increment">increment</button> <button id="reset">reset</button> <button id="notify-only">notify only</button> <button id="drop">drop connection</button> <button id="reconnect-live">reconnect live query</button> <button id="reconnect-live-requested">reconnect requested live queries</button> <form><button id="reconnect-live-form" type="submit">reconnect live query (form)</button></form> <button id="toggle-live">toggle live query</button> <button id="stats">refresh stats</button> <!> <p id="stats-value"> </p> <button id="start-for-await">start for-await</button> <p id="for-await-count"> </p> <p id="for-await-values"> </p> <button id="start-stream-log">start stream log</button> <p id="stream-log"> </p> <button id="run-refresh-all">refresh all</button> <p id="refresh-state"> </p>`, 1), _page[$.FILENAME], [
+	[83, 0],
+	[84, 0],
+	[85, 0],
+	[86, 0],
+	[87, 0],
+	[88, 0],
+	[91, 0, [[96, 1]]],
+	[98, 0],
+	[99, 0],
+	[106, 0],
+	[108, 0],
+	[109, 0],
+	[110, 0],
+	[112, 0],
+	[113, 0],
+	[114, 0],
+	[115, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let show_live = $.tag($.state(true), 'show_live');
+	let stats = $.tag($.state('pending'), 'stats');
+
+	async function refresh_stats() {
+		const next = (await $.track_reactivity_loss(get_stats()))();
+
+		$.set(stats, JSON.stringify(next), true);
+	}
+
+	let for_await_count = $.tag($.state(0), 'for_await_count');
+	let for_await_values = $.tag($.state(''), 'for_await_values');
+	let stop_iteration = null;
+
+	async function start_for_await() {
+		stop_iteration?.abort();
+		stop_iteration = new AbortController();
+
+		const signal = stop_iteration.signal;
+
+		$.set(for_await_count, 0);
+		$.set(for_await_values, '');
+
+		const collected = [];
+
+		try {
+			for await (const value of $.for_await_track_reactivity_loss(get_count())) {
+				if (signal.aborted) break;
+
+				$.set(for_await_count, $.get(for_await_count) + 1);
+				collected.push(value);
+				$.set(for_await_values, collected.join(','), true);
+
+				if ($.get(for_await_count) >= 3) break;
+			}
+		} catch(error) {
+			$.set(for_await_values, `error: ${error.message}`);
+		}
+	}
+
+	let stream_log = $.tag($.state(''), 'stream_log');
+	let stream_iteration = null;
+
+	async function start_stream_log() {
+		stream_iteration?.abort();
+		stream_iteration = new AbortController();
+
+		const signal = stream_iteration.signal;
+
+		$.set(stream_log, '');
+
+		const collected = [];
+
+		try {
+			for await (const value of $.for_await_track_reactivity_loss(get_count())) {
+				if (signal.aborted) break;
+
+				collected.push(value);
+				$.set(stream_log, collected.join(','), true);
+			}
+		} catch(error) {
+			$.set(stream_log, `error: ${error.message}`);
+		}
+	}
+
+	let refresh_state = $.tag($.state('idle'), 'refresh_state');
+
+	async function run_refresh_all() {
+		$.set(refresh_state, 'pending');
+
+		try {
+			(await $.track_reactivity_loss(refreshAll()))();
+			$.set(refresh_state, 'resolved');
+		} catch {
+			$.set(refresh_state, 'rejected');
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var button = $.first_child(fragment);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var button_3 = $.sibling(button_2, 2);
+	var button_4 = $.sibling(button_3, 2);
+	var button_5 = $.sibling(button_4, 2);
+	var form = $.sibling(button_5, 2);
+
+	$.attribute_effect(form, ($0) => ({ ...$0 }), [
+		() => reconnect_live_form.enhance(async ({ submit }) => {
+			(await $.track_reactivity_loss(submit()))();
+		})
+	]);
+
+	var button_6 = $.sibling(form, 2);
+	var button_7 = $.sibling(button_6, 2);
+	var node = $.sibling(button_7, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			$.add_svelte_meta(() => LiveView($$anchor, {}), 'component', _page, 102, 1, { componentTag: 'LiveView' });
+		};
+
+		var alternate = ($$anchor) => {
+			var p = root();
+
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($.get(show_live)) $$render(consequent); else $$render(alternate, -1);
+			}),
+			'if',
+			_page,
+			101,
+			0
+		);
+	}
+
+	var p_1 = $.sibling(node, 2);
+	var text = $.only_child(p_1, true);
+	var button_8 = $.sibling(p_1, 2);
+	var p_2 = $.sibling(button_8, 2);
+	var text_1 = $.only_child(p_2, true);
+	var p_3 = $.sibling(p_2, 2);
+	var text_2 = $.only_child(p_3, true);
+	var button_9 = $.sibling(p_3, 2);
+	var p_4 = $.sibling(button_9, 2);
+	var text_3 = $.only_child(p_4, true);
+	var button_10 = $.sibling(p_4, 2);
+	var p_5 = $.sibling(button_10, 2);
+	var text_4 = $.only_child(p_5, true);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(stats));
+		$.set_text(text_1, $.get(for_await_count));
+		$.set_text(text_2, $.get(for_await_values));
+		$.set_text(text_3, $.get(stream_log));
+		$.set_text(text_4, $.get(refresh_state));
+	});
+
+	$.delegated('click', button, function click() {
+		return increment();
+	});
+
+	$.delegated('click', button_1, function click_1() {
+		return reset();
+	});
+
+	$.delegated('click', button_2, function click_2() {
+		return notify_only();
+	});
+
+	$.delegated('click', button_3, function click_3() {
+		return drop();
+	});
+
+	$.delegated('click', button_4, function click_4() {
+		return reconnect_live();
+	});
+
+	$.delegated('click', button_5, function click_5() {
+		return reconnect_requested_live().updates(get_count);
+	});
+
+	$.delegated('click', button_6, function click_6() {
+		return $.set(show_live, !$.get(show_live));
+	});
+
+	$.delegated('click', button_7, refresh_stats);
+	$.delegated('click', button_8, start_for_await);
+	$.delegated('click', button_9, start_stream_log);
+	$.delegated('click', button_10, run_refresh_all);
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 2075 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { prerendered, prerendered_entries, with_read } from './prerender.remote.js';
+
+var root = $.add_locations($.from_html(`<a href="/remote/prerender/whole-page">whole-page</a> <a href="/remote/prerender/functions-only">functions-only</a> <button id="fetch-prerendered"> </button> <button id="fetch-not-prerendered"> </button> <button id="fetch-with-read"> </button>`, 1), _page[$.FILENAME], [[9, 0], [10, 0], [12, 0], [15, 0], [21, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let prerendered_result = $.tag($.state(null), 'prerendered_result');
+	let live_result = $.tag($.state(null), 'live_result');
+	let read_result = $.tag($.state(null), 'read_result');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.sibling($.first_child(fragment), 4);
+	var text = $.only_child(button, true);
+	var button_1 = $.sibling(button, 2);
+	var text_1 = $.only_child(button_1, true);
+	var button_2 = $.sibling(button_1, 2);
+	var text_2 = $.only_child(button_2, true);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(prerendered_result));
+		$.set_text(text_1, $.get(live_result));
+		$.set_text(text_2, $.get(read_result));
+	});
+
+	$.delegated('click', button, async function click() {
+		return $.set(prerendered_result, (await $.track_reactivity_loss(prerendered()))(), true);
+	});
+
+	$.delegated('click', button_1, async function click_1() {
+		return $.set(live_result, (await $.track_reactivity_loss(prerendered_entries('d')))(), true);
+	});
+
+	$.delegated('click', button_2, async function click_2() {
+		return $.set(read_result, (await $.track_reactivity_loss(with_read()))(), true);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1104 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { reveal } from './data.remote.js';
+
+var root = $.add_locations($.from_html(`<button id="reveal">reveal</button> <p id="result"> </p>`, 1), _page[$.FILENAME], [[7, 0], [8, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let result = $.tag($.state('none'), 'result');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var p = $.sibling(button, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(result)));
+
+	$.delegated('click', button, async function click() {
+		return $.set(result, (await $.track_reactivity_loss(reveal()))(), true);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 2012 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { get_count } from '../../query-command.remote.js';
+
+var root = $.add_locations($.from_html(`<p id="status"> </p> <p id="result"> </p> <button id="create">create query</button> <button id="await">await query</button> <button id="read-current">read current</button>`, 1), _page[$.FILENAME], [[14, 0], [15, 0], [17, 0], [27, 0], [37, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let status = $.tag($.state('idle'), 'status');
+	let result = $.tag($.state(''), 'result');
+	let stored;
+
+	function get_message(error) {
+		return error instanceof Error ? error.message : String(error);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p, true);
+	var p_1 = $.sibling(p, 2);
+	var text_1 = $.only_child(p_1, true);
+	var button = $.sibling(p_1, 2);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(status));
+		$.set_text(text_1, $.get(result));
+	});
+
+	$.delegated('click', button, function click() {
+		stored = get_count();
+		$.set(status, 'query created');
+	});
+
+	$.delegated('click', button_1, async function click_1() {
+		$.set(result, String((await $.track_reactivity_loss(stored))()), true);
+		$.set(status, 'query awaited');
+	});
+
+	$.delegated('click', button_2, async function click_2() {
+		try {
+			(await $.track_reactivity_loss(stored))();
+			$.set(result, String(stored.current), true);
+		} catch(error) {
+			$.set(result, get_message(error), true);
+		}
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1229 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { redirectOutsideApp } from './redirect.remote.js';
+
+var root = $.add_locations($.from_html(`<button id="trigger">trigger</button> <p id="status"> </p>`, 1), _page[$.FILENAME], [[18, 0], [19, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let status = $.tag($.state('idle'), 'status');
+
+	async function run() {
+		$.set(status, 'pending');
+
+		try {
+			(await $.track_reactivity_loss(redirectOutsideApp()))();
+			$.set(status, 'resolved');
+		} catch {
+			$.set(status, 'rejected');
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var p = $.sibling(button, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(status)));
+	$.delegated('click', button, run);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1288 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as reserved from './reserved.remote';
+
+var root = $.add_locations($.from_html(`<p id="reserved-result"> </p> <button id="reserved-run">run</button>`, 1), _page[$.FILENAME], [[14, 0], [16, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let result = $.tag($.state('pending'), 'result');
+
+	async function run() {
+		const del = (await $.track_reactivity_loss(reserved.delete()))();
+		const cls = (await $.track_reactivity_loss(reserved.class()))();
+		const ret = (await $.track_reactivity_loss(reserved.return()))();
+
+		$.set(result, `${del}/${cls}/${ret}`);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p, true);
+	var button = $.sibling(p, 2);
+
+	$.template_effect(() => $.set_text(text, $.get(result)));
+	$.delegated('click', button, run);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 6695 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { isHttpError } from '@sveltejs/kit';
+
+import {
+	validated_query_no_args,
+	validated_query_with_arg,
+	validated_live_query_no_args,
+	validated_live_query_with_arg,
+	validated_prerendered_query_no_args,
+	validated_prerendered_query_with_arg,
+	validated_command_no_args,
+	validated_command_with_arg,
+	validated_batch_query_no_validation,
+	validated_batch_query_with_validation
+} from './validation.remote.js';
+
+var root = $.add_locations($.from_html(`<p> </p> <button>valid</button> <button>invalid (arg when no args expected)</button> <button>invalid (wrong arg type)</button> <button>ignored (more than one arg, only one sent to backend)</button>`, 1), _page[$.FILENAME], [[34, 0], [36, 0], [62, 0], [95, 0], [159, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	function validate_result(result) {
+		if ($.strict_equals(result, 'success', false)) {
+			throw new Error('Remote function called with invalid arguments');
+		}
+	}
+
+	async function read_live(resource) {
+		for await (const value of $.for_await_track_reactivity_loss(resource)) {
+			return value;
+		}
+
+		throw new Error('query.live did not yield a value');
+	}
+
+	let status = $.tag($.state('pending'), 'status');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p, true);
+	var button = $.sibling(p, 2);
+	var button_1 = $.sibling(button, 2);
+
+	var // @ts-expect-error
+	// @ts-expect-error
+	// @ts-expect-error
+	// @ts-expect-error
+	button_2 = $.sibling(button_1, 2);
+
+	var // @ts-expect-error
+	// @ts-expect-error
+	// @ts-expect-error
+	// @ts-expect-error
+	// @ts-expect-error
+	button_3 = $.sibling(button_2, 2);
+
+	$.template_effect(() => $.set_text(text, $.get(status)));
+
+	$.delegated('click', button, async function click() {
+		$.set(status, 'pending');
+
+		try {
+			validate_result((await $.track_reactivity_loss(validated_query_no_args()))());
+			validate_result((await $.track_reactivity_loss(read_live(validated_live_query_no_args())))());
+			validate_result((await $.track_reactivity_loss(validated_prerendered_query_no_args()))());
+			validate_result((await $.track_reactivity_loss(validated_command_no_args()))());
+			validate_result((await $.track_reactivity_loss(validated_query_with_arg('valid')))());
+			validate_result((await $.track_reactivity_loss(read_live(validated_live_query_with_arg('valid'))))());
+			validate_result((await $.track_reactivity_loss(validated_prerendered_query_with_arg('valid')))());
+			validate_result((await $.track_reactivity_loss(validated_command_with_arg('valid')))());
+			validate_result((await $.track_reactivity_loss(validated_batch_query_no_validation('valid')))());
+			validate_result((await $.track_reactivity_loss(validated_batch_query_with_validation('valid')))());
+			$.set(status, 'success');
+		} catch {
+			$.set(status, 'error');
+		}
+	});
+
+	$.delegated('click', button_1, async function click_1() {
+		$.set(status, 'pending');
+
+		try {
+			// @ts-expect-error
+			(await $.track_reactivity_loss(validated_query_no_args('invalid')))();
+
+			$.set(status, 'error');
+		} catch {
+			try {
+				// @ts-expect-error
+				(await $.track_reactivity_loss(read_live(validated_live_query_no_args('invalid'))))();
+
+				$.set(status, 'error');
+			} catch {
+				try {
+					// @ts-expect-error
+					(await $.track_reactivity_loss(validated_prerendered_query_no_args('invalid')))();
+
+					$.set(status, 'error');
+				} catch {
+					try {
+						// @ts-expect-error
+						(await $.track_reactivity_loss(validated_command_no_args('invalid')))();
+
+						$.set(status, 'error');
+					} catch {
+						$.set(status, 'success');
+					}
+				}
+			}
+		}
+	});
+
+	$.delegated('click', button_2, async function click_2() {
+		$.set(status, 'pending');
+
+		try {
+			// @ts-expect-error
+			(await $.track_reactivity_loss(validated_query_with_arg(1)))();
+
+			$.set(status, 'error');
+		} catch(e) {
+			if (!isHttpError(e) || $.strict_equals(e.body.message, 'Input must be a string', false)) {
+				$.set(status, 'wrong error message');
+
+				return;
+			}
+
+			try {
+				// @ts-expect-error
+				(await $.track_reactivity_loss(read_live(validated_live_query_with_arg(1))))();
+
+				$.set(status, 'error');
+			} catch(e) {
+				if (!isHttpError(e) || $.strict_equals(e.body.message, 'Input must be a string', false)) {
+					$.set(status, 'wrong error message');
+
+					return;
+				}
+
+				try {
+					// @ts-expect-error
+					(await $.track_reactivity_loss(validated_prerendered_query_with_arg(1)))();
+
+					$.set(status, 'error');
+				} catch(e) {
+					if (!isHttpError(e) || $.strict_equals(e.body.message, 'Input must be a string', false)) {
+						$.set(status, 'wrong error message');
+
+						return;
+					}
+
+					try {
+						// @ts-expect-error
+						(await $.track_reactivity_loss(validated_command_with_arg(1)))();
+
+						$.set(status, 'error');
+					} catch(e) {
+						if (!isHttpError(e) || $.strict_equals(e.body.message, 'Input must be a string', false)) {
+							$.set(status, 'wrong error message');
+
+							return;
+						}
+
+						try {
+							// @ts-expect-error
+							(await $.track_reactivity_loss(validated_batch_query_with_validation(123)))();
+
+							$.set(status, 'error');
+						} catch(e) {
+							if (!isHttpError(e) || $.strict_equals(e.body.message, 'Input must be a string', false)) {
+								$.set(status, 'wrong error message');
+
+								return;
+							}
+
+							$.set(status, 'success');
+						}
+					}
+				}
+			}
+		}
+	});
+
+	$.delegated('click', button_3, async function click_3() {
+		$.set(status, 'pending');
+
+		try {
+			// @ts-expect-error
+			validate_result((await $.track_reactivity_loss(validated_query_with_arg('valid', 'ignored')))());
+
+			validate_result((// @ts-expect-error
+			await $.track_reactivity_loss(read_live(validated_live_query_with_arg('valid', 'ignored'))))());
+
+			validate_result((// @ts-expect-error
+			await $.track_reactivity_loss(validated_prerendered_query_with_arg('valid', 'ignored')))());
+
+			// @ts-expect-error
+			validate_result((await $.track_reactivity_loss(validated_command_with_arg('valid', 'ignored')))());
+
+			validate_result((// @ts-expect-error
+			await $.track_reactivity_loss(validated_batch_query_no_validation('valid', 'ignored')))());
+
+			$.set(status, 'success');
+		} catch {
+			$.set(status, 'error');
+		}
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1167 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { enhance } from '$app/forms';
+
+var root = $.add_locations($.from_html(`<h1 class="source">source (refreshAll: false)</h1> <form method="POST" action="/actions/cross-page/destination?/success"><input name="username" type="text" value="paolo"/> <button class="submit-success">Submit</button></form>`, 1), _page[$.FILENAME], [[5, 0], [7, 0, [[15, 1], [16, 1]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var form = $.sibling($.first_child(fragment), 2);
+
+	$.action(form, ($$node, $$action_arg) => enhance?.($$node, $$action_arg), () => () => async ({ update }) => {
+		(await $.track_reactivity_loss(update({ refreshAll: false })))();
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 307 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 184
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 273
+		}
+	}
+]
+
+=== 1169 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button>load component</button> <!>`, 1), _page[$.FILENAME], [[6, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {typeof import('./Dynamic.svelte').default}*/
+	let Dynamic;
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var node = $.sibling(button, 2);
+
+	$.add_svelte_meta(
+		() => $.component(node, () => Dynamic, ($$anchor, $$component) => {
+			$$component($$anchor, {});
+		}),
+		'component',
+		_page,
+		12,
+		0,
+		{ componentTag: 'svelte:component' }
+	);
+
+	$.delegated('click', button, async function click() {
+		Dynamic = (await $.track_reactivity_loss(import('./Dynamic.svelte')))().default;
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 686 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	warnings.json
+[
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 12,
+			"column": 0,
+			"character": 209
+		},
+		"end": {
+			"line": 12,
+			"column": 52,
+			"character": 261
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`Dynamic` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 71
+		},
+		"end": {
+			"line": 3,
+			"column": 12,
+			"character": 78
+		}
+	}
+]
+
+=== 660 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	onMount(async () => {
+		const { is_even } = (await $.track_reactivity_loss(import('./_is_even.js')))();
+
+		console.log(...$.log_if_contains_state('log', is_even(5)));
+	});
+
+	var $$exports = { ...$.legacy_api() };
+
+	return $.pop($$exports);
+}
+=== 1398 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button>Unexpected</button> <button>Expected</button> <button>Redirect</button>`, 1), _page[$.FILENAME], [[13, 0], [14, 0], [15, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @param {string} type */
+	async function fail(type) {
+		(await $.track_reactivity_loss(fetch(`/errors/error-html/make-root-fail?type=${type}`)))();
+
+		if ($.strict_equals(type, 'redirect')) {
+			location.assign(location.href + '/404');
+		} else {
+			location.reload();
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+
+	$.delegated('click', button, function click() {
+		return fail('unexpected');
+	});
+
+	$.delegated('click', button_1, function click_1() {
+		return fail('expected');
+	});
+
+	$.delegated('click', button_2, function click_2() {
+		return fail('redirect');
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1119 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/goto/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { goto } from '$app/navigation';
+
+var root = $.add_locations($.from_html(`<button>goto</button> <p> </p>`, 1), _page[$.FILENAME], [[7, 0], [17, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let message = '...';
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var p = $.sibling(button, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, message));
+
+	$.delegated('click', button, async function click() {
+		try {
+			(await $.track_reactivity_loss(goto('https://example.com')))();
+		} catch(e) {
+			message = e instanceof Error ? e.message : 'unknown error message';
+		}
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 349 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`message` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 56
+		},
+		"end": {
+			"line": 4,
+			"column": 12,
+			"character": 63
+		}
+	}
+]
+
+=== 1186 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { goto } from '$app/navigation';
+
+var root = $.add_locations($.from_html(`<button>goto</button> <p> </p>`, 1), _page[$.FILENAME], [[7, 0], [17, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let message = $.tag($.state('...'), 'message');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var p = $.sibling(button, 2);
+	var text = $.only_child(p, true);
+
+	$.template_effect(() => $.set_text(text, $.get(message)));
+
+	$.delegated('click', button, async function click() {
+		try {
+			(await $.track_reactivity_loss(goto('/this-route-does-not-exist')))();
+		} catch(e) {
+			$.set(message, e instanceof Error ? e.message : 'unknown error message', true);
+		}
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1310 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { invalidate } from '$app/navigation';
+
+var root = $.add_locations($.from_html(`<h1> </h1> <button>update</button>`, 1), _page[$.FILENAME], [[14, 0], [15, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {import('./$types').PageProps} */
+	async function update() {
+		// no trailing slash, so it differs from the normalized cache key
+		(await $.track_reactivity_loss(fetch(`http://localhost:${$$props.data.port}`, { method: 'POST' })))();
+
+		(await $.track_reactivity_loss(invalidate(`http://localhost:${$$props.data.port}`)))();
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var h1 = $.first_child(fragment);
+	var text = $.only_child(h1);
+	var button = $.sibling(h1, 2);
+
+	$.template_effect(() => $.set_text(text, `count: ${$$props.data.count ?? ''}`));
+	$.delegated('click', button, update);
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1000 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { page } from '$app/state';
+import { onMount } from 'svelte';
+
+var root = $.add_locations($.from_html(`<h1> </h1>`), _page[$.FILENAME], [[13, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let answer = 0;
+
+	onMount(async () => {
+		const res = (await $.track_reactivity_loss(fetch(`${page.url.origin}/load/window-fetch/data.json`)))();
+
+		({ answer } = (await $.track_reactivity_loss(res.json()))());
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var h1 = root();
+	var text = $.only_child(h1, true);
+
+	$.template_effect(() => $.set_text(text, answer));
+	root.hydrate_assign_locations(h1);
+	$.append($$anchor, h1);
+
+	return $.pop($$exports);
+}
+=== 348 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`answer` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 86
+		},
+		"end": {
+			"line": 5,
+			"column": 11,
+			"character": 92
+		}
+	}
+]
+
+=== 2672 packages/kit/test/apps/basics/src/routes/match/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/match/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { match } from '$app/paths';
+import { onMount } from 'svelte';
+import { testPaths } from './const';
+
+var root = $.add_locations($.from_html(`<div class="result"> </div>`), _page[$.FILENAME], [[23, 2]]);
+var root_1 = $.add_locations($.from_html(`<div class="result"> </div>`), _page[$.FILENAME], [[31, 2]]);
+var root_2 = $.add_locations($.from_html(`<h1>Match Test</h1> <div id="server-results"></div> <div id="client-results"></div>`, 1), _page[$.FILENAME], [[19, 0], [21, 0], [29, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {Array<{ path: string; result: { id: import('$app/types').RouteId; params: Record<string, import('@sveltejs/kit/params').ParamValue> } | null }>} */
+	const clientResults = $.tag_proxy($.proxy([]), 'clientResults');
+
+	onMount(async () => {
+		for (const path of testPaths) {
+			const result = (await $.track_reactivity_loss(match(path)))();
+
+			clientResults.push({ path, result });
+		}
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_2();
+	var div = $.sibling($.first_child(fragment), 2);
+
+	$.add_svelte_meta(
+		() => $.each(div, 21, () => $$props.data.serverResults, $.index, ($$anchor, $$item) => {
+			let path = () => $.get($$item).path;
+
+			path();
+
+			let result = () => $.get($$item).result;
+
+			result();
+
+			var div_1 = root();
+			var text = $.only_child(div_1, true);
+
+			$.template_effect(
+				($0) => {
+					$.set_attribute(div_1, 'data-path', path());
+					$.set_text(text, $0);
+				},
+				[() => JSON.stringify(result())]
+			);
+
+			root.hydrate_assign_locations(div_1);
+			$.append($$anchor, div_1);
+		}),
+		'each',
+		_page,
+		22,
+		1
+	);
+
+	$.reset(div);
+
+	var div_2 = $.sibling(div, 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_2, 21, () => clientResults, $.index, ($$anchor, $$item) => {
+			let path = () => $.get($$item).path;
+
+			path();
+
+			let result = () => $.get($$item).result;
+
+			result();
+
+			var div_3 = root_1();
+			var text_1 = $.only_child(div_3, true);
+
+			$.template_effect(
+				($0) => {
+					$.set_attribute(div_3, 'data-path', path());
+					$.set_text(text_1, $0);
+				},
+				[() => JSON.stringify(result())]
+			);
+
+			root_1.hydrate_assign_locations(div_3);
+			$.append($$anchor, div_3);
+		}),
+		'each',
+		_page,
+		30,
+		1
+	);
+
+	$.reset(div_2);
+	root_2.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1596 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { preloadData } from '$app/navigation';
+
+var root = $.add_locations($.from_html(`<pre> </pre>`), _page[$.FILENAME], [[18, 1]]);
+var root_1 = $.add_locations($.from_html(`<button>Preload</button> <!>`, 1), _page[$.FILENAME], [[15, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {Record<string, any> | null} */
+	let data = null;
+
+	async function onClick() {
+		const result = (await $.track_reactivity_loss(preloadData('/reroute/preload-data/a')))();
+
+		if ($.strict_equals(result.type, 'loaded')) {
+			data = result.data;
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root_1();
+	var button = $.first_child(fragment);
+	var node = $.sibling(button, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var pre = root();
+			var text = $.only_child(pre, true);
+
+			$.template_effect(($0) => $.set_text(text, $0), [() => JSON.stringify(data, null, 2)]);
+			root.hydrate_assign_locations(pre);
+			$.append($$anchor, pre);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (data) $$render(consequent);
+			}),
+			'if',
+			_page,
+			17,
+			0
+		);
+	}
+
+	$.delegated('click', button, onClick);
+	root_1.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 347 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 106
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 110
+		}
+	}
+]
+
+=== 1390 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { preloadData } from '$app/navigation';
+
+var root = $.add_locations($.from_html(`<button type="button">404</button> <button type="button">500</button> <p> </p>`, 1), _page[$.FILENAME], [[8, 0], [15, 0], [22, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {any} */
+	let data;
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.first_child(fragment);
+	var button_1 = $.sibling(button, 2);
+	var p = $.sibling(button_1, 2);
+	var text = $.only_child(p);
+
+	$.template_effect(() => $.set_text(text, `${`${data?.type}`} ${`${data?.status}`} ${`${data?.error?.message}`}`));
+
+	$.delegated('click', button, async function click() {
+		data = (await $.track_reactivity_loss(preloadData('/routing/preloading/error/404')))();
+	});
+
+	$.delegated('click', button_1, async function click_1() {
+		data = (await $.track_reactivity_loss(preloadData('/routing/preloading/error/500')))();
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 345 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 83
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 87
+		}
+	}
+]
+
+=== 5180 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { goto, refreshAll } from '$app/navigation';
+import { page } from '$app/state';
+
+var root = $.add_locations($.from_html(`<h1>parent</h1> <button data-id="one">add state on current page</button> <button data-id="two">shallow navigate to child page</button> <button data-id="params">shallow navigate to parameterized page</button> <button data-id="cancel">cancel</button> <button data-id="state-only">state only</button> <button data-id="state-only-persist">persist state only</button> <button data-id="shallow-persist">persist shallow state</button> <button data-id="goto-state">goto with state</button> <button data-id="goto-persist">persist goto state</button> <button data-id="end-shallow">end shallow</button> <button data-id="refresh">refresh all</button> <div style="position: fixed; right: 0; bottom: 0"><input data-id="options-focus" aria-label="focus target"/> <button data-id="options-default">default options</button> <button data-id="options-false">disabled options</button></div> <p> </p> <span data-id="shallow"> </span> <span data-id="resolved"> </span> <span data-id="now"> </span> <div style="height: 2000px"></div>`, 1), _page[$.FILENAME], [
+	[29, 0],
+	[31, 0],
+	[32, 0],
+	[33, 0],
+	[34, 0],
+	[37, 0],
+	[40, 0],
+	[45, 0],
+	[54, 0],
+	[59, 0],
+	[65, 0],
+	[70, 0],
+	[71, 0, [[72, 1], [73, 1], [76, 1]]],
+	[82, 0],
+	[83, 0],
+	[88, 0],
+	[89, 0],
+	[90, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	/** @type {string | null} */
+	let resolved = $.tag($.state(null), 'resolved');
+
+	function one() {
+		void goto('', { shallow: true, state: { active: true } });
+	}
+
+	function two() {
+		void goto('/shallow-routing/push-state/a', { state: { active: true }, shallow: true });
+	}
+
+	async function params() {
+		(await $.track_reactivity_loss(goto('/shallow-routing/push-state/hello', { state: { active: true }, shallow: true })))();
+		$.set(resolved, document.querySelector('p')?.textContent ?? null, true);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.sibling($.first_child(fragment), 2);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var button_3 = $.sibling(button_2, 2);
+	var button_4 = $.sibling(button_3, 2);
+	var button_5 = $.sibling(button_4, 2);
+	var button_6 = $.sibling(button_5, 2);
+	var button_7 = $.sibling(button_6, 2);
+	var button_8 = $.sibling(button_7, 2);
+	var button_9 = $.sibling(button_8, 2);
+	var button_10 = $.sibling(button_9, 2);
+	var div = $.sibling(button_10, 2);
+	var button_11 = $.sibling($.child(div), 2);
+	var button_12 = $.sibling(button_11, 2);
+
+	$.reset(div);
+
+	var p = $.sibling(div, 2);
+	var text = $.only_child(p);
+	var span = $.sibling(p, 2);
+	var text_1 = $.only_child(span, true);
+	var span_1 = $.sibling(span, 2);
+	var text_2 = $.only_child(span_1, true);
+	var span_2 = $.sibling(span_1, 2);
+	var text_3 = $.only_child(span_2, true);
+
+	$.next(2);
+
+	$.template_effect(
+		($0) => {
+			$.set_text(text, `active: ${page.state.active ?? false ?? ''}`);
+			$.set_text(text_1, $0);
+			$.set_text(text_2, $.get(resolved));
+			$.set_text(text_3, $$props.data.now);
+		},
+		[
+			() => page.shallow
+				? `${page.shallow.url.pathname} ${page.shallow.route?.id ?? 'null'} ${JSON.stringify(page.shallow.params)}`
+				: 'null'
+		]
+	);
+
+	$.delegated('click', button, one);
+	$.delegated('click', button_1, two);
+	$.delegated('click', button_2, params);
+
+	$.delegated('click', button_3, function click() {
+		return goto('?cancel', { shallow: true, state: { active: true } });
+	});
+
+	$.delegated('click', button_4, function click_1() {
+		return goto('', { shallow: true, state: { active: true } });
+	});
+
+	$.delegated('click', button_5, function click_2() {
+		return goto('', { shallow: true, state: { active: true }, persistState: true });
+	});
+
+	$.delegated('click', button_6, function click_3() {
+		return goto('/shallow-routing/push-state/a', { shallow: true, state: { active: true }, persistState: true });
+	});
+
+	$.delegated('click', button_7, function click_4() {
+		return goto('/shallow-routing/push-state', { state: { active: true } });
+	});
+
+	$.delegated('click', button_8, function click_5() {
+		return goto('/shallow-routing/push-state', { state: { active: true }, persistState: true });
+	});
+
+	$.delegated('click', button_9, function click_6() {
+		return goto('/shallow-routing/push-state', { state: { active: true } });
+	});
+
+	$.delegated('click', button_10, function (...$$args) {
+		$.apply(() => refreshAll, this, $$args, _page, [70, 35]);
+	});
+
+	$.delegated('click', button_11, function click_7() {
+		return goto('?options=default', { shallow: true });
+	});
+
+	$.delegated('click', button_12, function click_8() {
+		return goto('?options=false', { shallow: true, reset: true });
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 2254 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { goto } from '$app/navigation';
+import { page } from '$app/state';
+
+var root = $.add_locations($.from_html(`<h1>parent</h1> <button data-id="one">replace state on current page</button> <button data-id="two">shallow navigate and replace</button> <button data-id="end-shallow">end shallow</button> <button data-id="state-only">persist state only</button> <p> </p> <span data-id="shallow"> </span>`, 1), _page[$.FILENAME], [
+	[18, 0],
+	[20, 0],
+	[21, 0],
+	[22, 0],
+	[27, 0],
+	[34, 0],
+	[35, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	async function one() {
+		(await $.track_reactivity_loss(goto('', { shallow: true, replace: true, state: { active: true } })))();
+	}
+
+	async function two() {
+		(await $.track_reactivity_loss(goto('/shallow-routing/replace-state/a', { replace: true, shallow: true, state: { active: true } })))();
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var button = $.sibling($.first_child(fragment), 2);
+	var button_1 = $.sibling(button, 2);
+	var button_2 = $.sibling(button_1, 2);
+	var button_3 = $.sibling(button_2, 2);
+	var p = $.sibling(button_3, 2);
+	var text = $.only_child(p);
+	var span = $.sibling(p, 2);
+	var text_1 = $.only_child(span, true);
+
+	$.template_effect(() => {
+		$.set_text(text, `active: ${page.state.active ?? false ?? ''}`);
+		$.set_text(text_1, page.shallow ? page.shallow.url.pathname : 'null');
+	});
+
+	$.delegated('click', button, one);
+	$.delegated('click', button_1, two);
+
+	$.delegated('click', button_2, function click() {
+		return goto('/shallow-routing/replace-state', { replace: true, state: { active: true } });
+	});
+
+	$.delegated('click', button_3, function click_1() {
+		return goto('', {
+			shallow: true,
+			replace: true,
+			state: { active: true },
+			persistState: true
+		});
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1570 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onMount } from 'svelte';
+
+var root = $.add_locations($.from_html(`<pre> </pre>`), _page[$.FILENAME], [[26, 0]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let result;
+
+	function test_abort() {
+		const controller = new AbortController();
+
+		fetch('/request-abort', { method: 'POST', signal: controller.signal }).then((r) => r.json());
+
+		setTimeout(
+			async () => {
+				controller.abort();
+
+				// the server doesn't necessarily observe the abort immediately, so poll the
+				// status endpoint until it reports that the request was aborted
+				for (let i = 0; i < 50; i += 1) {
+					const r = (await $.track_reactivity_loss(fetch('/request-abort', { headers: { accept: 'application/json' } })))();
+
+					result = (await $.track_reactivity_loss(r.json()))();
+
+					if (result && 'aborted' in result && result.aborted) return;
+
+					(await $.track_reactivity_loss(new Promise((r) => setTimeout(r, 50))))();
+				}
+			},
+			50
+		);
+	}
+
+	onMount(test_abort);
+
+	var $$exports = { ...$.legacy_api() };
+	var pre = root();
+	var text = $.only_child(pre, true);
+
+	$.template_effect(($0) => $.set_text(text, $0), [() => JSON.stringify(result)]);
+	root.hydrate_assign_locations(pre);
+	$.append($$anchor, pre);
+
+	return $.pop($$exports);
+}
+=== 349 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`result` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 60
+		},
+		"end": {
+			"line": 4,
+			"column": 48,
+			"character": 103
+		}
+	}
+]
+
+=== 2382 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/options-2/src/routes/remote/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { prerendered, get_count, set_count, set_count_form } from './count.remote.js';
+
+var root = $.add_locations($.from_html(`<p id="count"> </p> <button>get count</button> <button id="reset-btn">reset</button> <form><input/> <button>submit</button></form> <button id="fetch-prerendered">get prerendered</button> <p id="prerendered"> </p>`, 1), _page[$.FILENAME], [
+	[8, 0],
+	[10, 0],
+	[12, 0],
+	[14, 0, [[20, 1], [21, 1]]],
+	[24, 0],
+	[28, 0]
+]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	let count = $.tag($.state(null), 'count');
+	let prerendered_result = $.tag($.state(null), 'prerendered_result');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var p = $.first_child(fragment);
+	var text = $.only_child(p, true);
+	var button = $.sibling(p, 2);
+	var button_1 = $.sibling(button, 2);
+	var form = $.sibling(button_1, 2);
+
+	$.attribute_effect(form, ($0) => ({ ...$0 }), [
+		() => set_count_form.enhance(async ({ submit }) => {
+			(await $.track_reactivity_loss(submit()))();
+			$.set(count, (await $.track_reactivity_loss(get_count()))(), true);
+		})
+	]);
+
+	var input = $.child(form);
+
+	$.attribute_effect(input, ($0) => ({ ...$0 }), [() => set_count_form.fields.count.as('text')], void 0, void 0, void 0, true);
+	$.next(2);
+	$.reset(form);
+
+	var button_2 = $.sibling(form, 2);
+	var p_1 = $.sibling(button_2, 2);
+	var text_1 = $.only_child(p_1, true);
+
+	$.template_effect(() => {
+		$.set_text(text, $.get(count));
+		$.set_text(text_1, $.get(prerendered_result));
+	});
+
+	$.delegated('click', button, async function click() {
+		return $.set(count, (await $.track_reactivity_loss(get_count()))(), true);
+	});
+
+	$.delegated('click', button_1, async function click_1() {
+		return $.set(count, (await $.track_reactivity_loss(set_count(0)))(), true);
+	});
+
+	$.delegated('click', button_2, async function click_2() {
+		return $.set(prerendered_result, (await $.track_reactivity_loss(prerendered()))(), true);
+	});
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1623 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_layout[$.FILENAME] = 'packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onNavigate } from '$app/navigation';
+import { resolve } from '$app/paths';
+
+var root = $.add_locations($.from_html(`<ul><li><a>a</a></li> <li><a>b</a></li></ul> <!>`, 1), _layout[$.FILENAME], [[20, 0, [[21, 1, [[21, 5]]], [22, 1, [[22, 5]]]]]]);
+
+export default function _layout($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _layout);
+
+	onNavigate((navigation) => {
+		if (!document.startViewTransition || navigation.willUnload) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				(await $.track_reactivity_loss(navigation.complete))();
+				console.log('navigated');
+			});
+		});
+	});
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = root();
+	var ul = $.first_child(fragment);
+	var li = $.child(ul);
+	var a = $.only_child(li);
+	var li_1 = $.sibling(li, 2);
+	var a_1 = $.only_child(li_1);
+
+	$.reset(ul);
+
+	var node = $.sibling(ul, 2);
+
+	$.add_svelte_meta(() => $.snippet(node, () => $$props.children), 'render', _layout, 25, 0, { snippetName: 'children' });
+
+	$.template_effect(
+		($0, $1) => {
+			$.set_attribute(a, 'href', $0);
+			$.set_attribute(a_1, 'href', $1);
+		},
+		[
+			() => resolve('/on-navigate/a'),
+			() => resolve('/on-navigate/b')
+		]
+	);
+
+	root.hydrate_assign_locations(fragment);
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 1233 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[8, 1]]);
+var root_1 = $.add_locations($.from_html(`<p>Awaiting...</p>`), _page[$.FILENAME], [[6, 1]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const p = import('$app/env/private');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.await(
+			node,
+			() => p,
+			($$anchor) => {
+				var p_2 = root_1();
+
+				root_1.hydrate_assign_locations(p_2);
+				$.append($$anchor, p_2);
+			},
+			($$anchor, envModule) => {
+				var p_1 = root();
+				var text = $.only_child(p_1, true);
+
+				$.template_effect(() => $.set_text(text, $.get(envModule).SHOULD_EXPLODE));
+				root.hydrate_assign_locations(p_1);
+				$.append($$anchor, p_1);
+			}
+		),
+		'await',
+		_page,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 346 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 59
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 151
+		}
+	}
+]
+
+=== 840 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { throws } from './data.remote.ts';
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.await(node, throws, null, ($$anchor, value) => {
+			var text = $.text();
+
+			$.template_effect(() => $.set_text(text, $.get(value)));
+			$.append($$anchor, text);
+		}),
+		'await',
+		_page,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 346 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 64
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 110
+		}
+	}
+]
+
+=== 1034 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[6, 1]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const mod = import('#lib/blah/server/something/private.js');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.await(node, () => mod, null, ($$anchor, resolved) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(resolved).should_explode));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'await',
+		_page,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 346 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 82
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 151
+		}
+	}
+]
+
+=== 1016 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<p> </p>`), _page[$.FILENAME], [[6, 1]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	const mod = import('#lib/test.server.js');
+	var $$exports = { ...$.legacy_api() };
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	$.add_svelte_meta(
+		() => $.await(node, () => mod, null, ($$anchor, resolved) => {
+			var p = root();
+			var text = $.only_child(p, true);
+
+			$.template_effect(() => $.set_text(text, $.get(resolved).should_explode));
+			root.hydrate_assign_locations(p);
+			$.append($$anchor, p);
+		}),
+		'await',
+		_page,
+		5,
+		0
+	);
+
+	$.append($$anchor, fragment);
+
+	return $.pop($$exports);
+}
+=== 346 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 64
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 133
+		}
+	}
+]
+

@@ -5,6 +5,7 @@ use oxc_ast::ast::{
 use oxc_span::SPAN;
 use rsvelte_svelte_semantic::compiler_syntax_tree::{CompilerNodeIdentifier, Element, NodeKind};
 
+use super::promises::{Child, Promises};
 use super::template::Template;
 use super::{
     BLOCK_CLOSE, BLOCK_OPEN, BLOCK_OPEN_ELSE, EMPTY_COMMENT, R, ServerCompilationContext,
@@ -13,8 +14,8 @@ use super::{
 use crate::input::Target;
 use crate::lower::builder::Runtime;
 use crate::lower::component::{
-    DefaultSlot, Entry, Prop, SlotCallback, callee, child_snippets, props, props_expression,
-    push_accessors, push_binding, push_children,
+    DefaultSlot, Entry, Prop, SlotCallback, callee, child_snippets, component_blockers, props,
+    props_expression, push_accessors, push_binding, push_children,
 };
 use crate::lower::lets::{pattern, slot_lets};
 
@@ -34,7 +35,8 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         };
         let mut parts = Vec::new();
         let mut custom_properties = Vec::new();
-        self.push_props(element, &mut parts, &mut custom_properties);
+        let mut promises = Promises::default();
+        self.push_props(element, &mut parts, &mut custom_properties, &mut promises);
         let (mut declarations, snippets) =
             child_snippets(tree, self.javascript, element.children, |snippet| {
                 self.snippet_declaration(snippet)
@@ -86,8 +88,11 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         let has_custom_properties = !custom_properties.is_empty();
         let statement =
             self.wrap_custom_properties(identifier, custom_properties, statement, dynamic);
-        template.statement(statement);
-        if !dynamic && !standalone && !has_custom_properties {
+        // Not only what the props read: the client waits for a binding's target too.
+        (promises.blockers).extend(&component_blockers(tree, &self.waits, element, callee));
+        let waits = promises.is_async();
+        template.statements(self.after_promises(promises, Child::Block, [statement]));
+        if !waits && !dynamic && !standalone && !has_custom_properties {
             template.text(EMPTY_COMMENT);
         }
         Ok(())
@@ -99,6 +104,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
         element: &Element,
         parts: &mut Vec<Entry<'o>>,
         custom_properties: &mut Vec<ObjectPropertyKind<'o>>,
+        promises: &mut Promises<'o>,
     ) {
         let b = self.b;
         for prop in props(
@@ -117,15 +123,15 @@ impl<'o> ServerCompilationContext<'_, 'o> {
                     self.snippets.append(&mut declarations);
                 }
                 Prop::Value(a) => {
-                    let value = self.attribute_value(a, false, false);
+                    let value = self.attribute_value(a, false, false, promises);
                     let name = a.name.text(self.source_text);
                     parts.push(Entry::Property(b.init(name, value)));
                 }
                 Prop::CustomProperty(a) => {
-                    let value = self.attribute_value(a, false, false);
+                    let value = self.attribute_value(a, false, false, promises);
                     custom_properties.push(b.init(a.name.text(self.source_text), value));
                 }
-                Prop::Spread(e) => parts.push(Entry::Spread(self.expression(e))),
+                Prop::Spread(e) => parts.push(Entry::Spread(self.promised(e, promises))),
                 Prop::Attach(_) => {}
                 Prop::Bind(a, target) => {
                     let value = self.expression(target);

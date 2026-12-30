@@ -21169,6 +21169,315 @@ https://svelte.dev/e/js_parse_error
 15:8 15:8-15:17 markdown fa2b1504bc7351b0
 15:29 15:29-15:35 markdown 063c37eadb22b208
 
+=== 681 pattern/async/actions-and-directives-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+10:2 10:2-10:8 markdown a8665280a436c6a6
+12:1 12:1-12:4 markdown 4a87e9ccd6f2c172
+12:55 12:55-12:71 markdown 87972ed9b7ba13bd
+12:89 12:89-12:92 markdown 4a87e9ccd6f2c172
+13:1 13:1-13:4 markdown 4a87e9ccd6f2c172
+13:37 13:37-13:44 markdown b928462069533b30
+13:62 13:62-13:65 markdown 4a87e9ccd6f2c172
+14:1 14:1-14:4 markdown 4a87e9ccd6f2c172
+14:41 14:41-14:50 markdown fa2b1504bc7351b0
+14:70 14:70-14:73 markdown 4a87e9ccd6f2c172
+16:2 16:2-16:5 markdown 4a87e9ccd6f2c172
+16:36 16:36-16:39 markdown 4a87e9ccd6f2c172
+18:1 18:1-18:14 markdown a71b7aa3e22d2b8e
+18:15 18:15-18:24 markdown a8de200d484c211b
+18:40 18:40-18:52 markdown e531f513f19bfc54
+
+=== 114 pattern/async/await-in-a-binding-is-refused.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:6 markdown 01ba790ba8f17476
+
+=== 155 pattern/async/await-in-a-directive-is-refused.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+3:2 3:2-3:8 markdown a8665280a436c6a6
+5:1 5:1-5:4 markdown 4a87e9ccd6f2c172
+5:38 5:38-5:41 markdown 4a87e9ccd6f2c172
+
+=== 249 pattern/async/awaits-that-keep-their-context.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+12:2 12:2-12:8 markdown a8665280a436c6a6
+14:1 14:1-14:2 markdown d23d57b2c55694f8
+14:53 14:53-14:54 markdown d23d57b2c55694f8
+15:1 15:1-15:2 markdown d23d57b2c55694f8
+15:92 15:92-15:93 markdown d23d57b2c55694f8
+
+=== 543 pattern/async/boundary-with-waiting-content.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:16 markdown 0cacb7b82f792480
+13:2 13:2-13:3 markdown d23d57b2c55694f8
+13:13 13:13-13:14 markdown d23d57b2c55694f8
+15:3 15:3-15:4 markdown d23d57b2c55694f8
+15:14 15:14-15:15 markdown d23d57b2c55694f8
+18:3 18:3-18:4 markdown d23d57b2c55694f8
+18:22 18:22-18:23 markdown d23d57b2c55694f8
+20:2 20:2-20:17 markdown 0cacb7b82f792480
+21:1 21:1-21:16 markdown 0cacb7b82f792480
+21:40 21:40-21:47 markdown 2221af25b69a0824
+23:2 23:2-23:17 markdown 0cacb7b82f792480
+
+=== 158 pattern/async/chained-conditions.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+25:2 25:2-25:3 markdown d23d57b2c55694f8
+25:7 25:7-25:8 markdown d23d57b2c55694f8
+
+=== 76 pattern/async/component-props-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+
+=== 161 pattern/async/component-reads-a-waiting-const.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+13:2 13:2-13:3 markdown d23d57b2c55694f8
+13:24 13:24-13:25 markdown d23d57b2c55694f8
+
+=== 203 pattern/async/component-reads-a-waiting-declaration.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+13:2 13:2-13:8 markdown 600c68a0ae85886c
+13:9 13:9-13:16 markdown b928462069533b30
+13:42 13:42-13:48 markdown 600c68a0ae85886c
+
+=== 321 pattern/async/constant-read-by-a-boundary-snippet.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:16 markdown 0cacb7b82f792480
+8:2 8:2-8:3 markdown d23d57b2c55694f8
+8:14 8:14-8:15 markdown d23d57b2c55694f8
+11:3 11:3-11:4 markdown d23d57b2c55694f8
+11:15 11:15-11:16 markdown d23d57b2c55694f8
+13:2 13:2-13:17 markdown 0cacb7b82f792480
+
+=== 327 pattern/async/constant-read-by-a-snippet-inside-a-boundary.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+6:1 6:1-6:16 markdown 0cacb7b82f792480
+10:3 10:3-10:4 markdown d23d57b2c55694f8
+10:15 10:15-10:16 markdown d23d57b2c55694f8
+16:3 16:3-16:4 markdown d23d57b2c55694f8
+16:14 16:14-16:15 markdown d23d57b2c55694f8
+18:2 18:2-18:17 markdown 0cacb7b82f792480
+
+=== 161 pattern/async/constants-that-wait-for-the-script.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+16:2 16:2-16:3 markdown d23d57b2c55694f8
+16:34 16:34-16:35 markdown d23d57b2c55694f8
+
+=== 161 pattern/async/debug-reads-waiting-names.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+13:1 13:1-13:2 markdown d23d57b2c55694f8
+13:12 13:12-13:13 markdown d23d57b2c55694f8
+
+=== 361 pattern/async/declarations-in-an-element-that-waits.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+8:5 8:5-8:10 markdown 3916c08280b39fb7
+12:2 12:2-12:3 markdown d23d57b2c55694f8
+12:29 12:29-12:30 markdown d23d57b2c55694f8
+13:2 13:2-13:5 markdown 4a87e9ccd6f2c172
+14:1 14:1-14:8 markdown 590713814692cddc
+17:2 17:2-17:9 markdown 590713814692cddc
+
+=== 156 pattern/async/dynamic-element-that-awaits-its-tag.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:15 markdown 3d8be0dade8bf0ff
+4:43 4:43-4:57 markdown 3d8be0dade8bf0ff
+
+=== 334 pattern/async/dynamic-elements-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:15 markdown 3d8be0dade8bf0ff
+11:33 11:33-11:38 markdown 628a1473bdeda401
+11:55 11:55-11:60 markdown 3916c08280b39fb7
+13:2 13:2-13:16 markdown 3d8be0dade8bf0ff
+14:1 14:1-14:15 markdown 3d8be0dade8bf0ff
+14:43 14:43-14:57 markdown 3d8be0dade8bf0ff
+
+=== 322 pattern/async/element-with-a-snippet-reads-a-waiting-const.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+7:2 7:2-7:5 markdown 4a87e9ccd6f2c172
+9:19 9:19-9:20 markdown b45b44ace4ce0ca1
+9:30 9:30-9:31 markdown b45b44ace4ce0ca1
+11:3 11:3-11:6 markdown 4a87e9ccd6f2c172
+12:2 12:2-12:3 markdown d23d57b2c55694f8
+12:59 12:59-12:60 markdown d23d57b2c55694f8
+
+=== 457 pattern/async/head-and-title-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:12 markdown 948730f17a93de49
+12:2 12:2-12:7 markdown 893e93df97a5536c
+12:33 12:33-12:38 markdown 893e93df97a5536c
+13:2 13:2-13:6 markdown cd22e86c76839c69
+13:7 13:7-13:11 markdown aa0e287f0b502b14
+13:26 13:26-13:33 markdown b67a4d414eadf874
+14:2 14:2-14:13 markdown 948730f17a93de49
+15:1 15:1-15:2 markdown d23d57b2c55694f8
+15:12 15:12-15:13 markdown d23d57b2c55694f8
+
+=== 76 pattern/async/inspect-tag-that-awaits.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+
+=== 155 pattern/async/inspect-tags-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+4:2 4:2-4:8 markdown a8665280a436c6a6
+7:1 7:1-7:2 markdown d23d57b2c55694f8
+7:27 7:27-7:28 markdown d23d57b2c55694f8
+
+=== 158 pattern/async/keys-and-promises-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+12:2 12:2-12:3 markdown d23d57b2c55694f8
+12:7 12:7-12:8 markdown d23d57b2c55694f8
+
+=== 369 pattern/async/lists-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:3 markdown 88c024ceb6d93417
+13:3 13:3-13:5 markdown 2e61b345764dc70b
+13:28 13:28-13:30 markdown 2e61b345764dc70b
+15:3 15:3-15:5 markdown 2e61b345764dc70b
+15:12 15:12-15:14 markdown 2e61b345764dc70b
+17:2 17:2-17:4 markdown 88c024ceb6d93417
+22:2 22:2-22:7 markdown 01ba790ba8f17476
+
+=== 79 pattern/async/loops-that-assign-each-value.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+21:2 21:2-21:8 markdown a8665280a436c6a6
+
+=== 164 pattern/async/multi-line-expressions-in-a-waiting-script.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+35:2 35:2-35:8 markdown a8665280a436c6a6
+37:1 37:1-37:2 markdown d23d57b2c55694f8
+37:61 37:61-37:62 markdown d23d57b2c55694f8
+
+=== 155 pattern/async/render-tag-that-awaits-its-snippet.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:4 markdown 4a87e9ccd6f2c172
+4:47 4:47-4:50 markdown 4a87e9ccd6f2c172
+
+=== 234 pattern/async/slots-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+9:2 9:2-9:3 markdown d23d57b2c55694f8
+9:4 9:4-9:8 markdown c3698922b32933d6
+9:17 9:17-9:22 markdown 3916c08280b39fb7
+9:56 9:56-9:57 markdown d23d57b2c55694f8
+
+=== 246 pattern/async/snippets-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+12:2 12:2-12:3 markdown b45b44ace4ce0ca1
+12:18 12:18-12:19 markdown b45b44ace4ce0ca1
+23:1 23:1-23:4 markdown 4a87e9ccd6f2c172
+23:45 23:45-23:48 markdown 4a87e9ccd6f2c172
+
+=== 282 pattern/async/statements-of-a-waiting-script.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+2:2 2:2-2:8 markdown a8665280a436c6a6
+4:1 4:1-4:7 markdown a8665280a436c6a6
+34:2 34:2-34:8 markdown a8665280a436c6a6
+36:1 36:1-36:7 markdown 600c68a0ae85886c
+36:8 36:8-36:15 markdown b928462069533b30
+36:93 36:93-36:99 markdown 600c68a0ae85886c
+
+=== 203 pattern/async/stores-that-wait.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:7 markdown 600c68a0ae85886c
+11:8 11:8-11:15 markdown b928462069533b30
+11:51 11:51-11:57 markdown 600c68a0ae85886c
+
+=== 331 pattern/async/text-and-markup.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:3 markdown b2007c53bd8a317c
+11:42 11:42-11:44 markdown b2007c53bd8a317c
+15:1 15:1-15:4 markdown 4a87e9ccd6f2c172
+15:28 15:28-15:31 markdown 4a87e9ccd6f2c172
+16:1 16:1-16:4 markdown 4a87e9ccd6f2c172
+16:20 16:20-16:23 markdown 4a87e9ccd6f2c172
+
+=== 245 pattern/async/title-reads-a-waiting-name.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:12 markdown 948730f17a93de49
+12:2 12:2-12:7 markdown 893e93df97a5536c
+12:17 12:17-12:22 markdown 893e93df97a5536c
+13:2 13:2-13:13 markdown 948730f17a93de49
+
+=== 1303 pattern/async/values-of-form-elements.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+9:2 9:2-9:8 markdown a8665280a436c6a6
+11:1 11:1-11:6 markdown 01ba790ba8f17476
+12:1 12:1-12:6 markdown 01ba790ba8f17476
+12:23 12:23-12:35 markdown 2c27fe382af8325c
+13:1 13:1-13:6 markdown 01ba790ba8f17476
+13:23 13:23-13:33 markdown 7c1221f46dad1900
+14:1 14:1-14:6 markdown 01ba790ba8f17476
+14:32 14:32-14:37 markdown 3916c08280b39fb7
+15:1 15:1-15:9 markdown e4deae833a4d2824
+15:34 15:34-15:42 markdown e4deae833a4d2824
+16:1 16:1-16:9 markdown e4deae833a4d2824
+16:37 16:37-16:45 markdown e4deae833a4d2824
+17:1 17:1-17:4 markdown 4a87e9ccd6f2c172
+17:5 17:5-17:20 markdown ad21cac36e6b05e5
+17:28 17:28-17:42 markdown 4bdadd8616d3d2ed
+17:59 17:59-17:62 markdown 4a87e9ccd6f2c172
+18:1 18:1-18:7 markdown 5432aa4707b8eb9b
+19:2 19:2-19:8 markdown 234f4d8860b3a900
+19:9 19:9-19:14 markdown dbabfdeb333d3873
+19:48 19:48-19:54 markdown 234f4d8860b3a900
+20:2 20:2-20:8 markdown 234f4d8860b3a900
+20:26 20:26-20:32 markdown 234f4d8860b3a900
+21:2 21:2-21:8 markdown 234f4d8860b3a900
+21:18 21:18-21:24 markdown 234f4d8860b3a900
+22:2 22:2-22:8 markdown 5432aa4707b8eb9b
+23:1 23:1-23:7 markdown 5432aa4707b8eb9b
+25:3 25:3-25:9 markdown 234f4d8860b3a900
+25:10 25:10-25:15 markdown dbabfdeb333d3873
+25:31 25:31-25:37 markdown 234f4d8860b3a900
+27:2 27:2-27:8 markdown 5432aa4707b8eb9b
+
+=== 703 pattern/async/values-of-one-element.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+6:2 6:2-6:8 markdown a8665280a436c6a6
+8:1 8:1-8:4 markdown 4a87e9ccd6f2c172
+9:1 9:1-9:6 markdown 3916c08280b39fb7
+10:1 10:1-10:6 markdown 628a1473bdeda401
+18:2 18:2-18:5 markdown 4a87e9ccd6f2c172
+19:1 19:1-19:2 markdown d23d57b2c55694f8
+19:3 19:3-19:5 markdown d7ab264a65702248
+19:36 19:36-19:40 markdown c3c057cf2310ba0b
+19:46 19:46-19:52 markdown 646cdf4b1b6b72d6
+19:75 19:75-19:76 markdown d23d57b2c55694f8
+20:1 20:1-20:2 markdown d23d57b2c55694f8
+20:3 20:3-20:8 markdown 628a1473bdeda401
+20:30 20:30-20:35 markdown 7192e58e17b618a3
+20:68 20:68-20:69 markdown d23d57b2c55694f8
+21:1 21:1-21:2 markdown d23d57b2c55694f8
+21:64 21:64-21:65 markdown d23d57b2c55694f8
+
+=== 206 pattern/async/waterfall-comments.svelte	hover.txt
+0:1 0:1-0:7 markdown a8665280a436c6a6
+15:2 15:2-15:8 markdown a8665280a436c6a6
+17:1 17:1-17:7 markdown 600c68a0ae85886c
+17:8 17:8-17:15 markdown b928462069533b30
+17:34 17:34-17:40 markdown 600c68a0ae85886c
+
 === 114 pattern/bind-dashed-name.svelte	hover.txt
 0:1 0:1-0:7 markdown a8665280a436c6a6
 2:2 2:2-2:8 markdown a8665280a436c6a6

@@ -1,0 +1,2201 @@
+# rsvelte pack 1
+=== 4465 packages/meilisearch/src/Search.svelte	css
+
+  .meilisearch-trigger.svelte-lzrjj2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--meilisearch-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--meilisearch-bg, #fff);
+    color: var(--meilisearch-text, #64748b);
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .meilisearch-trigger.svelte-lzrjj2:hover {
+    border-color: var(--meilisearch-border-hover, #cbd5e1);
+  }
+
+  .meilisearch-trigger-text.svelte-lzrjj2 {
+    margin-right: 16px;
+  }
+
+  kbd.svelte-lzrjj2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 6px;
+    border: 1px solid var(--meilisearch-border, #e2e8f0);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    background: var(--meilisearch-kbd-bg, #f8fafc);
+  }
+
+  .meilisearch-overlay.svelte-lzrjj2 {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 10vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+
+  .meilisearch-modal.svelte-lzrjj2 {
+    width: 90%;
+    max-width: 600px;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--meilisearch-modal-bg, #fff);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+  }
+
+  .meilisearch-header.svelte-lzrjj2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--meilisearch-border, #e2e8f0);
+    color: var(--meilisearch-text, #64748b);
+  }
+
+  .meilisearch-input.svelte-lzrjj2 {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: var(--meilisearch-input-text, #1e293b);
+  }
+
+  .meilisearch-input.svelte-lzrjj2::placeholder {
+    color: var(--meilisearch-text, #64748b);
+  }
+
+  .meilisearch-close.svelte-lzrjj2 {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .meilisearch-body.svelte-lzrjj2 {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .meilisearch-loading.svelte-lzrjj2,
+  .meilisearch-empty.svelte-lzrjj2 {
+    padding: 24px;
+    text-align: center;
+    color: var(--meilisearch-text, #64748b);
+    font-size: 14px;
+  }
+
+  .meilisearch-result.svelte-lzrjj2 {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.15s;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .meilisearch-result.svelte-lzrjj2:hover {
+    background: var(--meilisearch-result-hover, #f1f5f9);
+  }
+
+  .meilisearch-result-title.svelte-lzrjj2 {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--meilisearch-input-text, #1e293b);
+  }
+
+  .meilisearch-result-title.svelte-lzrjj2 mark {
+    background: var(--meilisearch-highlight, #fbbf24);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .meilisearch-result-content.svelte-lzrjj2 {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--meilisearch-text, #64748b);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .meilisearch-result-content.svelte-lzrjj2 mark {
+    background: var(--meilisearch-highlight, #fbbf24);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .meilisearch-footer.svelte-lzrjj2 {
+    padding: 8px 16px;
+    border-top: 1px solid var(--meilisearch-border, #e2e8f0);
+    font-size: 12px;
+    color: var(--meilisearch-text, #64748b);
+    text-align: right;
+  }
+
+  .meilisearch-footer.svelte-lzrjj2 a:where(.svelte-lzrjj2) {
+    color: var(--meilisearch-link, #6366f1);
+    text-decoration: none;
+  }
+
+  .meilisearch-footer.svelte-lzrjj2 a:where(.svelte-lzrjj2):hover {
+    text-decoration: underline;
+  }
+
+  .dark .meilisearch-trigger.svelte-lzrjj2 {
+    --meilisearch-border: #334155;
+    --meilisearch-bg: #1e293b;
+    --meilisearch-text: #94a3b8;
+    --meilisearch-kbd-bg: #0f172a;
+  }
+
+  .dark .meilisearch-modal.svelte-lzrjj2 {
+    --meilisearch-modal-bg: #1e293b;
+    --meilisearch-border: #334155;
+    --meilisearch-text: #94a3b8;
+    --meilisearch-input-text: #f1f5f9;
+    --meilisearch-result-hover: #334155;
+    --meilisearch-highlight: #d97706;
+    --meilisearch-link: #818cf8;
+  }
+
+=== 4522 packages/meilisearch/src/Search.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { MeiliSearch } from 'meilisearch';
+import { onMount } from 'svelte';
+
+export default function Search($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const {
+			host,
+			apiKey,
+			indexName,
+			placeholder = 'Search...',
+			limit = 10
+		} = $$props;
+
+		let open = false;
+		let query = '';
+		let results = [];
+		let loading = false;
+		let inputEl = void 0;
+		let debounceTimer;
+		let client;
+
+		onMount(() => {
+			client = new MeiliSearch({ host, apiKey });
+
+			function onKeydown(e) {
+				if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+					e.preventDefault();
+					open = !open;
+
+					if (open) {
+						requestAnimationFrame(() => inputEl?.focus());
+					}
+				}
+
+				if (e.key === 'Escape' && open) {
+					open = false;
+				}
+			}
+
+			document.addEventListener('keydown', onKeydown);
+
+			return () => document.removeEventListener('keydown', onKeydown);
+		});
+
+		function handleInput() {
+			if (debounceTimer) clearTimeout(debounceTimer);
+
+			debounceTimer = setTimeout(() => search(), 200);
+		}
+
+		async function search() {
+			if (!client || !query.trim()) {
+				results = [];
+
+				return;
+			}
+
+			loading = true;
+
+			try {
+				const index = client.index(indexName);
+
+				const res = await index.search(query, {
+					limit,
+					attributesToHighlight: ['*'],
+					highlightPreTag: '<mark>',
+					highlightPostTag: '</mark>'
+				});
+
+				results = res.hits.map((hit) => ({
+					id: hit.id,
+					title: hit._formatted?.title || hit.title || '',
+					content: hit._formatted?.content || hit.content || '',
+					url: hit.url || hit.path || '#'
+				}));
+			} catch(e) {
+				console.error('[sveltepress] Meilisearch error:', e);
+				results = [];
+			} finally {
+				loading = false;
+			}
+		}
+
+		function close() {
+			open = false;
+			query = '';
+			results = [];
+		}
+
+		function navigate(url) {
+			close();
+			window.location.href = url;
+		}
+
+		$$renderer.push(`<button class="meilisearch-trigger svelte-lzrjj2"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> <span class="meilisearch-trigger-text svelte-lzrjj2">Search</span> <kbd class="svelte-lzrjj2"><span class="meilisearch-kbd-meta">⌘</span>K</kbd></button> `);
+
+		if (open) {
+			$$renderer.push(`<!--[0--><div class="meilisearch-overlay svelte-lzrjj2"><div class="meilisearch-modal svelte-lzrjj2"><div class="meilisearch-header svelte-lzrjj2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> <input${$.attr('value', query)}${$.attr('placeholder', placeholder)} class="meilisearch-input svelte-lzrjj2" type="text" spellcheck="false"/> <button class="meilisearch-close svelte-lzrjj2"><kbd class="svelte-lzrjj2">Esc</kbd></button></div> <div class="meilisearch-body svelte-lzrjj2">`);
+
+			if (loading) {
+				$$renderer.push(`<!--[0--><div class="meilisearch-loading svelte-lzrjj2">Searching...</div>`);
+			} else if (query && results.length === 0) {
+				$$renderer.push(`<!--[1--><div class="meilisearch-empty svelte-lzrjj2">No results found for "${$.escape(query)}"</div>`);
+			} else {
+				$$renderer.push(`<!--[-1--><!--[-->`);
+
+				const each_array = $.ensure_array_like(results);
+
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let result = each_array[$$index];
+
+					$$renderer.push(`<button class="meilisearch-result svelte-lzrjj2"><div class="meilisearch-result-title svelte-lzrjj2">${$.html(result.title)}</div> `);
+
+					if (result.content) {
+						$$renderer.push(`<!--[0--><div class="meilisearch-result-content svelte-lzrjj2">${$.html(result.content)}</div>`);
+					} else {
+						$$renderer.push('<!--[-1-->');
+					}
+
+					$$renderer.push(`<!--]--></button>`);
+				}
+
+				$$renderer.push(`<!--]-->`);
+			}
+
+			$$renderer.push(`<!--]--></div> <div class="meilisearch-footer svelte-lzrjj2"><span>Powered by <a href="https://www.meilisearch.com" target="_blank" rel="noopener noreferrer" class="svelte-lzrjj2">Meilisearch</a></span></div></div></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+	});
+}
+=== 13380 packages/theme-blog/src/components/GlobalLayout.svelte	css
+
+  /* ── Dark palette (default) ───────────────────────────────── */
+  [data-theme='dark'] .sp-blog-root.svelte-1mzwsy8 {
+    --sp-blog-bg: #1a0a00;
+    --sp-blog-surface: #2d1200;
+    --sp-blog-border: #3f1c04;
+    --sp-blog-text: #fff7ed;
+    --sp-blog-muted: #a16207;
+    --sp-blog-content: #d6d3d1;
+    --sp-blog-primary: #fb923c;
+    --sp-blog-secondary: #dc2626;
+    --sp-font-serif: 'Fraunces Variable', Georgia, serif;
+    --sp-font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  /* ── Light palette (warm cream) ──────────────────────────── */
+  [data-theme='light'] .sp-blog-root.svelte-1mzwsy8 {
+    --sp-blog-bg: #fef9f0;
+    --sp-blog-surface: #fde8c8;
+    --sp-blog-border: #e8d5b0;
+    --sp-blog-text: #1c0a00;
+    --sp-blog-muted: #92400e;
+    --sp-blog-content: #44260a;
+    --sp-blog-primary: #c2410c;
+    --sp-blog-secondary: #dc2626;
+    --sp-font-serif: 'Fraunces Variable', Georgia, serif;
+    --sp-font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  /* ── Base layout ─────────────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 {
+    background: var(--sp-blog-bg, #1a0a00);
+    color: var(--sp-blog-text, #fff7ed);
+    font-family: var(--sp-font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .sp-blog-root.svelte-1mzwsy8 {
+      grid-template-columns: 280px 1fr;
+    }
+    .sp-blog-root.svelte-1mzwsy8 .sp-sidebar {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--sp-blog-bg, #1a0a00);
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  a {
+    color: var(--sp-blog-primary, #fb923c);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Editorial post body (Fraunces) ─────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content {
+    font-family: var(--sp-font-serif);
+    font-variation-settings:
+      'opsz' 14,
+      'wght' 400,
+      'SOFT' 30,
+      'WONK' 0;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.62;
+    color: var(--sp-blog-content);
+    counter-reset: figure;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content p {
+    margin: 0 0 1.15rem;
+  }
+
+  /* Drop cap on the lead paragraph */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content > p:first-of-type::first-letter {
+    font-family: var(--sp-font-serif);
+    font-variation-settings:
+      'opsz' 144,
+      'wght' 700,
+      'SOFT' 100,
+      'WONK' 1;
+    float: left;
+    font-size: 4.5rem;
+    line-height: 0.85;
+    padding: 0.25rem 0.6rem 0 0;
+    color: var(--sp-blog-primary);
+  }
+
+  /* Fraunces display headings — overrides the base PostLayout h2/h3 rules */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content h2,
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content h3 {
+    font-family: var(--sp-font-serif);
+    color: var(--sp-blog-text);
+    letter-spacing: -0.01em;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content h2 {
+    font-variation-settings:
+      'opsz' 72,
+      'wght' 600,
+      'SOFT' 70,
+      'WONK' 1;
+    font-size: 1.625rem;
+    line-height: 1.14;
+    margin: 2rem 0 0.875rem;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content h3 {
+    font-variation-settings:
+      'opsz' 48,
+      'wght' 600,
+      'SOFT' 70,
+      'WONK' 1;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  /* § section glyph divider — replaces the default <hr> */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content hr {
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin: 2rem 0;
+    color: var(--sp-blog-muted);
+    overflow: visible;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content hr::before,
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content hr::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sp-blog-border);
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content hr::after {
+    content: '';
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content hr::before {
+    content: '§';
+    flex: 0 0 auto;
+    height: auto;
+    background: none;
+    order: 0;
+    font-family: var(--sp-font-serif);
+    font-variation-settings:
+      'opsz' 48,
+      'wght' 600,
+      'SOFT' 100,
+      'WONK' 1;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--sp-blog-primary);
+    padding: 0 0.5rem;
+  }
+
+  /* Side-hanging pull quote (inside body column) */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content blockquote.pull {
+    margin: 1.75rem 0;
+    padding: 0.75rem 0 0.75rem 1.25rem;
+    border-left: 3px solid var(--sp-blog-primary);
+    font-family: var(--sp-font-serif);
+    font-variation-settings:
+      'opsz' 60,
+      'wght' 500,
+      'SOFT' 90,
+      'WONK' 1;
+    font-style: italic;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    color: var(--sp-blog-text);
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content blockquote.pull p {
+    margin: 0 0 0.5rem;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content blockquote.pull p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Figures with numbered captions */
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content figure {
+    margin: 2rem 0;
+    counter-increment: figure;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content figure figcaption {
+    margin-top: 0.5rem;
+    font-family: var(--sp-font-serif);
+    font-variation-settings:
+      'opsz' 14,
+      'wght' 400,
+      'SOFT' 60,
+      'WONK' 1;
+    font-style: italic;
+    font-size: 0.8125rem;
+    color: var(--sp-blog-muted);
+    padding-left: 0.875rem;
+    text-indent: -0.875rem;
+  }
+  .sp-blog-root.svelte-1mzwsy8 .sp-post-content figure figcaption::before {
+    content: 'Fig. ' counter(figure, decimal-leading-zero) ' · ';
+    font-family: var(--sp-font-sans);
+    font-style: normal;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sp-blog-primary);
+  }
+
+  .sp-blog-main.svelte-1mzwsy8 {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    min-width: 0;
+  }
+
+  /* ── Shiki dual-theme switching ─────────────────────────── */
+  [data-theme='dark'] .sp-blog-root.svelte-1mzwsy8 .shiki,
+  [data-theme='dark'] .sp-blog-root.svelte-1mzwsy8 .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+
+  /* ── Code block wrapper ─────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block-wrapper {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--sp-blog-border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block pre.shiki {
+    margin: 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block pre.shiki code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    border-radius: 0;
+  }
+
+  /* ── Title bar ──────────────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--title {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sp-blog-muted);
+    background: var(--sp-blog-surface);
+    border: 1px solid var(--sp-blog-border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--title + .svp-code-block {
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* ── Language label ─────────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--lang {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-size: 0.75rem;
+    color: var(--sp-blog-muted);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.2s;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block:hover .svp-code-block--lang {
+    opacity: 0;
+  }
+
+  /* ── Copy button ────────────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--sp-blog-border);
+    border-radius: 6px;
+    background: var(--sp-blog-surface);
+    color: var(--sp-blog-muted);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+    z-index: 10;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block:hover .svp-code-block--copy-btn {
+    opacity: 1;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--copy-btn:hover {
+    border-color: var(--sp-blog-primary);
+    color: var(--sp-blog-primary);
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--copy-btn .svp-code-block--check-icon {
+    display: none;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8
+    .svp-code-block--copy-btn.copied .svp-code-block--copy-icon {
+    display: none;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8
+    .svp-code-block--copy-btn.copied .svp-code-block--check-icon {
+    display: flex;
+    color: #22c55e;
+  }
+
+  /* ── Command overlays ───────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--command-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5em;
+    pointer-events: none;
+  }
+
+  /* Highlight */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--hl {
+    background: rgba(251, 146, 60, 0.15);
+    border-left: 3px solid var(--sp-blog-primary);
+  }
+
+  /* Diff add */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--diff-bg-add {
+    background: rgba(34, 197, 94, 0.15);
+    border-left: 3px solid #22c55e;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--diff-add {
+    position: absolute;
+    left: 6px;
+    color: #22c55e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  /* Diff remove */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--diff-bg-sub {
+    background: rgba(239, 68, 68, 0.15);
+    border-left: 3px solid #ef4444;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--diff-sub {
+    position: absolute;
+    left: 6px;
+    color: #ef4444;
+    font-size: 0.75rem;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  /* Focus — dim overlay for non-focused lines */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--focus {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(1.5px);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block:hover .svp-code-block--focus {
+    opacity: 0;
+  }
+
+  /* ── Line numbers ───────────────────────────────────────── */
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--with-line-numbers pre.shiki {
+    padding-left: 3.5rem;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--line-numbers {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 3rem;
+    text-align: right;
+    padding-right: 12px;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .sp-blog-root.svelte-1mzwsy8 .svp-code-block--line-number-item {
+    height: 1.5em;
+    line-height: 1.5;
+    font-size: 0.875rem;
+    color: var(--sp-blog-muted);
+    opacity: 0.5;
+  }
+
+  /* ── View Transitions — card ↔ post morph ───────────────── */
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+  /* Force the lazy-rendered cards to a rendered state while a cross-doc
+     VT is in flight so their `view-transition-name` elements participate
+     in the "new" snapshot on back-nav. See `onNavigate` above. */
+  html.sp-vt-active .sp-card-large,
+  html.sp-vt-active .sp-card-small {
+    content-visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none !important;
+    }
+  }
+
+=== 3967 packages/theme-blog/src/components/GlobalLayout.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onNavigate } from '$app/navigation';
+import { base } from '$app/paths';
+import { blogConfig } from 'virtual:sveltepress/blog-config';
+import SearchModal from './SearchModal.svelte';
+import Sidebar from './Sidebar.svelte';
+import ThemeToggle from './ThemeToggle.svelte';
+import '@fontsource-variable/fraunces';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+
+export default function GlobalLayout($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const { children, search } = $$props;
+
+		// OG crawlers require absolute URLs; prefer the fully-qualified
+		// `blogConfig.base` when set, else fall back to the subpath base.
+		const ogOrigin = blogConfig.base?.replace(/\/$/, '') ?? base;
+
+		const ogHome = `${ogOrigin}/og/__home.png`;
+
+		// Cross-document view transitions. When the browser supports it and the
+		// user hasn't opted out of motion, wrap each SvelteKit navigation in a
+		// `document.startViewTransition` so elements sharing a `view-transition-name`
+		// (card cover ↔ post hero, card title ↔ post title) morph between pages.
+		//
+		// We toggle `html.sp-vt-active` around the transition because the masonry
+		// cards use `content-visibility: auto`. On back-nav the "new" snapshot is
+		// captured before those off-viewport cards get promoted to rendered, so
+		// their `view-transition-name` elements are absent from the capture and
+		// the morph falls back to a root crossfade. The class lets a global CSS
+		// rule force `content-visibility: visible` for the window of the VT.
+		onNavigate((navigation) => {
+			if (typeof document === 'undefined') return;
+
+			const start = document.startViewTransition;
+
+			if (!start) return;
+			if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+			const root = document.documentElement;
+
+			root.classList.add('sp-vt-active');
+
+			const clear = () => root.classList.remove('sp-vt-active');
+
+			return new Promise((resolve) => {
+				const transition = start.call(document, async () => {
+					resolve();
+					await navigation.complete;
+				});
+
+				transition.finished.then(clear, clear);
+			});
+		});
+
+		let searchOpen = false;
+
+		$.head('1mzwsy8', $$renderer, ($$renderer) => {
+			$$renderer.push(`<meta property="og:site_name"${$.attr('content', blogConfig.title ?? 'Blog')}/> <meta property="og:type" content="website"/> <meta property="og:title"${$.attr('content', blogConfig.title ?? 'Blog')}/> `);
+
+			if (blogConfig.description) {
+				$$renderer.push(`<!--[0--><meta name="description"${$.attr('content', blogConfig.description)}/> <meta property="og:description"${$.attr('content', blogConfig.description)}/>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <meta property="og:image"${$.attr('content', ogHome)}/> <meta name="twitter:card" content="summary_large_image"/> `);
+
+			if (blogConfig.author?.socials?.twitter) {
+				$$renderer.push(`<!--[0--><meta name="twitter:creator"${$.attr('content', `@${blogConfig.author.socials.twitter}`)}/>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+
+			$$renderer.title(($$renderer) => {
+				$$renderer.push(`<title>${$.escape(blogConfig.title ?? 'Blog')}</title>`);
+			});
+		});
+
+		$$renderer.push(`<div class="sp-blog-root svelte-1mzwsy8">`);
+
+		{
+			function toggle($$renderer) {
+				ThemeToggle($$renderer, {});
+			}
+
+			Sidebar($$renderer, {
+				title: blogConfig.title ?? 'Blog',
+				links: blogConfig.navbar ?? [],
+				search,
+				toggle,
+				$$slots: { toggle: true }
+			});
+		}
+
+		$$renderer.push(`<!----> <main class="sp-blog-main svelte-1mzwsy8">`);
+		children?.($$renderer);
+		$$renderer.push(`<!----></main> `);
+		SearchModal($$renderer, { open: searchOpen, onClose: () => searchOpen = false });
+		$$renderer.push(`<!----></div>`);
+	});
+}
+=== 2614 packages/theme-blog/src/components/SearchModal.svelte	css
+
+  .sp-search-backdrop.svelte-ma488q {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .sp-search.svelte-ma488q {
+    position: fixed;
+    top: 10vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(640px, 92vw);
+    z-index: 101;
+    background: var(--sp-blog-surface);
+    border: 1px solid var(--sp-blog-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;
+  }
+  .sp-search__input.svelte-ma488q {
+    padding: 0.9rem 1rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--sp-blog-text);
+    font-size: 1rem;
+    border-bottom: 1px solid var(--sp-blog-border);
+  }
+  .sp-search__results.svelte-ma488q {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    overflow: auto;
+    scrollbar-color: var(--sp-blog-border) transparent;
+    scrollbar-width: thin;
+  }
+  .sp-search__results.svelte-ma488q::-webkit-scrollbar {
+    width: 8px;
+  }
+  .sp-search__results.svelte-ma488q::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sp-search__results.svelte-ma488q::-webkit-scrollbar-thumb {
+    background: var(--sp-blog-border);
+    border-radius: 4px;
+  }
+  .sp-search__results.svelte-ma488q::-webkit-scrollbar-thumb:hover {
+    background: var(--sp-blog-primary);
+  }
+  .sp-search__item.svelte-ma488q {
+    cursor: pointer;
+  }
+  .sp-search__item.svelte-ma488q a:where(.svelte-ma488q) {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    color: var(--sp-blog-content);
+    text-decoration: none;
+    transition:
+      background 0.12s,
+      color 0.12s;
+  }
+  .sp-search__item.is-selected.svelte-ma488q a:where(.svelte-ma488q),
+  .sp-search__item.svelte-ma488q a:where(.svelte-ma488q):hover {
+    background: var(--sp-blog-border);
+    color: var(--sp-blog-primary);
+  }
+  .sp-search__item.is-selected.svelte-ma488q a:where(.svelte-ma488q) strong:where(.svelte-ma488q),
+  .sp-search__item.svelte-ma488q a:where(.svelte-ma488q):hover strong:where(.svelte-ma488q) {
+    color: var(--sp-blog-primary);
+  }
+  .sp-search__item.svelte-ma488q p:where(.svelte-ma488q) {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: var(--sp-blog-muted);
+  }
+  .sp-search__item.svelte-ma488q mark {
+    background: var(--sp-blog-primary);
+    color: var(--sp-blog-bg);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .sp-search__empty.svelte-ma488q {
+    padding: 1rem;
+    color: var(--sp-blog-muted);
+    text-align: center;
+  }
+
+=== 3996 packages/theme-blog/src/components/SearchModal.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { goto } from '$app/navigation';
+import { base } from '$app/paths';
+import { withBase } from '../search-url.js';
+
+export default function SearchModal($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const { open, onClose } = $$props;
+		let query = '';
+		let results = [];
+		let selected = 0;
+		let pagefind = null;
+		let loading = false;
+		let loadError = false;
+		let input = void 0;
+		let timer;
+
+		async function ensureLoaded() {
+			if (pagefind) return;
+
+			loading = true;
+
+			try {
+				// Pagefind runtime sits at {base}/pagefind/ after build. Build the URL
+				// at runtime so Rollup cannot try to resolve it at build time.
+				const url = `${window.location.origin}${base}/pagefind/pagefind.js`;
+
+				// @ts-expect-error — runtime virtual import
+				pagefind = await import(/* @vite-ignore */ url);
+
+				await pagefind.init();
+				loadError = false;
+			} catch(err) {
+				console.warn('[sveltepress] Pagefind runtime failed to load:', err);
+				pagefind = null;
+				loadError = true;
+			} finally {
+				loading = false;
+			}
+		}
+
+		// When the modal opens: load Pagefind, focus input, remember the opener
+		// so we can restore focus on close.
+		// Reset transient search state whenever the modal closes. Without this a
+		// fast-typed search followed by Esc would fire runSearch against a closed
+		// modal, and the next open would flash stale results.
+		async function runSearch(q) {
+			if (!pagefind || !q) {
+				results = [];
+
+				return;
+			}
+
+			const search = await pagefind.search(q);
+			const top = await Promise.all(search.results.slice(0, 10).map((r) => r.data()));
+
+			results = top.map(({ url, meta, excerpt }) => ({ url, meta, excerpt }));
+			selected = 0;
+		}
+
+		function onInput(e) {
+			query = e.target.value;
+			clearTimeout(timer);
+			timer = setTimeout(() => runSearch(query), 200);
+		}
+
+		function onKeydown(e) {
+			if (e.key === 'Escape') {
+				onClose();
+			} else if (e.key === 'ArrowDown') {
+				selected = Math.min(results.length - 1, selected + 1);
+				e.preventDefault();
+			} else if (e.key === 'ArrowUp') {
+				selected = Math.max(0, selected - 1);
+				e.preventDefault();
+			} else if (e.key === 'Enter' && results[selected]) {
+				goto(withBase(results[selected].url, base));
+				onClose();
+			} else if (e.key === 'Tab') {
+				// Focus trap: the dialog has a single focusable control (the input).
+				// Swallowing Tab keeps focus inside the aria-modal dialog.
+				e.preventDefault();
+			}
+		}
+
+		if (open) {
+			$$renderer.push(`<!--[0--><button type="button" class="sp-search-backdrop svelte-ma488q" aria-label="Close search"></button> <div class="sp-search svelte-ma488q" role="dialog" aria-modal="true" aria-label="Search"><input class="sp-search__input svelte-ma488q"${$.attr('placeholder', loading ? 'Loading…' : 'Search posts…')}${$.attr('value', query)}/> `);
+
+			if (results.length) {
+				$$renderer.push(`<!--[0--><ul class="sp-search__results svelte-ma488q"><!--[-->`);
+
+				const each_array = $.ensure_array_like(results);
+
+				for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+					let r = each_array[i];
+
+					$$renderer.push(`<li${$.attr_class('sp-search__item svelte-ma488q', void 0, { 'is-selected': i === selected })}><a${$.attr('href', withBase(r.url, base))} class="svelte-ma488q"><strong class="svelte-ma488q">${$.escape(r.meta?.title ?? r.url)}</strong>  <p class="svelte-ma488q">${$.html(r.excerpt)}</p></a></li>`);
+				}
+
+				$$renderer.push(`<!--]--></ul>`);
+			} else if (loadError && !loading) {
+				$$renderer.push(`<!--[1--><p class="sp-search__empty svelte-ma488q">Search unavailable.</p>`);
+			} else if (query && !loading) {
+				$$renderer.push(`<!--[2--><p class="sp-search__empty svelte-ma488q">No results.</p>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+	});
+}
+=== 348 packages/theme-blog/src/components/SearchModal.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 147,
+			"column": 12,
+			"character": 4087
+		},
+		"end": {
+			"line": 147,
+			"column": 46,
+			"character": 4121
+		}
+	}
+]
+
+=== 942 packages/theme-default/src/components/CodeBlock.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import themeOptions from 'virtual:sveltepress/theme-default';
+
+export default function CodeBlock($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		/**
+		 * @typedef {object} Props
+		 * @property {string} [code] - The code value
+		 * @property {string} [lang] - The language of the code
+		 */
+		/** @type {Props} */
+		let { code = '', lang } = $$props;
+
+		let highlightedCode = '';
+
+		async function loadShikiAndHighlight() {
+			const { codeToHtml } = await import('shiki');
+
+			highlightedCode = await codeToHtml(code, {
+				lang,
+				themes: {
+					dark: themeOptions.highlighter.themeDark ?? 'night-owl',
+					light: themeOptions.highlighter.themeDark ?? 'vitesse-light'
+				}
+			});
+		}
+
+		onMount(() => {
+			loadShikiAndHighlight();
+		});
+
+		$$renderer.push(`<div>${$.html(highlightedCode)}</div>`);
+	});
+}
+=== 6543 packages/theme-default/src/components/GlobalLayout.svelte	css
+
+  main.svelte-vhwo7t {
+    --at-apply: 'pt-[76px] sm:pt-[73px]';
+  }
+  main.without-header.svelte-vhwo7t {
+    --at-apply: 'pt-0';
+  }
+  html {
+    --at-apply: 'scroll-smooth';
+    color-scheme: light;
+    overflow-x: clip;
+    /* reserve the scrollbar gutter on every page so fixed/centered chrome
+       (navbar, search pill) doesn't shift between scrollable and short pages */
+    scrollbar-gutter: stable;
+  }
+  body {
+    /* clip (not hidden): full-bleed vw-sized blocks overflow by the classic
+       scrollbar width; clip removes the wiggle without breaking sticky */
+    overflow-x: clip;
+    --at-apply: 'bg-light-4 dark:bg-zinc-9 text-zinc-7 dark:text-zinc-3 scroll-smooth';
+    font-family:
+      'Inter var experimental',
+      'Inter var',
+      'Inter',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Helvetica,
+      Arial,
+      'Noto Sans',
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol',
+      'Noto Color Emoji';
+  }
+  a {
+    --at-apply: 'text-inherit decoration-none';
+  }
+  sup a {
+    --at-apply: 'c-svp-primary-deep dark:c-svp-primary';
+  }
+  p {
+    --at-apply: 'leading-7';
+  }
+
+  ul {
+    padding-left: 1.25rem;
+    margin: 16px 0;
+    line-height: 1.5em;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  /* Heading ink via a variable at zero specificity (:where), so any
+     utility class — e.g. text-green on a demo heading — wins in BOTH
+     modes. A `.dark h3 { color }` rule would outrank utility classes. */
+  :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--svp-c-heading, #18181b);
+  }
+  code {
+    --at-apply: 'bg-[#ececee] dark:bg-[#2e2e32] dark:text-zinc-3 text-zinc-7 px-[6px] py-[3px] rounded-md break-words text-[0.875em]';
+  }
+  pre.shiki code {
+    --at-apply: 'bg-transparent dark:bg-transparent p-unset block text-[1em]';
+  }
+
+  .svp-code-block-wrapper {
+    --svp-code-bg: #ffffff;
+    --at-apply: 'bg-[var(--svp-code-bg)] sm:rounded-lg text-[14px] mb-8 mx-[-5vw] sm:mx-none b-1 b-solid b-black/8 dark:b-white/8';
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .dark .svp-code-block-wrapper {
+    --svp-code-bg: #1f1f23;
+    box-shadow: none;
+  }
+  .svp-code-block-wrapper--collapsed .svp-code-block {
+    max-height: 400px;
+    overflow-y: hidden;
+  }
+  .svp-code-block-wrapper--collapsed .svp-code-block::after {
+    content: ' ';
+    --at-apply: 'absolute left-0 right-0 bottom-0 h-20 pointer-events-none z-5';
+    background: linear-gradient(transparent, var(--svp-code-bg));
+  }
+  .svp-code-block--expand {
+    --at-apply: 'text-center text-[12px] leading-8 cursor-pointer text-zinc-5 dark:text-zinc-4 b-t-1 b-t-solid b-t-black/5 dark:b-t-white/6 hover:text-svp-primary-deep dark:hover:text-svp-primary transition-colors transition-150 select-none';
+  }
+  
+    .svp-code-block-wrapper:not(.svp-code-block-wrapper--collapsed)
+      .svp-code-block--expand
+   {
+    --at-apply: 'hidden';
+  }
+  .svp-live-code--container {
+    --at-apply: 'mx-[-5vw] sm:mx-none';
+  }
+  .svp-live-code--container .svp-code-block-wrapper {
+    --at-apply: 'mx-none mb-none rounded-b-0 b-t-0 b-x-0 b-b-1 b-b-solid b-b-black/6 dark:b-b-white/8';
+  }
+  .svp-live-code--container .c-expansion .svp-code-block-wrapper {
+    --at-apply: 'rounded-0 b-none';
+  }
+  .svp-code-block {
+    --at-apply: 'relative px-[18px] py-[12px] overflow-auto';
+  }
+  .svp-code-block--title {
+    --at-apply: 'px-[18px] leading-10 font-600 text-[13px] b-b b-b-solid b-b-black/6 dark:b-b-white/8';
+  }
+  .svp-code-block--with-line-numbers {
+    --at-apply: 'pl-10';
+  }
+  .svp-code-block--line-numbers {
+    --at-apply: 'absolute left-0 top-0 bottom-0 py-inherit text-3 text-right text-zinc-4 dark:text-zinc-6 px-2 leading-[21px] b-r-solid b-r b-r-black/5 dark:b-r-white/6';
+    font-family: var(--svp-code-font);
+  }
+  .svp-code-block:hover .svp-code-block--lang {
+    --at-apply: 'opacity-0';
+  }
+  .c-expansion--body .svp-code-block {
+    --at-apply: 'rounded-none';
+  }
+  .svp-live-code--container .c-expansion--title {
+    --at-apply: 'text-[13px] text-zinc-5 dark:text-zinc-4';
+  }
+  .c-expansion--body .svp-code-block-wrapper {
+    --at-apply: 'mb-none';
+  }
+  .svp-code-block--lang {
+    --at-apply: 'absolute top-[7px] right-3 z-100 text-zinc-5 dark:text-zinc-4 text-[11px] leading-none font-500 uppercase tracking-[0.06em] px-1.5 py-1 rounded bg-black/4 dark:bg-white/8 transition-300 transition-opacity';
+  }
+  .svp-code-block--command-line {
+    --at-apply: 'absolute left-0 right-0 z-4 h-[1.5em] pointer-events-none';
+  }
+  .svp-code-block--focus {
+    --at-apply: 'bg-white dark:bg-black pointer-events-none bg-opacity-20 dark:bg-opacity-20 absolute left-0 right-0 z-4 transition-300 transition-opacity';
+    backdrop-filter: blur(1.5px);
+  }
+  .svp-code-block--diff-bg-add {
+    --at-apply: 'bg-emerald-5 bg-opacity-12 dark:bg-emerald-4 dark:bg-opacity-14';
+  }
+  .svp-code-block--diff-bg-sub {
+    --at-apply: 'bg-rose-5 bg-opacity-12 dark:bg-rose-4 dark:bg-opacity-14';
+  }
+  .svp-code-block--with-line-numbers .svp-code-block--diff-add,
+  .svp-code-block--with-line-numbers .svp-code-block--diff-sub {
+    --at-apply: 'pl-8';
+  }
+  .svp-code-block--diff-add {
+    --at-apply: 'text-emerald-6 dark:text-emerald-4';
+  }
+  .svp-code-block--diff-sub {
+    --at-apply: 'text-rose-6 dark:text-rose-4';
+  }
+  .svp-code-block--diff-add,
+  .svp-code-block--diff-sub {
+    --at-apply: 'absolute left-[4px] top-0 bottom-0 leading-[1.5em]';
+    font-family: var(--svp-code-font);
+  }
+  .svp-code-block--hl {
+    --at-apply: 'bg-black dark:bg-white bg-opacity-6 dark:bg-opacity-7';
+  }
+  .svp-code-block:hover .svp-code-block--focus {
+    --at-apply: 'opacity-0';
+  }
+  blockquote {
+    --at-apply: 'border-l-[3px] border-l-solid border-l-gray-3 dark:border-l-zinc-6 m-none pl-4 py-1 my-5 text-gray-6 dark:text-zinc-4';
+  }
+  blockquote p {
+    --at-apply: 'm-none';
+  }
+
+  table {
+    --at-apply: 'border-collapse w-full my-6';
+  }
+  table th {
+    --at-apply: 'text-left px-3 py-2 font-600 border-b-2 border-b-solid border-black/10 dark:border-white/12';
+  }
+  table tbody tr {
+    --at-apply: 'border-t-1 border-t-solid border-black/6 dark:border-white/8';
+  }
+  table tbody tr:hover {
+    --at-apply: 'bg-black/4 dark:bg-white/5';
+  }
+  table tbody tr td {
+    --at-apply: 'px-3 py-2';
+  }
+  .svp-anchor-item {
+    --at-apply: 'relative bottom-[100px]';
+  }
+  .svp-live-code--demo .svp-code-block-wrapper {
+    --at-apply: 'mb-0';
+  }
+
+=== 4765 packages/theme-default/src/components/GlobalLayout.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { afterNavigate, beforeNavigate, onNavigate } from '$app/navigation';
+import { page } from '$app/state';
+import { onMount, setContext } from 'svelte';
+import themeOptions from 'virtual:sveltepress/theme-default';
+import { SVELTEPRESS_CONTEXT_KEY } from '../context';
+import AjaxBar from './AjaxBar.svelte';
+import Backdrop from './Backdrop.svelte';
+import Error from './Error.svelte';
+import GoogleAnalytics from './GoogleAnalytics.svelte';
+
+import {
+	anchors,
+	isDark,
+	navCollapsed,
+	oldScrollY,
+	resolveSidebar,
+	scrollY,
+	showHeader,
+	showLayout,
+	sidebar,
+	sidebarCollapsed
+} from './layout';
+
+import Navbar from './Navbar.svelte';
+import Sidebar from './Sidebar.svelte';
+import Toc from './Toc.svelte';
+import 'virtual:uno.css';
+import '../style.css';
+
+export default function GlobalLayout($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+
+		/**
+		 * @typedef {object} Props
+		 * @property {import('svelte').Snippet} [children] The content of the page
+		 */
+		/** @type {Props & { [key: string]: any }} */
+		const { children, $$slots, $$events, ...rest } = $$props;
+
+		setContext(SVELTEPRESS_CONTEXT_KEY, { isDark });
+		resolveSidebar(page.route.id);
+
+		let ajaxBar = void 0;
+
+		beforeNavigate(() => {
+			ajaxBar?.start();
+		});
+
+		afterNavigate(() => {
+			ajaxBar?.end();
+			$.store_set(sidebarCollapsed, true);
+			$.store_set(navCollapsed, true);
+		});
+
+		// Cross-page view transition: the brand logo and the search pill morph
+		// smoothly between their home/docs positions (see the `svp-nav-vt` rules
+		// in style.css). The page itself still swaps instantly.
+		onNavigate((navigation) => {
+			if (!document.startViewTransition) return;
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+			return new Promise((resolve) => {
+				document.documentElement.classList.add('svp-nav-vt');
+
+				const transition = document.startViewTransition(async () => {
+					resolve();
+					await navigation.complete;
+				});
+
+				transition.finished.finally(() => {
+					document.documentElement.classList.remove('svp-nav-vt');
+				});
+			});
+		});
+
+		let pwaComponent = void 0;
+
+		// Delegated handler for the "Expand code" bar on collapsed long code
+		// blocks — the bar is emitted by the markdown pipeline as plain HTML.
+		function handleCodeExpand(e) {
+			if (e.type === 'keyup' && e.key !== 'Enter') return;
+
+			const trigger = e.target?.closest?.('.svp-code-block--expand');
+
+			if (trigger) {
+				const wrapper = trigger.closest('.svp-code-block-wrapper');
+
+				wrapper?.classList.remove('svp-code-block-wrapper--collapsed');
+			}
+		}
+
+		onMount(async () => {
+			if (themeOptions.pwa) pwaComponent = (await import('./pwa/Pwa.svelte')).default;
+		});
+
+		// eslint-disable-next-line no-unused-expressions
+		rest;
+
+		if ($.store_get($$store_subs ??= {}, '$showHeader', showHeader)) {
+			$$renderer.push('<!--[0-->');
+			Navbar($$renderer, {});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (page.error) {
+			$$renderer.push('<!--[0-->');
+			Error($$renderer, { error: page.error });
+		} else if ($.store_get($$store_subs ??= {}, '$showLayout', showLayout) === false) {
+			$$renderer.push('<!--[1-->');
+			children?.($$renderer);
+			$$renderer.push(`<!---->`);
+		} else {
+			$$renderer.push(`<!--[-1--><main${$.attr_class('svelte-vhwo7t', void 0, {
+				'without-header': $.store_get($$store_subs ??= {}, '$showHeader', showHeader) === false
+			})}>`);
+
+			AjaxBar($$renderer, {});
+			$$renderer.push(`<!----> `);
+
+			if ($.store_get($$store_subs ??= {}, '$sidebar', sidebar)) {
+				$$renderer.push('<!--[0-->');
+				Sidebar($$renderer, {});
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			Backdrop($$renderer, {
+				show: !$.store_get($$store_subs ??= {}, '$navCollapsed', navCollapsed),
+				top: '56px',
+				zIndex: 887
+			});
+
+			$$renderer.push(`<!----> `);
+			children?.($$renderer);
+			$$renderer.push(`<!----> `);
+
+			Toc($$renderer, {
+				anchors: $.store_get($$store_subs ??= {}, '$anchors', anchors)
+			});
+
+			$$renderer.push(`<!----> `);
+			GoogleAnalytics($$renderer, {});
+			$$renderer.push(`<!----> `);
+
+			if (pwaComponent) {
+				$$renderer.push('<!--[0-->');
+
+				const SvelteComponent = pwaComponent;
+
+				if (SvelteComponent) {
+					$$renderer.push('<!--[-->');
+					SvelteComponent($$renderer, {});
+					$$renderer.push('<!--]-->');
+				} else {
+					$$renderer.push('<!--[!-->');
+					$$renderer.push('<!--]-->');
+				}
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></main>`);
+		}
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 1426 packages/theme-default/src/components/GlobalLayout.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `rest`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 92,
+			"column": 2,
+			"character": 2686
+		},
+		"end": {
+			"line": 92,
+			"column": 6,
+			"character": 2690
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 110,
+			"column": 8,
+			"character": 3008
+		},
+		"end": {
+			"line": 110,
+			"column": 52,
+			"character": 3052
+		}
+	},
+	{
+		"code": "event_directive_deprecated",
+		"message": "Using `on:close` to listen to component events is deprecated. Use a callback prop instead\nhttps://svelte.dev/e/event_directive_deprecated",
+		"start": {
+			"line": 117,
+			"column": 6,
+			"character": 3185
+		},
+		"end": {
+			"line": 117,
+			"column": 45,
+			"character": 3224
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 128,
+			"column": 6,
+			"character": 3382
+		},
+		"end": {
+			"line": 128,
+			"column": 45,
+			"character": 3421
+		}
+	}
+]
+
+=== 1983 packages/theme-default/src/components/Navbar.svelte	css
+
+  /* The bar is opaque on purpose: a translucent bar let high-contrast content
+     (big headings, code) read through as a ghost image while scrolling, and
+     the colors here already match the page background, so translucency bought
+     nothing but that artifact. */
+  .header.svelte-1mx54u2 {
+    --at-apply: 'transition-transform fixed top-0 left-0 right-0 sm:h-[73px] z-888 bg-[#f6f6f6] dark:bg-[#18181b] b-b-1 b-b-solid b-b-black/5 dark:b-b-white/8';
+  }
+  .hidden-in-mobile.svelte-1mx54u2 {
+    --at-apply: 'translate-y-[-100%] sm:translate-y-0';
+  }
+  /* Mobile always shows the brand mark (wordmark hidden to save space);
+     desktop shows the full logo only on home/error, elsewhere it lives in
+     the sidebar. */
+  .logo-container.svelte-1mx54u2 {
+    --at-apply: 'block';
+  }
+  .logo-container.svelte-1mx54u2:not(.desktop-visible) {
+    --at-apply: 'sm:hidden';
+  }
+  .logo-container.svelte-1mx54u2 .title {
+    --at-apply: 'hidden sm:inline';
+  }
+  .header-inner.svelte-1mx54u2 {
+    --at-apply: 'sm:max-w-[1440px] box-border sm:px-6 h-full flex items-stretch justify-between mx-auto';
+  }
+  .left.svelte-1mx54u2 {
+    --at-apply: 'flex items-center';
+  }
+  .doc-search.svelte-1mx54u2 {
+    --at-apply: 'flex-grow flex items-center relative transition-300 transition-left ease-out';
+  }
+  .doc-search.is-home.svelte-1mx54u2 {
+    --at-apply: 'left-2';
+  }
+  /* On docs pages the sidebar panel (incl. its logo row) paints over the
+     header's left zone, so the pill starts just right of the sidebar edge —
+     i.e. aligned with the content area. */
+  .doc-search.move.svelte-1mx54u2 {
+    --at-apply: 'sm:left-[calc(min(25vw,288px)-8px)]';
+  }
+
+  .navbar-pc.svelte-1mx54u2 {
+    --at-apply: 'items-stretch flex';
+  }
+  .nav-links.svelte-1mx54u2 {
+    --at-apply: 'flex items-stretch flex-grow justify-end';
+  }
+
+  .navbar-pc.svelte-1mx54u2 .nav-item:not(.nav-item--icon),
+  .navbar-pc.svelte-1mx54u2 .nav-item--user-icon {
+    --at-apply: 'hidden sm:flex';
+  }
+
+=== 4708 packages/theme-default/src/components/Navbar.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { page } from '$app/state';
+import { onMount } from 'svelte';
+import themeOptions from 'virtual:sveltepress/theme-default';
+import Discord from './icons/Discord.svelte';
+import Github from './icons/Github.svelte';
+import { scrollDirection } from './layout';
+import Logo from './Logo.svelte';
+import MobileSubNav from './MobileSubNav.svelte';
+import NavbarMobile from './NavbarMobile.svelte';
+import NavItem from './NavItem.svelte';
+import ToggleDark from './ToggleDark.svelte';
+
+export default function Navbar($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		const routeId = $.derived(() => page.route.id);
+		const isHome = $.derived(() => routeId() === '/');
+		const hasError = $.derived(() => page.error);
+		let docsearchComponent = void 0;
+		let searchComponent = void 0;
+
+		onMount(async () => {
+			// Load custom search component if it's a string path
+			if (themeOptions.search && typeof themeOptions.search === 'string') {
+				try {
+					searchComponent = (await import(/* @vite-ignore */ themeOptions.search)).default;
+				} catch(e) {
+					console.error('[sveltepress] Failed to load custom search component:', e);
+				}
+			}
+
+			// Load docsearch if no custom search is provided
+			if (themeOptions.docsearch && !themeOptions.search) {
+				try {
+					docsearchComponent = (await import('@sveltepress/docsearch/Search.svelte')).default;
+				} catch(e) {
+					console.error('[sveltepress] Failed to load docsearch component:', e);
+				}
+			}
+		});
+
+		$$renderer.push(`<header${$.attr_class('header svelte-1mx54u2', void 0, {
+			'hidden-in-mobile': $.store_get($$store_subs ??= {}, '$scrollDirection', scrollDirection) === 'down'
+		})}><div class="header-inner svelte-1mx54u2"><div class="left svelte-1mx54u2">`);
+
+		NavbarMobile($$renderer, {});
+		$$renderer.push(`<!----> <div${$.attr_class('logo-container svelte-1mx54u2', void 0, { 'desktop-visible': hasError() || isHome() })}>`);
+		Logo($$renderer, {});
+		$$renderer.push(`<!----></div></div> `);
+
+		if (searchComponent || themeOptions.search && typeof themeOptions.search !== 'string') {
+			$$renderer.push(`<!--[0--><div${$.attr_class('doc-search svelte-1mx54u2', void 0, { 'is-home': isHome(), 'move': !isHome() && !hasError() })}>`);
+
+			if (searchComponent || themeOptions.search) {
+				$$renderer.push('<!--[-->');
+				(searchComponent || themeOptions.search)($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+		} else if (themeOptions.docsearch && docsearchComponent) {
+			$$renderer.push(`<!--[1--><div${$.attr_class('doc-search svelte-1mx54u2', void 0, { 'is-home': isHome(), 'move': !isHome() && !hasError() })}>`);
+
+			if (docsearchComponent) {
+				$$renderer.push('<!--[-->');
+				docsearchComponent($$renderer, $.spread_props([themeOptions.docsearch]));
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+
+			$$renderer.push(`</div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> <nav class="nav-links svelte-1mx54u2" aria-label="Menu"><div class="navbar-pc svelte-1mx54u2"><div class="sm:flex none"><!--[-->`);
+
+		const each_array = $.ensure_array_like(themeOptions.navbar);
+
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let navItem = each_array[$$index];
+
+			NavItem($$renderer, $.spread_props([navItem]));
+		}
+
+		$$renderer.push(`<!--]--></div> `);
+
+		if (themeOptions.github) {
+			$$renderer.push('<!--[0-->');
+
+			NavItem($$renderer, {
+				to: themeOptions.github,
+				external: true,
+				icon: true,
+				builtInIcon: true,
+				title: 'Github',
+				children: ($$renderer) => {
+					Github($$renderer, {});
+				},
+				$$slots: { default: true }
+			});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (themeOptions.discord) {
+			$$renderer.push('<!--[0-->');
+
+			NavItem($$renderer, {
+				to: themeOptions.discord,
+				external: true,
+				icon: true,
+				builtInIcon: true,
+				title: 'Discord',
+				children: ($$renderer) => {
+					Discord($$renderer, {});
+				},
+				$$slots: { default: true }
+			});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+		ToggleDark($$renderer, {});
+		$$renderer.push(`<!----></div></nav></div> `);
+
+		if (!isHome()) {
+			$$renderer.push('<!--[0-->');
+			MobileSubNav($$renderer, {});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></header>`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 2051 packages/theme-default/src/components/Navbar.svelte	warnings.json
+[
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 49,
+			"column": 23,
+			"character": 1603
+		},
+		"end": {
+			"line": 49,
+			"column": 75,
+			"character": 1655
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 53,
+			"column": 34,
+			"character": 1766
+		},
+		"end": {
+			"line": 53,
+			"column": 76,
+			"character": 1808
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 59,
+			"column": 8,
+			"character": 1964
+		},
+		"end": {
+			"line": 59,
+			"column": 30,
+			"character": 1986
+		}
+	},
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 63,
+			"column": 8,
+			"character": 2072
+		},
+		"end": {
+			"line": 63,
+			"column": 74,
+			"character": 2138
+		}
+	},
+	{
+		"code": "class_directive_deprecated",
+		"message": "`class:` directives are deprecated. Use a `class` attribute with an object or array instead\nhttps://svelte.dev/e/class_directive_deprecated",
+		"start": {
+			"line": 67,
+			"column": 8,
+			"character": 2231
+		},
+		"end": {
+			"line": 67,
+			"column": 30,
+			"character": 2253
+		}
+	},
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 71,
+			"column": 8,
+			"character": 2339
+		},
+		"end": {
+			"line": 74,
+			"column": 10,
+			"character": 2441
+		}
+	}
+]
+
+=== 143 packages/theme-default/src/components/ToggleDark.svelte	css
+
+  .toggle.svelte-1un7iyc {
+    --at-apply: 'h-[28px] text-[24px] cursor-pointer px-3 flex items-center h-100% hover:opacity-80 relative';
+  }
+
+=== 5844 packages/theme-default/src/components/ToggleDark.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { browser } from '$app/environment';
+import { onMount, tick } from 'svelte';
+import themeOptions from 'virtual:sveltepress/theme-default';
+import Moon from './icons/Moon.svelte';
+import Sun from './icons/Sun.svelte';
+import SystemDefault from './icons/SystemDefault.svelte';
+import { darkMode, isDark } from './layout';
+
+export default function ToggleDark($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		const key = 'SVELTEPRESS_DARK_MODE';
+		const themeColor = themeOptions.themeColor || { light: '#fff', dark: '#000' };
+
+		function addOrRemoveClass() {
+			localStorage.setItem(key, $.store_get($$store_subs ??= {}, '$darkMode', darkMode));
+
+			if ($.store_get($$store_subs ??= {}, '$isDark', isDark)) {
+				document.querySelector('html').classList.add('dark');
+
+				if (themeColor) {
+					document.getElementById('theme-color')?.setAttribute('content', themeColor.dark);
+				}
+			} else {
+				document.querySelector('html').classList.remove('dark');
+
+				if (themeColor) {
+					document.getElementById('theme-color')?.setAttribute('content', themeColor.light);
+				}
+			}
+		}
+
+		function toggle(evt) {
+			const isAppearanceTransition = document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (!isAppearanceTransition) {
+				if (darkMode === 'light') {
+					$.store_set(darkMode, 'dark');
+					$.store_set(isDark, true);
+				} else if (darkMode === 'dark') {
+					$.store_set(darkMode, 'auto');
+					$.store_set(isDark, window.matchMedia('(prefers-color-scheme: dark)').matches);
+				} else if (darkMode === 'auto') {
+					$.store_set(darkMode, 'light');
+					$.store_set(isDark, false);
+				}
+
+				addOrRemoveClass();
+
+				return;
+			}
+
+			const x = evt.clientX;
+			const y = evt.clientY;
+			const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+			let needTransition = false;
+
+			if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'light') {
+				$.store_set(darkMode, 'dark');
+				$.store_set(isDark, true);
+				needTransition = true;
+			} else if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'dark') {
+				$.store_set(darkMode, 'auto');
+				$.store_set(isDark, window.matchMedia('(prefers-color-scheme: dark)').matches);
+				needTransition = !$.store_get($$store_subs ??= {}, '$isDark', isDark);
+			} else if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'auto') {
+				$.store_set(darkMode, 'light');
+				$.store_set(isDark, false);
+				needTransition = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			}
+
+			if (!needTransition) {
+				tick().then(addOrRemoveClass);
+
+				return;
+			}
+
+			const transition = document.startViewTransition(async () => {
+				await tick();
+				addOrRemoveClass();
+			});
+
+			transition.ready.then(() => {
+				const clipPath = [
+					`circle(0px at ${x}px ${y}px)`,
+					`circle(${endRadius}px at ${x}px ${y}px)`
+				];
+
+				document.documentElement.animate(
+					{
+						clipPath: $.store_get($$store_subs ??= {}, '$isDark', isDark) ? [...clipPath].reverse() : clipPath
+					},
+					{
+						duration: 400,
+						easing: $.store_get($$store_subs ??= {}, '$isDark', isDark) ? 'ease-out' : 'ease-in',
+						pseudoElement: $.store_get($$store_subs ??= {}, '$isDark', isDark)
+							? '::view-transition-old(root)'
+							: '::view-transition-new(root)'
+					}
+				);
+			});
+		}
+
+		function handleColorSchemeChange(e) {
+			if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'auto') {
+				if (e.matches) {
+					$.store_set(isDark, true);
+				} else {
+					$.store_set(isDark, false);
+				}
+
+				addOrRemoveClass();
+			}
+		}
+
+		let mediaQuery;
+
+		if (browser) {
+			let storedMode = window.localStorage.getItem(key);
+
+			if (storedMode !== 'light' && storedMode !== 'dark' && storedMode !== 'auto') {
+				storedMode = 'auto';
+				window.localStorage.setItem(key, storedMode);
+			}
+
+			$.store_set(darkMode, storedMode);
+			mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+			handleColorSchemeChange(mediaQuery);
+		}
+
+		onMount(() => {
+			mediaQuery?.addEventListener('change', handleColorSchemeChange);
+
+			return () => {
+				mediaQuery?.removeEventListener('change', handleColorSchemeChange);
+			};
+		});
+
+		$.head('1un7iyc', $$renderer, ($$renderer) => {
+			$$renderer.push(`<meta id="theme-color" name="theme-color"${$.attr('content', themeColor.light || '#fff')}/> ${$.html(`
+<${'script'}>
+  const themeColor = JSON.parse('${JSON.stringify(themeColor)}')
+  const storedMode = window.localStorage.getItem('${key}')
+  if (storedMode === 'dark' || (storedMode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.querySelector('html').classList.add('dark')
+    document.getElementById('theme-color')?.setAttribute('content', themeColor ? themeColor.dark : '#ffffff')
+  }
+  else {
+    document.querySelector('html').classList.remove('dark')
+    document.getElementById('theme-color')?.setAttribute('content', themeColor ? themeColor.light : '#ffffff')
+  }
+</${'script'}>`)}`);
+		});
+
+		$$renderer.push(`<div class="toggle svelte-1un7iyc" aria-label="Toggle dark mode" role="button" tabindex="0">`);
+
+		if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'auto') {
+			$$renderer.push('<!--[0-->');
+			SystemDefault($$renderer, {});
+		} else if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'dark') {
+			$$renderer.push('<!--[1-->');
+			Moon($$renderer, {});
+		} else if ($.store_get($$store_subs ??= {}, '$darkMode', darkMode) === 'light') {
+			$$renderer.push('<!--[2-->');
+			Sun($$renderer, {});
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 1436 packages/theme-default/src/components/pwa/Pwa.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import themeOptions from 'virtual:sveltepress/theme-default';
+import { isDark } from '../layout';
+
+export default function Pwa($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		var $$store_subs;
+		let ReloadPrompt = void 0;
+		let webManifest = void 0;
+
+		onMount(async () => {
+			if (themeOptions.pwa) {
+				const { pwaInfo } = await import('virtual:pwa-info');
+
+				webManifest = pwaInfo ? pwaInfo.webManifest.linkTag : '';
+
+				if (pwaInfo) {
+					ReloadPrompt = (await import('./ReloadPrompt.svelte')).default;
+				}
+			}
+		});
+
+		$.head('172e0tx', $$renderer, ($$renderer) => {
+			if (themeOptions?.pwa?.darkManifest && $.store_get($$store_subs ??= {}, '$isDark', isDark)) {
+				$$renderer.push(`<!--[0--><meta rel="manifest"${$.attr('href', themeOptions.pwa.darkManifest)}/>`);
+			} else {
+				$$renderer.push(`<!--[-1-->${$.html(webManifest)}`);
+			}
+
+			$$renderer.push(`<!--]-->`);
+		});
+
+		if (ReloadPrompt) {
+			$$renderer.push('<!--[0-->');
+
+			if (ReloadPrompt) {
+				$$renderer.push('<!--[-->');
+				ReloadPrompt($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]-->`);
+
+		if ($$store_subs) $.unsubscribe_stores($$store_subs);
+	});
+}
+=== 872 packages/twoslash/src/components/FloatingWrapper.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function FloatingWrapper($$renderer, $$props) {
+	const { children, floatingContent, $$slots, $$events, ...rest } = $$props;
+
+	$.await($$renderer, import('./Floating.svelte'), () => {}, ({ default: Comp }) => {
+		{
+			function content($$renderer) {
+				floatingContent?.($$renderer);
+				$$renderer.push(`<!---->`);
+			}
+
+			if (Comp) {
+				$$renderer.push('<!--[-->');
+
+				Comp($$renderer, $.spread_props([
+					rest,
+					{
+						content,
+						children: ($$renderer) => {
+							children?.($$renderer);
+							$$renderer.push(`<!---->`);
+						},
+						$$slots: { content: true, default: true }
+					}
+				]));
+
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		}
+	});
+
+	$$renderer.push(`<!--]-->`);
+}
+=== 348 packages/twoslash/src/components/FloatingWrapper.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 7,
+			"column": 0,
+			"character": 147
+		},
+		"end": {
+			"line": 14,
+			"column": 8,
+			"character": 347
+		}
+	}
+]
+

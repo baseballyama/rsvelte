@@ -1,0 +1,5503 @@
+# rsvelte pack 1
+=== 185 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	css
+
+	/* Highlight line */
+	.prose-pre .shiki .line.highlight {
+		background-color: var(--color-surface-100-900);
+		width: calc(100% + 2rem);
+		margin-left: -1rem;
+		padding-left: 1rem;
+	}
+
+=== 3293 sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Pre[$.FILENAME] = 'sites/plus.skeleton.dev/src/lib/components/markdown/overrides/pre.svelte';
+
+import * as $ from 'svelte/internal/client';
+import CopyIcon from '@lucide/svelte/icons/copy';
+import ThumbsUpIcon from '@lucide/svelte/icons/thumbs-up';
+
+var rest_excludes = new Set([
+	'$$slots',
+	'$$events',
+	'$$legacy',
+	'children',
+	'filename',
+	'highlights',
+	'language'
+]);
+
+var root = $.add_locations($.from_html(`<header class="pb-2 flex justify-between items-center"><span class="text-xs opacity-50"> </span> <button class="btn-icon btn-icon-sm preset-outlined-surface-200-800 hover:preset-tonal"><!></button></header>`), Pre[$.FILENAME], [[37, 2, [[38, 3], [39, 3]]]]);
+var root_1 = $.add_locations($.from_html(`<div class="prose-pre shadow-lg"><!> <pre><!></pre></div>`), Pre[$.FILENAME], [[35, 0, [[48, 1]]]]);
+
+export default function Pre($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Pre);
+
+	const rest = $.rest_props($$props, rest_excludes, 'rest');
+	let preRef = $.tag($.state(void 0), 'preRef');
+	let copied = $.tag($.state(false), 'copied');
+
+	$.user_effect(() => {
+		if (!$.get(copied)) return;
+
+		const timeout = setTimeout(() => $.set(copied, false), 2000);
+
+		return () => clearTimeout(timeout);
+	});
+
+	async function copyCode() {
+		const code = $.get(preRef)?.textContent;
+
+		if (!code) return;
+
+		(await $.track_reactivity_loss(navigator.clipboard.writeText(code)))();
+		$.set(copied, true);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_1();
+	var node = $.child(div);
+
+	{
+		var consequent_1 = ($$anchor) => {
+			var header = root();
+			var span = $.child(header);
+			var text = $.only_child(span, true);
+			var button = $.sibling(span, 2);
+			var node_1 = $.child(button);
+
+			{
+				var consequent = ($$anchor) => {
+					$.add_svelte_meta(() => ThumbsUpIcon($$anchor, {}), 'component', Pre, 41, 5, { componentTag: 'ThumbsUpIcon' });
+				};
+
+				var alternate = ($$anchor) => {
+					$.add_svelte_meta(() => CopyIcon($$anchor, {}), 'component', Pre, 43, 5, { componentTag: 'CopyIcon' });
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_1, ($$render) => {
+						if ($.get(copied)) $$render(consequent); else $$render(alternate, -1);
+					}),
+					'if',
+					Pre,
+					40,
+					4
+				);
+			}
+
+			$.reset(button);
+			$.reset(header);
+			$.template_effect(() => $.set_text(text, $$props.filename ?? $$props.language));
+			$.delegated('click', button, copyCode);
+			root.hydrate_assign_locations(header);
+			$.append($$anchor, header);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if ($$props.filename || $$props.language) $$render(consequent_1);
+			}),
+			'if',
+			Pre,
+			36,
+			1
+		);
+	}
+
+	var pre = $.sibling(node, 2);
+
+	$.attribute_effect(pre, () => ({ ...rest, style: 'white-space: pre-wrap;' }));
+
+	var node_2 = $.child(pre);
+
+	$.add_svelte_meta(() => $.snippet(node_2, () => $$props.children ?? $.noop), 'render', Pre, 48, 66, { snippetName: 'children' });
+	$.reset(pre);
+	$.bind_this(pre, ($$value) => $.set(preRef, $$value), () => $.get(preRef));
+	$.reset(div);
+	root_1.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 17163 sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Preview[$.FILENAME] = 'sites/plus.skeleton.dev/src/lib/components/utlity/preview.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { resolve } from '$app/paths';
+import Code from '../code/code.svelte';
+import DecorStripes from '../layout/decor-stripes.svelte';
+import CopyIcon from '@lucide/svelte/icons/copy';
+import LockIcon from '@lucide/svelte/icons/lock';
+import MoonIcon from '@lucide/svelte/icons/moon';
+import SunIcon from '@lucide/svelte/icons/sun';
+import ThumbsUpIcon from '@lucide/svelte/icons/thumbs-up';
+import { SegmentedControl } from '@skeletonlabs/skeleton-svelte';
+
+var root = $.add_locations($.from_html(`<span class="badge preset-tonal">Preview</span>`), Preview[$.FILENAME], [[57, 15]]);
+var root_1 = $.from_html(`<!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!> <!>`, 1);
+var root_4 = $.from_html(`<!> <!>`, 1);
+var root_5 = $.from_html(`<!> <!>`, 1);
+var root_6 = $.from_html(`<!> <!> <!>`, 1);
+var root_7 = $.add_locations($.from_html(`<!> <span class="vr"></span> <button type="button" class="btn-icon preset-outlined-surface-200-800 hover:preset-tonal" title="Copy Code" aria-label="Copy Code"><!></button>`, 1), Preview[$.FILENAME], [[99, 4], [102, 4]]);
+var root_8 = $.add_locations($.from_html(`<a class="btn preset-tonal"><!> <span>Unlock Block</span></a>`), Preview[$.FILENAME], [[116, 4, [[118, 5]]]]);
+var root_9 = $.add_locations($.from_html(`<div class="space-y-4"><header class="flex justify-between items-center gap-4"><div class="flex items-center gap-2"><h2 class="text-xl font-medium"> </h2> <!></div> <div class="flex items-center gap-2"><!> <span class="vr hidden md:inline-block"></span> <!></div></header> <!></div>`), Preview[$.FILENAME], [[51, 0, [[53, 1, [[55, 2, [[56, 3]]], [61, 2, [[81, 3]]]]]]]]);
+
+export default function Preview($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Preview);
+
+	const title = $.prop($$props, 'title', 3, '(Title Missing)'),
+		code = $.prop($$props, 'code', 3, '(Code Missing)'),
+		locked = $.prop($$props, 'locked', 3, false);
+
+	let view = $.tag($.state('preview'), 'view');
+	let mode = $.tag($.state(null), 'mode');
+	let copied = $.tag($.state(false), 'copied');
+
+	// Default OS preference, keep in sync with OS changes.
+	$.user_effect(() => {
+		const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+		$.set(mode, mq.matches ? 'dark' : 'light', true);
+
+		const handler = (e) => $.set(mode, e.matches ? 'dark' : 'light', true);
+
+		mq.addEventListener('change', handler);
+
+		return () => mq.removeEventListener('change', handler);
+	});
+
+	$.user_effect(() => {
+		if (!$.get(copied)) return;
+
+		const timeout = setTimeout(() => $.set(copied, false), 2000);
+
+		return () => clearTimeout(timeout);
+	});
+
+	async function copyCode() {
+		if (!code()) return;
+
+		(await $.track_reactivity_loss(navigator.clipboard.writeText(code())))();
+		$.set(copied, true);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_9();
+	var header = $.child(div);
+	var div_1 = $.child(header);
+	var h2 = $.child(div_1);
+	var text = $.only_child(h2, true);
+	var node = $.sibling(h2, 2);
+
+	{
+		var consequent = ($$anchor) => {
+			var span = root();
+
+			root.hydrate_assign_locations(span);
+			$.append($$anchor, span);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node, ($$render) => {
+				if (locked()) $$render(consequent);
+			}),
+			'if',
+			Preview,
+			57,
+			3
+		);
+	}
+
+	$.reset(div_1);
+
+	var div_2 = $.sibling(div_1, 2);
+	var node_1 = $.child(div_2);
+
+	$.add_svelte_meta(
+		() => SegmentedControl(node_1, {
+			get value() {
+				return $.get(mode);
+			},
+			onValueChange: (details) => $.set(mode, details.value ?? 'light', true),
+			class: 'hidden md:block',
+			children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+				var fragment = $.comment();
+				var node_2 = $.first_child(fragment);
+
+				$.add_svelte_meta(
+					() => $.component(node_2, () => SegmentedControl.Control, ($$anchor, SegmentedControl_Control) => {
+						SegmentedControl_Control($$anchor, {
+							class: 'p-1',
+							children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+								var fragment_1 = root_3();
+								var node_3 = $.first_child(fragment_1);
+
+								$.add_svelte_meta(
+									() => $.component(node_3, () => SegmentedControl.Indicator, ($$anchor, SegmentedControl_Indicator) => {
+										SegmentedControl_Indicator($$anchor, {});
+									}),
+									'component',
+									Preview,
+									69,
+									5,
+									{ componentTag: 'SegmentedControl.Indicator' }
+								);
+
+								var node_4 = $.sibling(node_3, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_4, () => SegmentedControl.Item, ($$anchor, SegmentedControl_Item) => {
+										SegmentedControl_Item($$anchor, {
+											value: 'light',
+											class: 'btn-xs',
+											children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+												var fragment_2 = root_1();
+												var node_5 = $.first_child(fragment_2);
+
+												$.add_svelte_meta(
+													() => $.component(node_5, () => SegmentedControl.ItemText, ($$anchor, SegmentedControl_ItemText) => {
+														SegmentedControl_ItemText($$anchor, {
+															children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+																$.add_svelte_meta(() => SunIcon($$anchor, { class: 'size-elem-xs' }), 'component', Preview, 71, 33, { componentTag: 'SunIcon' });
+															}),
+															$$slots: { default: true }
+														});
+													}),
+													'component',
+													Preview,
+													71,
+													6,
+													{ componentTag: 'SegmentedControl.ItemText' }
+												);
+
+												var node_6 = $.sibling(node_5, 2);
+
+												$.add_svelte_meta(
+													() => $.component(node_6, () => SegmentedControl.ItemHiddenInput, ($$anchor, SegmentedControl_ItemHiddenInput) => {
+														SegmentedControl_ItemHiddenInput($$anchor, {});
+													}),
+													'component',
+													Preview,
+													72,
+													6,
+													{ componentTag: 'SegmentedControl.ItemHiddenInput' }
+												);
+
+												$.append($$anchor, fragment_2);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Preview,
+									70,
+									5,
+									{ componentTag: 'SegmentedControl.Item' }
+								);
+
+								var node_7 = $.sibling(node_4, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_7, () => SegmentedControl.Item, ($$anchor, SegmentedControl_Item_1) => {
+										SegmentedControl_Item_1($$anchor, {
+											value: 'dark',
+											class: 'btn-xs',
+											children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+												var fragment_4 = root_2();
+												var node_8 = $.first_child(fragment_4);
+
+												$.add_svelte_meta(
+													() => $.component(node_8, () => SegmentedControl.ItemText, ($$anchor, SegmentedControl_ItemText_1) => {
+														SegmentedControl_ItemText_1($$anchor, {
+															children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+																$.add_svelte_meta(() => MoonIcon($$anchor, { class: 'size-elem-xs' }), 'component', Preview, 75, 33, { componentTag: 'MoonIcon' });
+															}),
+															$$slots: { default: true }
+														});
+													}),
+													'component',
+													Preview,
+													75,
+													6,
+													{ componentTag: 'SegmentedControl.ItemText' }
+												);
+
+												var node_9 = $.sibling(node_8, 2);
+
+												$.add_svelte_meta(
+													() => $.component(node_9, () => SegmentedControl.ItemHiddenInput, ($$anchor, SegmentedControl_ItemHiddenInput_1) => {
+														SegmentedControl_ItemHiddenInput_1($$anchor, {});
+													}),
+													'component',
+													Preview,
+													76,
+													6,
+													{ componentTag: 'SegmentedControl.ItemHiddenInput' }
+												);
+
+												$.append($$anchor, fragment_4);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Preview,
+									74,
+									5,
+									{ componentTag: 'SegmentedControl.Item' }
+								);
+
+								$.append($$anchor, fragment_1);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					Preview,
+					68,
+					4,
+					{ componentTag: 'SegmentedControl.Control' }
+				);
+
+				$.append($$anchor, fragment);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Preview,
+		63,
+		3,
+		{ componentTag: 'SegmentedControl' }
+	);
+
+	var node_10 = $.sibling(node_1, 4);
+
+	{
+		var consequent_2 = ($$anchor) => {
+			var fragment_6 = root_7();
+			var node_11 = $.first_child(fragment_6);
+
+			$.add_svelte_meta(
+				() => SegmentedControl(node_11, {
+					get value() {
+						return $.get(view);
+					},
+					onValueChange: (details) => $.set(view, details.value ?? 'preview', true),
+					children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+						var fragment_7 = $.comment();
+						var node_12 = $.first_child(fragment_7);
+
+						$.add_svelte_meta(
+							() => $.component(node_12, () => SegmentedControl.Control, ($$anchor, SegmentedControl_Control_1) => {
+								SegmentedControl_Control_1($$anchor, {
+									class: 'p-1',
+									children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+										var fragment_8 = root_6();
+										var node_13 = $.first_child(fragment_8);
+
+										$.add_svelte_meta(
+											() => $.component(node_13, () => SegmentedControl.Indicator, ($$anchor, SegmentedControl_Indicator_1) => {
+												SegmentedControl_Indicator_1($$anchor, {});
+											}),
+											'component',
+											Preview,
+											87,
+											6,
+											{ componentTag: 'SegmentedControl.Indicator' }
+										);
+
+										var node_14 = $.sibling(node_13, 2);
+
+										$.add_svelte_meta(
+											() => $.component(node_14, () => SegmentedControl.Item, ($$anchor, SegmentedControl_Item_2) => {
+												SegmentedControl_Item_2($$anchor, {
+													value: 'preview',
+													class: 'btn-xs',
+													children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+														var fragment_9 = root_4();
+														var node_15 = $.first_child(fragment_9);
+
+														$.add_svelte_meta(
+															() => $.component(node_15, () => SegmentedControl.ItemText, ($$anchor, SegmentedControl_ItemText_2) => {
+																SegmentedControl_ItemText_2($$anchor, {
+																	children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+																		$.next();
+
+																		var text_1 = $.text('Preview');
+
+																		$.append($$anchor, text_1);
+																	}),
+																	$$slots: { default: true }
+																});
+															}),
+															'component',
+															Preview,
+															89,
+															7,
+															{ componentTag: 'SegmentedControl.ItemText' }
+														);
+
+														var node_16 = $.sibling(node_15, 2);
+
+														$.add_svelte_meta(
+															() => $.component(node_16, () => SegmentedControl.ItemHiddenInput, ($$anchor, SegmentedControl_ItemHiddenInput_2) => {
+																SegmentedControl_ItemHiddenInput_2($$anchor, {});
+															}),
+															'component',
+															Preview,
+															90,
+															7,
+															{ componentTag: 'SegmentedControl.ItemHiddenInput' }
+														);
+
+														$.append($$anchor, fragment_9);
+													}),
+													$$slots: { default: true }
+												});
+											}),
+											'component',
+											Preview,
+											88,
+											6,
+											{ componentTag: 'SegmentedControl.Item' }
+										);
+
+										var node_17 = $.sibling(node_14, 2);
+
+										$.add_svelte_meta(
+											() => $.component(node_17, () => SegmentedControl.Item, ($$anchor, SegmentedControl_Item_3) => {
+												SegmentedControl_Item_3($$anchor, {
+													value: 'code',
+													class: 'btn-xs',
+													children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+														var fragment_10 = root_5();
+														var node_18 = $.first_child(fragment_10);
+
+														$.add_svelte_meta(
+															() => $.component(node_18, () => SegmentedControl.ItemText, ($$anchor, SegmentedControl_ItemText_3) => {
+																SegmentedControl_ItemText_3($$anchor, {
+																	children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+																		$.next();
+
+																		var text_2 = $.text('Code');
+
+																		$.append($$anchor, text_2);
+																	}),
+																	$$slots: { default: true }
+																});
+															}),
+															'component',
+															Preview,
+															93,
+															7,
+															{ componentTag: 'SegmentedControl.ItemText' }
+														);
+
+														var node_19 = $.sibling(node_18, 2);
+
+														$.add_svelte_meta(
+															() => $.component(node_19, () => SegmentedControl.ItemHiddenInput, ($$anchor, SegmentedControl_ItemHiddenInput_3) => {
+																SegmentedControl_ItemHiddenInput_3($$anchor, {});
+															}),
+															'component',
+															Preview,
+															94,
+															7,
+															{ componentTag: 'SegmentedControl.ItemHiddenInput' }
+														);
+
+														$.append($$anchor, fragment_10);
+													}),
+													$$slots: { default: true }
+												});
+											}),
+											'component',
+											Preview,
+											92,
+											6,
+											{ componentTag: 'SegmentedControl.Item' }
+										);
+
+										$.append($$anchor, fragment_8);
+									}),
+									$$slots: { default: true }
+								});
+							}),
+							'component',
+							Preview,
+							86,
+							5,
+							{ componentTag: 'SegmentedControl.Control' }
+						);
+
+						$.append($$anchor, fragment_7);
+					}),
+					$$slots: { default: true }
+				}),
+				'component',
+				Preview,
+				85,
+				4,
+				{ componentTag: 'SegmentedControl' }
+			);
+
+			var button = $.sibling(node_11, 4);
+			var node_20 = $.child(button);
+
+			{
+				var consequent_1 = ($$anchor) => {
+					$.add_svelte_meta(() => ThumbsUpIcon($$anchor, {}), 'component', Preview, 110, 6, { componentTag: 'ThumbsUpIcon' });
+				};
+
+				var alternate = ($$anchor) => {
+					$.add_svelte_meta(() => CopyIcon($$anchor, {}), 'component', Preview, 112, 6, { componentTag: 'CopyIcon' });
+				};
+
+				$.add_svelte_meta(
+					() => $.if(node_20, ($$render) => {
+						if ($.get(copied)) $$render(consequent_1); else $$render(alternate, -1);
+					}),
+					'if',
+					Preview,
+					109,
+					5
+				);
+			}
+
+			$.reset(button);
+			$.delegated('click', button, copyCode);
+			root_7.hydrate_assign_locations(fragment_6);
+			$.append($$anchor, fragment_6);
+		};
+
+		var alternate_1 = ($$anchor) => {
+			var a = root_8();
+			var node_21 = $.child(a);
+
+			$.add_svelte_meta(() => LockIcon(node_21, {}), 'component', Preview, 117, 5, { componentTag: 'LockIcon' });
+			$.next(2);
+			$.reset(a);
+			$.template_effect(($0) => $.set_attribute(a, 'href', $0), [() => resolve('/overview/pricing')]);
+			root_8.hydrate_assign_locations(a);
+			$.append($$anchor, a);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_10, ($$render) => {
+				if (!locked()) $$render(consequent_2); else $$render(alternate_1, -1);
+			}),
+			'if',
+			Preview,
+			83,
+			3
+		);
+	}
+
+	$.reset(div_2);
+	$.reset(header);
+
+	var node_22 = $.sibling(header, 2);
+
+	{
+		var consequent_3 = ($$anchor) => {
+			{
+				let $0 = $.derived(() => [
+					'card border border-surface-200-800 preset-filled-surface-50-950 flex justify-center items-center p-4 md:p-8',
+					{
+						'scheme-light': $.strict_equals($.get(mode), 'light'),
+						'scheme-dark': $.strict_equals($.get(mode), 'dark')
+					}
+				]);
+
+				$.add_svelte_meta(
+					() => DecorStripes($$anchor, {
+						get class() {
+							return $.get($0);
+						},
+
+						children: $.wrap_snippet(Preview, ($$anchor, $$slotProps) => {
+							var fragment_14 = $.comment();
+							var node_23 = $.first_child(fragment_14);
+
+							$.add_svelte_meta(() => $.snippet(node_23, () => $$props.children ?? $.noop), 'render', Preview, 133, 3, { snippetName: 'children' });
+							$.append($$anchor, fragment_14);
+						}),
+						$$slots: { default: true }
+					}),
+					'component',
+					Preview,
+					127,
+					2,
+					{ componentTag: 'DecorStripes' }
+				);
+			}
+		};
+
+		var alternate_2 = ($$anchor) => {
+			$.add_svelte_meta(
+				() => Code($$anchor, {
+					get code() {
+						return code();
+					},
+
+					get lang() {
+						return $$props.lang;
+					}
+				}),
+				'component',
+				Preview,
+				137,
+				2,
+				{ componentTag: 'Code' }
+			);
+		};
+
+		$.add_svelte_meta(
+			() => $.if(node_22, ($$render) => {
+				if ($.strict_equals($.get(view), 'preview')) $$render(consequent_3); else $$render(alternate_2, -1);
+			}),
+			'if',
+			Preview,
+			125,
+			1
+		);
+	}
+
+	$.reset(div);
+	$.template_effect(() => $.set_text(text, title()));
+	root_9.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 11726 sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Lazy_loading[$.FILENAME] = 'sites/skeleton.dev/src/components/examples/framework-components/tree-view/svelte/lazy-loading.svelte';
+
+import * as $ from 'svelte/internal/client';
+import FileIcon from '@lucide/svelte/icons/file';
+import FolderIcon from '@lucide/svelte/icons/folder';
+import LoaderIcon from '@lucide/svelte/icons/loader';
+import { TreeView, createTreeViewCollection } from '@skeletonlabs/skeleton-svelte';
+
+const treeNode = $.wrap_snippet(Lazy_loading, function ($$anchor, node = $.noop, indexPath = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var fragment = $.comment();
+	var node_1 = $.first_child(fragment);
+
+	{
+		let $0 = $.derived(() => ({ node: node(), indexPath: indexPath() }));
+
+		$.add_svelte_meta(
+			() => $.component(node_1, () => TreeView.NodeProvider, ($$anchor, TreeView_NodeProvider) => {
+				TreeView_NodeProvider($$anchor, {
+					get value() {
+						return $.get($0);
+					},
+
+					children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+						var fragment_1 = $.comment();
+						var node_2 = $.first_child(fragment_1);
+
+						{
+							var consequent = ($$anchor) => {
+								var fragment_2 = $.comment();
+								var node_3 = $.first_child(fragment_2);
+
+								$.add_svelte_meta(
+									() => $.component(node_3, () => TreeView.Branch, ($$anchor, TreeView_Branch) => {
+										TreeView_Branch($$anchor, {
+											children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+												var fragment_3 = root_3();
+												var node_4 = $.first_child(fragment_3);
+
+												$.add_svelte_meta(
+													() => $.component(node_4, () => TreeView.BranchControl, ($$anchor, TreeView_BranchControl) => {
+														TreeView_BranchControl($$anchor, {
+															children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+																var fragment_4 = root_1();
+																var node_5 = $.first_child(fragment_4);
+
+																$.add_svelte_meta(
+																	() => $.component(node_5, () => TreeView.BranchIndicator, ($$anchor, TreeView_BranchIndicator) => {
+																		TreeView_BranchIndicator($$anchor, { class: 'data-loading:hidden' });
+																	}),
+																	'component',
+																	Lazy_loading,
+																	84,
+																	5,
+																	{ componentTag: 'TreeView.BranchIndicator' }
+																);
+
+																var node_6 = $.sibling(node_5, 2);
+
+																$.add_svelte_meta(
+																	() => $.component(node_6, () => TreeView.BranchIndicator, ($$anchor, TreeView_BranchIndicator_1) => {
+																		TreeView_BranchIndicator_1($$anchor, {
+																			class: 'hidden data-loading:inline animate-spin',
+																			children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+																				$.add_svelte_meta(() => LoaderIcon($$anchor, { class: 'size-4' }), 'component', Lazy_loading, 86, 6, { componentTag: 'LoaderIcon' });
+																			}),
+																			$$slots: { default: true }
+																		});
+																	}),
+																	'component',
+																	Lazy_loading,
+																	85,
+																	5,
+																	{ componentTag: 'TreeView.BranchIndicator' }
+																);
+
+																var node_7 = $.sibling(node_6, 2);
+
+																$.add_svelte_meta(
+																	() => $.component(node_7, () => TreeView.BranchText, ($$anchor, TreeView_BranchText) => {
+																		TreeView_BranchText($$anchor, {
+																			children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+																				var fragment_6 = root();
+																				var node_8 = $.first_child(fragment_6);
+
+																				$.add_svelte_meta(() => FolderIcon(node_8, { class: 'size-4' }), 'component', Lazy_loading, 89, 6, { componentTag: 'FolderIcon' });
+
+																				var text = $.sibling(node_8);
+
+																				$.template_effect(() => $.set_text(text, ` ${node().name ?? ''}`));
+																				$.append($$anchor, fragment_6);
+																			}),
+																			$$slots: { default: true }
+																		});
+																	}),
+																	'component',
+																	Lazy_loading,
+																	88,
+																	5,
+																	{ componentTag: 'TreeView.BranchText' }
+																);
+
+																$.append($$anchor, fragment_4);
+															}),
+															$$slots: { default: true }
+														});
+													}),
+													'component',
+													Lazy_loading,
+													83,
+													4,
+													{ componentTag: 'TreeView.BranchControl' }
+												);
+
+												var node_9 = $.sibling(node_4, 2);
+
+												$.add_svelte_meta(
+													() => $.component(node_9, () => TreeView.BranchContent, ($$anchor, TreeView_BranchContent) => {
+														TreeView_BranchContent($$anchor, {
+															children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+																var fragment_7 = root_2();
+																var node_10 = $.first_child(fragment_7);
+
+																$.add_svelte_meta(
+																	() => $.component(node_10, () => TreeView.BranchIndentGuide, ($$anchor, TreeView_BranchIndentGuide) => {
+																		TreeView_BranchIndentGuide($$anchor, {});
+																	}),
+																	'component',
+																	Lazy_loading,
+																	94,
+																	5,
+																	{ componentTag: 'TreeView.BranchIndentGuide' }
+																);
+
+																var node_11 = $.sibling(node_10, 2);
+
+																$.add_svelte_meta(
+																	() => $.each(node_11, 18, () => node().children ?? [], (childNode) => childNode, ($$anchor, childNode, childIndex) => {
+																		{
+																			let $0 = $.derived(() => [...indexPath(), $.get(childIndex)]);
+
+																			$.add_svelte_meta(() => treeNode($$anchor, () => childNode, () => $.get($0)), 'render', Lazy_loading, 96, 6, { snippetName: 'treeNode' });
+																		}
+																	}),
+																	'each',
+																	Lazy_loading,
+																	95,
+																	5
+																);
+
+																$.append($$anchor, fragment_7);
+															}),
+															$$slots: { default: true }
+														});
+													}),
+													'component',
+													Lazy_loading,
+													93,
+													4,
+													{ componentTag: 'TreeView.BranchContent' }
+												);
+
+												$.append($$anchor, fragment_3);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Lazy_loading,
+									82,
+									3,
+									{ componentTag: 'TreeView.Branch' }
+								);
+
+								$.append($$anchor, fragment_2);
+							};
+
+							var alternate = ($$anchor) => {
+								var fragment_9 = $.comment();
+								var node_12 = $.first_child(fragment_9);
+
+								$.add_svelte_meta(
+									() => $.component(node_12, () => TreeView.Item, ($$anchor, TreeView_Item) => {
+										TreeView_Item($$anchor, {
+											children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+												var fragment_10 = root_4();
+												var node_13 = $.first_child(fragment_10);
+
+												$.add_svelte_meta(() => FileIcon(node_13, { class: 'size-4' }), 'component', Lazy_loading, 102, 4, { componentTag: 'FileIcon' });
+
+												var text_1 = $.sibling(node_13);
+
+												$.template_effect(() => $.set_text(text_1, ` ${node().name ?? ''}`));
+												$.append($$anchor, fragment_10);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Lazy_loading,
+									101,
+									3,
+									{ componentTag: 'TreeView.Item' }
+								);
+
+								$.append($$anchor, fragment_9);
+							};
+
+							$.add_svelte_meta(
+								() => $.if(node_2, ($$render) => {
+									if (node().children || node().childrenCount) $$render(consequent); else $$render(alternate, -1);
+								}),
+								'if',
+								Lazy_loading,
+								81,
+								2
+							);
+						}
+
+						$.append($$anchor, fragment_1);
+					}),
+					$$slots: { default: true }
+				});
+			}),
+			'component',
+			Lazy_loading,
+			80,
+			1,
+			{ componentTag: 'TreeView.NodeProvider' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+});
+
+var root = $.from_html(`<!> `, 1);
+var root_1 = $.from_html(`<!> <!> <!>`, 1);
+var root_2 = $.from_html(`<!> <!>`, 1);
+var root_3 = $.from_html(`<!> <!>`, 1);
+var root_4 = $.from_html(`<!> `, 1);
+var root_5 = $.from_html(`<!> <!>`, 1);
+
+export default function Lazy_loading($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Lazy_loading);
+
+	const response = {
+		node_modules: [
+			{
+				id: 'node_modules/@skeletonlabs',
+				name: '@skeletonlabs',
+				childrenCount: 3
+			}
+		],
+		'node_modules/@skeletonlabs': [
+			{ id: 'node_modules/@skeletonlabs/skeleton', name: 'skeleton' },
+			{
+				id: 'node_modules/@skeletonlabs/skeleton-react',
+				name: 'skeleton-react'
+			},
+
+			{
+				id: 'node_modules/@skeletonlabs/skeleton-svelte',
+				name: 'skeleton-svelte'
+			}
+		]
+	};
+
+	let collection = $.tag(
+		$.state($.proxy(createTreeViewCollection({
+			nodeToValue: (node) => node.id,
+			nodeToString: (node) => node.name,
+			rootNode: {
+				id: 'root',
+				name: '',
+				children: [
+					{ id: 'node_modules', name: 'node_modules', childrenCount: 1 },
+					{ id: 'package.json', name: 'package.json' }
+				]
+			}
+		}))),
+		'collection'
+	);
+
+	const loadChildren = async (details) => {
+		(await $.track_reactivity_loss(new Promise((resolve) => setTimeout(resolve, 1000))))();
+
+		return response[details.node.id] || [];
+	};
+
+	const onLoadChildrenComplete = (details) => {
+		$.set(collection, details.collection, true);
+	};
+
+	var $$exports = { ...$.legacy_api() };
+
+	$.add_svelte_meta(
+		() => TreeView($$anchor, {
+			get collection() {
+				return $.get(collection);
+			},
+			loadChildren,
+			onLoadChildrenComplete,
+			children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+				var fragment_12 = root_5();
+				var node_14 = $.first_child(fragment_12);
+
+				$.add_svelte_meta(
+					() => $.component(node_14, () => TreeView.Label, ($$anchor, TreeView_Label) => {
+						TreeView_Label($$anchor, {
+							children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+								$.next();
+
+								var text_2 = $.text('File System');
+
+								$.append($$anchor, text_2);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					Lazy_loading,
+					71,
+					1,
+					{ componentTag: 'TreeView.Label' }
+				);
+
+				var node_15 = $.sibling(node_14, 2);
+
+				$.add_svelte_meta(
+					() => $.component(node_15, () => TreeView.Tree, ($$anchor, TreeView_Tree) => {
+						TreeView_Tree($$anchor, {
+							children: $.wrap_snippet(Lazy_loading, ($$anchor, $$slotProps) => {
+								var fragment_13 = $.comment();
+								var node_16 = $.first_child(fragment_13);
+
+								$.add_svelte_meta(
+									() => $.each(node_16, 18, () => $.get(collection).rootNode.children || [], (node) => node, ($$anchor, node, index) => {
+										$.add_svelte_meta(() => treeNode($$anchor, () => node, () => [$.get(index)]), 'render', Lazy_loading, 74, 3, { snippetName: 'treeNode' });
+									}),
+									'each',
+									Lazy_loading,
+									73,
+									2
+								);
+
+								$.append($$anchor, fragment_13);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					Lazy_loading,
+					72,
+					1,
+					{ componentTag: 'TreeView.Tree' }
+				);
+
+				$.append($$anchor, fragment_12);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		Lazy_loading,
+		70,
+		0,
+		{ componentTag: 'TreeView' }
+	);
+
+	return $.pop($$exports);
+}
+=== 951 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Default[$.FILENAME] = 'sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/default.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<button class="btn preset-filled">Copy to Clipboard</button>`), Default[$.FILENAME], [[9, 0]]);
+
+export default function Default($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Default);
+
+	async function handleCopy() {
+		const data = 'Hello World!';
+
+		(await $.track_reactivity_loss(navigator.clipboard.writeText(data)))();
+		alert(`Copied "${data}" to clipboard!`);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var button = root();
+
+	$.delegated('click', button, handleCopy);
+	root.hydrate_assign_locations(button);
+	$.append($$anchor, button);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1305 sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Input[$.FILENAME] = 'sites/skeleton.dev/src/components/examples/guides/cookbook/clipboard/svelte/input.svelte';
+
+import * as $ from 'svelte/internal/client';
+
+var root = $.add_locations($.from_html(`<div class="flex items-center gap-4"><input type="text" class="input"/> <button class="btn preset-filled">Copy</button></div>`), Input[$.FILENAME], [[10, 0, [[11, 1], [12, 1]]]]);
+
+export default function Input($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Input);
+
+	let value = $.tag($.state('Hello Skeleton'), 'value');
+
+	async function handleCopy() {
+		(await $.track_reactivity_loss(navigator.clipboard.writeText($.get(value))))();
+		alert(`Copied "${$.get(value)}" to clipboard!`);
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+	var input = $.child(div);
+
+	$.remove_input_defaults(input);
+
+	var button = $.sibling(input, 2);
+
+	$.reset(div);
+
+	$.bind_value(
+		input,
+		function get() {
+			return $.get(value);
+		},
+		function set($$value) {
+			$.set(value, $$value);
+		}
+	);
+
+	$.delegated('click', button, handleCopy);
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 1966 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Code_block[$.FILENAME] = 'sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte';
+
+import { createHighlighterCore } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import * as $ from 'svelte/internal/client';
+
+const highlighter = await createHighlighterCore({
+	langs: [
+		import('@shikijs/langs/bash'),
+		import('@shikijs/langs/css'),
+		import('@shikijs/langs/html'),
+		import('@shikijs/langs/javascript')
+	],
+	themes: [import('@shikijs/themes/github-dark')],
+	engine: createJavaScriptRegexEngine()
+});
+
+var root = $.add_locations($.from_html(`<div></div>`), Code_block[$.FILENAME], [[53, 0]]);
+
+export default function Code_block($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Code_block);
+
+	const code = $.prop($$props, 'code', 3, ''),
+		lang = $.prop($$props, 'lang', 3, 'txt'),
+		// Base Style Props
+		base = $.prop($$props, 'base', 3, ' overflow-hidden'),
+		rounded = $.prop($$props, 'rounded', 3, 'rounded-container'),
+		shadow = $.prop($$props, 'shadow', 3, ''),
+		classes = $.prop($$props, 'classes', 3, ''),
+		// Pre Style Props
+		preBase = $.prop($$props, 'preBase', 3, ''),
+		prePadding = $.prop($$props, 'prePadding', 3, ''),
+		preClasses = $.prop($$props, 'preClasses', 3, '');
+
+	const generatedHtml = highlighter.codeToHtml(code(), { lang: lang(), theme: 'github-dark' });
+	var $$exports = { ...$.legacy_api() };
+	var div = root();
+
+	$.html(div, () => generatedHtml, true, void 0, void 0, void 0, [Code_block[$.FILENAME], 55, 1]);
+	$.reset(div);
+	$.template_effect(() => $.set_class(div, 1, `${base() ?? ''} ${rounded() ?? ''} ${shadow() ?? ''} ${classes() ?? ''} ${preBase() ?? ''} ${prePadding() ?? ''} ${preClasses() ?? ''}`));
+	root.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+=== 737 sites/skeleton.dev/src/components/examples/integrations/code-block/svelte/code-block.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `code`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 47,
+			"column": 46,
+			"character": 1150
+		},
+		"end": {
+			"line": 47,
+			"column": 50,
+			"character": 1154
+		}
+	},
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `lang`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 48,
+			"column": 2,
+			"character": 1160
+		},
+		"end": {
+			"line": 48,
+			"column": 6,
+			"character": 1164
+		}
+	}
+]
+
+=== 1582 sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Default[$.FILENAME] = 'sites/skeleton.dev/src/components/examples/tailwind-utilities/masks/default.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { onDestroy, tick } from 'svelte';
+
+var root = $.add_locations($.from_html(`<img src="https://i.pravatar.cc/150?img=48" alt="Avatar"/>`), Default[$.FILENAME], [[39, 0]]);
+
+export default function Default($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, Default);
+
+	const shapes = [
+		'circle',
+		'squircle',
+		'triangle-up',
+		'triangle-down',
+		'triangle-right',
+		'triangle-left',
+		'diamond',
+		'pentagon',
+		'hexagon',
+		'cube',
+		'octagon',
+		'decagon',
+		'star',
+		'heart',
+		'cross'
+	];
+
+	let index = $.tag($.state(0), 'index');
+
+	const intervalId = setInterval(
+		() => {
+			const update = async () => {
+				$.set(index, ($.get(index) + 1) % shapes.length);
+				(await $.track_reactivity_loss(tick()))();
+			};
+
+			if ($.strict_equals(typeof document, 'undefined', false) && 'startViewTransition' in document) {
+				document.startViewTransition(update);
+			} else {
+				update();
+			}
+		},
+		2000
+	);
+
+	onDestroy(() => clearInterval(intervalId));
+
+	var $$exports = { ...$.legacy_api() };
+	var img = root();
+
+	$.set_style(img, '', {}, { 'view-transition-name': 'mask-default' });
+	$.template_effect(() => $.set_class(img, 1, `mask mask-${shapes[$.get(index)] ?? ''} w-32`));
+	root.hydrate_assign_locations(img);
+	$.append($$anchor, img);
+
+	return $.pop($$exports);
+}
+=== 21305 sites/skeleton.dev/src/components/ui/header/search.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+Search[$.FILENAME] = 'sites/skeleton.dev/src/components/ui/header/search.svelte';
+
+import * as $ from 'svelte/internal/client';
+import BookIcon from '@lucide/svelte/icons/book';
+import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
+import HashIcon from '@lucide/svelte/icons/hash';
+import SearchIcon from '@lucide/svelte/icons/search';
+import { Dialog, Portal, Combobox, useListCollection, useDialog } from '@skeletonlabs/skeleton-svelte';
+import { prefetch } from 'astro:prefetch';
+import { on } from 'svelte/events';
+
+const result = $.wrap_snippet(Search, function ($$anchor, item = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var fragment = $.comment();
+	var node = $.first_child(fragment);
+
+	{
+		const element = $.wrap_snippet(Search, function ($$anchor, attributes = $.noop) {
+			$.validate_snippet_args(...arguments);
+
+			var a = root();
+
+			$.attribute_effect(a, () => ({ ...attributes(), href: item().href }));
+
+			var node_1 = $.child(a);
+
+			$.add_svelte_meta(() => BookIcon(node_1, { class: 'size-6 opacity-50' }), 'component', Search, 157, 4, { componentTag: 'BookIcon' });
+
+			var div = $.sibling(node_1, 2);
+			var node_2 = $.child(div);
+
+			$.add_svelte_meta(
+				() => $.component(node_2, () => Combobox.ItemText, ($$anchor, Combobox_ItemText) => {
+					Combobox_ItemText($$anchor, {
+						children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text = $.text();
+
+							$.template_effect(() => $.set_text(text, item().title));
+							$.append($$anchor, text);
+						}),
+						$$slots: { default: true }
+					});
+				}),
+				'component',
+				Search,
+				159,
+				5,
+				{ componentTag: 'Combobox.ItemText' }
+			);
+
+			var p = $.sibling(node_2, 2);
+			var text_1 = $.only_child(p, true);
+
+			$.reset(div);
+
+			var node_3 = $.sibling(div, 2);
+
+			$.add_svelte_meta(() => ChevronRightIcon(node_3, { class: 'size-4 opacity-50' }), 'component', Search, 162, 4, { componentTag: 'ChevronRightIcon' });
+			$.reset(a);
+			$.template_effect(() => $.set_text(text_1, item().href));
+			root.hydrate_assign_locations(a);
+			$.append($$anchor, a);
+		});
+
+		$.add_svelte_meta(
+			() => $.component(node, () => Combobox.Item, ($$anchor, Combobox_Item) => {
+				Combobox_Item($$anchor, {
+					class: 'p-2 grid grid-cols-[auto_1fr_auto] gap-4 items-center',
+					get item() {
+						return item();
+					},
+					element,
+					$$slots: { element: true }
+				});
+			}),
+			'component',
+			Search,
+			154,
+			1,
+			{ componentTag: 'Combobox.Item' }
+		);
+	}
+
+	$.append($$anchor, fragment);
+});
+
+const subresult = $.wrap_snippet(Search, function ($$anchor, item = $.noop) {
+	$.validate_snippet_args(...arguments);
+
+	var fragment_2 = $.comment();
+	var node_4 = $.first_child(fragment_2);
+
+	{
+		const element = $.wrap_snippet(Search, function ($$anchor, attributes = $.noop) {
+			$.validate_snippet_args(...arguments);
+
+			var a_1 = root_1();
+
+			$.attribute_effect(a_1, () => ({ ...attributes(), href: item().href }));
+
+			var node_5 = $.sibling($.child(a_1), 2);
+
+			$.add_svelte_meta(() => HashIcon(node_5, { class: 'size-4 opacity-50' }), 'component', Search, 177, 4, { componentTag: 'HashIcon' });
+
+			var div_1 = $.sibling(node_5, 2);
+			var node_6 = $.child(div_1);
+
+			$.add_svelte_meta(
+				() => $.component(node_6, () => Combobox.ItemText, ($$anchor, Combobox_ItemText_1) => {
+					Combobox_ItemText_1($$anchor, {
+						children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+							$.next();
+
+							var text_2 = $.text();
+
+							$.template_effect(() => $.set_text(text_2, item().title));
+							$.append($$anchor, text_2);
+						}),
+						$$slots: { default: true }
+					});
+				}),
+				'component',
+				Search,
+				179,
+				5,
+				{ componentTag: 'Combobox.ItemText' }
+			);
+
+			var p_1 = $.sibling(node_6, 2);
+
+			$.html(p_1, () => item().excerpt, true, void 0, void 0, void 0, [Search[$.FILENAME], 181, 6]);
+			$.reset(p_1);
+			$.reset(div_1);
+
+			var node_7 = $.sibling(div_1, 2);
+
+			$.add_svelte_meta(() => ChevronRightIcon(node_7, { class: 'size-4 opacity-50' }), 'component', Search, 184, 4, { componentTag: 'ChevronRightIcon' });
+			$.reset(a_1);
+			root_1.hydrate_assign_locations(a_1);
+			$.append($$anchor, a_1);
+		});
+
+		$.add_svelte_meta(
+			() => $.component(node_4, () => Combobox.Item, ($$anchor, Combobox_Item_1) => {
+				Combobox_Item_1($$anchor, {
+					class: 'p-2 grid grid-cols-[auto_auto_1fr_auto] gap-4 items-center',
+					get item() {
+						return item();
+					},
+					element,
+					$$slots: { element: true }
+				});
+			}),
+			'component',
+			Search,
+			169,
+			1,
+			{ componentTag: 'Combobox.Item' }
+		);
+	}
+
+	$.append($$anchor, fragment_2);
+});
+
+var root = $.add_locations($.from_html(`<a><!> <div class="space-y-1"><!> <p class="text-xs"> </p></div> <!></a>`), Search[$.FILENAME], [[156, 3, [[158, 4, [[160, 5]]]]]]);
+
+var root_1 = $.add_locations($.from_html(`<a><svg class="w-6 h-12 opacity-50" viewBox="0 0 24 54"><g stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v42M20 27H8.3"></path></g></svg> <!> <div class="space-y-1"><!> <p class="text-xs text-surface-600-400 wrap-break-word [&amp;>mark]:mark"></p></div> <!></a>`), Search[$.FILENAME], [
+	[
+		171,
+		3,
+		[[172, 4, [[173, 5, [[174, 6]]]]], [178, 4, [[180, 5]]]]
+	]
+]);
+
+var root_2 = $.add_locations($.from_html(`<!> <span class="opacity-60">Search...</span> <span class="badge preset-outlined-surface-500 hidden md:flex opacity-60 scale-90">⌘ K</span>`, 1), Search[$.FILENAME], [[193, 2], [194, 2]]);
+var root_3 = $.add_locations($.from_html(`<label class="label preset-tonal" title="search" aria-label="search"><!></label> <!>`, 1), Search[$.FILENAME], [[216, 7]]);
+var root_4 = $.add_locations($.from_html(`<span class="py-10 text-center opacity-50">What can we help you find?</span>`), Search[$.FILENAME], [[224, 6]]);
+var root_5 = $.add_locations($.from_html(`<span class="py-10 text-center opacity-50">Searching...</span>`), Search[$.FILENAME], [[226, 6]]);
+var root_6 = $.add_locations($.from_html(`<span class="py-10 text-center opacity-50">No results found for <code class="code"> </code></span>`), Search[$.FILENAME], [[228, 6, [[229, 28]]]]);
+
+var root_7 = $.add_locations($.from_html(`<div class="px-4 pt-4 pb-4 lg:pb-2"><!></div> <hr class="hr"/> <!> <hr class="hidden lg:block hr"/> <div class="hidden lg:flex gap-2 px-4 pb-4 pt-2"><span class="text-sm opacity-50"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> Navigate</span> <span class="text-sm opacity-50"><kbd class="kbd">⏎</kbd> Select</span> <span class="text-sm opacity-50"><kbd class="kbd">Esc</kbd> Close</span></div>`, 1), Search[$.FILENAME], [
+	[214, 5],
+	[222, 5],
+	[242, 5],
+	[
+		243,
+		5,
+		[
+			[244, 6, [[244, 39], [244, 64]]],
+			[245, 6, [[245, 39]]],
+			[246, 6, [[246, 39]]]
+		]
+	]
+]);
+
+var root_8 = $.from_html(`<!> <!>`, 1);
+var root_9 = $.from_html(`<!> <!>`, 1);
+
+export default function Search($$anchor, $$props) {
+	const // @ts-expect-error pagefind is only present during runtime
+	id = $.props_id();
+
+	$.check_target(new.target);
+	$.push($$props, true, Search);
+
+	const search = $.tag_proxy($.proxy({ query: '', status: 'idle', items: [] }), 'search');
+
+	const pagefindPromise = new Promise((resolve) => (async () => {
+		if (import.meta.env.SSR) {
+			return;
+		}
+
+		// @ts-expect-error pagefind is only present during runtime
+		const pagefind = (await $.track_reactivity_loss(import('/pagefind/pagefind.js')))();
+
+		(await $.track_reactivity_loss(pagefind.options({ excerptLength: 3, ranking: { termFrequency: 0 } })))();
+		(await $.track_reactivity_loss(pagefind.init()))();
+		resolve(pagefind);
+	})());
+
+	const dialog = useDialog({
+		id,
+		onOpenChange(open) {
+			if (!open) {
+				return;
+			}
+
+			search.query = '';
+		}
+	});
+
+	const collection = $.tag(
+		$.derived(() => useListCollection({
+			items: search.items,
+			itemToString: (item) => item.title,
+			itemToValue: (item) => item.href
+		})),
+		'collection'
+	);
+
+	const onInputValueChange = async (details) => {
+		search.query = details.inputValue.trim();
+
+		if ($.strict_equals(search.query.length, 0)) {
+			search.status = 'idle';
+
+			return [];
+		}
+
+		search.status = 'searching';
+
+		const pagefind = (await $.track_reactivity_loss(pagefindPromise))();
+		const searchResult = (await $.track_reactivity_loss(pagefind.debouncedSearch(search.query, {}, 200)))();
+
+		// A more recent search call was made
+		if (!searchResult) {
+			return [];
+		}
+
+		search.items = (await $.track_reactivity_loss(Promise.all(searchResult.results.map(async (searchResult) => {
+			const result = (await $.track_reactivity_loss(searchResult.data()))();
+
+			return [
+				{
+					type: 'result',
+					href: result.url,
+					title: result.meta.title,
+					excerpt: result.excerpt
+				},
+
+				...result.sub_results.filter((subResult) => $.strict_equals(subResult.url, result.url, false)).map((subResult) => ({
+					type: 'subresult',
+					href: subResult.url,
+					title: subResult.title,
+					excerpt: subResult.excerpt
+				}))
+			];
+		}))))().flat().filter((item) => {
+			if (item.href.startsWith('/docs/')) {
+				return item.href.startsWith(`/docs/${$$props.activeFramework.id}/`);
+			}
+
+			return true;
+		});
+
+		if ($.strict_equals(search.query.length, 0)) {
+			search.status = 'idle';
+
+			return [];
+		}
+
+		search.status = $.strict_equals(search.items.length, 0) ? 'no-results' : 'results';
+	};
+
+	const onValueChange = () => {
+		dialog().setOpen(false);
+	};
+
+	const onHighlightChange = async (details) => {
+		const url = details.highlightedValue;
+
+		if (!url) {
+			return;
+		}
+
+		prefetch(url);
+	};
+
+	$.user_effect(() => on(document, 'keydown', (event) => {
+		if ((event.metaKey || event.ctrlKey) && $.strict_equals(event.key.toLowerCase(), 'k')) {
+			event.preventDefault();
+			dialog().setOpen(true);
+		}
+	}));
+
+	var $$exports = { ...$.legacy_api() };
+	var fragment_4 = $.comment();
+	var node_8 = $.first_child(fragment_4);
+
+	$.add_svelte_meta(
+		() => $.component(node_8, () => Dialog.Provider, ($$anchor, Dialog_Provider) => {
+			Dialog_Provider($$anchor, {
+				get value() {
+					return dialog;
+				},
+
+				children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+					var fragment_5 = root_9();
+					var node_9 = $.first_child(fragment_5);
+
+					$.add_svelte_meta(
+						() => $.component(node_9, () => Dialog.Trigger, ($$anchor, Dialog_Trigger) => {
+							Dialog_Trigger($$anchor, {
+								class: 'btn preset-tonal justify-start',
+								children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+									var fragment_6 = root_2();
+									var node_10 = $.first_child(fragment_6);
+
+									$.add_svelte_meta(() => SearchIcon(node_10, { class: 'size-4 opacity-60' }), 'component', Search, 192, 2, { componentTag: 'SearchIcon' });
+									$.next(4);
+									root_2.hydrate_assign_locations(fragment_6);
+									$.append($$anchor, fragment_6);
+								}),
+								$$slots: { default: true }
+							});
+						}),
+						'component',
+						Search,
+						191,
+						1,
+						{ componentTag: 'Dialog.Trigger' }
+					);
+
+					var node_11 = $.sibling(node_9, 2);
+
+					$.add_svelte_meta(
+						() => Portal(node_11, {
+							children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+								var fragment_7 = root_8();
+								var node_12 = $.first_child(fragment_7);
+
+								$.add_svelte_meta(
+									() => $.component(node_12, () => Dialog.Backdrop, ($$anchor, Dialog_Backdrop) => {
+										Dialog_Backdrop($$anchor, {
+											class: 'fixed inset-0 z-50 bg-surface-50-950/50 backdrop-blur-[2px]'
+										});
+									}),
+									'component',
+									Search,
+									197,
+									2,
+									{ componentTag: 'Dialog.Backdrop' }
+								);
+
+								var node_13 = $.sibling(node_12, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_13, () => Dialog.Positioner, ($$anchor, Dialog_Positioner) => {
+										Dialog_Positioner($$anchor, {
+											class: 'fixed inset-0 z-50 flex justify-center items-start mt-[5%] p-4',
+											children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+												var fragment_8 = $.comment();
+												var node_14 = $.first_child(fragment_8);
+
+												$.add_svelte_meta(
+													() => $.component(node_14, () => Dialog.Content, ($$anchor, Dialog_Content) => {
+														Dialog_Content($$anchor, {
+															class: 'card bg-surface-50-950/90 backdrop-blur-sm border border-surface-200-800 w-full max-w-[960px] space-y-4 shadow-[0_0_100px_rgba(0,0,0,0.25)] shadow-primary-500/50 transition transition-discrete duration-200 opacity-0 starting:data-[state=open]:opacity-0 data-[state=open]:opacity-100 motion-reduce:transition-none',
+															children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																{
+																	let $0 = $.derived(() => dialog().open);
+
+																	$.add_svelte_meta(
+																		() => Combobox($$anchor, {
+																			class: 'w-full flex flex-col',
+																			placeholder: 'Search...',
+																			get collection() {
+																				return $.get(collection);
+																			},
+
+																			get inputValue() {
+																				return search.query;
+																			},
+																			onInputValueChange,
+																			onValueChange,
+																			onHighlightChange,
+																			inputBehavior: 'autohighlight',
+																			selectionBehavior: 'preserve',
+																			get open() {
+																				return $.get($0);
+																			},
+
+																			children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																				var fragment_10 = root_7();
+																				var div_2 = $.first_child(fragment_10);
+																				var node_15 = $.child(div_2);
+
+																				$.add_svelte_meta(
+																					() => $.component(node_15, () => Combobox.Control, ($$anchor, Combobox_Control) => {
+																						Combobox_Control($$anchor, {
+																							class: 'field-group grid-cols-[auto_1fr]',
+																							children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																								var fragment_11 = root_3();
+																								var label = $.first_child(fragment_11);
+																								var node_16 = $.child(label);
+
+																								$.add_svelte_meta(() => SearchIcon(node_16, { class: 'size-4' }), 'component', Search, 217, 8, { componentTag: 'SearchIcon' });
+																								$.reset(label);
+
+																								var node_17 = $.sibling(label, 2);
+
+																								$.add_svelte_meta(
+																									() => $.component(node_17, () => Combobox.Input, ($$anchor, Combobox_Input) => {
+																										Combobox_Input($$anchor, { class: 'input rounded-s-none', type: 'search' });
+																									}),
+																									'component',
+																									Search,
+																									219,
+																									7,
+																									{ componentTag: 'Combobox.Input' }
+																								);
+
+																								root_3.hydrate_assign_locations(fragment_11);
+																								$.append($$anchor, fragment_11);
+																							}),
+																							$$slots: { default: true }
+																						});
+																					}),
+																					'component',
+																					Search,
+																					215,
+																					6,
+																					{ componentTag: 'Combobox.Control' }
+																				);
+
+																				$.reset(div_2);
+
+																				var node_18 = $.sibling(div_2, 4);
+
+																				{
+																					var consequent = ($$anchor) => {
+																						var span = root_4();
+
+																						root_4.hydrate_assign_locations(span);
+																						$.append($$anchor, span);
+																					};
+
+																					var consequent_1 = ($$anchor) => {
+																						var span_1 = root_5();
+
+																						root_5.hydrate_assign_locations(span_1);
+																						$.append($$anchor, span_1);
+																					};
+
+																					var consequent_2 = ($$anchor) => {
+																						var span_2 = root_6();
+																						var code = $.sibling($.child(span_2));
+																						var text_3 = $.only_child(code, true);
+
+																						$.reset(span_2);
+																						$.template_effect(() => $.set_text(text_3, search.query));
+																						root_6.hydrate_assign_locations(span_2);
+																						$.append($$anchor, span_2);
+																					};
+
+																					var consequent_5 = ($$anchor) => {
+																						var fragment_12 = $.comment();
+																						var node_19 = $.first_child(fragment_12);
+
+																						$.add_svelte_meta(
+																							() => $.component(node_19, () => Combobox.Content, ($$anchor, Combobox_Content) => {
+																								Combobox_Content($$anchor, {
+																									class: 'relative px-4 py-2 border-none bg-transparent max-h-[50dvh] overflow-y-auto',
+																									children: $.wrap_snippet(Search, ($$anchor, $$slotProps) => {
+																										var fragment_13 = $.comment();
+																										var node_20 = $.first_child(fragment_13);
+
+																										$.add_svelte_meta(
+																											() => $.each(node_20, 16, () => $.get(collection).items, (item) => item, ($$anchor, item) => {
+																												var fragment_14 = $.comment();
+																												var node_21 = $.first_child(fragment_14);
+
+																												{
+																													var consequent_3 = ($$anchor) => {
+																														$.add_svelte_meta(() => result($$anchor, () => item), 'render', Search, 235, 9, { snippetName: 'result' });
+																													};
+
+																													var consequent_4 = ($$anchor) => {
+																														$.add_svelte_meta(() => subresult($$anchor, () => item), 'render', Search, 237, 9, { snippetName: 'subresult' });
+																													};
+
+																													$.add_svelte_meta(
+																														() => $.if(node_21, ($$render) => {
+																															if ($.strict_equals(item.type, 'result')) $$render(consequent_3); else if ($.strict_equals(item.type, 'subresult')) $$render(consequent_4, 1);
+																														}),
+																														'if',
+																														Search,
+																														234,
+																														8
+																													);
+																												}
+
+																												$.append($$anchor, fragment_14);
+																											}),
+																											'each',
+																											Search,
+																											233,
+																											7
+																										);
+
+																										$.append($$anchor, fragment_13);
+																									}),
+																									$$slots: { default: true }
+																								});
+																							}),
+																							'component',
+																							Search,
+																							232,
+																							6,
+																							{ componentTag: 'Combobox.Content' }
+																						);
+
+																						$.append($$anchor, fragment_12);
+																					};
+
+																					$.add_svelte_meta(
+																						() => $.if(node_18, ($$render) => {
+																							if ($.strict_equals(search.status, 'idle')) $$render(consequent); else if ($.strict_equals(search.status, 'searching')) $$render(consequent_1, 1); else if ($.strict_equals(search.status, 'no-results')) $$render(consequent_2, 2); else if ($.strict_equals(search.status, 'results')) $$render(consequent_5, 3);
+																						}),
+																						'if',
+																						Search,
+																						223,
+																						5
+																					);
+																				}
+
+																				$.next(4);
+																				root_7.hydrate_assign_locations(fragment_10);
+																				$.append($$anchor, fragment_10);
+																			}),
+																			$$slots: { default: true }
+																		}),
+																		'component',
+																		Search,
+																		202,
+																		4,
+																		{ componentTag: 'Combobox' }
+																	);
+																}
+															}),
+															$$slots: { default: true }
+														});
+													}),
+													'component',
+													Search,
+													199,
+													3,
+													{ componentTag: 'Dialog.Content' }
+												);
+
+												$.append($$anchor, fragment_8);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									Search,
+									198,
+									2,
+									{ componentTag: 'Dialog.Positioner' }
+								);
+
+								$.append($$anchor, fragment_7);
+							}),
+							$$slots: { default: true }
+						}),
+						'component',
+						Search,
+						196,
+						1,
+						{ componentTag: 'Portal' }
+					);
+
+					$.append($$anchor, fragment_5);
+				}),
+				$$slots: { default: true }
+			});
+		}),
+		'component',
+		Search,
+		190,
+		0,
+		{ componentTag: 'Dialog.Provider' }
+	);
+
+	$.append($$anchor, fragment_4);
+
+	return $.pop($$exports);
+}
+=== 124278 sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+ControlsTypography[$.FILENAME] = 'sites/themes.skeleton.dev/src/lib/components/generator/Controls/ControlsTypography.svelte';
+
+import * as $ from 'svelte/internal/client';
+import * as constants from '$lib/constants/generator';
+import { settingsCustomFonts, settingsTypography } from '$lib/state/generator.svelte';
+
+import {
+	customFontOptionValue,
+	fetchFontsourceFont,
+	parseFontsourceId
+} from '$lib/utils/generator/fonts';
+
+import { Tabs } from '@skeletonlabs/skeleton-svelte';
+import chroma from 'chroma-js';
+
+var root = $.add_locations($.from_html(`<button type="button"><strong class="text-[16px]"> </strong> <strong class="text-[10px] opacity-50"> </strong></button>`), ControlsTypography[$.FILENAME], [[180, 4, [[187, 5], [188, 5]]]]);
+var root_1 = $.from_html(`<!> <!> <!> <!>`, 1);
+var root_2 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[213, 7]]);
+var root_3 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[219, 8]]);
+var root_4 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[217, 6]]);
+var root_5 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[233, 7]]);
+var root_6 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[239, 8]]);
+var root_7 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[237, 6]]);
+var root_8 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[249, 7]]);
+var root_9 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[252, 7]]);
+var root_10 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[255, 7]]);
+var root_11 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[264, 7]]);
+var root_12 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[272, 7]]);
+var root_13 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[280, 7]]);
+var root_14 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[288, 7]]);
+var root_15 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[296, 7]]);
+var root_16 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[304, 7]]);
+var root_17 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[312, 7]]);
+var root_18 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[320, 7]]);
+var root_19 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[328, 7]]);
+var root_20 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[336, 7]]);
+var root_21 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[344, 7]]);
+
+var root_22 = $.add_locations($.from_html(`<p class="mb-5 opacity-60">Set global defaults for text colors and font styles.</p> <div class="grid grid-cols-2 gap-4"><label class="label space-y-2"><span class="label-text">Light Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>Black</option><!></select> <!></label> <label class="label space-y-2"><span class="label-text">Dark Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>White</option><!></select> <!></label> <hr class="hr col-span-2"/> <label class="label col-span-2"><span class="label-text">Font Family</span> <select class="select" name="--typo-base--font-family"><!><!><!></select></label> <hr class="hr col-span-2"/> <label class="label"><span class="label-text">Font Size</span> <select class="select" name="--typo-base--font-size"></select></label> <label class="label"><span class="label-text">Line Height</span> <select class="select" name="--typo-base--line-height"></select></label> <label class="label"><span class="label-text">Font Weight</span> <select class="select" name="--typo-base--font-weight"></select></label> <label class="label"><span class="label-text">Font Style</span> <select class="select" name="--typo-base--font-style"></select></label> <label class="label"><span class="label-text">Letter Spacing</span> <select class="select" name="--typo-base--letter-spacing"></select></label> <label class="label"><span class="label-text">Word Spacing</span> <select class="select" name="--typo-base--word-spacing"></select></label> <label class="label"><span class="label-text">Font Stretch</span> <select class="select" name="--typo-base--font-stretch"></select></label> <label class="label"><span class="label-text">Font Kerning</span> <select class="select" name="--typo-base--font-kerning"></select></label> <label class="label"><span class="label-text">Hyphens</span> <select class="select" name="--typo-base--hyphens"></select></label> <label class="label"><span class="label-text">Text Transform</span> <select class="select" name="--typo-base--text-transform"></select></label> <label class="label"><span class="label-text">Text Shadow</span> <select class="select" name="--typo-base--text-shadow"></select></label></div>`, 1), ControlsTypography[$.FILENAME], [
+	[202, 3],
+	[
+		203,
+		3,
+		[
+			[204, 4, [[205, 5], [206, 5], [210, 5, [[211, 6]]]]],
+			[224, 4, [[225, 5], [226, 5], [230, 5, [[231, 6]]]]],
+			[244, 4],
+			[245, 4, [[246, 5], [247, 5]]],
+			[259, 4],
+			[260, 4, [[261, 5], [262, 5]]],
+			[268, 4, [[269, 5], [270, 5]]],
+			[276, 4, [[277, 5], [278, 5]]],
+			[284, 4, [[285, 5], [286, 5]]],
+			[292, 4, [[293, 5], [294, 5]]],
+			[300, 4, [[301, 5], [302, 5]]],
+			[308, 4, [[309, 5], [310, 5]]],
+			[316, 4, [[317, 5], [318, 5]]],
+			[324, 4, [[325, 5], [326, 5]]],
+			[332, 4, [[333, 5], [334, 5]]],
+			[340, 4, [[341, 5], [342, 5]]]
+		]
+	]
+]);
+
+var root_23 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[365, 7]]);
+var root_24 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[371, 8]]);
+var root_25 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[369, 6]]);
+var root_26 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[388, 7]]);
+var root_27 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[394, 8]]);
+var root_28 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[392, 6]]);
+var root_29 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[404, 7]]);
+var root_30 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[407, 7]]);
+var root_31 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[410, 7]]);
+var root_32 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[419, 7]]);
+var root_33 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[427, 7]]);
+var root_34 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[435, 7]]);
+var root_35 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[443, 7]]);
+var root_36 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[451, 7]]);
+var root_37 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[459, 7]]);
+var root_38 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[467, 7]]);
+var root_39 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[475, 7]]);
+var root_40 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[483, 7]]);
+
+var root_41 = $.add_locations($.from_html(`<p class="mb-5 opacity-60">Adjust headings (H1-H6) text color and font styles.</p> <div class="grid grid-cols-2 gap-4"><label class="label space-y-2"><span class="label-text">Light Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>inherit</option><option>Black</option><!></select> <!></label> <label class="label space-y-2"><span class="label-text">Dark Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>inherit</option><option>White</option><!></select> <!></label> <hr class="hr col-span-2"/> <label class="label col-span-2"><span class="label-text">Font Family</span> <select class="select" name="--typo-heading--font-family"><!><!><!></select></label> <hr class="hr col-span-2"/> <label class="label"><span class="label-text">Font Weight</span> <select class="select" name="--typo-heading--font-weight"></select></label> <label class="label"><span class="label-text">Font Style</span> <select class="select" name="--typo-heading--font-style"></select></label> <label class="label"><span class="label-text">Letter Spacing</span> <select class="select" name="--typo-heading--letter-spacing"></select></label> <label class="label"><span class="label-text">Word Spacing</span> <select class="select" name="--typo-heading--word-spacing"></select></label> <label class="label"><span class="label-text">Font Stretch</span> <select class="select" name="--typo-heading--font-stretch"></select></label> <label class="label"><span class="label-text">Font Kerning</span> <select class="select" name="--typo-heading--font-kerning"></select></label> <label class="label"><span class="label-text">Hyphens</span> <select class="select" name="--typo-heading--hyphens"></select></label> <label class="label"><span class="label-text">Text Transform</span> <select class="select" name="--typo-heading--text-transform"></select></label> <label class="label"><span class="label-text">Text Shadow</span> <select class="select" name="--typo-heading--text-shadow"></select></label></div>`, 1), ControlsTypography[$.FILENAME], [
+	[351, 3],
+	[
+		352,
+		3,
+		[
+			[353, 4, [[354, 5], [355, 5], [361, 5, [[362, 6], [363, 6]]]]],
+			[376, 4, [[377, 5], [378, 5], [384, 5, [[385, 6], [386, 6]]]]],
+			[399, 4],
+			[400, 4, [[401, 5], [402, 5]]],
+			[414, 4],
+			[415, 4, [[416, 5], [417, 5]]],
+			[423, 4, [[424, 5], [425, 5]]],
+			[431, 4, [[432, 5], [433, 5]]],
+			[439, 4, [[440, 5], [441, 5]]],
+			[447, 4, [[448, 5], [449, 5]]],
+			[455, 4, [[456, 5], [457, 5]]],
+			[463, 4, [[464, 5], [465, 5]]],
+			[471, 4, [[472, 5], [473, 5]]],
+			[479, 4, [[480, 5], [481, 5]]]
+		]
+	]
+]);
+
+var root_42 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[503, 7]]);
+var root_43 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[509, 8]]);
+var root_44 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[507, 6]]);
+var root_45 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[525, 7]]);
+var root_46 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[531, 8]]);
+var root_47 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[529, 6]]);
+var root_48 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[541, 7]]);
+var root_49 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[544, 7]]);
+var root_50 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[547, 7]]);
+var root_51 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[556, 7]]);
+var root_52 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[564, 7]]);
+var root_53 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[572, 7]]);
+var root_54 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[580, 7]]);
+var root_55 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[588, 7]]);
+var root_56 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[596, 7]]);
+var root_57 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[604, 7]]);
+var root_58 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[612, 7]]);
+var root_59 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[620, 7]]);
+var root_60 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[628, 7]]);
+var root_61 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[636, 7]]);
+var root_62 = $.from_html(`<!> <!> <!> <!> <!>`, 1);
+var root_63 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[658, 10]]);
+var root_64 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[667, 10]]);
+var root_65 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[673, 11]]);
+var root_66 = $.add_locations($.from_html(`<select class="select"></select>`), ControlsTypography[$.FILENAME], [[671, 9]]);
+var root_67 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[682, 10]]);
+var root_68 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[690, 10]]);
+var root_69 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[698, 10]]);
+var root_70 = $.add_locations($.from_html(`<option> </option>`), ControlsTypography[$.FILENAME], [[706, 10]]);
+
+var root_71 = $.add_locations($.from_html(`<div class="grid grid-cols-2 gap-4"><label class="label"><span class="label-text">Line</span> <select class="select"></select></label> <label class="label"><span class="label-text">Color</span> <select class="select"><option>inherit</option><!></select> <!></label> <label class="label"><span class="label-text">Style</span> <select class="select"></select></label> <label class="label"><span class="label-text">Thickness</span> <select class="select"></select></label> <label class="label"><span class="label-text">Underline Offset</span> <select class="select"></select></label> <label class="label"><span class="label-text">Underline Position</span> <select class="select"></select></label></div>`), ControlsTypography[$.FILENAME], [
+	[
+		653,
+		6,
+		[
+			[654, 7, [[655, 8], [656, 8]]],
+			[662, 7, [[663, 8], [664, 8, [[665, 9]]]]],
+			[678, 7, [[679, 8], [680, 8]]],
+			[686, 7, [[687, 8], [688, 8]]],
+			[694, 7, [[695, 8], [696, 8]]],
+			[702, 7, [[703, 8], [704, 8]]]
+		]
+	]
+]);
+
+var root_72 = $.from_html(`<!> <!>`, 1);
+
+var root_73 = $.add_locations($.from_html(`<p class="mb-5 opacity-60">Adjust anchor link text color and font styles.</p> <div class="grid grid-cols-2 gap-4"><label class="label space-y-2"><span class="label-text">Light Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>inherit</option><!></select> <!></label> <label class="label space-y-2"><span class="label-text">Dark Mode Font Color</span> <div class="w-full h-4 border border-surface-200-800 rounded-base"></div> <select class="select"><option>inherit</option><!></select> <!></label> <hr class="hr col-span-2"/> <label class="label col-span-2"><span class="label-text">Font Family</span> <select class="select" name="--typo-anchor--font-family"><!><!><!></select></label> <hr class="hr col-span-2"/> <label class="label"><span class="label-text">Font Size</span> <select class="select" name="--typo-anchor--font-size"></select></label> <label class="label"><span class="label-text">Line Height</span> <select class="select" name="--typo-anchor--line-height"></select></label> <label class="label"><span class="label-text">Font Weight</span> <select class="select" name="--typo-anchor--font-weight"></select></label> <label class="label"><span class="label-text">Font Style</span> <select class="select" name="--typo-anchor--font-style"></select></label> <label class="label"><span class="label-text">Letter Spacing</span> <select class="select" name="--typo-anchor--letter-spacing"></select></label> <label class="label"><span class="label-text">Word Spacing</span> <select class="select" name="--typo-anchor--word-spacing"></select></label> <label class="label"><span class="label-text">Font Stretch</span> <select class="select" name="--typo-anchor--font-stretch"></select></label> <label class="label"><span class="label-text">Font Kerning</span> <select class="select" name="--typo-anchor--font-kerning"></select></label> <label class="label"><span class="label-text">Hyphens</span> <select class="select" name="--typo-anchor--hyphens"></select></label> <label class="label"><span class="label-text">Text Transform</span> <select class="select" name="--typo-anchor--text-transform"></select></label> <label class="label"><span class="label-text">Text Shadow</span> <select class="select" name="--typo-anchor--text-shadow"></select></label></div> <div class="mt-8 space-y-4"><h2 class="h5">Anchor Decoration</h2> <!></div>`, 1), ControlsTypography[$.FILENAME], [
+	[490, 3],
+	[
+		491,
+		3,
+		[
+			[492, 4, [[493, 5], [494, 5], [500, 5, [[501, 6]]]]],
+			[514, 4, [[515, 5], [516, 5], [522, 5, [[523, 6]]]]],
+			[536, 4],
+			[537, 4, [[538, 5], [539, 5]]],
+			[551, 4],
+			[552, 4, [[553, 5], [554, 5]]],
+			[560, 4, [[561, 5], [562, 5]]],
+			[568, 4, [[569, 5], [570, 5]]],
+			[576, 4, [[577, 5], [578, 5]]],
+			[584, 4, [[585, 5], [586, 5]]],
+			[592, 4, [[593, 5], [594, 5]]],
+			[600, 4, [[601, 5], [602, 5]]],
+			[608, 4, [[609, 5], [610, 5]]],
+			[616, 4, [[617, 5], [618, 5]]],
+			[624, 4, [[625, 5], [626, 5]]],
+			[632, 4, [[633, 5], [634, 5]]]
+		]
+	],
+	[642, 3, [[643, 4]]]
+]);
+
+var root_74 = $.from_html(`<!> <!> <!> <!>`, 1);
+
+var root_75 = $.add_locations($.from_html(`<div class="space-y-4"><section class="space-y-4"><header class="flex justify-between items-center gap-4"><div class="flex items-center gap-2"><h3 class="h5">Custom Fonts</h3> <span class="badge preset-filled-primary-500">Beta</span></div> <a class="btn btn-xs preset-tonal" href="https://skeleton.dev/docs/svelte/design/themes#custom-fonts" target="_blank">View Docs</a></header> <p class="opacity-60">Import custom fonts to preview via <a href="https://fontsource.org/" target="_blank" class="underline">Fontsource</a>.</p> <div class="grid grid-cols-2 gap-4"><div class="label space-y-2"><span class="label-text">Custom Font 1</span> <button type="button"> </button></div> <div class="label space-y-2"><span class="label-text">Custom Font 2</span> <button type="button"> </button></div></div></section> <section class="space-y-4"><header class="flex justify-between items-center gap-4"><h3 class="h5">Typographic Scale</h3> <a class="btn btn-xs preset-tonal" href="https://designcode.io/typographic-scales" target="_blank">View Docs</a></header> <div class="grid grid-cols-3 preset-outlined-surface-200-800 rounded-container overflow-hidden divide-x divide-y divide-surface-200-800"></div></section> <h3 class="h5">Typographic Feature</h3> <!></div>`), ControlsTypography[$.FILENAME], [
+	[
+		129,
+		0,
+		[
+			[
+				131,
+				1,
+				[
+					[132, 2, [[133, 3, [[134, 4], [135, 4]]], [137, 3]]],
+					[139, 2, [[140, 38]]],
+					[
+						142,
+						2,
+						[
+							[143, 3, [[144, 4], [145, 4]]],
+							[155, 3, [[156, 4], [157, 4]]]
+						]
+					]
+				]
+			],
+			[170, 1, [[171, 2, [[172, 3], [173, 3]]], [176, 2]]],
+			[193, 1]
+		]
+	]
+]);
+
+export default function ControlsTypography($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, ControlsTypography);
+
+	// Constants
+	// State
+	const WHITE = 'oklch(1 0 0 / 1)';
+
+	const BLACK = 'oklch(0 0 0 / 1)';
+
+	// Local
+	let category = $.tag($.state('base'), 'category');
+
+	let decorationState = $.tag($.state('default'), 'decorationState');
+	const decorationStates = ['default', 'hover', 'active', 'focus'];
+
+	/** Builds a `--typo-anchor--[state--]{suffix}` key for the current decoration state. */
+	function anchorDecorationKey(state, suffix) {
+		const infix = $.strict_equals(state, 'default') ? '' : `${state}--`;
+
+		return `--typo-anchor--${infix}${suffix}`;
+	}
+
+	/**
+	 * Parses a `var(--color-{name}-{shade})` reference back into its parts, or detects `inherit` /
+	 * a literal pure black/white (imported themes may carry these as hex/oklch rather than a palette var).
+	 */
+	function parseColorRef(value, specialHex, specialName, fallbackShade) {
+		if ($.strict_equals(value, 'inherit')) return { name: 'inherit', shade: fallbackShade };
+		if (specialHex && chroma.valid(value) && $.strict_equals(chroma(value).hex(), specialHex)) return { name: specialName, shade: fallbackShade };
+
+		const match = value.match(/^var\(--color-([a-z]+)-(\d+)\)$/);
+
+		return match
+			? { name: match[1], shade: match[2] }
+			: { name: 'surface', shade: fallbackShade };
+	}
+
+	const initialBaseLight = parseColorRef(settingsTypography['--typo-base--color-light'], '#000000', 'black', '950');
+	const initialBaseDark = parseColorRef(settingsTypography['--typo-base--color-dark'], '#ffffff', 'white', '50');
+	const initialHeadingLight = parseColorRef(settingsTypography['--typo-heading--color-light'], '#000000', 'black', '950');
+	const initialHeadingDark = parseColorRef(settingsTypography['--typo-heading--color-dark'], '#ffffff', 'white', '50');
+	const initialAnchorLight = parseColorRef(settingsTypography['--typo-anchor--color-light'], null, '', '500');
+	const initialAnchorDark = parseColorRef(settingsTypography['--typo-anchor--color-dark'], null, '', '500');
+	let baseLightColorName = $.tag($.state($.proxy(initialBaseLight.name)), 'baseLightColorName');
+	let baseLightShade = $.tag($.state($.proxy(initialBaseLight.shade)), 'baseLightShade');
+	let baseDarkColorName = $.tag($.state($.proxy(initialBaseDark.name)), 'baseDarkColorName');
+	let baseDarkShade = $.tag($.state($.proxy(initialBaseDark.shade)), 'baseDarkShade');
+	let headingLightColorName = $.tag($.state($.proxy(initialHeadingLight.name)), 'headingLightColorName');
+	let headingLightShade = $.tag($.state($.proxy(initialHeadingLight.shade)), 'headingLightShade');
+	let headingDarkColorName = $.tag($.state($.proxy(initialHeadingDark.name)), 'headingDarkColorName');
+	let headingDarkShade = $.tag($.state($.proxy(initialHeadingDark.shade)), 'headingDarkShade');
+	let anchorLightColorName = $.tag($.state($.proxy(initialAnchorLight.name)), 'anchorLightColorName');
+	let anchorLightShade = $.tag($.state($.proxy(initialAnchorLight.shade)), 'anchorLightShade');
+	let anchorDarkColorName = $.tag($.state($.proxy(initialAnchorDark.name)), 'anchorDarkColorName');
+	let anchorDarkShade = $.tag($.state($.proxy(initialAnchorDark.shade)), 'anchorDarkShade');
+
+	const initialDecorationColor = Object.fromEntries(decorationStates.map((state) => [
+		state,
+		parseColorRef(settingsTypography[anchorDecorationKey(state, 'text-decoration-color')], null, '', '500')
+	]));
+
+	let decorationColorName = $.tag_proxy($.proxy(Object.fromEntries(decorationStates.map((state) => [state, initialDecorationColor[state].name]))), 'decorationColorName');
+	let decorationColorShade = $.tag_proxy($.proxy(Object.fromEntries(decorationStates.map((state) => [state, initialDecorationColor[state].shade]))), 'decorationColorShade');
+
+	$.user_effect(() => {
+		settingsTypography['--typo-base--color-light'] = $.strict_equals($.get(baseLightColorName), 'black')
+			? BLACK
+			: `var(--color-${$.get(baseLightColorName)}-${$.get(baseLightShade)})`;
+	});
+
+	$.user_effect(() => {
+		settingsTypography['--typo-base--color-dark'] = $.strict_equals($.get(baseDarkColorName), 'white')
+			? WHITE
+			: `var(--color-${$.get(baseDarkColorName)}-${$.get(baseDarkShade)})`;
+	});
+
+	$.user_effect(() => {
+		settingsTypography['--typo-heading--color-light'] = $.strict_equals($.get(headingLightColorName), 'inherit')
+			? 'inherit'
+			: $.strict_equals($.get(headingLightColorName), 'black')
+				? BLACK
+				: `var(--color-${$.get(headingLightColorName)}-${$.get(headingLightShade)})`;
+	});
+
+	$.user_effect(() => {
+		settingsTypography['--typo-heading--color-dark'] = $.strict_equals($.get(headingDarkColorName), 'inherit')
+			? 'inherit'
+			: $.strict_equals($.get(headingDarkColorName), 'white')
+				? WHITE
+				: `var(--color-${$.get(headingDarkColorName)}-${$.get(headingDarkShade)})`;
+	});
+
+	$.user_effect(() => {
+		settingsTypography['--typo-anchor--color-light'] = $.strict_equals($.get(anchorLightColorName), 'inherit')
+			? 'inherit'
+			: `var(--color-${$.get(anchorLightColorName)}-${$.get(anchorLightShade)})`;
+	});
+
+	$.user_effect(() => {
+		settingsTypography['--typo-anchor--color-dark'] = $.strict_equals($.get(anchorDarkColorName), 'inherit')
+			? 'inherit'
+			: `var(--color-${$.get(anchorDarkColorName)}-${$.get(anchorDarkShade)})`;
+	});
+
+	$.user_effect(() => {
+		for (const state of decorationStates) {
+			settingsTypography[anchorDecorationKey(state, 'text-decoration-color')] = $.strict_equals(decorationColorName[state], 'inherit')
+				? 'inherit'
+				: `var(--color-${decorationColorName[state]}-${decorationColorShade[state]})`;
+		}
+	});
+
+	async function promptCustomFont(slot) {
+		const input = prompt('Fontsource URL (ex: https://fontsource.org/fonts/poppins)');
+
+		if (!input) return;
+
+		try {
+			const font = (await $.track_reactivity_loss(fetchFontsourceFont(parseFontsourceId(input))))();
+
+			settingsCustomFonts[slot] = font;
+			settingsTypography[$.strict_equals(slot, 'font1') ? '--font-custom-1' : '--font-custom-2'] = customFontOptionValue(font);
+		} catch(err) {
+			alert(err instanceof Error ? err.message : 'Failed to load font from Fontsource.');
+		}
+	}
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_75();
+	var section = $.child(div);
+	var div_1 = $.sibling($.child(section), 4);
+	var div_2 = $.child(div_1);
+	var button = $.sibling($.child(div_2), 2);
+	var text = $.only_child(button, true);
+
+	$.reset(div_2);
+
+	var div_3 = $.sibling(div_2, 2);
+	var button_1 = $.sibling($.child(div_3), 2);
+	var text_1 = $.only_child(button_1, true);
+
+	$.reset(div_3);
+	$.reset(div_1);
+	$.reset(section);
+
+	var section_1 = $.sibling(section, 2);
+	var div_4 = $.sibling($.child(section_1), 2);
+
+	$.add_svelte_meta(
+		() => $.each(div_4, 20, () => constants.typographicScales, (typographicScale) => typographicScale, ($$anchor, typographicScale) => {
+			var button_2 = root();
+			var strong = $.child(button_2);
+			var text_2 = $.only_child(strong, true);
+			var strong_1 = $.sibling(strong, 2);
+			var text_3 = $.only_child(strong_1, true);
+
+			$.reset(button_2);
+
+			$.template_effect(() => {
+				$.set_class(button_2, 1, `flex flex-col items-center py-2 ${$.strict_equals(settingsTypography['--text-scaling'], typographicScale.value) ? 'preset-filled' : 'hover:preset-tonal-primary'}`);
+				$.set_text(text_2, typographicScale.value);
+				$.set_text(text_3, typographicScale.label);
+			});
+
+			$.delegated('click', button_2, function click_2() {
+				return settingsTypography['--text-scaling'] = typographicScale.value;
+			});
+
+			root.hydrate_assign_locations(button_2);
+			$.append($$anchor, button_2);
+		}),
+		'each',
+		ControlsTypography,
+		179,
+		3
+	);
+
+	$.reset(div_4);
+	$.reset(section_1);
+
+	var node = $.sibling(section_1, 4);
+
+	$.add_svelte_meta(
+		() => Tabs(node, {
+			get value() {
+				return $.get(category);
+			},
+			onValueChange: (e) => $.set(category, e.value, true),
+			children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+				var fragment = root_74();
+				var node_1 = $.first_child(fragment);
+
+				$.add_svelte_meta(
+					() => $.component(node_1, () => Tabs.List, ($$anchor, Tabs_List) => {
+						Tabs_List($$anchor, {
+							children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+								var fragment_1 = root_1();
+								var node_2 = $.first_child(fragment_1);
+
+								$.add_svelte_meta(
+									() => $.component(node_2, () => Tabs.Indicator, ($$anchor, Tabs_Indicator) => {
+										Tabs_Indicator($$anchor, {});
+									}),
+									'component',
+									ControlsTypography,
+									196,
+									3,
+									{ componentTag: 'Tabs.Indicator' }
+								);
+
+								var node_3 = $.sibling(node_2, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_3, () => Tabs.Trigger, ($$anchor, Tabs_Trigger) => {
+										Tabs_Trigger($$anchor, {
+											class: 'flex-1',
+											value: 'base',
+											children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+												$.next();
+
+												var text_4 = $.text('Base');
+
+												$.append($$anchor, text_4);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									ControlsTypography,
+									197,
+									3,
+									{ componentTag: 'Tabs.Trigger' }
+								);
+
+								var node_4 = $.sibling(node_3, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_4, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_1) => {
+										Tabs_Trigger_1($$anchor, {
+											class: 'flex-1',
+											value: 'headings',
+											children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+												$.next();
+
+												var text_5 = $.text('Headings');
+
+												$.append($$anchor, text_5);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									ControlsTypography,
+									198,
+									3,
+									{ componentTag: 'Tabs.Trigger' }
+								);
+
+								var node_5 = $.sibling(node_4, 2);
+
+								$.add_svelte_meta(
+									() => $.component(node_5, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_2) => {
+										Tabs_Trigger_2($$anchor, {
+											class: 'flex-1',
+											value: 'anchors',
+											children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+												$.next();
+
+												var text_6 = $.text('Anchors');
+
+												$.append($$anchor, text_6);
+											}),
+											$$slots: { default: true }
+										});
+									}),
+									'component',
+									ControlsTypography,
+									199,
+									3,
+									{ componentTag: 'Tabs.Trigger' }
+								);
+
+								$.append($$anchor, fragment_1);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					ControlsTypography,
+					195,
+					2,
+					{ componentTag: 'Tabs.List' }
+				);
+
+				var node_6 = $.sibling(node_1, 2);
+
+				$.add_svelte_meta(
+					() => $.component(node_6, () => Tabs.Content, ($$anchor, Tabs_Content) => {
+						Tabs_Content($$anchor, {
+							value: 'base',
+							children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+								var fragment_2 = root_22();
+								var div_5 = $.sibling($.first_child(fragment_2), 2);
+								var label = $.child(div_5);
+								var div_6 = $.sibling($.child(label), 2);
+								let styles;
+								var select = $.sibling(div_6, 2);
+								var option = $.child(select);
+
+								option.value = option.__value = 'black';
+
+								var node_7 = $.sibling(option);
+
+								$.add_svelte_meta(
+									() => $.each(node_7, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_1 = root_2();
+										var text_7 = $.only_child(option_1, true);
+										var option_1_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_7, $.get(colorName));
+
+											if (option_1_value !== (option_1_value = $.get(colorName))) {
+												option_1.value = (option_1.__value = option_1_value) ?? '';
+											}
+										});
+
+										root_2.hydrate_assign_locations(option_1);
+										$.append($$anchor, option_1);
+									}),
+									'each',
+									ControlsTypography,
+									212,
+									6
+								);
+
+								$.reset(select);
+								$.init_select(select);
+
+								var node_8 = $.sibling(select, 2);
+
+								{
+									var consequent = ($$anchor) => {
+										var select_1 = root_4();
+
+										$.add_svelte_meta(
+											() => $.each(select_1, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_2 = root_3();
+												var text_8 = $.only_child(option_2, true);
+												var option_2_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_8, $.get(colorShade));
+
+														if (option_2_value !== (option_2_value = $0)) {
+															option_2.value = (option_2.__value = option_2_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_3.hydrate_assign_locations(option_2);
+												$.append($$anchor, option_2);
+											}),
+											'each',
+											ControlsTypography,
+											218,
+											7
+										);
+
+										$.reset(select_1);
+										$.init_select(select_1);
+
+										$.bind_select_value(
+											select_1,
+											function get() {
+												return $.get(baseLightShade);
+											},
+											function set($$value) {
+												$.set(baseLightShade, select_1.multiple
+													? $.proxy_selection($.get(baseLightShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_4.hydrate_assign_locations(select_1);
+										$.append($$anchor, select_1);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_8, ($$render) => {
+											if ($.strict_equals($.get(baseLightColorName), 'black', false)) $$render(consequent);
+										}),
+										'if',
+										ControlsTypography,
+										216,
+										5
+									);
+								}
+
+								$.reset(label);
+
+								var label_1 = $.sibling(label, 2);
+								var div_7 = $.sibling($.child(label_1), 2);
+								let styles_1;
+								var select_2 = $.sibling(div_7, 2);
+								var option_3 = $.child(select_2);
+
+								option_3.value = option_3.__value = 'white';
+
+								var node_9 = $.sibling(option_3);
+
+								$.add_svelte_meta(
+									() => $.each(node_9, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_4 = root_5();
+										var text_9 = $.only_child(option_4, true);
+										var option_4_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_9, $.get(colorName));
+
+											if (option_4_value !== (option_4_value = $.get(colorName))) {
+												option_4.value = (option_4.__value = option_4_value) ?? '';
+											}
+										});
+
+										root_5.hydrate_assign_locations(option_4);
+										$.append($$anchor, option_4);
+									}),
+									'each',
+									ControlsTypography,
+									232,
+									6
+								);
+
+								$.reset(select_2);
+								$.init_select(select_2);
+
+								var node_10 = $.sibling(select_2, 2);
+
+								{
+									var consequent_1 = ($$anchor) => {
+										var select_3 = root_7();
+
+										$.add_svelte_meta(
+											() => $.each(select_3, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_5 = root_6();
+												var text_10 = $.only_child(option_5, true);
+												var option_5_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_10, $.get(colorShade));
+
+														if (option_5_value !== (option_5_value = $0)) {
+															option_5.value = (option_5.__value = option_5_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_6.hydrate_assign_locations(option_5);
+												$.append($$anchor, option_5);
+											}),
+											'each',
+											ControlsTypography,
+											238,
+											7
+										);
+
+										$.reset(select_3);
+										$.init_select(select_3);
+
+										$.bind_select_value(
+											select_3,
+											function get() {
+												return $.get(baseDarkShade);
+											},
+											function set($$value) {
+												$.set(baseDarkShade, select_3.multiple
+													? $.proxy_selection($.get(baseDarkShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_7.hydrate_assign_locations(select_3);
+										$.append($$anchor, select_3);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_10, ($$render) => {
+											if ($.strict_equals($.get(baseDarkColorName), 'white', false)) $$render(consequent_1);
+										}),
+										'if',
+										ControlsTypography,
+										236,
+										5
+									);
+								}
+
+								$.reset(label_1);
+
+								var label_2 = $.sibling(label_1, 4);
+								var select_4 = $.sibling($.child(label_2), 2);
+								var node_11 = $.child(select_4);
+
+								$.add_svelte_meta(
+									() => $.each(node_11, 17, () => constants.fontFamilies, $.index, ($$anchor, fontFamily) => {
+										var option_6 = root_8();
+										var text_11 = $.only_child(option_6, true);
+										var option_6_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_11, $.get(fontFamily));
+
+											if (option_6_value !== (option_6_value = $.get(fontFamily))) {
+												option_6.value = (option_6.__value = option_6_value) ?? '';
+											}
+										});
+
+										root_8.hydrate_assign_locations(option_6);
+										$.append($$anchor, option_6);
+									}),
+									'each',
+									ControlsTypography,
+									248,
+									6
+								);
+
+								var node_12 = $.sibling(node_11);
+
+								{
+									var consequent_2 = ($$anchor) => {
+										var option_7 = root_9();
+										var text_12 = $.only_child(option_7, true);
+
+										option_7.value = option_7.__value = 'var(--font-custom-1)';
+										$.template_effect(() => $.set_text(text_12, settingsCustomFonts.font1.family));
+										root_9.hydrate_assign_locations(option_7);
+										$.append($$anchor, option_7);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_12, ($$render) => {
+											if (settingsCustomFonts.font1) $$render(consequent_2);
+										}),
+										'if',
+										ControlsTypography,
+										251,
+										6
+									);
+								}
+
+								var node_13 = $.sibling(node_12);
+
+								{
+									var consequent_3 = ($$anchor) => {
+										var option_8 = root_10();
+										var text_13 = $.only_child(option_8, true);
+
+										option_8.value = option_8.__value = 'var(--font-custom-2)';
+										$.template_effect(() => $.set_text(text_13, settingsCustomFonts.font2.family));
+										root_10.hydrate_assign_locations(option_8);
+										$.append($$anchor, option_8);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_13, ($$render) => {
+											if (settingsCustomFonts.font2) $$render(consequent_3);
+										}),
+										'if',
+										ControlsTypography,
+										254,
+										6
+									);
+								}
+
+								$.reset(select_4);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-family\']}', [], () => settingsTypography, () => '--typo-base--font-family', 247, 60);
+								$.init_select(select_4);
+								$.reset(label_2);
+
+								var label_3 = $.sibling(label_2, 4);
+								var select_5 = $.sibling($.child(label_3), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_5, 21, () => constants.fontSizes, $.index, ($$anchor, fontSize) => {
+										var option_9 = root_11();
+										var text_14 = $.only_child(option_9, true);
+										var option_9_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_14, $.get(fontSize));
+
+											if (option_9_value !== (option_9_value = $.get(fontSize))) {
+												option_9.value = (option_9.__value = option_9_value) ?? '';
+											}
+										});
+
+										root_11.hydrate_assign_locations(option_9);
+										$.append($$anchor, option_9);
+									}),
+									'each',
+									ControlsTypography,
+									263,
+									6
+								);
+
+								$.reset(select_5);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-size\']}', [], () => settingsTypography, () => '--typo-base--font-size', 262, 58);
+								$.init_select(select_5);
+								$.reset(label_3);
+
+								var label_4 = $.sibling(label_3, 2);
+								var select_6 = $.sibling($.child(label_4), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_6, 21, () => constants.lineHeights, $.index, ($$anchor, lineHeight) => {
+										var option_10 = root_12();
+										var text_15 = $.only_child(option_10, true);
+										var option_10_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_15, $.get(lineHeight));
+
+											if (option_10_value !== (option_10_value = $.get(lineHeight))) {
+												option_10.value = (option_10.__value = option_10_value) ?? '';
+											}
+										});
+
+										root_12.hydrate_assign_locations(option_10);
+										$.append($$anchor, option_10);
+									}),
+									'each',
+									ControlsTypography,
+									271,
+									6
+								);
+
+								$.reset(select_6);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--line-height\']}', [], () => settingsTypography, () => '--typo-base--line-height', 270, 60);
+								$.init_select(select_6);
+								$.reset(label_4);
+
+								var label_5 = $.sibling(label_4, 2);
+								var select_7 = $.sibling($.child(label_5), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_7, 21, () => constants.fontWeights, $.index, ($$anchor, fontWeight) => {
+										var option_11 = root_13();
+										var text_16 = $.only_child(option_11, true);
+										var option_11_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_16, $.get(fontWeight));
+
+											if (option_11_value !== (option_11_value = $.get(fontWeight))) {
+												option_11.value = (option_11.__value = option_11_value) ?? '';
+											}
+										});
+
+										root_13.hydrate_assign_locations(option_11);
+										$.append($$anchor, option_11);
+									}),
+									'each',
+									ControlsTypography,
+									279,
+									6
+								);
+
+								$.reset(select_7);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-weight\']}', [], () => settingsTypography, () => '--typo-base--font-weight', 278, 60);
+								$.init_select(select_7);
+								$.reset(label_5);
+
+								var label_6 = $.sibling(label_5, 2);
+								var select_8 = $.sibling($.child(label_6), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_8, 21, () => constants.fontStyles, $.index, ($$anchor, fontStyle) => {
+										var option_12 = root_14();
+										var text_17 = $.only_child(option_12, true);
+										var option_12_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_17, $.get(fontStyle));
+
+											if (option_12_value !== (option_12_value = $.get(fontStyle))) {
+												option_12.value = (option_12.__value = option_12_value) ?? '';
+											}
+										});
+
+										root_14.hydrate_assign_locations(option_12);
+										$.append($$anchor, option_12);
+									}),
+									'each',
+									ControlsTypography,
+									287,
+									6
+								);
+
+								$.reset(select_8);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-style\']}', [], () => settingsTypography, () => '--typo-base--font-style', 286, 59);
+								$.init_select(select_8);
+								$.reset(label_6);
+
+								var label_7 = $.sibling(label_6, 2);
+								var select_9 = $.sibling($.child(label_7), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_9, 21, () => constants.letterSpacings, $.index, ($$anchor, letterSpacing) => {
+										var option_13 = root_15();
+										var text_18 = $.only_child(option_13, true);
+										var option_13_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_18, $.get(letterSpacing));
+
+											if (option_13_value !== (option_13_value = $.get(letterSpacing))) {
+												option_13.value = (option_13.__value = option_13_value) ?? '';
+											}
+										});
+
+										root_15.hydrate_assign_locations(option_13);
+										$.append($$anchor, option_13);
+									}),
+									'each',
+									ControlsTypography,
+									295,
+									6
+								);
+
+								$.reset(select_9);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--letter-spacing\']}', [], () => settingsTypography, () => '--typo-base--letter-spacing', 294, 63);
+								$.init_select(select_9);
+								$.reset(label_7);
+
+								var label_8 = $.sibling(label_7, 2);
+								var select_10 = $.sibling($.child(label_8), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_10, 21, () => constants.wordSpacings, $.index, ($$anchor, wordSpacing) => {
+										var option_14 = root_16();
+										var text_19 = $.only_child(option_14, true);
+										var option_14_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_19, $.get(wordSpacing));
+
+											if (option_14_value !== (option_14_value = $.get(wordSpacing))) {
+												option_14.value = (option_14.__value = option_14_value) ?? '';
+											}
+										});
+
+										root_16.hydrate_assign_locations(option_14);
+										$.append($$anchor, option_14);
+									}),
+									'each',
+									ControlsTypography,
+									303,
+									6
+								);
+
+								$.reset(select_10);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--word-spacing\']}', [], () => settingsTypography, () => '--typo-base--word-spacing', 302, 61);
+								$.init_select(select_10);
+								$.reset(label_8);
+
+								var label_9 = $.sibling(label_8, 2);
+								var select_11 = $.sibling($.child(label_9), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_11, 21, () => constants.fontStretches, $.index, ($$anchor, fontStretch) => {
+										var option_15 = root_17();
+										var text_20 = $.only_child(option_15, true);
+										var option_15_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_20, $.get(fontStretch));
+
+											if (option_15_value !== (option_15_value = $.get(fontStretch))) {
+												option_15.value = (option_15.__value = option_15_value) ?? '';
+											}
+										});
+
+										root_17.hydrate_assign_locations(option_15);
+										$.append($$anchor, option_15);
+									}),
+									'each',
+									ControlsTypography,
+									311,
+									6
+								);
+
+								$.reset(select_11);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-stretch\']}', [], () => settingsTypography, () => '--typo-base--font-stretch', 310, 61);
+								$.init_select(select_11);
+								$.reset(label_9);
+
+								var label_10 = $.sibling(label_9, 2);
+								var select_12 = $.sibling($.child(label_10), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_12, 21, () => constants.fontKernings, $.index, ($$anchor, fontKerning) => {
+										var option_16 = root_18();
+										var text_21 = $.only_child(option_16, true);
+										var option_16_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_21, $.get(fontKerning));
+
+											if (option_16_value !== (option_16_value = $.get(fontKerning))) {
+												option_16.value = (option_16.__value = option_16_value) ?? '';
+											}
+										});
+
+										root_18.hydrate_assign_locations(option_16);
+										$.append($$anchor, option_16);
+									}),
+									'each',
+									ControlsTypography,
+									319,
+									6
+								);
+
+								$.reset(select_12);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--font-kerning\']}', [], () => settingsTypography, () => '--typo-base--font-kerning', 318, 61);
+								$.init_select(select_12);
+								$.reset(label_10);
+
+								var label_11 = $.sibling(label_10, 2);
+								var select_13 = $.sibling($.child(label_11), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_13, 21, () => constants.hyphensOptions, $.index, ($$anchor, hyphensOption) => {
+										var option_17 = root_19();
+										var text_22 = $.only_child(option_17, true);
+										var option_17_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_22, $.get(hyphensOption));
+
+											if (option_17_value !== (option_17_value = $.get(hyphensOption))) {
+												option_17.value = (option_17.__value = option_17_value) ?? '';
+											}
+										});
+
+										root_19.hydrate_assign_locations(option_17);
+										$.append($$anchor, option_17);
+									}),
+									'each',
+									ControlsTypography,
+									327,
+									6
+								);
+
+								$.reset(select_13);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--hyphens\']}', [], () => settingsTypography, () => '--typo-base--hyphens', 326, 56);
+								$.init_select(select_13);
+								$.reset(label_11);
+
+								var label_12 = $.sibling(label_11, 2);
+								var select_14 = $.sibling($.child(label_12), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_14, 21, () => constants.textTransforms, $.index, ($$anchor, textTransform) => {
+										var option_18 = root_20();
+										var text_23 = $.only_child(option_18, true);
+										var option_18_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_23, $.get(textTransform));
+
+											if (option_18_value !== (option_18_value = $.get(textTransform))) {
+												option_18.value = (option_18.__value = option_18_value) ?? '';
+											}
+										});
+
+										root_20.hydrate_assign_locations(option_18);
+										$.append($$anchor, option_18);
+									}),
+									'each',
+									ControlsTypography,
+									335,
+									6
+								);
+
+								$.reset(select_14);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--text-transform\']}', [], () => settingsTypography, () => '--typo-base--text-transform', 334, 63);
+								$.init_select(select_14);
+								$.reset(label_12);
+
+								var label_13 = $.sibling(label_12, 2);
+								var select_15 = $.sibling($.child(label_13), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_15, 21, () => constants.textShadows, $.index, ($$anchor, textShadow) => {
+										var option_19 = root_21();
+										var text_24 = $.only_child(option_19, true);
+										var option_19_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_24, $.get(textShadow));
+
+											if (option_19_value !== (option_19_value = $.get(textShadow))) {
+												option_19.value = (option_19.__value = option_19_value) ?? '';
+											}
+										});
+
+										root_21.hydrate_assign_locations(option_19);
+										$.append($$anchor, option_19);
+									}),
+									'each',
+									ControlsTypography,
+									343,
+									6
+								);
+
+								$.reset(select_15);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-base--text-shadow\']}', [], () => settingsTypography, () => '--typo-base--text-shadow', 342, 60);
+								$.init_select(select_15);
+								$.reset(label_13);
+								$.reset(div_5);
+
+								$.template_effect(() => {
+									styles = $.set_style(div_6, '', styles, {
+										background: `${settingsTypography['--typo-base--color-light']}`
+									});
+
+									styles_1 = $.set_style(div_7, '', styles_1, {
+										background: `${settingsTypography['--typo-base--color-dark']}`
+									});
+								});
+
+								$.bind_select_value(
+									select,
+									function get() {
+										return $.get(baseLightColorName);
+									},
+									function set($$value) {
+										$.set(baseLightColorName, select.multiple
+											? $.proxy_selection($.get(baseLightColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_2,
+									function get() {
+										return $.get(baseDarkColorName);
+									},
+									function set($$value) {
+										$.set(baseDarkColorName, select_2.multiple
+											? $.proxy_selection($.get(baseDarkColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_4,
+									function get() {
+										return settingsTypography['--typo-base--font-family'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-family'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_5,
+									function get() {
+										return settingsTypography['--typo-base--font-size'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-size'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_6,
+									function get() {
+										return settingsTypography['--typo-base--line-height'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--line-height'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_7,
+									function get() {
+										return settingsTypography['--typo-base--font-weight'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-weight'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_8,
+									function get() {
+										return settingsTypography['--typo-base--font-style'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-style'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_9,
+									function get() {
+										return settingsTypography['--typo-base--letter-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--letter-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_10,
+									function get() {
+										return settingsTypography['--typo-base--word-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--word-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_11,
+									function get() {
+										return settingsTypography['--typo-base--font-stretch'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-stretch'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_12,
+									function get() {
+										return settingsTypography['--typo-base--font-kerning'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--font-kerning'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_13,
+									function get() {
+										return settingsTypography['--typo-base--hyphens'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--hyphens'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_14,
+									function get() {
+										return settingsTypography['--typo-base--text-transform'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--text-transform'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_15,
+									function get() {
+										return settingsTypography['--typo-base--text-shadow'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-base--text-shadow'] = $$value;
+									}
+								);
+
+								root_22.hydrate_assign_locations(fragment_2);
+								$.append($$anchor, fragment_2);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					ControlsTypography,
+					201,
+					2,
+					{ componentTag: 'Tabs.Content' }
+				);
+
+				var node_14 = $.sibling(node_6, 2);
+
+				$.add_svelte_meta(
+					() => $.component(node_14, () => Tabs.Content, ($$anchor, Tabs_Content_1) => {
+						Tabs_Content_1($$anchor, {
+							value: 'headings',
+							children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+								var fragment_3 = root_41();
+								var div_8 = $.sibling($.first_child(fragment_3), 2);
+								var label_14 = $.child(div_8);
+								var div_9 = $.sibling($.child(label_14), 2);
+								let styles_2;
+								var select_16 = $.sibling(div_9, 2);
+								var option_20 = $.child(select_16);
+
+								option_20.value = option_20.__value = 'inherit';
+
+								var option_21 = $.sibling(option_20);
+
+								option_21.value = option_21.__value = 'black';
+
+								var node_15 = $.sibling(option_21);
+
+								$.add_svelte_meta(
+									() => $.each(node_15, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_22 = root_23();
+										var text_25 = $.only_child(option_22, true);
+										var option_22_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_25, $.get(colorName));
+
+											if (option_22_value !== (option_22_value = $.get(colorName))) {
+												option_22.value = (option_22.__value = option_22_value) ?? '';
+											}
+										});
+
+										root_23.hydrate_assign_locations(option_22);
+										$.append($$anchor, option_22);
+									}),
+									'each',
+									ControlsTypography,
+									364,
+									6
+								);
+
+								$.reset(select_16);
+								$.init_select(select_16);
+
+								var node_16 = $.sibling(select_16, 2);
+
+								{
+									var consequent_4 = ($$anchor) => {
+										var select_17 = root_25();
+
+										$.add_svelte_meta(
+											() => $.each(select_17, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_23 = root_24();
+												var text_26 = $.only_child(option_23, true);
+												var option_23_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_26, $.get(colorShade));
+
+														if (option_23_value !== (option_23_value = $0)) {
+															option_23.value = (option_23.__value = option_23_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_24.hydrate_assign_locations(option_23);
+												$.append($$anchor, option_23);
+											}),
+											'each',
+											ControlsTypography,
+											370,
+											7
+										);
+
+										$.reset(select_17);
+										$.init_select(select_17);
+
+										$.bind_select_value(
+											select_17,
+											function get() {
+												return $.get(headingLightShade);
+											},
+											function set($$value) {
+												$.set(headingLightShade, select_17.multiple
+													? $.proxy_selection($.get(headingLightShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_25.hydrate_assign_locations(select_17);
+										$.append($$anchor, select_17);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_16, ($$render) => {
+											if ($.strict_equals($.get(headingLightColorName), 'inherit', false) && $.strict_equals($.get(headingLightColorName), 'black', false)) $$render(consequent_4);
+										}),
+										'if',
+										ControlsTypography,
+										368,
+										5
+									);
+								}
+
+								$.reset(label_14);
+
+								var label_15 = $.sibling(label_14, 2);
+								var div_10 = $.sibling($.child(label_15), 2);
+								let styles_3;
+								var select_18 = $.sibling(div_10, 2);
+								var option_24 = $.child(select_18);
+
+								option_24.value = option_24.__value = 'inherit';
+
+								var option_25 = $.sibling(option_24);
+
+								option_25.value = option_25.__value = 'white';
+
+								var node_17 = $.sibling(option_25);
+
+								$.add_svelte_meta(
+									() => $.each(node_17, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_26 = root_26();
+										var text_27 = $.only_child(option_26, true);
+										var option_26_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_27, $.get(colorName));
+
+											if (option_26_value !== (option_26_value = $.get(colorName))) {
+												option_26.value = (option_26.__value = option_26_value) ?? '';
+											}
+										});
+
+										root_26.hydrate_assign_locations(option_26);
+										$.append($$anchor, option_26);
+									}),
+									'each',
+									ControlsTypography,
+									387,
+									6
+								);
+
+								$.reset(select_18);
+								$.init_select(select_18);
+
+								var node_18 = $.sibling(select_18, 2);
+
+								{
+									var consequent_5 = ($$anchor) => {
+										var select_19 = root_28();
+
+										$.add_svelte_meta(
+											() => $.each(select_19, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_27 = root_27();
+												var text_28 = $.only_child(option_27, true);
+												var option_27_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_28, $.get(colorShade));
+
+														if (option_27_value !== (option_27_value = $0)) {
+															option_27.value = (option_27.__value = option_27_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_27.hydrate_assign_locations(option_27);
+												$.append($$anchor, option_27);
+											}),
+											'each',
+											ControlsTypography,
+											393,
+											7
+										);
+
+										$.reset(select_19);
+										$.init_select(select_19);
+
+										$.bind_select_value(
+											select_19,
+											function get() {
+												return $.get(headingDarkShade);
+											},
+											function set($$value) {
+												$.set(headingDarkShade, select_19.multiple
+													? $.proxy_selection($.get(headingDarkShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_28.hydrate_assign_locations(select_19);
+										$.append($$anchor, select_19);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_18, ($$render) => {
+											if ($.strict_equals($.get(headingDarkColorName), 'inherit', false) && $.strict_equals($.get(headingDarkColorName), 'white', false)) $$render(consequent_5);
+										}),
+										'if',
+										ControlsTypography,
+										391,
+										5
+									);
+								}
+
+								$.reset(label_15);
+
+								var label_16 = $.sibling(label_15, 4);
+								var select_20 = $.sibling($.child(label_16), 2);
+								var node_19 = $.child(select_20);
+
+								$.add_svelte_meta(
+									() => $.each(node_19, 17, () => constants.fontFamilies, $.index, ($$anchor, fontFamily) => {
+										var option_28 = root_29();
+										var text_29 = $.only_child(option_28, true);
+										var option_28_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_29, $.get(fontFamily));
+
+											if (option_28_value !== (option_28_value = $.get(fontFamily))) {
+												option_28.value = (option_28.__value = option_28_value) ?? '';
+											}
+										});
+
+										root_29.hydrate_assign_locations(option_28);
+										$.append($$anchor, option_28);
+									}),
+									'each',
+									ControlsTypography,
+									403,
+									6
+								);
+
+								var node_20 = $.sibling(node_19);
+
+								{
+									var consequent_6 = ($$anchor) => {
+										var option_29 = root_30();
+										var text_30 = $.only_child(option_29, true);
+
+										option_29.value = option_29.__value = 'var(--font-custom-1)';
+										$.template_effect(() => $.set_text(text_30, settingsCustomFonts.font1.family));
+										root_30.hydrate_assign_locations(option_29);
+										$.append($$anchor, option_29);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_20, ($$render) => {
+											if (settingsCustomFonts.font1) $$render(consequent_6);
+										}),
+										'if',
+										ControlsTypography,
+										406,
+										6
+									);
+								}
+
+								var node_21 = $.sibling(node_20);
+
+								{
+									var consequent_7 = ($$anchor) => {
+										var option_30 = root_31();
+										var text_31 = $.only_child(option_30, true);
+
+										option_30.value = option_30.__value = 'var(--font-custom-2)';
+										$.template_effect(() => $.set_text(text_31, settingsCustomFonts.font2.family));
+										root_31.hydrate_assign_locations(option_30);
+										$.append($$anchor, option_30);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_21, ($$render) => {
+											if (settingsCustomFonts.font2) $$render(consequent_7);
+										}),
+										'if',
+										ControlsTypography,
+										409,
+										6
+									);
+								}
+
+								$.reset(select_20);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--font-family\']}', [], () => settingsTypography, () => '--typo-heading--font-family', 402, 63);
+								$.init_select(select_20);
+								$.reset(label_16);
+
+								var label_17 = $.sibling(label_16, 4);
+								var select_21 = $.sibling($.child(label_17), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_21, 21, () => constants.fontWeights, $.index, ($$anchor, fontWeight) => {
+										var option_31 = root_32();
+										var text_32 = $.only_child(option_31, true);
+										var option_31_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_32, $.get(fontWeight));
+
+											if (option_31_value !== (option_31_value = $.get(fontWeight))) {
+												option_31.value = (option_31.__value = option_31_value) ?? '';
+											}
+										});
+
+										root_32.hydrate_assign_locations(option_31);
+										$.append($$anchor, option_31);
+									}),
+									'each',
+									ControlsTypography,
+									418,
+									6
+								);
+
+								$.reset(select_21);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--font-weight\']}', [], () => settingsTypography, () => '--typo-heading--font-weight', 417, 63);
+								$.init_select(select_21);
+								$.reset(label_17);
+
+								var label_18 = $.sibling(label_17, 2);
+								var select_22 = $.sibling($.child(label_18), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_22, 21, () => constants.fontStyles, $.index, ($$anchor, fontStyle) => {
+										var option_32 = root_33();
+										var text_33 = $.only_child(option_32, true);
+										var option_32_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_33, $.get(fontStyle));
+
+											if (option_32_value !== (option_32_value = $.get(fontStyle))) {
+												option_32.value = (option_32.__value = option_32_value) ?? '';
+											}
+										});
+
+										root_33.hydrate_assign_locations(option_32);
+										$.append($$anchor, option_32);
+									}),
+									'each',
+									ControlsTypography,
+									426,
+									6
+								);
+
+								$.reset(select_22);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--font-style\']}', [], () => settingsTypography, () => '--typo-heading--font-style', 425, 62);
+								$.init_select(select_22);
+								$.reset(label_18);
+
+								var label_19 = $.sibling(label_18, 2);
+								var select_23 = $.sibling($.child(label_19), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_23, 21, () => constants.letterSpacings, $.index, ($$anchor, letterSpacing) => {
+										var option_33 = root_34();
+										var text_34 = $.only_child(option_33, true);
+										var option_33_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_34, $.get(letterSpacing));
+
+											if (option_33_value !== (option_33_value = $.get(letterSpacing))) {
+												option_33.value = (option_33.__value = option_33_value) ?? '';
+											}
+										});
+
+										root_34.hydrate_assign_locations(option_33);
+										$.append($$anchor, option_33);
+									}),
+									'each',
+									ControlsTypography,
+									434,
+									6
+								);
+
+								$.reset(select_23);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--letter-spacing\']}', [], () => settingsTypography, () => '--typo-heading--letter-spacing', 433, 66);
+								$.init_select(select_23);
+								$.reset(label_19);
+
+								var label_20 = $.sibling(label_19, 2);
+								var select_24 = $.sibling($.child(label_20), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_24, 21, () => constants.wordSpacings, $.index, ($$anchor, wordSpacing) => {
+										var option_34 = root_35();
+										var text_35 = $.only_child(option_34, true);
+										var option_34_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_35, $.get(wordSpacing));
+
+											if (option_34_value !== (option_34_value = $.get(wordSpacing))) {
+												option_34.value = (option_34.__value = option_34_value) ?? '';
+											}
+										});
+
+										root_35.hydrate_assign_locations(option_34);
+										$.append($$anchor, option_34);
+									}),
+									'each',
+									ControlsTypography,
+									442,
+									6
+								);
+
+								$.reset(select_24);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--word-spacing\']}', [], () => settingsTypography, () => '--typo-heading--word-spacing', 441, 64);
+								$.init_select(select_24);
+								$.reset(label_20);
+
+								var label_21 = $.sibling(label_20, 2);
+								var select_25 = $.sibling($.child(label_21), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_25, 21, () => constants.fontStretches, $.index, ($$anchor, fontStretch) => {
+										var option_35 = root_36();
+										var text_36 = $.only_child(option_35, true);
+										var option_35_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_36, $.get(fontStretch));
+
+											if (option_35_value !== (option_35_value = $.get(fontStretch))) {
+												option_35.value = (option_35.__value = option_35_value) ?? '';
+											}
+										});
+
+										root_36.hydrate_assign_locations(option_35);
+										$.append($$anchor, option_35);
+									}),
+									'each',
+									ControlsTypography,
+									450,
+									6
+								);
+
+								$.reset(select_25);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--font-stretch\']}', [], () => settingsTypography, () => '--typo-heading--font-stretch', 449, 64);
+								$.init_select(select_25);
+								$.reset(label_21);
+
+								var label_22 = $.sibling(label_21, 2);
+								var select_26 = $.sibling($.child(label_22), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_26, 21, () => constants.fontKernings, $.index, ($$anchor, fontKerning) => {
+										var option_36 = root_37();
+										var text_37 = $.only_child(option_36, true);
+										var option_36_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_37, $.get(fontKerning));
+
+											if (option_36_value !== (option_36_value = $.get(fontKerning))) {
+												option_36.value = (option_36.__value = option_36_value) ?? '';
+											}
+										});
+
+										root_37.hydrate_assign_locations(option_36);
+										$.append($$anchor, option_36);
+									}),
+									'each',
+									ControlsTypography,
+									458,
+									6
+								);
+
+								$.reset(select_26);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--font-kerning\']}', [], () => settingsTypography, () => '--typo-heading--font-kerning', 457, 64);
+								$.init_select(select_26);
+								$.reset(label_22);
+
+								var label_23 = $.sibling(label_22, 2);
+								var select_27 = $.sibling($.child(label_23), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_27, 21, () => constants.hyphensOptions, $.index, ($$anchor, hyphensOption) => {
+										var option_37 = root_38();
+										var text_38 = $.only_child(option_37, true);
+										var option_37_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_38, $.get(hyphensOption));
+
+											if (option_37_value !== (option_37_value = $.get(hyphensOption))) {
+												option_37.value = (option_37.__value = option_37_value) ?? '';
+											}
+										});
+
+										root_38.hydrate_assign_locations(option_37);
+										$.append($$anchor, option_37);
+									}),
+									'each',
+									ControlsTypography,
+									466,
+									6
+								);
+
+								$.reset(select_27);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--hyphens\']}', [], () => settingsTypography, () => '--typo-heading--hyphens', 465, 59);
+								$.init_select(select_27);
+								$.reset(label_23);
+
+								var label_24 = $.sibling(label_23, 2);
+								var select_28 = $.sibling($.child(label_24), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_28, 21, () => constants.textTransforms, $.index, ($$anchor, textTransform) => {
+										var option_38 = root_39();
+										var text_39 = $.only_child(option_38, true);
+										var option_38_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_39, $.get(textTransform));
+
+											if (option_38_value !== (option_38_value = $.get(textTransform))) {
+												option_38.value = (option_38.__value = option_38_value) ?? '';
+											}
+										});
+
+										root_39.hydrate_assign_locations(option_38);
+										$.append($$anchor, option_38);
+									}),
+									'each',
+									ControlsTypography,
+									474,
+									6
+								);
+
+								$.reset(select_28);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--text-transform\']}', [], () => settingsTypography, () => '--typo-heading--text-transform', 473, 66);
+								$.init_select(select_28);
+								$.reset(label_24);
+
+								var label_25 = $.sibling(label_24, 2);
+								var select_29 = $.sibling($.child(label_25), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_29, 21, () => constants.textShadows, $.index, ($$anchor, textShadow) => {
+										var option_39 = root_40();
+										var text_40 = $.only_child(option_39, true);
+										var option_39_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_40, $.get(textShadow));
+
+											if (option_39_value !== (option_39_value = $.get(textShadow))) {
+												option_39.value = (option_39.__value = option_39_value) ?? '';
+											}
+										});
+
+										root_40.hydrate_assign_locations(option_39);
+										$.append($$anchor, option_39);
+									}),
+									'each',
+									ControlsTypography,
+									482,
+									6
+								);
+
+								$.reset(select_29);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-heading--text-shadow\']}', [], () => settingsTypography, () => '--typo-heading--text-shadow', 481, 63);
+								$.init_select(select_29);
+								$.reset(label_25);
+								$.reset(div_8);
+
+								$.template_effect(() => {
+									styles_2 = $.set_style(div_9, '', styles_2, {
+										background: $.strict_equals(settingsTypography['--typo-heading--color-light'], 'inherit')
+											? `${settingsTypography['--typo-base--color-light']}`
+											: `${settingsTypography['--typo-heading--color-light']}`
+									});
+
+									styles_3 = $.set_style(div_10, '', styles_3, {
+										background: $.strict_equals(settingsTypography['--typo-heading--color-dark'], 'inherit')
+											? `${settingsTypography['--typo-base--color-dark']}`
+											: `${settingsTypography['--typo-heading--color-dark']}`
+									});
+								});
+
+								$.bind_select_value(
+									select_16,
+									function get() {
+										return $.get(headingLightColorName);
+									},
+									function set($$value) {
+										$.set(headingLightColorName, select_16.multiple
+											? $.proxy_selection($.get(headingLightColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_18,
+									function get() {
+										return $.get(headingDarkColorName);
+									},
+									function set($$value) {
+										$.set(headingDarkColorName, select_18.multiple
+											? $.proxy_selection($.get(headingDarkColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_20,
+									function get() {
+										return settingsTypography['--typo-heading--font-family'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--font-family'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_21,
+									function get() {
+										return settingsTypography['--typo-heading--font-weight'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--font-weight'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_22,
+									function get() {
+										return settingsTypography['--typo-heading--font-style'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--font-style'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_23,
+									function get() {
+										return settingsTypography['--typo-heading--letter-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--letter-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_24,
+									function get() {
+										return settingsTypography['--typo-heading--word-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--word-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_25,
+									function get() {
+										return settingsTypography['--typo-heading--font-stretch'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--font-stretch'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_26,
+									function get() {
+										return settingsTypography['--typo-heading--font-kerning'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--font-kerning'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_27,
+									function get() {
+										return settingsTypography['--typo-heading--hyphens'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--hyphens'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_28,
+									function get() {
+										return settingsTypography['--typo-heading--text-transform'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--text-transform'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_29,
+									function get() {
+										return settingsTypography['--typo-heading--text-shadow'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-heading--text-shadow'] = $$value;
+									}
+								);
+
+								root_41.hydrate_assign_locations(fragment_3);
+								$.append($$anchor, fragment_3);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					ControlsTypography,
+					350,
+					2,
+					{ componentTag: 'Tabs.Content' }
+				);
+
+				var node_22 = $.sibling(node_14, 2);
+
+				$.add_svelte_meta(
+					() => $.component(node_22, () => Tabs.Content, ($$anchor, Tabs_Content_2) => {
+						Tabs_Content_2($$anchor, {
+							value: 'anchors',
+							children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+								var fragment_4 = root_73();
+								var div_11 = $.sibling($.first_child(fragment_4), 2);
+								var label_26 = $.child(div_11);
+								var div_12 = $.sibling($.child(label_26), 2);
+								let styles_4;
+								var select_30 = $.sibling(div_12, 2);
+								var option_40 = $.child(select_30);
+
+								option_40.value = option_40.__value = 'inherit';
+
+								var node_23 = $.sibling(option_40);
+
+								$.add_svelte_meta(
+									() => $.each(node_23, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_41 = root_42();
+										var text_41 = $.only_child(option_41, true);
+										var option_41_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_41, $.get(colorName));
+
+											if (option_41_value !== (option_41_value = $.get(colorName))) {
+												option_41.value = (option_41.__value = option_41_value) ?? '';
+											}
+										});
+
+										root_42.hydrate_assign_locations(option_41);
+										$.append($$anchor, option_41);
+									}),
+									'each',
+									ControlsTypography,
+									502,
+									6
+								);
+
+								$.reset(select_30);
+								$.init_select(select_30);
+
+								var node_24 = $.sibling(select_30, 2);
+
+								{
+									var consequent_8 = ($$anchor) => {
+										var select_31 = root_44();
+
+										$.add_svelte_meta(
+											() => $.each(select_31, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_42 = root_43();
+												var text_42 = $.only_child(option_42, true);
+												var option_42_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_42, $.get(colorShade));
+
+														if (option_42_value !== (option_42_value = $0)) {
+															option_42.value = (option_42.__value = option_42_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_43.hydrate_assign_locations(option_42);
+												$.append($$anchor, option_42);
+											}),
+											'each',
+											ControlsTypography,
+											508,
+											7
+										);
+
+										$.reset(select_31);
+										$.init_select(select_31);
+
+										$.bind_select_value(
+											select_31,
+											function get() {
+												return $.get(anchorLightShade);
+											},
+											function set($$value) {
+												$.set(anchorLightShade, select_31.multiple
+													? $.proxy_selection($.get(anchorLightShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_44.hydrate_assign_locations(select_31);
+										$.append($$anchor, select_31);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_24, ($$render) => {
+											if ($.strict_equals($.get(anchorLightColorName), 'inherit', false)) $$render(consequent_8);
+										}),
+										'if',
+										ControlsTypography,
+										506,
+										5
+									);
+								}
+
+								$.reset(label_26);
+
+								var label_27 = $.sibling(label_26, 2);
+								var div_13 = $.sibling($.child(label_27), 2);
+								let styles_5;
+								var select_32 = $.sibling(div_13, 2);
+								var option_43 = $.child(select_32);
+
+								option_43.value = option_43.__value = 'inherit';
+
+								var node_25 = $.sibling(option_43);
+
+								$.add_svelte_meta(
+									() => $.each(node_25, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+										var option_44 = root_45();
+										var text_43 = $.only_child(option_44, true);
+										var option_44_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_43, $.get(colorName));
+
+											if (option_44_value !== (option_44_value = $.get(colorName))) {
+												option_44.value = (option_44.__value = option_44_value) ?? '';
+											}
+										});
+
+										root_45.hydrate_assign_locations(option_44);
+										$.append($$anchor, option_44);
+									}),
+									'each',
+									ControlsTypography,
+									524,
+									6
+								);
+
+								$.reset(select_32);
+								$.init_select(select_32);
+
+								var node_26 = $.sibling(select_32, 2);
+
+								{
+									var consequent_9 = ($$anchor) => {
+										var select_33 = root_47();
+
+										$.add_svelte_meta(
+											() => $.each(select_33, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+												var option_45 = root_46();
+												var text_44 = $.only_child(option_45, true);
+												var option_45_value = {};
+
+												$.template_effect(
+													($0) => {
+														$.set_text(text_44, $.get(colorShade));
+
+														if (option_45_value !== (option_45_value = $0)) {
+															option_45.value = (option_45.__value = option_45_value) ?? '';
+														}
+													},
+													[() => $.get(colorShade).toString()]
+												);
+
+												root_46.hydrate_assign_locations(option_45);
+												$.append($$anchor, option_45);
+											}),
+											'each',
+											ControlsTypography,
+											530,
+											7
+										);
+
+										$.reset(select_33);
+										$.init_select(select_33);
+
+										$.bind_select_value(
+											select_33,
+											function get() {
+												return $.get(anchorDarkShade);
+											},
+											function set($$value) {
+												$.set(anchorDarkShade, select_33.multiple
+													? $.proxy_selection($.get(anchorDarkShade), $$value)
+													: $$value);
+											}
+										);
+
+										root_47.hydrate_assign_locations(select_33);
+										$.append($$anchor, select_33);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_26, ($$render) => {
+											if ($.strict_equals($.get(anchorDarkColorName), 'inherit', false)) $$render(consequent_9);
+										}),
+										'if',
+										ControlsTypography,
+										528,
+										5
+									);
+								}
+
+								$.reset(label_27);
+
+								var label_28 = $.sibling(label_27, 4);
+								var select_34 = $.sibling($.child(label_28), 2);
+								var node_27 = $.child(select_34);
+
+								$.add_svelte_meta(
+									() => $.each(node_27, 17, () => constants.fontFamilies, $.index, ($$anchor, fontFamily) => {
+										var option_46 = root_48();
+										var text_45 = $.only_child(option_46, true);
+										var option_46_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_45, $.get(fontFamily));
+
+											if (option_46_value !== (option_46_value = $.get(fontFamily))) {
+												option_46.value = (option_46.__value = option_46_value) ?? '';
+											}
+										});
+
+										root_48.hydrate_assign_locations(option_46);
+										$.append($$anchor, option_46);
+									}),
+									'each',
+									ControlsTypography,
+									540,
+									6
+								);
+
+								var node_28 = $.sibling(node_27);
+
+								{
+									var consequent_10 = ($$anchor) => {
+										var option_47 = root_49();
+										var text_46 = $.only_child(option_47, true);
+
+										option_47.value = option_47.__value = 'var(--font-custom-1)';
+										$.template_effect(() => $.set_text(text_46, settingsCustomFonts.font1.family));
+										root_49.hydrate_assign_locations(option_47);
+										$.append($$anchor, option_47);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_28, ($$render) => {
+											if (settingsCustomFonts.font1) $$render(consequent_10);
+										}),
+										'if',
+										ControlsTypography,
+										543,
+										6
+									);
+								}
+
+								var node_29 = $.sibling(node_28);
+
+								{
+									var consequent_11 = ($$anchor) => {
+										var option_48 = root_50();
+										var text_47 = $.only_child(option_48, true);
+
+										option_48.value = option_48.__value = 'var(--font-custom-2)';
+										$.template_effect(() => $.set_text(text_47, settingsCustomFonts.font2.family));
+										root_50.hydrate_assign_locations(option_48);
+										$.append($$anchor, option_48);
+									};
+
+									$.add_svelte_meta(
+										() => $.if(node_29, ($$render) => {
+											if (settingsCustomFonts.font2) $$render(consequent_11);
+										}),
+										'if',
+										ControlsTypography,
+										546,
+										6
+									);
+								}
+
+								$.reset(select_34);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-family\']}', [], () => settingsTypography, () => '--typo-anchor--font-family', 539, 62);
+								$.init_select(select_34);
+								$.reset(label_28);
+
+								var label_29 = $.sibling(label_28, 4);
+								var select_35 = $.sibling($.child(label_29), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_35, 21, () => constants.fontSizes, $.index, ($$anchor, fontSize) => {
+										var option_49 = root_51();
+										var text_48 = $.only_child(option_49, true);
+										var option_49_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_48, $.get(fontSize));
+
+											if (option_49_value !== (option_49_value = $.get(fontSize))) {
+												option_49.value = (option_49.__value = option_49_value) ?? '';
+											}
+										});
+
+										root_51.hydrate_assign_locations(option_49);
+										$.append($$anchor, option_49);
+									}),
+									'each',
+									ControlsTypography,
+									555,
+									6
+								);
+
+								$.reset(select_35);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-size\']}', [], () => settingsTypography, () => '--typo-anchor--font-size', 554, 60);
+								$.init_select(select_35);
+								$.reset(label_29);
+
+								var label_30 = $.sibling(label_29, 2);
+								var select_36 = $.sibling($.child(label_30), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_36, 21, () => constants.lineHeights, $.index, ($$anchor, lineHeight) => {
+										var option_50 = root_52();
+										var text_49 = $.only_child(option_50, true);
+										var option_50_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_49, $.get(lineHeight));
+
+											if (option_50_value !== (option_50_value = $.get(lineHeight))) {
+												option_50.value = (option_50.__value = option_50_value) ?? '';
+											}
+										});
+
+										root_52.hydrate_assign_locations(option_50);
+										$.append($$anchor, option_50);
+									}),
+									'each',
+									ControlsTypography,
+									563,
+									6
+								);
+
+								$.reset(select_36);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--line-height\']}', [], () => settingsTypography, () => '--typo-anchor--line-height', 562, 62);
+								$.init_select(select_36);
+								$.reset(label_30);
+
+								var label_31 = $.sibling(label_30, 2);
+								var select_37 = $.sibling($.child(label_31), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_37, 21, () => constants.fontWeights, $.index, ($$anchor, fontWeight) => {
+										var option_51 = root_53();
+										var text_50 = $.only_child(option_51, true);
+										var option_51_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_50, $.get(fontWeight));
+
+											if (option_51_value !== (option_51_value = $.get(fontWeight))) {
+												option_51.value = (option_51.__value = option_51_value) ?? '';
+											}
+										});
+
+										root_53.hydrate_assign_locations(option_51);
+										$.append($$anchor, option_51);
+									}),
+									'each',
+									ControlsTypography,
+									571,
+									6
+								);
+
+								$.reset(select_37);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-weight\']}', [], () => settingsTypography, () => '--typo-anchor--font-weight', 570, 62);
+								$.init_select(select_37);
+								$.reset(label_31);
+
+								var label_32 = $.sibling(label_31, 2);
+								var select_38 = $.sibling($.child(label_32), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_38, 21, () => constants.fontStyles, $.index, ($$anchor, fontStyle) => {
+										var option_52 = root_54();
+										var text_51 = $.only_child(option_52, true);
+										var option_52_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_51, $.get(fontStyle));
+
+											if (option_52_value !== (option_52_value = $.get(fontStyle))) {
+												option_52.value = (option_52.__value = option_52_value) ?? '';
+											}
+										});
+
+										root_54.hydrate_assign_locations(option_52);
+										$.append($$anchor, option_52);
+									}),
+									'each',
+									ControlsTypography,
+									579,
+									6
+								);
+
+								$.reset(select_38);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-style\']}', [], () => settingsTypography, () => '--typo-anchor--font-style', 578, 61);
+								$.init_select(select_38);
+								$.reset(label_32);
+
+								var label_33 = $.sibling(label_32, 2);
+								var select_39 = $.sibling($.child(label_33), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_39, 21, () => constants.letterSpacings, $.index, ($$anchor, letterSpacing) => {
+										var option_53 = root_55();
+										var text_52 = $.only_child(option_53, true);
+										var option_53_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_52, $.get(letterSpacing));
+
+											if (option_53_value !== (option_53_value = $.get(letterSpacing))) {
+												option_53.value = (option_53.__value = option_53_value) ?? '';
+											}
+										});
+
+										root_55.hydrate_assign_locations(option_53);
+										$.append($$anchor, option_53);
+									}),
+									'each',
+									ControlsTypography,
+									587,
+									6
+								);
+
+								$.reset(select_39);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--letter-spacing\']}', [], () => settingsTypography, () => '--typo-anchor--letter-spacing', 586, 65);
+								$.init_select(select_39);
+								$.reset(label_33);
+
+								var label_34 = $.sibling(label_33, 2);
+								var select_40 = $.sibling($.child(label_34), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_40, 21, () => constants.wordSpacings, $.index, ($$anchor, wordSpacing) => {
+										var option_54 = root_56();
+										var text_53 = $.only_child(option_54, true);
+										var option_54_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_53, $.get(wordSpacing));
+
+											if (option_54_value !== (option_54_value = $.get(wordSpacing))) {
+												option_54.value = (option_54.__value = option_54_value) ?? '';
+											}
+										});
+
+										root_56.hydrate_assign_locations(option_54);
+										$.append($$anchor, option_54);
+									}),
+									'each',
+									ControlsTypography,
+									595,
+									6
+								);
+
+								$.reset(select_40);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--word-spacing\']}', [], () => settingsTypography, () => '--typo-anchor--word-spacing', 594, 63);
+								$.init_select(select_40);
+								$.reset(label_34);
+
+								var label_35 = $.sibling(label_34, 2);
+								var select_41 = $.sibling($.child(label_35), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_41, 21, () => constants.fontStretches, $.index, ($$anchor, fontStretch) => {
+										var option_55 = root_57();
+										var text_54 = $.only_child(option_55, true);
+										var option_55_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_54, $.get(fontStretch));
+
+											if (option_55_value !== (option_55_value = $.get(fontStretch))) {
+												option_55.value = (option_55.__value = option_55_value) ?? '';
+											}
+										});
+
+										root_57.hydrate_assign_locations(option_55);
+										$.append($$anchor, option_55);
+									}),
+									'each',
+									ControlsTypography,
+									603,
+									6
+								);
+
+								$.reset(select_41);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-stretch\']}', [], () => settingsTypography, () => '--typo-anchor--font-stretch', 602, 63);
+								$.init_select(select_41);
+								$.reset(label_35);
+
+								var label_36 = $.sibling(label_35, 2);
+								var select_42 = $.sibling($.child(label_36), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_42, 21, () => constants.fontKernings, $.index, ($$anchor, fontKerning) => {
+										var option_56 = root_58();
+										var text_55 = $.only_child(option_56, true);
+										var option_56_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_55, $.get(fontKerning));
+
+											if (option_56_value !== (option_56_value = $.get(fontKerning))) {
+												option_56.value = (option_56.__value = option_56_value) ?? '';
+											}
+										});
+
+										root_58.hydrate_assign_locations(option_56);
+										$.append($$anchor, option_56);
+									}),
+									'each',
+									ControlsTypography,
+									611,
+									6
+								);
+
+								$.reset(select_42);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--font-kerning\']}', [], () => settingsTypography, () => '--typo-anchor--font-kerning', 610, 63);
+								$.init_select(select_42);
+								$.reset(label_36);
+
+								var label_37 = $.sibling(label_36, 2);
+								var select_43 = $.sibling($.child(label_37), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_43, 21, () => constants.hyphensOptions, $.index, ($$anchor, hyphensOption) => {
+										var option_57 = root_59();
+										var text_56 = $.only_child(option_57, true);
+										var option_57_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_56, $.get(hyphensOption));
+
+											if (option_57_value !== (option_57_value = $.get(hyphensOption))) {
+												option_57.value = (option_57.__value = option_57_value) ?? '';
+											}
+										});
+
+										root_59.hydrate_assign_locations(option_57);
+										$.append($$anchor, option_57);
+									}),
+									'each',
+									ControlsTypography,
+									619,
+									6
+								);
+
+								$.reset(select_43);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--hyphens\']}', [], () => settingsTypography, () => '--typo-anchor--hyphens', 618, 58);
+								$.init_select(select_43);
+								$.reset(label_37);
+
+								var label_38 = $.sibling(label_37, 2);
+								var select_44 = $.sibling($.child(label_38), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_44, 21, () => constants.textTransforms, $.index, ($$anchor, textTransform) => {
+										var option_58 = root_60();
+										var text_57 = $.only_child(option_58, true);
+										var option_58_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_57, $.get(textTransform));
+
+											if (option_58_value !== (option_58_value = $.get(textTransform))) {
+												option_58.value = (option_58.__value = option_58_value) ?? '';
+											}
+										});
+
+										root_60.hydrate_assign_locations(option_58);
+										$.append($$anchor, option_58);
+									}),
+									'each',
+									ControlsTypography,
+									627,
+									6
+								);
+
+								$.reset(select_44);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--text-transform\']}', [], () => settingsTypography, () => '--typo-anchor--text-transform', 626, 65);
+								$.init_select(select_44);
+								$.reset(label_38);
+
+								var label_39 = $.sibling(label_38, 2);
+								var select_45 = $.sibling($.child(label_39), 2);
+
+								$.add_svelte_meta(
+									() => $.each(select_45, 21, () => constants.textShadows, $.index, ($$anchor, textShadow) => {
+										var option_59 = root_61();
+										var text_58 = $.only_child(option_59, true);
+										var option_59_value = {};
+
+										$.template_effect(() => {
+											$.set_text(text_58, $.get(textShadow));
+
+											if (option_59_value !== (option_59_value = $.get(textShadow))) {
+												option_59.value = (option_59.__value = option_59_value) ?? '';
+											}
+										});
+
+										root_61.hydrate_assign_locations(option_59);
+										$.append($$anchor, option_59);
+									}),
+									'each',
+									ControlsTypography,
+									635,
+									6
+								);
+
+								$.reset(select_45);
+								$.validate_binding('bind:value={settingsTypography[\'--typo-anchor--text-shadow\']}', [], () => settingsTypography, () => '--typo-anchor--text-shadow', 634, 62);
+								$.init_select(select_45);
+								$.reset(label_39);
+								$.reset(div_11);
+
+								var div_14 = $.sibling(div_11, 2);
+								var node_30 = $.sibling($.child(div_14), 2);
+
+								$.add_svelte_meta(
+									() => Tabs(node_30, {
+										get value() {
+											return $.get(decorationState);
+										},
+										onValueChange: (e) => $.set(decorationState, e.value, true),
+										children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+											var fragment_5 = root_72();
+											var node_31 = $.first_child(fragment_5);
+
+											$.add_svelte_meta(
+												() => $.component(node_31, () => Tabs.List, ($$anchor, Tabs_List_1) => {
+													Tabs_List_1($$anchor, {
+														children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+															var fragment_6 = root_62();
+															var node_32 = $.first_child(fragment_6);
+
+															$.add_svelte_meta(
+																() => $.component(node_32, () => Tabs.Indicator, ($$anchor, Tabs_Indicator_1) => {
+																	Tabs_Indicator_1($$anchor, {});
+																}),
+																'component',
+																ControlsTypography,
+																646,
+																6,
+																{ componentTag: 'Tabs.Indicator' }
+															);
+
+															var node_33 = $.sibling(node_32, 2);
+
+															$.add_svelte_meta(
+																() => $.component(node_33, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_3) => {
+																	Tabs_Trigger_3($$anchor, {
+																		class: 'flex-1',
+																		value: 'default',
+																		children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+																			$.next();
+
+																			var text_59 = $.text('Default');
+
+																			$.append($$anchor, text_59);
+																		}),
+																		$$slots: { default: true }
+																	});
+																}),
+																'component',
+																ControlsTypography,
+																647,
+																6,
+																{ componentTag: 'Tabs.Trigger' }
+															);
+
+															var node_34 = $.sibling(node_33, 2);
+
+															$.add_svelte_meta(
+																() => $.component(node_34, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_4) => {
+																	Tabs_Trigger_4($$anchor, {
+																		class: 'flex-1',
+																		value: 'hover',
+																		children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+																			$.next();
+
+																			var text_60 = $.text('Hover');
+
+																			$.append($$anchor, text_60);
+																		}),
+																		$$slots: { default: true }
+																	});
+																}),
+																'component',
+																ControlsTypography,
+																648,
+																6,
+																{ componentTag: 'Tabs.Trigger' }
+															);
+
+															var node_35 = $.sibling(node_34, 2);
+
+															$.add_svelte_meta(
+																() => $.component(node_35, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_5) => {
+																	Tabs_Trigger_5($$anchor, {
+																		class: 'flex-1',
+																		value: 'active',
+																		children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+																			$.next();
+
+																			var text_61 = $.text('Active');
+
+																			$.append($$anchor, text_61);
+																		}),
+																		$$slots: { default: true }
+																	});
+																}),
+																'component',
+																ControlsTypography,
+																649,
+																6,
+																{ componentTag: 'Tabs.Trigger' }
+															);
+
+															var node_36 = $.sibling(node_35, 2);
+
+															$.add_svelte_meta(
+																() => $.component(node_36, () => Tabs.Trigger, ($$anchor, Tabs_Trigger_6) => {
+																	Tabs_Trigger_6($$anchor, {
+																		class: 'flex-1',
+																		value: 'focus',
+																		children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+																			$.next();
+
+																			var text_62 = $.text('Focus');
+
+																			$.append($$anchor, text_62);
+																		}),
+																		$$slots: { default: true }
+																	});
+																}),
+																'component',
+																ControlsTypography,
+																650,
+																6,
+																{ componentTag: 'Tabs.Trigger' }
+															);
+
+															$.append($$anchor, fragment_6);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												ControlsTypography,
+												645,
+												5,
+												{ componentTag: 'Tabs.List' }
+											);
+
+											var node_37 = $.sibling(node_31, 2);
+
+											$.add_svelte_meta(
+												() => $.component(node_37, () => Tabs.Content, ($$anchor, Tabs_Content_3) => {
+													Tabs_Content_3($$anchor, {
+														get value() {
+															return $.get(decorationState);
+														},
+
+														children: $.wrap_snippet(ControlsTypography, ($$anchor, $$slotProps) => {
+															var div_15 = root_71();
+															var label_40 = $.child(div_15);
+															var select_46 = $.sibling($.child(label_40), 2);
+
+															$.add_svelte_meta(
+																() => $.each(select_46, 21, () => constants.textDecorations, $.index, ($$anchor, textDecoration) => {
+																	var option_60 = root_63();
+																	var text_63 = $.only_child(option_60, true);
+																	var option_60_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_63, $.get(textDecoration));
+
+																		if (option_60_value !== (option_60_value = $.get(textDecoration))) {
+																			option_60.value = (option_60.__value = option_60_value) ?? '';
+																		}
+																	});
+
+																	root_63.hydrate_assign_locations(option_60);
+																	$.append($$anchor, option_60);
+																}),
+																'each',
+																ControlsTypography,
+																657,
+																9
+															);
+
+															$.reset(select_46);
+															$.validate_binding('bind:value={settingsTypography[anchorDecorationKey(decorationState, \'text-decoration-line\')]}', [], () => settingsTypography, () => anchorDecorationKey($.get(decorationState), 'text-decoration-line'), 656, 31);
+															$.init_select(select_46);
+															$.reset(label_40);
+
+															var label_41 = $.sibling(label_40, 2);
+															var select_47 = $.sibling($.child(label_41), 2);
+															var option_61 = $.child(select_47);
+
+															option_61.value = option_61.__value = 'inherit';
+
+															var node_38 = $.sibling(option_61);
+
+															$.add_svelte_meta(
+																() => $.each(node_38, 17, () => constants.colorNames, $.index, ($$anchor, colorName) => {
+																	var option_62 = root_64();
+																	var text_64 = $.only_child(option_62, true);
+																	var option_62_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_64, $.get(colorName));
+
+																		if (option_62_value !== (option_62_value = $.get(colorName))) {
+																			option_62.value = (option_62.__value = option_62_value) ?? '';
+																		}
+																	});
+
+																	root_64.hydrate_assign_locations(option_62);
+																	$.append($$anchor, option_62);
+																}),
+																'each',
+																ControlsTypography,
+																666,
+																9
+															);
+
+															$.reset(select_47);
+															$.validate_binding('bind:value={decorationColorName[decorationState]}', [], () => decorationColorName, () => $.get(decorationState), 664, 31);
+															$.init_select(select_47);
+
+															var node_39 = $.sibling(select_47, 2);
+
+															{
+																var consequent_12 = ($$anchor) => {
+																	var select_48 = root_66();
+
+																	$.add_svelte_meta(
+																		() => $.each(select_48, 21, () => constants.colorShades, $.index, ($$anchor, colorShade) => {
+																			var option_63 = root_65();
+																			var text_65 = $.only_child(option_63, true);
+																			var option_63_value = {};
+
+																			$.template_effect(
+																				($0) => {
+																					$.set_text(text_65, $.get(colorShade));
+
+																					if (option_63_value !== (option_63_value = $0)) {
+																						option_63.value = (option_63.__value = option_63_value) ?? '';
+																					}
+																				},
+																				[() => $.get(colorShade).toString()]
+																			);
+
+																			root_65.hydrate_assign_locations(option_63);
+																			$.append($$anchor, option_63);
+																		}),
+																		'each',
+																		ControlsTypography,
+																		672,
+																		10
+																	);
+
+																	$.reset(select_48);
+																	$.validate_binding('bind:value={decorationColorShade[decorationState]}', [], () => decorationColorShade, () => $.get(decorationState), 671, 32);
+																	$.init_select(select_48);
+
+																	$.bind_select_value(
+																		select_48,
+																		function get() {
+																			return decorationColorShade[$.get(decorationState)];
+																		},
+																		function set($$value) {
+																			decorationColorShade[$.get(decorationState)] = $$value;
+																		}
+																	);
+
+																	root_66.hydrate_assign_locations(select_48);
+																	$.append($$anchor, select_48);
+																};
+
+																$.add_svelte_meta(
+																	() => $.if(node_39, ($$render) => {
+																		if ($.strict_equals(decorationColorName[$.get(decorationState)], 'inherit', false)) $$render(consequent_12);
+																	}),
+																	'if',
+																	ControlsTypography,
+																	670,
+																	8
+																);
+															}
+
+															$.reset(label_41);
+
+															var label_42 = $.sibling(label_41, 2);
+															var select_49 = $.sibling($.child(label_42), 2);
+
+															$.add_svelte_meta(
+																() => $.each(select_49, 21, () => constants.decorationStyles, $.index, ($$anchor, decorationStyle) => {
+																	var option_64 = root_67();
+																	var text_66 = $.only_child(option_64, true);
+																	var option_64_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_66, $.get(decorationStyle));
+
+																		if (option_64_value !== (option_64_value = $.get(decorationStyle))) {
+																			option_64.value = (option_64.__value = option_64_value) ?? '';
+																		}
+																	});
+
+																	root_67.hydrate_assign_locations(option_64);
+																	$.append($$anchor, option_64);
+																}),
+																'each',
+																ControlsTypography,
+																681,
+																9
+															);
+
+															$.reset(select_49);
+															$.validate_binding('bind:value={settingsTypography[anchorDecorationKey(decorationState, \'text-decoration-style\')]}', [], () => settingsTypography, () => anchorDecorationKey($.get(decorationState), 'text-decoration-style'), 680, 31);
+															$.init_select(select_49);
+															$.reset(label_42);
+
+															var label_43 = $.sibling(label_42, 2);
+															var select_50 = $.sibling($.child(label_43), 2);
+
+															$.add_svelte_meta(
+																() => $.each(select_50, 21, () => constants.decorationThicknesses, $.index, ($$anchor, decorationThickness) => {
+																	var option_65 = root_68();
+																	var text_67 = $.only_child(option_65, true);
+																	var option_65_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_67, $.get(decorationThickness));
+
+																		if (option_65_value !== (option_65_value = $.get(decorationThickness))) {
+																			option_65.value = (option_65.__value = option_65_value) ?? '';
+																		}
+																	});
+
+																	root_68.hydrate_assign_locations(option_65);
+																	$.append($$anchor, option_65);
+																}),
+																'each',
+																ControlsTypography,
+																689,
+																9
+															);
+
+															$.reset(select_50);
+															$.validate_binding('bind:value={settingsTypography[anchorDecorationKey(decorationState, \'text-decoration-thickness\')]}', [], () => settingsTypography, () => anchorDecorationKey($.get(decorationState), 'text-decoration-thickness'), 688, 31);
+															$.init_select(select_50);
+															$.reset(label_43);
+
+															var label_44 = $.sibling(label_43, 2);
+															var select_51 = $.sibling($.child(label_44), 2);
+
+															$.add_svelte_meta(
+																() => $.each(select_51, 21, () => constants.underlineOffsets, $.index, ($$anchor, underlineOffset) => {
+																	var option_66 = root_69();
+																	var text_68 = $.only_child(option_66, true);
+																	var option_66_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_68, $.get(underlineOffset));
+
+																		if (option_66_value !== (option_66_value = $.get(underlineOffset))) {
+																			option_66.value = (option_66.__value = option_66_value) ?? '';
+																		}
+																	});
+
+																	root_69.hydrate_assign_locations(option_66);
+																	$.append($$anchor, option_66);
+																}),
+																'each',
+																ControlsTypography,
+																697,
+																9
+															);
+
+															$.reset(select_51);
+															$.validate_binding('bind:value={settingsTypography[anchorDecorationKey(decorationState, \'text-underline-offset\')]}', [], () => settingsTypography, () => anchorDecorationKey($.get(decorationState), 'text-underline-offset'), 696, 31);
+															$.init_select(select_51);
+															$.reset(label_44);
+
+															var label_45 = $.sibling(label_44, 2);
+															var select_52 = $.sibling($.child(label_45), 2);
+
+															$.add_svelte_meta(
+																() => $.each(select_52, 21, () => constants.underlinePositions, $.index, ($$anchor, underlinePosition) => {
+																	var option_67 = root_70();
+																	var text_69 = $.only_child(option_67, true);
+																	var option_67_value = {};
+
+																	$.template_effect(() => {
+																		$.set_text(text_69, $.get(underlinePosition));
+
+																		if (option_67_value !== (option_67_value = $.get(underlinePosition))) {
+																			option_67.value = (option_67.__value = option_67_value) ?? '';
+																		}
+																	});
+
+																	root_70.hydrate_assign_locations(option_67);
+																	$.append($$anchor, option_67);
+																}),
+																'each',
+																ControlsTypography,
+																705,
+																9
+															);
+
+															$.reset(select_52);
+															$.validate_binding('bind:value={settingsTypography[anchorDecorationKey(decorationState, \'text-underline-position\')]}', [], () => settingsTypography, () => anchorDecorationKey($.get(decorationState), 'text-underline-position'), 704, 31);
+															$.init_select(select_52);
+															$.reset(label_45);
+															$.reset(div_15);
+
+															$.bind_select_value(
+																select_46,
+																function get() {
+																	return settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-line')];
+																},
+																function set($$value) {
+																	settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-line')] = $$value;
+																}
+															);
+
+															$.bind_select_value(
+																select_47,
+																function get() {
+																	return decorationColorName[$.get(decorationState)];
+																},
+																function set($$value) {
+																	decorationColorName[$.get(decorationState)] = $$value;
+																}
+															);
+
+															$.bind_select_value(
+																select_49,
+																function get() {
+																	return settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-style')];
+																},
+																function set($$value) {
+																	settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-style')] = $$value;
+																}
+															);
+
+															$.bind_select_value(
+																select_50,
+																function get() {
+																	return settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-thickness')];
+																},
+																function set($$value) {
+																	settingsTypography[anchorDecorationKey($.get(decorationState), 'text-decoration-thickness')] = $$value;
+																}
+															);
+
+															$.bind_select_value(
+																select_51,
+																function get() {
+																	return settingsTypography[anchorDecorationKey($.get(decorationState), 'text-underline-offset')];
+																},
+																function set($$value) {
+																	settingsTypography[anchorDecorationKey($.get(decorationState), 'text-underline-offset')] = $$value;
+																}
+															);
+
+															$.bind_select_value(
+																select_52,
+																function get() {
+																	return settingsTypography[anchorDecorationKey($.get(decorationState), 'text-underline-position')];
+																},
+																function set($$value) {
+																	settingsTypography[anchorDecorationKey($.get(decorationState), 'text-underline-position')] = $$value;
+																}
+															);
+
+															root_71.hydrate_assign_locations(div_15);
+															$.append($$anchor, div_15);
+														}),
+														$$slots: { default: true }
+													});
+												}),
+												'component',
+												ControlsTypography,
+												652,
+												5,
+												{ componentTag: 'Tabs.Content' }
+											);
+
+											$.append($$anchor, fragment_5);
+										}),
+										$$slots: { default: true }
+									}),
+									'component',
+									ControlsTypography,
+									644,
+									4,
+									{ componentTag: 'Tabs' }
+								);
+
+								$.reset(div_14);
+
+								$.template_effect(() => {
+									styles_4 = $.set_style(div_12, '', styles_4, {
+										background: $.strict_equals(settingsTypography['--typo-anchor--color-light'], 'inherit')
+											? `${settingsTypography['--typo-base--color-light']}`
+											: `${settingsTypography['--typo-anchor--color-light']}`
+									});
+
+									styles_5 = $.set_style(div_13, '', styles_5, {
+										background: $.strict_equals(settingsTypography['--typo-anchor--color-dark'], 'inherit')
+											? `${settingsTypography['--typo-base--color-dark']}`
+											: `${settingsTypography['--typo-anchor--color-dark']}`
+									});
+								});
+
+								$.bind_select_value(
+									select_30,
+									function get() {
+										return $.get(anchorLightColorName);
+									},
+									function set($$value) {
+										$.set(anchorLightColorName, select_30.multiple
+											? $.proxy_selection($.get(anchorLightColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_32,
+									function get() {
+										return $.get(anchorDarkColorName);
+									},
+									function set($$value) {
+										$.set(anchorDarkColorName, select_32.multiple
+											? $.proxy_selection($.get(anchorDarkColorName), $$value)
+											: $$value);
+									}
+								);
+
+								$.bind_select_value(
+									select_34,
+									function get() {
+										return settingsTypography['--typo-anchor--font-family'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-family'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_35,
+									function get() {
+										return settingsTypography['--typo-anchor--font-size'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-size'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_36,
+									function get() {
+										return settingsTypography['--typo-anchor--line-height'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--line-height'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_37,
+									function get() {
+										return settingsTypography['--typo-anchor--font-weight'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-weight'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_38,
+									function get() {
+										return settingsTypography['--typo-anchor--font-style'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-style'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_39,
+									function get() {
+										return settingsTypography['--typo-anchor--letter-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--letter-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_40,
+									function get() {
+										return settingsTypography['--typo-anchor--word-spacing'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--word-spacing'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_41,
+									function get() {
+										return settingsTypography['--typo-anchor--font-stretch'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-stretch'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_42,
+									function get() {
+										return settingsTypography['--typo-anchor--font-kerning'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--font-kerning'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_43,
+									function get() {
+										return settingsTypography['--typo-anchor--hyphens'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--hyphens'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_44,
+									function get() {
+										return settingsTypography['--typo-anchor--text-transform'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--text-transform'] = $$value;
+									}
+								);
+
+								$.bind_select_value(
+									select_45,
+									function get() {
+										return settingsTypography['--typo-anchor--text-shadow'];
+									},
+									function set($$value) {
+										settingsTypography['--typo-anchor--text-shadow'] = $$value;
+									}
+								);
+
+								root_73.hydrate_assign_locations(fragment_4);
+								$.append($$anchor, fragment_4);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					ControlsTypography,
+					489,
+					2,
+					{ componentTag: 'Tabs.Content' }
+				);
+
+				$.append($$anchor, fragment);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		ControlsTypography,
+		194,
+		1,
+		{ componentTag: 'Tabs' }
+	);
+
+	$.reset(div);
+
+	$.template_effect(() => {
+		$.set_class(button, 1, `chip w-full justify-center ${settingsCustomFonts.font1
+			? 'preset-tonal'
+			: 'preset-outlined-surface-300-700 hover:preset-tonal'}`);
+
+		$.set_text(text, settingsCustomFonts.font1?.family ?? 'Import');
+
+		$.set_class(button_1, 1, `chip w-full justify-center ${settingsCustomFonts.font2
+			? 'preset-tonal'
+			: 'preset-outlined-surface-300-700 hover:preset-tonal'}`);
+
+		$.set_text(text_1, settingsCustomFonts.font2?.family ?? 'Import');
+	});
+
+	$.delegated('click', button, function click() {
+		return promptCustomFont('font1');
+	});
+
+	$.delegated('click', button_1, function click_1() {
+		return promptCustomFont('font2');
+	});
+
+	root_75.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);
+=== 6860 sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte	js
+import 'svelte/internal/init-operations';
+import 'svelte/internal/disclose-version';
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'sites/themes.skeleton.dev/src/routes/(app)/themes/import/+page.svelte';
+
+import * as $ from 'svelte/internal/client';
+import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
+import { themes } from '$lib/constants/themes';
+import { importThemeV2 } from '$lib/utils/importer/import-theme-v2';
+import { importThemeV3 } from '$lib/utils/importer/import-theme-v3';
+import { importThemeV5, parseThemeProperties } from '$lib/utils/importer/import-theme-v5';
+import { isV5Format } from '$lib/utils/importer/migrate-legacy-keys';
+import FileUpIcon from '@lucide/svelte/icons/file-up';
+import { FileUpload } from '@skeletonlabs/skeleton-svelte';
+
+var root = $.add_locations($.from_html(`<!> <span>Select file or drag here.</span> <span class="text-sm opacity-50">Accepts .css, .ts, or .js file formats.</span> <!>`, 1), _page[$.FILENAME], [[69, 3], [70, 3]]);
+
+var root_1 = $.add_locations($.from_html(`<button class="w-full bg-surface-50-950 p-4 preset-outlined-surface-200-800 hover:preset-outlined-surface-800-200 rounded-md grid grid-cols-[auto_1fr_auto] items-center gap-4"><span> </span> <h3 class="h6 capitalize text-left"> </h3> <div class="flex justify-center items-center -space-x-1"><div class="aspect-square w-5 bg-primary-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-secondary-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-tertiary-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-success-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-warning-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-error-500 border-[1px] border-black/10 rounded-full"></div> <div class="aspect-square w-5 bg-surface-500 border-[1px] border-black/10 rounded-full"></div></div></button>`), _page[$.FILENAME], [
+	[
+		83,
+		3,
+		[
+			[88, 4],
+			[89, 4],
+			[
+				90,
+				4,
+				[
+					[91, 5],
+					[92, 5],
+					[93, 5],
+					[94, 5],
+					[95, 5],
+					[96, 5],
+					[97, 5]
+				]
+			]
+		]
+	]
+]);
+
+var root_2 = $.add_locations($.from_html(`<div class="space-y-10"><!> <div class="flex justify-center gap-4"><span class="opacity-10">&mdash;</span> <span class="opacity-60">or select a template</span> <span class="opacity-10">&mdash;</span></div> <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></div></div>`), _page[$.FILENAME], [[65, 0, [[75, 1, [[76, 2], [77, 2], [78, 2]]], [81, 1]]]]);
+
+export default function _page($$anchor, $$props) {
+	$.check_target(new.target);
+	$.push($$props, true, _page);
+
+	// Themes
+	// Utils
+	const defaultThemeName = 'cerberus';
+
+	/** Routes a CSS theme file to the v5 importer directly, or through the legacy (v3) migration first. */
+	function importThemeCss(fileText, fileName) {
+		if (isV5Format(parseThemeProperties(fileText))) {
+			importThemeV5(fileText, fileName);
+		} else {
+			importThemeV3(fileText, fileName);
+		}
+	}
+
+	function resetToDefaults() {
+		const defaultTheme = themes.find((t) => $.strict_equals(t.name, defaultThemeName));
+
+		importThemeCss(defaultTheme.css, defaultThemeName);
+	}
+
+	function onSelectTemplate(fileCss, fileName) {
+		// Reset to default theme
+		if ($.strict_equals(fileName, defaultThemeName, false)) {
+			resetToDefaults();
+		}
+
+		// Run template import
+		importThemeCss(fileCss, fileName);
+
+		// Redirect to Generator page
+		goto(resolve('/themes/create'));
+	}
+
+	const onFileChange = async (event) => {
+		if (event.acceptedFiles.length <= 0) return;
+
+		// Reset to default theme
+		resetToDefaults();
+
+		// Gather Theme Data
+		const fileName = event.acceptedFiles[0].name;
+
+		const file = event.acceptedFiles[0];
+		const fileText = (await $.track_reactivity_loss(file.text()))();
+		const isCssFormat = fileName.includes('.css');
+
+		// Run Importer
+		if (isCssFormat) {
+			importThemeCss(fileText, fileName);
+		} else {
+			// Legacy v2 format (.ts/.js) — colors-only, upconverts into v5 state automatically since
+			// the reset-to-defaults pass above already seeded everything else with v5 (Cerberus) values.
+			importThemeV2(fileText, fileName);
+		}
+
+		// Redirect to Generator page
+		goto('/themes/create');
+	};
+
+	var $$exports = { ...$.legacy_api() };
+	var div = root_2();
+	var node = $.child(div);
+
+	$.add_svelte_meta(
+		() => FileUpload(node, {
+			class: 'w-full',
+			name: 'file',
+			accept: '.css, .ts, .js',
+			onFileChange,
+			children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+				var fragment = $.comment();
+				var node_1 = $.first_child(fragment);
+
+				$.add_svelte_meta(
+					() => $.component(node_1, () => FileUpload.Dropzone, ($$anchor, FileUpload_Dropzone) => {
+						FileUpload_Dropzone($$anchor, {
+							class: 'py-32',
+							children: $.wrap_snippet(_page, ($$anchor, $$slotProps) => {
+								var fragment_1 = root();
+								var node_2 = $.first_child(fragment_1);
+
+								$.add_svelte_meta(() => FileUpIcon(node_2, { class: 'size-16' }), 'component', _page, 68, 3, { componentTag: 'FileUpIcon' });
+
+								var node_3 = $.sibling(node_2, 6);
+
+								$.add_svelte_meta(
+									() => $.component(node_3, () => FileUpload.HiddenInput, ($$anchor, FileUpload_HiddenInput) => {
+										FileUpload_HiddenInput($$anchor, {});
+									}),
+									'component',
+									_page,
+									71,
+									3,
+									{ componentTag: 'FileUpload.HiddenInput' }
+								);
+
+								root.hydrate_assign_locations(fragment_1);
+								$.append($$anchor, fragment_1);
+							}),
+							$$slots: { default: true }
+						});
+					}),
+					'component',
+					_page,
+					67,
+					2,
+					{ componentTag: 'FileUpload.Dropzone' }
+				);
+
+				$.append($$anchor, fragment);
+			}),
+			$$slots: { default: true }
+		}),
+		'component',
+		_page,
+		66,
+		1,
+		{ componentTag: 'FileUpload' }
+	);
+
+	var div_1 = $.sibling(node, 4);
+
+	$.add_svelte_meta(
+		() => $.each(div_1, 21, () => themes, (theme) => theme.name, ($$anchor, theme) => {
+			var button = root_1();
+			var span = $.child(button);
+			var text = $.only_child(span, true);
+			var h3 = $.sibling(span, 2);
+			var text_1 = $.only_child(h3, true);
+
+			$.next(2);
+			$.reset(button);
+
+			$.template_effect(() => {
+				$.set_attribute(button, 'data-theme', $.get(theme).name);
+				$.set_text(text, $.get(theme).emoji);
+				$.set_text(text_1, $.get(theme).name);
+			});
+
+			$.delegated('click', button, function click() {
+				return onSelectTemplate($.get(theme).css, $.get(theme).name);
+			});
+
+			root_1.hydrate_assign_locations(button);
+			$.append($$anchor, button);
+		}),
+		'each',
+		_page,
+		82,
+		2
+	);
+
+	$.reset(div_1);
+	$.reset(div);
+	root_2.hydrate_assign_locations(div);
+	$.append($$anchor, div);
+
+	return $.pop($$exports);
+}
+
+$.delegate(['click']);

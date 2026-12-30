@@ -34,6 +34,8 @@ pub(super) fn prepare<'c, 'o>(
     super::unsupported_syntax::refuse_for_target(input, target)?;
     let mut names = names(res);
     let each_index = each_index_names(input.component.compiler_syntax_tree, &mut names);
+    let waits =
+        super::suspension::Waits::new(input, res, facts.validated.instance_body.as_deref(), &names);
     let binding_groups = super::binding_groups::binding_groups(
         input.component.compiler_syntax_tree,
         javascript,
@@ -48,6 +50,7 @@ pub(super) fn prepare<'c, 'o>(
         accessors: custom_element.is_some(),
         stores: &facts.validated.stores,
         names: Some(&names),
+        experimental_async: input.experimental_async,
         dev: facts.development.dev,
         tracker: Some(tracker),
         ..script::ScriptRewrite::new(b, target, res, Unit::Component)
@@ -71,6 +74,7 @@ pub(super) fn prepare<'c, 'o>(
             &names,
             script::ScriptContext::Instance {
                 exports: &mut exports,
+                body: facts.validated.instance_body.as_deref(),
             },
         )?,
         None => Vec::new(),
@@ -85,6 +89,7 @@ pub(super) fn prepare<'c, 'o>(
         names,
         each_index,
         binding_groups,
+        waits,
         module,
         hoisted,
         instance,

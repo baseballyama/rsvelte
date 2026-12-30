@@ -1,5 +1,7 @@
 use oxc_allocator::{CloneIn, GetAllocator};
-use oxc_ast::ast::{BinaryOperator, Expression, LogicalOperator, VariableDeclarationKind};
+use oxc_ast::ast::{
+    BinaryOperator, Expression, LogicalOperator, Statement, UnaryOperator, VariableDeclarationKind,
+};
 use rsvelte_svelte_semantic::compiler_syntax_tree::{Attribute, AttributeValue, Element};
 use rsvelte_svelte_semantic::evaluate::Evaluator;
 
@@ -29,6 +31,13 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         let value_attribute = attributes
             .iter()
             .find(|a| !is_directive(&a.value) && a.name.text(source_text) == "value");
+        // The selection waits for an asynchronous mode.
+        let async_multiple = tag == "select"
+            && attributes.iter().any(|a| {
+                !is_directive(&a.value)
+                    && normalize_attribute(a.name.text(source_text)) == "multiple"
+                    && self.is_async(a)
+            });
         let synthetic = synthetic_value(
             self.compiler_syntax_tree,
             self.javascript,
@@ -38,14 +47,15 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             el,
         );
         if let Some(e) = synthetic {
-            let meta = self.an.meta(e);
             let built = self.expression(e);
             let value = self.memoize(&mut frag.memo, e, built, false);
-            self.special_value(tag, node, (value, meta.has_state), false, true, l);
+            let has_state = self.may_change(e);
+            self.special_value(tag, node, (value, has_state), (false, true, false), l);
         } else if let Some(a) = value_attribute {
             let built = self.attribute_value(a, &mut frag.memo, false);
             let dynamic = !matches!(a.value, AttributeValue::Boolean | AttributeValue::Static(_));
-            self.special_value(tag, node, built, tag == "select" && dynamic, false, l);
+            let selects = tag == "select" && dynamic;
+            self.special_value(tag, node, built, (selects, false, async_multiple), l);
         }
         if tag != "select" {
             return;
@@ -60,7 +70,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             if has_state {
                 l.update.push(s);
             } else {
-                l.initializer.push(s);
+                self.initial_value(node, s, async_multiple, "__defaultValue", l);
             }
         }
         let dynamic_value = value_attribute.is_some_and(|a| {
@@ -81,8 +91,7 @@ impl<'o> ClientCompilationContext<'_, 'o> {
         tag: &str,
         node: &NodeVar,
         (value, has_state): (Expression<'o>, bool),
-        select_with_value: bool,
-        synthetic: bool,
+        (select_with_value, synthetic, async_multiple): (bool, bool, bool),
         l: &mut Lists<'o>,
     ) {
         let b = self.b;
@@ -124,7 +133,27 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             let update = build_update(b.id(&identifier));
             l.update.push(b.if_(test, b.block([update]), None));
         } else {
-            l.initializer.push(build_update(value));
+            self.initial_value(node, build_update(value), async_multiple, "__value", l);
+        }
+    }
+
+    /// Sets a value that does not change, once the select's mode is ready: `property` tells
+    /// whether it was set, as a later change of the mode does not set it again.
+    fn initial_value(
+        &self,
+        node: &NodeVar,
+        statement: Statement<'o>,
+        async_multiple: bool,
+        property: &str,
+        l: &mut Lists<'o>,
+    ) {
+        let b = self.b;
+        if async_multiple {
+            let set = b.binary(b.string(property), BinaryOperator::In, node.id(b));
+            let unset = b.unary(UnaryOperator::LogicalNot, set);
+            l.update.push(b.if_(unset, b.block([statement]), None));
+        } else {
+            l.initializer.push(statement);
         }
     }
 }

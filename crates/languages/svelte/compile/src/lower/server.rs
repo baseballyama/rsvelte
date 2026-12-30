@@ -15,6 +15,7 @@ mod elements {
 mod events;
 mod expressions;
 mod fragments;
+mod promises;
 mod slot_element;
 mod snippets;
 mod special;
@@ -36,6 +37,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::builder::{Runtime, export_default, import};
 use super::names::Names;
+use super::suspension::{FragmentSteps, Waits};
 use super::{Builder, Prepared, props_id_declaration, takes_props, uses_slots};
 use crate::input::{CompileInput, Target};
 use crate::render_plan::RenderPlan;
@@ -62,6 +64,9 @@ struct ServerCompilationContext<'c, 'o> {
     identity: &'c crate::OutputIdentity,
     /// The snippets the block being lowered declares (upstream `state.init`).
     snippets: Vec<Statement<'o>>,
+    /// The steps of the fragment's declarations that wait.
+    steps: FragmentSteps<'o>,
+    waits: Waits<'c>,
     /// Top-level snippets that read only module-level names, declared beside the component.
     hoisted_snippets: Vec<Statement<'o>>,
     hoistable: &'c FxHashSet<SymbolId>,
@@ -105,7 +110,7 @@ impl<'o> ServerCompilationContext<'_, 'o> {
 
 fn wrap_body<'o>(
     b: &Builder<'o>,
-    an: &Analysis,
+    context: bool,
     res: &Resolution,
     props_id: Option<&BindingIdentifier<'_>>,
     mut body: Vec<Statement<'o>>,
@@ -117,8 +122,7 @@ fn wrap_body<'o>(
         let init = b.runtime("props_id", [b.id("$$renderer")]);
         body.insert(0, props_id_declaration(b, id, init));
     }
-    // A development build always renders in a context, which names the component.
-    if owner.is_some() || an.needs_context {
+    if context {
         let callback = b.arrow_block_at(instance, b.parameters(["$$renderer"]), body, false);
         let arguments = std::iter::once(callback).chain(owner.map(|name| b.id(name)));
         let call = b.call(b.member(b.id("$$renderer"), "component"), arguments);
@@ -156,6 +160,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         exports,
         component_name,
         props_id,
+        waits,
         ..
     } = prepared;
     let mut sx = ServerCompilationContext {
@@ -171,6 +176,8 @@ pub(super) fn lower_prepared<'c, 'o>(
         plan,
         identity,
         snippets: Vec::new(),
+        steps: FragmentSteps::default(),
+        waits,
         hoisted_snippets: Vec::new(),
         hoistable: &facts.validated.hoistable,
         instance_script: input.component.instance.is_some(),
@@ -185,14 +192,16 @@ pub(super) fn lower_prepared<'c, 'o>(
     } else {
         snippets.extend(template);
     }
-    let stores = !facts.validated.stores.is_empty();
+    let stores = Stores::of(&facts.validated.stores, &sx.waits);
     let mut body = subscribed(b, stores, instance, snippets);
     body.extend(bind_props(b, res, &exports));
     let stylesheet = super::embedded_stylesheet(b, &facts, Target::Server);
     let instance = super::script::instance_span(input.component);
     let dev = facts.development.dev;
     let owner = dev.then_some(component_name.as_str());
-    let (mut body, body_span) = wrap_body(b, an, res, props_id, body, instance, owner);
+    // The renderer runs what it is told to on destroy for a component only.
+    let context = dev || an.needs_context || stores == Stores::Waiting;
+    let (mut body, body_span) = wrap_body(b, context, res, props_id, body, instance, owner);
     if stylesheet.is_some() {
         let add = b.member(
             b.member(b.member(b.id("$$renderer"), "global"), "css"),
@@ -201,7 +210,7 @@ pub(super) fn lower_prepared<'c, 'o>(
         body.insert(0, b.statement(b.call(add, [b.id("$$css")])));
     }
     let mut parameters = vec!["$$renderer"];
-    if dev
+    if context
         || takes_props(
             an,
             res,
@@ -214,6 +223,9 @@ pub(super) fn lower_prepared<'c, 'o>(
     let parameters = b.parameters(parameters);
     let function = b.function_declaration_at(body_span, &component_name, parameters, body, false);
     let mut program = Vec::new();
+    if input.experimental_async {
+        program.push(import(b, None, "svelte/internal/flags/async"));
+    }
     let file = input.component.filename;
     program.extend(dev.then(|| super::dev::filename(b, &component_name, file)));
     program.push(import(b, Some("$"), Target::Server.runtime()));
@@ -231,23 +243,47 @@ pub(super) fn lower_prepared<'c, 'o>(
     Ok(program)
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Stores {
+    Unused,
+    Subscribed,
+    /// A subscription waits for a step, so the template may end before it is made.
+    Waiting,
+}
+
+impl Stores {
+    fn of(stores: &[String], waits: &Waits<'_>) -> Self {
+        match (stores.is_empty(), waits.blocks_store()) {
+            (true, _) => Self::Unused,
+            (_, false) => Self::Subscribed,
+            (_, true) => Self::Waiting,
+        }
+    }
+}
+
 /// The instance then the template, between the declaration of the store subscriptions and their
 /// release when the component uses any.
 fn subscribed<'o>(
     b: &Builder<'o>,
-    stores: bool,
+    stores: Stores,
     instance: Vec<Statement<'o>>,
     template: Vec<Statement<'o>>,
 ) -> Vec<Statement<'o>> {
     let mut body = Vec::with_capacity(instance.len() + template.len() + 3);
-    if stores {
+    if stores != Stores::Unused {
         body.push(b.declare(VariableDeclarationKind::Var, "$$store_subs", None));
     }
     body.extend(instance);
     body.extend(template);
-    if stores {
+    if stores != Stores::Unused {
         let unsubscribe = b.statement(b.runtime("unsubscribe_stores", [b.id("$$store_subs")]));
-        body.push(b.if_(b.id("$$store_subs"), unsubscribe, None));
+        let release = b.if_(b.id("$$store_subs"), unsubscribe, None);
+        body.push(if stores == Stores::Waiting {
+            let release = b.arrow_block(b.parameters([]), [release], false);
+            b.statement(b.call(b.member(b.id("$$renderer"), "on_destroy"), [release]))
+        } else {
+            release
+        });
     }
     body
 }

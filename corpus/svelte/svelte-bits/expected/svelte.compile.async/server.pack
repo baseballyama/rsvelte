@@ -1,0 +1,2147 @@
+# rsvelte pack 1
+=== 6973 src/lib/components/docs/preview/TabsLayout.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { page } from '$app/state';
+import Dependencies from './Dependencies.svelte';
+import { dependenciesForSlug } from '$lib/constants/componentDependencies';
+import { stripSvelteBitsHeader } from '$lib/utils/svelte-bits-source-header';
+import { UseClipboard } from '$lib/hooks/use-clipboard.svelte';
+
+export default function TabsLayout($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			preview,
+			code,
+			customize,
+			propTable,
+			onreset,
+			hasChanges = false,
+			componentName,
+			usage = '',
+			source = '',
+			props = []
+		} = $$props;
+
+		let active = 'preview';
+		const previewTabId = $.derived(() => `${page.params.subcategory ?? 'component'}-preview-tab`);
+		const codeTabId = $.derived(() => `${page.params.subcategory ?? 'component'}-code-tab`);
+		const previewPanelId = $.derived(() => `${page.params.subcategory ?? 'component'}-preview-panel`);
+		const codePanelId = $.derived(() => `${page.params.subcategory ?? 'component'}-code-panel`);
+		const dependencyList = $.derived(() => dependenciesForSlug(page.params.subcategory));
+		const promptComponentName = $.derived(() => componentName ?? page.params.subcategory?.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(''));
+		const hasPrompt = $.derived(() => Boolean(promptComponentName() && source));
+		const clipboard = new UseClipboard();
+
+		function buildPrompt() {
+			const sourceShown = stripSvelteBitsHeader(source);
+			const deps = dependencyList().join(', ');
+
+			let prompt = `## Integrate the <${promptComponentName()} /> component from Svelte Bits
+
+You are helping integrate an open-source Svelte component into an existing application.
+
+### Component: ${promptComponentName()}
+### Variant: TypeScript + Tailwind
+${deps ? `### Dependencies: ${deps}` : ''}
+
+---
+
+### Usage Example
+\`\`\`svelte
+${usage}
+\`\`\`
+`;
+
+			if (props.length > 0) {
+				prompt += `
+### Props
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+${props.map((p) => `| ${p.name} | ${p.type} | ${p.default || '—'} | ${p.description} |`).join('\n')}
+`;
+			}
+
+			prompt += `
+### Full Component Source
+\`\`\`svelte
+${sourceShown}
+\`\`\`
+
+### Integration Instructions
+1. Install any listed dependencies.
+2. Copy the component source into the appropriate directory in the project.
+3. Import and render the component using the usage example above as a starting point.
+4. Adjust props as needed for the specific use case — refer to the props table for all available options.
+`;
+
+			return prompt;
+		}
+
+		async function copyPrompt() {
+			if (!hasPrompt()) return;
+
+			await clipboard.copy(buildPrompt());
+		}
+
+		function selectTab(tab) {
+			active = tab;
+
+			requestAnimationFrame(() => {
+				document.getElementById(tab === 'preview' ? previewTabId() : codeTabId())?.focus();
+			});
+		}
+
+		function handleTabKey(event) {
+			if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+				event.preventDefault();
+				selectTab(active === 'preview' ? 'code' : 'preview');
+			} else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+				event.preventDefault();
+				selectTab(active === 'preview' ? 'code' : 'preview');
+			} else if (event.key === 'Home') {
+				event.preventDefault();
+				selectTab('preview');
+			} else if (event.key === 'End') {
+				event.preventDefault();
+				selectTab('code');
+			}
+		}
+
+		$$renderer.push(`<div class="tabs-root"><div class="tabs-list" role="tablist" aria-label="Component example sections" tabindex="-1"><button${$.attr('id', previewTabId())} type="button" role="tab"${$.attr('aria-selected', active === 'preview')}${$.attr('aria-controls', previewPanelId())}${$.attr('tabindex', active === 'preview' ? 0 : -1)} class="tab-trigger"${$.attr('data-active', active === 'preview')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Preview</button> <button${$.attr('id', codeTabId())} type="button" role="tab"${$.attr('aria-selected', active === 'code')}${$.attr('aria-controls', codePanelId())}${$.attr('tabindex', active === 'code' ? 0 : -1)} class="tab-trigger"${$.attr('data-active', active === 'code')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Code</button> <div class="tab-actions">`);
+
+		if (hasPrompt()) {
+			$$renderer.push(`<!--[0--><button type="button" class="tab-action" aria-label="Copy AI prompt" title="Copy AI prompt">`);
+
+			if (clipboard.copied) {
+				$$renderer.push(`<!--[0--><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`);
+			} else {
+				$$renderer.push(`<!--[-1--><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Prompt`);
+			}
+
+			$$renderer.push(`<!--]--></button>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--> `);
+
+		if (onreset && active === 'preview' && hasChanges) {
+			$$renderer.push(`<!--[0--><button type="button" class="tab-action" aria-label="Reset props" title="Reset props">Reset</button>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div></div> `);
+
+		if (active === 'preview') {
+			$$renderer.push(`<!--[0--><div${$.attr('id', previewPanelId())} class="tab-panel" data-active="true" role="tabpanel"${$.attr('aria-labelledby', previewTabId())}><div class="demo-container">`);
+			preview($$renderer);
+			$$renderer.push(`<!----></div> `);
+
+			if (customize) {
+				$$renderer.push('<!--[0-->');
+				customize($$renderer);
+				$$renderer.push(`<!---->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (propTable) {
+				$$renderer.push('<!--[0-->');
+				propTable($$renderer);
+				$$renderer.push(`<!---->`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> `);
+			Dependencies($$renderer, { dependencyList: dependencyList() });
+			$$renderer.push(`<!----></div>`);
+		} else {
+			$$renderer.push(`<!--[-1--><div${$.attr('id', codePanelId())} class="tab-panel" data-active="true" role="tabpanel"${$.attr('aria-labelledby', codeTabId())}>`);
+			code($$renderer);
+			$$renderer.push(`<!----></div>`);
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
+=== 25575 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+import * as THREE from 'three';
+
+import {
+	BloomEffect,
+	ChromaticAberrationEffect,
+	EffectComposer,
+	EffectPass,
+	RenderPass
+} from 'postprocessing';
+
+import * as faceapi from 'face-api.js';
+
+export default function GridScan($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			enableWebcam = false,
+			showPreview = false,
+			modelsPath = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights',
+			sensitivity = 0.55,
+			lineThickness = 1,
+			linesColor = '#222222',
+			scanColor = '#ff8a3d',
+			scanOpacity = 0.4,
+			gridScale = 0.1,
+			lineStyle = 'solid',
+			lineJitter = 0.1,
+			scanDirection = 'pingpong',
+			enablePost = true,
+			bloomIntensity = 0,
+			bloomThreshold = 0,
+			bloomSmoothing = 0,
+			chromaticAberration = 0.002,
+			noiseIntensity = 0.01,
+			scanGlow = 0.5,
+			scanSoftness = 2,
+			scanPhaseTaper = 0.9,
+			scanDuration = 2.0,
+			scanDelay = 2.0,
+			enableGyro = false,
+			scanOnClick = false,
+			snapBackDelay = 250,
+			class: className = ''
+		} = $$props;
+
+		const current = $.derived(() => ({
+			lineThickness,
+			linesColor,
+			scanColor,
+			scanOpacity,
+			gridScale,
+			lineStyle,
+			lineJitter,
+			scanDirection,
+			bloomIntensity,
+			bloomThreshold,
+			bloomSmoothing,
+			chromaticAberration,
+			noiseIntensity,
+			scanGlow,
+			scanSoftness,
+			scanPhaseTaper,
+			scanDuration,
+			scanDelay,
+			enableGyro,
+			scanOnClick,
+			snapBackDelay,
+			sensitivity
+		}));
+
+		let containerRef;
+		let videoRef;
+		let modelsReady = false;
+		let uiFaceActive = false;
+
+		const vert = `
+varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+
+		const frag = `
+precision highp float;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform vec2 uSkew;
+uniform float uTilt;
+uniform float uYaw;
+uniform float uLineThickness;
+uniform vec3 uLinesColor;
+uniform vec3 uScanColor;
+uniform float uGridScale;
+uniform float uLineStyle;
+uniform float uLineJitter;
+uniform float uScanOpacity;
+uniform float uScanDirection;
+uniform float uNoise;
+uniform float uBloomOpacity;
+uniform float uScanGlow;
+uniform float uScanSoftness;
+uniform float uPhaseTaper;
+uniform float uScanDuration;
+uniform float uScanDelay;
+varying vec2 vUv;
+uniform float uScanStarts[8];
+uniform float uScanCount;
+const int MAX_SCANS = 8;
+float smoother01(float a, float b, float x){ float t = clamp((x - a) / max(1e-5, (b - a)), 0.0, 1.0); return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+  vec2 p = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
+  vec3 ro = vec3(0.0);
+  vec3 rd = normalize(vec3(p, 2.0));
+  float cR = cos(uTilt), sR = sin(uTilt);
+  rd.xy = mat2(cR, -sR, sR, cR) * rd.xy;
+  float cY = cos(uYaw), sY = sin(uYaw);
+  rd.xz = mat2(cY, -sY, sY, cY) * rd.xz;
+  vec2 skew = clamp(uSkew, vec2(-0.7), vec2(0.7));
+  rd.xy += skew * rd.z;
+  vec3 color = vec3(0.0);
+  float minT = 1e20;
+  float gridScale = max(1e-5, uGridScale);
+  float fadeStrength = 2.0;
+  vec2 gridUV = vec2(0.0);
+  float hitIsY = 1.0;
+  for (int i = 0; i < 4; i++) {
+    float isY = float(i < 2);
+    float pos = mix(-0.2, 0.2, float(i)) * isY + mix(-0.5, 0.5, float(i - 2)) * (1.0 - isY);
+    float num = pos - (isY * ro.y + (1.0 - isY) * ro.x);
+    float den = isY * rd.y + (1.0 - isY) * rd.x;
+    float t = num / den;
+    vec3 h = ro + rd * t;
+    float depthBoost = smoothstep(0.0, 3.0, h.z);
+    h.xy += skew * 0.15 * depthBoost;
+    bool use = t > 0.0 && t < minT;
+    gridUV = use ? mix(h.zy, h.xz, isY) / gridScale : gridUV;
+    minT = use ? t : minT;
+    hitIsY = use ? isY : hitIsY;
+  }
+  vec3 hit = ro + rd * minT;
+  float dist = length(hit - ro);
+  float jitterAmt = clamp(uLineJitter, 0.0, 1.0);
+  if (jitterAmt > 0.0) {
+    vec2 j = vec2(sin(gridUV.y * 2.7 + iTime * 1.8), cos(gridUV.x * 2.3 - iTime * 1.6)) * (0.15 * jitterAmt);
+    gridUV += j;
+  }
+  float fx = fract(gridUV.x); float fy = fract(gridUV.y);
+  float ax = min(fx, 1.0 - fx); float ay = min(fy, 1.0 - fy);
+  float wx = fwidth(gridUV.x); float wy = fwidth(gridUV.y);
+  float halfPx = max(0.0, uLineThickness) * 0.5;
+  float tx = halfPx * wx; float ty = halfPx * wy;
+  float aax = wx; float aay = wy;
+  float lineX = 1.0 - smoothstep(tx, tx + aax, ax);
+  float lineY = 1.0 - smoothstep(ty, ty + aay, ay);
+  if (uLineStyle > 0.5) {
+    float dashRepeat = 4.0; float dashDuty = 0.5;
+    float vy = fract(gridUV.y * dashRepeat); float vx = fract(gridUV.x * dashRepeat);
+    float dashMaskY = step(vy, dashDuty); float dashMaskX = step(vx, dashDuty);
+    if (uLineStyle < 1.5) { lineX *= dashMaskY; lineY *= dashMaskX; }
+    else {
+      float dotRepeat = 6.0; float dotWidth = 0.18;
+      float cy = abs(fract(gridUV.y * dotRepeat) - 0.5); float cx = abs(fract(gridUV.x * dotRepeat) - 0.5);
+      float dotMaskY = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.y * dotRepeat), cy);
+      float dotMaskX = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.x * dotRepeat), cx);
+      lineX *= dotMaskY; lineY *= dotMaskX;
+    }
+  }
+  float primaryMask = max(lineX, lineY);
+  vec2 gridUV2 = (hitIsY > 0.5 ? hit.xz : hit.zy) / gridScale;
+  if (jitterAmt > 0.0) {
+    vec2 j2 = vec2(cos(gridUV2.y * 2.1 - iTime * 1.4), sin(gridUV2.x * 2.5 + iTime * 1.7)) * (0.15 * jitterAmt);
+    gridUV2 += j2;
+  }
+  float fx2 = fract(gridUV2.x); float fy2 = fract(gridUV2.y);
+  float ax2 = min(fx2, 1.0 - fx2); float ay2 = min(fy2, 1.0 - fy2);
+  float wx2 = fwidth(gridUV2.x); float wy2 = fwidth(gridUV2.y);
+  float tx2 = halfPx * wx2; float ty2 = halfPx * wy2;
+  float aax2 = wx2; float aay2 = wy2;
+  float lineX2 = 1.0 - smoothstep(tx2, tx2 + aax2, ax2);
+  float lineY2 = 1.0 - smoothstep(ty2, ty2 + aay2, ay2);
+  if (uLineStyle > 0.5) {
+    float dashRepeat2 = 4.0; float dashDuty2 = 0.5;
+    float vy2m = fract(gridUV2.y * dashRepeat2); float vx2m = fract(gridUV2.x * dashRepeat2);
+    float dashMaskY2 = step(vy2m, dashDuty2); float dashMaskX2 = step(vx2m, dashDuty2);
+    if (uLineStyle < 1.5) { lineX2 *= dashMaskY2; lineY2 *= dashMaskX2; }
+    else {
+      float dotRepeat2 = 6.0; float dotWidth2 = 0.18;
+      float cy2 = abs(fract(gridUV2.y * dotRepeat2) - 0.5); float cx2 = abs(fract(gridUV2.x * dotRepeat2) - 0.5);
+      float dotMaskY2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.y * dotRepeat2), cy2);
+      float dotMaskX2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.x * dotRepeat2), cx2);
+      lineX2 *= dotMaskY2; lineY2 *= dotMaskX2;
+    }
+  }
+  float altMask = max(lineX2, lineY2);
+  float edgeDistX = min(abs(hit.x - (-0.5)), abs(hit.x - 0.5));
+  float edgeDistY = min(abs(hit.y - (-0.2)), abs(hit.y - 0.2));
+  float edgeDist = mix(edgeDistY, edgeDistX, hitIsY);
+  float edgeGate = 1.0 - smoothstep(gridScale * 0.5, gridScale * 2.0, edgeDist);
+  altMask *= edgeGate;
+  float lineMask = max(primaryMask, altMask);
+  float fade = exp(-dist * fadeStrength);
+  float dur = max(0.05, uScanDuration);
+  float del = max(0.0, uScanDelay);
+  float scanZMax = 2.0;
+  float widthScale = max(0.1, uScanGlow);
+  float sigma = max(0.001, 0.18 * widthScale * uScanSoftness);
+  float sigmaA = sigma * 2.0;
+  float combinedPulse = 0.0; float combinedAura = 0.0;
+  float cycle = dur + del; float tCycle = mod(iTime, cycle);
+  float scanPhase = clamp((tCycle - del) / dur, 0.0, 1.0);
+  float phase = scanPhase;
+  if (uScanDirection > 0.5 && uScanDirection < 1.5) phase = 1.0 - phase;
+  else if (uScanDirection > 1.5) {
+    float t2 = mod(max(0.0, iTime - del), 2.0 * dur);
+    phase = (t2 < dur) ? (t2 / dur) : (1.0 - (t2 - dur) / dur);
+  }
+  float scanZ = phase * scanZMax;
+  float dz = abs(hit.z - scanZ);
+  float lineBand = exp(-0.5 * (dz * dz) / (sigma * sigma));
+  float taper = clamp(uPhaseTaper, 0.0, 0.49);
+  float headW = taper; float tailW = taper;
+  float headFade = smoother01(0.0, headW, phase);
+  float tailFade = 1.0 - smoother01(1.0 - tailW, 1.0, phase);
+  float phaseWindow = headFade * tailFade;
+  float pulseBase = lineBand * phaseWindow;
+  combinedPulse += pulseBase * clamp(uScanOpacity, 0.0, 1.0);
+  float auraBand = exp(-0.5 * (dz * dz) / (sigmaA * sigmaA));
+  combinedAura += (auraBand * 0.25) * phaseWindow * clamp(uScanOpacity, 0.0, 1.0);
+  for (int i = 0; i < MAX_SCANS; i++) {
+    if (float(i) >= uScanCount) break;
+    float tActiveI = iTime - uScanStarts[i];
+    float phaseI = clamp(tActiveI / dur, 0.0, 1.0);
+    if (uScanDirection > 0.5 && uScanDirection < 1.5) phaseI = 1.0 - phaseI;
+    else if (uScanDirection > 1.5) phaseI = (phaseI < 0.5) ? (phaseI * 2.0) : (1.0 - (phaseI - 0.5) * 2.0);
+    float scanZI = phaseI * scanZMax;
+    float dzI = abs(hit.z - scanZI);
+    float lineBandI = exp(-0.5 * (dzI * dzI) / (sigma * sigma));
+    float headFadeI = smoother01(0.0, headW, phaseI);
+    float tailFadeI = 1.0 - smoother01(1.0 - tailW, 1.0, phaseI);
+    float phaseWindowI = headFadeI * tailFadeI;
+    combinedPulse += lineBandI * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+    float auraBandI = exp(-0.5 * (dzI * dzI) / (sigmaA * sigmaA));
+    combinedAura += (auraBandI * 0.25) * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);
+  }
+  float lineVis = lineMask;
+  vec3 gridCol = uLinesColor * lineVis * fade;
+  vec3 scanCol = uScanColor * combinedPulse;
+  vec3 scanAura = uScanColor * combinedAura;
+  color = gridCol + scanCol + scanAura;
+  float n = fract(sin(dot(gl_FragCoord.xy + vec2(iTime * 123.4), vec2(12.9898,78.233))) * 43758.5453123);
+  color += (n - 0.5) * uNoise;
+  color = clamp(color, 0.0, 1.0);
+  float alpha = clamp(max(lineVis, combinedPulse), 0.0, 1.0);
+  float gx = 1.0 - smoothstep(tx * 2.0, tx * 2.0 + aax * 2.0, ax);
+  float gy = 1.0 - smoothstep(ty * 2.0, ty * 2.0 + aay * 2.0, ay);
+  float halo = max(gx, gy) * fade;
+  alpha = max(alpha, halo * clamp(uBloomOpacity, 0.0, 1.0));
+  fragColor = vec4(color, alpha);
+}
+void main(){ vec4 c; mainImage(c, vUv * iResolution.xy); gl_FragColor = c; }
+`;
+
+		function srgbColor(hex) {
+			return new THREE.Color(hex).convertSRGBToLinear();
+		}
+
+		function smoothDampVec2(curr, target, vel, smoothTime, deltaTime) {
+			smoothTime = Math.max(0.0001, smoothTime);
+
+			const omega = 2 / smoothTime;
+			const x = omega * deltaTime;
+			const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+			const change = curr.clone().sub(target);
+			const originalTo = target.clone();
+			const newTarget = curr.clone().sub(change);
+			const temp = vel.clone().addScaledVector(change, omega).multiplyScalar(deltaTime);
+
+			vel.sub(temp.clone().multiplyScalar(omega));
+			vel.multiplyScalar(exp);
+
+			const out = newTarget.clone().add(change.add(temp).multiplyScalar(exp));
+			const origMinusCurr = originalTo.clone().sub(curr);
+			const outMinusOrig = out.clone().sub(originalTo);
+
+			if (origMinusCurr.dot(outMinusOrig) > 0) {
+				out.copy(originalTo);
+				vel.set(0, 0);
+			}
+
+			return out;
+		}
+
+		function smoothDampFloat(curr, target, velRef, smoothTime, deltaTime) {
+			smoothTime = Math.max(0.0001, smoothTime);
+
+			const omega = 2 / smoothTime;
+			const x = omega * deltaTime;
+			const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+			const change = curr - target;
+			const originalTo = target;
+			const newTarget = curr - change;
+			const temp = (velRef.v + omega * change) * deltaTime;
+
+			velRef.v = (velRef.v - omega * temp) * exp;
+
+			let out = newTarget + (change + temp) * exp;
+
+			if ((originalTo - curr) * (out - originalTo) > 0) {
+				out = originalTo;
+				velRef.v = 0;
+			}
+
+			return out;
+		}
+
+		function medianPush(buf, v, maxLen) {
+			buf.push(v);
+
+			if (buf.length > maxLen) buf.shift();
+		}
+
+		function median(buf) {
+			if (buf.length === 0) return 0;
+
+			const a = [...buf].sort((x, y) => x - y);
+			const mid = Math.floor(a.length / 2);
+
+			return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) * 0.5;
+		}
+
+		function centroid(pts) {
+			let x = 0, y = 0;
+			const n = pts.length || 1;
+
+			for (const p of pts) {
+				x += p.x;
+				y += p.y;
+			}
+
+			return { x: x / n, y: y / n };
+		}
+
+		function dist2(a, b) {
+			return Math.hypot(a.x - b.x, a.y - b.y);
+		}
+
+		onMount(() => {
+			const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+			renderer.setSize(containerRef.clientWidth, containerRef.clientHeight);
+			renderer.outputColorSpace = THREE.SRGBColorSpace;
+			renderer.toneMapping = THREE.NoToneMapping;
+			renderer.autoClear = false;
+			renderer.setClearColor(0x000000, 0);
+
+			// eslint-disable-next-line svelte/no-dom-manipulating
+			containerRef.appendChild(renderer.domElement);
+
+			const MAX_SCANS = 8;
+
+			const uniforms = {
+				iResolution: {
+					value: new THREE.Vector3(containerRef.clientWidth, containerRef.clientHeight, renderer.getPixelRatio())
+				},
+				iTime: { value: 0 },
+				uSkew: { value: new THREE.Vector2(0, 0) },
+				uTilt: { value: 0 },
+				uYaw: { value: 0 },
+				uLineThickness: { value: lineThickness },
+				uLinesColor: { value: srgbColor(linesColor) },
+				uScanColor: { value: srgbColor(scanColor) },
+				uGridScale: { value: gridScale },
+				uLineStyle: {
+					value: lineStyle === 'dashed' ? 1 : lineStyle === 'dotted' ? 2 : 0
+				},
+				uLineJitter: { value: Math.max(0, Math.min(1, lineJitter || 0)) },
+				uScanOpacity: { value: scanOpacity },
+				uNoise: { value: noiseIntensity },
+				uBloomOpacity: { value: bloomIntensity },
+				uScanGlow: { value: scanGlow },
+				uScanSoftness: { value: scanSoftness },
+				uPhaseTaper: { value: scanPhaseTaper },
+				uScanDuration: { value: scanDuration },
+				uScanDelay: { value: scanDelay },
+				uScanDirection: {
+					value: scanDirection === 'backward' ? 1 : scanDirection === 'pingpong' ? 2 : 0
+				},
+				uScanStarts: { value: new Array(MAX_SCANS).fill(0) },
+				uScanCount: { value: 0 }
+			};
+
+			const material = new THREE.ShaderMaterial({
+				uniforms,
+				vertexShader: vert,
+				fragmentShader: frag,
+				transparent: true,
+				depthWrite: false,
+				depthTest: false
+			});
+
+			const scene = new THREE.Scene();
+			const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+			const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+
+			scene.add(quad);
+
+			let composer = null;
+			let bloom = null;
+			let chroma = null;
+
+			if (enablePost) {
+				composer = new EffectComposer(renderer);
+				composer.addPass(new RenderPass(scene, camera));
+
+				bloom = new BloomEffect({
+					intensity: 1.0,
+					luminanceThreshold: bloomThreshold,
+					luminanceSmoothing: bloomSmoothing
+				});
+
+				bloom.blendMode.opacity.value = Math.max(0, bloomIntensity);
+
+				chroma = new ChromaticAberrationEffect({
+					offset: new THREE.Vector2(chromaticAberration, chromaticAberration),
+					radialModulation: true,
+					modulationOffset: 0.0
+				});
+
+				const ep = new EffectPass(camera, bloom, chroma);
+
+				ep.renderToScreen = true;
+				composer.addPass(ep);
+			}
+
+			const onResize = () => {
+				const w = containerRef.clientWidth,
+					h = containerRef.clientHeight;
+
+				renderer.setSize(w, h);
+				uniforms.iResolution.value.set(w, h, renderer.getPixelRatio());
+				composer?.setSize(w, h);
+			};
+
+			window.addEventListener('resize', onResize);
+
+			const lookTarget = new THREE.Vector2(0, 0);
+			const lookCurrent = new THREE.Vector2(0, 0);
+			const lookVel = new THREE.Vector2(0, 0);
+			let tiltTarget = 0, tiltCurrent = 0;
+			const tiltVel = { v: 0 };
+			let yawTarget = 0, yawCurrent = 0;
+			const yawVel = { v: 0 };
+			const scanStarts = [];
+			let leaveTimer = null;
+
+			const pushScan = (t) => {
+				if (scanStarts.length >= MAX_SCANS) scanStarts.shift();
+
+				scanStarts.push(t);
+
+				const buf = new Array(MAX_SCANS).fill(0);
+
+				for (let i = 0; i < scanStarts.length; i++) buf[i] = scanStarts[i];
+
+				uniforms.uScanStarts.value = buf;
+				uniforms.uScanCount.value = scanStarts.length;
+			};
+
+			const onMove = (e) => {
+				if (uiFaceActive) return;
+
+				if (leaveTimer) {
+					clearTimeout(leaveTimer);
+					leaveTimer = null;
+				}
+
+				const rect = containerRef.getBoundingClientRect();
+				const nx = (e.clientX - rect.left) / rect.width * 2 - 1;
+				const ny = -((e.clientY - rect.top) / rect.height * 2 - 1);
+
+				lookTarget.set(nx, ny);
+			};
+
+			const onClick = async () => {
+				const nowSec = performance.now() / 1000;
+
+				if (current().scanOnClick) pushScan(nowSec);
+
+				if (current().enableGyro && typeof window !== 'undefined') {
+					const D = window.DeviceOrientationEvent;
+
+					if (D?.requestPermission) {
+						try {
+							await D.requestPermission();
+						} catch {
+							/* noop */
+						}
+					}
+				}
+			};
+
+			const onEnter = () => {
+				if (leaveTimer) {
+					clearTimeout(leaveTimer);
+					leaveTimer = null;
+				}
+			};
+
+			const onLeave = () => {
+				if (uiFaceActive) return;
+				if (leaveTimer) clearTimeout(leaveTimer);
+
+				leaveTimer = window.setTimeout(
+					() => {
+						lookTarget.set(0, 0);
+						tiltTarget = 0;
+						yawTarget = 0;
+					},
+					Math.max(0, current().snapBackDelay || 0)
+				);
+			};
+
+			containerRef.addEventListener('mousemove', onMove);
+			containerRef.addEventListener('mouseenter', onEnter);
+			containerRef.addEventListener('mouseleave', onLeave);
+			containerRef.addEventListener('click', onClick);
+
+			const gyroHandler = (e) => {
+				if (!current().enableGyro || uiFaceActive) return;
+
+				const gamma = e.gamma ?? 0;
+				const beta = e.beta ?? 0;
+				const nx = THREE.MathUtils.clamp(gamma / 45, -1, 1);
+				const ny = THREE.MathUtils.clamp(-beta / 30, -1, 1);
+
+				lookTarget.set(nx, ny);
+				tiltTarget = THREE.MathUtils.degToRad(gamma) * 0.4;
+			};
+
+			window.addEventListener('deviceorientation', gyroHandler);
+
+			// Face-api.js path
+			let modelsCanceled = false;
+
+			(async () => {
+				if (!enableWebcam) return;
+
+				try {
+					await Promise.all([
+						faceapi.nets.tinyFaceDetector.loadFromUri(modelsPath),
+						faceapi.nets.faceLandmark68TinyNet.loadFromUri(modelsPath)
+					]);
+
+					if (!modelsCanceled) modelsReady = true;
+				} catch {
+					/* noop */
+				}
+			})();
+
+			let stopFace = false;
+			let faceStream = null;
+			const bufX = [], bufY = [], bufT = [], bufYaw = [];
+
+			(async function startFace() {
+				while (!modelsReady && enableWebcam && !stopFace) await new Promise((r) => setTimeout(r, 100));
+
+				if (!enableWebcam || stopFace || !videoRef) return;
+
+				try {
+					faceStream = await navigator.mediaDevices.getUserMedia({
+						video: {
+							facingMode: 'user',
+							width: { ideal: 1280 },
+							height: { ideal: 720 }
+						},
+						audio: false
+					});
+
+					videoRef.srcObject = faceStream;
+					await videoRef.play();
+				} catch {
+					return;
+				}
+
+				const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+				let lastDetect = 0;
+
+				const detect = async (ts) => {
+					if (stopFace) return;
+
+					if (ts - lastDetect >= 33) {
+						lastDetect = ts;
+
+						try {
+							const res = await faceapi.detectSingleFace(videoRef, opts).withFaceLandmarks(true);
+
+							if (res && res.detection) {
+								const det = res.detection;
+								const box = det.box;
+								const vw = videoRef.videoWidth || 1;
+								const vh = videoRef.videoHeight || 1;
+								const cx = box.x + box.width * 0.5;
+								const cy = box.y + box.height * 0.5;
+								const nx = cx / vw * 2 - 1;
+								const ny = cy / vh * 2 - 1;
+
+								medianPush(bufX, nx, 5);
+								medianPush(bufY, ny, 5);
+
+								const nxm = median(bufX);
+								const nym = median(bufY);
+								const look = new THREE.Vector2(Math.tanh(nxm), Math.tanh(nym));
+								const sNorm = THREE.MathUtils.clamp(current().sensitivity, 0, 1);
+								const depthResponse = THREE.MathUtils.lerp(0.25, 0.45, sNorm);
+								const faceSize = Math.min(1, Math.hypot(box.width / vw, box.height / vh));
+								const depthScale = 1 + depthResponse * (faceSize - 0.25);
+
+								lookTarget.copy(look.multiplyScalar(depthScale));
+
+								const lc = centroid(res.landmarks.getLeftEye());
+								const rc = centroid(res.landmarks.getRightEye());
+								const tilt = Math.atan2(rc.y - lc.y, rc.x - lc.x);
+
+								medianPush(bufT, tilt, 5);
+								tiltTarget = median(bufT);
+
+								const nose = res.landmarks.getNose();
+								const tip = nose[nose.length - 1] || nose[Math.floor(nose.length / 2)];
+								const jaw = res.landmarks.getJawOutline();
+								const leftCheek = jaw[3] || jaw[2];
+								const rightCheek = jaw[13] || jaw[14];
+								const dL = dist2(tip, leftCheek);
+								const dR = dist2(tip, rightCheek);
+								const eyeDist = Math.hypot(rc.x - lc.x, rc.y - lc.y) + 1e-6;
+								let yawSig = THREE.MathUtils.clamp((dR - dL) / (eyeDist * 1.6), -1, 1);
+
+								yawSig = Math.tanh(yawSig);
+								medianPush(bufYaw, yawSig, 5);
+								yawTarget = median(bufYaw);
+								uiFaceActive = true;
+							} else {
+								uiFaceActive = false;
+							}
+						} catch {
+							uiFaceActive = false;
+						}
+					}
+
+					const v = videoRef;
+
+					if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => detect(performance.now())); else requestAnimationFrame(detect);
+				};
+
+				requestAnimationFrame(detect);
+			})();
+
+			let last = performance.now();
+			let raf = 0;
+
+			const tick = () => {
+				const now = performance.now();
+				const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
+
+				last = now;
+
+				const sNorm = THREE.MathUtils.clamp(current().sensitivity, 0, 1);
+				const skewScale = THREE.MathUtils.lerp(0.06, 0.2, sNorm);
+				const tiltScale = THREE.MathUtils.lerp(0.12, 0.3, sNorm);
+				const yawScale = THREE.MathUtils.lerp(0.1, 0.28, sNorm);
+				const smoothTime = THREE.MathUtils.lerp(0.45, 0.12, sNorm);
+				const yBoost = THREE.MathUtils.lerp(1.2, 1.6, sNorm);
+
+				lookCurrent.copy(smoothDampVec2(lookCurrent, lookTarget, lookVel, smoothTime, dt));
+				tiltCurrent = smoothDampFloat(tiltCurrent, tiltTarget, tiltVel, smoothTime, dt);
+				yawCurrent = smoothDampFloat(yawCurrent, yawTarget, yawVel, smoothTime, dt);
+				uniforms.uSkew.value.set(lookCurrent.x * skewScale, -lookCurrent.y * yBoost * skewScale);
+				uniforms.uTilt.value = tiltCurrent * tiltScale;
+				uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent * yawScale, -0.6, 0.6);
+				uniforms.iTime.value = now / 1000;
+				uniforms.uLineThickness.value = current().lineThickness;
+				uniforms.uLinesColor.value.copy(srgbColor(current().linesColor));
+				uniforms.uScanColor.value.copy(srgbColor(current().scanColor));
+				uniforms.uGridScale.value = current().gridScale;
+				uniforms.uLineStyle.value = current().lineStyle === 'dashed' ? 1 : current().lineStyle === 'dotted' ? 2 : 0;
+				uniforms.uLineJitter.value = Math.max(0, Math.min(1, current().lineJitter || 0));
+				uniforms.uBloomOpacity.value = Math.max(0, current().bloomIntensity);
+				uniforms.uNoise.value = Math.max(0, current().noiseIntensity);
+				uniforms.uScanGlow.value = current().scanGlow;
+				uniforms.uScanOpacity.value = Math.max(0, Math.min(1, current().scanOpacity));
+				uniforms.uScanDirection.value = current().scanDirection === 'backward' ? 1 : current().scanDirection === 'pingpong' ? 2 : 0;
+				uniforms.uScanSoftness.value = current().scanSoftness;
+				uniforms.uPhaseTaper.value = current().scanPhaseTaper;
+				uniforms.uScanDuration.value = Math.max(0.05, current().scanDuration);
+				uniforms.uScanDelay.value = Math.max(0, current().scanDelay);
+
+				if (bloom) {
+					bloom.blendMode.opacity.value = Math.max(0, current().bloomIntensity);
+
+					const bm = bloom;
+
+					bm.luminanceMaterial.threshold = current().bloomThreshold;
+					bm.luminanceMaterial.smoothing = current().bloomSmoothing;
+				}
+
+				if (chroma) chroma.offset.set(current().chromaticAberration, current().chromaticAberration);
+
+				renderer.clear(true, true, true);
+
+				if (composer) composer.render(dt); else renderer.render(scene, camera);
+
+				raf = requestAnimationFrame(tick);
+			};
+
+			raf = requestAnimationFrame(tick);
+
+			return () => {
+				cancelAnimationFrame(raf);
+				window.removeEventListener('resize', onResize);
+				window.removeEventListener('deviceorientation', gyroHandler);
+				containerRef.removeEventListener('mousemove', onMove);
+				containerRef.removeEventListener('mouseenter', onEnter);
+				containerRef.removeEventListener('mouseleave', onLeave);
+				containerRef.removeEventListener('click', onClick);
+
+				if (leaveTimer) clearTimeout(leaveTimer);
+
+				modelsCanceled = true;
+				stopFace = true;
+
+				if (faceStream) faceStream.getTracks().forEach((t) => t.stop());
+
+				if (videoRef) {
+					videoRef.pause();
+					videoRef.srcObject = null;
+				}
+
+				material.dispose();
+				quad.geometry.dispose();
+				composer?.dispose();
+				renderer.dispose();
+				renderer.forceContextLoss();
+
+				if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+			};
+		});
+
+		$$renderer.push(`<div${$.attr_class(`relative h-full w-full overflow-hidden ${$.stringify(className)}`)}>`);
+
+		if (showPreview) {
+			$$renderer.push(`<!--[0--><div class="pointer-events-none absolute right-3 bottom-3 h-[132px] w-[220px] overflow-hidden rounded-lg border border-white/25 bg-black font-sans text-[12px] leading-[1.2] text-white shadow-[0_4px_16px_rgba(0,0,0,0.4)]"><video muted="" playsinline="" autoplay="" class="h-full w-full -scale-x-100 object-cover"></video> <div class="absolute top-2 left-2 rounded-[6px] bg-black/50 px-[6px] py-[2px] backdrop-blur-[4px]">${$.escape(enableWebcam
+				? modelsReady
+					? uiFaceActive ? 'Face: tracking' : 'Face: searching'
+					: 'Loading models'
+				: 'Webcam disabled')}</div></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
+=== 356 src/lib/components/library/Backgrounds/GridScan/GridScan.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`videoRef` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 76,
+			"column": 5,
+			"character": 2291
+		},
+		"end": {
+			"line": 76,
+			"column": 31,
+			"character": 2317
+		}
+	}
+]
+
+=== 4651 src/lib/components/library/Components/Masonry/Masonry.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount, tick } from 'svelte';
+import { gsap } from 'gsap';
+
+export default function Masonry($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			items,
+			ease = 'power3.out',
+			duration = 0.6,
+			stagger = 0.05,
+			animateFrom = 'bottom',
+			scaleOnHover = true,
+			hoverScale = 0.95,
+			blurToFocus = true,
+			colorShiftOnHover = false
+		} = $$props;
+
+		let containerRef;
+		let width = 0;
+		let columns = 1;
+		let imagesReady = false;
+		let hasMounted = false;
+
+		function computeColumns() {
+			if (typeof window === 'undefined') return 1;
+			if (matchMedia('(min-width:1500px)').matches) return 5;
+			if (matchMedia('(min-width:1000px)').matches) return 4;
+			if (matchMedia('(min-width:600px)').matches) return 3;
+			if (matchMedia('(min-width:400px)').matches) return 2;
+
+			return 1;
+		}
+
+		const grid = $.derived(() => {
+			if (!width) return [];
+
+			const colHeights = new Array(columns).fill(0);
+			const gap = 16;
+			const totalGaps = (columns - 1) * gap;
+			const columnWidth = (width - totalGaps) / columns;
+
+			return items.map((child) => {
+				const col = colHeights.indexOf(Math.min(...colHeights));
+				const x = col * (columnWidth + gap);
+				const height = child.height / 2;
+				const y = colHeights[col];
+
+				colHeights[col] += height + gap;
+
+				return { ...child, x, y, w: columnWidth, h: height };
+			});
+		});
+
+		function getInitialPosition(item) {
+			const containerRect = containerRef?.getBoundingClientRect();
+
+			if (!containerRect) return { x: item.x, y: item.y };
+
+			let direction = animateFrom;
+
+			if (animateFrom === 'random') {
+				const dirs = ['top', 'bottom', 'left', 'right'];
+
+				direction = dirs[Math.floor(Math.random() * dirs.length)];
+			}
+
+			switch (direction) {
+				case 'top':
+					return { x: item.x, y: -200 };
+
+				case 'bottom':
+					return { x: item.x, y: window.innerHeight + 200 };
+
+				case 'left':
+					return { x: -200, y: item.y };
+
+				case 'right':
+					return { x: window.innerWidth + 200, y: item.y };
+
+				case 'center':
+					return {
+						x: containerRect.width / 2 - item.w / 2,
+						y: containerRect.height / 2 - item.h / 2
+					};
+
+				default:
+					return { x: item.x, y: item.y + 100 };
+			}
+		}
+
+		async function preloadImages(urls) {
+			await Promise.all(urls.map((src) => new Promise((resolve) => {
+				const img = new Image();
+
+				img.src = src;
+				img.onload = img.onerror = () => resolve();
+			})));
+		}
+
+		function handleEnter(id, el) {
+			if (scaleOnHover) gsap.to(`[data-key="${id}"]`, { scale: hoverScale, duration: 0.3, ease: 'power2.out' });
+
+			if (colorShiftOnHover) {
+				const overlay = el.querySelector('.color-overlay');
+
+				if (overlay) gsap.to(overlay, { opacity: 0.3, duration: 0.3 });
+			}
+		}
+
+		function handleLeave(id, el) {
+			if (scaleOnHover) gsap.to(`[data-key="${id}"]`, { scale: 1, duration: 0.3, ease: 'power2.out' });
+
+			if (colorShiftOnHover) {
+				const overlay = el.querySelector('.color-overlay');
+
+				if (overlay) gsap.to(overlay, { opacity: 0, duration: 0.3 });
+			}
+		}
+
+		onMount(() => {
+			columns = computeColumns();
+
+			const queries = [
+				'(min-width:1500px)',
+				'(min-width:1000px)',
+				'(min-width:600px)',
+				'(min-width:400px)'
+			];
+
+			const handler = () => columns = computeColumns();
+
+			queries.forEach((q) => matchMedia(q).addEventListener('change', handler));
+
+			const ro = new ResizeObserver(([entry]) => width = entry.contentRect.width);
+
+			if (containerRef) ro.observe(containerRef);
+
+			return () => {
+				queries.forEach((q) => matchMedia(q).removeEventListener('change', handler));
+				ro.disconnect();
+			};
+		});
+
+		$$renderer.push(`<div class="relative w-full h-full"><!--[-->`);
+
+		const each_array = $.ensure_array_like(grid());
+
+		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+			let item = each_array[$$index];
+
+			$$renderer.push(`<div${$.attr('data-key', item.id)} class="absolute box-content" style="will-change:transform,width,height,opacity;" role="presentation"><div class="relative w-full h-full bg-cover bg-center rounded-[10px] shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)] uppercase text-[10px] leading-[10px]"${$.attr_style(`background-image:url(${$.stringify(item.img)});`)}>`);
+
+			if (colorShiftOnHover) {
+				$$renderer.push(`<!--[0--><div class="color-overlay absolute inset-0 rounded-[10px] bg-gradient-to-tr from-pink-500/50 to-sky-500/50 opacity-0 pointer-events-none"></div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></div></div>`);
+		}
+
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
+=== 6816 src/lib/components/library/Components/ReflectiveCard/ReflectiveCard.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+
+export default function ReflectiveCard($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			blurStrength = 12,
+			color = 'white',
+			metalness = 1,
+			roughness = 0.4,
+			overlayColor = 'rgba(255, 255, 255, 0.1)',
+			displacementStrength = 20,
+			noiseScale = 1,
+			specularConstant = 1.2,
+			grayscale = 1,
+			glassDistortion = 0,
+			class: className = ''
+		} = $$props;
+
+		let videoRef;
+		const baseFrequency = $.derived(() => 0.03 / Math.max(0.1, noiseScale));
+		const saturation = $.derived(() => 1 - Math.max(0, Math.min(1, grayscale)));
+
+		onMount(() => {
+			let stream = null;
+
+			(async () => {
+				try {
+					stream = await navigator.mediaDevices.getUserMedia({
+						video: {
+							width: { ideal: 640 },
+							height: { ideal: 480 },
+							facingMode: 'user'
+						}
+					});
+
+					if (videoRef) videoRef.srcObject = stream;
+				} catch(err) {
+					console.error('Error accessing webcam:', err);
+				}
+			})();
+
+			return () => {
+				stream?.getTracks().forEach((t) => t.stop());
+			};
+		});
+
+		$$renderer.push(`<div${$.attr_class(`relative w-[320px] h-[500px] rounded-[20px] overflow-hidden bg-[#1a1a1a] shadow-[0_20px_50px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.1)_inset] isolate font-sans ${className}`)}${$.attr_style(`--blur-strength:${$.stringify(blurStrength)}px;--metalness:${$.stringify(metalness)};--roughness:${$.stringify(roughness)};--overlay-color:${$.stringify(overlayColor)};--text-color:${$.stringify(color)};--saturation:${$.stringify(saturation())};`)}><svg class="absolute w-0 h-0 pointer-events-none opacity-0" aria-hidden="true"><defs><filter id="metallic-displacement" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="turbulence"${$.attr('baseFrequency', baseFrequency())} numOctaves="2" result="noise"></feTurbulence><feColorMatrix in="noise" type="luminanceToAlpha" result="noiseAlpha"></feColorMatrix><feDisplacementMap in="SourceGraphic" in2="noise"${$.attr('scale', displacementStrength)} xChannelSelector="R" yChannelSelector="G" result="rippled"></feDisplacementMap><feSpecularLighting in="noiseAlpha"${$.attr('surfaceScale', displacementStrength)}${$.attr('specularConstant', specularConstant)} specularExponent="20" lighting-color="#ffffff" result="light"><fePointLight x="0" y="0" z="300"></fePointLight></feSpecularLighting><feComposite in="light" in2="rippled" operator="in" result="light-effect"></feComposite><feBlend in="light-effect" in2="rippled" mode="screen" result="metallic-result"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="solidAlpha"></feColorMatrix><feMorphology in="solidAlpha" operator="erode" radius="45" result="erodedAlpha"></feMorphology><feGaussianBlur in="erodedAlpha" stdDeviation="10" result="blurredMap"></feGaussianBlur><feComponentTransfer in="blurredMap" result="glassMap"><feFuncA type="linear" slope="0.5" intercept="0"></feFuncA></feComponentTransfer><feDisplacementMap in="metallic-result" in2="glassMap"${$.attr('scale', glassDistortion)} xChannelSelector="A" yChannelSelector="A" result="final"></feDisplacementMap></filter></defs></svg> <video autoplay="" playsinline="" muted="" class="absolute top-0 left-0 w-full h-full object-cover scale-[1.2] -scale-x-100 z-0 opacity-90 transition-[filter] duration-300" style="filter: saturate(var(--saturation, 0)) contrast(120%) brightness(110%) blur(var(--blur-strength, 12px)) url(#metallic-displacement);"></video> <div class="absolute inset-0 z-10 opacity-[var(--roughness,0.4)] pointer-events-none bg-[url('data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%20200%20200%27%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%3E%3Cfilter%20id%3D%27noiseFilter%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23noiseFilter)%27%2F%3E%3C%2Fsvg%3E')] mix-blend-overlay"></div> <div class="absolute inset-0 z-20 bg-[linear-gradient(135deg,rgba(255,255,255,0.4)_0%,rgba(255,255,255,0.1)_40%,rgba(255,255,255,0)_50%,rgba(255,255,255,0.1)_60%,rgba(255,255,255,0.3)_100%)] pointer-events-none mix-blend-overlay opacity-[var(--metalness,1)]"></div> <div class="absolute inset-0 rounded-[20px] p-[1px] bg-[linear-gradient(135deg,rgba(255,255,255,0.8)_0%,rgba(255,255,255,0.2)_50%,rgba(255,255,255,0.6)_100%)] [mask:linear-gradient(#fff_0_0)_content-box,linear-gradient(#fff_0_0)] [mask-composite:exclude] z-20 pointer-events-none"></div> <div class="relative z-10 h-full flex flex-col justify-between p-8 text-[var(--text-color,white)] bg-[var(--overlay-color,rgba(255,255,255,0.05))]"><div class="flex justify-between items-center border-b border-white/20 pb-4"><div class="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] px-2 py-1 bg-white/10 rounded border border-white/20"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> <span>SECURE ACCESS</span></div> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.5.5 0 0 1-.96 0L9.24 2.18a.5.5 0 0 0-.96 0l-2.35 8.36A2 2 0 0 1 4 12H2"></path></svg></div> <div class="flex-1 flex flex-col justify-end items-center text-center gap-6 mb-8"><div class="text-center"><h2 class="text-2xl font-bold tracking-[0.05em] m-0 mb-2 drop-shadow-md">ALEXANDER DOE</h2> <p class="text-xs tracking-[0.2em] opacity-70 m-0 uppercase">SENIOR DEVELOPER</p></div></div> <div class="flex justify-between items-end border-t border-white/20 pt-6"><div class="flex flex-col gap-1"><span class="text-[9px] tracking-[0.1em] opacity-60">ID NUMBER</span> <span class="font-mono text-sm tracking-[0.05em]">8901-2345-6789</span></div> <div class="opacity-40"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg></div></div></div></div>`);
+	});
+}
+=== 370 src/lib/components/library/Components/Stepper/Stepper.svelte	css
+
+	@keyframes svelte-15qsqvs-stepper-enter {
+		from { transform: translateX(var(--enter-x)); opacity: 0; }
+		to { transform: translateX(0); opacity: 1; }
+	}
+	.next-button.svelte-15qsqvs {
+		background-color: #ff8a4c;
+		color: #120f17;
+	}
+	.next-button.svelte-15qsqvs:hover { background-color: #ff7a36; }
+	.next-button.svelte-15qsqvs:active { background-color: #e86a2a; }
+
+=== 5311 src/lib/components/library/Components/Stepper/Stepper.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { tick } from 'svelte';
+
+export default function Stepper($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			steps,
+			initialStep = 1,
+			onStepChange,
+			onFinalStepCompleted,
+			stepCircleContainerClass = '',
+			stepContainerClass = '',
+			contentClass = '',
+			footerClass = '',
+			backButtonText = 'Back',
+			nextButtonText = 'Continue',
+			disableStepIndicators = false,
+			accentColor = '#FF8A4C'
+		} = $$props;
+
+		let currentStep = initialStep;
+		let direction = 0;
+		let parentHeight = 0;
+		let measureRef = null;
+		const totalSteps = $.derived(() => steps.length);
+		const isCompleted = $.derived(() => currentStep > totalSteps());
+		const isLastStep = $.derived(() => currentStep === totalSteps());
+
+		function updateStep(n) {
+			currentStep = n;
+
+			if (n > totalSteps()) onFinalStepCompleted?.(); else onStepChange?.(n);
+		}
+
+		function back() {
+			if (currentStep > 1) {
+				direction = -1;
+				updateStep(currentStep - 1);
+			}
+		}
+
+		function next() {
+			if (!isLastStep()) {
+				direction = 1;
+				updateStep(currentStep + 1);
+			}
+		}
+
+		function complete() {
+			direction = 1;
+			updateStep(totalSteps() + 1);
+		}
+
+		function goTo(n) {
+			if (disableStepIndicators) return;
+			if (n === currentStep) return;
+
+			direction = n > currentStep ? 1 : -1;
+			updateStep(n);
+		}
+
+		$$renderer.push(`<div class="flex min-h-full flex-1 flex-col items-center justify-center p-4 sm:aspect-[4/3] md:aspect-[2/1]"><div${$.attr_class(`mx-auto w-full max-w-md rounded-4xl shadow-xl ${stepCircleContainerClass}`, 'svelte-15qsqvs')} style="border:1px solid #222;"><div${$.attr_class(`${stepContainerClass} flex w-full items-center p-8`, 'svelte-15qsqvs')}><!--[-->`);
+
+		const each_array = $.ensure_array_like(steps);
+
+		for (let i = 0, $$length = each_array.length; i < $$length; i++) {
+			let _ = each_array[i];
+			const stepNumber = i + 1;
+
+			const status = currentStep === stepNumber
+				? 'active'
+				: currentStep < stepNumber ? 'inactive' : 'complete';
+
+			$$renderer.push(`<div${$.attr_class(`relative outline-none focus:outline-none ${disableStepIndicators ? 'pointer-events-none opacity-50' : 'cursor-pointer'}`, 'svelte-15qsqvs')} role="button" tabindex="0"><div class="flex h-8 w-8 items-center justify-center rounded-full font-semibold transition-[background-color,color] duration-300"${$.attr_style(status === 'inactive'
+				? 'background:#222;color:#a3a3a3;'
+				: `background:${accentColor};color:${accentColor};`)}>`);
+
+			if (status === 'complete') {
+				$$renderer.push(`<!--[0--><svg class="h-4 w-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`);
+			} else if (status === 'active') {
+				$$renderer.push(`<!--[1--><div class="h-3 w-3 rounded-full bg-[#120F17]"></div>`);
+			} else {
+				$$renderer.push(`<!--[-1--><span class="text-sm">${$.escape(stepNumber)}</span>`);
+			}
+
+			$$renderer.push(`<!--]--></div></div> `);
+
+			if (i < steps.length - 1) {
+				$$renderer.push(`<!--[0--><div class="relative mx-2 h-0.5 flex-1 overflow-hidden rounded bg-neutral-600"><div class="absolute left-0 top-0 h-full transition-[width,background-color] duration-[400ms]"${$.attr_style(currentStep > stepNumber
+					? `width:100%;background-color:${accentColor};`
+					: 'width:0;background-color:transparent;')}></div></div>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		}
+
+		$$renderer.push(`<!--]--></div> <div${$.attr_class(`space-y-2 px-8 ${contentClass}`, 'svelte-15qsqvs')}${$.attr_style(`position:relative;overflow:hidden;height:${$.stringify(isCompleted() ? 0 : parentHeight)}px;transition:height 0.4s cubic-bezier(0.5,1,0.5,1);`)}>`);
+
+		if (!isCompleted()) {
+			$$renderer.push(`<!--[0--><!---->`);
+
+			{
+				$$renderer.push(`<div${$.attr_style(`position:absolute;left:0;right:0;top:0;animation:stepper-enter 0.4s cubic-bezier(0.4,0,0.2,1) forwards;--enter-x:${direction >= 0 ? '-100%' : '100%'};`)}><div class="px-8">`);
+				steps[currentStep - 1]?.($$renderer);
+				$$renderer.push(`<!----></div></div>`);
+			}
+
+			$$renderer.push(`<!---->`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div> `);
+
+		if (!isCompleted()) {
+			$$renderer.push(`<!--[0--><div${$.attr_class(`px-8 pb-8 ${footerClass}`, 'svelte-15qsqvs')}><div${$.attr_class(`mt-10 flex ${currentStep !== 1 ? 'justify-between' : 'justify-end'}`, 'svelte-15qsqvs')}>`);
+
+			if (currentStep !== 1) {
+				$$renderer.push(`<!--[0--><button${$.attr_class(
+					`duration-350 rounded px-2 py-1 transition ${currentStep === 1
+						? 'pointer-events-none opacity-50 text-neutral-400'
+						: 'text-neutral-400 hover:text-neutral-700'}`,
+					'svelte-15qsqvs'
+				)}>${$.escape(backButtonText)}</button>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <button class="next-button duration-350 flex items-center justify-center rounded-full py-1.5 px-3.5 font-medium tracking-tight transition svelte-15qsqvs">${$.escape(isLastStep() ? 'Complete' : nextButtonText)}</button></div></div>`);
+		} else {
+			$$renderer.push('<!--[-1-->');
+		}
+
+		$$renderer.push(`<!--]--></div></div>`);
+	});
+}
+=== 1131 src/lib/components/library/Components/Stepper/Stepper.svelte	warnings.json
+[
+	{
+		"code": "state_referenced_locally",
+		"message": "This reference only captures the initial value of `initialStep`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+		"start": {
+			"line": 42,
+			"column": 26,
+			"character": 982
+		},
+		"end": {
+			"line": 42,
+			"column": 37,
+			"character": 993
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 86,
+			"column": 4,
+			"character": 2300
+		},
+		"end": {
+			"line": 86,
+			"column": 31,
+			"character": 2327
+		}
+	},
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 87,
+			"column": 4,
+			"character": 2332
+		},
+		"end": {
+			"line": 87,
+			"column": 112,
+			"character": 2440
+		}
+	}
+]
+
+=== 751 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	css
+
+	div.svelte-7nwm30 canvas {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		image-rendering: optimizeSpeed;
+		image-rendering: -moz-crisp-edges;
+		image-rendering: -o-crisp-edges;
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: optimize-contrast;
+		image-rendering: crisp-edges;
+		image-rendering: pixelated;
+	}
+
+	div.svelte-7nwm30 pre {
+		margin: 0;
+		user-select: none;
+		padding: 0;
+		line-height: 1em;
+		text-align: left;
+		position: absolute;
+		left: 0;
+		top: 0;
+		background-image: radial-gradient(circle, #ff6188 0%, #fc9867 50%, #ffd866 100%);
+		background-attachment: fixed;
+		-webkit-text-fill-color: transparent;
+		-webkit-background-clip: text;
+		z-index: 9;
+		mix-blend-mode: difference;
+	}
+
+=== 12632 src/lib/components/library/TextAnimations/ASCIIText/ASCIIText.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import * as THREE from 'three';
+
+export default function ASCIIText($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const vertexShader = `
+varying vec2 vUv;
+uniform float uTime;
+uniform float mouse;
+uniform float uEnableWaves;
+void main() {
+    vUv = uv;
+    float time = uTime * 5.;
+    float waveFactor = uEnableWaves;
+    vec3 transformed = position;
+    transformed.x += sin(time + position.y) * 0.5 * waveFactor;
+    transformed.y += cos(time + position.z) * 0.15 * waveFactor;
+    transformed.z += sin(time + position.x) * waveFactor;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(transformed, 1.0);
+}
+`;
+
+		const fragmentShader = `
+varying vec2 vUv;
+uniform float mouse;
+uniform float uTime;
+uniform sampler2D uTexture;
+void main() {
+    float time = uTime;
+    vec2 pos = vUv;
+    float move = sin(time + mouse) * 0.01;
+    float r = texture2D(uTexture, pos + cos(time * 2. - time + pos.x) * .01).r;
+    float g = texture2D(uTexture, pos + tan(time * .5 + pos.x - time) * .01).g;
+    float b = texture2D(uTexture, pos - cos(time * 2. + time + pos.y) * .01).b;
+    float a = texture2D(uTexture, pos).a;
+    gl_FragColor = vec4(r, g, b, a);
+}
+`;
+
+		function mapRange(n, start, stop, start2, stop2) {
+			return (n - start) / (stop - start) * (stop2 - start2) + start2;
+		}
+
+		const PX_RATIO = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+
+		class AsciiFilter {
+			renderer;
+			domElement;
+			pre;
+			canvas;
+			context;
+			deg;
+			invert;
+			fontSize;
+			fontFamily;
+			charset;
+			width = 0;
+			height = 0;
+			center = { x: 0, y: 0 };
+			mouse = { x: 0, y: 0 };
+			cols = 0;
+			rows = 0;
+
+			constructor(renderer, { fontSize, fontFamily, charset, invert } = {}) {
+				this.renderer = renderer;
+				this.domElement = document.createElement('div');
+				this.domElement.style.position = 'absolute';
+				this.domElement.style.top = '0';
+				this.domElement.style.left = '0';
+				this.domElement.style.width = '100%';
+				this.domElement.style.height = '100%';
+				this.pre = document.createElement('pre');
+				this.domElement.appendChild(this.pre);
+				this.canvas = document.createElement('canvas');
+				this.context = this.canvas.getContext('2d');
+				this.domElement.appendChild(this.canvas);
+				this.deg = 0;
+				this.invert = invert ?? true;
+				this.fontSize = fontSize ?? 12;
+				this.fontFamily = fontFamily ?? "'Courier New', monospace";
+				this.charset = charset ?? ' .\'`^",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
+
+				if (this.context) {
+					this.context.imageSmoothingEnabled = false;
+				}
+
+				this.onMouseMove = this.onMouseMove.bind(this);
+				document.addEventListener('mousemove', this.onMouseMove);
+			}
+
+			setSize(width, height) {
+				this.width = width;
+				this.height = height;
+				this.renderer.setSize(width, height);
+				this.reset();
+				this.center = { x: width / 2, y: height / 2 };
+				this.mouse = { x: this.center.x, y: this.center.y };
+			}
+
+			reset() {
+				if (this.context) {
+					this.context.font = `${this.fontSize}px ${this.fontFamily}`;
+
+					const charWidth = this.context.measureText('A').width;
+
+					this.cols = Math.floor(this.width / (this.fontSize * (charWidth / this.fontSize)));
+					this.rows = Math.floor(this.height / this.fontSize);
+					this.canvas.width = this.cols;
+					this.canvas.height = this.rows;
+					this.pre.style.fontFamily = this.fontFamily;
+					this.pre.style.fontSize = `${this.fontSize}px`;
+					this.pre.style.margin = '0';
+					this.pre.style.padding = '0';
+					this.pre.style.lineHeight = '1em';
+					this.pre.style.position = 'absolute';
+					this.pre.style.left = '50%';
+					this.pre.style.top = '50%';
+					this.pre.style.transform = 'translate(-50%, -50%)';
+					this.pre.style.zIndex = '9';
+					this.pre.style.backgroundAttachment = 'fixed';
+					this.pre.style.mixBlendMode = 'difference';
+				}
+			}
+
+			render(scene, camera) {
+				this.renderer.render(scene, camera);
+
+				const w = this.canvas.width;
+				const h = this.canvas.height;
+
+				if (this.context) {
+					this.context.clearRect(0, 0, w, h);
+
+					if (w && h) {
+						this.context.drawImage(this.renderer.domElement, 0, 0, w, h);
+					}
+
+					this.asciify(this.context, w, h);
+					this.hue();
+				}
+			}
+
+			onMouseMove(e) {
+				this.mouse = { x: e.clientX * PX_RATIO, y: e.clientY * PX_RATIO };
+			}
+
+			get dx() {
+				return this.mouse.x - this.center.x;
+			}
+
+			get dy() {
+				return this.mouse.y - this.center.y;
+			}
+
+			hue() {
+				const deg = Math.atan2(this.dy, this.dx) * 180 / Math.PI;
+
+				this.deg += (deg - this.deg) * 0.075;
+				this.domElement.style.filter = `hue-rotate(${this.deg.toFixed(1)}deg)`;
+			}
+
+			asciify(ctx, w, h) {
+				if (w && h) {
+					const imgData = ctx.getImageData(0, 0, w, h).data;
+					let str = '';
+
+					for (let y = 0; y < h; y++) {
+						for (let x = 0; x < w; x++) {
+							const i = x * 4 + y * 4 * w;
+							const r = imgData[i];
+							const g = imgData[i + 1];
+							const b = imgData[i + 2];
+							const a = imgData[i + 3];
+
+							if (a === 0) {
+								str += ' ';
+
+								continue;
+							}
+
+							let gray = (0.3 * r + 0.6 * g + 0.1 * b) / 255;
+							let idx = Math.floor((1 - gray) * (this.charset.length - 1));
+
+							if (this.invert) idx = this.charset.length - idx - 1;
+
+							str += this.charset[idx];
+						}
+
+						str += '\n';
+					}
+
+					this.pre.innerHTML = str;
+				}
+			}
+
+			dispose() {
+				document.removeEventListener('mousemove', this.onMouseMove);
+			}
+		}
+
+		class CanvasTxt {
+			canvas;
+			context;
+			txt;
+			fontSize;
+			fontFamily;
+			color;
+			font;
+
+			constructor(
+				txt,
+				{ fontSize = 200, fontFamily = 'Arial', color = '#fdf9f3' } = {}
+			) {
+				this.canvas = document.createElement('canvas');
+				this.context = this.canvas.getContext('2d');
+				this.txt = txt;
+				this.fontSize = fontSize;
+				this.fontFamily = fontFamily;
+				this.color = color;
+				this.font = `600 ${this.fontSize}px ${this.fontFamily}`;
+			}
+
+			resize() {
+				if (this.context) {
+					this.context.font = this.font;
+
+					const metrics = this.context.measureText(this.txt);
+					const textWidth = Math.ceil(metrics.width) + 20;
+					const textHeight = Math.ceil(metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent) + 20;
+
+					this.canvas.width = textWidth;
+					this.canvas.height = textHeight;
+				}
+			}
+
+			render() {
+				if (this.context) {
+					this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+					this.context.fillStyle = this.color;
+					this.context.font = this.font;
+
+					const metrics = this.context.measureText(this.txt);
+					const yPos = 10 + metrics.actualBoundingBoxAscent;
+
+					this.context.fillText(this.txt, 10, yPos);
+				}
+			}
+
+			get width() {
+				return this.canvas.width;
+			}
+
+			get height() {
+				return this.canvas.height;
+			}
+
+			get texture() {
+				return this.canvas;
+			}
+		}
+
+		class CanvAscii {
+			textString;
+			asciiFontSize;
+			textFontSize;
+			textColor;
+			planeBaseHeight;
+			container;
+			width;
+			height;
+			enableWaves;
+			camera;
+			scene;
+			mouse;
+			textCanvas;
+			texture;
+			geometry;
+			material;
+			mesh;
+			renderer;
+			filter;
+			center;
+			animationFrameId = 0;
+
+			constructor(opts, containerElem, width, height) {
+				this.textString = opts.text;
+				this.asciiFontSize = opts.asciiFontSize;
+				this.textFontSize = opts.textFontSize;
+				this.textColor = opts.textColor;
+				this.planeBaseHeight = opts.planeBaseHeight;
+				this.container = containerElem;
+				this.width = width;
+				this.height = height;
+				this.enableWaves = opts.enableWaves;
+				this.camera = new THREE.PerspectiveCamera(45, this.width / this.height, 1, 1000);
+				this.camera.position.z = 30;
+				this.scene = new THREE.Scene();
+				this.mouse = { x: this.width / 2, y: this.height / 2 };
+				this.onMouseMove = this.onMouseMove.bind(this);
+			}
+
+			async init() {
+				try {
+					await document.fonts.load('600 200px "IBM Plex Mono"');
+					await document.fonts.load('500 12px "IBM Plex Mono"');
+				} catch {
+					// ignore font load errors and proceed with fallback fonts
+				}
+
+				await document.fonts.ready;
+				this.setMesh();
+				this.setRenderer();
+			}
+
+			setMesh() {
+				this.textCanvas = new CanvasTxt(this.textString, {
+					fontSize: this.textFontSize,
+					fontFamily: 'IBM Plex Mono',
+					color: this.textColor
+				});
+
+				this.textCanvas.resize();
+				this.textCanvas.render();
+				this.texture = new THREE.CanvasTexture(this.textCanvas.texture);
+				this.texture.minFilter = THREE.NearestFilter;
+
+				const textAspect = this.textCanvas.width / this.textCanvas.height;
+				const baseH = this.planeBaseHeight;
+				const planeW = baseH * textAspect;
+				const planeH = baseH;
+
+				this.geometry = new THREE.PlaneGeometry(planeW, planeH, 36, 36);
+
+				this.material = new THREE.ShaderMaterial({
+					vertexShader,
+					fragmentShader,
+					transparent: true,
+					uniforms: {
+						uTime: { value: 0 },
+						mouse: { value: 1.0 },
+						uTexture: { value: this.texture },
+						uEnableWaves: { value: this.enableWaves ? 1.0 : 0.0 }
+					}
+				});
+
+				this.mesh = new THREE.Mesh(this.geometry, this.material);
+				this.scene.add(this.mesh);
+			}
+
+			setRenderer() {
+				this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+				this.renderer.setPixelRatio(1);
+				this.renderer.setClearColor(0x000000, 0);
+
+				this.filter = new AsciiFilter(this.renderer, {
+					fontFamily: 'IBM Plex Mono',
+					fontSize: this.asciiFontSize,
+					invert: true
+				});
+
+				this.container.appendChild(this.filter.domElement);
+				this.setSize(this.width, this.height);
+				this.container.addEventListener('mousemove', this.onMouseMove);
+				this.container.addEventListener('touchmove', this.onMouseMove);
+			}
+
+			setSize(w, h) {
+				this.width = w;
+				this.height = h;
+				this.camera.aspect = w / h;
+				this.camera.updateProjectionMatrix();
+				this.filter.setSize(w, h);
+				this.center = { x: w / 2, y: h / 2 };
+			}
+
+			load() {
+				this.animate();
+			}
+
+			onMouseMove(evt) {
+				const e = evt.touches ? evt.touches[0] : evt;
+				const bounds = this.container.getBoundingClientRect();
+
+				this.mouse = { x: e.clientX - bounds.left, y: e.clientY - bounds.top };
+			}
+
+			animate() {
+				const animateFrame = () => {
+					this.animationFrameId = requestAnimationFrame(animateFrame);
+					this.render();
+				};
+
+				animateFrame();
+			}
+
+			render() {
+				const time = new Date().getTime() * 0.001;
+
+				this.textCanvas.render();
+				this.texture.needsUpdate = true;
+				this.mesh.material.uniforms.uTime.value = Math.sin(time);
+				this.updateRotation();
+				this.filter.render(this.scene, this.camera);
+			}
+
+			updateRotation() {
+				const x = mapRange(this.mouse.y, 0, this.height, 0.5, -0.5);
+				const y = mapRange(this.mouse.x, 0, this.width, -0.5, 0.5);
+
+				this.mesh.rotation.x += (x - this.mesh.rotation.x) * 0.05;
+				this.mesh.rotation.y += (y - this.mesh.rotation.y) * 0.05;
+			}
+
+			clear() {
+				this.scene.traverse((object) => {
+					const obj = object;
+
+					if (!obj.isMesh) return;
+
+					[obj.material].flat().forEach((material) => {
+						material.dispose();
+
+						Object.keys(material).forEach((key) => {
+							const matProp = material[key];
+
+							if (matProp && typeof matProp === 'object' && 'dispose' in matProp && typeof matProp.dispose === 'function') {
+								matProp.dispose();
+							}
+						});
+					});
+
+					obj.geometry.dispose();
+				});
+
+				this.scene.clear();
+			}
+
+			dispose() {
+				cancelAnimationFrame(this.animationFrameId);
+
+				if (this.filter) {
+					this.filter.dispose();
+
+					if (this.filter.domElement.parentNode) {
+						this.container.removeChild(this.filter.domElement);
+					}
+				}
+
+				this.container.removeEventListener('mousemove', this.onMouseMove);
+				this.container.removeEventListener('touchmove', this.onMouseMove);
+				this.clear();
+
+				if (this.renderer) {
+					this.renderer.dispose();
+					this.renderer.forceContextLoss();
+				}
+			}
+		}
+
+		let {
+			text = 'David!',
+			asciiFontSize = 8,
+			textFontSize = 200,
+			textColor = '#FF8A4C',
+			planeBaseHeight = 8,
+			enableWaves = true
+		} = $$props;
+
+		let containerEl = void 0;
+
+		$.head('7nwm30', $$renderer, ($$renderer) => {
+			$$renderer.push(`<link rel="preconnect" href="https://fonts.googleapis.com"/> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/> <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>`);
+		});
+
+		$$renderer.push(`<div style="position:absolute;width:100%;height:100%;" class="svelte-7nwm30"></div>`);
+	});
+}
+=== 760 src/lib/components/library/TextAnimations/FuzzyText/FuzzyText.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+
+export default function FuzzyText($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			text = '',
+			fontSize = 'clamp(2rem, 10vw, 10rem)',
+			fontWeight = 900,
+			fontFamily = 'inherit',
+			color = '#fff',
+			enableHover = true,
+			baseIntensity = 0.18,
+			hoverIntensity = 0.5,
+			fuzzRange = 30,
+			fps = 60,
+			direction = 'horizontal',
+			transitionDuration = 0,
+			clickEffect = false,
+			glitchMode = false,
+			glitchInterval = 2000,
+			glitchDuration = 200,
+			gradient = null,
+			letterSpacing = 0,
+			class: className = ''
+		} = $$props;
+
+		let canvasEl = void 0;
+
+		$$renderer.push(`<canvas${$.attr_class($.clsx(className))}></canvas>`);
+	});
+}
+=== 6458 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	js
+import 'svelte/internal/flags/async';
+import * as $ from 'svelte/internal/server';
+import { animate } from 'motion';
+
+export default function RotatingText($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let {
+			texts,
+			rotationInterval = 2000,
+			staggerDuration = 0,
+			staggerFrom = 'first',
+			loop = true,
+			auto = true,
+			splitBy = 'characters',
+			mainClassName = '',
+			splitLevelClassName = '',
+			elementLevelClassName = '',
+			transitionDamping = 25,
+			transitionStiffness = 300,
+			initialY = '100%',
+			animateY = 0,
+			exitY = '-120%',
+			onNext
+		} = $$props;
+
+		let currentTextIndex = 0;
+		let displayedIndex = 0;
+		let isSwapping = false;
+		let elementsByKey = {};
+
+		function splitIntoCharacters(s) {
+			if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+				const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+
+				return Array.from(segmenter.segment(s), (seg) => seg.segment);
+			}
+
+			return Array.from(s);
+		}
+
+		function splitText(value) {
+			if (splitBy === 'characters') {
+				const words = value.split(' ');
+
+				return words.map((word, i) => ({
+					characters: splitIntoCharacters(word),
+					needsSpace: i !== words.length - 1
+				}));
+			}
+
+			if (splitBy === 'words') {
+				return value.split(' ').map((word, i, arr) => ({ characters: [word], needsSpace: i !== arr.length - 1 }));
+			}
+
+			if (splitBy === 'lines') {
+				return value.split('\n').map((line, i, arr) => ({ characters: [line], needsSpace: i !== arr.length - 1 }));
+			}
+
+			return value.split(splitBy).map((part, i, arr) => ({ characters: [part], needsSpace: i !== arr.length - 1 }));
+		}
+
+		const elements = $.derived(() => splitText(texts[displayedIndex] ?? ''));
+		const totalChars = $.derived(() => elements().reduce((sum, w) => sum + w.characters.length, 0));
+
+		function getStaggerDelay(index, total) {
+			if (staggerFrom === 'first') return index * staggerDuration;
+			if (staggerFrom === 'last') return (total - 1 - index) * staggerDuration;
+
+			if (staggerFrom === 'center') {
+				const center = Math.floor(total / 2);
+
+				return Math.abs(center - index) * staggerDuration;
+			}
+
+			if (staggerFrom === 'random') {
+				const randomIndex = Math.floor(Math.random() * total);
+
+				return Math.abs(randomIndex - index) * staggerDuration;
+			}
+
+			return Math.abs(staggerFrom - index) * staggerDuration;
+		}
+
+		function collectElements() {
+			const out = [];
+			let charIdx = 0;
+
+			for (const wordObj of elements()) {
+				for (let c = 0; c < wordObj.characters.length; c++) {
+					const node = elementsByKey[`${displayedIndex}:${charIdx}`];
+
+					if (node) out.push({ node, index: charIdx });
+
+					charIdx++;
+				}
+			}
+
+			return out;
+		}
+
+		async function animateIn() {
+			const items = collectElements();
+
+			const promises = items.map(({ node, index }) => {
+				node.style.transform = `translateY(${typeof initialY === 'number' ? initialY + 'px' : initialY})`;
+				node.style.opacity = '0';
+
+				const controls = animate(
+					node,
+					{
+						y: typeof animateY === 'number' ? animateY : animateY,
+						opacity: 1
+					},
+					{
+						type: 'spring',
+						damping: transitionDamping,
+						stiffness: transitionStiffness,
+						delay: getStaggerDelay(index, totalChars())
+					}
+				);
+
+				return controls.finished ?? Promise.resolve();
+			});
+
+			await Promise.all(promises);
+		}
+
+		async function animateOut() {
+			const items = collectElements();
+
+			if (items.length === 0) return;
+
+			const promises = items.map(({ node, index }) => {
+				const controls = animate(node, { y: typeof exitY === 'number' ? exitY : exitY, opacity: 0 }, {
+					type: 'spring',
+					damping: transitionDamping,
+					stiffness: transitionStiffness,
+					delay: getStaggerDelay(index, totalChars())
+				});
+
+				return controls.finished ?? Promise.resolve();
+			});
+
+			await Promise.all(promises);
+		}
+
+		function handleIndexChange(newIndex) {
+			currentTextIndex = newIndex;
+			onNext?.(newIndex);
+		}
+
+		function next() {
+			const nextIndex = currentTextIndex === texts.length - 1 ? loop ? 0 : currentTextIndex : currentTextIndex + 1;
+
+			if (nextIndex !== currentTextIndex) handleIndexChange(nextIndex);
+		}
+
+		function previous() {
+			const prevIndex = currentTextIndex === 0
+				? loop ? texts.length - 1 : currentTextIndex
+				: currentTextIndex - 1;
+
+			if (prevIndex !== currentTextIndex) handleIndexChange(prevIndex);
+		}
+
+		function jumpTo(index) {
+			const validIndex = Math.max(0, Math.min(index, texts.length - 1));
+
+			if (validIndex !== currentTextIndex) handleIndexChange(validIndex);
+		}
+
+		function reset() {
+			if (currentTextIndex !== 0) handleIndexChange(0);
+		}
+
+		let firstRender = true;
+
+		$$renderer.push(`<span${$.attr_class(`text-rotate ${$.stringify(mainClassName)}`)} style="display:flex;flex-wrap:wrap;white-space:pre-wrap;position:relative;"><span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">${$.escape(texts[currentTextIndex])}</span> <span${$.attr_class($.clsx(splitBy === 'lines' ? 'text-rotate-lines' : 'text-rotate'))}${$.attr_style(splitBy === 'lines'
+			? 'display:flex;flex-direction:column;width:100%;'
+			: 'display:flex;flex-wrap:wrap;white-space:pre-wrap;position:relative;')} aria-hidden="true"><!--[-->`);
+
+		const each_array = $.ensure_array_like(elements());
+
+		for (let wordIndex = 0, $$length = each_array.length; wordIndex < $$length; wordIndex++) {
+			let wordObj = each_array[wordIndex];
+			const previousCharsCount = elements().slice(0, wordIndex).reduce((sum, w) => sum + w.characters.length, 0);
+
+			$$renderer.push(`<span${$.attr_class(`text-rotate-word ${$.stringify(splitLevelClassName)}`)} style="display:inline-flex;"><!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(wordObj.characters);
+
+			for (let charIndex = 0, $$length = each_array_1.length; charIndex < $$length; charIndex++) {
+				let char = each_array_1[charIndex];
+
+				$$renderer.push(`<span${$.attr_class(`text-rotate-element ${$.stringify(elementLevelClassName)}`)} style="display:inline-block;">${$.escape(char)}</span>`);
+			}
+
+			$$renderer.push(`<!--]--> `);
+
+			if (wordObj.needsSpace) {
+				$$renderer.push(`<!--[0--><span class="text-rotate-space" style="white-space:pre;"></span>`);
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--></span>`);
+		}
+
+		$$renderer.push(`<!--]--></span></span>`);
+		$.bind_props($$props, { next, previous, jumpTo, reset });
+	});
+}
+=== 382 src/lib/components/library/TextAnimations/RotatingText/RotatingText.svelte	warnings.json
+[
+	{
+		"code": "const_tag_deprecated",
+		"message": "`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`\nhttps://svelte.dev/e/const_tag_deprecated",
+		"start": {
+			"line": 253,
+			"column": 3,
+			"character": 7135
+		},
+		"end": {
+			"line": 255,
+			"column": 54,
+			"character": 7252
+		}
+	}
+]
+

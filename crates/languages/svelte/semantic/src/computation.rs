@@ -87,16 +87,17 @@ impl Artifact for Warned {
     const NAME: &'static str = "svelte.warnings";
 
     fn compute(context: &DocumentContext<'_>) -> Self::Output {
-        linting_warnings(context, None)
+        linting_warnings(context, None, false)
     }
 }
 
 /// The compiler's warnings and analysis errors as eslint-plugin-svelte compiles the component,
-/// with the `runes` option `runes`; `None` when the document did not parse.
+/// with the `runes` and `experimental.async` options given; `None` when the document did not parse.
 #[must_use]
 pub fn linting_warnings(
     context: &DocumentContext<'_>,
     runes: Option<bool>,
+    experimental_async: bool,
 ) -> Option<crate::warnings::CompileWarnings> {
     let c = context.get::<Parsed>().as_ref().ok()?;
     let compiler_syntax_tree = context.get::<Lowered>().as_ref()?;
@@ -115,7 +116,10 @@ pub fn linting_warnings(
         context.source_text(),
         // eslint-plugin-svelte compiles without a filename.
         None,
-        crate::warnings::Options::linting(c, context.source_text(), runes),
+        crate::warnings::Options {
+            experimental_async,
+            ..crate::warnings::Options::linting(c, context.source_text(), runes)
+        },
     ))
 }
 

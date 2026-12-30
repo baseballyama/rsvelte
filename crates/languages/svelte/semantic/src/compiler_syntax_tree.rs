@@ -323,6 +323,8 @@ pub struct Branch {
     pub test: ExpressionIdentifier,
     pub body: Children,
     pub origin: TemplateNodeIdentifier,
+    /// Where its `{#if}` or `{:else if}` starts.
+    pub start: u32,
 }
 
 impl CompilerSyntaxTree {

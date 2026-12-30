@@ -204,6 +204,7 @@ impl SurfaceBuilder<'_> {
                         test,
                         body: self.list(c.children(consequent), Some(identifier)),
                         origin: b,
+                        start: c.block_start(b, self.source_text),
                     });
                 }
                 let last = *chain.last().expect("a chain has its own node");

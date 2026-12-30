@@ -11,6 +11,7 @@ use rsvelte_svelte_semantic::{Analyzed, Lowered, Resolved};
 use rsvelte_svelte_syntax::Parsed;
 
 use crate::Target;
+use crate::computation::CompileConfiguration;
 use crate::rejection::Rejection;
 
 /// `warnings.json`: what `compile(source, { runes: true })` returns as `warnings`.
@@ -22,6 +23,7 @@ pub(crate) const OPTIONS: Options = Options {
     runes: Some(true),
     custom_element: false,
     server: false,
+    experimental_async: false,
 };
 
 /// The warnings `compile` shows.
@@ -95,6 +97,9 @@ impl Artifact for Warned {
             None
         };
         let document = context.document;
+        let experimental_async = context
+            .facet::<CompileConfiguration>()
+            .is_some_and(|configuration| configuration.experimental_async);
         let find = |server| {
             warnings::warnings(
                 component,
@@ -108,12 +113,13 @@ impl Artifact for Warned {
                 Options {
                     custom_element: crate::computation::custom_element_option(context),
                     server,
+                    experimental_async,
                     ..OPTIONS
                 },
             )
         };
         let found = find(false);
-        if let Some((raised, error)) = found.first_raised_error(component, false) {
+        if let Some((raised, error)) = found.first_raised_error(component, experimental_async) {
             return Err(match raised.phase {
                 Phase::Parse | Phase::Scopes => Rejection::parsing(error),
                 _ => error.into(),

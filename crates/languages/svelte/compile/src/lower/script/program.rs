@@ -12,15 +12,19 @@ use rsvelte_typescript_compile::strip::is_type_only;
 use rsvelte_typescript_tree::node_span;
 
 use super::statements::{Inspect, declares_nothing, inspect, inspects_with, removed_on_server};
+use super::steps::{Part, Steps};
 use super::{Export, ScriptRewrite, declarators, exports, props};
 use crate::input::Target;
+use crate::lower::blockers::InstanceBody;
 use crate::lower::names::Names;
-use crate::lower::unsupported;
+use crate::lower::{Builder, unsupported};
 
 /// Which script is lowered; the instance's exports are collected while it is.
 pub(in crate::lower) enum ScriptContext<'e, 't> {
     Instance {
         exports: &'e mut Vec<Export<'t>>,
+        /// How the script runs around its top-level `await`s.
+        body: Option<&'e InstanceBody>,
     },
     Module,
     /// A `.svelte.js` module, which keeps its imports where they are and its types for
@@ -65,6 +69,11 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
     mut context: ScriptContext<'_, 't>,
 ) -> Result<Vec<Statement<'o>>, Diagnostic> {
     let instance = matches!(context, ScriptContext::Instance { .. });
+    rw.within.instance = instance;
+    let mut steps = Steps::new(match &context {
+        ScriptContext::Instance { body, .. } => *body,
+        _ => None,
+    });
     let mut out = Vec::with_capacity(program.directives.len() + program.body.len());
     // Upstream's parser reads a prologue as statements, which it keeps where they are.
     out.extend((program.directives.iter()).map(|d| {
@@ -79,13 +88,16 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
         }
         match statement {
             Statement::ExportDeclaration(export)
-                if let ScriptContext::Instance { exports } = &mut context =>
+                if let ScriptContext::Instance { exports, .. } = &mut context =>
             {
                 exports::check_declaration(rw.res, statement, &export.declaration, exports)?;
                 match &export.declaration {
                     Declaration::VariableDeclaration(d) => {
-                        lower_declaration(rw, d, true, &mut out, hoisted, names);
+                        lower_split_declaration(rw, d, &mut steps, &mut out, hoisted, names);
                     }
+                    declaration
+                        if let start = oxc_span::GetSpan::span(statement).start
+                            && (steps.defer(start, Part::Declaration(declaration))).is_none() => {}
                     declaration => {
                         let mut declaration =
                             declaration.clone_in_with_semantic_ids(rw.b.allocator());
@@ -95,7 +107,7 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
                 }
             }
             Statement::ExportNamedDeclaration(export)
-                if let ScriptContext::Instance { exports } = &mut context =>
+                if let ScriptContext::Instance { exports, .. } = &mut context =>
             {
                 exports::push_specifiers(rw.res, export, exports);
             }
@@ -126,7 +138,7 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
             // export.
             Statement::ExportAllDeclaration(_) if instance => {}
             Statement::ExportFromDeclaration(export)
-                if let ScriptContext::Instance { exports } = &mut context =>
+                if let ScriptContext::Instance { exports, .. } = &mut context =>
             {
                 exports::check_reexports(export, exports)?;
             }
@@ -135,9 +147,14 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
             Statement::ExportDefaultDeclaration(_) if instance => {
                 return unsupported("an export from the instance script", node_span(statement));
             }
-            Statement::VariableDeclaration(d) => {
-                lower_declaration(rw, d, instance, &mut out, hoisted, names);
+            Statement::VariableDeclaration(d) if instance => {
+                lower_split_declaration(rw, d, &mut steps, &mut out, hoisted, names);
             }
+            Statement::VariableDeclaration(d) => {
+                lower_declaration(rw, d, &mut out, hoisted, names);
+            }
+            _ if let start = oxc_span::GetSpan::span(statement).start
+                && (steps.defer(start, Part::Statement(statement))).is_none() => {}
             Statement::EmptyStatement(_) => {}
             _ if rw.target == Target::Server && removed_on_server(rw.res, statement) => {
                 rw.removed.push(oxc_span::GetSpan::span(statement));
@@ -159,6 +176,7 @@ pub(in crate::lower) fn lower_script<'t, 'o>(
             }
         }
     }
+    steps.lower(rw, &mut out, hoisted, names);
     Ok(out)
 }
 
@@ -170,36 +188,63 @@ pub(in crate::lower) fn lower_declaration_tag<'o>(
 ) -> Vec<Statement<'o>> {
     let mut out = Vec::with_capacity(1);
     let mut hoisted = Vec::new();
-    lower_declaration(rw, declaration, false, &mut out, &mut hoisted, names);
+    lower_declaration(rw, declaration, &mut out, &mut hoisted, names);
     out
 }
 
-/// A top-level declaration. Upstream's instance gives each declarator its own declaration.
+/// A declaration, kept as one.
 fn lower_declaration<'o>(
     rw: &mut ScriptRewrite<'_, 'o>,
     declaration: &VariableDeclaration<'_>,
-    split: bool,
     out: &mut Vec<Statement<'o>>,
     hoisted: &mut Vec<Statement<'o>>,
     names: &Names<'_>,
 ) {
-    let b = rw.b;
     let mut lowered = Vec::with_capacity(declaration.declarations.len());
-    for (i, d) in declaration.declarations.iter().enumerate() {
+    for d in &declaration.declarations {
         lower_declarator(rw, d, &mut lowered, hoisted, names);
-        if (split || i + 1 == declaration.declarations.len()) && !lowered.is_empty() {
-            let mut statement = b.declaration(declaration.kind, std::mem::take(&mut lowered));
-            if let Statement::VariableDeclaration(d) = &mut statement {
-                d.span = declaration.span;
-                // A module's `declare` is TypeScript's emit to erase, once it is lowered.
-                d.declare = declaration.declare;
-            }
-            out.push(statement);
+    }
+    out.extend(declare(rw.b, declaration, lowered));
+}
+
+/// A declaration of the instance script, whose declarators upstream gives a declaration each,
+/// those in `steps` apart.
+fn lower_split_declaration<'t, 'o>(
+    rw: &mut ScriptRewrite<'_, 'o>,
+    declaration: &'t VariableDeclaration<'t>,
+    steps: &mut Steps<'_, 't>,
+    out: &mut Vec<Statement<'o>>,
+    hoisted: &mut Vec<Statement<'o>>,
+    names: &Names<'_>,
+) {
+    for d in &declaration.declarations {
+        if steps.defer(d.span.start, Part::Declarator(d)).is_some() {
+            let mut lowered = Vec::with_capacity(1);
+            lower_declarator(rw, d, &mut lowered, hoisted, names);
+            out.extend(declare(rw.b, declaration, lowered));
         }
     }
 }
 
-fn lower_declarator<'o>(
+/// `declaration` with its declarators lowered, unless none is left.
+fn declare<'o>(
+    b: &Builder<'o>,
+    declaration: &VariableDeclaration<'_>,
+    lowered: Vec<VariableDeclarator<'o>>,
+) -> Option<Statement<'o>> {
+    if lowered.is_empty() {
+        return None;
+    }
+    let mut statement = b.declaration(declaration.kind, lowered);
+    if let Statement::VariableDeclaration(d) = &mut statement {
+        d.span = declaration.span;
+        // A module's `declare` is TypeScript's emit to erase, once it is lowered.
+        d.declare = declaration.declare;
+    }
+    Some(statement)
+}
+
+pub(super) fn lower_declarator<'o>(
     rw: &mut ScriptRewrite<'_, 'o>,
     d: &VariableDeclarator<'_>,
     out: &mut Vec<VariableDeclarator<'o>>,

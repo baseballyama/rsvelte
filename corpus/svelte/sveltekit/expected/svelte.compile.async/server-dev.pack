@@ -1,0 +1,2442 @@
+# rsvelte pack 1
+=== 1072 packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/batch-redirect/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { batch_redirect } from './data.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let status = 'idle';
+
+			async function run() {
+				status = 'pending';
+
+				try {
+					await batch_redirect('a');
+					status = 'resolved';
+				} catch {
+					status = 'rejected';
+				}
+			}
+
+			$$renderer.push(`<button id="trigger">`);
+			$.push_element($$renderer, 'button', 18, 0);
+			$$renderer.push(`trigger</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="status">`);
+			$.push_element($$renderer, 'p', 19, 0);
+			$$renderer.push(`${$.escape(status)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1195 packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/for-duplicate/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { get_count, increment } from './form.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const count = get_count();
+
+			$$renderer.push(`<p id="count">`);
+			$.push_element($$renderer, 'p', 6, 0);
+			$$renderer.push(`${$.escape(count.current)}</p>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				...increment.for((count.current || 1) && 'a').enhance(async ({ submit }) => {
+					await submit();
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 9, 0);
+			$$renderer.push(`<button type="submit" id="submit">`);
+			$.push_element($$renderer, 'button', 14, 1);
+			$$renderer.push(`Submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2392 packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/imperative/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { set_message } from '../[test_name]/form.remote.js';
+import * as v from 'valibot';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const schema = v.object({
+				test_name: v.string(),
+				message: v.picklist(
+					[
+						'hello',
+						'goodbye',
+						'unexpected error',
+						'expected error',
+						'redirect'
+					],
+					'message is invalid'
+				)
+			});
+
+			$$renderer.push(`<form${$.attributes({ ...set_message.preflight(schema) })}>`);
+			$.push_element($$renderer, 'form', 14, 0);
+			$$renderer.push(`<label>`);
+			$.push_element($$renderer, 'label', 15, 1);
+			$$renderer.push(`<span>`);
+			$.push_element($$renderer, 'span', 16, 2);
+			$$renderer.push(`Message</span>`);
+			$.pop_element();
+			$$renderer.push(` <input${$.attributes({ ...set_message.fields.message.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 17, 2);
+			$.pop_element();
+			$$renderer.push(` <input${$.attributes({ ...set_message.fields.test_name.as('hidden', 'imperative') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 18, 2);
+			$.pop_element();
+			$$renderer.push(`</label>`);
+			$.pop_element();
+			$$renderer.push(` <p id="issue">`);
+			$.push_element($$renderer, 'p', 21, 1);
+			$$renderer.push(`${$.escape(set_message.fields.message.issues()?.[0]?.message ?? 'ok')}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="value">`);
+			$.push_element($$renderer, 'p', 24, 1);
+			$$renderer.push(`${$.escape(set_message.fields.message.value())}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="set-and-validate" type="button">`);
+			$.push_element($$renderer, 'button', 26, 1);
+			$$renderer.push(`Set &amp; validate</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 36, 1);
+			$$renderer.push(`Submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 3331 packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/preflight-pending/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { create } from './form.remote.ts';
+import * as v from 'valibot';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const passing_schema = v.pipeAsync(v.object({ name: v.string() }), v.checkAsync(
+				async () => {
+					await new Promise((resolve) => setTimeout(resolve, 500));
+
+					return true;
+				},
+				'async check failed'
+			));
+
+			const failing_schema = v.pipeAsync(v.object({ name: v.string() }), v.checkAsync(
+				async () => {
+					await new Promise((resolve) => setTimeout(resolve, 500));
+
+					return false;
+				},
+				'async check failed'
+			));
+
+			const passing = create.for('passing');
+			const failing = create.for('failing');
+
+			$$renderer.push(`<form${$.attributes({ 'data-passing': true, ...passing.preflight(passing_schema) })}>`);
+			$.push_element($$renderer, 'form', 29, 0);
+			$$renderer.push(`<input${$.attributes({ ...passing.fields.name.as('text'), value: 'test' }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 30, 1);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 31, 1);
+			$$renderer.push(`submit passing</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p data-passing-pending="">`);
+			$.push_element($$renderer, 'p', 33, 0);
+			$$renderer.push(`passing pending: ${$.escape(passing.pending)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p data-passing-result="">`);
+			$.push_element($$renderer, 'p', 34, 0);
+			$$renderer.push(`passing result: ${$.escape(passing.result)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <hr/>`);
+			$.push_element($$renderer, 'hr', 36, 0);
+			$.pop_element();
+			$$renderer.push(` <form${$.attributes({ 'data-failing': true, ...failing.preflight(failing_schema) })}>`);
+			$.push_element($$renderer, 'form', 38, 0);
+			$$renderer.push(`<input${$.attributes({ ...failing.fields.name.as('text'), value: 'test' }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 39, 1);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 40, 1);
+			$$renderer.push(`submit failing</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p data-failing-pending="">`);
+			$.push_element($$renderer, 'p', 42, 0);
+			$$renderer.push(`failing pending: ${$.escape(failing.pending)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array = $.ensure_array_like(failing.fields.allIssues());
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let issue = each_array[$$index];
+
+				$$renderer.push(`<p data-failing-issue="">`);
+				$.push_element($$renderer, 'p', 44, 1);
+				$$renderer.push(`${$.escape(issue.message)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1882 packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/reset-on-redirect/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { redirect_form, reset_form } from './form.remote';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<form${$.attributes({ ...reset_form })}>`);
+			$.push_element($$renderer, 'form', 5, 0);
+
+			$$renderer.push(`<button${$.attributes({
+				id: 'return',
+				...reset_form.fields.action.as('submit', 'return')
+			})}>`);
+
+			$.push_element($$renderer, 'button', 6, 1);
+			$$renderer.push(`Return</button>`);
+			$.pop_element();
+
+			$$renderer.push(` <button${$.attributes({
+				id: 'redirect',
+				...reset_form.fields.action.as('submit', 'redirect')
+			})}>`);
+
+			$.push_element($$renderer, 'button', 7, 1);
+			$$renderer.push(`Redirect</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <div id="result">`);
+			$.push_element($$renderer, 'div', 10, 0);
+			$$renderer.push(`${$.escape(reset_form.result)}</div>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				...redirect_form.enhance(async ({ submit }) => {
+					await submit();
+					sessionStorage.setItem('submit-resolved-pathname', location.pathname);
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 12, 0);
+			$$renderer.push(`<button id="redirect-other">`);
+			$.push_element($$renderer, 'button', 18, 1);
+			$$renderer.push(`Redirect to another page</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1643 packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/skip-submit/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { set_message } from './form.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let should_submit = false;
+			const pendings_arr = [];
+
+			const pendings = $.derived(() => {
+				pendings_arr.push(set_message.pending);
+
+				return pendings_arr.join(', ');
+			});
+
+			$$renderer.push(`<label>`);
+			$.push_element($$renderer, 'label', 13, 0);
+			$$renderer.push(`<input type="checkbox"${$.attr('checked', should_submit, true)} data-should-submit=""/>`);
+			$.push_element($$renderer, 'input', 14, 1);
+			$.pop_element();
+			$$renderer.push(` should submit</label>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				...set_message.enhance(async ({ submit }) => {
+					if (!should_submit) return;
+
+					await submit();
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 18, 0);
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 24, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p data-pending="">`);
+			$.push_element($$renderer, 'p', 27, 0);
+			$$renderer.push(`${$.escape(pendings())}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2478 packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/snapshot/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { update, release } from './snapshot.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let status = 'idle';
+			let captured = 'none';
+			let live = 'none';
+
+			$$renderer.push(`<form${$.attributes({
+				...update.enhance(async (form) => {
+					// take a snapshot of the fields *before* doing any async work
+					const data = form.fields.value();
+
+					// the submission is held open by the server, giving the test a window
+					// to mutate the form state after the snapshot has been taken
+					status = 'submitting';
+
+					await form.submit();
+					status = 'done';
+
+					// the snapshot should reflect the values at the time it was taken, not
+					// any changes to the form that happened post-submission
+					captured = data.a?.b?.c;
+
+					live = form.fields.a.b.c.value();
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 9, 0);
+			$$renderer.push(`<input${$.attributes({ ...update.fields.a.b.c.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 26, 1);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 27, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <form${$.attributes({ ...release })}>`);
+			$.push_element($$renderer, 'form', 30, 0);
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 31, 1);
+			$$renderer.push(`release</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p id="status">`);
+			$.push_element($$renderer, 'p', 34, 0);
+			$$renderer.push(`status: ${$.escape(status)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="captured">`);
+			$.push_element($$renderer, 'p', 35, 0);
+			$$renderer.push(`captured: ${$.escape(captured)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="live">`);
+			$.push_element($$renderer, 'p', 36, 0);
+			$$renderer.push(`live: ${$.escape(live)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2022 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { my_form } from './form.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let captured = null;
+
+			my_form.enhance(async ({ fields, submit }) => {
+				// the submit field's value should already reflect the clicked button
+				captured = fields.quantity.value();
+
+				await submit();
+			});
+
+			$$renderer.push(`<a href="/remote/form/submit-field-value/page2">`);
+			$.push_element($$renderer, 'a', 13, 0);
+			$$renderer.push(`Page 2</a>`);
+			$.pop_element();
+			$$renderer.push(` <form${$.attributes({ ...my_form })}>`);
+			$.push_element($$renderer, 'form', 15, 0);
+			$$renderer.push(`<button${$.attributes({ id: 'one', ...my_form.fields.quantity.as('submit', 1) })}>`);
+			$.push_element($$renderer, 'button', 16, 1);
+			$$renderer.push(`1</button>`);
+			$.pop_element();
+			$$renderer.push(` <button${$.attributes({ id: 'five', ...my_form.fields.quantity.as('submit', 5) })}>`);
+			$.push_element($$renderer, 'button', 17, 1);
+			$$renderer.push(`5</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="no-value" type="submit">`);
+			$.push_element($$renderer, 'button', 18, 1);
+			$$renderer.push(`no value</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p id="captured">`);
+			$.push_element($$renderer, 'p', 21, 0);
+			$$renderer.push(`${$.escape(captured)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="result">`);
+			$.push_element($$renderer, 'p', 22, 0);
+			$$renderer.push(`${$.escape(my_form.result)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1636 packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/submit-field-value/page2/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { my_form } from '../form.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let captured = null;
+
+			my_form.enhance(async ({ fields, submit }) => {
+				// the submit field's value should already reflect the clicked button
+				captured = fields.quantity.value();
+
+				await submit();
+			});
+
+			$$renderer.push(`<form${$.attributes({ ...my_form })}>`);
+			$.push_element($$renderer, 'form', 13, 0);
+			$$renderer.push(`<input${$.attributes({ id: 'input', ...my_form.fields.quantity.as('number') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 14, 1);
+			$.pop_element();
+			$$renderer.push(` <button id="submit" type="submit">`);
+			$.push_element($$renderer, 'button', 15, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <p id="captured">`);
+			$.push_element($$renderer, 'p', 18, 0);
+			$$renderer.push(`${$.escape(captured)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="result">`);
+			$.push_element($$renderer, 'p', 19, 0);
+			$$renderer.push(`${$.escape(my_form.result)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 6201 packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/form/validate/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { issue_path_form, my_form, my_form_2, unmount_form } from './form.remote.ts';
+import * as v from 'valibot';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const schema = v.object({
+				foo: v.picklist(['a', 'b', 'c']),
+				bar: v.picklist(['d', 'e']),
+				button: v.literal('submitter')
+			});
+
+			const unmount_schema = v.object({ qux: v.picklist(['a', 'b']) });
+			let error = false;
+			let mounted = true;
+			let unmount_error = 'no error';
+
+			$$renderer.push(`<form${$.attributes({ id: 'my-form', ...my_form.preflight(schema) })}>`);
+			$.push_element($$renderer, 'form', 20, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(my_form.fields.foo.issues());
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let issue = each_array[$$index];
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 27, 2);
+				$$renderer.push(`${$.escape(issue.message)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <input${$.attributes({ ...my_form.fields.foo.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 30, 1);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(my_form.fields.bar.issues());
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let issue = each_array_1[$$index_1];
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 33, 2);
+				$$renderer.push(`${$.escape(issue.message)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <input${$.attributes({ ...my_form.fields.bar.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 36, 1);
+			$.pop_element();
+			$$renderer.push(` <button${$.attributes({ ...my_form.fields.button.as('submit', 'incorrect_value') })}>`);
+			$.push_element($$renderer, 'button', 38, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(` <!--[-->`);
+
+			const each_array_2 = $.ensure_array_like(my_form.fields.button.issues());
+
+			for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
+				let issue = each_array_2[$$index_2];
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 41, 2);
+				$$renderer.push(`${$.escape(issue.message)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <button${$.attributes({ ...my_form.fields.button.as('submit', 'submitter') })}>`);
+			$.push_element($$renderer, 'button', 44, 1);
+			$$renderer.push(`submit (imperative validation)</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <button id="trigger-validate">`);
+			$.push_element($$renderer, 'button', 48, 0);
+			$$renderer.push(`trigger validation</button>`);
+			$.pop_element();
+			$$renderer.push(` <form${$.attributes({ id: 'issue-path-form', ...issue_path_form })}>`);
+			$.push_element($$renderer, 'form', 52, 0);
+			$$renderer.push(`<input${$.attributes({ ...issue_path_form.fields.nested.value.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 53, 1);
+			$.pop_element();
+			$$renderer.push(` <button type="button" id="validate">`);
+			$.push_element($$renderer, 'button', 54, 1);
+			$$renderer.push(`Validate</button>`);
+			$.pop_element();
+			$$renderer.push(` <pre id="allIssues">`);
+			$.push_element($$renderer, 'pre', 57, 1);
+			$$renderer.push(`${$.escape(JSON.stringify(issue_path_form.fields.allIssues()))}</pre>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				id: 'my-form-2',
+				...my_form_2.enhance(async ({ submit }) => {
+					error = false;
+
+					try {
+						await submit();
+					} catch {
+						error = true;
+					}
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 60, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_3 = $.ensure_array_like(my_form_2.fields.baz.issues());
+
+			for (let $$index_3 = 0, $$length = each_array_3.length; $$index_3 < $$length; $$index_3++) {
+				let issue = each_array_3[$$index_3];
+
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 72, 2);
+				$$renderer.push(`${$.escape(issue.message)}</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <input${$.attributes({ ...my_form_2.fields.baz.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 75, 1);
+			$.pop_element();
+			$$renderer.push(` <p data-error="">`);
+			$.push_element($$renderer, 'p', 77, 1);
+			$$renderer.push(`${$.escape(error ? 'An error occurred' : 'No error')}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 79, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (mounted) {
+				$$renderer.push(`<!--[0--><form${$.attributes({
+					id: 'unmount-form',
+					...unmount_form.preflight(unmount_schema)
+				})}>`);
+
+				$.push_element($$renderer, 'form', 83, 1);
+				$$renderer.push(`<input${$.attributes({ ...unmount_form.fields.qux.as('text') }, void 0, void 0, void 0, 4)}/>`);
+				$.push_element($$renderer, 'input', 84, 2);
+				$.pop_element();
+				$$renderer.push(`</form>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]--> <button id="unmount-then-validate">`);
+			$.push_element($$renderer, 'button', 88, 0);
+			$$renderer.push(`unmount then validate</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="unmount-error">`);
+			$.push_element($$renderer, 'p', 103, 0);
+			$$renderer.push(`${$.escape(unmount_error)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1414 packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/isomorphic-caching/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { get_value, get_call_count } from './isomorphic.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let call_count = '-';
+			let dedupe_status = 'idle';
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`call count: <span id="call-count">`);
+			$.push_element($$renderer, 'span', 8, 15);
+			$$renderer.push(`${$.escape(call_count)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="await-dedupe">`);
+			$.push_element($$renderer, 'button', 10, 0);
+			$$renderer.push(`await x3 simultaneously</button>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 26, 0);
+			$$renderer.push(`dedupe: <span id="dedupe">`);
+			$.push_element($$renderer, 'span', 26, 11);
+			$$renderer.push(`${$.escape(dedupe_status)}</span>`);
+			$.pop_element();
+			$$renderer.push(`</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2293 packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/live-terminal/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { get_value, get_connection_count, trigger } from './data.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const live = get_value();
+			let connections = 'pending';
+
+			async function refresh_connections() {
+				connections = String(await get_connection_count());
+			}
+
+			$$renderer.push(`<button id="trigger-error">`);
+			$.push_element($$renderer, 'button', 13, 0);
+			$$renderer.push(`trigger error</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="trigger-redirect">`);
+			$.push_element($$renderer, 'button', 14, 0);
+			$$renderer.push(`trigger redirect</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="trigger-yield">`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`trigger yield</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="refresh-connections">`);
+			$.push_element($$renderer, 'button', 16, 0);
+			$$renderer.push(`refresh connections</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="value">`);
+			$.push_element($$renderer, 'p', 18, 0);
+			$$renderer.push(`${$.escape(live.current)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="error">`);
+			$.push_element($$renderer, 'p', 19, 0);
+			$$renderer.push(`${$.escape(live.error ? `${live.error.status} ${live.error.message}` : '')}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="connected">`);
+			$.push_element($$renderer, 'p', 22, 0);
+			$$renderer.push(`${$.escape(String(live.connected))}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="done">`);
+			$.push_element($$renderer, 'p', 23, 0);
+			$$renderer.push(`${$.escape(String(live.done))}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="connections">`);
+			$.push_element($$renderer, 'p', 24, 0);
+			$$renderer.push(`${$.escape(connections)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 5705 packages/kit/test/apps/async/src/routes/remote/live/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/live/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { refreshAll } from '$app/navigation';
+import LiveView from './LiveView.svelte';
+
+import {
+	increment,
+	reset,
+	drop,
+	get_count,
+	reconnect_live,
+	reconnect_requested_live,
+	reconnect_live_form,
+	notify_only,
+	get_stats
+} from './live.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let show_live = true;
+			let stats = 'pending';
+
+			async function refresh_stats() {
+				const next = await get_stats();
+
+				stats = JSON.stringify(next);
+			}
+
+			let for_await_count = 0;
+			let for_await_values = '';
+			let stop_iteration = null;
+
+			async function start_for_await() {
+				stop_iteration?.abort();
+				stop_iteration = new AbortController();
+
+				const signal = stop_iteration.signal;
+
+				for_await_count = 0;
+				for_await_values = '';
+
+				const collected = [];
+
+				try {
+					for await (const value of get_count()) {
+						if (signal.aborted) break;
+
+						for_await_count += 1;
+						collected.push(value);
+						for_await_values = collected.join(',');
+
+						if (for_await_count >= 3) break;
+					}
+				} catch(error) {
+					for_await_values = `error: ${error.message}`;
+				}
+			}
+
+			let stream_log = '';
+			let stream_iteration = null;
+
+			async function start_stream_log() {
+				stream_iteration?.abort();
+				stream_iteration = new AbortController();
+
+				const signal = stream_iteration.signal;
+
+				stream_log = '';
+
+				const collected = [];
+
+				try {
+					for await (const value of get_count()) {
+						if (signal.aborted) break;
+
+						collected.push(value);
+						stream_log = collected.join(',');
+					}
+				} catch(error) {
+					stream_log = `error: ${error.message}`;
+				}
+			}
+
+			let refresh_state = 'idle';
+
+			async function run_refresh_all() {
+				refresh_state = 'pending';
+
+				try {
+					await refreshAll();
+					refresh_state = 'resolved';
+				} catch {
+					refresh_state = 'rejected';
+				}
+			}
+
+			$$renderer.push(`<button id="increment">`);
+			$.push_element($$renderer, 'button', 83, 0);
+			$$renderer.push(`increment</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="reset">`);
+			$.push_element($$renderer, 'button', 84, 0);
+			$$renderer.push(`reset</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="notify-only">`);
+			$.push_element($$renderer, 'button', 85, 0);
+			$$renderer.push(`notify only</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="drop">`);
+			$.push_element($$renderer, 'button', 86, 0);
+			$$renderer.push(`drop connection</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="reconnect-live">`);
+			$.push_element($$renderer, 'button', 87, 0);
+			$$renderer.push(`reconnect live query</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="reconnect-live-requested">`);
+			$.push_element($$renderer, 'button', 88, 0);
+			$$renderer.push(`reconnect requested live queries</button>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				...reconnect_live_form.enhance(async ({ submit }) => {
+					await submit();
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 91, 0);
+			$$renderer.push(`<button id="reconnect-live-form" type="submit">`);
+			$.push_element($$renderer, 'button', 96, 1);
+			$$renderer.push(`reconnect live query (form)</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <button id="toggle-live">`);
+			$.push_element($$renderer, 'button', 98, 0);
+			$$renderer.push(`toggle live query</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="stats">`);
+			$.push_element($$renderer, 'button', 99, 0);
+			$$renderer.push(`refresh stats</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (show_live) {
+				$$renderer.push('<!--[0-->');
+				LiveView($$renderer, {});
+			} else {
+				$$renderer.push(`<!--[-1--><p id="detached">`);
+				$.push_element($$renderer, 'p', 104, 1);
+				$$renderer.push(`detached</p>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--> <p id="stats-value">`);
+			$.push_element($$renderer, 'p', 106, 0);
+			$$renderer.push(`${$.escape(stats)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="start-for-await">`);
+			$.push_element($$renderer, 'button', 108, 0);
+			$$renderer.push(`start for-await</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="for-await-count">`);
+			$.push_element($$renderer, 'p', 109, 0);
+			$$renderer.push(`${$.escape(for_await_count)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="for-await-values">`);
+			$.push_element($$renderer, 'p', 110, 0);
+			$$renderer.push(`${$.escape(for_await_values)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="start-stream-log">`);
+			$.push_element($$renderer, 'button', 112, 0);
+			$$renderer.push(`start stream log</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="stream-log">`);
+			$.push_element($$renderer, 'p', 113, 0);
+			$$renderer.push(`${$.escape(stream_log)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="run-refresh-all">`);
+			$.push_element($$renderer, 'button', 114, 0);
+			$$renderer.push(`refresh all</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="refresh-state">`);
+			$.push_element($$renderer, 'p', 115, 0);
+			$$renderer.push(`${$.escape(refresh_state)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1579 packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/prerender/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { prerendered, prerendered_entries, with_read } from './prerender.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let prerendered_result = null;
+			let live_result = null;
+			let read_result = null;
+
+			$$renderer.push(`<a href="/remote/prerender/whole-page">`);
+			$.push_element($$renderer, 'a', 9, 0);
+			$$renderer.push(`whole-page</a>`);
+			$.pop_element();
+			$$renderer.push(` <a href="/remote/prerender/functions-only">`);
+			$.push_element($$renderer, 'a', 10, 0);
+			$$renderer.push(`functions-only</a>`);
+			$.pop_element();
+			$$renderer.push(` <button id="fetch-prerendered">`);
+			$.push_element($$renderer, 'button', 12, 0);
+			$$renderer.push(`${$.escape(prerendered_result)}</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="fetch-not-prerendered">`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`${$.escape(live_result)}</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="fetch-with-read">`);
+			$.push_element($$renderer, 'button', 21, 0);
+			$$renderer.push(`${$.escape(read_result)}</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 888 packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/private-query/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { reveal } from './data.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let result = 'none';
+
+			$$renderer.push(`<button id="reveal">`);
+			$.push_element($$renderer, 'button', 7, 0);
+			$$renderer.push(`reveal</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="result">`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`${$.escape(result)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1542 packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/query-runtime-errors/not-tracked/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { get_count } from '../../query-command.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let status = 'idle';
+			let result = '';
+			let stored;
+
+			function get_message(error) {
+				return error instanceof Error ? error.message : String(error);
+			}
+
+			$$renderer.push(`<p id="status">`);
+			$.push_element($$renderer, 'p', 14, 0);
+			$$renderer.push(`${$.escape(status)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <p id="result">`);
+			$.push_element($$renderer, 'p', 15, 0);
+			$$renderer.push(`${$.escape(result)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="create">`);
+			$.push_element($$renderer, 'button', 17, 0);
+			$$renderer.push(`create query</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="await">`);
+			$.push_element($$renderer, 'button', 27, 0);
+			$$renderer.push(`await query</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="read-current">`);
+			$.push_element($$renderer, 'button', 37, 0);
+			$$renderer.push(`read current</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1084 packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/redirect-external/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { redirectOutsideApp } from './redirect.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let status = 'idle';
+
+			async function run() {
+				status = 'pending';
+
+				try {
+					await redirectOutsideApp();
+					status = 'resolved';
+				} catch {
+					status = 'rejected';
+				}
+			}
+
+			$$renderer.push(`<button id="trigger">`);
+			$.push_element($$renderer, 'button', 18, 0);
+			$$renderer.push(`trigger</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="status">`);
+			$.push_element($$renderer, 'p', 19, 0);
+			$$renderer.push(`${$.escape(status)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1096 packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/reserved/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import * as reserved from './reserved.remote';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let result = 'pending';
+
+			async function run() {
+				const del = await reserved.delete();
+				const cls = await reserved.class();
+				const ret = await reserved.return();
+
+				result = `${del}/${cls}/${ret}`;
+			}
+
+			$$renderer.push(`<p id="reserved-result">`);
+			$.push_element($$renderer, 'p', 14, 0);
+			$$renderer.push(`${$.escape(result)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button id="reserved-run">`);
+			$.push_element($$renderer, 'button', 16, 0);
+			$$renderer.push(`run</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2076 packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/async/src/routes/remote/validation/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { isHttpError } from '@sveltejs/kit';
+
+import {
+	validated_query_no_args,
+	validated_query_with_arg,
+	validated_live_query_no_args,
+	validated_live_query_with_arg,
+	validated_prerendered_query_no_args,
+	validated_prerendered_query_with_arg,
+	validated_command_no_args,
+	validated_command_with_arg,
+	validated_batch_query_no_validation,
+	validated_batch_query_with_validation
+} from './validation.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			function validate_result(result) {
+				if (result !== 'success') {
+					throw new Error('Remote function called with invalid arguments');
+				}
+			}
+
+			async function read_live(resource) {
+				for await (const value of resource) {
+					return value;
+				}
+
+				throw new Error('query.live did not yield a value');
+			}
+
+			let status = 'pending';
+
+			$$renderer.push(`<p>`);
+			$.push_element($$renderer, 'p', 34, 0);
+			$$renderer.push(`${$.escape(status)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 36, 0);
+			$$renderer.push(`valid</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 62, 0);
+			$$renderer.push(`invalid (arg when no args expected)</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 95, 0);
+			$$renderer.push(`invalid (wrong arg type)</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 159, 0);
+			$$renderer.push(`ignored (more than one arg, only one sent to backend)</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1231 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { enhance } from '$app/forms';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$$renderer.push(`<h1 class="source">`);
+			$.push_element($$renderer, 'h1', 5, 0);
+			$$renderer.push(`source (refreshAll: false)</h1>`);
+			$.pop_element();
+			$$renderer.push(` <form method="POST" action="/actions/cross-page/destination?/success">`);
+			$.push_element($$renderer, 'form', 7, 0);
+			$$renderer.push(`<input name="username" type="text" value="paolo"/>`);
+			$.push_element($$renderer, 'input', 15, 1);
+			$.pop_element();
+			$$renderer.push(` <button class="submit-success">`);
+			$.push_element($$renderer, 'button', 16, 1);
+			$$renderer.push(`Submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 307 packages/kit/test/apps/basics/src/routes/actions/cross-page/refreshall-false/+page.svelte	warnings.json
+[
+	{
+		"code": "action_deprecated",
+		"message": "Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead\nhttps://svelte.dev/e/action_deprecated",
+		"start": {
+			"line": 10,
+			"column": 1,
+			"character": 184
+		},
+		"end": {
+			"line": 13,
+			"column": 4,
+			"character": 273
+		}
+	}
+]
+
+=== 958 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {typeof import('./Dynamic.svelte').default}*/
+			let Dynamic;
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 6, 0);
+			$$renderer.push(`load component</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (Dynamic) {
+				$$renderer.push('<!--[-->');
+				Dynamic($$renderer, {});
+				$$renderer.push('<!--]-->');
+			} else {
+				$$renderer.push('<!--[!-->');
+				$$renderer.push('<!--]-->');
+			}
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 686 packages/kit/test/apps/basics/src/routes/css/dynamic/+page.svelte	warnings.json
+[
+	{
+		"code": "svelte_component_deprecated",
+		"message": "`<svelte:component>` is deprecated — components are dynamic by default in runes mode\nhttps://svelte.dev/e/svelte_component_deprecated",
+		"start": {
+			"line": 12,
+			"column": 0,
+			"character": 209
+		},
+		"end": {
+			"line": 12,
+			"column": 52,
+			"character": 261
+		}
+	},
+	{
+		"code": "non_reactive_update",
+		"message": "`Dynamic` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 3,
+			"column": 5,
+			"character": 71
+		},
+		"end": {
+			"line": 3,
+			"column": 12,
+			"character": 78
+		}
+	}
+]
+
+=== 676 packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/cyclical-dynamic-import/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			onMount(async () => {
+				const { is_even } = await import('./_is_even.js');
+
+				console.log(is_even(5));
+			});
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1202 packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/errors/error-html/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @param {string} type */
+			async function fail(type) {
+				await fetch(`/errors/error-html/make-root-fail?type=${type}`);
+
+				if (type === 'redirect') {
+					location.assign(location.href + '/404');
+				} else {
+					location.reload();
+				}
+			}
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 13, 0);
+			$$renderer.push(`Unexpected</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 14, 0);
+			$$renderer.push(`Expected</button>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`Redirect</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 846 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/goto/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { goto } from '$app/navigation';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let message = '...';
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 7, 0);
+			$$renderer.push(`goto</button>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 17, 0);
+			$$renderer.push(`${$.escape(message)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 349 packages/kit/test/apps/basics/src/routes/goto/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`message` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 56
+		},
+		"end": {
+			"line": 4,
+			"column": 12,
+			"character": 63
+		}
+	}
+]
+
+=== 860 packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/goto/no-such-route/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { goto } from '$app/navigation';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let message = '...';
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 7, 0);
+			$$renderer.push(`goto</button>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 17, 0);
+			$$renderer.push(`${$.escape(message)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1178 packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/load/fetch-external-non-canonical/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { invalidate } from '$app/navigation';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {import('./$types').PageProps} */
+			let { data } = $$props;
+
+			async function update() {
+				// no trailing slash, so it differs from the normalized cache key
+				await fetch(`http://localhost:${data.port}`, { method: 'POST' });
+
+				await invalidate(`http://localhost:${data.port}`);
+			}
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 14, 0);
+			$$renderer.push(`count: ${$.escape(data.count)}</h1>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`update</button>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 911 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { page } from '$app/state';
+import { onMount } from 'svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let answer = 0;
+
+			onMount(async () => {
+				const res = await fetch(`${page.url.origin}/load/window-fetch/data.json`);
+
+				({ answer } = await res.json());
+			});
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 13, 0);
+			$$renderer.push(`${$.escape(answer)}</h1>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 348 packages/kit/test/apps/basics/src/routes/load/window-fetch/outside-load/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`answer` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 86
+		},
+		"end": {
+			"line": 5,
+			"column": 11,
+			"character": 92
+		}
+	}
+]
+
+=== 2330 packages/kit/test/apps/basics/src/routes/match/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/match/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { match } from '$app/paths';
+import { onMount } from 'svelte';
+import { testPaths } from './const';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { data } = $$props;
+
+			/** @type {Array<{ path: string; result: { id: import('$app/types').RouteId; params: Record<string, import('@sveltejs/kit/params').ParamValue> } | null }>} */
+			const clientResults = [];
+
+			onMount(async () => {
+				for (const path of testPaths) {
+					const result = await match(path);
+
+					clientResults.push({ path, result });
+				}
+			});
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 19, 0);
+			$$renderer.push(`Match Test</h1>`);
+			$.pop_element();
+			$$renderer.push(` <div id="server-results">`);
+			$.push_element($$renderer, 'div', 21, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array = $.ensure_array_like(data.serverResults);
+
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let { path, result } = each_array[$$index];
+
+				$$renderer.push(`<div class="result"${$.attr('data-path', path)}>`);
+				$.push_element($$renderer, 'div', 23, 2);
+				$$renderer.push(`${$.escape(JSON.stringify(result))}</div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+			$$renderer.push(` <div id="client-results">`);
+			$.push_element($$renderer, 'div', 29, 0);
+			$$renderer.push(`<!--[-->`);
+
+			const each_array_1 = $.ensure_array_like(clientResults);
+
+			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
+				let { path, result } = each_array_1[$$index_1];
+
+				$$renderer.push(`<div class="result"${$.attr('data-path', path)}>`);
+				$.push_element($$renderer, 'div', 31, 2);
+				$$renderer.push(`${$.escape(JSON.stringify(result))}</div>`);
+				$.pop_element();
+			}
+
+			$$renderer.push(`<!--]--></div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1249 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { preloadData } from '$app/navigation';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {Record<string, any> | null} */
+			let data = null;
+
+			async function onClick() {
+				const result = await preloadData('/reroute/preload-data/a');
+
+				if (result.type === 'loaded') {
+					data = result.data;
+				}
+			}
+
+			$$renderer.push(`<button>`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`Preload</button>`);
+			$.pop_element();
+			$$renderer.push(` `);
+
+			if (data) {
+				$$renderer.push(`<!--[0--><pre>`);
+				$.push_element($$renderer, 'pre', 18, 1);
+				$$renderer.push(`${$.escape(JSON.stringify(data, null, 2))}</pre>`);
+				$.pop_element();
+			} else {
+				$$renderer.push('<!--[-1-->');
+			}
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 347 packages/kit/test/apps/basics/src/routes/reroute/preload-data/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 106
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 110
+		}
+	}
+]
+
+=== 1126 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { preloadData } from '$app/navigation';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			/** @type {any} */
+			let data;
+
+			$$renderer.push(`<button type="button">`);
+			$.push_element($$renderer, 'button', 8, 0);
+			$$renderer.push(`404</button>`);
+			$.pop_element();
+			$$renderer.push(` <button type="button">`);
+			$.push_element($$renderer, 'button', 15, 0);
+			$$renderer.push(`500</button>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 22, 0);
+			$$renderer.push(`${$.escape(`${data?.type}`)} ${$.escape(`${data?.status}`)} ${$.escape(`${data?.error?.message}`)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 345 packages/kit/test/apps/basics/src/routes/routing/preloading/error/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`data` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 5,
+			"column": 5,
+			"character": 83
+		},
+		"end": {
+			"line": 5,
+			"column": 9,
+			"character": 87
+		}
+	}
+]
+
+=== 4741 packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/shallow-routing/push-state/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { goto, refreshAll } from '$app/navigation';
+import { page } from '$app/state';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { data } = $$props;
+
+			/** @type {string | null} */
+			let resolved = null;
+
+			function one() {
+				void goto('', { shallow: true, state: { active: true } });
+			}
+
+			function two() {
+				void goto('/shallow-routing/push-state/a', { state: { active: true }, shallow: true });
+			}
+
+			async function params() {
+				await goto('/shallow-routing/push-state/hello', { state: { active: true }, shallow: true });
+				resolved = document.querySelector('p')?.textContent ?? null;
+			}
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 29, 0);
+			$$renderer.push(`parent</h1>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="one">`);
+			$.push_element($$renderer, 'button', 31, 0);
+			$$renderer.push(`add state on current page</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="two">`);
+			$.push_element($$renderer, 'button', 32, 0);
+			$$renderer.push(`shallow navigate to child page</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="params">`);
+			$.push_element($$renderer, 'button', 33, 0);
+			$$renderer.push(`shallow navigate to parameterized page</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="cancel">`);
+			$.push_element($$renderer, 'button', 34, 0);
+			$$renderer.push(`cancel</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="state-only">`);
+			$.push_element($$renderer, 'button', 37, 0);
+			$$renderer.push(`state only</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="state-only-persist">`);
+			$.push_element($$renderer, 'button', 40, 0);
+			$$renderer.push(`persist state only</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="shallow-persist">`);
+			$.push_element($$renderer, 'button', 45, 0);
+			$$renderer.push(`persist shallow state</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="goto-state">`);
+			$.push_element($$renderer, 'button', 54, 0);
+			$$renderer.push(`goto with state</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="goto-persist">`);
+			$.push_element($$renderer, 'button', 59, 0);
+			$$renderer.push(`persist goto state</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="end-shallow">`);
+			$.push_element($$renderer, 'button', 65, 0);
+			$$renderer.push(`end shallow</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="refresh">`);
+			$.push_element($$renderer, 'button', 70, 0);
+			$$renderer.push(`refresh all</button>`);
+			$.pop_element();
+			$$renderer.push(` <div style="position: fixed; right: 0; bottom: 0">`);
+			$.push_element($$renderer, 'div', 71, 0);
+			$$renderer.push(`<input data-id="options-focus" aria-label="focus target"/>`);
+			$.push_element($$renderer, 'input', 72, 1);
+			$.pop_element();
+			$$renderer.push(` <button data-id="options-default">`);
+			$.push_element($$renderer, 'button', 73, 1);
+			$$renderer.push(`default options</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="options-false">`);
+			$.push_element($$renderer, 'button', 76, 1);
+			$$renderer.push(`disabled options</button>`);
+			$.pop_element();
+			$$renderer.push(`</div>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 82, 0);
+			$$renderer.push(`active: ${$.escape(page.state.active ?? false)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <span data-id="shallow">`);
+			$.push_element($$renderer, 'span', 83, 0);
+
+			$$renderer.push(`${$.escape(page.shallow
+				? `${page.shallow.url.pathname} ${page.shallow.route?.id ?? 'null'} ${JSON.stringify(page.shallow.params)}`
+				: 'null')}</span>`);
+
+			$.pop_element();
+			$$renderer.push(` <span data-id="resolved">`);
+			$.push_element($$renderer, 'span', 88, 0);
+			$$renderer.push(`${$.escape(resolved)}</span>`);
+			$.pop_element();
+			$$renderer.push(` <span data-id="now">`);
+			$.push_element($$renderer, 'span', 89, 0);
+			$$renderer.push(`${$.escape(data.now)}</span>`);
+			$.pop_element();
+			$$renderer.push(` <div style="height: 2000px">`);
+			$.push_element($$renderer, 'div', 90, 0);
+			$$renderer.push(`</div>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 2054 packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/basics/src/routes/shallow-routing/replace-state/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { goto } from '$app/navigation';
+import { page } from '$app/state';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			async function one() {
+				await goto('', { shallow: true, replace: true, state: { active: true } });
+			}
+
+			async function two() {
+				await goto('/shallow-routing/replace-state/a', { replace: true, shallow: true, state: { active: true } });
+			}
+
+			$$renderer.push(`<h1>`);
+			$.push_element($$renderer, 'h1', 18, 0);
+			$$renderer.push(`parent</h1>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="one">`);
+			$.push_element($$renderer, 'button', 20, 0);
+			$$renderer.push(`replace state on current page</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="two">`);
+			$.push_element($$renderer, 'button', 21, 0);
+			$$renderer.push(`shallow navigate and replace</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="end-shallow">`);
+			$.push_element($$renderer, 'button', 22, 0);
+			$$renderer.push(`end shallow</button>`);
+			$.pop_element();
+			$$renderer.push(` <button data-id="state-only">`);
+			$.push_element($$renderer, 'button', 27, 0);
+			$$renderer.push(`persist state only</button>`);
+			$.pop_element();
+			$$renderer.push(` <p>`);
+			$.push_element($$renderer, 'p', 34, 0);
+			$$renderer.push(`active: ${$.escape(page.state.active ?? false)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <span data-id="shallow">`);
+			$.push_element($$renderer, 'span', 35, 0);
+			$$renderer.push(`${$.escape(page.shallow ? page.shallow.url.pathname : 'null')}</span>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1464 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onMount } from 'svelte';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let result;
+
+			function test_abort() {
+				const controller = new AbortController();
+
+				fetch('/request-abort', { method: 'POST', signal: controller.signal }).then((r) => r.json());
+
+				setTimeout(
+					async () => {
+						controller.abort();
+
+						// the server doesn't necessarily observe the abort immediately, so poll the
+						// status endpoint until it reports that the request was aborted
+						for (let i = 0; i < 50; i += 1) {
+							const r = await fetch('/request-abort', { headers: { accept: 'application/json' } });
+
+							result = await r.json();
+
+							if (result && 'aborted' in result && result.aborted) return;
+
+							await new Promise((r) => setTimeout(r, 50));
+						}
+					},
+					50
+				);
+			}
+
+			onMount(test_abort);
+			$$renderer.push(`<pre>`);
+			$.push_element($$renderer, 'pre', 26, 0);
+			$$renderer.push(`${$.escape(JSON.stringify(result))}</pre>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 349 packages/kit/test/apps/dev-only/src/routes/request-abort/+page.svelte	warnings.json
+[
+	{
+		"code": "non_reactive_update",
+		"message": "`result` is updated, but is not declared with `$state(...)`. Changing its value will not correctly trigger updates\nhttps://svelte.dev/e/non_reactive_update",
+		"start": {
+			"line": 4,
+			"column": 5,
+			"character": 60
+		},
+		"end": {
+			"line": 4,
+			"column": 48,
+			"character": 103
+		}
+	}
+]
+
+=== 2031 packages/kit/test/apps/options-2/src/routes/remote/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/apps/options-2/src/routes/remote/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { prerendered, get_count, set_count, set_count_form } from './count.remote.js';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let count = null;
+			let prerendered_result = null;
+
+			$$renderer.push(`<p id="count">`);
+			$.push_element($$renderer, 'p', 8, 0);
+			$$renderer.push(`${$.escape(count)}</p>`);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 10, 0);
+			$$renderer.push(`get count</button>`);
+			$.pop_element();
+			$$renderer.push(` <button id="reset-btn">`);
+			$.push_element($$renderer, 'button', 12, 0);
+			$$renderer.push(`reset</button>`);
+			$.pop_element();
+
+			$$renderer.push(` <form${$.attributes({
+				...set_count_form.enhance(async ({ submit }) => {
+					await submit();
+					count = await get_count();
+				})
+			})}>`);
+
+			$.push_element($$renderer, 'form', 14, 0);
+			$$renderer.push(`<input${$.attributes({ ...set_count_form.fields.count.as('text') }, void 0, void 0, void 0, 4)}/>`);
+			$.push_element($$renderer, 'input', 20, 1);
+			$.pop_element();
+			$$renderer.push(` <button>`);
+			$.push_element($$renderer, 'button', 21, 1);
+			$$renderer.push(`submit</button>`);
+			$.pop_element();
+			$$renderer.push(`</form>`);
+			$.pop_element();
+			$$renderer.push(` <button id="fetch-prerendered">`);
+			$.push_element($$renderer, 'button', 24, 0);
+			$$renderer.push(`get prerendered</button>`);
+			$.pop_element();
+			$$renderer.push(` <p id="prerendered">`);
+			$.push_element($$renderer, 'p', 28, 0);
+			$$renderer.push(`${$.escape(prerendered_result)}</p>`);
+			$.pop_element();
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 1733 packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte	js
+import 'svelte/internal/flags/async';
+
+_layout[$.FILENAME] = 'packages/kit/test/apps/options/source/pages/on-navigate/+layout.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { onNavigate } from '$app/navigation';
+import { resolve } from '$app/paths';
+
+function _layout($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			let { children } = $$props;
+
+			onNavigate((navigation) => {
+				if (!document.startViewTransition || navigation.willUnload) return;
+
+				return new Promise((resolve) => {
+					document.startViewTransition(async () => {
+						resolve();
+						await navigation.complete;
+						console.log('navigated');
+					});
+				});
+			});
+
+			$$renderer.push(`<ul>`);
+			$.push_element($$renderer, 'ul', 20, 0);
+			$$renderer.push(`<li>`);
+			$.push_element($$renderer, 'li', 21, 1);
+			$$renderer.push(`<a${$.attr('href', resolve('/on-navigate/a'))}>`);
+			$.push_element($$renderer, 'a', 21, 5);
+			$$renderer.push(`a</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(` <li>`);
+			$.push_element($$renderer, 'li', 22, 1);
+			$$renderer.push(`<a${$.attr('href', resolve('/on-navigate/b'))}>`);
+			$.push_element($$renderer, 'a', 22, 5);
+			$$renderer.push(`b</a>`);
+			$.pop_element();
+			$$renderer.push(`</li>`);
+			$.pop_element();
+			$$renderer.push(`</ul>`);
+			$.pop_element();
+			$$renderer.push(` `);
+			$.validate_snippet(children)($$renderer);
+			$$renderer.push(`<!---->`);
+		},
+		_layout
+	);
+}
+
+_layout.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _layout;
+=== 987 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const p = import('$app/env/private');
+
+			$.await(
+				$$renderer,
+				p,
+				() => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 6, 1);
+					$$renderer.push(`Awaiting...</p>`);
+					$.pop_element();
+				},
+				(envModule) => {
+					$$renderer.push(`<p>`);
+					$.push_element($$renderer, 'p', 8, 1);
+					$$renderer.push(`${$.escape(envModule.SHOULD_EXPLODE)}</p>`);
+					$.pop_element();
+				}
+			);
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 346 packages/kit/test/build-errors/apps/env-private-dynamic/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 59
+		},
+		"end": {
+			"line": 9,
+			"column": 8,
+			"character": 151
+		}
+	}
+]
+
+=== 721 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+import { throws } from './data.remote.ts';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			$.await($$renderer, throws(), () => {}, (value) => {
+				$$renderer.push(`${$.escape(value)}`);
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 346 packages/kit/test/build-errors/apps/prerender-remote-function-error/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 64
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 110
+		}
+	}
+]
+
+=== 857 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const mod = import('#lib/blah/server/something/private.js');
+
+			$.await($$renderer, mod, () => {}, (resolved) => {
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 6, 1);
+				$$renderer.push(`${$.escape(resolved.should_explode)}</p>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 346 packages/kit/test/build-errors/apps/server-only-folder-dynamic-import/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 82
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 151
+		}
+	}
+]
+
+=== 839 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	js
+import 'svelte/internal/flags/async';
+
+_page[$.FILENAME] = 'packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte';
+
+import * as $ from 'svelte/internal/server';
+
+function _page($$renderer, $$props) {
+	$$renderer.component(
+		($$renderer) => {
+			const mod = import('#lib/test.server.js');
+
+			$.await($$renderer, mod, () => {}, (resolved) => {
+				$$renderer.push(`<p>`);
+				$.push_element($$renderer, 'p', 6, 1);
+				$$renderer.push(`${$.escape(resolved.should_explode)}</p>`);
+				$.pop_element();
+			});
+
+			$$renderer.push(`<!--]-->`);
+		},
+		_page
+	);
+}
+
+_page.render = function () {
+	throw new Error('Component.render(...) is no longer valid in Svelte 5. See https://svelte.dev/docs/svelte/v5-migration-guide#Components-are-no-longer-classes for more information');
+};
+
+export default _page;
+=== 346 packages/kit/test/build-errors/apps/server-only-module-dynamic-import/src/routes/+page.svelte	warnings.json
+[
+	{
+		"code": "await_block_deprecated",
+		"message": "`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead\nhttps://svelte.dev/e/await_block_deprecated",
+		"start": {
+			"line": 5,
+			"column": 0,
+			"character": 64
+		},
+		"end": {
+			"line": 7,
+			"column": 8,
+			"character": 133
+		}
+	}
+]
+

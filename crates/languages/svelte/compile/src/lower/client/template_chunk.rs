@@ -74,7 +74,8 @@ impl<'o> ClientCompilationContext<'_, 'o> {
             };
             let evaluated = Evaluator::in_scope(self.res, self.scope).evaluate(&value);
             let known = evaluated.is_known.then_some(&evaluated);
-            has_state |= meta.has_state && known.is_none();
+            has_state |=
+                self.suspension(expression).is_async() || meta.has_state && known.is_none();
             if values.len() == 1 {
                 if let Some(k) = known {
                     value = b.javascript_string(&k.value.to_template_string());
