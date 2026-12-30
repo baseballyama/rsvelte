@@ -112,6 +112,17 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			'src/main.ts:3:10',
 			'src/main.ts:5:34',
 		]);
+		const component = [
+			'src/App.svelte:11:3',
+			'src/App.svelte:13:2',
+			'src/App.svelte:2:9',
+			'src/main.ts:2:8',
+			'src/main.ts:5:26',
+		];
+		const references = 'vscode.executeReferenceProvider';
+		assert.deepEqual(await places(references, app, app.at('<Button', 2)), component);
+		const main = await show('src/main.ts');
+		assert.deepEqual(await places(references, main, main.at('Button')), component);
 		const highlights = await vscode.commands.executeCommand<vscode.DocumentHighlight[]>(
 			'vscode.executeDocumentHighlights',
 			app.document.uri,

@@ -531,6 +531,20 @@ fn a_component_lists_its_imports_and_their_uses_but_no_end_tag() {
             at("main.ts", 1, 17, 23),
         ]
     );
+    // The references of the component's tag are the same places.
+    let of_tag = client.request(
+        "textDocument/references",
+        &json!({ "textDocument": { "uri": uri(&file) }, "position": { "line": 5, "character": 2 },
+                 "context": { "includeDeclaration": true } }),
+    );
+    let sorted = |places: &Value| {
+        let mut places: Vec<String> = (places.as_array().into_iter().flatten())
+            .map(Value::to_string)
+            .collect();
+        places.sort();
+        places
+    };
+    assert_eq!(sorted(&of_tag), sorted(&references));
     let refused = client.refused("$/getComponentReferences", &json!({}));
     assert_eq!(refused["code"], -32602, "{refused}");
     assert_eq!(client.exit(), Some(0));
