@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 
 use super::{Configurations, LIMIT};
 
-const NO_HTML: EnabledHostRule<'static> = EnabledHostRule {
+const NO_RAW_MARKUP: EnabledHostRule<'static> = EnabledHostRule {
     plugin: "svelte",
     name: "no-at-html-tags",
     severity: AllowWarnDeny::Deny,
@@ -28,8 +28,8 @@ fn file<'c>(path: &'c str, rules: &'c [EnabledHostRule<'c>]) -> HostFile<'c> {
 #[test]
 fn files_with_the_same_values_share_a_configuration() {
     let configurations = Configurations::default();
-    let a = configurations.of(&file("a.svelte", &[NO_HTML]));
-    let b = configurations.of(&file("b.svelte", &[NO_HTML]));
+    let a = configurations.of(&file("a.svelte", &[NO_RAW_MARKUP]));
+    let b = configurations.of(&file("b.svelte", &[NO_RAW_MARKUP]));
     assert!(Arc::ptr_eq(&a, &b));
 }
 
@@ -44,10 +44,10 @@ fn a_file_with_another_value_has_its_own_configuration() {
     };
     let rules = [
         vec![],
-        vec![NO_HTML],
+        vec![NO_RAW_MARKUP],
         vec![EnabledHostRule {
             severity: AllowWarnDeny::Warn,
-            ..NO_HTML
+            ..NO_RAW_MARKUP
         }],
         vec![unused],
         vec![EnabledHostRule {
@@ -99,7 +99,7 @@ fn the_number_of_configurations_kept_is_bounded() {
         let name = format!("global{i}");
         configurations.of(&HostFile {
             globals: vec![(&name, None)],
-            ..file("a.svelte", &[NO_HTML])
+            ..file("a.svelte", &[NO_RAW_MARKUP])
         });
     }
     assert_eq!(configurations.0.read().unwrap().len(), 1);
