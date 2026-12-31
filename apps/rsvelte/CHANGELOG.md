@@ -1,5 +1,15 @@
 # @rsvelte/rsvelte
 
+## 0.16.0
+
+### Minor Changes
+
+- 8502401: Support svelte's `experimental.customRenderer` option and the `customRenderer` attribute of `<svelte:options>`. The compiler takes `true`, a module or a function that returns one for each file, as svelte does. `rsvelte lint` and `rsvelte typecheck` read the option from the project's Svelte configuration.
+
+### Patch Changes
+
+- 5d4f1af: Make `parse` faster: the release now also optimizes the addon for the code that hands the syntax tree to JavaScript.
+
 ## 0.15.0
 
 ### Minor Changes
