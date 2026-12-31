@@ -1,9 +1,10 @@
 //! What the router reads off the messages it passes and writes into them.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use serde::Deserialize;
 use serde_json::value::RawValue;
+use tower_lsp_server::gen_lsp_types::Range;
 
 use super::{COMPLETE, Shape};
 use crate::release::language_server::outline;
@@ -131,6 +132,21 @@ pub(super) fn joined(
         out.push('}');
     }
     RawValue::from_string(out).ok()
+}
+
+/// `diagnostics` with each message at a place once: the lint and the type check both report an
+/// error that keeps the component from being read.
+pub(super) fn distinct(mut diagnostics: Vec<&RawValue>) -> Vec<&RawValue> {
+    #[derive(Deserialize, PartialEq, Eq, Hash)]
+    struct Shown {
+        range: Range,
+        message: String,
+    }
+    let mut seen = HashSet::new();
+    diagnostics.retain(|diagnostic| {
+        serde_json::from_str::<Shown>(diagnostic.get()).map_or(true, |shown| seen.insert(shown))
+    });
+    diagnostics
 }
 
 /// Whether a `completionItem/resolve` is of an item that needs none.

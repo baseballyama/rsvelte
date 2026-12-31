@@ -145,3 +145,23 @@ fn the_lint_and_the_type_check_of_a_file_are_published_together() {
     published(&mut client, &uri(&app), |d| sources(d) == ["oxc"]);
     assert_eq!(client.exit(), Some(0));
 }
+
+#[test]
+fn a_syntax_error_that_the_lint_and_the_type_check_find_is_published_once() {
+    let broken = "<p>{#if}</p>\n";
+    let root = project(broken);
+    let (mut client, _) = Client::start(&root, false);
+    let app = root.join("src/App.svelte");
+    let messages = |diagnostics: &[Value]| -> Vec<Value> {
+        diagnostics.iter().map(|d| d["message"].clone()).collect()
+    };
+    // The type check reads the whole project, so it reports the file before the editor opens it.
+    let found = published(&mut client, &uri(&app), |d| !d.is_empty());
+    assert_eq!(found.len(), 1, "{found:?}");
+    client.open(&app, broken);
+    let both = published(&mut client, &uri(&app), |d| {
+        d.iter().any(|d| d["source"] == "oxc")
+    });
+    assert_eq!(messages(&both), messages(&found));
+    assert_eq!(client.exit(), Some(0));
+}
