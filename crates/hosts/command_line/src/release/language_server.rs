@@ -73,6 +73,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
         .with_hosts(vec![svelte])
         .with_host_config_loader(super::node_configuration::Node);
     let (settings, plugins) = plugins::feed();
+    let checks = Arc::<typecheck::Checks>::default();
     runtime.block_on(async {
         let lint = served("lint", router::Answers::Rest, |input, output| {
             tokio::spawn(oxc_language_server::run_server_on(
@@ -88,7 +89,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
         });
         let typecheck = served("typecheck", router::Answers::Nothing, |input, output| {
             let (service, socket) = tower_lsp_server::LspService::new(|client| {
-                typecheck::TypeCheck::new(client, plugins.clone())
+                typecheck::TypeCheck::new(client, Arc::clone(&checks), plugins.clone())
             });
             tokio::spawn(tower_lsp_server::Server::new(input, output, socket).serve(service));
         });
@@ -119,6 +120,7 @@ pub(super) fn language_server(arguments: &[String]) -> ExitCode {
             }));
         }
         router::serve(tokio::io::stdin(), tokio::io::stdout(), servers, settings).await;
+        checks.end().await;
     });
     // The read of standard input that may still wait would hold a runtime that waits for it.
     runtime.shutdown_background();

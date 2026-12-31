@@ -16,4 +16,5 @@ pub use kit::{Insertion, kit_insertions};
 mod registration;
 mod type_checker;
 pub use registration::{register, register_service};
+pub use rsvelte_typescript_api::end_sessions;
 pub use type_checker::TypeChecker;

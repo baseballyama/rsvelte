@@ -2,6 +2,7 @@
 
 use std::path::Path;
 use std::process::Command;
+use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
@@ -164,4 +165,23 @@ fn a_syntax_error_that_the_lint_and_the_type_check_find_is_published_once() {
     });
     assert_eq!(messages(&both), messages(&found));
     assert_eq!(client.exit(), Some(0));
+}
+
+#[test]
+fn an_exit_during_a_check_leaves_no_temporary_files() {
+    let root = project(WRONG);
+    let temporary = Scratch::new(&[]);
+    let client = Client::start_in(&temporary, &root);
+    let left = || -> Vec<_> {
+        (std::fs::read_dir(&temporary).expect("the temporary directory"))
+            .map(|entry| entry.expect("an entry").file_name())
+            .collect()
+    };
+    let started = Instant::now();
+    while left().is_empty() {
+        assert!(started.elapsed() < Duration::from_secs(60), "no check");
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    assert_eq!(client.exit(), Some(0));
+    assert_eq!(left(), Vec::<std::ffi::OsString>::new());
 }

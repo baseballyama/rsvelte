@@ -3,7 +3,7 @@
 
 use std::io::{BufReader, BufWriter, Read};
 use std::path::{Path, PathBuf};
-use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+use std::process::{ChildStdin, ChildStdout, Command, Stdio};
 
 use rsvelte_kernel::output::structured_data::StructuredDataWriter;
 use rsvelte_kernel::source::paths;
@@ -12,7 +12,8 @@ use serde::Deserialize;
 /// A running `tsc --api`. Requests are serial; the process ends when the session drops.
 #[derive(Debug)]
 pub struct Session {
-    child: Child,
+    /// Ends the checker when the session drops.
+    _process: Process,
     input: BufWriter<ChildStdin>,
     output: BufReader<ChildStdout>,
     program: String,
@@ -239,11 +240,13 @@ impl Session {
             .stderr(Stdio::inherit())
             .spawn()
             .map_err(|e| format!("{name}: {e}"))?;
-        let (Some(input), Some(output)) = (child.stdin.take(), child.stdout.take()) else {
+        let pipes = (child.stdin.take(), child.stdout.take());
+        let process = Process::new(child)?;
+        let (Some(input), Some(output)) = pipes else {
             return Err(format!("{name}: no pipes"));
         };
         let mut session = Self {
-            child,
+            _process: process,
             input: BufWriter::new(input),
             output: BufReader::new(output),
             program: name,
@@ -514,14 +517,6 @@ impl Session {
     }
 }
 
-impl Drop for Session {
-    fn drop(&mut self) {
-        // Best effort: the checker exits when its input closes; a kill covers one that hangs.
-        drop(self.child.kill());
-        drop(self.child.wait());
-    }
-}
-
 /// Whether the file system at `directory` tells `A` from `a`, as the TypeScript client infers it.
 fn case_sensitive(directory: &Path) -> bool {
     let Some(name) = directory.to_str() else {
@@ -541,6 +536,9 @@ fn case_sensitive(directory: &Path) -> bool {
 }
 
 mod modules;
+mod process;
+use process::Process;
+pub use process::end_sessions;
 mod transport;
 
 #[cfg(test)]
