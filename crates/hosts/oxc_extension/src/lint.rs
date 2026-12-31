@@ -154,6 +154,32 @@ impl HostLinter for Svelte {
         })
     }
 
+    /// oxlint sees no read outside a script, so it calls a value unused that only the markup reads.
+    fn review(&self, path: &Path, source_text: &str, mut messages: Vec<Message>) -> Vec<Message> {
+        let writes: Vec<u32> = (messages.iter())
+            .filter(|message| is_unused_assignment(message))
+            .map(|message| message.span.start)
+            .collect();
+        if writes.is_empty() {
+            return messages;
+        }
+        let read = std::panic::catch_unwind(AssertUnwindSafe(|| {
+            stack::for_text(source_text.len(), || {
+                let document =
+                    Document::new(path.to_string_lossy().into_owned(), source_text.to_owned())
+                        .ok()?;
+                let context = DocumentContext::new(&document, self.registry.artifacts());
+                Some(rsvelte_svelte_lint::read_outside_script(&context, &writes))
+            })
+        }));
+        if let Ok(Some(read)) = read {
+            messages.retain(|message| {
+                !is_unused_assignment(message) || !read.contains(&message.span.start)
+            });
+        }
+        messages
+    }
+
     fn lint(&self, file: &HostFile<'_>) -> Vec<Message> {
         if file.rules.is_empty() {
             return Vec::new();
@@ -227,6 +253,13 @@ fn check(name: &str, options: &[serde_json::Value]) -> Result<(), String> {
     Configuration::new(LintSettings::default())
         .rule(name, Severity::Warning, &options, &[])
         .map(drop)
+}
+
+/// Whether oxlint's `no-useless-assignment` reports `message`, at the name the value is given to.
+fn is_unused_assignment(message: &Message) -> bool {
+    let code = &message.error.code;
+    code.scope.as_deref() == Some("eslint")
+        && code.number.as_deref() == Some("no-useless-assignment")
 }
 
 fn is_component(path: &Path) -> bool {

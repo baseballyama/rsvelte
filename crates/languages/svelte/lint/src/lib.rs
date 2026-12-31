@@ -9,6 +9,8 @@ pub use configuration::{Configuration, ConfiguredRule, Directives, definition};
 mod extension;
 pub use extension::EXTENSION;
 mod host_rule;
+mod outside_reads;
+pub use outside_reads::read_outside_script;
 mod pattern;
 pub mod project;
 pub mod rule;
