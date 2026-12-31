@@ -38,6 +38,24 @@ fn completions_name_no_helper_and_a_component_by_its_name() {
 }
 
 #[test]
+fn a_component_in_scope_is_not_offered_for_import_again() {
+    let import =
+        |label: &str, source: &str| json!({ "label": label, "data": { "source": source } });
+    let list = |items: Value| json!({ "isIncomplete": false, "items": items });
+    let imported = json!({ "label": "Button" });
+    let other = import("Card__SvelteComponent_", "./Card.svelte");
+    let script = import("Button", "./button");
+    let again = import("Button__SvelteComponent_", "./Button.svelte");
+    assert_eq!(
+        shown(
+            "textDocument/completion",
+            &list(json!([imported, again, other, script]))
+        ),
+        list(json!([imported, import("Card", "./Card.svelte"), script])),
+    );
+}
+
+#[test]
 fn a_hint_for_a_parameter_of_a_helper_is_not_shown() {
     let hint = |file: &str| {
         json!({ "position": { "line": 0, "character": 0 },
