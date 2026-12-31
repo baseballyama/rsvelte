@@ -168,8 +168,8 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			grow,
 		);
 		assert.deepEqual(
-			from.map((call) => relative(call.from.uri)),
-			['src/lib/Button.svelte'],
+			from.map((call) => [call.from.name, relative(call.from.uri)]),
+			[['Button.svelte', 'src/lib/Button.svelte']],
 		);
 		const to = await vscode.commands.executeCommand<vscode.CallHierarchyOutgoingCall[]>(
 			'vscode.provideOutgoingCalls',

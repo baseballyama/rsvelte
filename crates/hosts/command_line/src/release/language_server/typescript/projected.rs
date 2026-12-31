@@ -5,9 +5,10 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError};
 
+use oxc_language_server::uri_utils::uri_to_file_path;
 use serde::Deserialize;
 use serde_json::value::RawValue;
-use tower_lsp_server::gen_lsp_types::CompletionParams;
+use tower_lsp_server::gen_lsp_types::{CompletionParams, SymbolKind, Uri};
 
 use super::documents::Documents;
 use super::scripts::is_in_component;
@@ -57,6 +58,7 @@ enum Listed {
     /// With what a request in a component asks.
     Completions(Option<CompletionParams>),
     Hints,
+    Calls,
     Outline,
     WorkspaceSymbols,
 }
@@ -78,6 +80,7 @@ impl Projected {
                     .and_then(|given| serde_json::from_str(given.get()).ok()),
             ),
             Some("textDocument/inlayHint") => Listed::Hints,
+            Some("callHierarchy/incomingCalls" | "callHierarchy/outgoingCalls") => Listed::Calls,
             Some("textDocument/documentSymbol")
                 if document_of(request).is_some_and(|uri| components(&uri)) =>
             {
@@ -105,6 +108,7 @@ impl Projected {
                 }
             }
             (Some(Listed::Hints), Some(result)) => written(result, is_written_hint),
+            (Some(Listed::Calls), Some(result)) => named_calls(result),
             (Some(Listed::Outline), Some(result)) => written_symbols(result, true),
             (Some(Listed::WorkspaceSymbols), Some(result)) => written_symbols(result, false),
             _ => None,
@@ -283,6 +287,36 @@ fn is_written_hint(hint: &RawValue) -> bool {
 
 /// The function that holds a component's instance script and markup in its projection.
 const RENDER: &str = "$$render";
+
+/// The calls of `result`, with those in a component's markup or at the top of its script as the
+/// component's own, as TypeScript names those at the top of a module by its file.
+fn named_calls(result: &RawValue) -> Option<Box<RawValue>> {
+    #[derive(Deserialize)]
+    struct Caller {
+        name: String,
+        uri: Uri,
+    }
+    let mut calls: Vec<Object> = serde_json::from_str(result.get()).ok()?;
+    for end in calls.iter_mut().filter_map(|call| call.get_mut("from")) {
+        let Ok(caller) = serde_json::from_str::<Caller>(end.get()) else {
+            continue;
+        };
+        if caller.name != RENDER || !components(caller.uri.as_str()) {
+            continue;
+        }
+        let file = uri_to_file_path(&caller.uri)?;
+        let mut item: Object = serde_json::from_str(end.get()).ok()?;
+        let file = file.file_name()?.to_string_lossy();
+        item.insert(
+            "name".to_owned(),
+            serde_json::value::to_raw_value(&file).ok()?,
+        );
+        let kind = serde_json::value::to_raw_value(&SymbolKind::Module).ok()?;
+        item.insert("kind".to_owned(), kind);
+        *end = raw(&item)?;
+    }
+    serde_json::value::to_raw_value(&calls).ok()
+}
 
 /// The symbols of `result` that the documents declare. `outline`: they are one document's, which
 /// does not list the component it is.

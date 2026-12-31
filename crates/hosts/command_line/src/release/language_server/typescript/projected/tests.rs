@@ -71,6 +71,21 @@ fn a_hint_for_a_parameter_of_a_helper_is_not_shown() {
 }
 
 #[test]
+fn a_call_in_the_markup_is_the_components() {
+    let call = |name: &str, file: &str, kind: u32| {
+        json!([{ "from": { "name": name, "uri": format!("file:///a/{file}"), "kind": kind },
+                 "fromRanges": [] }])
+    };
+    let calls = |given: &Value| shown("callHierarchy/incomingCalls", given);
+    assert_eq!(
+        calls(&call("$$render", "My%20App.svelte", 12)),
+        call("My App.svelte", "My%20App.svelte", 2),
+    );
+    let script = call("$$render", "a.ts", 12);
+    assert_eq!(calls(&script), script);
+}
+
+#[test]
 fn a_hover_names_a_component_by_its_name() {
     let hover = json!({ "contents": { "value": "(alias) const Button__SvelteComponent_: C" } });
     assert_eq!(
