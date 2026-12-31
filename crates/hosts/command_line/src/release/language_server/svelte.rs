@@ -426,11 +426,15 @@ impl LanguageServer for Svelte {
         std::future::ready(Ok(self.highlights(&at)))
     }
 
+    #[expect(
+        clippy::renamed_function_params,
+        reason = "the trait's name is an abbreviation"
+    )]
     fn prepare_rename(
         &self,
-        params: TextDocumentPositionParams,
+        at: TextDocumentPositionParams,
     ) -> impl Future<Output = Result<Option<PrepareRenameResult>>> + Send {
-        std::future::ready(Ok(self.renamed_tag(&params)))
+        std::future::ready(Ok(self.renamed_tag(&at)))
     }
 
     fn rename(
