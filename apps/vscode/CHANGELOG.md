@@ -1,5 +1,12 @@
 # rsvelte
 
+## 0.16.0
+
+### Patch Changes
+
+- 61b2fbf: The extension starts beside oxc's extension, and in a workspace with two folders that each install `@rsvelte/cli`. Before, the second language server to start failed with "command `oxc.fixAll` already exists".
+- e6cd494: Follow Visual Studio Code's TypeScript settings in Svelte components again. A newer Visual Studio Code also has `js/ts.*` settings, whose defaults hid the `typescript.*` settings you wrote, such as `typescript.inlayHints.parameterNames.enabled`. In a workspace with more than one folder, the settings of each folder now count too.
+
 ## 0.15.0
 
 No changes in this release.

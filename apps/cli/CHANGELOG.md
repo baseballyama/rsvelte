@@ -1,5 +1,26 @@
 # @rsvelte/cli
 
+## 0.16.0
+
+### Patch Changes
+
+- a093c6c: Scope the elements that the inner `:has(...)`, `:is(...)` and `:not(...)` of an `:is(...)` or `:where(...)` argument select, when the rule stays although the argument matches no element of the component. In `.c:is(.f .c:has(+ .d))` with no `.f` around `.c`, the `.d` element lost its class.
+- 74f3706: Show a call in a component's markup under the name of the component's file in the call hierarchy. Before, it had the internal name `$$render`.
+- 23af27e: Complete the name of a component as you type its tag. Before, the list that opened at `<` had only HTML elements. The list no longer offers an imported component again, nor an attribute value such as `button` in `type=""` twice.
+- d250ce3: "Find All References" on a component's tag or import now lists every file that uses the component. Before, it listed only the places in the open file, with the end tags too.
+- 8502401: Support svelte's `experimental.customRenderer` option and the `customRenderer` attribute of `<svelte:options>`. The compiler takes `true`, a module or a function that returns one for each file, as svelte does. `rsvelte lint` and `rsvelte typecheck` read the option from the project's Svelte configuration.
+- 7f902d2: Read the expression of a `{#key}` block outside the block in `rsvelte typecheck`, so a name declared in the block no longer gives false errors.
+- 0a6e6ac: Make `rsvelte lint` faster in projects with a `svelte.config.*` or `vite.config.*`: it now evaluates each file once per run, not once per component.
+- 4bb6b3e: Make `rsvelte lint` faster: files with the same rules, `settings`, `env` and `globals` now share one configuration. Before, each file built its own, with every global of its `env`.
+- c1ae465: `rsvelte lsp` stops a type check that still runs when the editor closes it, so it no longer leaves a temporary directory behind.
+- ba34b87: Show a syntax error of a Svelte component once in the editor. The lint and the type check each found it, so it showed up to three times.
+- 60ab1fd: Mark the arguments of `:is(...)`, `:where(...)`, `:has(...)` and `:not(...)` as svelte does. An argument that rsvelte never compares with an element now gets the comment and the `css_unused_selector` warning that svelte gives it. An argument that matched keeps its scope inside a selector that did not. Nested selectors over deeply nested elements no longer take a time that multiplies with every level.
+- 8502401: Compile a self-closing `<script />` or `<style />` inside markup for the server to the calls svelte writes.
+- c4897d2: Fold the code of a Svelte component in the editor, such as its imports and functions. Each branch of a block, such as `{#if}` or `{#each}`, folds too. Before, only elements, scripts and styles folded.
+- b6c28dd: Highlight both tags of an element, and the keywords of a block such as `{#if}`, `{:else}` and `{/if}`, with the cursor on one of them. "Rename Symbol" on an element's name now changes both of its tags.
+- 3e34c7d: `rsvelte typecheck` opens a project with components one time fewer: what it needs to know of the project before the check now comes from the step that lists its files.
+- 5177bc8: The commands of the Visual Studio Code extension that show the compiled code or CSS, the places that import a file and the places that use a component work again. The language server refused the parameters that Visual Studio Code sends.
+
 ## 0.15.0
 
 ### Minor Changes
