@@ -123,25 +123,28 @@ const CHECKS: Record<string, () => Promise<void>> = {
 		assert.deepEqual(await places(references, app, app.at('<Button', 2)), component);
 		const main = await show('src/main.ts');
 		assert.deepEqual(await places(references, main, main.at('Button')), component);
-		const highlights = await vscode.commands.executeCommand<vscode.DocumentHighlight[]>(
-			'vscode.executeDocumentHighlights',
-			app.document.uri,
-			app.at('items ='),
-		);
-		assert.deepEqual(
-			highlights.map(({ range }) => range.start.line + 1),
-			[5, 6, 10],
-		);
-		const edit = await vscode.commands.executeCommand<vscode.WorkspaceEdit>(
-			'vscode.executeDocumentRenameProvider',
-			app.document.uri,
-			app.at('items ='),
-			'things',
-		);
-		assert.deepEqual(
-			edit.entries().map(([uri, edits]) => [relative(uri), edits.length]),
-			[['src/App.svelte', 3]],
-		);
+		const highlights = async (at: vscode.Position) => {
+			const found = await vscode.commands.executeCommand<vscode.DocumentHighlight[]>(
+				'vscode.executeDocumentHighlights',
+				app.document.uri,
+				at,
+			);
+			return found.map(({ range }) => app.document.getText(range));
+		};
+		assert.deepEqual(await highlights(app.at('items =')), ['items', 'items', 'items']);
+		assert.deepEqual(await highlights(app.at('</h1', 3)), ['h1', 'h1']);
+		assert.deepEqual(await highlights(app.at('/each', 2)), ['#each', '/each']);
+		const renames = async (at: vscode.Position, to: string) => {
+			const edit = await vscode.commands.executeCommand<vscode.WorkspaceEdit>(
+				'vscode.executeDocumentRenameProvider',
+				app.document.uri,
+				at,
+				to,
+			);
+			return edit.entries().map(([uri, edits]) => [relative(uri), edits.length]);
+		};
+		assert.deepEqual(await renames(app.at('items ='), 'things'), [['src/App.svelte', 3]]);
+		assert.deepEqual(await renames(app.at('</h1', 3), 'h2'), [['src/App.svelte', 2]]);
 	},
 
 	async 'signature help and calls'() {

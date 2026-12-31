@@ -413,7 +413,7 @@ fn documentation(entry: &Entry, markdown: bool) -> Option<Contents> {
 
 /// Whether the server reads `tag` as a component: it starts with no lowercase letter, or names a
 /// member such as `Form.Field`.
-fn is_component(tag: &str) -> bool {
+pub(crate) fn is_component(tag: &str) -> bool {
     let starts_upper = tag
         .chars()
         .next()
