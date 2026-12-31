@@ -36,25 +36,40 @@ impl Client {
 
     /// [`Self::start`], with `arguments` after `lsp --stdio`.
     pub(crate) fn start_with(root: &Path, pull: bool, arguments: &[&str]) -> (Self, Value) {
-        Self::launch(root, pull, arguments, None, &Value::Null, json!({}))
+        Self::launch(None, root, pull, arguments, None, &Value::Null, json!({}))
+    }
+
+    /// [`Self::start`] for a server whose temporary directory is `temporary`.
+    pub(crate) fn start_in(temporary: &Path, root: &Path) -> Self {
+        let options = &Value::Null;
+        Self::launch(Some(temporary), root, false, &[], None, options, json!({})).0
     }
 
     /// [`Self::start`] for an editor that tells the server its `settings` by their section.
     pub(crate) fn configured(root: &Path, settings: Value) -> (Self, Value) {
-        Self::launch(root, false, &[], Some(settings), &Value::Null, json!({}))
+        Self::launch(
+            None,
+            root,
+            false,
+            &[],
+            Some(settings),
+            &Value::Null,
+            json!({}),
+        )
     }
 
     /// [`Self::configured`], with the initialization `options` the editor gives the server.
     pub(crate) fn configured_with(root: &Path, settings: Value, options: &Value) -> (Self, Value) {
-        Self::launch(root, false, &[], Some(settings), options, json!({}))
+        Self::launch(None, root, false, &[], Some(settings), options, json!({}))
     }
 
     /// [`Self::start`] for an editor with `capabilities` beside the usual ones.
     pub(crate) fn capable(root: &Path, capabilities: Value) -> Self {
-        Self::launch(root, false, &[], None, &Value::Null, capabilities).0
+        Self::launch(None, root, false, &[], None, &Value::Null, capabilities).0
     }
 
     fn launch(
+        temporary: Option<&Path>,
         root: &Path,
         pull: bool,
         arguments: &[&str],
@@ -63,7 +78,12 @@ impl Client {
         more: Value,
     ) -> (Self, Value) {
         let configures = settings.is_some();
-        let mut child = Command::new(env!("CARGO_BIN_EXE_rsvelte"))
+        let mut command = Command::new(env!("CARGO_BIN_EXE_rsvelte"));
+        if let Some(temporary) = temporary {
+            // Windows reads the second.
+            command.env("TMPDIR", temporary).env("TMP", temporary);
+        }
+        let mut child = command
             .args(["lsp", "--stdio"])
             .args(arguments)
             .current_dir(root)

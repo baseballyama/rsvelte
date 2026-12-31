@@ -28,14 +28,17 @@ use crate::configuration;
 /// How long the check waits after a change, so that typing checks once, not once per key.
 const PAUSE: Duration = Duration::from_millis(200);
 
+/// How long the exit waits for a stopped check: editors kill a server that takes seconds to exit.
+const CLEANUP: Duration = Duration::from_secs(1);
+
 pub(super) struct TypeCheck {
     client: Client,
-    state: Arc<State>,
+    state: Arc<Checks>,
     plugins: Current,
 }
 
 #[derive(Default)]
-struct State {
+pub(super) struct Checks {
     folders: Mutex<Vec<Folder>>,
     /// The editor's text of each open document, by the document's real path, with its URI.
     open: Mutex<HashMap<PathBuf, (Uri, String)>>,
@@ -44,13 +47,24 @@ struct State {
     changed: Notify,
     /// The editor asked the server to shut down, so no check is wanted.
     stopped: AtomicBool,
+    /// Held while a check runs.
+    running: Arc<tokio::sync::Mutex<()>>,
+}
+
+impl Checks {
+    /// Stops the check that runs, if any, and waits until it has removed its temporary files.
+    pub(super) async fn end(&self) {
+        self.stopped.store(true, Ordering::Relaxed);
+        rsvelte_typescript_check::end_sessions();
+        drop(tokio::time::timeout(CLEANUP, self.running.lock()).await);
+    }
 }
 
 impl TypeCheck {
-    pub(super) fn new(client: Client, plugins: Current) -> Self {
+    pub(super) const fn new(client: Client, state: Arc<Checks>, plugins: Current) -> Self {
         Self {
             client,
-            state: Arc::default(),
+            state,
             plugins,
         }
     }
@@ -153,7 +167,7 @@ impl LanguageServer for TypeCheck {
 
 /// Checks each folder after each change of a text or a setting, until the editor asks the server
 /// to shut down.
-async fn check_on_change(client: Client, state: Arc<State>, mut plugins: Current) {
+async fn check_on_change(client: Client, state: Arc<Checks>, mut plugins: Current) {
     while !state.stopped.load(Ordering::Relaxed) {
         tokio::select! {
             () = state.changed.notified() => {}
@@ -161,6 +175,8 @@ async fn check_on_change(client: Client, state: Arc<State>, mut plugins: Current
         }
         // A change in the pause joins this check.
         tokio::time::sleep(PAUSE).await;
+        // Before `stopped` is read, so that the exit either waits for this check or stops it here.
+        let running = Arc::clone(&state.running).lock_owned().await;
         if state.stopped.load(Ordering::Relaxed) {
             return;
         }
@@ -168,6 +184,7 @@ async fn check_on_change(client: Client, state: Arc<State>, mut plugins: Current
         let open = lock(&state.open).clone();
         let wanted = Arc::clone(&plugins.borrow_and_update());
         let checked = tokio::task::spawn_blocking(move || {
+            let _running = running;
             (folders.iter())
                 .map(|folder| check(folder, &open, &wanted))
                 .collect::<Vec<_>>()
