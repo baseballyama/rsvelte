@@ -2,6 +2,7 @@
 // Uses each feature the extension offers on the project of project.ts, through the commands and the
 // providers of VS Code that a person's keys reach.
 import assert from 'node:assert/strict';
+import { setTimeout } from 'node:timers/promises';
 import * as vscode from 'vscode';
 import {
 	uriOf,
@@ -379,6 +380,21 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			'src/main.ts:2:8',
 			'src/main.ts:5:26',
 		]);
+	},
+
+	async 'a component as a person types its tag'() {
+		const imported = script("import Button from './lib/Button.svelte';");
+		// The first list may come late, so a try that takes another item starts over.
+		await until('the component in the list', () =>
+			withText('src/Unsaved.svelte', imported, async (shown) => {
+				await type(shown, '<');
+				await setTimeout(1000);
+				await type(shown, 'Butt');
+				await setTimeout(1000);
+				await vscode.commands.executeCommand('acceptSelectedSuggestion');
+				return shown.document.getText().endsWith('\n<Button') ? true : undefined;
+			}),
+		);
 	},
 
 	async 'end tags as a person types'() {
