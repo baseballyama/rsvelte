@@ -2,7 +2,7 @@
 //! suffix that keeps a component's default export apart from the component's own names.
 
 use std::borrow::Cow;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use oxc_language_server::uri_utils::uri_to_file_path;
@@ -19,6 +19,9 @@ use crate::release::language_server::rpc::{Id, Message};
 
 /// The suffix of the name of a component's default export.
 const SUFFIX: &str = "__SvelteComponent_";
+
+/// How the module name of a component ends in the checker's JSON.
+const COMPONENT_SOURCE: &str = ".svelte\"";
 
 /// The files whose parameters name no argument that a person writes.
 const HELPERS: &[&str] = &[
@@ -97,7 +100,8 @@ impl Projected {
             .and_then(|id| (self.asked.lock().unwrap_or_else(PoisonError::into_inner)).remove(id));
         let kept = match (listed, answer.result.as_deref()) {
             (Some(Listed::Completions(asked)), Some(result)) => {
-                let kept = written_items(result, is_written_completion);
+                let names = names_in_scope(result);
+                let kept = written_items(result, |item| is_written_completion(item, &names));
                 match asked.filter(|asked| self.names_a_prop(asked, result)) {
                     Some(_) => kept.map(|kept| without_quotes(&kept).unwrap_or(kept)),
                     None => kept,
@@ -194,24 +198,52 @@ fn written(list: &RawValue, kept: impl Fn(&RawValue) -> bool) -> Option<Box<RawV
     serde_json::value::to_raw_value(&items).ok()
 }
 
-/// Whether a completion is not a name that only projections and their helpers declare.
-fn is_written_completion(item: &RawValue) -> bool {
+/// A completion as far as this server reads it.
+#[derive(Deserialize)]
+struct Item<'a> {
+    #[serde(borrow)]
+    label: Cow<'a, str>,
+    data: Option<Data>,
+}
+
+#[derive(Deserialize)]
+struct Data {
+    /// The module that an import of the name would read.
+    source: Option<String>,
+}
+
+impl Item<'_> {
+    fn source(&self) -> Option<&str> {
+        self.data.as_ref()?.source.as_deref()
+    }
+}
+
+/// The names of the completions in `result` that need no import, where it also imports a component.
+fn names_in_scope(result: &RawValue) -> HashSet<String> {
     #[derive(Deserialize)]
-    struct Item<'a> {
+    struct List<'a> {
         #[serde(borrow)]
-        label: Cow<'a, str>,
-        data: Option<Data>,
+        items: Vec<Item<'a>>,
     }
-    #[derive(Deserialize)]
-    struct Data {
-        /// The module that an import of the name would read.
-        source: Option<String>,
+    if !result.get().contains(COMPONENT_SOURCE) {
+        return HashSet::new();
     }
+    let items = serde_json::from_str::<List<'_>>(result.get()).map(|list| list.items);
+    (items.unwrap_or_default().into_iter())
+        .filter(|item| item.source().is_none())
+        .map(|item| item.label.into_owned())
+        .collect()
+}
+
+/// Whether a completion is not a name that only projections and their helpers declare, nor the
+/// import of a component whose name is one of `in_scope` already. The checker offers that one, as
+/// the default export has a name of its own.
+fn is_written_completion(item: &RawValue, in_scope: &HashSet<String>) -> bool {
     let Ok(item) = serde_json::from_str::<Item<'_>>(item.get()) else {
         return true;
     };
-    if item.data.is_some_and(|data| data.source.is_some()) {
-        return true;
+    if let Some(source) = item.source() {
+        return !(components(source) && in_scope.contains(item.label.trim_end_matches(SUFFIX)));
     }
     let label = &*item.label;
     let helper = ["__sveltets_", "__rsvelte_", "$$_"]
