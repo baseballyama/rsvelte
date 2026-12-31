@@ -189,8 +189,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0
       '@rsvelte/cli':
-        specifier: 0.15.0
-        version: 0.15.0(tsrs@7.1.0)
+        specifier: 0.16.0
+        version: 0.16.0(tsrs@7.1.0)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -297,8 +297,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0(@codemirror/autocomplete@6.20.4)(@codemirror/lang-css@6.3.1)(@codemirror/lang-html@6.4.12)(@codemirror/lang-javascript@6.2.5)(@codemirror/language@6.13.1)(@codemirror/state@6.7.6)(@codemirror/view@6.44.5)(@lezer/common@1.5.7)(@lezer/highlight@1.2.5)(@lezer/javascript@1.5.8)(@lezer/lr@1.4.14)
       '@rsvelte/rsvelte':
-        specifier: 0.15.0
-        version: 0.15.0(@tsrs/wasm@7.1.0)(svelte@5.63.0(@typescript-eslint/types@8.77.0))(tsrs@7.1.0)
+        specifier: 0.16.0
+        version: 0.16.0(@tsrs/wasm@7.1.0)(svelte@5.63.0(@typescript-eslint/types@8.77.0))(tsrs@7.1.0)
       '@sveltejs/adapter-static':
         specifier: 4.0.2
         version: 4.0.2(@sveltejs/kit@3.7.0(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.63.0(@typescript-eslint/types@8.77.0))(typescript@7.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
@@ -1757,35 +1757,35 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@rsvelte/cli-darwin-arm64@0.15.0':
-    resolution: {integrity: sha512-3EqO8bOBwx7qcvKuuAPqqAsylhDsQxpn+C6jCdAOnEYOA7F5qLdfeZ2BVWzwJuu9o4MhScF8tGOS0tf6SnjzNQ==}
+  '@rsvelte/cli-darwin-arm64@0.16.0':
+    resolution: {integrity: sha512-7zIM49aOly2puIwq7nJ2mViXaY2EaeTNFNIfJxh/8nf+HL5n/nSyLAFVcVdw9p65fsOM+nEJ7hnRw+YU20B7Dw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@rsvelte/cli-darwin-x64@0.15.0':
-    resolution: {integrity: sha512-7MhPd1Xt4xcy1MwgG0hmlQXniCGslDK7F0bQdcL1tpM8xZiOOD8+RqKO5Yxt0Y9VP0tMdbPb2pVUhlMNHZSvlg==}
+  '@rsvelte/cli-darwin-x64@0.16.0':
+    resolution: {integrity: sha512-TDyxyevFFiTZWRSESIupRgQ/D5xJF0mXa2+ors/k4XDjxqINHZ/jMr2gz5C/Q4MgB9mfW5axj+lMAcD6l2OVxw==}
     cpu: [x64]
     os: [darwin]
 
-  '@rsvelte/cli-linux-arm64-gnu@0.15.0':
-    resolution: {integrity: sha512-JWIE7lK2hp0DwcRq8Ztz84Z6f12ycdB9g8zBSYqjkVTxW08cgMskaVJPuxfWNTik/QjpHE5gIlE3RIWmuOygJw==}
+  '@rsvelte/cli-linux-arm64-gnu@0.16.0':
+    resolution: {integrity: sha512-wrqqylU3wQepfNH8wRmlW8YjehidKuSNQ7FcLzWRpofuQeiU6xroIcojn60T7aJoYfrbMO16fYSXXpa9cDW0DQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/cli-linux-x64-gnu@0.15.0':
-    resolution: {integrity: sha512-gc8eQvpiMV7Czv8AX6/MAGRQyKu1RERY8uanThRlxEtjrxKdkT7Se/gfi72wepJXDYWFa8wn5s8z8kdfWb+/pQ==}
+  '@rsvelte/cli-linux-x64-gnu@0.16.0':
+    resolution: {integrity: sha512-vM3DAB0HVKJk26zvURNEKNwcSB/0ceCL7SmqL67eDiylYjCAf3wDHL7bK0sCxgTdd3vFRG0DJaujbb31sCt9yA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/cli-win32-x64-msvc@0.15.0':
-    resolution: {integrity: sha512-G2ez7lnKhGGtwu8p/FvzCPUtvuXeO4aO8h9w3Up0zUYXTkCT62Gl9ccLYhvGc8M3e2zIczy2djkJnBSB8ND1RQ==}
+  '@rsvelte/cli-win32-x64-msvc@0.16.0':
+    resolution: {integrity: sha512-eiheux1cppsRg1DJapq7souIsbcBtb/I5I2OhXByNHW6/A/8nTkXC1LHxN4fpE4KZWEPcRESIFUTlQbRooXE6g==}
     cpu: [x64]
     os: [win32]
 
-  '@rsvelte/cli@0.15.0':
-    resolution: {integrity: sha512-L3PNASgGExdDCdTzmbE08b2zBj+WEywM9IvkfUg1ASz8RQasHsmIxNUisdjLLiHtrXdOz8/XKcgwKf6VzHY9UQ==}
+  '@rsvelte/cli@0.16.0':
+    resolution: {integrity: sha512-ZAlIYJa2/cLnHXV8DRy1b+9h/QvH9qOA+EMPKr3OxwJa2MHaj48ZfC1blIbjcO+/SFsNZc+cF4b9SxoVUNC++g==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
@@ -1794,35 +1794,35 @@ packages:
       tsrs:
         optional: true
 
-  '@rsvelte/rsvelte-darwin-arm64@0.15.0':
-    resolution: {integrity: sha512-NzyFQbiAKyBecUikBQ7t1LG1vTwCSs3EyNoe5XknvI6GTGLTKqT44BymEUZSr392rZPWTknOhFhAWhWeU7ELFw==}
+  '@rsvelte/rsvelte-darwin-arm64@0.16.0':
+    resolution: {integrity: sha512-CpETF2nzIGCcy4AWUQUyIG4w0fhUiYGfRTVoEcZsq3zSbVWQtXjGcGOfcC03vSRkXziyVha3b+Kls078SFh30A==}
     cpu: [arm64]
     os: [darwin]
 
-  '@rsvelte/rsvelte-darwin-x64@0.15.0':
-    resolution: {integrity: sha512-s+nlvWmaWJXFjUb0JkWNVJnI/qC/0CmJCAP8HRuyuMZ1ZS9zzBsy7KML8TFl7HB4yNo9UqY8/Zy6h6ryuSE6Kw==}
+  '@rsvelte/rsvelte-darwin-x64@0.16.0':
+    resolution: {integrity: sha512-P3PCgtO9JUn896aLuRhJ2YkeYgVcOoPLF3oo2GKrw7JZdRLhUc6pPN/xKEW1FyJjiCtq1EmIDdRmXPXv3PROlg==}
     cpu: [x64]
     os: [darwin]
 
-  '@rsvelte/rsvelte-linux-arm64-gnu@0.15.0':
-    resolution: {integrity: sha512-X7sWIBdAz9osvSIA0a2mlAEhVDgNDunj40I/iZRPDMc0lo0INJmMgAadfins17aYGLJ6iuskeLvmleRyp2hWuw==}
+  '@rsvelte/rsvelte-linux-arm64-gnu@0.16.0':
+    resolution: {integrity: sha512-dqCR4FPwK6muvbaeDNT3usCvF3FtNxUJdZgCIceEJxdzXtMOaLoBsE68YK6t8z6pNTJwQlxJr9wZsDj55BmaFA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/rsvelte-linux-x64-gnu@0.15.0':
-    resolution: {integrity: sha512-w4ulRgUvsqrm4n8QsCilJJiDslgaGox1tKQ6SHfSc3T5UoMqVSSikbJD4J/lfoJNjwd7hkgxSAqXHljJHNBgLg==}
+  '@rsvelte/rsvelte-linux-x64-gnu@0.16.0':
+    resolution: {integrity: sha512-+dQKWQAmnron4a2pDjJ9j8EWB3uCkuByXD040Lv2ccVN7pBiM9gSxYZ1EQTvZ1RLBHahXXfFwE6QGM1coPIpHQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rsvelte/rsvelte-win32-x64-msvc@0.15.0':
-    resolution: {integrity: sha512-cLxGC3QXKAbRylfOli60oD5kasOfdeWmUBLfzygTOmuyGwy3L75pcVmTfefLKPNx6MZu74uUc5pG1kgIKnaHVg==}
+  '@rsvelte/rsvelte-win32-x64-msvc@0.16.0':
+    resolution: {integrity: sha512-7bcsLcmSVYldyWlJJCEuOSvhmMpbDVf8LqxmEJQjE+XFELcOCFopoIsu7MGAxHPb+ktF7RjYpCTmVRwFlWM3Cw==}
     cpu: [x64]
     os: [win32]
 
-  '@rsvelte/rsvelte@0.15.0':
-    resolution: {integrity: sha512-rxiKbxB8vTFh2nSM+FggGlAlL0B8X7TECj8Ng6S2B2qgraIlw6m448rkYUKHaDx2HslUJER62vNuRWXYxWcxag==}
+  '@rsvelte/rsvelte@0.16.0':
+    resolution: {integrity: sha512-wFilof8adPyzoGc+r33wV6g2tUuSXnrmI2QelHU3pZIW/PpGJtHws+NcV7bVg9HH8YMmHDh+WUTxwFFERpd7bw==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -6900,55 +6900,55 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@rsvelte/cli-darwin-arm64@0.15.0':
+  '@rsvelte/cli-darwin-arm64@0.16.0':
     optional: true
 
-  '@rsvelte/cli-darwin-x64@0.15.0':
+  '@rsvelte/cli-darwin-x64@0.16.0':
     optional: true
 
-  '@rsvelte/cli-linux-arm64-gnu@0.15.0':
+  '@rsvelte/cli-linux-arm64-gnu@0.16.0':
     optional: true
 
-  '@rsvelte/cli-linux-x64-gnu@0.15.0':
+  '@rsvelte/cli-linux-x64-gnu@0.16.0':
     optional: true
 
-  '@rsvelte/cli-win32-x64-msvc@0.15.0':
+  '@rsvelte/cli-win32-x64-msvc@0.16.0':
     optional: true
 
-  '@rsvelte/cli@0.15.0(tsrs@7.1.0)':
+  '@rsvelte/cli@0.16.0(tsrs@7.1.0)':
     optionalDependencies:
-      '@rsvelte/cli-darwin-arm64': 0.15.0
-      '@rsvelte/cli-darwin-x64': 0.15.0
-      '@rsvelte/cli-linux-arm64-gnu': 0.15.0
-      '@rsvelte/cli-linux-x64-gnu': 0.15.0
-      '@rsvelte/cli-win32-x64-msvc': 0.15.0
+      '@rsvelte/cli-darwin-arm64': 0.16.0
+      '@rsvelte/cli-darwin-x64': 0.16.0
+      '@rsvelte/cli-linux-arm64-gnu': 0.16.0
+      '@rsvelte/cli-linux-x64-gnu': 0.16.0
+      '@rsvelte/cli-win32-x64-msvc': 0.16.0
       tsrs: 7.1.0
 
-  '@rsvelte/rsvelte-darwin-arm64@0.15.0':
+  '@rsvelte/rsvelte-darwin-arm64@0.16.0':
     optional: true
 
-  '@rsvelte/rsvelte-darwin-x64@0.15.0':
+  '@rsvelte/rsvelte-darwin-x64@0.16.0':
     optional: true
 
-  '@rsvelte/rsvelte-linux-arm64-gnu@0.15.0':
+  '@rsvelte/rsvelte-linux-arm64-gnu@0.16.0':
     optional: true
 
-  '@rsvelte/rsvelte-linux-x64-gnu@0.15.0':
+  '@rsvelte/rsvelte-linux-x64-gnu@0.16.0':
     optional: true
 
-  '@rsvelte/rsvelte-win32-x64-msvc@0.15.0':
+  '@rsvelte/rsvelte-win32-x64-msvc@0.16.0':
     optional: true
 
-  '@rsvelte/rsvelte@0.15.0(@tsrs/wasm@7.1.0)(svelte@5.63.0(@typescript-eslint/types@8.77.0))(tsrs@7.1.0)':
+  '@rsvelte/rsvelte@0.16.0(@tsrs/wasm@7.1.0)(svelte@5.63.0(@typescript-eslint/types@8.77.0))(tsrs@7.1.0)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       svelte: 5.63.0(@typescript-eslint/types@8.77.0)
     optionalDependencies:
-      '@rsvelte/rsvelte-darwin-arm64': 0.15.0
-      '@rsvelte/rsvelte-darwin-x64': 0.15.0
-      '@rsvelte/rsvelte-linux-arm64-gnu': 0.15.0
-      '@rsvelte/rsvelte-linux-x64-gnu': 0.15.0
-      '@rsvelte/rsvelte-win32-x64-msvc': 0.15.0
+      '@rsvelte/rsvelte-darwin-arm64': 0.16.0
+      '@rsvelte/rsvelte-darwin-x64': 0.16.0
+      '@rsvelte/rsvelte-linux-arm64-gnu': 0.16.0
+      '@rsvelte/rsvelte-linux-x64-gnu': 0.16.0
+      '@rsvelte/rsvelte-win32-x64-msvc': 0.16.0
       '@tsrs/wasm': 7.1.0
       tsrs: 7.1.0
 
