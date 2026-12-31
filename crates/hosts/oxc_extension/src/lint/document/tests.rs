@@ -38,3 +38,20 @@ fn refuses_a_javascript_plugin_without_a_host_that_runs_it() {
     let error = lint_document(Path::new("a.ts"), "", configuration).unwrap_err();
     assert!(error.to_string().contains("./missing.js"), "{error}");
 }
+
+#[test]
+fn a_value_the_markup_reads_is_not_a_useless_assignment() {
+    let configuration = r#"{ "rules": { "no-useless-assignment": "error" } }"#;
+    let lint = |markup: &str| {
+        let text = format!(
+            "<script>\n\tlet a = 1;\n\tconsole.log(a);\n\ta = 2;\n</script>\n\n<p>{markup}</p>\n"
+        );
+        lint_document(Path::new("a.svelte"), &text, configuration).unwrap()
+    };
+    assert_eq!(lint("{a}"), "[]");
+    let json = lint("a");
+    assert!(
+        json.contains(r#""code": "eslint(no-useless-assignment)""#),
+        "{json}"
+    );
+}

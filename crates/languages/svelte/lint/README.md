@@ -25,6 +25,10 @@ rsvelte's CSS parser, so they say nothing on a sheet that `PostCSS` accepts and 
 rejects. No corpus component whose `<style>` has the language `css` or `scss` has such a sheet,
 and none has a sheet the other way round.
 
+Known gap: oxlint's `no-useless-assignment` runs on each script alone, and `outside_reads.rs` drops
+its report on a variable that the markup reads. ESLint still reports a value that is always
+overwritten before the markup reads it.
+
 Not supported: `<style>` that needs a CSS language other than plain CSS. For `scss`, `sass`,
 `less` or `stylus`, `svelte/valid-compile` and `svelte/no-unused-svelte-ignore` compile the
 component without that `<style>`. The upstream plugin does the same when the package is

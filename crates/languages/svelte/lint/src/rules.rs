@@ -19,8 +19,9 @@ pub(crate) mod shared {
     pub(super) mod string_escape;
     pub(crate) mod style_attribute;
     pub(crate) mod style_sheet;
-    pub(super) mod svelte_names;
+    pub(crate) mod svelte_names;
     pub(super) mod svelte_store;
+    pub(crate) mod virtual_reads;
 }
 
 mod block_lang;
