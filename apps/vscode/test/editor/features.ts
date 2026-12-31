@@ -347,7 +347,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			vscode.CodeActionKind.SourceOrganizeImports,
 		);
 		assert.ok(organize.some(({ edit }) => edit));
-		assert.ok((await problems('src/Broken.svelte')).includes('expected_whitespace'));
+		assert.deepEqual(await problems('src/Broken.svelte'), ['expected_whitespace']);
 	},
 
 	async 'the compiled code and style sheet'() {

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::fmt::Write as _;
 
 pub(super) use messages::document_of;
-use messages::{cancellation, cancelled, is_complete, joined, lend};
+use messages::{cancellation, cancelled, distinct, is_complete, joined, lend};
 use serde::Deserialize;
 use serde_json::value::RawValue;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
@@ -513,7 +513,7 @@ impl Router {
         let mut parameters = format!(
             r#"{{"uri":{},"diagnostics":{}"#,
             serde_json::to_string(&uri).ok()?,
-            serde_json::to_string(&every).ok()?,
+            serde_json::to_string(&distinct(every)).ok()?,
         );
         if let Some(version) = published.version {
             write!(parameters, r#","version":{version}"#).ok()?;
