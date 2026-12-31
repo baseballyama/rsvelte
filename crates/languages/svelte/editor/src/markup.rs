@@ -66,6 +66,12 @@ impl Markup {
         markup
     }
 
+    /// Whether a tag's name goes at `offset`, right after its `<`.
+    #[must_use]
+    pub fn starts_tag(&self, offset: u32) -> bool {
+        (self.at(offset)).is_some_and(|element| offset == element.span.start_offset + 1)
+    }
+
     /// The end tag whose `</` starts before `offset` and whose name ends at or after it.
     pub(crate) fn end_tag_at(&self, offset: u32) -> Option<(u32, Span)> {
         let before = self.end_tags.partition_point(|(start, _)| *start < offset);

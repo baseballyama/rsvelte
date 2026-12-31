@@ -1,9 +1,11 @@
 //! What the router reads off the messages it passes and writes into them.
 
-use std::collections::BTreeMap;
+use std::borrow::Cow;
+use std::collections::{BTreeMap, HashSet};
 
 use serde::Deserialize;
 use serde_json::value::RawValue;
+use tower_lsp_server::gen_lsp_types::CompletionItemKind;
 
 use super::{COMPLETE, Shape};
 use crate::release::language_server::outline;
@@ -79,6 +81,37 @@ pub(super) fn merged(earlier: &RawValue, later: &RawValue) -> Option<Box<RawValu
     serde_json::value::to_raw_value(&earlier).ok()
 }
 
+/// The attribute values that the markup's completion offers, which TypeScript offers again as the
+/// string literals of the attribute's type.
+#[derive(Default)]
+struct Values(HashSet<String>);
+
+impl Values {
+    /// Whether no earlier item offers the value that the completion `item` does.
+    fn is_new(&mut self, item: &RawValue) -> bool {
+        #[derive(Deserialize)]
+        struct Offered<'a> {
+            #[serde(borrow)]
+            label: Cow<'a, str>,
+            kind: Option<CompletionItemKind>,
+        }
+        match serde_json::from_str::<Offered<'_>>(item.get()) {
+            Ok(Offered {
+                label,
+                kind: Some(CompletionItemKind::Unit),
+            }) => {
+                self.0.insert(label.into_owned());
+                true
+            }
+            Ok(Offered {
+                label,
+                kind: Some(CompletionItemKind::Constant),
+            }) => !self.0.contains(&*label),
+            _ => true,
+        }
+    }
+}
+
 /// The items of each answer in order as one list of `shape`; `None` where no answer lists items.
 pub(super) fn joined(
     answers: impl Iterator<Item = Message>,
@@ -92,6 +125,7 @@ pub(super) fn joined(
         items: Vec<Box<RawValue>>,
     }
     let mut items: Vec<Box<RawValue>> = Vec::new();
+    let mut values = Values::default();
     let mut incomplete = false;
     let mut listed = false;
     for answer in answers {
@@ -102,7 +136,7 @@ pub(super) fn joined(
             items.extend(list);
         } else if let Ok(list) = serde_json::from_str::<List>(result.get()) {
             incomplete |= list.is_incomplete;
-            items.extend(list.items);
+            items.extend(list.items.into_iter().filter(|item| values.is_new(item)));
         } else {
             continue;
         }
