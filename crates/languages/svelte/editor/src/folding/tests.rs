@@ -150,6 +150,11 @@ fn each_branch_of_a_block_folds_up_to_the_next_tag() {
 }
 
 #[test]
+fn a_block_with_a_space_in_its_tags_folds() {
+    assert_eq!(code_folded("{ #if a}\n\tb\n{ /if}\n"), [(0, 1, None)]);
+}
+
+#[test]
 fn the_code_in_the_markup_folds() {
     let text = "<button\n\tonclick={() => {\n\t\ta();\n\t}}\n>\n\tb\n</button>\n";
     assert_eq!(code_folded(text), [(1, 2, None)]);

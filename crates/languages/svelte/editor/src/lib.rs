@@ -10,6 +10,7 @@ mod elements;
 pub mod emmet;
 pub mod extract;
 pub mod folding;
+pub mod highlight;
 pub mod hover;
 pub mod ignore;
 pub mod imports;

@@ -14,8 +14,9 @@ pub(super) fn folds(component: &Component, text: &str, lines: &LineIndex) -> Vec
     for token in component.tokens.iter() {
         match token.kind {
             TokenType::BlockOpen => {
-                let tag = token.span.text(text);
-                let ends = tag.starts_with("{:") || tag.starts_with("{/");
+                // The `{` is a token of its own where a space follows it.
+                let tag = token.span.text(text).trim_start_matches('{');
+                let ends = tag.starts_with([':', '/']);
                 if ends && let Some(start) = open.pop() {
                     let start_line = line(lines, start);
                     let end_line = line(lines, token.span.start_offset).saturating_sub(1);
@@ -27,7 +28,7 @@ pub(super) fn folds(component: &Component, text: &str, lines: &LineIndex) -> Vec
                         });
                     }
                 }
-                in_opening_tag = tag.starts_with("{:") || tag.starts_with("{#");
+                in_opening_tag = tag.starts_with([':', '#']);
             }
             TokenType::MustacheClose if in_opening_tag => {
                 in_opening_tag = false;

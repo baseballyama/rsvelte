@@ -17,10 +17,10 @@ use tower_lsp_server::gen_lsp_types::{
     CodeActionKind, CodeActionOptions, CodeActionParams, CodeActionResponse, CompletionOptions,
     CompletionParams, CompletionResponse, Contents as HoverContents, DidChangeTextDocumentParams,
     DidCloseTextDocumentParams, DidOpenTextDocumentParams, DocumentHighlight,
-    DocumentHighlightKind, DocumentHighlightParams, DocumentSymbolParams, DocumentSymbolResponse,
-    FoldingRange, FoldingRangeKind, FoldingRangeParams, Hover, HoverParams, InitializeParams,
-    InitializeResult, LinkedEditingRangeParams, LinkedEditingRanges, MarkupContent, MarkupKind,
-    RenameFilesParams, SelectionRange, SelectionRangeParams, ServerCapabilities,
+    DocumentHighlightParams, DocumentSymbolParams, DocumentSymbolResponse, FoldingRange,
+    FoldingRangeKind, FoldingRangeParams, Hover, HoverParams, InitializeParams, InitializeResult,
+    LinkedEditingRangeParams, LinkedEditingRanges, MarkupContent, MarkupKind, PrepareRenameResult,
+    RenameFilesParams, RenameParams, SelectionRange, SelectionRangeParams, ServerCapabilities,
     TextDocumentContentChangeEvent, TextDocumentPositionParams, Uri, WorkspaceEdit,
 };
 use tower_lsp_server::jsonrpc::Result;
@@ -39,6 +39,7 @@ mod selection;
 mod snippets;
 mod sveltekit_files;
 mod tag_close;
+mod tag_names;
 
 pub(super) use colors::service;
 use outline::{flatten, list, nest};
@@ -56,6 +57,8 @@ pub(super) const METHODS: &[&str] = &[
     "textDocument/documentColor",
     "textDocument/colorPresentation",
     "textDocument/documentHighlight",
+    "textDocument/prepareRename",
+    "textDocument/rename",
     "textDocument/selectionRange",
     "textDocument/linkedEditingRange",
     "workspace/willRenameFiles",
@@ -75,6 +78,7 @@ pub(super) const CAPABILITIES: &[&str] = &[
     "codeActionProvider",
     "colorProvider",
     "documentHighlightProvider",
+    "renameProvider",
     "selectionRangeProvider",
     "linkedEditingRangeProvider",
     "workspace",
@@ -212,6 +216,7 @@ impl LanguageServer for Svelte {
                 hover_provider: Some(true.into()),
                 color_provider: Some(true.into()),
                 document_highlight_provider: Some(true.into()),
+                rename_provider: Some(tag_names::capability()),
                 selection_range_provider: Some(true.into()),
                 linked_editing_range_provider: Some(true.into()),
                 code_action_provider: Some(
@@ -418,26 +423,29 @@ impl LanguageServer for Svelte {
         if !self.plugins.borrow().svelte.document_highlight.enable {
             return std::future::ready(Ok(None));
         }
-        // Outside the style sheet the next server answers, as the official server's next plugin.
-        let found = self.answer(&at.text_document.uri, |component, text| {
-            let lines = super::convert::lines(text);
-            let offset = lines.offset(at.position.line + 1, at.position.character)?;
-            let sheet = stylesheet::of(component, text).ok().flatten()?;
-            let found = stylesheet::highlight::highlights(sheet, text, offset)?;
-            Some(
-                (found.into_iter())
-                    .map(|found| DocumentHighlight {
-                        range: super::convert::range(&lines, found.span),
-                        kind: Some(if found.write {
-                            DocumentHighlightKind::Write
-                        } else {
-                            DocumentHighlightKind::Read
-                        }),
-                    })
-                    .collect(),
-            )
-        });
-        std::future::ready(Ok(found.flatten()))
+        std::future::ready(Ok(self.highlights(&at)))
+    }
+
+    #[expect(
+        clippy::renamed_function_params,
+        reason = "the trait's name is an abbreviation"
+    )]
+    fn prepare_rename(
+        &self,
+        at: TextDocumentPositionParams,
+    ) -> impl Future<Output = Result<Option<PrepareRenameResult>>> + Send {
+        std::future::ready(Ok(self.renamed_tag(&at)))
+    }
+
+    fn rename(
+        &self,
+        RenameParams {
+            text_document_position_params: at,
+            new_name,
+            ..
+        }: RenameParams,
+    ) -> impl Future<Output = Result<Option<WorkspaceEdit>>> + Send {
+        std::future::ready(Ok(self.rename_tag(&at, &new_name)))
     }
 }
 
